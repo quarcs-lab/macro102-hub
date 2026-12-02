@@ -16,6 +16,20 @@
   const menu = document.querySelector('.menu-button'), nav = document.querySelector('#navigation');
   menu.addEventListener('click', () => { const open = nav.classList.toggle('is-open'); menu.setAttribute('aria-expanded', String(open)); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('is-open')) { nav.classList.remove('is-open'); menu.setAttribute('aria-expanded','false'); menu.focus(); }});
+  // Nine navigation items (with the PWT, WEO and GMD Snapshots) do not fit on one row at every width and in every
+  // language: when they overflow, the header uses the phone menu (.nav-compact in site.css) at any width.
+  const header = document.querySelector('.header'), shell = header.querySelector('.nav-shell');
+  function fitNav() {
+    header.classList.remove('nav-compact');
+    const edge = shell.getBoundingClientRect().right + 1;
+    const over = [...shell.children].some(k => k.getBoundingClientRect().right > edge);
+    header.classList.toggle('nav-compact', over);
+    if (!over && innerWidth > 850 && nav.classList.contains('is-open')) { nav.classList.remove('is-open'); menu.setAttribute('aria-expanded','false'); }
+  }
+  let fitting = 0;
+  addEventListener('resize', () => { cancelAnimationFrame(fitting); fitting = requestAnimationFrame(fitNav); });
+  fitNav();
+  if (document.fonts) document.fonts.ready.then(fitNav);
   const search = document.querySelector('#resource-search'), topic = document.querySelector('#topic-filter');
   if (search) {
     const rows = [...document.querySelectorAll('.resource')], count = document.querySelector('#result-count'), appendices = document.querySelector('#appendices');
