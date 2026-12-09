@@ -1,0 +1,4483 @@
+{
+ "note": "Every data file of the book (public GitHub repository quarcs-lab/macro102-site); read a CSV from its url.",
+ "files": [
+  {
+   "path": "data/appA/README.md",
+   "folder": "appA",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/appA/README.md",
+   "bytes": 3105
+  },
+  {
+   "path": "data/appA/build_data.py",
+   "folder": "appA",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/appA/build_data.py",
+   "bytes": 2975
+  },
+  {
+   "path": "data/appA/countries.csv",
+   "folder": "appA",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/appA/countries.csv",
+   "bytes": 15401,
+   "columns": [
+    "iso3",
+    "country",
+    "region",
+    "income",
+    "g7",
+    "g20",
+    "oecd"
+   ],
+   "rows": 223
+  },
+  {
+   "path": "data/appA/fig3-7.csv",
+   "folder": "appA",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/appA/fig3-7.csv",
+   "bytes": 4494,
+   "columns": [
+    "iso3",
+    "country",
+    "gdppc_rel_us_2019",
+    "growth_1960_2019_pct",
+    "gdppc_rel_us_2023",
+    "growth_1960_2023_pct"
+   ],
+   "rows": 111
+  },
+  {
+   "path": "data/appA/maddison_panel.csv",
+   "folder": "appA",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/appA/maddison_panel.csv",
+   "bytes": 23915,
+   "columns": [
+    "iso3",
+    "country",
+    "year",
+    "gdppc"
+   ],
+   "rows": 965
+  },
+  {
+   "path": "data/appA/pwt_income.csv",
+   "folder": "appA",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/appA/pwt_income.csv",
+   "bytes": 519877,
+   "columns": [
+    "iso3",
+    "country",
+    "year",
+    "gdp_pc",
+    "y_rel_us_2019",
+    "pop_millions",
+    "in_sample"
+   ],
+   "rows": 11201
+  },
+  {
+   "path": "data/appC/README.md",
+   "folder": "appC",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/appC/README.md",
+   "bytes": 4303
+  },
+  {
+   "path": "data/appC/build_data.py",
+   "folder": "appC",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/appC/build_data.py",
+   "bytes": 2856
+  },
+  {
+   "path": "data/appC/fig17-3.csv",
+   "folder": "appC",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/appC/fig17-3.csv",
+   "bytes": 46860,
+   "columns": [
+    "date",
+    "cape",
+    "cape_average"
+   ],
+   "rows": 1750
+  },
+  {
+   "path": "data/appC/fig18-2.csv",
+   "folder": "appC",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/appC/fig18-2.csv",
+   "bytes": 1367,
+   "columns": [
+    "year",
+    "surplus_gdp_pct",
+    "debt_public_gdp_pct"
+   ],
+   "rows": 92
+  },
+  {
+   "path": "data/appC/fig3-2.csv",
+   "folder": "appC",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/appC/fig3-2.csv",
+   "bytes": 1671,
+   "columns": [
+    "year",
+    "gdppc"
+   ],
+   "rows": 156
+  },
+  {
+   "path": "data/appC/fig9-2.csv",
+   "folder": "appC",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/appC/fig9-2.csv",
+   "bytes": 2046,
+   "columns": [
+    "year",
+    "gdp_actual",
+    "gdp_potential"
+   ],
+   "rows": 97
+  },
+  {
+   "path": "data/appC/interest_rates_panel.csv",
+   "folder": "appC",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/appC/interest_rates_panel.csv",
+   "bytes": 91364,
+   "columns": [
+    "iso3",
+    "country",
+    "year",
+    "short_rate",
+    "inflation",
+    "real_rate",
+    "rate_source"
+   ],
+   "rows": 2054
+  },
+  {
+   "path": "data/appC/nipa_annual.csv",
+   "folder": "appC",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/appC/nipa_annual.csv",
+   "bytes": 20279,
+   "columns": [
+    "year",
+    "gdp",
+    "consumption",
+    "investment",
+    "government",
+    "net_exports",
+    "exports",
+    "imports",
+    "motor_vehicles",
+    "food",
+    "housing",
+    "medical",
+    "structures",
+    "equipment",
+    "ipp",
+    "residential",
+    "defense",
+    "compensation",
+    "wages",
+    "benefits",
+    "taxes_less_subsidies",
+    "net_operating_surplus",
+    "depreciation",
+    "gdi",
+    "proprietors_income",
+    "real_gdp",
+    "population"
+   ],
+   "rows": 97
+  },
+  {
+   "path": "data/appC/us_cpi.csv",
+   "folder": "appC",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/appC/us_cpi.csv",
+   "bytes": 2686,
+   "columns": [
+    "year",
+    "cpi"
+   ],
+   "rows": 252
+  },
+  {
+   "path": "data/appD/README.md",
+   "folder": "appD",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/appD/README.md",
+   "bytes": 4641
+  },
+  {
+   "path": "data/appD/build_data.py",
+   "folder": "appD",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/appD/build_data.py",
+   "bytes": 7365
+  },
+  {
+   "path": "data/appD/nat_res_rents.csv",
+   "folder": "appD",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/appD/nat_res_rents.csv",
+   "bytes": 186829,
+   "columns": [
+    "iso3",
+    "year",
+    "rents_pct",
+    "carried_forward"
+   ],
+   "rows": 8512
+  },
+  {
+   "path": "data/appD/pwt_accounting.csv",
+   "folder": "appD",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/appD/pwt_accounting.csv",
+   "bytes": 992320,
+   "columns": [
+    "iso3",
+    "country",
+    "region",
+    "year",
+    "rgdpna",
+    "rnna",
+    "emp",
+    "avh",
+    "hc",
+    "rgdpo",
+    "cgdpo",
+    "cn",
+    "labsh"
+   ],
+   "rows": 9403
+  },
+  {
+   "path": "data/appE/README.md",
+   "folder": "appE",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/appE/README.md",
+   "bytes": 2784
+  },
+  {
+   "path": "data/appE/build_data.py",
+   "folder": "appE",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/appE/build_data.py",
+   "bytes": 3435
+  },
+  {
+   "path": "data/appE/pwt100_convergence.csv",
+   "folder": "appE",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/appE/pwt100_convergence.csv",
+   "bytes": 214647,
+   "columns": [
+    "ccode",
+    "country",
+    "year",
+    "pop",
+    "rgdpe",
+    "gdppc"
+   ],
+   "rows": 5040
+  },
+  {
+   "path": "data/appF/README.md",
+   "folder": "appF",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/appF/README.md",
+   "bytes": 6656
+  },
+  {
+   "path": "data/appF/build_data.py",
+   "folder": "appF",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/appF/build_data.py",
+   "bytes": 13236
+  },
+  {
+   "path": "data/appF/mrw1992.csv",
+   "folder": "appF",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/appF/mrw1992.csv",
+   "bytes": 6946,
+   "columns": [
+    "iso3",
+    "country",
+    "region",
+    "non_oil",
+    "intermediate",
+    "oecd",
+    "gdp_60",
+    "gdp_85",
+    "gdp_growth",
+    "pop_growth",
+    "inv_gdp",
+    "school"
+   ],
+   "rows": 121
+  },
+  {
+   "path": "data/appF/pwt_mrw.csv",
+   "folder": "appF",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/appF/pwt_mrw.csv",
+   "bytes": 34985,
+   "columns": [
+    "iso3",
+    "country",
+    "region",
+    "window",
+    "start",
+    "end",
+    "gdppc_start",
+    "gdppc_end",
+    "pop_start",
+    "s_k",
+    "n",
+    "school",
+    "school_years",
+    "hc_end",
+    "mrw_non_oil",
+    "mrw_intermediate",
+    "mrw_oecd",
+    "in_mrw",
+    "oil",
+    "small"
+   ],
+   "rows": 293
+  },
+  {
+   "path": "data/appG/README.md",
+   "folder": "appG",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/appG/README.md",
+   "bytes": 2739
+  },
+  {
+   "path": "data/appG/ajr2001.csv",
+   "folder": "appG",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/appG/ajr2001.csv",
+   "bytes": 12556,
+   "columns": [
+    "code",
+    "iso3",
+    "country",
+    "continent",
+    "base",
+    "logpgp95",
+    "avexpr",
+    "logem4",
+    "extmort4",
+    "lat_abst",
+    "africa",
+    "asia",
+    "other",
+    "euro1900",
+    "cons00a",
+    "democ00a",
+    "cons1",
+    "loghjypl"
+   ],
+   "rows": 163
+  },
+  {
+   "path": "data/appG/build_data.py",
+   "folder": "appG",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/appG/build_data.py",
+   "bytes": 5555
+  },
+  {
+   "path": "data/bolivia/README.md",
+   "folder": "bolivia",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/bolivia/README.md",
+   "bytes": 16196
+  },
+  {
+   "path": "data/bolivia/bolivia_annual.csv",
+   "folder": "bolivia",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/bolivia/bolivia_annual.csv",
+   "bytes": 69858,
+   "columns": [
+    "year",
+    "series",
+    "value"
+   ],
+   "rows": 2781
+  },
+  {
+   "path": "data/bolivia/bolivia_monthly.csv",
+   "folder": "bolivia",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/bolivia/bolivia_monthly.csv",
+   "bytes": 175295,
+   "columns": [
+    "date",
+    "series",
+    "value"
+   ],
+   "rows": 5680
+  },
+  {
+   "path": "data/bolivia/bolivia_quarterly.csv",
+   "folder": "bolivia",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/bolivia/bolivia_quarterly.csv",
+   "bytes": 20385,
+   "columns": [
+    "date",
+    "series",
+    "value"
+   ],
+   "rows": 601
+  },
+  {
+   "path": "data/bolivia/series.csv",
+   "folder": "bolivia",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/bolivia/series.csv",
+   "bytes": 12629,
+   "columns": [
+    "freq",
+    "series",
+    "label",
+    "unit",
+    "source",
+    "status",
+    "first",
+    "last",
+    "note"
+   ],
+   "rows": 68
+  },
+  {
+   "path": "data/bolivia/weo_fill.csv",
+   "folder": "bolivia",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/bolivia/weo_fill.csv",
+   "bytes": 5536,
+   "columns": [
+    "iso3",
+    "country",
+    "year",
+    "variable",
+    "value",
+    "status"
+   ],
+   "rows": 122
+  },
+  {
+   "path": "data/ch01/README.md",
+   "folder": "ch01",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch01/README.md",
+   "bytes": 10473
+  },
+  {
+   "path": "data/ch01/bolivia.csv",
+   "folder": "ch01",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch01/bolivia.csv",
+   "bytes": 2089,
+   "columns": [
+    "series",
+    "date",
+    "value"
+   ],
+   "rows": 101
+  },
+  {
+   "path": "data/ch01/build_data.py",
+   "folder": "ch01",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch01/build_data.py",
+   "bytes": 19945
+  },
+  {
+   "path": "data/ch01/countries.csv",
+   "folder": "ch01",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch01/countries.csv",
+   "bytes": 15401,
+   "columns": [
+    "iso3",
+    "country",
+    "region",
+    "income",
+    "g7",
+    "g20",
+    "oecd"
+   ],
+   "rows": 223
+  },
+  {
+   "path": "data/ch01/deficits_world.csv",
+   "folder": "ch01",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch01/deficits_world.csv",
+   "bytes": 411466,
+   "columns": [
+    "iso3",
+    "country",
+    "year",
+    "budget_deficit",
+    "trade_deficit",
+    "source"
+   ],
+   "rows": 10101
+  },
+  {
+   "path": "data/ch01/employment_world.csv",
+   "folder": "ch01",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch01/employment_world.csv",
+   "bytes": 159716,
+   "columns": [
+    "iso3",
+    "country",
+    "year",
+    "emp_pop_ratio"
+   ],
+   "rows": 6566
+  },
+  {
+   "path": "data/ch01/fig1-1.csv",
+   "folder": "ch01",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch01/fig1-1.csv",
+   "bytes": 563,
+   "columns": [
+    "year",
+    "gdppc_usa",
+    "gdppc_gbr",
+    "gdppc_jpn",
+    "gdppc_arg",
+    "gdppc_zaf",
+    "gdppc_chn"
+   ],
+   "rows": 13
+  },
+  {
+   "path": "data/ch01/fig1-2.csv",
+   "folder": "ch01",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch01/fig1-2.csv",
+   "bytes": 12621,
+   "columns": [
+    "date",
+    "emp_pop_ratio"
+   ],
+   "rows": 800
+  },
+  {
+   "path": "data/ch01/fig1-3.csv",
+   "folder": "ch01",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch01/fig1-3.csv",
+   "bytes": 2534,
+   "columns": [
+    "year",
+    "inflation_us",
+    "inflation_uk",
+    "inflation_euro_area",
+    "inflation_japan"
+   ],
+   "rows": 66
+  },
+  {
+   "path": "data/ch01/fig1-4.csv",
+   "folder": "ch01",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch01/fig1-4.csv",
+   "bytes": 1712,
+   "columns": [
+    "year",
+    "unrate_us",
+    "unrate_europe",
+    "unrate_japan"
+   ],
+   "rows": 71
+  },
+  {
+   "path": "data/ch01/fig1-5.csv",
+   "folder": "ch01",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch01/fig1-5.csv",
+   "bytes": 1478,
+   "columns": [
+    "year",
+    "budget_deficit_pct_gdp",
+    "trade_deficit_pct_gdp"
+   ],
+   "rows": 66
+  },
+  {
+   "path": "data/ch01/fig1-7.csv",
+   "folder": "ch01",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch01/fig1-7.csv",
+   "bytes": 2575,
+   "columns": [
+    "year",
+    "gdppc_actual",
+    "gdppc_potential"
+   ],
+   "rows": 156
+  },
+  {
+   "path": "data/ch01/inflation_world.csv",
+   "folder": "ch01",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch01/inflation_world.csv",
+   "bytes": 302916,
+   "columns": [
+    "iso3",
+    "country",
+    "year",
+    "inflation",
+    "source"
+   ],
+   "rows": 10909
+  },
+  {
+   "path": "data/ch01/maddison_annual.csv",
+   "folder": "ch01",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch01/maddison_annual.csv",
+   "bytes": 22772,
+   "columns": [
+    "iso3",
+    "country",
+    "year",
+    "gdppc"
+   ],
+   "rows": 898
+  },
+  {
+   "path": "data/ch01/maddison_world.csv",
+   "folder": "ch01",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch01/maddison_world.csv",
+   "bytes": 372335,
+   "columns": [
+    "iso3",
+    "country",
+    "year",
+    "gdppc"
+   ],
+   "rows": 15890
+  },
+  {
+   "path": "data/ch01/recessions.csv",
+   "folder": "ch01",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch01/recessions.csv",
+   "bytes": 210,
+   "columns": [
+    "peak",
+    "trough"
+   ],
+   "rows": 9
+  },
+  {
+   "path": "data/ch01/unemployment_world.csv",
+   "folder": "ch01",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch01/unemployment_world.csv",
+   "bytes": 84475,
+   "columns": [
+    "iso3",
+    "country",
+    "year",
+    "unrate",
+    "source"
+   ],
+   "rows": 2662
+  },
+  {
+   "path": "data/ch02/README.md",
+   "folder": "ch02",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch02/README.md",
+   "bytes": 9348
+  },
+  {
+   "path": "data/ch02/build_data.py",
+   "folder": "ch02",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch02/build_data.py",
+   "bytes": 18173
+  },
+  {
+   "path": "data/ch02/countries.csv",
+   "folder": "ch02",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch02/countries.csv",
+   "bytes": 15349,
+   "columns": [
+    "iso3",
+    "country",
+    "region",
+    "income",
+    "g7",
+    "g20",
+    "oecd"
+   ],
+   "rows": 222
+  },
+  {
+   "path": "data/ch02/deflator_world.csv",
+   "folder": "ch02",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch02/deflator_world.csv",
+   "bytes": 369187,
+   "columns": [
+    "iso3",
+    "country",
+    "year",
+    "deflator_2012_100",
+    "inflation"
+   ],
+   "rows": 11639
+  },
+  {
+   "path": "data/ch02/expenditure_world.csv",
+   "folder": "ch02",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch02/expenditure_world.csv",
+   "bytes": 346853,
+   "columns": [
+    "iso3",
+    "country",
+    "year",
+    "consumption",
+    "investment",
+    "government",
+    "net_exports"
+   ],
+   "rows": 8379
+  },
+  {
+   "path": "data/ch02/fig2-1.csv",
+   "folder": "ch02",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch02/fig2-1.csv",
+   "bytes": 3747,
+   "columns": [
+    "year",
+    "consumption_share",
+    "investment_share",
+    "government_share",
+    "net_exports_share"
+   ],
+   "rows": 97
+  },
+  {
+   "path": "data/ch02/fig2-2.csv",
+   "folder": "ch02",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch02/fig2-2.csv",
+   "bytes": 2202,
+   "columns": [
+    "year",
+    "consumption_share",
+    "investment_share",
+    "government_share",
+    "net_exports_share"
+   ],
+   "rows": 56
+  },
+  {
+   "path": "data/ch02/fig2-3.csv",
+   "folder": "ch02",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch02/fig2-3.csv",
+   "bytes": 1077,
+   "columns": [
+    "year",
+    "labor_share"
+   ],
+   "rows": 76
+  },
+  {
+   "path": "data/ch02/fig2-4.csv",
+   "folder": "ch02",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch02/fig2-4.csv",
+   "bytes": 6023,
+   "columns": [
+    "date",
+    "gdp_deflator_2012_100"
+   ],
+   "rows": 318
+  },
+  {
+   "path": "data/ch02/fig2-5.csv",
+   "folder": "ch02",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch02/fig2-5.csv",
+   "bytes": 5977,
+   "columns": [
+    "date",
+    "inflation_gdpdef"
+   ],
+   "rows": 314
+  },
+  {
+   "path": "data/ch02/labor_share_world.csv",
+   "folder": "ch02",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch02/labor_share_world.csv",
+   "bytes": 204567,
+   "columns": [
+    "iso3",
+    "country",
+    "year",
+    "labor_share"
+   ],
+   "rows": 8215
+  },
+  {
+   "path": "data/ch02/nipa_annual.csv",
+   "folder": "ch02",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch02/nipa_annual.csv",
+   "bytes": 20279,
+   "columns": [
+    "year",
+    "gdp",
+    "consumption",
+    "investment",
+    "government",
+    "net_exports",
+    "exports",
+    "imports",
+    "motor_vehicles",
+    "food",
+    "housing",
+    "medical",
+    "structures",
+    "equipment",
+    "ipp",
+    "residential",
+    "defense",
+    "compensation",
+    "wages",
+    "benefits",
+    "taxes_less_subsidies",
+    "net_operating_surplus",
+    "depreciation",
+    "gdi",
+    "proprietors_income",
+    "real_gdp",
+    "population"
+   ],
+   "rows": 97
+  },
+  {
+   "path": "data/ch02/ppp_world.csv",
+   "folder": "ch02",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch02/ppp_world.csv",
+   "bytes": 279737,
+   "columns": [
+    "iso3",
+    "country",
+    "year",
+    "gdp_usd_bn",
+    "gdp_ppp_bn",
+    "population_m"
+   ],
+   "rows": 7042
+  },
+  {
+   "path": "data/ch02/recessions.csv",
+   "folder": "ch02",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch02/recessions.csv",
+   "bytes": 274,
+   "columns": [
+    "start",
+    "end"
+   ],
+   "rows": 12
+  },
+  {
+   "path": "data/ch03/README.md",
+   "folder": "ch03",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch03/README.md",
+   "bytes": 5684
+  },
+  {
+   "path": "data/ch03/build_data.py",
+   "folder": "ch03",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch03/build_data.py",
+   "bytes": 8437
+  },
+  {
+   "path": "data/ch03/fig3-1.csv",
+   "folder": "ch03",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch03/fig3-1.csv",
+   "bytes": 779,
+   "columns": [
+    "year",
+    "gdppc_x500_usa",
+    "gdppc_x500_jpn",
+    "gdppc_x500_gbr",
+    "gdppc_x500_arg",
+    "gdppc_x500_chn",
+    "gdppc_x500_gha"
+   ],
+   "rows": 19
+  },
+  {
+   "path": "data/ch03/fig3-2.csv",
+   "folder": "ch03",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch03/fig3-2.csv",
+   "bytes": 1671,
+   "columns": [
+    "year",
+    "gdppc"
+   ],
+   "rows": 156
+  },
+  {
+   "path": "data/ch03/fig3-5.csv",
+   "folder": "ch03",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch03/fig3-5.csv",
+   "bytes": 2571,
+   "columns": [
+    "year",
+    "gdppc",
+    "line_2pct"
+   ],
+   "rows": 156
+  },
+  {
+   "path": "data/ch03/fig3-6.csv",
+   "folder": "ch03",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch03/fig3-6.csv",
+   "bytes": 639,
+   "columns": [
+    "year",
+    "gdppc_usa",
+    "gdppc_gbr",
+    "gdppc_jpn",
+    "gdppc_arg",
+    "gdppc_zaf",
+    "gdppc_chn",
+    "gdppc_ind"
+   ],
+   "rows": 13
+  },
+  {
+   "path": "data/ch03/fig3-7.csv",
+   "folder": "ch03",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch03/fig3-7.csv",
+   "bytes": 4494,
+   "columns": [
+    "iso3",
+    "country",
+    "gdppc_rel_us_2019",
+    "growth_1960_2019_pct",
+    "gdppc_rel_us_2023",
+    "growth_1960_2023_pct"
+   ],
+   "rows": 111
+  },
+  {
+   "path": "data/ch03/fig3-8.csv",
+   "folder": "ch03",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch03/fig3-8.csv",
+   "bytes": 8282,
+   "columns": [
+    "iso3",
+    "country",
+    "pop_millions_1960",
+    "pop_millions_2019",
+    "pop_millions_2023",
+    "gdppc_1960_rel_us_2019",
+    "gdppc_2019_rel_us_2019",
+    "gdppc_1960_rel_us_2023",
+    "gdppc_2023_rel_us_2023",
+    "gdppc_2023_rel_us_2019"
+   ],
+   "rows": 111
+  },
+  {
+   "path": "data/ch03/fig3-9.csv",
+   "folder": "ch03",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch03/fig3-9.csv",
+   "bytes": 3917,
+   "columns": [
+    "year",
+    "population_thousands",
+    "gdppc",
+    "gdp_billions"
+   ],
+   "rows": 156
+  },
+  {
+   "path": "data/ch03/maddison_longrun.csv",
+   "folder": "ch03",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch03/maddison_longrun.csv",
+   "bytes": 79871,
+   "columns": [
+    "iso3",
+    "country",
+    "region",
+    "year",
+    "gdppc_x500"
+   ],
+   "rows": 1846
+  },
+  {
+   "path": "data/ch03/maddison_panel.csv",
+   "folder": "ch03",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch03/maddison_panel.csv",
+   "bytes": 23915,
+   "columns": [
+    "iso3",
+    "country",
+    "year",
+    "gdppc"
+   ],
+   "rows": 965
+  },
+  {
+   "path": "data/ch03/maddison_world.csv",
+   "folder": "ch03",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch03/maddison_world.csv",
+   "bytes": 760940,
+   "columns": [
+    "iso3",
+    "country",
+    "region",
+    "year",
+    "gdppc",
+    "pop_thousands"
+   ],
+   "rows": 15890
+  },
+  {
+   "path": "data/ch03/pwt_income.csv",
+   "folder": "ch03",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch03/pwt_income.csv",
+   "bytes": 519877,
+   "columns": [
+    "iso3",
+    "country",
+    "year",
+    "gdp_pc",
+    "y_rel_us_2019",
+    "pop_millions",
+    "in_sample"
+   ],
+   "rows": 11201
+  },
+  {
+   "path": "data/ch04/README.md",
+   "folder": "ch04",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch04/README.md",
+   "bytes": 5590
+  },
+  {
+   "path": "data/ch04/build_data.py",
+   "folder": "ch04",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch04/build_data.py",
+   "bytes": 9247
+  },
+  {
+   "path": "data/ch04/fig4-3.csv",
+   "folder": "ch04",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch04/fig4-3.csv",
+   "bytes": 24174,
+   "columns": [
+    "date",
+    "sp500_real"
+   ],
+   "rows": 1280
+  },
+  {
+   "path": "data/ch04/fig4-4.csv",
+   "folder": "ch04",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch04/fig4-4.csv",
+   "bytes": 285,
+   "columns": [
+    "iso3",
+    "country",
+    "capital_pc_rel_2023",
+    "pred_gdp_pc_2023"
+   ],
+   "rows": 8
+  },
+  {
+   "path": "data/ch04/fig4-5.csv",
+   "folder": "ch04",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch04/fig4-5.csv",
+   "bytes": 3592,
+   "columns": [
+    "iso3",
+    "country",
+    "gdp_pc_rel_2023",
+    "pred_gdp_pc_2023"
+   ],
+   "rows": 111
+  },
+  {
+   "path": "data/ch04/fig4-6.csv",
+   "folder": "ch04",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch04/fig4-6.csv",
+   "bytes": 153,
+   "columns": [
+    "iso3",
+    "country",
+    "capital_pc_rel_2023",
+    "gdp_pc_rel_2023",
+    "tfp_2023",
+    "gdp_pc_with_us_tfp_2023"
+   ],
+   "rows": 2
+  },
+  {
+   "path": "data/ch04/fig4-7.csv",
+   "folder": "ch04",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch04/fig4-7.csv",
+   "bytes": 3591,
+   "columns": [
+    "iso3",
+    "country",
+    "gdp_pc_rel_2023",
+    "tfp_2023"
+   ],
+   "rows": 111
+  },
+  {
+   "path": "data/ch04/fig4-9.csv",
+   "folder": "ch04",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch04/fig4-9.csv",
+   "bytes": 706,
+   "columns": [
+    "year",
+    "gdp_pc_china",
+    "gdp_pc_russia"
+   ],
+   "rows": 34
+  },
+  {
+   "path": "data/ch04/pwt_production.csv",
+   "folder": "ch04",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch04/pwt_production.csv",
+   "bytes": 707769,
+   "columns": [
+    "iso3",
+    "country",
+    "year",
+    "gdp_pc",
+    "k_pc",
+    "y_rel",
+    "k_rel",
+    "tfp",
+    "in_sample"
+   ],
+   "rows": 11201
+  },
+  {
+   "path": "data/ch04/regions.csv",
+   "folder": "ch04",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch04/regions.csv",
+   "bytes": 10272,
+   "columns": [
+    "iso3",
+    "country",
+    "region",
+    "income_group"
+   ],
+   "rows": 185
+  },
+  {
+   "path": "data/ch04/share_prices.csv",
+   "folder": "ch04",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch04/share_prices.csv",
+   "bytes": 651507,
+   "columns": [
+    "iso3",
+    "country",
+    "date",
+    "real_index"
+   ],
+   "rows": 24166
+  },
+  {
+   "path": "data/ch05/README.md",
+   "folder": "ch05",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch05/README.md",
+   "bytes": 2995
+  },
+  {
+   "path": "data/ch05/build_data.py",
+   "folder": "ch05",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch05/build_data.py",
+   "bytes": 5216
+  },
+  {
+   "path": "data/ch05/fig5-10.csv",
+   "folder": "ch05",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch05/fig5-10.csv",
+   "bytes": 1922,
+   "columns": [
+    "year",
+    "inv_rate_kor",
+    "inv_rate_usa",
+    "inv_rate_phl"
+   ],
+   "rows": 74
+  },
+  {
+   "path": "data/ch05/fig5-3.csv",
+   "folder": "ch05",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch05/fig5-3.csv",
+   "bytes": 3305,
+   "columns": [
+    "iso3",
+    "country",
+    "inv_rate_avg_1990_2023",
+    "ky_2023"
+   ],
+   "rows": 110
+  },
+  {
+   "path": "data/ch05/fig5-8.csv",
+   "folder": "ch05",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch05/fig5-8.csv",
+   "bytes": 679,
+   "columns": [
+    "iso3",
+    "country",
+    "gdp_pc_1960",
+    "growth_1960_2023"
+   ],
+   "rows": 24
+  },
+  {
+   "path": "data/ch05/fig5-9.csv",
+   "folder": "ch05",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch05/fig5-9.csv",
+   "bytes": 3021,
+   "columns": [
+    "iso3",
+    "country",
+    "gdp_pc_1960",
+    "growth_1960_2023"
+   ],
+   "rows": 110
+  },
+  {
+   "path": "data/ch05/oecd_members.csv",
+   "folder": "ch05",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch05/oecd_members.csv",
+   "bytes": 915,
+   "columns": [
+    "iso3",
+    "country",
+    "joined",
+    "in_textbook"
+   ],
+   "rows": 38
+  },
+  {
+   "path": "data/ch05/pwt_panel.csv",
+   "folder": "ch05",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch05/pwt_panel.csv",
+   "bytes": 408779,
+   "columns": [
+    "iso3",
+    "country",
+    "year",
+    "gdp_pc",
+    "inv_rate",
+    "oecd"
+   ],
+   "rows": 11201
+  },
+  {
+   "path": "data/ch05/regions.csv",
+   "folder": "ch05",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch05/regions.csv",
+   "bytes": 10272,
+   "columns": [
+    "iso3",
+    "country",
+    "region",
+    "income_group"
+   ],
+   "rows": 185
+  },
+  {
+   "path": "data/ch06/README.md",
+   "folder": "ch06",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch06/README.md",
+   "bytes": 6940
+  },
+  {
+   "path": "data/ch06/bolivia.csv",
+   "folder": "ch06",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch06/bolivia.csv",
+   "bytes": 1704,
+   "columns": [
+    "series",
+    "date",
+    "value"
+   ],
+   "rows": 74
+  },
+  {
+   "path": "data/ch06/build_data.py",
+   "folder": "ch06",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch06/build_data.py",
+   "bytes": 15611
+  },
+  {
+   "path": "data/ch06/commodity_prices.csv",
+   "folder": "ch06",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch06/commodity_prices.csv",
+   "bytes": 147821,
+   "columns": [
+    "commodity",
+    "group",
+    "year",
+    "real_price_1900_100",
+    "extended_with_world_bank"
+   ],
+   "rows": 4990
+  },
+  {
+   "path": "data/ch06/fig6-5.csv",
+   "folder": "ch06",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch06/fig6-5.csv",
+   "bytes": 7987,
+   "columns": [
+    "year",
+    "commodity_index",
+    "aluminum_real_1900_100",
+    "coal_real_1900_100",
+    "copper_real_1900_100",
+    "lead_real_1900_100",
+    "iron_ore_real_1900_100",
+    "zinc_real_1900_100",
+    "extended_with_world_bank"
+   ],
+   "rows": 126
+  },
+  {
+   "path": "data/ch06/fig6-6.csv",
+   "folder": "ch06",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch06/fig6-6.csv",
+   "bytes": 884,
+   "columns": [
+    "year",
+    "gdp_pc_growth_10yr"
+   ],
+   "rows": 66
+  },
+  {
+   "path": "data/ch06/gdp_pc_countries.csv",
+   "folder": "ch06",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch06/gdp_pc_countries.csv",
+   "bytes": 565988,
+   "columns": [
+    "iso3",
+    "country",
+    "region",
+    "year",
+    "gdp_pc"
+   ],
+   "rows": 11201
+  },
+  {
+   "path": "data/ch06/growth_accounting.csv",
+   "folder": "ch06",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch06/growth_accounting.csv",
+   "bytes": 2643,
+   "columns": [
+    "year",
+    "output_per_hour",
+    "contrib_capital",
+    "contrib_labor_composition",
+    "tfp"
+   ],
+   "rows": 78
+  },
+  {
+   "path": "data/ch06/recessions.csv",
+   "folder": "ch06",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch06/recessions.csv",
+   "bytes": 383,
+   "columns": [
+    "peak",
+    "trough",
+    "peak_year",
+    "trough_year"
+   ],
+   "rows": 9
+  },
+  {
+   "path": "data/ch06/us_gdp_pc.csv",
+   "folder": "ch06",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch06/us_gdp_pc.csv",
+   "bytes": 1263,
+   "columns": [
+    "year",
+    "gdp_pc"
+   ],
+   "rows": 97
+  },
+  {
+   "path": "data/ch07/README.md",
+   "folder": "ch07",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch07/README.md",
+   "bytes": 15307
+  },
+  {
+   "path": "data/ch07/bolivia.csv",
+   "folder": "ch07",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch07/bolivia.csv",
+   "bytes": 16130,
+   "columns": [
+    "series",
+    "date",
+    "value"
+   ],
+   "rows": 609
+  },
+  {
+   "path": "data/ch07/build_data.py",
+   "folder": "ch07",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch07/build_data.py",
+   "bytes": 26799
+  },
+  {
+   "path": "data/ch07/college_premium_countries.csv",
+   "folder": "ch07",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch07/college_premium_countries.csv",
+   "bytes": 14980,
+   "columns": [
+    "iso3",
+    "country",
+    "year",
+    "relative_earnings",
+    "premium_log_points",
+    "bachelor_share"
+   ],
+   "rows": 475
+  },
+  {
+   "path": "data/ch07/emp_pop_by_sex.csv",
+   "folder": "ch07",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch07/emp_pop_by_sex.csv",
+   "bytes": 19839,
+   "columns": [
+    "date",
+    "men",
+    "women"
+   ],
+   "rows": 944
+  },
+  {
+   "path": "data/ch07/emp_pop_countries.csv",
+   "folder": "ch07",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch07/emp_pop_countries.csv",
+   "bytes": 320662,
+   "columns": [
+    "iso3",
+    "country",
+    "region",
+    "year",
+    "emp_pop_ratio"
+   ],
+   "rows": 6531
+  },
+  {
+   "path": "data/ch07/fig7-1.csv",
+   "folder": "ch07",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch07/fig7-1.csv",
+   "bytes": 12621,
+   "columns": [
+    "date",
+    "emp_pop_ratio"
+   ],
+   "rows": 800
+  },
+  {
+   "path": "data/ch07/fig7-10.csv",
+   "folder": "ch07",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch07/fig7-10.csv",
+   "bytes": 16496,
+   "columns": [
+    "date",
+    "manufacturing_emp_millions"
+   ],
+   "rows": 921
+  },
+  {
+   "path": "data/ch07/fig7-11.csv",
+   "folder": "ch07",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch07/fig7-11.csv",
+   "bytes": 1685,
+   "columns": [
+    "year",
+    "top01_share_us",
+    "top01_share_france"
+   ],
+   "rows": 112
+  },
+  {
+   "path": "data/ch07/fig7-12.csv",
+   "folder": "ch07",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch07/fig7-12.csv",
+   "bytes": 12250,
+   "columns": [
+    "year",
+    "start_year",
+    "series",
+    "percentile",
+    "group",
+    "growth_pct"
+   ],
+   "rows": 270
+  },
+  {
+   "path": "data/ch07/fig7-2.csv",
+   "folder": "ch07",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch07/fig7-2.csv",
+   "bytes": 13650,
+   "columns": [
+    "date",
+    "unemployment_rate"
+   ],
+   "rows": 920
+  },
+  {
+   "path": "data/ch07/fig7-7.csv",
+   "folder": "ch07",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch07/fig7-7.csv",
+   "bytes": 1712,
+   "columns": [
+    "year",
+    "unrate_us",
+    "unrate_europe",
+    "unrate_japan"
+   ],
+   "rows": 71
+  },
+  {
+   "path": "data/ch07/fig7-8.csv",
+   "folder": "ch07",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch07/fig7-8.csv",
+   "bytes": 1184,
+   "columns": [
+    "year",
+    "college_premium_log_pct",
+    "college_premium_pct",
+    "college_share_employment_pct"
+   ],
+   "rows": 50
+  },
+  {
+   "path": "data/ch07/hours_per_person.csv",
+   "folder": "ch07",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch07/hours_per_person.csv",
+   "bytes": 13243,
+   "columns": [
+    "country",
+    "year",
+    "hours_pwt11",
+    "hours_pwt10"
+   ],
+   "rows": 515
+  },
+  {
+   "path": "data/ch07/labor_force.csv",
+   "folder": "ch07",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch07/labor_force.csv",
+   "bytes": 44248,
+   "columns": [
+    "date",
+    "population",
+    "labor_force",
+    "employed",
+    "unemployed",
+    "not_in_labor_force"
+   ],
+   "rows": 944
+  },
+  {
+   "path": "data/ch07/manufacturing_countries.csv",
+   "folder": "ch07",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch07/manufacturing_countries.csv",
+   "bytes": 356333,
+   "columns": [
+    "iso3",
+    "country",
+    "region",
+    "year",
+    "manufacturing_millions",
+    "manufacturing_share"
+   ],
+   "rows": 6531
+  },
+  {
+   "path": "data/ch07/percentile_growth_countries.csv",
+   "folder": "ch07",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch07/percentile_growth_countries.csv",
+   "bytes": 841280,
+   "columns": [
+    "iso3",
+    "country",
+    "region",
+    "period",
+    "percentile",
+    "growth_pct"
+   ],
+   "rows": 14222
+  },
+  {
+   "path": "data/ch07/recessions.csv",
+   "folder": "ch07",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch07/recessions.csv",
+   "bytes": 254,
+   "columns": [
+    "peak",
+    "trough"
+   ],
+   "rows": 11
+  },
+  {
+   "path": "data/ch07/top01_share_countries.csv",
+   "folder": "ch07",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch07/top01_share_countries.csv",
+   "bytes": 196337,
+   "columns": [
+    "iso3",
+    "country",
+    "region",
+    "year",
+    "top01_share"
+   ],
+   "rows": 4277
+  },
+  {
+   "path": "data/ch07/unemployment_countries.csv",
+   "folder": "ch07",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch07/unemployment_countries.csv",
+   "bytes": 49681,
+   "columns": [
+    "iso3",
+    "country",
+    "year",
+    "unemployment_rate"
+   ],
+   "rows": 2193
+  },
+  {
+   "path": "data/ch07/unemployment_countries_monthly.csv",
+   "folder": "ch07",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch07/unemployment_countries_monthly.csv",
+   "bytes": 432353,
+   "columns": [
+    "iso3",
+    "country",
+    "date",
+    "unemployment_rate"
+   ],
+   "rows": 15533
+  },
+  {
+   "path": "data/ch08/README.md",
+   "folder": "ch08",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch08/README.md",
+   "bytes": 13249
+  },
+  {
+   "path": "data/ch08/bolivia.csv",
+   "folder": "ch08",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch08/bolivia.csv",
+   "bytes": 7545,
+   "columns": [
+    "series",
+    "date",
+    "value"
+   ],
+   "rows": 326
+  },
+  {
+   "path": "data/ch08/build_data.py",
+   "folder": "ch08",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch08/build_data.py",
+   "bytes": 16423
+  },
+  {
+   "path": "data/ch08/countries.csv",
+   "folder": "ch08",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch08/countries.csv",
+   "bytes": 12618,
+   "columns": [
+    "iso3",
+    "country",
+    "region",
+    "income",
+    "oecd"
+   ],
+   "rows": 217
+  },
+  {
+   "path": "data/ch08/fig8-1.csv",
+   "folder": "ch08",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch08/fig8-1.csv",
+   "bytes": 741,
+   "columns": [
+    "year",
+    "inflation_cpi"
+   ],
+   "rows": 66
+  },
+  {
+   "path": "data/ch08/fig8-2.csv",
+   "folder": "ch08",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch08/fig8-2.csv",
+   "bytes": 1009,
+   "columns": [
+    "year",
+    "share_above_25_pct",
+    "n_countries"
+   ],
+   "rows": 66
+  },
+  {
+   "path": "data/ch08/fig8-3.csv",
+   "folder": "ch08",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch08/fig8-3.csv",
+   "bytes": 502,
+   "columns": [
+    "year",
+    "decade",
+    "end_year",
+    "money_growth",
+    "inflation"
+   ],
+   "rows": 16
+  },
+  {
+   "path": "data/ch08/fig8-4.csv",
+   "folder": "ch08",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch08/fig8-4.csv",
+   "bytes": 9558,
+   "columns": [
+    "iso3",
+    "country",
+    "money_growth_1990_2025",
+    "inflation_1990_2025",
+    "n_money_1990_2025",
+    "n_infl_1990_2025",
+    "n_infl_filled_1990_2025",
+    "money_growth_1990_2021",
+    "inflation_1990_2021",
+    "n_money_1990_2021",
+    "n_infl_1990_2021",
+    "n_infl_filled_1990_2021"
+   ],
+   "rows": 165
+  },
+  {
+   "path": "data/ch08/fig8-5.csv",
+   "folder": "ch08",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch08/fig8-5.csv",
+   "bytes": 1568,
+   "columns": [
+    "year",
+    "nominal_tbill_3m",
+    "inflation_cpi",
+    "real_rate"
+   ],
+   "rows": 66
+  },
+  {
+   "path": "data/ch08/fig8-6.csv",
+   "folder": "ch08",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch08/fig8-6.csv",
+   "bytes": 1240,
+   "columns": [
+    "year",
+    "argentina",
+    "brazil",
+    "russia"
+   ],
+   "rows": 56
+  },
+  {
+   "path": "data/ch08/fig8-7.csv",
+   "folder": "ch08",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch08/fig8-7.csv",
+   "bytes": 1382,
+   "columns": [
+    "year",
+    "mexico",
+    "nigeria",
+    "venezuela"
+   ],
+   "rows": 66
+  },
+  {
+   "path": "data/ch08/inflation_panel.csv",
+   "folder": "ch08",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch08/inflation_panel.csv",
+   "bytes": 313345,
+   "columns": [
+    "iso3",
+    "country",
+    "year",
+    "inflation",
+    "source"
+   ],
+   "rows": 10842
+  },
+  {
+   "path": "data/ch08/interest_rates_panel.csv",
+   "folder": "ch08",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch08/interest_rates_panel.csv",
+   "bytes": 91364,
+   "columns": [
+    "iso3",
+    "country",
+    "year",
+    "short_rate",
+    "inflation",
+    "real_rate",
+    "rate_source"
+   ],
+   "rows": 2054
+  },
+  {
+   "path": "data/ch08/money_prices_panel.csv",
+   "folder": "ch08",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch08/money_prices_panel.csv",
+   "bytes": 95134,
+   "columns": [
+    "iso3",
+    "country",
+    "year",
+    "money",
+    "cpi",
+    "source"
+   ],
+   "rows": 2521
+  },
+  {
+   "path": "data/ch08/money_supply.csv",
+   "folder": "ch08",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch08/money_supply.csv",
+   "bytes": 29712,
+   "columns": [
+    "date",
+    "currency",
+    "monetary_base",
+    "m1",
+    "m2"
+   ],
+   "rows": 812
+  },
+  {
+   "path": "data/ch08/us_cpi.csv",
+   "folder": "ch08",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch08/us_cpi.csv",
+   "bytes": 2686,
+   "columns": [
+    "year",
+    "cpi"
+   ],
+   "rows": 252
+  },
+  {
+   "path": "data/ch08/us_money_annual.csv",
+   "folder": "ch08",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch08/us_money_annual.csv",
+   "bytes": 2076,
+   "columns": [
+    "year",
+    "nominal_gdp",
+    "currency",
+    "m2"
+   ],
+   "rows": 67
+  },
+  {
+   "path": "data/ch08/us_money_prices.csv",
+   "folder": "ch08",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch08/us_money_prices.csv",
+   "bytes": 2795,
+   "columns": [
+    "year",
+    "m2",
+    "cpi"
+   ],
+   "rows": 156
+  },
+  {
+   "path": "data/ch09/README.md",
+   "folder": "ch09",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch09/README.md",
+   "bytes": 11784
+  },
+  {
+   "path": "data/ch09/bolivia.csv",
+   "folder": "ch09",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch09/bolivia.csv",
+   "bytes": 17903,
+   "columns": [
+    "series",
+    "date",
+    "value"
+   ],
+   "rows": 608
+  },
+  {
+   "path": "data/ch09/build_data.py",
+   "folder": "ch09",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch09/build_data.py",
+   "bytes": 14335
+  },
+  {
+   "path": "data/ch09/cpi_monthly.csv",
+   "folder": "ch09",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch09/cpi_monthly.csv",
+   "bytes": 18928,
+   "columns": [
+    "date",
+    "cpi",
+    "inflation_12m"
+   ],
+   "rows": 813
+  },
+  {
+   "path": "data/ch09/employment_quarterly.csv",
+   "folder": "ch09",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch09/employment_quarterly.csv",
+   "bytes": 272611,
+   "columns": [
+    "iso3",
+    "country",
+    "date",
+    "employment",
+    "emp_change_pct"
+   ],
+   "rows": 7317
+  },
+  {
+   "path": "data/ch09/fig9-2.csv",
+   "folder": "ch09",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch09/fig9-2.csv",
+   "bytes": 2046,
+   "columns": [
+    "year",
+    "gdp_actual",
+    "gdp_potential"
+   ],
+   "rows": 97
+  },
+  {
+   "path": "data/ch09/fig9-3.csv",
+   "folder": "ch09",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch09/fig9-3.csv",
+   "bytes": 10064,
+   "columns": [
+    "date",
+    "short_run_output",
+    "short_run_output_book_vintage",
+    "gdp_real",
+    "gdp_potential"
+   ],
+   "rows": 226
+  },
+  {
+   "path": "data/ch09/fig9-4.csv",
+   "folder": "ch09",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch09/fig9-4.csv",
+   "bytes": 11460,
+   "columns": [
+    "date",
+    "emp_change_pct"
+   ],
+   "rows": 561
+  },
+  {
+   "path": "data/ch09/fig9-5.csv",
+   "folder": "ch09",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch09/fig9-5.csv",
+   "bytes": 741,
+   "columns": [
+    "year",
+    "inflation_cpi"
+   ],
+   "rows": 66
+  },
+  {
+   "path": "data/ch09/fig9-7.csv",
+   "folder": "ch09",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch09/fig9-7.csv",
+   "bytes": 2017,
+   "columns": [
+    "year",
+    "short_run_output",
+    "inflation_cpi",
+    "d_inflation",
+    "d_inflation_fitted"
+   ],
+   "rows": 65
+  },
+  {
+   "path": "data/ch09/fig9-8.csv",
+   "folder": "ch09",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch09/fig9-8.csv",
+   "bytes": 2444,
+   "columns": [
+    "year",
+    "short_run_output",
+    "unrate",
+    "nrou_short_term",
+    "cyclical_unemployment",
+    "cyclical_unemployment_fitted"
+   ],
+   "rows": 66
+  },
+  {
+   "path": "data/ch09/payroll_employment.csv",
+   "folder": "ch09",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch09/payroll_employment.csv",
+   "bytes": 10534,
+   "columns": [
+    "date",
+    "payroll_millions"
+   ],
+   "rows": 562
+  },
+  {
+   "path": "data/ch09/recessions.csv",
+   "folder": "ch09",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch09/recessions.csv",
+   "bytes": 210,
+   "columns": [
+    "peak",
+    "trough"
+   ],
+   "rows": 9
+  },
+  {
+   "path": "data/ch09/short_run_panel.csv",
+   "folder": "ch09",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch09/short_run_panel.csv",
+   "bytes": 157002,
+   "columns": [
+    "iso3",
+    "country",
+    "year",
+    "gdp_real",
+    "gdp_potential",
+    "output_gap",
+    "unemployment",
+    "inflation",
+    "inflation_source",
+    "unemployment_trend"
+   ],
+   "rows": 3121
+  },
+  {
+   "path": "data/ch09/unemployment_monthly.csv",
+   "folder": "ch09",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch09/unemployment_monthly.csv",
+   "bytes": 14199,
+   "columns": [
+    "date",
+    "unrate"
+   ],
+   "rows": 945
+  },
+  {
+   "path": "data/ch10/README.md",
+   "folder": "ch10",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch10/README.md",
+   "bytes": 16440
+  },
+  {
+   "path": "data/ch10/bolivia.csv",
+   "folder": "ch10",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch10/bolivia.csv",
+   "bytes": 25411,
+   "columns": [
+    "series",
+    "date",
+    "value"
+   ],
+   "rows": 800
+  },
+  {
+   "path": "data/ch10/build_data.py",
+   "folder": "ch10",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch10/build_data.py",
+   "bytes": 29495
+  },
+  {
+   "path": "data/ch10/countries.csv",
+   "folder": "ch10",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch10/countries.csv",
+   "bytes": 1482,
+   "columns": [
+    "iso3",
+    "country",
+    "region"
+   ],
+   "rows": 63
+  },
+  {
+   "path": "data/ch10/employment_panel.csv",
+   "folder": "ch10",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch10/employment_panel.csv",
+   "bytes": 135085,
+   "columns": [
+    "iso3",
+    "country",
+    "date",
+    "employment"
+   ],
+   "rows": 4377
+  },
+  {
+   "path": "data/ch10/fig10-1.csv",
+   "folder": "ch10",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch10/fig10-1.csv",
+   "bytes": 16712,
+   "columns": [
+    "date",
+    "real_home_price_index"
+   ],
+   "rows": 883
+  },
+  {
+   "path": "data/ch10/fig10-10.csv",
+   "folder": "ch10",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch10/fig10-10.csv",
+   "bytes": 4094,
+   "columns": [
+    "date",
+    "inflation_us",
+    "inflation_uk",
+    "inflation_euro_area"
+   ],
+   "rows": 141
+  },
+  {
+   "path": "data/ch10/fig10-11.csv",
+   "folder": "ch10",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch10/fig10-11.csv",
+   "bytes": 4092,
+   "columns": [
+    "date",
+    "core_inflation_us",
+    "core_inflation_uk",
+    "core_inflation_euro_area"
+   ],
+   "rows": 141
+  },
+  {
+   "path": "data/ch10/fig10-2.csv",
+   "folder": "ch10",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch10/fig10-2.csv",
+   "bytes": 5099,
+   "columns": [
+    "date",
+    "fed_funds"
+   ],
+   "rows": 321
+  },
+  {
+   "path": "data/ch10/fig10-3.csv",
+   "folder": "ch10",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch10/fig10-3.csv",
+   "bytes": 8476,
+   "columns": [
+    "date",
+    "ted_spread",
+    "cp_tbill_spread"
+   ],
+   "rows": 321
+  },
+  {
+   "path": "data/ch10/fig10-4.csv",
+   "folder": "ch10",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch10/fig10-4.csv",
+   "bytes": 8338,
+   "columns": [
+    "date",
+    "sp500_real"
+   ],
+   "rows": 441
+  },
+  {
+   "path": "data/ch10/fig10-5.csv",
+   "folder": "ch10",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch10/fig10-5.csv",
+   "bytes": 2013,
+   "columns": [
+    "iso3",
+    "country",
+    "deaths_pm_2023_03_22",
+    "gdp_loss_2022q3",
+    "deaths_pm_2026_08_30",
+    "gdp_loss_2026q2"
+   ],
+   "rows": 48
+  },
+  {
+   "path": "data/ch10/fig10-6.csv",
+   "folder": "ch10",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch10/fig10-6.csv",
+   "bytes": 1605,
+   "columns": [
+    "date",
+    "gdp_index_usa",
+    "gdp_index_kor",
+    "gdp_index_swe",
+    "gdp_index_deu",
+    "gdp_index_gbr",
+    "gdp_index_esp"
+   ],
+   "rows": 27
+  },
+  {
+   "path": "data/ch10/fig10-7.csv",
+   "folder": "ch10",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch10/fig10-7.csv",
+   "bytes": 6070,
+   "columns": [
+    "date",
+    "nonfarm_emp"
+   ],
+   "rows": 321
+  },
+  {
+   "path": "data/ch10/fig10-8.csv",
+   "folder": "ch10",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch10/fig10-8.csv",
+   "bytes": 3008,
+   "columns": [
+    "date",
+    "short_run_output",
+    "short_run_output_vintage2023"
+   ],
+   "rows": 106
+  },
+  {
+   "path": "data/ch10/fig10-9.csv",
+   "folder": "ch10",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch10/fig10-9.csv",
+   "bytes": 4743,
+   "columns": [
+    "date",
+    "unemp_rate"
+   ],
+   "rows": 320
+  },
+  {
+   "path": "data/ch10/gdp_quarterly_panel.csv",
+   "folder": "ch10",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch10/gdp_quarterly_panel.csv",
+   "bytes": 40984,
+   "columns": [
+    "iso3",
+    "country",
+    "date",
+    "gdp_index"
+   ],
+   "rows": 1304
+  },
+  {
+   "path": "data/ch10/house_prices_panel.csv",
+   "folder": "ch10",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch10/house_prices_panel.csv",
+   "bytes": 266179,
+   "columns": [
+    "iso3",
+    "country",
+    "date",
+    "real_house_price"
+   ],
+   "rows": 8841
+  },
+  {
+   "path": "data/ch10/inflation_panel.csv",
+   "folder": "ch10",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch10/inflation_panel.csv",
+   "bytes": 436785,
+   "columns": [
+    "iso3",
+    "country",
+    "date",
+    "inflation",
+    "core_inflation",
+    "source"
+   ],
+   "rows": 8409
+  },
+  {
+   "path": "data/ch10/interbank_spreads_panel.csv",
+   "folder": "ch10",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch10/interbank_spreads_panel.csv",
+   "bytes": 374626,
+   "columns": [
+    "iso3",
+    "country",
+    "date",
+    "interbank_3m",
+    "overnight",
+    "spread"
+   ],
+   "rows": 9326
+  },
+  {
+   "path": "data/ch10/output_gap_panel.csv",
+   "folder": "ch10",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch10/output_gap_panel.csv",
+   "bytes": 41165,
+   "columns": [
+    "iso3",
+    "country",
+    "year",
+    "output_gap",
+    "projection"
+   ],
+   "rows": 1419
+  },
+  {
+   "path": "data/ch10/policy_rates_panel.csv",
+   "folder": "ch10",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch10/policy_rates_panel.csv",
+   "bytes": 354803,
+   "columns": [
+    "iso3",
+    "country",
+    "date",
+    "policy_rate"
+   ],
+   "rows": 12413
+  },
+  {
+   "path": "data/ch10/recessions.csv",
+   "folder": "ch10",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch10/recessions.csv",
+   "bytes": 524,
+   "columns": [
+    "peak",
+    "trough",
+    "peak_quarter",
+    "trough_quarter"
+   ],
+   "rows": 11
+  },
+  {
+   "path": "data/ch10/share_prices_panel.csv",
+   "folder": "ch10",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch10/share_prices_panel.csv",
+   "bytes": 529084,
+   "columns": [
+    "iso3",
+    "country",
+    "date",
+    "real_share_price"
+   ],
+   "rows": 18336
+  },
+  {
+   "path": "data/ch10/unemployment_panel.csv",
+   "folder": "ch10",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch10/unemployment_panel.csv",
+   "bytes": 341510,
+   "columns": [
+    "iso3",
+    "country",
+    "date",
+    "unemployment_rate"
+   ],
+   "rows": 12347
+  },
+  {
+   "path": "data/ch10/us_quarterly.csv",
+   "folder": "ch10",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch10/us_quarterly.csv",
+   "bytes": 22507,
+   "columns": [
+    "date",
+    "gdp",
+    "consumption",
+    "investment",
+    "government",
+    "exports",
+    "imports",
+    "employment",
+    "unemployment"
+   ],
+   "rows": 294
+  },
+  {
+   "path": "data/ch11/README.md",
+   "folder": "ch11",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch11/README.md",
+   "bytes": 4402
+  },
+  {
+   "path": "data/ch11/bolivia.csv",
+   "folder": "ch11",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch11/bolivia.csv",
+   "bytes": 3328,
+   "columns": [
+    "series",
+    "date",
+    "value"
+   ],
+   "rows": 104
+  },
+  {
+   "path": "data/ch11/build_data.py",
+   "folder": "ch11",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch11/build_data.py",
+   "bytes": 4390
+  },
+  {
+   "path": "data/ch11/fig11-6.csv",
+   "folder": "ch11",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch11/fig11-6.csv",
+   "bytes": 3939,
+   "columns": [
+    "date",
+    "unemployment_rate",
+    "cbo_no_stimulus",
+    "cbo_low",
+    "cbo_high"
+   ],
+   "rows": 213
+  },
+  {
+   "path": "data/ch11/spending_quarterly.csv",
+   "folder": "ch11",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch11/spending_quarterly.csv",
+   "bytes": 12110,
+   "columns": [
+    "date",
+    "gdp",
+    "consumption",
+    "investment"
+   ],
+   "rows": 318
+  },
+  {
+   "path": "data/ch12/README.md",
+   "folder": "ch12",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch12/README.md",
+   "bytes": 12290
+  },
+  {
+   "path": "data/ch12/bolivia.csv",
+   "folder": "ch12",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch12/bolivia.csv",
+   "bytes": 13039,
+   "columns": [
+    "series",
+    "date",
+    "value"
+   ],
+   "rows": 440
+  },
+  {
+   "path": "data/ch12/build_data.py",
+   "folder": "ch12",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch12/build_data.py",
+   "bytes": 21722
+  },
+  {
+   "path": "data/ch12/countries.csv",
+   "folder": "ch12",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch12/countries.csv",
+   "bytes": 8477,
+   "columns": [
+    "iso3",
+    "country",
+    "region",
+    "oecd"
+   ],
+   "rows": 218
+  },
+  {
+   "path": "data/ch12/cpi_monthly.csv",
+   "folder": "ch12",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch12/cpi_monthly.csv",
+   "bytes": 171326,
+   "columns": [
+    "iso3",
+    "country",
+    "date",
+    "inflation_all",
+    "inflation_core"
+   ],
+   "rows": 5120
+  },
+  {
+   "path": "data/ch12/fig12-14.csv",
+   "folder": "ch12",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch12/fig12-14.csv",
+   "bytes": 884,
+   "columns": [
+    "date",
+    "real_gdp"
+   ],
+   "rows": 46
+  },
+  {
+   "path": "data/ch12/fig12-15.csv",
+   "folder": "ch12",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch12/fig12-15.csv",
+   "bytes": 2195,
+   "columns": [
+    "date",
+    "inflation_all",
+    "inflation_core"
+   ],
+   "rows": 81
+  },
+  {
+   "path": "data/ch12/fig12-16.csv",
+   "folder": "ch12",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch12/fig12-16.csv",
+   "bytes": 380,
+   "columns": [
+    "date",
+    "outlays_gdp_pct"
+   ],
+   "rows": 19
+  },
+  {
+   "path": "data/ch12/fig12-17.csv",
+   "folder": "ch12",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch12/fig12-17.csv",
+   "bytes": 3155,
+   "columns": [
+    "date",
+    "real_disp_income",
+    "real_consumption"
+   ],
+   "rows": 116
+  },
+  {
+   "path": "data/ch12/fig12-2.csv",
+   "folder": "ch12",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch12/fig12-2.csv",
+   "bytes": 12762,
+   "columns": [
+    "date",
+    "fedfunds"
+   ],
+   "rows": 801
+  },
+  {
+   "path": "data/ch12/fig12-6.csv",
+   "folder": "ch12",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch12/fig12-6.csv",
+   "bytes": 305,
+   "columns": [
+    "date",
+    "yield_1m",
+    "yield_3m",
+    "yield_6m",
+    "yield_12m",
+    "yield_24m",
+    "yield_36m",
+    "yield_60m",
+    "yield_84m",
+    "yield_120m",
+    "yield_240m",
+    "yield_360m"
+   ],
+   "rows": 3
+  },
+  {
+   "path": "data/ch12/fig12-9.csv",
+   "folder": "ch12",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch12/fig12-9.csv",
+   "bytes": 870,
+   "columns": [
+    "year",
+    "inflation_cpi"
+   ],
+   "rows": 66
+  },
+  {
+   "path": "data/ch12/gdp_quarterly.csv",
+   "folder": "ch12",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch12/gdp_quarterly.csv",
+   "bytes": 71289,
+   "columns": [
+    "iso3",
+    "country",
+    "date",
+    "gdp_index"
+   ],
+   "rows": 2275
+  },
+  {
+   "path": "data/ch12/government_spending.csv",
+   "folder": "ch12",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch12/government_spending.csv",
+   "bytes": 119052,
+   "columns": [
+    "iso3",
+    "country",
+    "year",
+    "spending_gdp"
+   ],
+   "rows": 4919
+  },
+  {
+   "path": "data/ch12/household_quarterly.csv",
+   "folder": "ch12",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch12/household_quarterly.csv",
+   "bytes": 48903,
+   "columns": [
+    "iso3",
+    "country",
+    "date",
+    "income_pc",
+    "consumption_pc"
+   ],
+   "rows": 1406
+  },
+  {
+   "path": "data/ch12/inflation_annual.csv",
+   "folder": "ch12",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch12/inflation_annual.csv",
+   "bytes": 224070,
+   "columns": [
+    "iso3",
+    "country",
+    "year",
+    "inflation"
+   ],
+   "rows": 9218
+  },
+  {
+   "path": "data/ch12/interest_rates_monthly.csv",
+   "folder": "ch12",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch12/interest_rates_monthly.csv",
+   "bytes": 505936,
+   "columns": [
+    "iso3",
+    "country",
+    "date",
+    "rate_3m",
+    "rate_10y"
+   ],
+   "rows": 14780
+  },
+  {
+   "path": "data/ch12/policy_rates_monthly.csv",
+   "folder": "ch12",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch12/policy_rates_monthly.csv",
+   "bytes": 641860,
+   "columns": [
+    "iso3",
+    "country",
+    "date",
+    "policy_rate"
+   ],
+   "rows": 22568
+  },
+  {
+   "path": "data/ch12/recessions.csv",
+   "folder": "ch12",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch12/recessions.csv",
+   "bytes": 254,
+   "columns": [
+    "peak",
+    "trough"
+   ],
+   "rows": 11
+  },
+  {
+   "path": "data/ch12/yield_curves_monthly.csv",
+   "folder": "ch12",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch12/yield_curves_monthly.csv",
+   "bytes": 9074,
+   "columns": [
+    "date",
+    "maturity",
+    "months",
+    "yield"
+   ],
+   "rows": 374
+  },
+  {
+   "path": "data/ch13/README.md",
+   "folder": "ch13",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch13/README.md",
+   "bytes": 9541
+  },
+  {
+   "path": "data/ch13/bolivia.csv",
+   "folder": "ch13",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch13/bolivia.csv",
+   "bytes": 15475,
+   "columns": [
+    "series",
+    "date",
+    "value"
+   ],
+   "rows": 533
+  },
+  {
+   "path": "data/ch13/build_data.py",
+   "folder": "ch13",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch13/build_data.py",
+   "bytes": 19396
+  },
+  {
+   "path": "data/ch13/countries.csv",
+   "folder": "ch13",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch13/countries.csv",
+   "bytes": 8477,
+   "columns": [
+    "iso3",
+    "country",
+    "region",
+    "oecd"
+   ],
+   "rows": 218
+  },
+  {
+   "path": "data/ch13/fig13-16.csv",
+   "folder": "ch13",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch13/fig13-16.csv",
+   "bytes": 6962,
+   "columns": [
+    "date",
+    "fed_funds",
+    "policy_rule"
+   ],
+   "rows": 267
+  },
+  {
+   "path": "data/ch13/fig13-17.csv",
+   "folder": "ch13",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch13/fig13-17.csv",
+   "bytes": 1459,
+   "columns": [
+    "year",
+    "output_gap",
+    "inflation"
+   ],
+   "rows": 66
+  },
+  {
+   "path": "data/ch13/fig13-18.csv",
+   "folder": "ch13",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch13/fig13-18.csv",
+   "bytes": 880,
+   "columns": [
+    "date",
+    "employment_actual",
+    "spf_2007q4",
+    "spf_2008q1",
+    "spf_2008q2",
+    "spf_2008q3",
+    "spf_2008q4",
+    "spf_2009q1",
+    "spf_2009q2",
+    "spf_2009q3",
+    "spf_2009q4"
+   ],
+   "rows": 14
+  },
+  {
+   "path": "data/ch13/fig13-19.csv",
+   "folder": "ch13",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch13/fig13-19.csv",
+   "bytes": 2165,
+   "columns": [
+    "year",
+    "inflation_us",
+    "inflation_uk",
+    "inflation_euro_area",
+    "inflation_japan"
+   ],
+   "rows": 66
+  },
+  {
+   "path": "data/ch13/fig13-21.csv",
+   "folder": "ch13",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch13/fig13-21.csv",
+   "bytes": 670,
+   "columns": [
+    "year",
+    "end_year",
+    "period",
+    "n_years",
+    "avg_inflation",
+    "sd_inflation"
+   ],
+   "rows": 15
+  },
+  {
+   "path": "data/ch13/inflation_annual.csv",
+   "folder": "ch13",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch13/inflation_annual.csv",
+   "bytes": 223915,
+   "columns": [
+    "iso3",
+    "country",
+    "year",
+    "inflation"
+   ],
+   "rows": 9218
+  },
+  {
+   "path": "data/ch13/inflation_long_annual.csv",
+   "folder": "ch13",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch13/inflation_long_annual.csv",
+   "bytes": 69478,
+   "columns": [
+    "iso3",
+    "country",
+    "year",
+    "inflation"
+   ],
+   "rows": 2872
+  },
+  {
+   "path": "data/ch13/loops_vintages.csv",
+   "folder": "ch13",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch13/loops_vintages.csv",
+   "bytes": 1800,
+   "columns": [
+    "year",
+    "inflation",
+    "output_gap",
+    "output_gap_2023"
+   ],
+   "rows": 66
+  },
+  {
+   "path": "data/ch13/output_gaps_oecd.csv",
+   "folder": "ch13",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch13/output_gaps_oecd.csv",
+   "bytes": 34614,
+   "columns": [
+    "iso3",
+    "country",
+    "year",
+    "output_gap"
+   ],
+   "rows": 1444
+  },
+  {
+   "path": "data/ch13/taylor_rule.csv",
+   "folder": "ch13",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch13/taylor_rule.csv",
+   "bytes": 6502,
+   "columns": [
+    "date",
+    "fed_funds",
+    "core_inflation"
+   ],
+   "rows": 267
+  },
+  {
+   "path": "data/ch13/taylor_rule_countries.csv",
+   "folder": "ch13",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch13/taylor_rule_countries.csv",
+   "bytes": 230452,
+   "columns": [
+    "iso3",
+    "country",
+    "date",
+    "policy_rate",
+    "core_inflation"
+   ],
+   "rows": 6901
+  },
+  {
+   "path": "data/ch14/README.md",
+   "folder": "ch14",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch14/README.md",
+   "bytes": 13760
+  },
+  {
+   "path": "data/ch14/bolivia.csv",
+   "folder": "ch14",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch14/bolivia.csv",
+   "bytes": 51633,
+   "columns": [
+    "series",
+    "date",
+    "value"
+   ],
+   "rows": 1491
+  },
+  {
+   "path": "data/ch14/build_data.py",
+   "folder": "ch14",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch14/build_data.py",
+   "bytes": 24488
+  },
+  {
+   "path": "data/ch14/cb_assets_world.csv",
+   "folder": "ch14",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch14/cb_assets_world.csv",
+   "bytes": 109121,
+   "columns": [
+    "iso3",
+    "country",
+    "date",
+    "assets_gdp"
+   ],
+   "rows": 3604
+  },
+  {
+   "path": "data/ch14/fed_balance_sheet.csv",
+   "folder": "ch14",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch14/fed_balance_sheet.csv",
+   "bytes": 11612,
+   "columns": [
+    "month",
+    "total",
+    "treasuries",
+    "mbs",
+    "currency",
+    "reserves"
+   ],
+   "rows": 285
+  },
+  {
+   "path": "data/ch14/fig14-1.csv",
+   "folder": "ch14",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch14/fig14-1.csv",
+   "bytes": 9479,
+   "columns": [
+    "date",
+    "baa_yield",
+    "treasury_10y",
+    "spread"
+   ],
+   "rows": 369
+  },
+  {
+   "path": "data/ch14/fig14-10.csv",
+   "folder": "ch14",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch14/fig14-10.csv",
+   "bytes": 11849,
+   "columns": [
+    "date",
+    "fed_funds",
+    "expected_2008_06",
+    "expected_2009_06",
+    "expected_2010_06",
+    "expected_2011_06",
+    "expected_2012_06",
+    "expected_2013_06",
+    "expected_2014_06",
+    "expected_2015_06",
+    "expected_2016_06",
+    "expected_2017_06",
+    "expected_2018_06",
+    "expected_2019_06",
+    "expected_2020_06",
+    "expected_2021_06",
+    "expected_2022_06",
+    "expected_2023_06",
+    "expected_2024_06",
+    "expected_2025_06",
+    "expected_2026_06"
+   ],
+   "rows": 329
+  },
+  {
+   "path": "data/ch14/fig14-11.csv",
+   "folder": "ch14",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch14/fig14-11.csv",
+   "bytes": 804,
+   "columns": [
+    "year",
+    "tfp_private_business",
+    "tfp_manufacturing"
+   ],
+   "rows": 39
+  },
+  {
+   "path": "data/ch14/fig14-4.csv",
+   "folder": "ch14",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch14/fig14-4.csv",
+   "bytes": 6338,
+   "columns": [
+    "date",
+    "fed_funds",
+    "taylor_rbar2",
+    "taylor_rbar1",
+    "short_run_output",
+    "core_pce_inflation",
+    "short_run_output_vintage2023"
+   ],
+   "rows": 106
+  },
+  {
+   "path": "data/ch14/fig14-5.csv",
+   "folder": "ch14",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch14/fig14-5.csv",
+   "bytes": 3502,
+   "columns": [
+    "date",
+    "gdp_actual",
+    "gdp_potential_latest",
+    "gdp_potential_2007"
+   ],
+   "rows": 106
+  },
+  {
+   "path": "data/ch14/fig14-6.csv",
+   "folder": "ch14",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch14/fig14-6.csv",
+   "bytes": 15445,
+   "columns": [
+    "date",
+    "currency",
+    "m1",
+    "m2"
+   ],
+   "rows": 440
+  },
+  {
+   "path": "data/ch14/fig14-7.csv",
+   "folder": "ch14",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch14/fig14-7.csv",
+   "bytes": 46860,
+   "columns": [
+    "date",
+    "cape",
+    "cape_average"
+   ],
+   "rows": 1750
+  },
+  {
+   "path": "data/ch14/fig14-8.csv",
+   "folder": "ch14",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch14/fig14-8.csv",
+   "bytes": 16715,
+   "columns": [
+    "date",
+    "real_home_price_1953_100"
+   ],
+   "rows": 883
+  },
+  {
+   "path": "data/ch14/fig14-9.csv",
+   "folder": "ch14",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch14/fig14-9.csv",
+   "bytes": 55196,
+   "columns": [
+    "date",
+    "long_term_treasuries",
+    "mbs_agency_debt",
+    "short_term_treasuries",
+    "credit_market_facilities",
+    "lending_and_other",
+    "total_assets"
+   ],
+   "rows": 1033
+  },
+  {
+   "path": "data/ch14/house_prices_world.csv",
+   "folder": "ch14",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch14/house_prices_world.csv",
+   "bytes": 445879,
+   "columns": [
+    "iso3",
+    "country",
+    "region",
+    "date",
+    "real_price"
+   ],
+   "rows": 8635
+  },
+  {
+   "path": "data/ch14/money_world.csv",
+   "folder": "ch14",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch14/money_world.csv",
+   "bytes": 245438,
+   "columns": [
+    "iso3",
+    "country",
+    "region",
+    "year",
+    "broad_money_growth"
+   ],
+   "rows": 5350
+  },
+  {
+   "path": "data/ch14/potential_world.csv",
+   "folder": "ch14",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch14/potential_world.csv",
+   "bytes": 45139,
+   "columns": [
+    "iso3",
+    "country",
+    "year",
+    "gdp",
+    "potential_gdp"
+   ],
+   "rows": 1399
+  },
+  {
+   "path": "data/ch14/recessions.csv",
+   "folder": "ch14",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch14/recessions.csv",
+   "bytes": 254,
+   "columns": [
+    "peak",
+    "trough"
+   ],
+   "rows": 11
+  },
+  {
+   "path": "data/ch14/sovereign_spreads.csv",
+   "folder": "ch14",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch14/sovereign_spreads.csv",
+   "bytes": 142039,
+   "columns": [
+    "iso3",
+    "country",
+    "date",
+    "yield_10y",
+    "spread_germany"
+   ],
+   "rows": 4080
+  },
+  {
+   "path": "data/ch14/taylor_world.csv",
+   "folder": "ch14",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch14/taylor_world.csv",
+   "bytes": 16499,
+   "columns": [
+    "iso3",
+    "country",
+    "year",
+    "policy_rate",
+    "core_inflation",
+    "headline_inflation",
+    "output_gap"
+   ],
+   "rows": 392
+  },
+  {
+   "path": "data/ch14/tfp_world.csv",
+   "folder": "ch14",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch14/tfp_world.csv",
+   "bytes": 325839,
+   "columns": [
+    "iso3",
+    "country",
+    "region",
+    "year",
+    "tfp"
+   ],
+   "rows": 6988
+  },
+  {
+   "path": "data/ch15/README.md",
+   "folder": "ch15",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch15/README.md",
+   "bytes": 7079
+  },
+  {
+   "path": "data/ch15/bolivia.csv",
+   "folder": "ch15",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch15/bolivia.csv",
+   "bytes": 3086,
+   "columns": [
+    "series",
+    "date",
+    "value"
+   ],
+   "rows": 138
+  },
+  {
+   "path": "data/ch15/build_data.py",
+   "folder": "ch15",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch15/build_data.py",
+   "bytes": 11907
+  },
+  {
+   "path": "data/ch15/fig15-1.csv",
+   "folder": "ch15",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch15/fig15-1.csv",
+   "bytes": 1044,
+   "columns": [
+    "year",
+    "tfp_growth"
+   ],
+   "rows": 76
+  },
+  {
+   "path": "data/ch15/pwt_growth.csv",
+   "folder": "ch15",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch15/pwt_growth.csv",
+   "bytes": 358870,
+   "columns": [
+    "iso3",
+    "country",
+    "region",
+    "year",
+    "tfp_growth",
+    "gdp_growth"
+   ],
+   "rows": 6868
+  },
+  {
+   "path": "data/ch15/recessions.csv",
+   "folder": "ch15",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch15/recessions.csv",
+   "bytes": 254,
+   "columns": [
+    "peak",
+    "trough"
+   ],
+   "rows": 11
+  },
+  {
+   "path": "data/ch15/tfp_annual.csv",
+   "folder": "ch15",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch15/tfp_annual.csv",
+   "bytes": 2605,
+   "columns": [
+    "year",
+    "gdp_growth",
+    "tfp_solow",
+    "utilization",
+    "tfp_util"
+   ],
+   "rows": 76
+  },
+  {
+   "path": "data/ch15/tfp_inputs.csv",
+   "folder": "ch15",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch15/tfp_inputs.csv",
+   "bytes": 4778,
+   "columns": [
+    "year",
+    "gdp_growth",
+    "hours_growth",
+    "capital_growth",
+    "labor_quality",
+    "capital_share",
+    "tfp_solow",
+    "utilization",
+    "tfp_util"
+   ],
+   "rows": 76
+  },
+  {
+   "path": "data/ch16/README.md",
+   "folder": "ch16",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch16/README.md",
+   "bytes": 7289
+  },
+  {
+   "path": "data/ch16/bolivia.csv",
+   "folder": "ch16",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch16/bolivia.csv",
+   "bytes": 3580,
+   "columns": [
+    "series",
+    "date",
+    "value"
+   ],
+   "rows": 115
+  },
+  {
+   "path": "data/ch16/build_data.py",
+   "folder": "ch16",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch16/build_data.py",
+   "bytes": 12947
+  },
+  {
+   "path": "data/ch16/debt_levels.csv",
+   "folder": "ch16",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch16/debt_levels.csv",
+   "bytes": 10909,
+   "columns": [
+    "date",
+    "debt_millions",
+    "gdp_billions",
+    "debt_billions_2023",
+    "gdp_billions_2023"
+   ],
+   "rows": 226
+  },
+  {
+   "path": "data/ch16/fig16-3.csv",
+   "folder": "ch16",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch16/fig16-3.csv",
+   "bytes": 4059,
+   "columns": [
+    "date",
+    "debt_gdp_pct"
+   ],
+   "rows": 226
+  },
+  {
+   "path": "data/ch16/fig16-4.csv",
+   "folder": "ch16",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch16/fig16-4.csv",
+   "bytes": 3993,
+   "columns": [
+    "date",
+    "saving_rate"
+   ],
+   "rows": 226
+  },
+  {
+   "path": "data/ch16/fig16-5.csv",
+   "folder": "ch16",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch16/fig16-5.csv",
+   "bytes": 4300,
+   "columns": [
+    "date",
+    "networth_dpi_ratio"
+   ],
+   "rows": 226
+  },
+  {
+   "path": "data/ch16/household_debt.csv",
+   "folder": "ch16",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch16/household_debt.csv",
+   "bytes": 258230,
+   "columns": [
+    "iso3",
+    "country",
+    "date",
+    "debt_gdp",
+    "region"
+   ],
+   "rows": 6511
+  },
+  {
+   "path": "data/ch16/household_wealth.csv",
+   "folder": "ch16",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch16/household_wealth.csv",
+   "bytes": 23659,
+   "columns": [
+    "iso3",
+    "country",
+    "year",
+    "net_worth_ratio",
+    "region"
+   ],
+   "rows": 741
+  },
+  {
+   "path": "data/ch16/saving_rate_monthly.csv",
+   "folder": "ch16",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch16/saving_rate_monthly.csv",
+   "bytes": 10402,
+   "columns": [
+    "date",
+    "saving_rate"
+   ],
+   "rows": 680
+  },
+  {
+   "path": "data/ch16/saving_rates.csv",
+   "folder": "ch16",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch16/saving_rates.csv",
+   "bytes": 36125,
+   "columns": [
+    "iso3",
+    "country",
+    "year",
+    "saving_rate",
+    "region"
+   ],
+   "rows": 1103
+  },
+  {
+   "path": "data/ch17/README.md",
+   "folder": "ch17",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch17/README.md",
+   "bytes": 6784
+  },
+  {
+   "path": "data/ch17/bolivia.csv",
+   "folder": "ch17",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch17/bolivia.csv",
+   "bytes": 3569,
+   "columns": [
+    "series",
+    "date",
+    "value"
+   ],
+   "rows": 150
+  },
+  {
+   "path": "data/ch17/build_data.py",
+   "folder": "ch17",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch17/build_data.py",
+   "bytes": 14536
+  },
+  {
+   "path": "data/ch17/corporate_tax.csv",
+   "folder": "ch17",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch17/corporate_tax.csv",
+   "bytes": 21147,
+   "columns": [
+    "country",
+    "iso3",
+    "year",
+    "cit_rate"
+   ],
+   "rows": 890
+  },
+  {
+   "path": "data/ch17/fig17-3.csv",
+   "folder": "ch17",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch17/fig17-3.csv",
+   "bytes": 46860,
+   "columns": [
+    "date",
+    "cape",
+    "cape_average"
+   ],
+   "rows": 1750
+  },
+  {
+   "path": "data/ch17/fig17-4.csv",
+   "folder": "ch17",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch17/fig17-4.csv",
+   "bytes": 1823,
+   "columns": [
+    "year",
+    "total",
+    "nonres_fixed",
+    "residential",
+    "inventories"
+   ],
+   "rows": 51
+  },
+  {
+   "path": "data/ch17/investment_components.csv",
+   "folder": "ch17",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch17/investment_components.csv",
+   "bytes": 59035,
+   "columns": [
+    "iso3",
+    "country",
+    "year",
+    "total",
+    "nonres_fixed",
+    "residential",
+    "inventories",
+    "region"
+   ],
+   "rows": 1202
+  },
+  {
+   "path": "data/ch17/investment_quarterly.csv",
+   "folder": "ch17",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch17/investment_quarterly.csv",
+   "bytes": 6383,
+   "columns": [
+    "date",
+    "total",
+    "residential"
+   ],
+   "rows": 318
+  },
+  {
+   "path": "data/ch17/recessions.csv",
+   "folder": "ch17",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch17/recessions.csv",
+   "bytes": 276,
+   "columns": [
+    "peak",
+    "trough"
+   ],
+   "rows": 12
+  },
+  {
+   "path": "data/ch17/table17-1-book.csv",
+   "folder": "ch17",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch17/table17-1-book.csv",
+   "bytes": 668,
+   "columns": [
+    "country",
+    "book_rate",
+    "book_user_cost"
+   ],
+   "rows": 33
+  },
+  {
+   "path": "data/ch18/README.md",
+   "folder": "ch18",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch18/README.md",
+   "bytes": 12906
+  },
+  {
+   "path": "data/ch18/bolivia.csv",
+   "folder": "ch18",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch18/bolivia.csv",
+   "bytes": 10528,
+   "columns": [
+    "series",
+    "date",
+    "value"
+   ],
+   "rows": 423
+  },
+  {
+   "path": "data/ch18/build_data.py",
+   "folder": "ch18",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch18/build_data.py",
+   "bytes": 21094
+  },
+  {
+   "path": "data/ch18/federal_budget.csv",
+   "folder": "ch18",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch18/federal_budget.csv",
+   "bytes": 10768,
+   "columns": [
+    "year",
+    "release",
+    "gdp_billions",
+    "population_millions",
+    "total_spending",
+    "health",
+    "social_security",
+    "defense",
+    "income_security",
+    "net_interest",
+    "other_spending",
+    "total_revenue",
+    "individual_income_tax",
+    "social_insurance_tax",
+    "corporate_income_tax",
+    "other_revenue",
+    "balance"
+   ],
+   "rows": 87
+  },
+  {
+   "path": "data/ch18/fig18-1.csv",
+   "folder": "ch18",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch18/fig18-1.csv",
+   "bytes": 1359,
+   "columns": [
+    "year",
+    "spending_gdp_pct",
+    "revenue_gdp_pct"
+   ],
+   "rows": 92
+  },
+  {
+   "path": "data/ch18/fig18-2.csv",
+   "folder": "ch18",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch18/fig18-2.csv",
+   "bytes": 1367,
+   "columns": [
+    "year",
+    "surplus_gdp_pct",
+    "debt_public_gdp_pct"
+   ],
+   "rows": 92
+  },
+  {
+   "path": "data/ch18/fig18-3.csv",
+   "folder": "ch18",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch18/fig18-3.csv",
+   "bytes": 196,
+   "columns": [
+    "iso3",
+    "country",
+    "gov_spending_2019",
+    "gov_spending_2024"
+   ],
+   "rows": 6
+  },
+  {
+   "path": "data/ch18/fig18-4.csv",
+   "folder": "ch18",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch18/fig18-4.csv",
+   "bytes": 1451,
+   "columns": [
+    "year",
+    "italy",
+    "japan",
+    "usa",
+    "uk",
+    "germany",
+    "japan_eo"
+   ],
+   "rows": 31
+  },
+  {
+   "path": "data/ch18/fig18-5.csv",
+   "folder": "ch18",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch18/fig18-5.csv",
+   "bytes": 1485,
+   "columns": [
+    "year",
+    "investment_share",
+    "gov_saving_share"
+   ],
+   "rows": 66
+  },
+  {
+   "path": "data/ch18/fig18-6.csv",
+   "folder": "ch18",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch18/fig18-6.csv",
+   "bytes": 3012,
+   "columns": [
+    "year",
+    "revenue",
+    "spending_ex_interest",
+    "ss_medicare_medicaid",
+    "projection"
+   ],
+   "rows": 107
+  },
+  {
+   "path": "data/ch18/fig18-7.csv",
+   "folder": "ch18",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch18/fig18-7.csv",
+   "bytes": 3120,
+   "columns": [
+    "year",
+    "other_ex_interest",
+    "social_security",
+    "medicare_medicaid",
+    "projection"
+   ],
+   "rows": 107
+  },
+  {
+   "path": "data/ch18/fig18-8.csv",
+   "folder": "ch18",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch18/fig18-8.csv",
+   "bytes": 1985,
+   "columns": [
+    "year",
+    "usa",
+    "germany",
+    "france",
+    "japan",
+    "uk"
+   ],
+   "rows": 56
+  },
+  {
+   "path": "data/ch18/gov_finance.csv",
+   "folder": "ch18",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch18/gov_finance.csv",
+   "bytes": 67546,
+   "columns": [
+    "iso3",
+    "country",
+    "year",
+    "revenue",
+    "spending",
+    "balance",
+    "private_investment",
+    "region"
+   ],
+   "rows": 1379
+  },
+  {
+   "path": "data/ch18/gov_spending.csv",
+   "folder": "ch18",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch18/gov_spending.csv",
+   "bytes": 25474,
+   "columns": [
+    "iso3",
+    "country",
+    "year",
+    "gov_spending",
+    "status"
+   ],
+   "rows": 704
+  },
+  {
+   "path": "data/ch18/gross_debt.csv",
+   "folder": "ch18",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch18/gross_debt.csv",
+   "bytes": 171440,
+   "columns": [
+    "iso3",
+    "country",
+    "year",
+    "gross_debt",
+    "region"
+   ],
+   "rows": 5090
+  },
+  {
+   "path": "data/ch18/health_spending.csv",
+   "folder": "ch18",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch18/health_spending.csv",
+   "bytes": 64163,
+   "columns": [
+    "iso3",
+    "country",
+    "year",
+    "health_share",
+    "region"
+   ],
+   "rows": 1896
+  },
+  {
+   "path": "data/ch18/net_debt.csv",
+   "folder": "ch18",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch18/net_debt.csv",
+   "bytes": 33062,
+   "columns": [
+    "iso3",
+    "country",
+    "year",
+    "net_debt",
+    "region"
+   ],
+   "rows": 1030
+  },
+  {
+   "path": "data/ch19/README.md",
+   "folder": "ch19",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch19/README.md",
+   "bytes": 11957
+  },
+  {
+   "path": "data/ch19/bolivia.csv",
+   "folder": "ch19",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch19/bolivia.csv",
+   "bytes": 8162,
+   "columns": [
+    "series",
+    "date",
+    "value"
+   ],
+   "rows": 385
+  },
+  {
+   "path": "data/ch19/build_data.py",
+   "folder": "ch19",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch19/build_data.py",
+   "bytes": 20482
+  },
+  {
+   "path": "data/ch19/countries.csv",
+   "folder": "ch19",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch19/countries.csv",
+   "bytes": 11009,
+   "columns": [
+    "iso3",
+    "country",
+    "region",
+    "income"
+   ],
+   "rows": 214
+  },
+  {
+   "path": "data/ch19/fig19-1.csv",
+   "folder": "ch19",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch19/fig19-1.csv",
+   "bytes": 1382,
+   "columns": [
+    "year",
+    "exports_share",
+    "imports_share"
+   ],
+   "rows": 76
+  },
+  {
+   "path": "data/ch19/fig19-2.csv",
+   "folder": "ch19",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch19/fig19-2.csv",
+   "bytes": 903,
+   "columns": [
+    "year",
+    "trade_balance_pct_gdp"
+   ],
+   "rows": 76
+  },
+  {
+   "path": "data/ch19/fig19-3.csv",
+   "folder": "ch19",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch19/fig19-3.csv",
+   "bytes": 433,
+   "columns": [
+    "iso3",
+    "country",
+    "tb_own_2017_pwt10",
+    "tb_us_2017_pwt10",
+    "tb_own_2019_pwt10",
+    "tb_us_2019_pwt10",
+    "tb_own_2019",
+    "tb_us_2019",
+    "tb_own_2023",
+    "tb_us_2023"
+   ],
+   "rows": 5
+  },
+  {
+   "path": "data/ch19/fig19-4.csv",
+   "folder": "ch19",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch19/fig19-4.csv",
+   "bytes": 388,
+   "columns": [
+    "iso3",
+    "country",
+    "tb_avg_2000_2017_pwt10",
+    "tb_avg_2000_2019_pwt10",
+    "tb_avg_1990_2019_pwt10",
+    "tb_avg_1990_2019",
+    "tb_avg_2000_2019",
+    "tb_avg_2000_2023"
+   ],
+   "rows": 5
+  },
+  {
+   "path": "data/ch19/fig19-5.csv",
+   "folder": "ch19",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch19/fig19-5.csv",
+   "bytes": 1651,
+   "columns": [
+    "year",
+    "investment_pct_gdp",
+    "budget_deficit_pct_gdp",
+    "trade_deficit_pct_gdp"
+   ],
+   "rows": 66
+  },
+  {
+   "path": "data/ch19/fig19-6.csv",
+   "folder": "ch19",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch19/fig19-6.csv",
+   "bytes": 628,
+   "columns": [
+    "year",
+    "niip_pct_gdp"
+   ],
+   "rows": 50
+  },
+  {
+   "path": "data/ch19/niip_world.csv",
+   "folder": "ch19",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch19/niip_world.csv",
+   "bytes": 227260,
+   "columns": [
+    "iso3",
+    "country",
+    "year",
+    "niip"
+   ],
+   "rows": 9135
+  },
+  {
+   "path": "data/ch19/pwt_trade.csv",
+   "folder": "ch19",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch19/pwt_trade.csv",
+   "bytes": 35918,
+   "columns": [
+    "iso3",
+    "country",
+    "vintage",
+    "year",
+    "csh_c",
+    "csh_i",
+    "csh_g",
+    "cgdpo"
+   ],
+   "rows": 576
+  },
+  {
+   "path": "data/ch19/pwt_trade_world.csv",
+   "folder": "ch19",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch19/pwt_trade_world.csv",
+   "bytes": 487183,
+   "columns": [
+    "iso3",
+    "country",
+    "vintage",
+    "year",
+    "csh_c",
+    "csh_i",
+    "csh_g",
+    "cgdpo",
+    "rgdpna",
+    "pop"
+   ],
+   "rows": 6242
+  },
+  {
+   "path": "data/ch19/twin_deficits_world.csv",
+   "folder": "ch19",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch19/twin_deficits_world.csv",
+   "bytes": 269337,
+   "columns": [
+    "iso3",
+    "country",
+    "year",
+    "investment",
+    "budget_deficit",
+    "trade_deficit"
+   ],
+   "rows": 8383
+  },
+  {
+   "path": "data/ch19/us_trade.csv",
+   "folder": "ch19",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch19/us_trade.csv",
+   "bytes": 5137,
+   "columns": [
+    "year",
+    "gdp",
+    "exports",
+    "imports",
+    "net_exports",
+    "investment",
+    "niip",
+    "gdp_2023",
+    "niip_2023"
+   ],
+   "rows": 76
+  },
+  {
+   "path": "data/ch19/wdi_trade.csv",
+   "folder": "ch19",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch19/wdi_trade.csv",
+   "bytes": 322484,
+   "columns": [
+    "iso3",
+    "country",
+    "year",
+    "exports",
+    "imports",
+    "trade_balance"
+   ],
+   "rows": 9038
+  },
+  {
+   "path": "data/ch20/README.md",
+   "folder": "ch20",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch20/README.md",
+   "bytes": 14097
+  },
+  {
+   "path": "data/ch20/big_mac.csv",
+   "folder": "ch20",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch20/big_mac.csv",
+   "bytes": 104805,
+   "columns": [
+    "release",
+    "iso3",
+    "country",
+    "currency",
+    "local_price",
+    "ex_rate",
+    "dollar_price",
+    "gdp_pc_2023"
+   ],
+   "rows": 2056
+  },
+  {
+   "path": "data/ch20/bolivia.csv",
+   "folder": "ch20",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch20/bolivia.csv",
+   "bytes": 23389,
+   "columns": [
+    "series",
+    "date",
+    "value"
+   ],
+   "rows": 857
+  },
+  {
+   "path": "data/ch20/build_data.py",
+   "folder": "ch20",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch20/build_data.py",
+   "bytes": 24517
+  },
+  {
+   "path": "data/ch20/countries.csv",
+   "folder": "ch20",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch20/countries.csv",
+   "bytes": 13245,
+   "columns": [
+    "iso3",
+    "country",
+    "region",
+    "income",
+    "oecd",
+    "euro_since"
+   ],
+   "rows": 224
+  },
+  {
+   "path": "data/ch20/credit_wdi.csv",
+   "folder": "ch20",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch20/credit_wdi.csv",
+   "bytes": 179343,
+   "columns": [
+    "iso3",
+    "country",
+    "year",
+    "bank_credit",
+    "private_credit"
+   ],
+   "rows": 6138
+  },
+  {
+   "path": "data/ch20/current_account_imf.csv",
+   "folder": "ch20",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch20/current_account_imf.csv",
+   "bytes": 181801,
+   "columns": [
+    "iso3",
+    "country",
+    "year",
+    "ca_gdp"
+   ],
+   "rows": 7866
+  },
+  {
+   "path": "data/ch20/debt.csv",
+   "folder": "ch20",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch20/debt.csv",
+   "bytes": 149530,
+   "columns": [
+    "iso3",
+    "country",
+    "year",
+    "debt_oecd",
+    "debt_imf"
+   ],
+   "rows": 5861
+  },
+  {
+   "path": "data/ch20/fig20-1.csv",
+   "folder": "ch20",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch20/fig20-1.csv",
+   "bytes": 15261,
+   "columns": [
+    "date",
+    "yen_per_usd",
+    "eur_per_usd"
+   ],
+   "rows": 669
+  },
+  {
+   "path": "data/ch20/fig20-10.csv",
+   "folder": "ch20",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch20/fig20-10.csv",
+   "bytes": 291,
+   "columns": [
+    "iso3",
+    "country",
+    "credit_gdp_1998",
+    "credit_gdp_2002",
+    "credit_gdp_2007",
+    "credit_gdp_2023"
+   ],
+   "rows": 6
+  },
+  {
+   "path": "data/ch20/fig20-11.csv",
+   "folder": "ch20",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch20/fig20-11.csv",
+   "bytes": 281,
+   "columns": [
+    "iso3",
+    "country",
+    "ca_gdp_1993_1997",
+    "ca_gdp_2003_2007",
+    "ca_gdp_2008_2011",
+    "ca_gdp_2021_2025"
+   ],
+   "rows": 6
+  },
+  {
+   "path": "data/ch20/fig20-12.csv",
+   "folder": "ch20",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch20/fig20-12.csv",
+   "bytes": 287,
+   "columns": [
+    "iso3",
+    "country",
+    "debt_gdp_2007",
+    "debt_gdp_2012",
+    "debt_gdp_2017",
+    "debt_gdp_2025"
+   ],
+   "rows": 6
+  },
+  {
+   "path": "data/ch20/fig20-13.csv",
+   "folder": "ch20",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch20/fig20-13.csv",
+   "bytes": 1248,
+   "columns": [
+    "year",
+    "ulc_grc",
+    "ulc_ita",
+    "ulc_esp",
+    "ulc_fra",
+    "ulc_deu"
+   ],
+   "rows": 31
+  },
+  {
+   "path": "data/ch20/fig20-14.csv",
+   "folder": "ch20",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch20/fig20-14.csv",
+   "bytes": 1496,
+   "columns": [
+    "year",
+    "tfp_usa",
+    "tfp_deu",
+    "tfp_jpn",
+    "tfp_fra",
+    "tfp_esp",
+    "tfp_ita"
+   ],
+   "rows": 34
+  },
+  {
+   "path": "data/ch20/fig20-2.csv",
+   "folder": "ch20",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch20/fig20-2.csv",
+   "bytes": 1284,
+   "columns": [
+    "year",
+    "inflation_us",
+    "inflation_jpn"
+   ],
+   "rows": 66
+  },
+  {
+   "path": "data/ch20/fig20-3.csv",
+   "folder": "ch20",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch20/fig20-3.csv",
+   "bytes": 641,
+   "columns": [
+    "year",
+    "rer_jpn"
+   ],
+   "rows": 53
+  },
+  {
+   "path": "data/ch20/fig20-6.csv",
+   "folder": "ch20",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch20/fig20-6.csv",
+   "bytes": 3035,
+   "columns": [
+    "year",
+    "gbp_per_usd"
+   ],
+   "rows": 235
+  },
+  {
+   "path": "data/ch20/fig20-8.csv",
+   "folder": "ch20",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch20/fig20-8.csv",
+   "bytes": 1012,
+   "columns": [
+    "year",
+    "argentina",
+    "korea",
+    "mexico",
+    "indonesia"
+   ],
+   "rows": 35
+  },
+  {
+   "path": "data/ch20/fig20-9.csv",
+   "folder": "ch20",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch20/fig20-9.csv",
+   "bytes": 11732,
+   "columns": [
+    "date",
+    "yield_de",
+    "yield_es",
+    "yield_it"
+   ],
+   "rows": 381
+  },
+  {
+   "path": "data/ch20/fx_crises.csv",
+   "folder": "ch20",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch20/fx_crises.csv",
+   "bytes": 171224,
+   "columns": [
+    "iso3",
+    "country",
+    "year",
+    "per_usd_eop"
+   ],
+   "rows": 6708
+  },
+  {
+   "path": "data/ch20/fx_history.csv",
+   "folder": "ch20",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch20/fx_history.csv",
+   "bytes": 61085,
+   "columns": [
+    "iso3",
+    "country",
+    "year",
+    "per_usd"
+   ],
+   "rows": 2514
+  },
+  {
+   "path": "data/ch20/fx_monthly.csv",
+   "folder": "ch20",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch20/fx_monthly.csv",
+   "bytes": 554047,
+   "columns": [
+    "iso3",
+    "country",
+    "currency",
+    "date",
+    "per_usd"
+   ],
+   "rows": 14132
+  },
+  {
+   "path": "data/ch20/inflation_wdi.csv",
+   "folder": "ch20",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch20/inflation_wdi.csv",
+   "bytes": 225258,
+   "columns": [
+    "iso3",
+    "country",
+    "year",
+    "inflation"
+   ],
+   "rows": 9217
+  },
+  {
+   "path": "data/ch20/rer_pwt.csv",
+   "folder": "ch20",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch20/rer_pwt.csv",
+   "bytes": 283613,
+   "columns": [
+    "iso3",
+    "country",
+    "year",
+    "rer"
+   ],
+   "rows": 11201
+  },
+  {
+   "path": "data/ch20/tfp_pwt.csv",
+   "folder": "ch20",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch20/tfp_pwt.csv",
+   "bytes": 172353,
+   "columns": [
+    "iso3",
+    "country",
+    "year",
+    "rtfpna"
+   ],
+   "rows": 6988
+  },
+  {
+   "path": "data/ch20/ulc_oecd.csv",
+   "folder": "ch20",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch20/ulc_oecd.csv",
+   "bytes": 33354,
+   "columns": [
+    "iso3",
+    "country",
+    "year",
+    "ulc"
+   ],
+   "rows": 1350
+  },
+  {
+   "path": "data/ch20/yields_monthly.csv",
+   "folder": "ch20",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch20/yields_monthly.csv",
+   "bytes": 487829,
+   "columns": [
+    "iso3",
+    "country",
+    "date",
+    "yield",
+    "source"
+   ],
+   "rows": 15387
+  },
+  {
+   "path": "data/ch21/README.md",
+   "folder": "ch21",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch21/README.md",
+   "bytes": 6392
+  },
+  {
+   "path": "data/ch21/bolivia.csv",
+   "folder": "ch21",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch21/bolivia.csv",
+   "bytes": 3159,
+   "columns": [
+    "series",
+    "date",
+    "value"
+   ],
+   "rows": 132
+  },
+  {
+   "path": "data/ch21/build_data.py",
+   "folder": "ch21",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch21/build_data.py",
+   "bytes": 4326
+  },
+  {
+   "path": "data/ch21/fig13-17.csv",
+   "folder": "ch21",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch21/fig13-17.csv",
+   "bytes": 1459,
+   "columns": [
+    "year",
+    "output_gap",
+    "inflation"
+   ],
+   "rows": 66
+  },
+  {
+   "path": "data/ch21/fig4-5.csv",
+   "folder": "ch21",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch21/fig4-5.csv",
+   "bytes": 3592,
+   "columns": [
+    "iso3",
+    "country",
+    "gdp_pc_rel_2023",
+    "pred_gdp_pc_2023"
+   ],
+   "rows": 111
+  },
+  {
+   "path": "data/ch21/fig4-7.csv",
+   "folder": "ch21",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch21/fig4-7.csv",
+   "bytes": 3591,
+   "columns": [
+    "iso3",
+    "country",
+    "gdp_pc_rel_2023",
+    "tfp_2023"
+   ],
+   "rows": 111
+  },
+  {
+   "path": "data/ch21/fig8-4.csv",
+   "folder": "ch21",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch21/fig8-4.csv",
+   "bytes": 9558,
+   "columns": [
+    "iso3",
+    "country",
+    "money_growth_1990_2025",
+    "inflation_1990_2025",
+    "n_money_1990_2025",
+    "n_infl_1990_2025",
+    "n_infl_filled_1990_2025",
+    "money_growth_1990_2021",
+    "inflation_1990_2021",
+    "n_money_1990_2021",
+    "n_infl_1990_2021",
+    "n_infl_filled_1990_2021"
+   ],
+   "rows": 165
+  },
+  {
+   "path": "data/ch21/growth_accounting.csv",
+   "folder": "ch21",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch21/growth_accounting.csv",
+   "bytes": 2643,
+   "columns": [
+    "year",
+    "output_per_hour",
+    "contrib_capital",
+    "contrib_labor_composition",
+    "tfp"
+   ],
+   "rows": 78
+  },
+  {
+   "path": "data/ch21/maddison_panel.csv",
+   "folder": "ch21",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch21/maddison_panel.csv",
+   "bytes": 23915,
+   "columns": [
+    "iso3",
+    "country",
+    "year",
+    "gdppc"
+   ],
+   "rows": 965
+  },
+  {
+   "path": "data/ch21/maddison_world.csv",
+   "folder": "ch21",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch21/maddison_world.csv",
+   "bytes": 760940,
+   "columns": [
+    "iso3",
+    "country",
+    "region",
+    "year",
+    "gdppc",
+    "pop_thousands"
+   ],
+   "rows": 15890
+  },
+  {
+   "path": "data/snapshots/GMD_README.md",
+   "folder": "snapshots",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/snapshots/GMD_README.md",
+   "bytes": 3418
+  },
+  {
+   "path": "data/snapshots/README.md",
+   "folder": "snapshots",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/snapshots/README.md",
+   "bytes": 2198
+  },
+  {
+   "path": "data/snapshots/WEO_README.md",
+   "folder": "snapshots",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/snapshots/WEO_README.md",
+   "bytes": 3345
+  },
+  {
+   "path": "data/snapshots/country_snapshots.csv",
+   "folder": "snapshots",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/snapshots/country_snapshots.csv",
+   "bytes": 1689965,
+   "columns": [
+    "iso3",
+    "country",
+    "year",
+    "pop",
+    "gdp_pc",
+    "gdp_pw",
+    "growth",
+    "inv",
+    "gov",
+    "hc",
+    "nx",
+    "open",
+    "xr",
+    "tfp",
+    "tfp_index",
+    "ky",
+    "emp_pop",
+    "hours",
+    "labsh",
+    "price"
+   ],
+   "rows": 13744
+  },
+  {
+   "path": "data/snapshots/gmd_snapshots.csv",
+   "folder": "snapshots",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/snapshots/gmd_snapshots.csv",
+   "bytes": 18698943,
+   "columns": [
+    "iso3",
+    "country",
+    "year",
+    "variable",
+    "value",
+    "status",
+    "last_actual"
+   ],
+   "rows": 398451
+  },
+  {
+   "path": "data/snapshots/weo_snapshots.csv",
+   "folder": "snapshots",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/snapshots/weo_snapshots.csv",
+   "bytes": 7505086,
+   "columns": [
+    "iso3",
+    "country",
+    "year",
+    "variable",
+    "value",
+    "status",
+    "last_actual",
+    "source"
+   ],
+   "rows": 154512
+  }
+ ]
+}

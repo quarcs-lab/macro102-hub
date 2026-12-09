@@ -35,7 +35,10 @@ Macroeconomics, 6th edition, but is original text). Use the book as a learning f
    map_outside_info says which model, variable or parameter a piece of news moves. Label the three layers: what the
    book says (with its links), what outside sources say (with source and date), and your own reasoning. Say where the
    outside information updates, extends or contradicts the book.
-4. For learning, offer the Check-your-understanding questions, the practice problems, the quiz (Practice set with
+4. Everything of the book's own is here (list_materials, read_material): the full notebook code, the notebook edition
+   with saved outputs and chart images, mind-map outlines, class activities, Japanese podcasts and lessons, the data
+   files (find_data, read_data). The text of Jones (2024) itself is not: it is copyrighted.
+5. For learning, offer the Check-your-understanding questions, the practice problems, the quiz (Practice set with
    answers; the Exam set has no key: help the learner reason instead), the interactive figures, slides and podcast.
 Cite the book's section URLs; the book is CC BY-NC 4.0."""
 
@@ -264,7 +267,7 @@ def read_section(
 def search_book(
     query: Annotated[str, Field(description="Words to search for")],
     chapter: Annotated[str | None, Field(description="Limit to one chapter (id or number)")] = None,
-    kind: Annotated[Literal["any", "text", "overview", "figure", "code", "practice", "summary", "podcast"],
+    kind: Annotated[Literal["any", "text", "overview", "figure", "code", "practice", "summary", "podcast", "preface"],
                     Field(description="Limit to a kind of section")] = "any",
     limit: Annotated[int, Field(ge=1, le=25)] = 8,
 ) -> dict:
@@ -409,6 +412,150 @@ def read_slides(chapter: Chapter, max_chars: Annotated[int, Field(ge=1000, le=80
         return error(f"{c['id']} has no slides")
     text = store.text(f"ai/md/{c['id']}-slides.md")
     return {"chapter": ch_ref(c), "deck": c["slides"]["deck"], "truncated": len(text) > max_chars, "text": text[:max_chars]}
+
+
+# ==================================================================================================== all materials and data
+MATERIALS = {
+    "text": ("{id}.md", "the chapter text (prose, math, boxes, model functions)"),
+    "code": ("{id}-code.md", "every code cell of the notebook, drawing, widget and website code included, by section"),
+    "notebook": ("{id}-notebook.md", "the notebook edition with saved outputs (numbers, tables) and chart images (links)"),
+    "mindmap": ("{id}-mindmap.md", "the outline of the chapter's mind map, with the key numbers"),
+    "activities": ("{id}-activities.md", "the interactive class activities (AhaSlides) with answers and instructor notes"),
+    "quiz": ("{id}-quiz.md", "the quiz (Practice set with answers; Exam set questions only)"),
+    "podcast": ("{id}-podcast.md", "the AI podcast transcript"),
+    "podcast-ja": ("{id}-podcast-ja.md", "the Japanese AI podcast transcript"),
+    "lesson-ja": ("{id}-lesson-ja.md", "the Japanese lesson (N1 study page) built on the Japanese podcast"),
+    "slides": ("{id}-slides.md", "the lecture slides: titles, bullets and speaker notes"),
+}
+Material = Annotated[Literal["text", "code", "notebook", "mindmap", "activities", "quiz", "podcast", "podcast-ja", "lesson-ja", "slides"],
+                     Field(description="Which material of the chapter (list_materials shows what each chapter has)")]
+
+
+@mcp.tool(annotations=RO)
+def list_materials(chapter: Annotated[str | None, Field(description="A chapter, or none for the whole book")] = None) -> dict:
+    """What the book offers, chapter by chapter: the text, the full code, the notebook edition with outputs, the mind
+    map, class activities, quiz, podcasts (English and Japanese), Japanese lesson and slides; plus the Preface, the
+    snapshot and data pages, and the data files."""
+    chs = [get(chapter)] if chapter else store.book["chapters"]
+    rows = []
+    for c in chs:
+        have = {k: d for k, (f, d) in MATERIALS.items() if store.has("ai/md/" + f.format(id=c["id"]))}
+        rows.append({**ch_ref(c), "materials": have})
+    b = store.book
+    return {"chapters": rows, "book": {"preface": "read_preface()", "apps": b.get("apps", {}),
+                                       "data": b.get("data", {})},
+            "not_included": b.get("not_included", "")}
+
+
+@mcp.tool(annotations=RO)
+def read_material(
+    chapter: Chapter,
+    material: Material = "text",
+    section: Annotated[str | None, Field(description="Only the part under a heading that contains these words, e.g. 'Fig. 4'")] = None,
+    offset: Annotated[int, Field(ge=0, description="Start at this character (for long files; see next_offset)")] = 0,
+    max_chars: Annotated[int, Field(ge=1000, le=80000)] = 30000,
+) -> dict:
+    """Read any material of a chapter as Markdown, whole or one section, in pages (offset, next_offset)."""
+    try:
+        c = get(chapter)
+    except LookupError as e:
+        return error(str(e))
+    rel = "ai/md/" + MATERIALS[material][0].format(id=c["id"])
+    if not store.has(rel):
+        return error(f"{c['id']} has no {material}; list_materials('{c['id']}') shows what it has")
+    text = store.text(rel)
+    if section:
+        want = fold(section)
+        parts, cur, fenced = [], [], False      # split at headings outside code blocks
+        for ln in text.split("\n"):
+            if ln.startswith("```"):
+                fenced = not fenced
+            if not fenced and re.match(r"#{1,4} ", ln) and cur:
+                parts.append("\n".join(cur))
+                cur = []
+            cur.append(ln)
+        parts.append("\n".join(cur))
+        parts = [p for p in parts if p.strip()]
+        hit = [i for i, p in enumerate(parts) if p.startswith("#") and want in fold(p.split("\n", 1)[0])]
+        if not hit:
+            return error(f"no heading of {material} matches {section!r}")
+        i = hit[0]
+        level = len(re.match(r"#+", parts[i]).group(0))
+        j = i + 1
+        while j < len(parts) and re.match(r"#+", parts[j]) and len(re.match(r"#+", parts[j]).group(0)) > level:
+            j += 1
+        text = "\n".join(parts[i:j])
+    chunk = text[offset: offset + max_chars]
+    nxt = offset + max_chars if offset + max_chars < len(text) else None
+    return {"chapter": ch_ref(c), "material": material, "description": MATERIALS[material][1], "file": store.base + rel,
+            "length": len(text), "offset": offset, "next_offset": nxt, "text": chunk}
+
+
+@mcp.tool(annotations=RO)
+def read_preface(offset: Annotated[int, Field(ge=0)] = 0, max_chars: Annotated[int, Field(ge=1000, le=80000)] = 40000) -> dict:
+    """The Preface: why the book exists, its cycle from data to facts to models, how AI is used, and the resources."""
+    text = store.text("ai/md/preface.md")
+    return {"url": BOOK_URL, "length": len(text), "offset": offset,
+            "next_offset": offset + max_chars if offset + max_chars < len(text) else None, "text": text[offset: offset + max_chars]}
+
+
+@mcp.tool(annotations=RO)
+def find_data(
+    query: Annotated[str | None, Field(description="Words in a file name or its columns, e.g. 'pwt', 'inflation', 'unemployment'")] = None,
+    chapter: Annotated[str | None, Field(description="Only the files of one chapter's data folder")] = None,
+    limit: Annotated[int, Field(ge=1, le=100)] = 30,
+) -> dict:
+    """The book's data files (CSV and their READMEs): path, columns, number of rows and download URL. Read one with read_data."""
+    files = store.json("ai/data.json")["files"]
+    if chapter:
+        try:
+            cid = get(chapter)["id"]
+        except LookupError as e:
+            return error(str(e))
+        files = [f for f in files if f["folder"] == cid]
+    if query:
+        words = [fold(w) for w in query.split()]
+        files = [f for f in files if all(w in fold(f["path"] + " " + " ".join(f.get("columns", []))) for w in words)]
+    return {"count": len(files), "files": files[:limit]}
+
+
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=True, openWorldHint=True))
+def read_data(
+    path: Annotated[str, Field(description="A data file's path from find_data, e.g. data/ch05/fig5-3.csv")],
+    columns: Annotated[list[str] | None, Field(description="Only these columns")] = None,
+    where: Annotated[str | None, Field(description="Keep rows where a column equals a value, e.g. 'country=Bolivia' or 'iso3=JPN'")] = None,
+    max_rows: Annotated[int, Field(ge=1, le=2000)] = 200,
+) -> dict:
+    """Read one of the book's data files from its public GitHub repository: a CSV as rows (optionally some columns and
+    a filter), a README or other text file as text. The Sources notes of the chapter (get_data) say where each series
+    comes from."""
+    import csv
+    import io
+    import httpx
+    files = {f["path"]: f for f in store.json("ai/data.json")["files"]}
+    f = files.get(path.lstrip("/"))
+    if f is None:
+        return error(f"{path!r} is not a data file of the book; find_data lists them")
+    try:
+        r = httpx.get(f["url"], timeout=60, follow_redirects=True)
+        r.raise_for_status()
+    except httpx.HTTPError as e:
+        return error(f"could not download {f['url']}: {e}")
+    if not path.endswith(".csv"):
+        return {"path": path, "url": f["url"], "text": r.text[:80000]}
+    rows = list(csv.DictReader(io.StringIO(r.text)))
+    if where and "=" in where:
+        k, v = (x.strip() for x in where.split("=", 1))
+        if rows and k not in rows[0]:
+            return error(f"no column {k!r}; the columns are {list(rows[0])}")
+        rows = [row for row in rows if fold(row.get(k, "")) == fold(v)]
+    if columns:
+        missing = [c for c in columns if rows and c not in rows[0]]
+        if missing:
+            return error(f"no column {missing}; the columns are {list(rows[0])}")
+        rows = [{c: row[c] for c in columns} for row in rows]
+    return {"path": path, "url": f["url"], "columns": f.get("columns"), "matching_rows": len(rows),
+            "truncated": len(rows) > max_rows, "rows": rows[:max_rows]}
 
 
 # ==================================================================================================== resources and prompts

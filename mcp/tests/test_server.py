@@ -9,7 +9,7 @@ async def test_tools_listed(mcp_call):
         tools = {t.name for t in (await s.list_tools()).tools}
         prompts = {p.name for p in (await s.list_prompts()).prompts}
     assert {"frame_question", "map_outside_info", "learning_path", "read_section", "search_book", "get_quiz"} <= tools
-    assert len(tools) == 17
+    assert len(tools) == 22
     assert prompts == {"explain_with_book", "filter_web_info", "study_session", "quiz_me"}
 
 
@@ -87,3 +87,26 @@ async def test_resources(mcp_call):
     assert "HOST:" in r["text"]
     r = await mcp_call("read_slides", chapter="ch05")
     assert r["deck"].endswith("/slides/ch05/")
+
+
+async def test_all_materials(mcp_call):
+    r = await mcp_call("list_materials", chapter="ch05")
+    assert {"text", "code", "notebook", "mindmap", "activities", "quiz", "podcast", "podcast-ja", "lesson-ja", "slides"} <= set(r["chapters"][0]["materials"])
+    assert "Jones" in r["not_included"]
+    r = await mcp_call("read_material", chapter="ch05", material="code", section="Fig. 1")
+    assert "kind: drawing" in r["text"] and "def solow_diagram" in r["text"]
+    r = await mcp_call("read_material", chapter="ch05", material="notebook", max_chars=5000)
+    assert r["next_offset"] == 5000 and r["length"] > 5000
+    r = await mcp_call("read_material", chapter="ch12", material="podcast-ja")
+    assert "HOST" in r["text"]
+    r = await mcp_call("read_preface")
+    assert "Key resources" in r["text"]
+    r = await mcp_call("find_data", query="pwt", chapter="ch05")
+    assert any(f["path"] == "data/ch05/pwt_panel.csv" for f in r["files"])
+
+
+async def test_read_data_from_github(mcp_call):
+    r = await mcp_call("read_data", path="data/ch05/fig5-3.csv", max_rows=5)
+    assert r["rows"] and r["matching_rows"] > 50
+    bad = await mcp_call("read_data", path="data/nope.csv")
+    assert "error" in bad

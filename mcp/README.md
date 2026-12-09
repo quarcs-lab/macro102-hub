@@ -10,7 +10,12 @@ news, new data) under the book's models, labelled as outside the book.
 The server runs on your computer. On first use it downloads the book's AI files from the hub website (about 6.5 MB:
 `ai/book.json`, `ai/chunks.json`, `ai/concepts.json`, and each quiz, podcast transcript or slide text the first time a
 tool reads it), checks every file against its SHA-256 in `ai/catalog.json`, and caches it in `~/.cache/macro102/`.
-It sends nothing anywhere else.
+`read_data` downloads the data file it is asked for from the book's public GitHub repository. It sends nothing anywhere
+else. Everything of the book's own is served; the text, scans, audio and translations of Jones (2024) are not (they are
+not ours to share).
+
+**Changelog.** 1.1.0 (2026-12-10): all the book's own materials (`list_materials`, `read_material`, `read_preface`) and
+its data (`find_data`, `read_data`). 1.0.0 (2026-12-10): first release.
 
 ## Install
 
@@ -19,7 +24,7 @@ Needs [uv](https://docs.astral.sh/uv/). The wheel is served by the hub website.
 **Claude Code**
 
 ```sh
-claude mcp add macro102 -- uvx --from https://quarcs-lab.github.io/macro102-hub/mcp/macro102_mcp-1.0.0-py3-none-any.whl macro102-mcp
+claude mcp add macro102 -- uvx --from https://quarcs-lab.github.io/macro102-hub/mcp/macro102_mcp-1.1.0-py3-none-any.whl macro102-mcp
 ```
 
 **Claude Desktop** (`claude_desktop_config.json`), **Cursor** (`.cursor/mcp.json`) and other clients:
@@ -29,7 +34,7 @@ claude mcp add macro102 -- uvx --from https://quarcs-lab.github.io/macro102-hub/
   "mcpServers": {
     "macro102": {
       "command": "uvx",
-      "args": ["--from", "https://quarcs-lab.github.io/macro102-hub/mcp/macro102_mcp-1.0.0-py3-none-any.whl", "macro102-mcp"]
+      "args": ["--from", "https://quarcs-lab.github.io/macro102-hub/mcp/macro102_mcp-1.1.0-py3-none-any.whl", "macro102-mcp"]
     }
   }
 }
@@ -51,6 +56,7 @@ Chat apps that cannot start a local server (ChatGPT, Gemini, the Claude web app)
 | reading the book | `book_overview`, `list_chapters`, `get_chapter`, `read_section`, `search_book`, `get_key_results`, `get_concept` |
 | practice | `get_check_questions`, `get_practice_problems`, `get_quiz` (the Exam set without its key) |
 | resources | `get_resources`, `get_data`, `read_podcast`, `read_slides` |
+| all materials and data | `list_materials`, `read_material` (text, full code, notebook edition with outputs, mind map, class activities, quiz, podcasts in English and Japanese, Japanese lesson, slides), `read_preface`, `find_data`, `read_data` (the book's CSV files, from GitHub) |
 
 Resources: `macro102://book`, `macro102://chapter/{chapter}`.
 Prompts: `explain_with_book`, `filter_web_info`, `study_session`, `quiz_me`.

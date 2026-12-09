@@ -747,7 +747,20 @@
    "slides": {
     "deck": "https://quarcs-lab.github.io/macro102-site/slides/ch01/",
     "markdown": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch01-slides.md"
-   }
+   },
+   "materials": {
+    "code": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch01-code.md",
+    "notebook edition (saved outputs and charts)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch01-notebook.md",
+    "mind map outline": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch01-mindmap.md",
+    "class activities (AhaSlides)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch01-activities.md",
+    "podcast transcript (Japanese)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch01-podcast-ja.md",
+    "Japanese lesson (N1 study page)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch01-lesson-ja.md",
+    "quiz": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch01-quiz.md",
+    "podcast transcript": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch01-podcast.md",
+    "lecture slides": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch01-slides.md",
+    "chapter text": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch01.md"
+   },
+   "introduction": "Start with income, jobs, and prices. Discover how economists move from facts to models, then use those models to ask new questions."
   },
   {
    "id": "ch02",
@@ -1322,7 +1335,20 @@
    "slides": {
     "deck": "https://quarcs-lab.github.io/macro102-site/slides/ch02/",
     "markdown": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch02-slides.md"
-   }
+   },
+   "materials": {
+    "code": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch02-code.md",
+    "notebook edition (saved outputs and charts)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch02-notebook.md",
+    "mind map outline": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch02-mindmap.md",
+    "class activities (AhaSlides)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch02-activities.md",
+    "podcast transcript (Japanese)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch02-podcast-ja.md",
+    "Japanese lesson (N1 study page)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch02-lesson-ja.md",
+    "quiz": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch02-quiz.md",
+    "podcast transcript": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch02-podcast.md",
+    "lecture slides": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch02-slides.md",
+    "chapter text": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch02.md"
+   },
+   "introduction": "Follow production, spending, and income through the national accounts. Learn what GDP measures, how prices change, and what the headline numbers leave out."
   },
   {
    "id": "ch03",
@@ -1946,7 +1972,20 @@
    "slides": {
     "deck": "https://quarcs-lab.github.io/macro102-site/slides/ch03/",
     "markdown": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch03-slides.md"
-   }
+   },
+   "materials": {
+    "code": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch03-code.md",
+    "notebook edition (saved outputs and charts)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch03-notebook.md",
+    "mind map outline": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch03-mindmap.md",
+    "class activities (AhaSlides)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch03-activities.md",
+    "podcast transcript (Japanese)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch03-podcast-ja.md",
+    "Japanese lesson (N1 study page)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch03-lesson-ja.md",
+    "quiz": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch03-quiz.md",
+    "podcast transcript": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch03-podcast.md",
+    "lecture slides": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch03-slides.md",
+    "chapter text": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch03.md"
+   },
+   "introduction": "Trace living standards across countries and centuries. Explore the power of compounding and the striking differences in when sustained growth began."
   },
   {
    "id": "ch04",
@@ -2571,7 +2610,20 @@
    "slides": {
     "deck": "https://quarcs-lab.github.io/macro102-site/slides/ch04/",
     "markdown": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch04-slides.md"
-   }
+   },
+   "materials": {
+    "code": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch04-code.md",
+    "notebook edition (saved outputs and charts)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch04-notebook.md",
+    "mind map outline": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch04-mindmap.md",
+    "class activities (AhaSlides)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch04-activities.md",
+    "podcast transcript (Japanese)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch04-podcast-ja.md",
+    "Japanese lesson (N1 study page)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch04-lesson-ja.md",
+    "quiz": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch04-quiz.md",
+    "podcast transcript": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch04-podcast.md",
+    "lecture slides": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch04-slides.md",
+    "chapter text": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch04.md"
+   },
+   "introduction": "Build a production model from capital, labor, and productivity. Compare its predictions with the data to see how much of the income gap it can explain."
   },
   {
    "id": "ch05",
@@ -3230,7 +3282,20 @@
    "slides": {
     "deck": "https://quarcs-lab.github.io/macro102-site/slides/ch05/",
     "markdown": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch05-slides.md"
-   }
+   },
+   "materials": {
+    "code": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch05-code.md",
+    "notebook edition (saved outputs and charts)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch05-notebook.md",
+    "mind map outline": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch05-mindmap.md",
+    "class activities (AhaSlides)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch05-activities.md",
+    "podcast transcript (Japanese)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch05-podcast-ja.md",
+    "Japanese lesson (N1 study page)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch05-lesson-ja.md",
+    "quiz": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch05-quiz.md",
+    "podcast transcript": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch05-podcast.md",
+    "lecture slides": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch05-slides.md",
+    "chapter text": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch05.md"
+   },
+   "introduction": "Operate the Solow model and watch capital accumulate. Explore steady states, transition dynamics, and the limits of growth driven by investment alone."
   },
   {
    "id": "ch06",
@@ -3875,7 +3940,20 @@
    "slides": {
     "deck": "https://quarcs-lab.github.io/macro102-site/slides/ch06/",
     "markdown": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch06-slides.md"
-   }
+   },
+   "materials": {
+    "code": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch06-code.md",
+    "notebook edition (saved outputs and charts)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch06-notebook.md",
+    "mind map outline": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch06-mindmap.md",
+    "class activities (AhaSlides)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch06-activities.md",
+    "podcast transcript (Japanese)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch06-podcast-ja.md",
+    "Japanese lesson (N1 study page)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch06-lesson-ja.md",
+    "quiz": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch06-quiz.md",
+    "podcast transcript": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch06-podcast.md",
+    "lecture slides": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch06-slides.md",
+    "chapter text": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch06.md"
+   },
+   "introduction": "Ideas can be used by many people at once. Explore how this changes the economics of production and why research can sustain rising living standards."
   },
   {
    "id": "ch07",
@@ -4784,7 +4862,20 @@
    "slides": {
     "deck": "https://quarcs-lab.github.io/macro102-site/slides/ch07/",
     "markdown": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch07-slides.md"
-   }
+   },
+   "materials": {
+    "code": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch07-code.md",
+    "notebook edition (saved outputs and charts)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch07-notebook.md",
+    "mind map outline": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch07-mindmap.md",
+    "class activities (AhaSlides)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch07-activities.md",
+    "podcast transcript (Japanese)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch07-podcast-ja.md",
+    "Japanese lesson (N1 study page)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch07-lesson-ja.md",
+    "quiz": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch07-quiz.md",
+    "podcast transcript": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch07-podcast.md",
+    "lecture slides": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch07-slides.md",
+    "chapter text": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch07.md"
+   },
+   "introduction": "Connect wages and employment to labor supply and demand. Then follow workers into and out of jobs to understand persistent unemployment."
   },
   {
    "id": "ch08",
@@ -5462,7 +5553,20 @@
    "slides": {
     "deck": "https://quarcs-lab.github.io/macro102-site/slides/ch08/",
     "markdown": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch08-slides.md"
-   }
+   },
+   "materials": {
+    "code": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch08-code.md",
+    "notebook edition (saved outputs and charts)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch08-notebook.md",
+    "mind map outline": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch08-mindmap.md",
+    "class activities (AhaSlides)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch08-activities.md",
+    "podcast transcript (Japanese)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch08-podcast-ja.md",
+    "Japanese lesson (N1 study page)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch08-lesson-ja.md",
+    "quiz": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch08-quiz.md",
+    "podcast transcript": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch08-podcast.md",
+    "lecture slides": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch08-slides.md",
+    "chapter text": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch08.md"
+   },
+   "introduction": "Measure inflation in the data and connect prices to money and output. Explore the quantity theory, real interest rates, and the costs of inflation."
   },
   {
    "id": "ch09",
@@ -6155,7 +6259,20 @@
    "slides": {
     "deck": "https://quarcs-lab.github.io/macro102-site/slides/ch09/",
     "markdown": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch09-slides.md"
-   }
+   },
+   "materials": {
+    "code": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch09-code.md",
+    "notebook edition (saved outputs and charts)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch09-notebook.md",
+    "mind map outline": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch09-mindmap.md",
+    "class activities (AhaSlides)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch09-activities.md",
+    "podcast transcript (Japanese)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch09-podcast-ja.md",
+    "Japanese lesson (N1 study page)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch09-lesson-ja.md",
+    "quiz": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch09-quiz.md",
+    "podcast transcript": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch09-podcast.md",
+    "lecture slides": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch09-slides.md",
+    "chapter text": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch09.md"
+   },
+   "introduction": "Separate the long-run path of output from short-run fluctuations. Use data on output, jobs, and inflation to describe what happens in a recession."
   },
   {
    "id": "ch10",
@@ -7058,7 +7175,20 @@
    "slides": {
     "deck": "https://quarcs-lab.github.io/macro102-site/slides/ch10/",
     "markdown": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch10-slides.md"
-   }
+   },
+   "materials": {
+    "code": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch10-code.md",
+    "notebook edition (saved outputs and charts)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch10-notebook.md",
+    "mind map outline": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch10-mindmap.md",
+    "class activities (AhaSlides)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch10-activities.md",
+    "podcast transcript (Japanese)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch10-podcast-ja.md",
+    "Japanese lesson (N1 study page)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch10-lesson-ja.md",
+    "quiz": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch10-quiz.md",
+    "podcast transcript": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch10-podcast.md",
+    "lecture slides": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch10-slides.md",
+    "chapter text": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch10.md"
+   },
+   "introduction": "Compare two very different downturns. Trace housing, financial markets, output, and employment to see how each shock spread through the economy."
   },
   {
    "id": "ch11",
@@ -7613,7 +7743,20 @@
    "slides": {
     "deck": "https://quarcs-lab.github.io/macro102-site/slides/ch11/",
     "markdown": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch11-slides.md"
-   }
+   },
+   "materials": {
+    "code": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch11-code.md",
+    "notebook edition (saved outputs and charts)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch11-notebook.md",
+    "mind map outline": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch11-mindmap.md",
+    "class activities (AhaSlides)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch11-activities.md",
+    "podcast transcript (Japanese)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch11-podcast-ja.md",
+    "Japanese lesson (N1 study page)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch11-lesson-ja.md",
+    "quiz": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch11-quiz.md",
+    "podcast transcript": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch11-podcast.md",
+    "lecture slides": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch11-slides.md",
+    "chapter text": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch11.md"
+   },
+   "introduction": "Build the IS curve from the national income identity. Change demand and borrowing costs to see why short-run output moves."
   },
   {
    "id": "ch12",
@@ -8569,7 +8712,20 @@
    "slides": {
     "deck": "https://quarcs-lab.github.io/macro102-site/slides/ch12/",
     "markdown": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch12-slides.md"
-   }
+   },
+   "materials": {
+    "code": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch12-code.md",
+    "notebook edition (saved outputs and charts)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch12-notebook.md",
+    "mind map outline": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch12-mindmap.md",
+    "class activities (AhaSlides)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch12-activities.md",
+    "podcast transcript (Japanese)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch12-podcast-ja.md",
+    "Japanese lesson (N1 study page)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch12-lesson-ja.md",
+    "quiz": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch12-quiz.md",
+    "podcast transcript": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch12-podcast.md",
+    "lecture slides": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch12-slides.md",
+    "chapter text": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch12.md"
+   },
+   "introduction": "Connect monetary policy to the IS and Phillips curves. Follow the path of output and inflation when the central bank changes the interest rate."
   },
   {
    "id": "ch13",
@@ -9478,7 +9634,20 @@
    "slides": {
     "deck": "https://quarcs-lab.github.io/macro102-site/slides/ch13/",
     "markdown": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch13-slides.md"
-   }
+   },
+   "materials": {
+    "code": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch13-code.md",
+    "notebook edition (saved outputs and charts)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch13-notebook.md",
+    "mind map outline": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch13-mindmap.md",
+    "class activities (AhaSlides)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch13-activities.md",
+    "podcast transcript (Japanese)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch13-podcast-ja.md",
+    "Japanese lesson (N1 study page)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch13-lesson-ja.md",
+    "quiz": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch13-quiz.md",
+    "podcast transcript": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch13-podcast.md",
+    "lecture slides": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch13-slides.md",
+    "chapter text": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch13.md"
+   },
+   "introduction": "Bring the short-run model together in the AS/AD diagram. Explore how policy rules, expectations, and different shocks shape the adjustment."
   },
   {
    "id": "ch14",
@@ -10338,7 +10507,20 @@
    "slides": {
     "deck": "https://quarcs-lab.github.io/macro102-site/slides/ch14/",
     "markdown": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch14-slides.md"
-   }
+   },
+   "materials": {
+    "code": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch14-code.md",
+    "notebook edition (saved outputs and charts)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch14-notebook.md",
+    "mind map outline": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch14-mindmap.md",
+    "class activities (AhaSlides)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch14-activities.md",
+    "podcast transcript (Japanese)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch14-podcast-ja.md",
+    "Japanese lesson (N1 study page)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch14-lesson-ja.md",
+    "quiz": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch14-quiz.md",
+    "podcast transcript": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch14-podcast.md",
+    "lecture slides": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch14-slides.md",
+    "chapter text": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch14.md"
+   },
+   "introduction": "Add risk premiums and financial frictions to the short-run model. Examine how a credit crisis, deflation, and policy constraints can deepen a recession."
   },
   {
    "id": "ch15",
@@ -10984,7 +11166,20 @@
    "slides": {
     "deck": "https://quarcs-lab.github.io/macro102-site/slides/ch15/",
     "markdown": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch15-slides.md"
-   }
+   },
+   "materials": {
+    "code": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch15-code.md",
+    "notebook edition (saved outputs and charts)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch15-notebook.md",
+    "mind map outline": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch15-mindmap.md",
+    "class activities (AhaSlides)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch15-activities.md",
+    "podcast transcript (Japanese)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch15-podcast-ja.md",
+    "Japanese lesson (N1 study page)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch15-lesson-ja.md",
+    "quiz": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch15-quiz.md",
+    "podcast transcript": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch15-podcast.md",
+    "lecture slides": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch15-slides.md",
+    "chapter text": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch15.md"
+   },
+   "introduction": "Meet the agents, shocks, and frictions inside DSGE models. Explore how productivity, labor markets, and sticky prices shape the economy’s response."
   },
   {
    "id": "ch16",
@@ -11517,7 +11712,20 @@
    "slides": {
     "deck": "https://quarcs-lab.github.io/macro102-site/slides/ch16/",
     "markdown": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch16-slides.md"
-   }
+   },
+   "materials": {
+    "code": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch16-code.md",
+    "notebook edition (saved outputs and charts)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch16-notebook.md",
+    "mind map outline": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch16-mindmap.md",
+    "class activities (AhaSlides)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch16-activities.md",
+    "podcast transcript (Japanese)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch16-podcast-ja.md",
+    "Japanese lesson (N1 study page)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch16-lesson-ja.md",
+    "quiz": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch16-quiz.md",
+    "podcast transcript": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch16-podcast.md",
+    "lecture slides": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch16-slides.md",
+    "chapter text": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch16.md"
+   },
+   "introduction": "Spread income and wealth across a lifetime. Use a two-period model to explore consumption smoothing, patience, and the role of interest rates."
   },
   {
    "id": "ch17",
@@ -12114,7 +12322,20 @@
    "slides": {
     "deck": "https://quarcs-lab.github.io/macro102-site/slides/ch17/",
     "markdown": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch17-slides.md"
-   }
+   },
+   "materials": {
+    "code": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch17-code.md",
+    "notebook edition (saved outputs and charts)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch17-notebook.md",
+    "mind map outline": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch17-mindmap.md",
+    "class activities (AhaSlides)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch17-activities.md",
+    "podcast transcript (Japanese)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch17-podcast-ja.md",
+    "Japanese lesson (N1 study page)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch17-lesson-ja.md",
+    "quiz": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch17-quiz.md",
+    "podcast transcript": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch17-podcast.md",
+    "lecture slides": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch17-slides.md",
+    "chapter text": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch17.md"
+   },
+   "introduction": "Compare the return on capital with its cost. Connect firms’ investment choices to interest rates, taxes, stock prices, and housing."
   },
   {
    "id": "ch18",
@@ -12797,7 +13018,20 @@
    "slides": {
     "deck": "https://quarcs-lab.github.io/macro102-site/slides/ch18/",
     "markdown": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch18-slides.md"
-   }
+   },
+   "materials": {
+    "code": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch18-code.md",
+    "notebook edition (saved outputs and charts)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch18-notebook.md",
+    "mind map outline": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch18-mindmap.md",
+    "class activities (AhaSlides)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch18-activities.md",
+    "podcast transcript (Japanese)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch18-podcast-ja.md",
+    "Japanese lesson (N1 study page)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch18-lesson-ja.md",
+    "quiz": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch18-quiz.md",
+    "podcast transcript": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch18-podcast.md",
+    "lecture slides": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch18-slides.md",
+    "chapter text": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch18.md"
+   },
+   "introduction": "Follow government spending, taxes, and borrowing through the budget constraint. Explore debt dynamics and the choices involved in financing public spending."
   },
   {
    "id": "ch19",
@@ -13516,7 +13750,20 @@
    "slides": {
     "deck": "https://quarcs-lab.github.io/macro102-site/slides/ch19/",
     "markdown": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch19-slides.md"
-   }
+   },
+   "materials": {
+    "code": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch19-code.md",
+    "notebook edition (saved outputs and charts)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch19-notebook.md",
+    "mind map outline": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch19-mindmap.md",
+    "class activities (AhaSlides)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch19-activities.md",
+    "podcast transcript (Japanese)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch19-podcast-ja.md",
+    "Japanese lesson (N1 study page)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch19-lesson-ja.md",
+    "quiz": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch19-quiz.md",
+    "podcast transcript": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch19-podcast.md",
+    "lecture slides": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch19-slides.md",
+    "chapter text": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch19.md"
+   },
+   "introduction": "Work through comparative advantage and the gains from exchange. Connect trade balances to saving, investment, and borrowing from the rest of the world."
   },
   {
    "id": "ch20",
@@ -14464,7 +14711,20 @@
    "slides": {
     "deck": "https://quarcs-lab.github.io/macro102-site/slides/ch20/",
     "markdown": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch20-slides.md"
-   }
+   },
+   "materials": {
+    "code": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch20-code.md",
+    "notebook edition (saved outputs and charts)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch20-notebook.md",
+    "mind map outline": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch20-mindmap.md",
+    "class activities (AhaSlides)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch20-activities.md",
+    "podcast transcript (Japanese)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch20-podcast-ja.md",
+    "Japanese lesson (N1 study page)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch20-lesson-ja.md",
+    "quiz": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch20-quiz.md",
+    "podcast transcript": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch20-podcast.md",
+    "lecture slides": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch20-slides.md",
+    "chapter text": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch20.md"
+   },
+   "introduction": "Compare purchasing power across countries and returns across currencies. Explore exchange rates, international finance, and policy in an open economy."
   },
   {
    "id": "ch21",
@@ -14990,7 +15250,20 @@
    "slides": {
     "deck": "https://quarcs-lab.github.io/macro102-site/slides/ch21/",
     "markdown": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch21-slides.md"
-   }
+   },
+   "materials": {
+    "code": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch21-code.md",
+    "notebook edition (saved outputs and charts)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch21-notebook.md",
+    "mind map outline": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch21-mindmap.md",
+    "class activities (AhaSlides)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch21-activities.md",
+    "podcast transcript (Japanese)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch21-podcast-ja.md",
+    "Japanese lesson (N1 study page)": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch21-lesson-ja.md",
+    "quiz": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch21-quiz.md",
+    "podcast transcript": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch21-podcast.md",
+    "lecture slides": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch21-slides.md",
+    "chapter text": "https://quarcs-lab.github.io/macro102-hub/ai/md/ch21.md"
+   },
+   "introduction": "Bring the book’s main lessons together. Revisit living standards, growth, inflation, and stabilization, then consider the questions macroeconomics still needs to answer."
   },
   {
    "id": "appA",
@@ -15433,7 +15706,14 @@
    "slides": {
     "deck": "https://quarcs-lab.github.io/macro102-site/slides/appA/",
     "markdown": "https://quarcs-lab.github.io/macro102-hub/ai/md/appA-slides.md"
-   }
+   },
+   "materials": {
+    "code": "https://quarcs-lab.github.io/macro102-hub/ai/md/appA-code.md",
+    "mind map outline": "https://quarcs-lab.github.io/macro102-hub/ai/md/appA-mindmap.md",
+    "lecture slides": "https://quarcs-lab.github.io/macro102-hub/ai/md/appA-slides.md",
+    "chapter text": "https://quarcs-lab.github.io/macro102-hub/ai/md/appA.md"
+   },
+   "introduction": "Open a notebook in Google Colab, run its code, and make it your own. Learn how to ask an AI assistant for help and check the answers it gives."
   },
   {
    "id": "appB",
@@ -15802,7 +16082,14 @@
    "slides": {
     "deck": "https://quarcs-lab.github.io/macro102-site/slides/appB/",
     "markdown": "https://quarcs-lab.github.io/macro102-hub/ai/md/appB-slides.md"
-   }
+   },
+   "materials": {
+    "code": "https://quarcs-lab.github.io/macro102-hub/ai/md/appB-code.md",
+    "mind map outline": "https://quarcs-lab.github.io/macro102-hub/ai/md/appB-mindmap.md",
+    "lecture slides": "https://quarcs-lab.github.io/macro102-hub/ai/md/appB-slides.md",
+    "chapter text": "https://quarcs-lab.github.io/macro102-hub/ai/md/appB.md"
+   },
+   "introduction": "Download macroeconomic series directly with Python. Learn how to choose sources, compare definitions, and prepare data for analysis."
   },
   {
    "id": "appC",
@@ -16347,7 +16634,14 @@
    "slides": {
     "deck": "https://quarcs-lab.github.io/macro102-site/slides/appC/",
     "markdown": "https://quarcs-lab.github.io/macro102-hub/ai/md/appC-slides.md"
-   }
+   },
+   "materials": {
+    "code": "https://quarcs-lab.github.io/macro102-hub/ai/md/appC-code.md",
+    "mind map outline": "https://quarcs-lab.github.io/macro102-hub/ai/md/appC-mindmap.md",
+    "lecture slides": "https://quarcs-lab.github.io/macro102-hub/ai/md/appC-slides.md",
+    "chapter text": "https://quarcs-lab.github.io/macro102-hub/ai/md/appC.md"
+   },
+   "introduction": "Review percentages, logarithms, growth rates, and the algebra behind the book. Connect each tool to the economic questions it helps answer."
   },
   {
    "id": "appD",
@@ -16803,7 +17097,14 @@
    "slides": {
     "deck": "https://quarcs-lab.github.io/macro102-site/slides/appD/",
     "markdown": "https://quarcs-lab.github.io/macro102-hub/ai/md/appD-slides.md"
-   }
+   },
+   "materials": {
+    "code": "https://quarcs-lab.github.io/macro102-hub/ai/md/appD-code.md",
+    "mind map outline": "https://quarcs-lab.github.io/macro102-hub/ai/md/appD-mindmap.md",
+    "lecture slides": "https://quarcs-lab.github.io/macro102-hub/ai/md/appD-slides.md",
+    "chapter text": "https://quarcs-lab.github.io/macro102-hub/ai/md/appD.md"
+   },
+   "introduction": "Use growth and development accounting to separate capital, labor, and productivity. Compare changes over time and differences in living standards across countries."
   },
   {
    "id": "appE",
@@ -17127,7 +17428,14 @@
    "slides": {
     "deck": "https://quarcs-lab.github.io/macro102-site/slides/appE/",
     "markdown": "https://quarcs-lab.github.io/macro102-hub/ai/md/appE-slides.md"
-   }
+   },
+   "materials": {
+    "code": "https://quarcs-lab.github.io/macro102-hub/ai/md/appE-code.md",
+    "mind map outline": "https://quarcs-lab.github.io/macro102-hub/ai/md/appE-mindmap.md",
+    "lecture slides": "https://quarcs-lab.github.io/macro102-hub/ai/md/appE-slides.md",
+    "chapter text": "https://quarcs-lab.github.io/macro102-hub/ai/md/appE.md"
+   },
+   "introduction": "Derive convergence from the Solow model, then test it across countries. Compare growth regressions with changes in the dispersion of incomes."
   },
   {
    "id": "appF",
@@ -17625,7 +17933,14 @@
    "slides": {
     "deck": "https://quarcs-lab.github.io/macro102-site/slides/appF/",
     "markdown": "https://quarcs-lab.github.io/macro102-hub/ai/md/appF-slides.md"
-   }
+   },
+   "materials": {
+    "code": "https://quarcs-lab.github.io/macro102-hub/ai/md/appF-code.md",
+    "mind map outline": "https://quarcs-lab.github.io/macro102-hub/ai/md/appF-mindmap.md",
+    "lecture slides": "https://quarcs-lab.github.io/macro102-hub/ai/md/appF-slides.md",
+    "chapter text": "https://quarcs-lab.github.io/macro102-hub/ai/md/appF.md"
+   },
+   "introduction": "Add schooling to the Solow model. Rebuild the Mankiw–Romer–Weil analysis and compare its findings with more recent international data."
   },
   {
    "id": "appG",
@@ -18069,7 +18384,14 @@
    "slides": {
     "deck": "https://quarcs-lab.github.io/macro102-site/slides/appG/",
     "markdown": "https://quarcs-lab.github.io/macro102-hub/ai/md/appG-slides.md"
-   }
+   },
+   "materials": {
+    "code": "https://quarcs-lab.github.io/macro102-hub/ai/md/appG-code.md",
+    "mind map outline": "https://quarcs-lab.github.io/macro102-hub/ai/md/appG-mindmap.md",
+    "lecture slides": "https://quarcs-lab.github.io/macro102-hub/ai/md/appG-slides.md",
+    "chapter text": "https://quarcs-lab.github.io/macro102-hub/ai/md/appG.md"
+   },
+   "introduction": "Revisit the Acemoglu–Johnson–Robinson study. Explore why correlation is not enough and how historical instruments are used to study institutions and income."
   },
   {
    "id": "appH",
@@ -18729,7 +19051,14 @@
    "slides": {
     "deck": "https://quarcs-lab.github.io/macro102-site/slides/appH/",
     "markdown": "https://quarcs-lab.github.io/macro102-hub/ai/md/appH-slides.md"
-   }
+   },
+   "materials": {
+    "code": "https://quarcs-lab.github.io/macro102-hub/ai/md/appH-code.md",
+    "mind map outline": "https://quarcs-lab.github.io/macro102-hub/ai/md/appH-mindmap.md",
+    "lecture slides": "https://quarcs-lab.github.io/macro102-hub/ai/md/appH-slides.md",
+    "chapter text": "https://quarcs-lab.github.io/macro102-hub/ai/md/appH.md"
+   },
+   "introduction": "Use Python and Snowdrop to write, solve, simulate, and estimate dynamic models. Let the data help determine parameters and inspect the response to shocks."
   },
   {
    "id": "appI",
@@ -19236,7 +19565,39 @@
    "slides": {
     "deck": "https://quarcs-lab.github.io/macro102-site/slides/appI/",
     "markdown": "https://quarcs-lab.github.io/macro102-hub/ai/md/appI-slides.md"
-   }
+   },
+   "materials": {
+    "code": "https://quarcs-lab.github.io/macro102-hub/ai/md/appI-code.md",
+    "mind map outline": "https://quarcs-lab.github.io/macro102-hub/ai/md/appI-mindmap.md",
+    "lecture slides": "https://quarcs-lab.github.io/macro102-hub/ai/md/appI-slides.md",
+    "chapter text": "https://quarcs-lab.github.io/macro102-hub/ai/md/appI.md"
+   },
+   "introduction": "Work with the Smets–Wouters model in Python. Recompute impulse responses and explore the roles of sticky wages, sticky prices, and monetary policy."
   }
- ]
+ ],
+ "preface": "https://quarcs-lab.github.io/macro102-hub/ai/md/preface.md",
+ "apps": {
+  "bolivia-data": {
+   "page": "https://quarcs-lab.github.io/macro102-site/apps/bolivia-data.html",
+   "markdown": "https://quarcs-lab.github.io/macro102-hub/ai/md/apps-bolivia-data.md"
+  },
+  "gmd-snapshots": {
+   "page": "https://quarcs-lab.github.io/macro102-site/apps/gmd-snapshots.html",
+   "markdown": "https://quarcs-lab.github.io/macro102-hub/ai/md/apps-gmd-snapshots.md"
+  },
+  "pwt-snapshots": {
+   "page": "https://quarcs-lab.github.io/macro102-site/apps/pwt-snapshots.html",
+   "markdown": "https://quarcs-lab.github.io/macro102-hub/ai/md/apps-pwt-snapshots.md"
+  },
+  "weo-snapshots": {
+   "page": "https://quarcs-lab.github.io/macro102-site/apps/weo-snapshots.html",
+   "markdown": "https://quarcs-lab.github.io/macro102-hub/ai/md/apps-weo-snapshots.md"
+  }
+ },
+ "data": {
+  "catalog": "https://quarcs-lab.github.io/macro102-hub/ai/data.json",
+  "files": 355,
+  "repository": "https://github.com/quarcs-lab/macro102-site/tree/main/data"
+ },
+ "not_included": "The text, scans, transcriptions, audio and translations of Jones (2024), Macroeconomics: copyrighted, not ours to share."
 }

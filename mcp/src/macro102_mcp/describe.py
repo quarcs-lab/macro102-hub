@@ -12,6 +12,7 @@ GROUPS = {
     "reading the book": ["book_overview", "list_chapters", "get_chapter", "read_section", "search_book", "get_key_results", "get_concept"],
     "practice": ["get_check_questions", "get_practice_problems", "get_quiz"],
     "resources": ["get_resources", "get_data", "read_podcast", "read_slides"],
+    "all materials and data": ["list_materials", "read_material", "read_preface", "find_data", "read_data"],
 }
 
 

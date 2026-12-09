@@ -77,7 +77,7 @@ groups = ''.join(f'<div class="ai-card"><p class="eyebrow">{esc(g["group"])}</p>
     for t in g['tools']) + '</dl></div>' for g in TOOLS['groups'])
 body += section('mcp', '02', 'THE MCP SERVER', 'Connect your assistant.',
                 f'A <a href="https://modelcontextprotocol.io">Model Context Protocol</a> server that runs on your computer and gives '
-                f'an AI assistant {n_tools} read-only tools over the whole book. It needs <a href="https://docs.astral.sh/uv/">uv</a>. '
+                f'an AI assistant {n_tools} read-only tools over the whole book and all its materials: text, code, outputs, data, quizzes, slides, podcasts and lessons. It needs <a href="https://docs.astral.sh/uv/">uv</a>. '
                 f'On first use it downloads the book’s AI files from this site (about {mb("ai/chunks.json")} for the search index), checks '
                 'each against its published SHA-256, and caches it in <code>~/.cache/macro102/</code>. It sends nothing anywhere else.',
                 code_block('Claude Code', claude_code, 'one command in a terminal')
@@ -109,21 +109,29 @@ for aud, lead, items in prompts:
     pr += '</div>'
 body += section('prompts', '04', 'EXAMPLE PROMPTS', 'Start with one of these.',
                 'Those marked MCP need the server; the others work in any assistant that can read a web page.', pr)
+SHORT = {'chapter text': 'text', 'quiz': 'quiz', 'podcast transcript': 'podcast', 'lecture slides': 'slides', 'code': 'code',
+         'notebook edition (saved outputs and charts)': 'notebook', 'mind map outline': 'mind map',
+         'class activities (AhaSlides)': 'activities', 'podcast transcript (Japanese)': 'podcast (ja)',
+         'Japanese lesson (N1 study page)': 'lesson (ja)'}
+ORDER = list(SHORT)
 rows = ''.join(
-    f'<tr><td><a href="{c["url"]}">{esc(c["title"])}</a></td><td><a href="ai/md/{c["id"]}.md">chapter</a></td>'
-    f'<td>{"<a href=" + chr(34) + "ai/md/" + c["id"] + "-quiz.md" + chr(34) + ">quiz</a>" if c.get("quiz") else "—"}</td>'
-    f'<td>{"<a href=" + chr(34) + "ai/md/" + c["id"] + "-podcast.md" + chr(34) + ">podcast</a>" if c.get("podcast") else "—"}</td>'
-    f'<td>{"<a href=" + chr(34) + "ai/md/" + c["id"] + "-slides.md" + chr(34) + ">slides</a>" if c.get("slides") else "—"}</td></tr>'
+    f'<tr><td><a href="{c["url"]}">{esc(c["title"])}</a></td><td>' + ' · '.join(
+        f'<a href="{c["materials"][k].replace(HUB, "")}">{SHORT[k]}</a>' for k in ORDER if k in c.get('materials', {})) + '</td></tr>'
     for c in AI_BOOK['chapters'])
 idx = [('ai/book.json', 'The structured index: parts, chapters, learning goals, the big idea, sections with links, Key results, check questions, notation, figures, data sources, resources and the topic map.'),
        ('ai/chunks.json', 'The search corpus: every section of the book, its practice problems and podcast transcripts, with links.'),
        ('ai/concepts.json', 'Every term the book defines, and where.'),
+       ('ai/data.json', f'Every data file of the book ({AI_BOOK["data"]["files"]} files): columns, rows and download link.'),
+       ('ai/md/preface.md', 'The Preface.'),
        ('ai/catalog.json', 'Every file with its size and SHA-256.')]
 body += section('index', '05', 'MACHINE-READABLE', 'Every file, open to any tool.',
                 f'Static files on this site: plain GET requests, no key. Rebuilt from the book on {esc(AI_BOOK["built"])}. '
+                'Everything of the book’s own is here: the text, every line of code, the saved outputs and charts, the data, '
+                'mind maps, quizzes, class activities, slides, and the podcasts and lessons in English and Japanese. Not '
+                'included: the text, scans, transcriptions, audio and translations of Jones (2024), which are not ours to share. '
                 'The Exam set of each quiz is published without its key on purpose.',
                 '<ul class="ai-files">' + ''.join(f'<li><a href="{f}">{f}</a><span>{esc(d)}</span></li>' for f, d in idx) + '</ul>'
-                + f'<div class="ai-table"><table><thead><tr><th>Chapter or appendix</th><th colspan="4">Markdown</th></tr></thead><tbody>{rows}</tbody></table></div>')
+                + f'<div class="ai-table"><table><thead><tr><th>Chapter or appendix</th><th>Everything of the chapter, as Markdown</th></tr></thead><tbody>{rows}</tbody></table></div>')
 cite = ('Mendez, C. (2026). Data Science and Macroeconomic Models: An AI-powered Python companion to intermediate '
         'macroeconomics. https://quarcs-lab.github.io/macro102-site/')
 body += section('cite', '06', 'CITE AND REUSE', 'Credit the book.',

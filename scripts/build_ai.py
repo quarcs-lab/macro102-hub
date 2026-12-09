@@ -360,6 +360,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--book', default=str(R.parent / 'macro102-site'))
     ap.add_argument('--banks', default=str(R.parent / 'macro102/.claude/skills/write-quiz/banks'))
+    ap.add_argument('--macro102', default=str(R.parent / 'macro102'), help='the private repo: only our own materials are read')
     a = ap.parse_args()
     book, banks = Path(a.book), Path(a.banks)
     out = R / 'ai'
@@ -409,6 +410,17 @@ def main():
         chapters.append(ch)
         all_chunks += chunks
         all_concepts += concepts
+    # the rest of our own materials (never the Jones text): Preface, full code, notebook edition, mind maps, activities,
+    # Japanese podcasts and lessons, app pages, the data catalogue
+    import sys
+    sys.path.insert(0, str(R / 'scripts'))
+    import build_ai_extra
+    apps, n_data = build_ai_extra.build(book, Path(a.macro102), out, HUB, RAW, chapters, all_chunks, MAX_CHUNK, None,
+                                        sections_of, clean_chapter, slug)
+    for ch in chapters:
+        intro = curriculum.get(ch['id'], {}).get('introduction')
+        if intro:
+            ch['introduction'] = intro
     # concepts: merge by term (case-insensitive), first definition first
     merged: dict[str, dict] = {}
     for c in all_concepts:
@@ -431,6 +443,10 @@ def main():
         'parts': [{'title': p, 'chapters': cs} for p, cs in PARTS],
         'tools': topics.get('tools', {}),
         'chapters': chapters,
+        'preface': f'{HUB}ai/md/preface.md',
+        'apps': apps,
+        'data': {'catalog': f'{HUB}ai/data.json', 'files': n_data, 'repository': 'https://github.com/quarcs-lab/macro102-site/tree/main/data'},
+        'not_included': 'The text, scans, transcriptions, audio and translations of Jones (2024), Macroeconomics: copyrighted, not ours to share.',
     }
     (out / 'book.json').write_text(json.dumps(book_json, ensure_ascii=False, indent=1))
     (out / 'chunks.json').write_text(json.dumps(all_chunks, ensure_ascii=False))
@@ -442,8 +458,10 @@ def main():
     # the knowledge pack
     zp = out / 'macro102-knowledge-pack.zip'
     with zipfile.ZipFile(zp, 'w', zipfile.ZIP_DEFLATED) as z:
-        z.writestr('README.md', intro + '\nOne file per chapter and appendix (<id>.md), its quiz (<id>-quiz.md), '
-                   'its podcast transcript (<id>-podcast.md) and its lecture slides (<id>-slides.md).\n')
+        z.writestr('README.md', intro + '\nOne file per chapter and appendix (<id>.md), and its materials: quiz (-quiz), podcast '
+                   'transcript (-podcast, -podcast-ja), lecture slides (-slides), every code cell (-code), the notebook edition with '
+                   'saved outputs (-notebook; its chart images are online at ' + HUB + 'ai/img/), mind-map outline (-mindmap), class '
+                   'activities (-activities) and Japanese lesson (-lesson-ja). Also preface.md and the app pages (apps-*).\n')
         for f in sorted((out / 'md').glob('*.md')):
             z.write(f, f.name)
     files = sorted([p for p in out.rglob('*') if p.is_file() and p.name != 'catalog.json'])
@@ -472,6 +490,10 @@ def llms_map(b: dict, intro: str) -> str:
            'check questions, notation, figures, data sources, resources',
            f'- [Concept index (JSON)]({HUB}ai/concepts.json): every term the book defines, with where',
            f'- [Knowledge pack (zip)]({HUB}ai/macro102-knowledge-pack.zip): all Markdown files, for NotebookLM, ChatGPT, Claude or Gemini projects',
+           f'- [Preface]({HUB}ai/md/preface.md): why the book exists, how it works, the resources for learning',
+           f'- [Data catalogue (JSON)]({HUB}ai/data.json): every data file of the book with its columns, rows and raw URL',
+           '- Snapshot and data pages: ' + ', '.join(f'[{k}]({v["markdown"]})' for k, v in b.get('apps', {}).items()),
+           '- Not included: the text, scans, transcriptions, audio and translations of Jones (2024), which are not ours to share.',
            '']
     for part in b['parts']:
         out += [f'## {part["title"]}', '']
@@ -485,7 +507,8 @@ def llms_map(b: dict, intro: str) -> str:
                 extra.append(f'[podcast transcript]({ch["podcast"]["markdown"]})')
             if ch.get('slides'):
                 extra.append(f'[slides]({ch["slides"]["markdown"]})')
-            out.append(f'- [{ch["title"]}]({ch["markdown"]}):{q} Web page: {ch["url"]}' + (f'; also {", ".join(extra)}' if extra else ''))
+            mats = ', '.join(f'[{k}]({v})' for k, v in ch.get('materials', {}).items() if v != ch['markdown'])
+            out.append(f'- [{ch["title"]}]({ch["markdown"]}):{q} Web page: {ch["url"]}' + (f'. Also: {mats}' if mats else ''))
         out.append('')
     return '\n'.join(out)
 

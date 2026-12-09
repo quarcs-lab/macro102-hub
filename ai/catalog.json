@@ -4,13 +4,13 @@
  "files": [
   {
    "path": "ai/book.json",
-   "bytes": 1102870,
-   "sha256": "d69a51453dbd2e6290441b1bfa230c1c0875ec642967de386439b196b6205b68"
+   "bytes": 1132622,
+   "sha256": "9b0314f0d303af46d179cff73c368fe57bcb79a8ec8610169cdc75fe77396189"
   },
   {
    "path": "ai/chunks.json",
-   "bytes": 4882595,
-   "sha256": "f4ff98f6d5e84aa00ef839177dfb974f50a78f15e242db2d0acb3eaa87552984"
+   "bytes": 4922982,
+   "sha256": "b8d9982a6c2d38baff27e2336e64954927ead714a59fb9644947e7c16e48e101"
   },
   {
    "path": "ai/concepts.json",
@@ -18,9 +18,1839 @@
    "sha256": "b10dcfb0754028aff88c31f6f191e118a68bf4b26008cec89ce9d5b057275092"
   },
   {
+   "path": "ai/data.json",
+   "bytes": 102106,
+   "sha256": "56c898b8c85bd3fce8643ddf0d67ad6cecb80aeec901ed35aaac2b800c930d1a"
+  },
+  {
+   "path": "ai/img/ch01/ch01-fig01-income.webp",
+   "bytes": 85862,
+   "sha256": "56bdf35d83dc6b07bc543e71dfe0ab0f8d0356d029a78cf63aeba38c05bbeae7"
+  },
+  {
+   "path": "ai/img/ch01/ch01-fig02-international-employment.webp",
+   "bytes": 41972,
+   "sha256": "8e089e1d1b5c8818daac9cb165297f66ac12df2f3778ee728efc664a34663689"
+  },
+  {
+   "path": "ai/img/ch01/ch01-fig02-us-employment.webp",
+   "bytes": 56946,
+   "sha256": "e0dbea953a6b339564c6769de3a3c4f25a1a69f54f70f9443c19e4362e871f05"
+  },
+  {
+   "path": "ai/img/ch01/ch01-fig03-inflation.webp",
+   "bytes": 84188,
+   "sha256": "6865f68581650873d998c96f3b704f129ec82d8cfc937643df63cdf76f96bea9"
+  },
+  {
+   "path": "ai/img/ch01/ch01-fig04-unemployment.webp",
+   "bytes": 67502,
+   "sha256": "7e05341b1b21a4e8ac5861dbcae46637e08a0e5d6f93cf935aeef9c9189c4c63"
+  },
+  {
+   "path": "ai/img/ch01/ch01-fig05-deficits.webp",
+   "bytes": 57376,
+   "sha256": "c0f998dd100ae2eb58ec627de5777285104a7476681aca45f4a92f708ff4020e"
+  },
+  {
+   "path": "ai/img/ch01/ch01-fig06-model-structure.webp",
+   "bytes": 42916,
+   "sha256": "a31b79b99d645f22ddc37154b0b4d0ecc93bdacb0eb60626399f913bfe00b847"
+  },
+  {
+   "path": "ai/img/ch01/ch01-fig07-long-run.webp",
+   "bytes": 54544,
+   "sha256": "125452c780b14c9027e95db5ec91b89f67cdef82fbbdd2d94aafa04d89ea9710"
+  },
+  {
+   "path": "ai/img/ch01/ch01-fig07-output-gap.webp",
+   "bytes": 45570,
+   "sha256": "92b28e6e083ca7941d5c3b03d13579b203dab1fc768f14dc2ce6cd156235c09d"
+  },
+  {
+   "path": "ai/img/ch01/ch01-fig08-labor-market.webp",
+   "bytes": 37994,
+   "sha256": "a7e541c0c69de186f70395ce41046fcd7593a5e5cb28979849f8119245a5ea91"
+  },
+  {
+   "path": "ai/img/ch01/ch01-mind-map.webp",
+   "bytes": 125382,
+   "sha256": "b977c47190deea30f6b8566694bee3cd5c46ab964b17739caeb4600b90629bf4"
+  },
+  {
+   "path": "ai/img/ch01/ch01-problem07-minimum-wage.webp",
+   "bytes": 42922,
+   "sha256": "7c450667fbb692e5e21ab01f1ab1301ecf5aaf0c1c1895886e85b60621188bdd"
+  },
+  {
+   "path": "ai/img/ch01/ch01-problem08-subsidy.webp",
+   "bytes": 42088,
+   "sha256": "2e9f1f772be33a17ddfa02fdb5140a736f49fc6724140992ccb56a22fd596613"
+  },
+  {
+   "path": "ai/img/ch02/ch02-fig01-us-gdp-composition.webp",
+   "bytes": 41482,
+   "sha256": "8c722afa8a834a9d3b0815925fb5a8ba71f13b43b14579e9705b060e7cf506ef"
+  },
+  {
+   "path": "ai/img/ch02/ch02-fig02-expenditure-share-changes.webp",
+   "bytes": 57664,
+   "sha256": "2c16ef0766539fe4e7001177f11808933ec0d9eb46e54e061fc44d3e83d49774"
+  },
+  {
+   "path": "ai/img/ch02/ch02-fig02-expenditure-shares.webp",
+   "bytes": 52750,
+   "sha256": "939211192a5194ac70cc27f0f8fefa58ef318ace391249de28620978eb36b4ae"
+  },
+  {
+   "path": "ai/img/ch02/ch02-fig03-labor-income-share.webp",
+   "bytes": 35758,
+   "sha256": "ee5a67047eb75138c2b6fdc1253a2ca2fa47dc5f42d9c94c2d9c42d91ab73ec5"
+  },
+  {
+   "path": "ai/img/ch02/ch02-fig04-gdp-deflator.webp",
+   "bytes": 33424,
+   "sha256": "9424bf7b297aa28f94c09a2d91683693c49ef3d77fda7af995d1e8c57e90459d"
+  },
+  {
+   "path": "ai/img/ch02/ch02-fig05-gdp-deflator-inflation.webp",
+   "bytes": 39048,
+   "sha256": "8fb991284064c1ba5fbe85f5531324da06da59cc6812162e278658309ddf80dd"
+  },
+  {
+   "path": "ai/img/ch02/ch02-mind-map.webp",
+   "bytes": 155158,
+   "sha256": "e065db2c4ddc74a46221a9c6372f3124edf224ea5729d86ee1f9e9f191046b50"
+  },
+  {
+   "path": "ai/img/ch02/ch02-problem07-nominal-gdp-target.webp",
+   "bytes": 23370,
+   "sha256": "a2f2734a4ca8d18e4d31cf34698267d64fb2f2e95e99647ad40ccc39e9e5a486"
+  },
+  {
+   "path": "ai/img/ch02/ch02-problem08-yuan-and-gdp-measures.webp",
+   "bytes": 26824,
+   "sha256": "ecc21d0fc57be26b766ec7faf4429a7ca3da4b6e2835ce4b90a7edaff9ae5046"
+  },
+  {
+   "path": "ai/img/ch02/ch02-problem09-base-year-bias.webp",
+   "bytes": 26352,
+   "sha256": "1f9001bd7e8bd9ee5ae1668f23c0dbcd1e09563f810ee9ec7ca92398b1f667c4"
+  },
+  {
+   "path": "ai/img/ch03/ch03-fig01-very-long-run-growth.webp",
+   "bytes": 36924,
+   "sha256": "6953bbfa48a89182b22167dcfc29406a73123b184fa407fdbd320fae7e4bbfe8"
+  },
+  {
+   "path": "ai/img/ch03/ch03-fig02-us-gdp-per-person.webp",
+   "bytes": 34514,
+   "sha256": "0d674ea480951b74ec87d542e92695ea2629a0671bbdd1b7761cc58c0aa9f90e"
+  },
+  {
+   "path": "ai/img/ch03/ch03-fig03-population-growth.webp",
+   "bytes": 23212,
+   "sha256": "d66e75e609d7a97768dc41819e519721261c7b7d2deb65c048d392eb0dadbe85"
+  },
+  {
+   "path": "ai/img/ch03/ch03-fig04-population-and-ratio-scales.webp",
+   "bytes": 38130,
+   "sha256": "c361832ec2c6b7fa7152a12cc5a858ab27bed77a4ab344a6689dd5cf08c55c7b"
+  },
+  {
+   "path": "ai/img/ch03/ch03-fig05-us-gdp-fitted-trend.webp",
+   "bytes": 38356,
+   "sha256": "d6ee4529f022ff7fa06c5a151da9bc9aea4ba9764a695689effe25a57aad4bc3"
+  },
+  {
+   "path": "ai/img/ch03/ch03-fig05-us-gdp-two-percent-trend.webp",
+   "bytes": 38548,
+   "sha256": "356628eaa168bfde4afc051b532925dbc7a285879d3e697b91cde2d31658f9a7"
+  },
+  {
+   "path": "ai/img/ch03/ch03-fig06-international-gdp-since-1870.webp",
+   "bytes": 64918,
+   "sha256": "1b0979f510d4a866634441a03c242f7ed608f126a7ca4af8f1caabaaec3f93cd"
+  },
+  {
+   "path": "ai/img/ch03/ch03-fig07-income-levels-and-growth.webp",
+   "bytes": 40192,
+   "sha256": "02e6091c7b0cd0b6d6147bfe3de3464044220ce28a135df619de10e53ab6cb65"
+  },
+  {
+   "path": "ai/img/ch03/ch03-fig08-world-income-distribution.webp",
+   "bytes": 34036,
+   "sha256": "3802c0f20ba42f8657e34b1dde96a5069f082d9dd0660da8ffe56e60870a8b73"
+  },
+  {
+   "path": "ai/img/ch03/ch03-fig09-country-growth-components-since-1950.webp",
+   "bytes": 38238,
+   "sha256": "3b2d2d5498a270e39effa0416669ffbfd1c19f76042f13401b1d8c856e7eda4e"
+  },
+  {
+   "path": "ai/img/ch03/ch03-fig09-us-growth-components-since-1870.webp",
+   "bytes": 44204,
+   "sha256": "0cf509546a05ed279d1613ef7596afe76774c059b6315c8756747c9c350a4f6c"
+  },
+  {
+   "path": "ai/img/ch03/ch03-mind-map.webp",
+   "bytes": 179806,
+   "sha256": "0aa57e5987f79fe3bc984a759c417e1f4f46c41cd335dfda8383c925aea3d76c"
+  },
+  {
+   "path": "ai/img/ch03/ch03-problem08-world-population-doubling.webp",
+   "bytes": 37906,
+   "sha256": "526869a933b1ac23623968d27af9d10bcef11bb55ef5f7e0d31050827402a900"
+  },
+  {
+   "path": "ai/img/ch03/ch03-problem09-niger-growth-components.webp",
+   "bytes": 41136,
+   "sha256": "0db3b100b1ad30594791e7148e15eba1f576baf312acbc66d34218a7dfcc1aa6"
+  },
+  {
+   "path": "ai/img/ch03/ch03-problem10-poverty-distribution.webp",
+   "bytes": 34320,
+   "sha256": "4d24acb5a56ccc816784b51d2139f7eea6ee8d7b0d1ccae647b73b1015c47dac"
+  },
+  {
+   "path": "ai/img/ch04/ch04-fig01-diminishing-capital-productivity.webp",
+   "bytes": 27664,
+   "sha256": "92f2210dc30ed5a25362078022bb479d27ae8bdef11dab01454783fca843fedb"
+  },
+  {
+   "path": "ai/img/ch04/ch04-fig02-capital-and-labor-markets.webp",
+   "bytes": 37848,
+   "sha256": "db4ebbb87a81ef4d20fc67c382b805e6fa86832c51133876da684247e8cfeb73"
+  },
+  {
+   "path": "ai/img/ch04/ch04-fig03-international-real-share-prices.webp",
+   "bytes": 37448,
+   "sha256": "934603449cf362d841d09fdf1e24e0550154b4477c6993e0745da341d08842ff"
+  },
+  {
+   "path": "ai/img/ch04/ch04-fig03-sp500-real-index.webp",
+   "bytes": 42292,
+   "sha256": "11aed65a93baf54b25a80d6caf436050f73c046b89f4e8865f908e96fb58a1fd"
+  },
+  {
+   "path": "ai/img/ch04/ch04-fig04-capital-and-predicted-income.webp",
+   "bytes": 34262,
+   "sha256": "42eb29bb0389b48cb9990bf4b44de71429fe13b5b0a959ca317faf5d5e835b3b"
+  },
+  {
+   "path": "ai/img/ch04/ch04-fig05-predicted-versus-actual-income.webp",
+   "bytes": 42910,
+   "sha256": "d23eb38425b8e33fece5b9b42c5ed4c47ac03aaf5565aa784cfea337aa031c64"
+  },
+  {
+   "path": "ai/img/ch04/ch04-fig06-us-china-production-functions.webp",
+   "bytes": 41244,
+   "sha256": "f941dcb04b1c6db0bd8b1212afa2ed9394f5faa731d54554a8751ba35a6e58b2"
+  },
+  {
+   "path": "ai/img/ch04/ch04-fig07-measured-total-factor-productivity.webp",
+   "bytes": 33692,
+   "sha256": "c19ad36ed2b833faa2ed9a5954c9f35fe593251ea78b0d06fac24302cafe2d1e"
+  },
+  {
+   "path": "ai/img/ch04/ch04-fig08-china-russia-gdp-per-person.webp",
+   "bytes": 40984,
+   "sha256": "59cdc295fff4ebf3de1d2e566b74ec6a4592f555986c0f621cb86f58f1810727"
+  },
+  {
+   "path": "ai/img/ch04/ch04-mind-map.webp",
+   "bytes": 181056,
+   "sha256": "71508594ca95e09405e7ee3483258f8f8aa896f00a2b12c6b63492cb9b6053fc"
+  },
+  {
+   "path": "ai/img/ch04/ch04-problem07-investment-tax-credit.webp",
+   "bytes": 28014,
+   "sha256": "9c22241a73764912cc516d07b58d2d67d12219dbd44ed672758e5fdb5a18c2c4"
+  },
+  {
+   "path": "ai/img/ch04/ch04-problem08-investment-versus-productivity.webp",
+   "bytes": 37504,
+   "sha256": "f9f2ddda33c78b11499f35b95d3a615b9f8e578bc54e5140c949bfc789c1e421"
+  },
+  {
+   "path": "ai/img/ch04/ch04-problem09-india-income-reform.webp",
+   "bytes": 45624,
+   "sha256": "44ee51b8c7f238566520881dfd9ec95376765c3f6182726209ab54700880b1a9"
+  },
+  {
+   "path": "ai/img/ch05/ch05-fig01-solow-diagram.webp",
+   "bytes": 34490,
+   "sha256": "0383d2fd7919610d57c53f04a085d16d4f869b1dc32bf044e8d0f0e918b573f6"
+  },
+  {
+   "path": "ai/img/ch05/ch05-fig02-solow-output-and-consumption.webp",
+   "bytes": 41100,
+   "sha256": "2b5c876338ea66ffa7e467a07f5e81c6b9d63bf5f37dc674b3140413fb215b8a"
+  },
+  {
+   "path": "ai/img/ch05/ch05-fig03-investment-and-capital-output-ratios.webp",
+   "bytes": 38654,
+   "sha256": "beba1d56782dc670a3d17c91a7f32401458afdd8e1c1754bc722dbdb2da8baa3"
+  },
+  {
+   "path": "ai/img/ch05/ch05-fig04-investment-rate-increase.webp",
+   "bytes": 38142,
+   "sha256": "05f49b21920b4bc8880aca6f5a22e3f182094f0eb335808df7a2081fc0c05107"
+  },
+  {
+   "path": "ai/img/ch05/ch05-fig05-output-after-investment-increase.webp",
+   "bytes": 37838,
+   "sha256": "4a60217f4f824cace4335b2cc8c38af3221bd835c592c705a770f8af194c5269"
+  },
+  {
+   "path": "ai/img/ch05/ch05-fig06-depreciation-rate-increase.webp",
+   "bytes": 36470,
+   "sha256": "d7ceff00da84beea2dcf051b8032913132b590278793b71addca0316476c97e4"
+  },
+  {
+   "path": "ai/img/ch05/ch05-fig07-output-after-depreciation-increase.webp",
+   "bytes": 37516,
+   "sha256": "b3244e0f4136ec3e567b483d9f2a6305fce9d7d9e967fbaf51d48309e8755043"
+  },
+  {
+   "path": "ai/img/ch05/ch05-fig08-oecd-growth-convergence.webp",
+   "bytes": 32496,
+   "sha256": "fbb5a3fdb42bd06dadaea5247fdc31211af7b271eb19ba1b63545c4a089f83e7"
+  },
+  {
+   "path": "ai/img/ch05/ch05-fig09-world-growth-convergence.webp",
+   "bytes": 41518,
+   "sha256": "26c81a195d3e780e787555081e9888547fa51ced1543d128110054af029283eb"
+  },
+  {
+   "path": "ai/img/ch05/ch05-fig10-korea-philippines-investment.webp",
+   "bytes": 50488,
+   "sha256": "e4fdaeeb5b5e2ad531ec8e84912c2e898aaa3bf1edc921d315a52c944f140e6d"
+  },
+  {
+   "path": "ai/img/ch05/ch05-fig11-solow-population-growth.webp",
+   "bytes": 37114,
+   "sha256": "ceb5494d4247183d347f4df1b7fc8791122ded8e78b0b1b2d1586794ea8205f0"
+  },
+  {
+   "path": "ai/img/ch05/ch05-fig12-earthquake-capital-loss.webp",
+   "bytes": 42598,
+   "sha256": "336658612020e830726f5cd29791dc36e510ae39089faeebaba7648ca4aa384c"
+  },
+  {
+   "path": "ai/img/ch05/ch05-fig13-output-recovery-after-earthquake.webp",
+   "bytes": 24706,
+   "sha256": "4aaa69f33d1c82c208775c2ed60c67734d51b9b3688fde61eedf19e1bd20b2ea"
+  },
+  {
+   "path": "ai/img/ch05/ch05-mind-map.webp",
+   "bytes": 115916,
+   "sha256": "5a8c9762505d40396989a98728f75d328796ee8a1246f9f07387383d475345c4"
+  },
+  {
+   "path": "ai/img/ch05/ch05-problem07-storms-and-depreciation.webp",
+   "bytes": 33886,
+   "sha256": "90275b65aa9cdb5fdccdebbc744d0eef65043d6be30989cc17bd871ff0e31438"
+  },
+  {
+   "path": "ai/img/ch05/ch05-problem08-investment-tax-break.webp",
+   "bytes": 36528,
+   "sha256": "daf7ea2f02db5effada9452fce3800685ec3203bbaec4cc8f638e4f9abc301dd"
+  },
+  {
+   "path": "ai/img/ch05/ch05-problem09-demographic-dividend.webp",
+   "bytes": 34938,
+   "sha256": "75f9ca02cf9710a7f0e41edae2b8243ae9ae5b7918e96c423b4ace7f8db3bfa6"
+  },
+  {
+   "path": "ai/img/ch05/ch05-problem10-china-investment-consumption.webp",
+   "bytes": 41320,
+   "sha256": "fe0f3391813e07877e1dcca5e75e154f44a21106ca99d5e0a0aa834b212d4150"
+  },
+  {
+   "path": "ai/img/ch06/ch06-fig01-fixed-cost-increasing-returns.webp",
+   "bytes": 44506,
+   "sha256": "d9e6b4a072cab8b7e51fc1c7c347875076c3aa38fa536c9452b82188b38b33bc"
+  },
+  {
+   "path": "ai/img/ch06/ch06-fig02-romer-balanced-growth.webp",
+   "bytes": 27798,
+   "sha256": "28657eb441ff2dae582142340802a0cda359deddb70028c121995599d1269517"
+  },
+  {
+   "path": "ai/img/ch06/ch06-fig03-research-productivity-increase.webp",
+   "bytes": 33340,
+   "sha256": "78715f9c2c424533947f25e5e4aed999f7038738994f0c0c2112a31aadd67cc5"
+  },
+  {
+   "path": "ai/img/ch06/ch06-fig04-research-share-increase.webp",
+   "bytes": 33330,
+   "sha256": "1ebbb5cb047d4b1d7644a78ec005e4e84e030557eda1e848f4ce516f4d999761"
+  },
+  {
+   "path": "ai/img/ch06/ch06-fig05-extended-commodity-prices.webp",
+   "bytes": 76638,
+   "sha256": "4c4af054a4479499dba83fe0add72ac03634ade1eaf36dd79702793bf10f7c44"
+  },
+  {
+   "path": "ai/img/ch06/ch06-fig05-industrial-commodity-price-index.webp",
+   "bytes": 43914,
+   "sha256": "f11c7142c04c5a53116e3560bdc2414d7f81aaa1420aaa54a95c85f5bb9fb895"
+  },
+  {
+   "path": "ai/img/ch06/ch06-fig05-six-commodity-prices.webp",
+   "bytes": 79494,
+   "sha256": "b5b9ff8feb53e7f79933f3489eab815418ba95a87ca211cbae10a2272e4f80b1"
+  },
+  {
+   "path": "ai/img/ch06/ch06-fig06-international-growth-slowdown.webp",
+   "bytes": 47430,
+   "sha256": "6c92114a315e8fb421ae8f0524f1e211689cc992c393d98a8c69ebc9da79995d"
+  },
+  {
+   "path": "ai/img/ch06/ch06-fig06-us-growth-slowdown.webp",
+   "bytes": 35150,
+   "sha256": "c9476e71d548db1022e9bd83dbed53f46539e3458719252030d6682c49cd7dba"
+  },
+  {
+   "path": "ai/img/ch06/ch06-fig07-word-processor-production.webp",
+   "bytes": 31866,
+   "sha256": "7dc87a1a15d9c0c0794b899e2d0a1d0718a2ba233f643d2ee8d2ba07b2e91046"
+  },
+  {
+   "path": "ai/img/ch06/ch06-fig08-output-after-investment-increase.webp",
+   "bytes": 33238,
+   "sha256": "76525a6eeaa804cf04a76075144941435f3021752ece1713cbbcf9c951aa7c4c"
+  },
+  {
+   "path": "ai/img/ch06/ch06-mind-map.webp",
+   "bytes": 147538,
+   "sha256": "305c72b207703b4a0506d342f9bc27ca387bbbe938d3840779ecf8a2c80389de"
+  },
+  {
+   "path": "ai/img/ch06/ch06-problem07-investment-and-long-run-growth.webp",
+   "bytes": 30934,
+   "sha256": "047e657a31022b3ae209420ad38f54c694de15f056a67346717b0fe6ab025b8f"
+  },
+  {
+   "path": "ai/img/ch06/ch06-problem08-research-share-plans.webp",
+   "bytes": 33436,
+   "sha256": "76667ddbd7270a45de0fd970a55c0155aa3e11cec97c35c4fc5fc660643496e7"
+  },
+  {
+   "path": "ai/img/ch06/ch06-problem09-china-investment-reduction.webp",
+   "bytes": 29970,
+   "sha256": "da073ebc08c7de6e66a860fc5276bd9bca36264c37929789ebf9fe662e950547"
+  },
+  {
+   "path": "ai/img/ch06/ch06-problem10-research-breakthrough.webp",
+   "bytes": 32066,
+   "sha256": "45a67c4525a8c49fa330e5e3b429fceb64f5297b170dae6f39f8a34b23b2f957"
+  },
+  {
+   "path": "ai/img/ch07/ch07-bathtub-unemployment-model.webp",
+   "bytes": 23258,
+   "sha256": "985aeb51cce0aaed22c7a4da371e50982d7c4f37277fa90f81a0c4eda7e6398a"
+  },
+  {
+   "path": "ai/img/ch07/ch07-fig01-international-employment-ratios.webp",
+   "bytes": 44312,
+   "sha256": "197bac87d76822970511839e7d25beac3cfd39e6531eb6c22bc064dac001b7fc"
+  },
+  {
+   "path": "ai/img/ch07/ch07-fig01-men-women-employment.webp",
+   "bytes": 44790,
+   "sha256": "78468bfcf10fb64ca772222fa129e90ca433da96b160dfae2fd062c0dfe958fd"
+  },
+  {
+   "path": "ai/img/ch07/ch07-fig01-us-employment-population-ratio.webp",
+   "bytes": 35304,
+   "sha256": "0ece1c944622354b9b457f8614798bdbe2c51c5d74063e49eb95795ec0be2ded"
+  },
+  {
+   "path": "ai/img/ch07/ch07-fig02-international-unemployment.webp",
+   "bytes": 47350,
+   "sha256": "148b18d1efe318c3f76362058715c49a20bcbc091fe29344cc27170f27b38c38"
+  },
+  {
+   "path": "ai/img/ch07/ch07-fig02-us-unemployment-rate.webp",
+   "bytes": 37910,
+   "sha256": "a1a1067bfc7dd83875b8a95a203a82317415a4b01f2920ff328d02ff662ac3b4"
+  },
+  {
+   "path": "ai/img/ch07/ch07-fig03-labor-market-equilibrium.webp",
+   "bytes": 30598,
+   "sha256": "6b1bde76bc241011c8e5fbbed81c01f94e7563c5044e791cf4f1f18df9b77048"
+  },
+  {
+   "path": "ai/img/ch07/ch07-fig04-income-tax-wedge.webp",
+   "bytes": 38572,
+   "sha256": "e29ff40889593c092826f3b818ea031766fb041bcf1060f216cba512b51cd4f6"
+  },
+  {
+   "path": "ai/img/ch07/ch07-fig05-labor-demand-reduction.webp",
+   "bytes": 34360,
+   "sha256": "24f67b3db29b402f551010558953ac2d41cb1a5054499df7edda859828643fe2"
+  },
+  {
+   "path": "ai/img/ch07/ch07-fig06-wage-rigidity-and-unemployment.webp",
+   "bytes": 37736,
+   "sha256": "536ef8abf4ac43480edb8b7b883fff30a495e0489b34487fa4888a9ba0bb86a2"
+  },
+  {
+   "path": "ai/img/ch07/ch07-fig07-international-long-run-unemployment.webp",
+   "bytes": 60950,
+   "sha256": "0598f6a006ee8b358cac1103718b6c0caac2ead8bd55787a61d1fa99c704b501"
+  },
+  {
+   "path": "ai/img/ch07/ch07-fig07-us-europe-japan-unemployment.webp",
+   "bytes": 51132,
+   "sha256": "7bd994c1141e78bc11e1739577fcfdcd4c1a8808047190a8aaf7a109fb368aa3"
+  },
+  {
+   "path": "ai/img/ch07/ch07-fig08-college-attainment-and-premiums.webp",
+   "bytes": 26134,
+   "sha256": "dcd7cf519dac9449b2291bb1090d06b0e2489b61ade6d2afe3326a0bc44d312d"
+  },
+  {
+   "path": "ai/img/ch07/ch07-fig08-college-wages-and-employment.webp",
+   "bytes": 39884,
+   "sha256": "075a8dced6a8dac30d3ea2c70996643fdb3097be40f3161fb307f0c75100975f"
+  },
+  {
+   "path": "ai/img/ch07/ch07-fig08-international-college-premiums.webp",
+   "bytes": 32538,
+   "sha256": "97f4cef6857c5a15c681eafced3b86c1102aab8e450cb79a6f280d2961f38c5e"
+  },
+  {
+   "path": "ai/img/ch07/ch07-fig09-rising-return-to-education.webp",
+   "bytes": 51436,
+   "sha256": "e590cef7e7fefeb386e214ad58dc3ba296544f55523a61910cb2be042a70b7da"
+  },
+  {
+   "path": "ai/img/ch07/ch07-fig10-international-manufacturing-shares.webp",
+   "bytes": 39272,
+   "sha256": "2aebaeb1ac590ecbecfa4078ca8ee1a420bd63dd7e1cea39fc9e1d4774c24b0b"
+  },
+  {
+   "path": "ai/img/ch07/ch07-fig10-us-manufacturing-employment.webp",
+   "bytes": 32592,
+   "sha256": "260fb47be4ba292329bacd16e1f545ce089e44331913a2a98a18893653ac890e"
+  },
+  {
+   "path": "ai/img/ch07/ch07-fig11-international-top-income-shares.webp",
+   "bytes": 52456,
+   "sha256": "e0f74222f6ba3e48e38929a6798c548d78046d99b1c778a0dc96fd9777ec0484"
+  },
+  {
+   "path": "ai/img/ch07/ch07-fig11-us-france-top-income-shares.webp",
+   "bytes": 49324,
+   "sha256": "0c0e7eecee69559f11e2c2116fecbfa3445d41469670600b2f62d607a7f1fb4d"
+  },
+  {
+   "path": "ai/img/ch07/ch07-fig12-china-us-percentile-growth.webp",
+   "bytes": 34190,
+   "sha256": "5a3459bfe1f0f7e1c936ac05d08bceb0b41b519c053137ee954f08591ac8a42e"
+  },
+  {
+   "path": "ai/img/ch07/ch07-fig12-growth-by-income-percentile.webp",
+   "bytes": 47714,
+   "sha256": "6161fb8ff66a59777746145c811b460c2e526130d226b848e21388d891dfcade"
+  },
+  {
+   "path": "ai/img/ch07/ch07-fig13-declining-college-premium.webp",
+   "bytes": 46982,
+   "sha256": "7b76e031a54d5b0f927813d92ec9bf45f80cc5ac9881c759cae03a5b4d6e09d5"
+  },
+  {
+   "path": "ai/img/ch07/ch07-mind-map.webp",
+   "bytes": 144456,
+   "sha256": "f5833ab41a3fe9b858a431713b85838fef92f5b09b3fbd8462f87d90c0db490a"
+  },
+  {
+   "path": "ai/img/ch07/ch07-present-discounted-wages.webp",
+   "bytes": 28348,
+   "sha256": "f38d9a0a52ae606c53415e4c5d692cfd6fc723e847f5d374558ff21a7496610a"
+  },
+  {
+   "path": "ai/img/ch07/ch07-problem08-natural-unemployment-rate.webp",
+   "bytes": 23534,
+   "sha256": "9c145bcfa88aed31f4b4d05f4db967d151c640fef0f90acca4597e5dce7c862f"
+  },
+  {
+   "path": "ai/img/ch07/ch07-problem09-minimum-wage.webp",
+   "bytes": 39554,
+   "sha256": "86030d802024820b7120fdee299888d0870cda2efc4b98de9899c6d3f65ffbb5"
+  },
+  {
+   "path": "ai/img/ch07/ch07-problem10-income-tax-revenue.webp",
+   "bytes": 38030,
+   "sha256": "10b0ecf6a3e8ad13991a3f60bd6107d85f9fc29eafea48546465b715f71af636"
+  },
+  {
+   "path": "ai/img/ch07/ch07-problem11-free-college-wage-gap.webp",
+   "bytes": 51272,
+   "sha256": "ae674057a9e151764bc210baf0e739a325d1e4cff17a196c1687ca962825719b"
+  },
+  {
+   "path": "ai/img/ch08/ch08-fig01-us-inflation.webp",
+   "bytes": 40132,
+   "sha256": "72394b8b3ac8d0736485ff9d3febbe72347b690c22f8c00c796579fe14fa82a3"
+  },
+  {
+   "path": "ai/img/ch08/ch08-fig02-high-inflation-country-share.webp",
+   "bytes": 28512,
+   "sha256": "12bea4f316830c0056464ee2af06d0593ef52aa9b3abc9e935e845e4040c3205"
+  },
+  {
+   "path": "ai/img/ch08/ch08-fig03-m2-velocity.webp",
+   "bytes": 29068,
+   "sha256": "cc1b30d1104902c5843ec62d2b031a26de05c2f60883a673307adc2474d4bc37"
+  },
+  {
+   "path": "ai/img/ch08/ch08-fig03-us-money-growth-inflation.webp",
+   "bytes": 39524,
+   "sha256": "aa37a54b2bc97fc8a5aa637fff984e60c45396df3124e85b2220cb370b0ac23e"
+  },
+  {
+   "path": "ai/img/ch08/ch08-fig04-world-money-growth-inflation.webp",
+   "bytes": 52136,
+   "sha256": "6077625780e6319845e1dc90fb00c930ce7ae4f0bc4b09a60ac8c27323896e28"
+  },
+  {
+   "path": "ai/img/ch08/ch08-fig05-us-real-nominal-interest-rates.webp",
+   "bytes": 44576,
+   "sha256": "0825cf77746cd32bd14dfa214273385d42535790567605d2d4619af504916183"
+  },
+  {
+   "path": "ai/img/ch08/ch08-fig06-argentina-brazil-russia-hyperinflation.webp",
+   "bytes": 40658,
+   "sha256": "399d68d543febc82c194779d3b5c84eb4ff5cd378beba4027a70502dcccd8f1b"
+  },
+  {
+   "path": "ai/img/ch08/ch08-fig07-high-inflation-peaks.webp",
+   "bytes": 39804,
+   "sha256": "13371bec7e6a49be6d367dd50abc14f3dbb4da7edcc9a65304718301222995f5"
+  },
+  {
+   "path": "ai/img/ch08/ch08-fig07-mexico-nigeria-venezuela-inflation.webp",
+   "bytes": 50520,
+   "sha256": "e6f3ced73e0b4d848da1e5876e12fa0f347e7cda4e763bc902cf003fe471b366"
+  },
+  {
+   "path": "ai/img/ch08/ch08-mind-map.webp",
+   "bytes": 144352,
+   "sha256": "3e6956d525a04b01daf33e384e15fde062e968dc6beceaf76c67d56414cd0c67"
+  },
+  {
+   "path": "ai/img/ch08/ch08-problem08-india-inflation-target.webp",
+   "bytes": 36014,
+   "sha256": "5191ad9ef7698674de2f6f59a05e9db4bed226ccea989bfa64105ae251d1017b"
+  },
+  {
+   "path": "ai/img/ch08/ch08-problem09-inflation-interest-tax.webp",
+   "bytes": 38184,
+   "sha256": "384ee0b553b08893a9efc7b693e7a21967d182ecdb732e8879ea41c94da65bb1"
+  },
+  {
+   "path": "ai/img/ch08/ch08-problem10-seigniorage-deficit.webp",
+   "bytes": 37076,
+   "sha256": "80a66d6d658c3c4d9d171fd8d689bdc98a64271b3ef3f761cc7facb229bca02f"
+  },
+  {
+   "path": "ai/img/ch09/ch09-fig01-economic-fluctuations.webp",
+   "bytes": 38324,
+   "sha256": "7909a5678fc411dcb37cae8cea9307c7d6ca88a1b57c3ae33b0305acd71811b2"
+  },
+  {
+   "path": "ai/img/ch09/ch09-fig02-us-actual-potential-gdp.webp",
+   "bytes": 35090,
+   "sha256": "bedfbc4c624a041225edc925b43bbd610a4e9d374f668632cc9428e65cd25695"
+  },
+  {
+   "path": "ai/img/ch09/ch09-fig03-us-output-gap.webp",
+   "bytes": 56066,
+   "sha256": "1d43590c23b2773fa9476d74e2dcc63419caeef910fb001baef98d0736ab5cd4"
+  },
+  {
+   "path": "ai/img/ch09/ch09-fig04-us-employment-changes.webp",
+   "bytes": 34932,
+   "sha256": "973338faad49dd83020dfc8a18d5be304799924970b6d173df133a9930a28ade"
+  },
+  {
+   "path": "ai/img/ch09/ch09-fig05-us-inflation.webp",
+   "bytes": 57022,
+   "sha256": "03d461760b66be759ed5845fa2a4a2599208abfe7bf6d477be659ae8a9392411"
+  },
+  {
+   "path": "ai/img/ch09/ch09-fig06-phillips-curve.webp",
+   "bytes": 33578,
+   "sha256": "2b2c158eaa80ea9cd15aeb52589f9c09432620120db9111486072e25c82d9a52"
+  },
+  {
+   "path": "ai/img/ch09/ch09-fig07-measured-phillips-curve.webp",
+   "bytes": 42330,
+   "sha256": "bba00592e9260ced1aa5f016f449255c2a25aeab8590d2a557070390068618e3"
+  },
+  {
+   "path": "ai/img/ch09/ch09-fig08-us-okuns-law.webp",
+   "bytes": 39494,
+   "sha256": "6af12e89733d09df6d358ea9eafe821ae7255f870854fb559bdfd566bce6fb56"
+  },
+  {
+   "path": "ai/img/ch09/ch09-fig09-boom-inflation-path.webp",
+   "bytes": 38982,
+   "sha256": "80fe5f165ead64a0376420eee9a77ff54743d99b783fee18448c1f2bcead61d2"
+  },
+  {
+   "path": "ai/img/ch09/ch09-mind-map.webp",
+   "bytes": 126086,
+   "sha256": "d5ed43ea6778530c118d4fc4308ca60aef398988bff2508ab1a6a5a99edb72ed"
+  },
+  {
+   "path": "ai/img/ch09/ch09-problem08-germany-spain-okuns-law.webp",
+   "bytes": 34288,
+   "sha256": "d90c3784e7b26db9000317e64949f5c3a830542c1a23bdf743717f5550323086"
+  },
+  {
+   "path": "ai/img/ch09/ch09-problem09-election-boom-inflation.webp",
+   "bytes": 36648,
+   "sha256": "c78b8004277ef2838fec7c5d47671fbb6435d7023270befe696fe4305e514b99"
+  },
+  {
+   "path": "ai/img/ch09/ch09-problem10-growth-slump-threshold.webp",
+   "bytes": 39226,
+   "sha256": "65696fe941f087b8bbc9a71a38531e7a675ab45172a8ce1f21066fdac9ea90aa"
+  },
+  {
+   "path": "ai/img/ch10/ch10-fig01-international-house-prices.webp",
+   "bytes": 36902,
+   "sha256": "fbfa27785fb877c7c1f416671774197049198c596620eaf05ab6a368266bc2e8"
+  },
+  {
+   "path": "ai/img/ch10/ch10-fig01-us-housing-bubble.webp",
+   "bytes": 41284,
+   "sha256": "ead05a7428b53a7b3bf93c8328e89a471b4669d7a3ee6a051125b02cf24107e0"
+  },
+  {
+   "path": "ai/img/ch10/ch10-fig02-fed-funds-rate.webp",
+   "bytes": 32004,
+   "sha256": "486ebeefcc1b20cdf855ba9b92fc89993d5d732847c10525dc6e0b68947f5e83"
+  },
+  {
+   "path": "ai/img/ch10/ch10-fig02-international-policy-rates.webp",
+   "bytes": 29234,
+   "sha256": "019110cb520ef13a7f6898d2024536228258ffd44733b8ef419d1c2490a0ee17"
+  },
+  {
+   "path": "ai/img/ch10/ch10-fig03-international-money-market-spreads.webp",
+   "bytes": 42040,
+   "sha256": "98c6efe6d820592994ba2cb6e8b4d9a356b9a7d7def7e990714f6340344d26e1"
+  },
+  {
+   "path": "ai/img/ch10/ch10-fig03-us-money-market-spreads.webp",
+   "bytes": 57212,
+   "sha256": "06dda0273d1bc0fca46c1eee4608c850d9f5f4cce6f6c1939e7280be9da001f3"
+  },
+  {
+   "path": "ai/img/ch10/ch10-fig04-international-real-stock-prices.webp",
+   "bytes": 43244,
+   "sha256": "487825afb770f0b6ed8d6d560a36825165cc03c3d53655bb14cb45bc46829f74"
+  },
+  {
+   "path": "ai/img/ch10/ch10-fig04-real-sp500.webp",
+   "bytes": 39648,
+   "sha256": "5f3acdbfed88230a19c14fb43487bbb85aee6238e29096c41a604362f3bf4d86"
+  },
+  {
+   "path": "ai/img/ch10/ch10-fig05-covid-deaths-gdp-loss.webp",
+   "bytes": 42846,
+   "sha256": "4ac91c4c4f3e8f74b414ce6ba7a9be70e7da03012d5f1bcb12e1762afc4a97d7"
+  },
+  {
+   "path": "ai/img/ch10/ch10-fig06-oecd-gdp.webp",
+   "bytes": 66784,
+   "sha256": "544710c53d92cdf0ab990576d43b1b11d77f7f341a65285aec6b86181ab12d5a"
+  },
+  {
+   "path": "ai/img/ch10/ch10-fig07-international-employment.webp",
+   "bytes": 39618,
+   "sha256": "382d8c0eb957d68735fbd1e09530254baa283551ef874be5338344f4813a98d0"
+  },
+  {
+   "path": "ai/img/ch10/ch10-fig07-us-nonfarm-employment.webp",
+   "bytes": 31910,
+   "sha256": "a0a9a766025aaca195f2a04976b2b610c76dd4ade4633e7b049400b7491a8954"
+  },
+  {
+   "path": "ai/img/ch10/ch10-fig08-oecd-output-gaps.webp",
+   "bytes": 41380,
+   "sha256": "2c4da0e7734d4a52cd23d28dd0c36909f8b8744357f0b6377b1a41026133ad14"
+  },
+  {
+   "path": "ai/img/ch10/ch10-fig08-us-output-gap.webp",
+   "bytes": 45504,
+   "sha256": "1d29a3b928aa268fe02da341493626d021a9af3acd73edfc3b5d500e454d8ae4"
+  },
+  {
+   "path": "ai/img/ch10/ch10-fig09-international-unemployment.webp",
+   "bytes": 36242,
+   "sha256": "9159154375a15c292e61372e5d89e51157e3cd40b34e8a14e0d047d969517470"
+  },
+  {
+   "path": "ai/img/ch10/ch10-fig09-us-unemployment.webp",
+   "bytes": 35336,
+   "sha256": "de34bf68b227ebadc342ceebb7f6c826db50c14078187344d9a9de352432a6c1"
+  },
+  {
+   "path": "ai/img/ch10/ch10-fig10-international-inflation.webp",
+   "bytes": 55280,
+   "sha256": "5706409e6fde103242e953120957ea6817f215819625a83209980c77fedaa1b4"
+  },
+  {
+   "path": "ai/img/ch10/ch10-fig10-us-uk-euro-area-cpi-inflation.webp",
+   "bytes": 54356,
+   "sha256": "2deebb7e8f40e79400b02e0966f5e6cba15a075519ec4c749634efa4bc4b7814"
+  },
+  {
+   "path": "ai/img/ch10/ch10-fig11-core-inflation.webp",
+   "bytes": 47954,
+   "sha256": "fa4371658745191034ed198dbff2f82b69e050f0449663f2aba31586baaa8325"
+  },
+  {
+   "path": "ai/img/ch10/ch10-mind-map.webp",
+   "bytes": 178606,
+   "sha256": "7eb88f694048574953b6f28368dbff6c0b503da7afdf484edd8b6cf7e54bdceb"
+  },
+  {
+   "path": "ai/img/ch10/ch10-problem08-slump-depth-duration.webp",
+   "bytes": 29206,
+   "sha256": "361231c55e442965b60176be3d72592bd0f6a2320f9c9706621bc4fe576fd030"
+  },
+  {
+   "path": "ai/img/ch10/ch10-problem09-svb-bank-run.webp",
+   "bytes": 33452,
+   "sha256": "67ec2a5febac77e32b536b4f565a4498a21cce6a8dee2fda9d11bcabff6b418c"
+  },
+  {
+   "path": "ai/img/ch10/ch10-problem10-lockdown-cost-benefit.webp",
+   "bytes": 23162,
+   "sha256": "3839c6c3a9fc49361068899808663a161a2fad1023f8e0bbb6e91cc196a7a928"
+  },
+  {
+   "path": "ai/img/ch11/ch11-fig01-introducing-is-curve.webp",
+   "bytes": 27040,
+   "sha256": "3f721d675a0dfb29a70dcfab7ea033e1ca614867971f89bef8ce84a70e35b92f"
+  },
+  {
+   "path": "ai/img/ch11/ch11-fig02-is-curve.webp",
+   "bytes": 27856,
+   "sha256": "4e5aaac7f0a87e997c6ca0f90fb5d04f94035b06ed67698a2b0fb94a3c5d8d1b"
+  },
+  {
+   "path": "ai/img/ch11/ch11-fig03-interest-rate-increase.webp",
+   "bytes": 30398,
+   "sha256": "8ff76d6cdcffc386f1ea6fca07da51c631a1dbf6b20945e11091830b2ba164d9"
+  },
+  {
+   "path": "ai/img/ch11/ch11-fig04-aggregate-demand-shock.webp",
+   "bytes": 32568,
+   "sha256": "36c18b9bdf9a9ad104e1680d062842e6275754d267dc6fd0f39b33e49ae8a25e"
+  },
+  {
+   "path": "ai/img/ch11/ch11-fig05-life-cycle-consumption.webp",
+   "bytes": 33764,
+   "sha256": "79041c5e3c7a653d328f0286edb33d17d167acf056944cbef990ffb25d6b9e4e"
+  },
+  {
+   "path": "ai/img/ch11/ch11-fig06-cbo-unemployment-forecasts.webp",
+   "bytes": 52422,
+   "sha256": "196b1d6db6bb192f91f49f263f5eca78bf3a00edb90d4e11d58f8de0a8c45871"
+  },
+  {
+   "path": "ai/img/ch11/ch11-fig07-interest-rate-reduction.webp",
+   "bytes": 30722,
+   "sha256": "f7ba90ff35a82412891fc7c915646a6299e4e046e36b521bdb5754a99a24ac35"
+  },
+  {
+   "path": "ai/img/ch11/ch11-fig08-pessimistic-consumers.webp",
+   "bytes": 32410,
+   "sha256": "0a04b24393aa72a6d529b3ee11685564f9c83a028cd49c033713a0e40241e0b3"
+  },
+  {
+   "path": "ai/img/ch11/ch11-fig09-information-technology-improvement.webp",
+   "bytes": 33726,
+   "sha256": "a8e2994b541554671759d46e74d0dc2d63eae70d5f8062784d4d55941b074118"
+  },
+  {
+   "path": "ai/img/ch11/ch11-mind-map.webp",
+   "bytes": 171998,
+   "sha256": "1f110e88c2402231ffc72d050c8a2e5b89bd6b8ea6f6903d9c3b23b45cc2b785"
+  },
+  {
+   "path": "ai/img/ch11/ch11-problem07-longevity-retirement.webp",
+   "bytes": 34624,
+   "sha256": "39eceab64c01a6cccf61fcd64c1bc735ae3a76806480dbdbfc41c30e54f1ec27"
+  },
+  {
+   "path": "ai/img/ch11/ch11-problem08-boom-uncertain-is-slope.webp",
+   "bytes": 32872,
+   "sha256": "f9f1c5a08251bc565677c3656576fb88df0b79193be49f73cc977c06abd0b734"
+  },
+  {
+   "path": "ai/img/ch11/ch11-problem09-natural-rate-change.webp",
+   "bytes": 34788,
+   "sha256": "f5ff4fec38aade53a01c5e765a99bb910a3c8690ef843e3d3fefdf908829488b"
+  },
+  {
+   "path": "ai/img/ch11/ch11-problem10-automatic-stabilizers-multiplier.webp",
+   "bytes": 34034,
+   "sha256": "4cbf7fabfe1818a94e01498e011e288619f571af91965f91861ecc06866d9532"
+  },
+  {
+   "path": "ai/img/ch12/ch12-fig01-short-run-model-structure.webp",
+   "bytes": 36636,
+   "sha256": "fc2320a267cb7174a1eb12d181585078063538289360b9ff5e16dcd1b1c86f4b"
+  },
+  {
+   "path": "ai/img/ch12/ch12-fig02-fed-funds-policy-rates.webp",
+   "bytes": 46776,
+   "sha256": "753eef57396066b1c2adaa1e34f575cd4281d7ec995494cadfc2f2bbbe24cdd5"
+  },
+  {
+   "path": "ai/img/ch12/ch12-fig03-is-mp-curves.webp",
+   "bytes": 24404,
+   "sha256": "ff50f85c837ce87b9241839963656ab3000c7ce2421fe84c6f35389d8549d2d8"
+  },
+  {
+   "path": "ai/img/ch12/ch12-fig04-interest-rate-increase.webp",
+   "bytes": 27532,
+   "sha256": "09e30d51356b93e218af0e4f57234bcc6950401a21978b29169a4b61002daec2"
+  },
+  {
+   "path": "ai/img/ch12/ch12-fig05-housing-bubble-stabilization.webp",
+   "bytes": 45854,
+   "sha256": "ddc40b7a9e0b375919b3bca1a3cb3a1198919662dd3e4428c391b027912f7f59"
+  },
+  {
+   "path": "ai/img/ch12/ch12-fig06-international-term-spreads.webp",
+   "bytes": 42792,
+   "sha256": "f8080e33aaa4a0088ee2191add41670fb35a76edee5f6f97f54645d3dd9d7c70"
+  },
+  {
+   "path": "ai/img/ch12/ch12-fig06-treasury-yield-curves.webp",
+   "bytes": 44358,
+   "sha256": "ad456dfcdd2b98fd10b9759c317b26fe0337c997ec75aadef255a762397c38ef"
+  },
+  {
+   "path": "ai/img/ch12/ch12-fig06-yield-curve-january-2022.webp",
+   "bytes": 24920,
+   "sha256": "b5a84b345f260697d88ab90b1d8fa530a8d48c65ae713ab849823dd28df59b6b"
+  },
+  {
+   "path": "ai/img/ch12/ch12-fig07-phillips-curve.webp",
+   "bytes": 34612,
+   "sha256": "e1cf827b81b1026b9e650998b982309f78e1326e69c08a950fd4ccb2b4fa7f88"
+  },
+  {
+   "path": "ai/img/ch12/ch12-fig08-oil-price-shock.webp",
+   "bytes": 35040,
+   "sha256": "a2786d56dc1f37eafdcb4f2104e9f9e41f5a32db54899957e2c5456c3019d687"
+  },
+  {
+   "path": "ai/img/ch12/ch12-fig09-us-inflation.webp",
+   "bytes": 34072,
+   "sha256": "5394dedc6cc76841bcfb9b898f692f5cc916d5910a25281bd2d70a4d7346c56f"
+  },
+  {
+   "path": "ai/img/ch12/ch12-fig10-monetary-tightening.webp",
+   "bytes": 28058,
+   "sha256": "7aa22b21a3500102f58634a5746507b7545a6631de30fccff828126c982599b0"
+  },
+  {
+   "path": "ai/img/ch12/ch12-fig11-recession-falling-inflation.webp",
+   "bytes": 33632,
+   "sha256": "3d37f79cbd37f4a283766ab57b3cdc1e851ac50afdb01d48d4614efa689b4794"
+  },
+  {
+   "path": "ai/img/ch12/ch12-fig12-disinflation-path.webp",
+   "bytes": 35560,
+   "sha256": "6106a03e32b5b8ea7a7747e88f3d4286f34a70f11fbd8afdea2c447088f7ce0a"
+  },
+  {
+   "path": "ai/img/ch12/ch12-fig13-potential-growth-misperception.webp",
+   "bytes": 42794,
+   "sha256": "47fe3616d037f05fc78c10ac6e773936a3c2236bb58a9781927dbef9c5c552f5"
+  },
+  {
+   "path": "ai/img/ch12/ch12-fig14-international-real-gdp.webp",
+   "bytes": 33386,
+   "sha256": "661857bd4410fc955cce26832755d9c2bffef853f41714127cbe178e65b874c0"
+  },
+  {
+   "path": "ai/img/ch12/ch12-fig14-us-real-gdp.webp",
+   "bytes": 36846,
+   "sha256": "51a436015f6422e90b97bc3b0986990fea946ee18e6ae2dfc8fa0b4e40505987"
+  },
+  {
+   "path": "ai/img/ch12/ch12-fig15-us-cpi-inflation.webp",
+   "bytes": 50490,
+   "sha256": "31033e1b2ae90048016677682d081718cb1c3c9fe01154021c3b8c8b8a4d4e99"
+  },
+  {
+   "path": "ai/img/ch12/ch12-fig16-international-government-spending.webp",
+   "bytes": 35972,
+   "sha256": "d9c4660c0f5b3aca730421d6650b03567ef841b371f89b5c3a3a572c6fe476ae"
+  },
+  {
+   "path": "ai/img/ch12/ch12-fig16-us-federal-spending.webp",
+   "bytes": 31372,
+   "sha256": "f8a5b7c90841360ab1ffa4d8da5d2097bde22324cd19d231199cdf465e19f9af"
+  },
+  {
+   "path": "ai/img/ch12/ch12-fig17-income-consumption.webp",
+   "bytes": 48126,
+   "sha256": "99e751c7fbe387e8f5c4e1e303ef02ba821e15f21a4677511e384f1303054675"
+  },
+  {
+   "path": "ai/img/ch12/ch12-fig17-international-income-consumption.webp",
+   "bytes": 51526,
+   "sha256": "9bd025091220b82fa194f477db0a4347f950d48f36fd375263d1686359e72562"
+  },
+  {
+   "path": "ai/img/ch12/ch12-fig18-money-market-equilibrium.webp",
+   "bytes": 22892,
+   "sha256": "675aa3aea82a3c3692311e31f0b845d6993dfa7253baa75df4b3f64af1c70cc3"
+  },
+  {
+   "path": "ai/img/ch12/ch12-fig19-money-supply-contraction.webp",
+   "bytes": 25088,
+   "sha256": "c00419651321b54f0959955dd831139c8d77df4f9709d0a7b8f10ebb3ca0859a"
+  },
+  {
+   "path": "ai/img/ch12/ch12-fig20-interest-rate-targeting.webp",
+   "bytes": 26964,
+   "sha256": "f39e0e097879304cac6859049d54f9654384f4f8f6e97fac3071ac28196121b9"
+  },
+  {
+   "path": "ai/img/ch12/ch12-fig21-great-inflation-policy-mistake.webp",
+   "bytes": 74358,
+   "sha256": "85afae6074aa22c0ad071343f58d8e85e6970bf11600dd2f18c261265234b6af"
+  },
+  {
+   "path": "ai/img/ch12/ch12-mind-map.webp",
+   "bytes": 175680,
+   "sha256": "69d3802a7e6a026fc0df878d4ea834545afbbe78be249ec238eeab80f4bd5ede"
+  },
+  {
+   "path": "ai/img/ch12/ch12-problem09-money-supply-rate-targeting.webp",
+   "bytes": 24814,
+   "sha256": "fcacb5cc2b688456eab00e21069a2a4f08605ecce655be3732e9f3082793f3ec"
+  },
+  {
+   "path": "ai/img/ch12/ch12-problem10-uncertain-is-sensitivity.webp",
+   "bytes": 32844,
+   "sha256": "25d8d334e07cd986a55fbbe4c25dc6b9932fb85b2db737c4ae66f63a8308ed2f"
+  },
+  {
+   "path": "ai/img/ch12/ch12-problem11-disinflation-recession-limit.webp",
+   "bytes": 36502,
+   "sha256": "d91041ad95ad3c306e412c9de079f3308440913919585e1e0c5fbf7e0982bf90"
+  },
+  {
+   "path": "ai/img/ch12/ch12-problem12-policy-mistake-cost.webp",
+   "bytes": 76256,
+   "sha256": "7938d6fd0854f91db4afc7a32b0e0e74daa2a2fa1c36629ce786003ff3b13e54"
+  },
+  {
+   "path": "ai/img/ch13/ch13-fig01-aggregate-demand-curve.webp",
+   "bytes": 23932,
+   "sha256": "c668d81d0ee62d581163adcee25f4e4a654e2fc8867d24ed1e93adcc1ebcdc81"
+  },
+  {
+   "path": "ai/img/ch13/ch13-fig02-inflation-shock-ad-response.webp",
+   "bytes": 24356,
+   "sha256": "97af3a23a7d0fe65fdc3a489053d2a76270222bcaf6cb47a8c422b339b8bf9fc"
+  },
+  {
+   "path": "ai/img/ch13/ch13-fig03-aggressive-policy-rule.webp",
+   "bytes": 28748,
+   "sha256": "8302c564ff3801ec7c3b2c5dfaf69e3e5ef8cd8608eb69e60092d04e905d1546"
+  },
+  {
+   "path": "ai/img/ch13/ch13-fig04-aggregate-supply-curve.webp",
+   "bytes": 24084,
+   "sha256": "db0d73b913047f0cfaf6fdc009d2592d29a8da178006e2b76d4074b2af2174ba"
+  },
+  {
+   "path": "ai/img/ch13/ch13-fig05-as-ad-equilibrium.webp",
+   "bytes": 32398,
+   "sha256": "e40ec1f3957fdd810f98846d26ebb8a5619c3823e85cef207f5e4965de21c797"
+  },
+  {
+   "path": "ai/img/ch13/ch13-fig06-inflation-shock-initial-response.webp",
+   "bytes": 37786,
+   "sha256": "fecabbc2b0069c2f0568c1e42c1074fe249aab3aaa076f7588148bcda24a19ed"
+  },
+  {
+   "path": "ai/img/ch13/ch13-fig07-inflation-shock-period-two.webp",
+   "bytes": 62886,
+   "sha256": "a1e5f531cdac2ccbd575e7a4f0219b1a164b400b49f28ad27e3c11f06cb120c0"
+  },
+  {
+   "path": "ai/img/ch13/ch13-fig08-inflation-shock-period-three.webp",
+   "bytes": 48096,
+   "sha256": "bdd36553eff4142f687f4125ca0ca71b8db4b955800f7a41d7df9afeffa4e1ef"
+  },
+  {
+   "path": "ai/img/ch13/ch13-fig09-inflation-shock-summary.webp",
+   "bytes": 47234,
+   "sha256": "766dfabfc586e0c1c87510d54ef3c3b327976600508e262d1e5c7aa450b14840"
+  },
+  {
+   "path": "ai/img/ch13/ch13-fig10-disinflation-initial-response.webp",
+   "bytes": 37220,
+   "sha256": "0c0e60b256d0c2ee55052d647a3b1585ae1d2d8a8f7b61af2d97a243b972e00a"
+  },
+  {
+   "path": "ai/img/ch13/ch13-fig11-disinflation-dynamics.webp",
+   "bytes": 50304,
+   "sha256": "66f1ad0447811898a9948646e49229551e7573ac85efa3ab9549c990b46ad359"
+  },
+  {
+   "path": "ai/img/ch13/ch13-fig12-positive-demand-shock.webp",
+   "bytes": 37074,
+   "sha256": "bde5cc8b72303805aba6a301741db68af9f7cb7937be5e770b81331f3644a2c1"
+  },
+  {
+   "path": "ai/img/ch13/ch13-fig13-demand-shock-as-adjustment.webp",
+   "bytes": 56196,
+   "sha256": "dc1624170abc3326a9b758299873d7af10909b41c720f4afae5db0ed4a8a98d3"
+  },
+  {
+   "path": "ai/img/ch13/ch13-fig14-demand-shock-end.webp",
+   "bytes": 56788,
+   "sha256": "7cf24d062c3483b582d41f4dc3bd8135a5884209ec8f92d318941c9a56bd4d0e"
+  },
+  {
+   "path": "ai/img/ch13/ch13-fig15-demand-shock-summary.webp",
+   "bytes": 53080,
+   "sha256": "73bad8b02ed527fd4aeefdfd818dc758c169a459b2742f748a106a147cc2b471"
+  },
+  {
+   "path": "ai/img/ch13/ch13-fig16-fed-funds-neutral-rate-rule.webp",
+   "bytes": 48288,
+   "sha256": "826afd1057bca3b0530de893786606932e57f8e6667d9390d42f0a810cc48a8a"
+  },
+  {
+   "path": "ai/img/ch13/ch13-fig16-international-policy-rule.webp",
+   "bytes": 48288,
+   "sha256": "826afd1057bca3b0530de893786606932e57f8e6667d9390d42f0a810cc48a8a"
+  },
+  {
+   "path": "ai/img/ch13/ch13-fig17-international-inflation-output-loops.webp",
+   "bytes": 46074,
+   "sha256": "d104d8c2f904e20dcbed5461fc329b18c7204d07a524c4d34d1200bc40be8254"
+  },
+  {
+   "path": "ai/img/ch13/ch13-fig17-us-inflation-output-loops.webp",
+   "bytes": 44346,
+   "sha256": "311f8a2c39c8a97129fa9a4dbd3e4ff590407b95c69827fde55d330a948e70df"
+  },
+  {
+   "path": "ai/img/ch13/ch13-fig18-great-recession-employment-forecasts.webp",
+   "bytes": 66188,
+   "sha256": "71595f9edbb401c63508cf97fc011ecb5fcccd95da44d0b10c2871c2e71b156a"
+  },
+  {
+   "path": "ai/img/ch13/ch13-fig19-oecd-inflation.webp",
+   "bytes": 63896,
+   "sha256": "06e054c0c109874f2dfd8025f9ff531271d004ec886dd7f3f631bd29345c85fc"
+  },
+  {
+   "path": "ai/img/ch13/ch13-fig20-credible-costless-disinflation.webp",
+   "bytes": 41468,
+   "sha256": "ae50e9e954dfdcfd6bb111733919ed2974c6deb5d7a8482c1fec012d122f29aa"
+  },
+  {
+   "path": "ai/img/ch13/ch13-fig21-international-inflation-volatility.webp",
+   "bytes": 24388,
+   "sha256": "84ac2c75221bb253277476f9dee2e5f49a896993c72aa3e4dde83a2b2f1ae064"
+  },
+  {
+   "path": "ai/img/ch13/ch13-fig21-uk-inflation-volatility.webp",
+   "bytes": 39592,
+   "sha256": "7e009e412089cb472c8d1ea8c0f413a4f4800525f5498788335c7d691d5ee00c"
+  },
+  {
+   "path": "ai/img/ch13/ch13-mind-map.webp",
+   "bytes": 117332,
+   "sha256": "dd703e63b50ada1c8b5edbf1f340d6bf6906d3a5f93e9a64aa1dac67c6aacec2"
+  },
+  {
+   "path": "ai/img/ch13/ch13-problem09-ecb-energy-shock.webp",
+   "bytes": 37574,
+   "sha256": "daad3ff567135dc9ed965b38e2d26896888b7e7e8742b257cc0e3f61c88e0c12"
+  },
+  {
+   "path": "ai/img/ch13/ch13-problem10-disinflation-recession-limit.webp",
+   "bytes": 37974,
+   "sha256": "0d28bb4e198e696b0d2dc07a82a71a0bc5d75278167a4830816322ce80e06714"
+  },
+  {
+   "path": "ai/img/ch13/ch13-problem11-stimulus-policy-response.webp",
+   "bytes": 53362,
+   "sha256": "5ba7562798cf3a08bae71fc405b1ce79eec777f47b30e34bb46c805069d126ca"
+  },
+  {
+   "path": "ai/img/ch13/ch13-problem12-disinflation-credibility.webp",
+   "bytes": 43386,
+   "sha256": "966685b1434aaa78d630347e1cbfdcc6453b67f9d18fdbc2d7d5834f185c1209"
+  },
+  {
+   "path": "ai/img/ch14/ch14-fig01-euro-area-bond-spreads.webp",
+   "bytes": 49322,
+   "sha256": "4bfa058f8bf22e323a5a6b782d577bcde983cda0be2f2537b16c8fea67a718d4"
+  },
+  {
+   "path": "ai/img/ch14/ch14-fig01-us-corporate-treasury-spread.webp",
+   "bytes": 72056,
+   "sha256": "c376d9e1906c2a5bb4894aa784311f4a47c78d95b1838206e7e8d34bdb259036"
+  },
+  {
+   "path": "ai/img/ch14/ch14-fig02-housing-bust-financial-crisis.webp",
+   "bytes": 47790,
+   "sha256": "e570b9fe08f3f2add6f0be6461013b9ce4af86a4eb3f72ace8e0d11ee31ba104"
+  },
+  {
+   "path": "ai/img/ch14/ch14-fig03-financial-crisis-as-ad.webp",
+   "bytes": 38436,
+   "sha256": "b26363ceff58f14c43566f17479703b823286eb9ab6f7cfa89f45a0b50df091e"
+  },
+  {
+   "path": "ai/img/ch14/ch14-fig04-fed-funds-taylor-rule.webp",
+   "bytes": 42204,
+   "sha256": "68fcf3876413e1f28c0ff4779e50861047955177ea5907c167ca55fb547d8a6a"
+  },
+  {
+   "path": "ai/img/ch14/ch14-fig04-international-taylor-rule.webp",
+   "bytes": 38416,
+   "sha256": "67b4cbd42539323c47446b074730ee8490820c34bcc583ea51d7463ba51aa319"
+  },
+  {
+   "path": "ai/img/ch14/ch14-fig04-taylor-rule-inputs.webp",
+   "bytes": 57788,
+   "sha256": "f7eb51ad4c984dd5143cee6a21a88ea28188b8d488cff9e7302448493c97838a"
+  },
+  {
+   "path": "ai/img/ch14/ch14-fig05-oecd-gdp-potential-trend.webp",
+   "bytes": 40440,
+   "sha256": "b38883870207d56b7147c1376d086922a4e7716bf650b01504fc3bfb0ba567ba"
+  },
+  {
+   "path": "ai/img/ch14/ch14-fig05-potential-gdp-revisions.webp",
+   "bytes": 45248,
+   "sha256": "b52b42090a93b96e42355b87c33c48b6822ded5ad5848eab8a5409064bee0910"
+  },
+  {
+   "path": "ai/img/ch14/ch14-fig06-international-broad-money-growth.webp",
+   "bytes": 36914,
+   "sha256": "2cb4947c21dca1066c336f877c5dc41d35e9ddac91f9d8570a77968a605c7100"
+  },
+  {
+   "path": "ai/img/ch14/ch14-fig06-us-money-growth.webp",
+   "bytes": 71294,
+   "sha256": "ee5663c7fac367e729eb37cd804952d975c46f705c1dbada858da9192e228803"
+  },
+  {
+   "path": "ai/img/ch14/ch14-fig07-stock-price-earnings-ratio.webp",
+   "bytes": 44592,
+   "sha256": "36ff76f7f563b691586ec8918ffb16e805095a2aecb4161ea34f46a06e55dd69"
+  },
+  {
+   "path": "ai/img/ch14/ch14-fig08-international-real-home-prices.webp",
+   "bytes": 32296,
+   "sha256": "686d7c799ccbf33f7c781ec32a08e5da8a5d085bf840d699b19d52778087fd6a"
+  },
+  {
+   "path": "ai/img/ch14/ch14-fig08-us-real-home-prices.webp",
+   "bytes": 39304,
+   "sha256": "8e4af1528d59fd08730ce2e5b792d5860e73a8412961ff8067d5448a7c0841bc"
+  },
+  {
+   "path": "ai/img/ch14/ch14-fig09-federal-reserve-assets.webp",
+   "bytes": 57848,
+   "sha256": "28c9912e11b0b7ad3c0884b52343aaa52587833409f235fac608ecd262cc4879"
+  },
+  {
+   "path": "ai/img/ch14/ch14-fig09-international-central-bank-assets.webp",
+   "bytes": 31236,
+   "sha256": "1f1eb90ead765aafbb6b02deb27a5967cab66f223a29b1bddfcf1154b2a3c85a"
+  },
+  {
+   "path": "ai/img/ch14/ch14-fig10-actual-expected-fed-funds-rate.webp",
+   "bytes": 37734,
+   "sha256": "7371cc296745e7b9868c8813fbfc135d3f6d9ee4c0cc00b3f27eb447136fab33"
+  },
+  {
+   "path": "ai/img/ch14/ch14-fig11-international-total-factor-productivity.webp",
+   "bytes": 28418,
+   "sha256": "4364a601b57fba2674c2141622afcaa99d57180ed37e5b0ba067838d37c10180"
+  },
+  {
+   "path": "ai/img/ch14/ch14-fig11-us-total-factor-productivity.webp",
+   "bytes": 39686,
+   "sha256": "c6e3e00b6462501656959d5f9baf21a525b470aa18bd22c4c7cbc6228d7e7aac"
+  },
+  {
+   "path": "ai/img/ch14/ch14-fig12-great-depression-is-mp.webp",
+   "bytes": 29760,
+   "sha256": "24a6e141a988d56af3337d9728a5ad10a2b8902e2b344261411737aa0cbebbf6"
+  },
+  {
+   "path": "ai/img/ch14/ch14-fig13-great-depression-phillips-curve.webp",
+   "bytes": 35252,
+   "sha256": "3d11b63c006bca23aa56bea8a9de5f96e816eed8007bc0fb878a9bae68cec3bd"
+  },
+  {
+   "path": "ai/img/ch14/ch14-mind-map.webp",
+   "bytes": 137722,
+   "sha256": "3361fe540b3aa4bac7dbe3306ba994068a1db956a1c17c1ea5a924298b04e223"
+  },
+  {
+   "path": "ai/img/ch14/ch14-problem08-bank-rescue-output.webp",
+   "bytes": 48262,
+   "sha256": "9a2558fd6a26bdc42f17d7ab754645a3707cb0db5bc3af9d2cb2f9a96fc2a438"
+  },
+  {
+   "path": "ai/img/ch14/ch14-problem09-inflation-policy-response.webp",
+   "bytes": 36054,
+   "sha256": "1654a6f283a543c1720f98cc38d7181b9b57b6fe1357f87d606251b16d118065"
+  },
+  {
+   "path": "ai/img/ch14/ch14-problem10-depression-price-cuts.webp",
+   "bytes": 30654,
+   "sha256": "39364368200890931ec0d2229867f225e9534cf16381b92564679f976a67d9b5"
+  },
+  {
+   "path": "ai/img/ch15/ch15-fig01-country-tfp-growth.webp",
+   "bytes": 43558,
+   "sha256": "28a9f8bf1efeeb09c853cb33a0b63900a2c66287e76dd356ac3d8ccadab7cdb2"
+  },
+  {
+   "path": "ai/img/ch15/ch15-fig01-raw-adjusted-tfp.webp",
+   "bytes": 41440,
+   "sha256": "cb1794aa7adde3c867e5dc044b7a6f9ca5f3965556eed630cd9dfefc75317622"
+  },
+  {
+   "path": "ai/img/ch15/ch15-fig01-us-tfp-growth.webp",
+   "bytes": 51572,
+   "sha256": "364fd2ab3a54d5ea70164918f96b9b83bb12890ce0eeaf9cfd0876f802da5346"
+  },
+  {
+   "path": "ai/img/ch15/ch15-fig02-labor-market.webp",
+   "bytes": 32230,
+   "sha256": "860e31da3f70d68a442aa616a8fc05a41e18a005838e2ec4e16bb0c329e47f0b"
+  },
+  {
+   "path": "ai/img/ch15/ch15-fig03-negative-tfp-shock.webp",
+   "bytes": 36804,
+   "sha256": "b78c6ddfa595b21a44c6c44cbea5e819e60f3e66d40207495874b0694a9a19ab"
+  },
+  {
+   "path": "ai/img/ch15/ch15-fig04-sales-tax.webp",
+   "bytes": 36804,
+   "sha256": "b78c6ddfa595b21a44c6c44cbea5e819e60f3e66d40207495874b0694a9a19ab"
+  },
+  {
+   "path": "ai/img/ch15/ch15-fig05-government-purchases.webp",
+   "bytes": 37954,
+   "sha256": "c688896756b52698e293d224fe4b936cdbbe418936d7e9671b7940c2c455e71e"
+  },
+  {
+   "path": "ai/img/ch15/ch15-fig06-sticky-wages.webp",
+   "bytes": 34854,
+   "sha256": "1cce96a312188370a2789ee2aa910428c0117c511921eb95b52426c6d0561ba9"
+  },
+  {
+   "path": "ai/img/ch15/ch15-fig07-monetary-expansion-sticky-wages.webp",
+   "bytes": 40286,
+   "sha256": "32b5cb3dc246d6f57f78f08c155f0e329d7879fe06a5e936bd262162503d3035"
+  },
+  {
+   "path": "ai/img/ch15/ch15-fig08-monetary-expansion-sticky-prices.webp",
+   "bytes": 33044,
+   "sha256": "a5a10644e3d43deb901a8bb4aff397b9fb969e6b558cbdddaa929fa77fc34cd8"
+  },
+  {
+   "path": "ai/img/ch15/ch15-fig09-good-news-flexible-prices.webp",
+   "bytes": 37416,
+   "sha256": "725cf34094f283625b5081d77bb6bc3ee41cd66a6f9bd39b4646f17a15b5a4c0"
+  },
+  {
+   "path": "ai/img/ch15/ch15-fig10-good-news-sticky-prices.webp",
+   "bytes": 34256,
+   "sha256": "0074e88403b41275d396a909a0a5aa6b88642ba2c68f0d310b073d8ecfd987ab"
+  },
+  {
+   "path": "ai/img/ch15/ch15-mind-map.webp",
+   "bytes": 162632,
+   "sha256": "536df96e628c2fd17cbfaa60f89627b66ba7b71363f810c35510bea3aaf21168"
+  },
+  {
+   "path": "ai/img/ch15/ch15-problem07-tfp-shock.webp",
+   "bytes": 32262,
+   "sha256": "0c8475b35d274027cf48aab7b72794e7893d312b8863a01396e07bdd77fd31b6"
+  },
+  {
+   "path": "ai/img/ch15/ch15-problem08-spending-multiplier.webp",
+   "bytes": 31708,
+   "sha256": "85b441678bd7d7b4b58efe187231ecf5bcaf9a51554933477f2b2f3f7539dd40"
+  },
+  {
+   "path": "ai/img/ch15/ch15-problem09-monetary-expansion.webp",
+   "bytes": 39516,
+   "sha256": "76114a7a3bb791cb4a33bb1de784185dda2d49e8c52cfe290231347d32b93b35"
+  },
+  {
+   "path": "ai/img/ch15/ch15-problem10-tfp-tax-wedge.webp",
+   "bytes": 30668,
+   "sha256": "6df9fda2c6fbe301d2001dfe22997999344ae6f074e7a9cb8b0febc6e5c07e9d"
+  },
+  {
+   "path": "ai/img/ch16/ch16-fig01-flow-utility.webp",
+   "bytes": 26862,
+   "sha256": "e97c533ad664fdbc3585549008d7cbd3713e7946241de9527cd26364b3a432e7"
+  },
+  {
+   "path": "ai/img/ch16/ch16-fig02-consumption-smoothing.webp",
+   "bytes": 29956,
+   "sha256": "70535a085518a52ce8e794b038392fff09d6df1cb25aa85a306bb110c623deaf"
+  },
+  {
+   "path": "ai/img/ch16/ch16-fig03-debt-data-revisions.webp",
+   "bytes": 32920,
+   "sha256": "d86acafa76545b641a887190e21ffa7c8c742c99655a2760ed3bbc58f4715d66"
+  },
+  {
+   "path": "ai/img/ch16/ch16-fig03-household-debt.webp",
+   "bytes": 31220,
+   "sha256": "8e529080315e1e30e51a90604b3b63b415a51debd673c4e9d8dc92ba46a84495"
+  },
+  {
+   "path": "ai/img/ch16/ch16-fig03-international-household-debt.webp",
+   "bytes": 24694,
+   "sha256": "87dbde51d0c84a1ef3ecaceb42d36d584d2c4ddc1d5f73879ecbd7e468ce4315"
+  },
+  {
+   "path": "ai/img/ch16/ch16-fig04-international-household-saving.webp",
+   "bytes": 28312,
+   "sha256": "1d840cdb54ae4d0ef765ff36377711495a6e1de6cb0209194e06e5dd0fd41f2d"
+  },
+  {
+   "path": "ai/img/ch16/ch16-fig04-personal-saving-rate.webp",
+   "bytes": 34488,
+   "sha256": "e56386ec4ea9116e38c269c007ce478e420079f12d33c12fa32ec90a3fd5a98b"
+  },
+  {
+   "path": "ai/img/ch16/ch16-fig05-household-wealth.webp",
+   "bytes": 35636,
+   "sha256": "8a9d3610c827987b5ededdb4c24eaf4efb37d0a825e5c72df1534be0f022a4f4"
+  },
+  {
+   "path": "ai/img/ch16/ch16-fig05-international-household-wealth.webp",
+   "bytes": 26940,
+   "sha256": "0968a31292c3001dbf2505a531a234ba7c4b1a9f0c5b3f00fc252a0bf35d22ba"
+  },
+  {
+   "path": "ai/img/ch16/ch16-fig05-wealth-saving-relationship.webp",
+   "bytes": 39228,
+   "sha256": "d2e144d235a027ab75fb0aa19f4ce2d09c2480abf28c14fd753c92908b08d2fa"
+  },
+  {
+   "path": "ai/img/ch16/ch16-mind-map.webp",
+   "bytes": 138020,
+   "sha256": "7e1e937e40d6ea5406cc8e9e0872f68bb04a58f228d362159d45145179641ec6"
+  },
+  {
+   "path": "ai/img/ch16/ch16-problem06-student-loan-tax-rebate.webp",
+   "bytes": 29972,
+   "sha256": "80f9419845cbf14cbfb1e8010852f1d4277a7d8732fc2c48144706788f910cab"
+  },
+  {
+   "path": "ai/img/ch16/ch16-problem07-unemployment-insurance.webp",
+   "bytes": 30458,
+   "sha256": "a85a4c67d893dd679c896094614bd997f9449695cac40a3e303764b0c9af4cfc"
+  },
+  {
+   "path": "ai/img/ch17/ch17-fig01-desired-capital.webp",
+   "bytes": 29090,
+   "sha256": "19fc2dd6019792763b491a63683694c949ec1af360513a5fd977cb20ff328ec1"
+  },
+  {
+   "path": "ai/img/ch17/ch17-fig02-corporate-income-tax.webp",
+   "bytes": 30916,
+   "sha256": "2e5e7d2d352d0073a13d5ff7df052ebcb76838fa25dd5cee8badd09abac32a4f"
+  },
+  {
+   "path": "ai/img/ch17/ch17-fig03-price-earnings-ratio.webp",
+   "bytes": 39806,
+   "sha256": "6a22554473890308f9858b9221ffddb689be47d81de893726cff7939acc76f0c"
+  },
+  {
+   "path": "ai/img/ch17/ch17-fig04-international-investment.webp",
+   "bytes": 46182,
+   "sha256": "d7ee52bf90b0c37194d7eb1c41b481f003cf7bf74354d020757d7cade8083a02"
+  },
+  {
+   "path": "ai/img/ch17/ch17-fig04-investment-components.webp",
+   "bytes": 45330,
+   "sha256": "d90866a924c1b853fa05a26498fe0b3fac45c9eee25ae7765d567bad24dba6b2"
+  },
+  {
+   "path": "ai/img/ch17/ch17-mind-map.webp",
+   "bytes": 150588,
+   "sha256": "e49b1e1e33156f0df0caf1a799608d1bec19b5d5a77eae4e6c17dc8cf2d53c25"
+  },
+  {
+   "path": "ai/img/ch17/ch17-problem05-machinery-tariff.webp",
+   "bytes": 28836,
+   "sha256": "2c52ae9dd2e9a3e7922ab238cc4db840dca4fd00f18a1adc751779189e84c2b6"
+  },
+  {
+   "path": "ai/img/ch17/ch17-problem06-interest-rates-stock-market.webp",
+   "bytes": 37976,
+   "sha256": "aece4f87ed2db4d3d0c3deb7709ca758c8b3146e483b3977165a10d3b7f159dd"
+  },
+  {
+   "path": "ai/img/ch17/ch17-problem07-corporate-tax-revenue.webp",
+   "bytes": 31022,
+   "sha256": "2dd8f16089591afe2aeae3d80d8c3ef352765a016081fe6b7e081b1fafa8f9b5"
+  },
+  {
+   "path": "ai/img/ch18/ch18-fig01-federal-revenue-spending.webp",
+   "bytes": 47692,
+   "sha256": "e5a438dbfb581ed500a1a79c56f9485ac6faa5470e6dce6237ee23ad39390156"
+  },
+  {
+   "path": "ai/img/ch18/ch18-fig01-international-government-budgets.webp",
+   "bytes": 32034,
+   "sha256": "b54ab7279be69a6d2eb71f99602662bf5cdd9ec5782a38f95be5427f78010e48"
+  },
+  {
+   "path": "ai/img/ch18/ch18-fig02-federal-debt-deficits.webp",
+   "bytes": 49676,
+   "sha256": "cf963b5fe4e43c529b0c6eebe68c9ef66888f62227735fc020cffcb2ef02767e"
+  },
+  {
+   "path": "ai/img/ch18/ch18-fig02-historical-government-debt.webp",
+   "bytes": 23886,
+   "sha256": "94f2d1f15f220e2076039ec9c363003a3b7c70ec2c482cbf8459b5c767417821"
+  },
+  {
+   "path": "ai/img/ch18/ch18-fig03-government-spending.webp",
+   "bytes": 30026,
+   "sha256": "07552b795f5d79602e439653e4c1884dfbd17b3db53bcacfb53a59a3f029e8b9"
+  },
+  {
+   "path": "ai/img/ch18/ch18-fig03-oecd-government-spending.webp",
+   "bytes": 56024,
+   "sha256": "360d82304ad8e94c5dcb2678d95dbf8b1a601a652cb7d2b498e5663de8290902"
+  },
+  {
+   "path": "ai/img/ch18/ch18-fig04-debt-gdp-ratios.webp",
+   "bytes": 55224,
+   "sha256": "4cf768fc70ce52bfc5d8f73e29d0080406c5fa71c5e9c8dfcc524501a8430820"
+  },
+  {
+   "path": "ai/img/ch18/ch18-fig04-international-net-debt.webp",
+   "bytes": 37442,
+   "sha256": "1776ac3d69afd188ef79b4b99b95b104c7dc6e929d15c836a757880a97decde3"
+  },
+  {
+   "path": "ai/img/ch18/ch18-fig05-international-investment-budget-balances.webp",
+   "bytes": 37136,
+   "sha256": "b2af1498a3b75f28aeb25dc0189ba33e92f2d67bb391964259d06f4e5da12fef"
+  },
+  {
+   "path": "ai/img/ch18/ch18-fig05-private-investment-budget-deficit.webp",
+   "bytes": 50026,
+   "sha256": "35021c8e5ff4b4379f759700e1535035159dd3324809f53148a6287d20184e09"
+  },
+  {
+   "path": "ai/img/ch18/ch18-fig06-debt-projection.webp",
+   "bytes": 33192,
+   "sha256": "44c6ac9a2f4bde63ebe452dc1712db6233972b53b89dd7c27812be5e2c607ac1"
+  },
+  {
+   "path": "ai/img/ch18/ch18-fig06-federal-spending-revenue-projections.webp",
+   "bytes": 52834,
+   "sha256": "d665df791ac440a1bf79a705d6027eb6ce69792bda6ea37aafb42c847928af4f"
+  },
+  {
+   "path": "ai/img/ch18/ch18-fig07-federal-spending-components.webp",
+   "bytes": 46348,
+   "sha256": "8cf1229723c6fd6d146e86a327fc51af105e6e05ad4a65fefe455829fae6d79d"
+  },
+  {
+   "path": "ai/img/ch18/ch18-fig08-health-spending.webp",
+   "bytes": 52778,
+   "sha256": "3fa3375b0871a12279adf307ffdb57d6eaac22d141c0d8287cc9583f6d172b42"
+  },
+  {
+   "path": "ai/img/ch18/ch18-fig08-international-health-spending.webp",
+   "bytes": 45522,
+   "sha256": "37a4a7fa63fd68df1ecb2f189a4e13727efc05543788251d891c678cb20aae6c"
+  },
+  {
+   "path": "ai/img/ch18/ch18-mind-map.webp",
+   "bytes": 188498,
+   "sha256": "b3c209fef62a39bf9337994e734342ee9f0d2550cae07284315bca5b7e93dd12"
+  },
+  {
+   "path": "ai/img/ch18/ch18-problem08-france-eu-debt-rule.webp",
+   "bytes": 25058,
+   "sha256": "89fed9f0b9fe18e9db4e537401cbad665d264b4ac00e159a68cc44e8ae61789c"
+  },
+  {
+   "path": "ai/img/ch18/ch18-problem09-growth-austerity.webp",
+   "bytes": 23734,
+   "sha256": "7890bea6759303c899c0cf52bb95efdfc6cde8d1a702dcce918ff7deee5da340"
+  },
+  {
+   "path": "ai/img/ch18/ch18-problem10-health-costs-debt.webp",
+   "bytes": 30028,
+   "sha256": "391e6110d467f7febbe6dcaf72efc71be5db36413611170208e0ddc8161ddb9e"
+  },
+  {
+   "path": "ai/img/ch19/ch19-fig01-international-trade-shares.webp",
+   "bytes": 42096,
+   "sha256": "af20ed16c773e8fc46a5a0b96355ba2584cd80d33eaaaeb2afc3eb914d42ee95"
+  },
+  {
+   "path": "ai/img/ch19/ch19-fig01-us-import-export-shares.webp",
+   "bytes": 42058,
+   "sha256": "beeccf283469e2dfb56d8b0712801fe03bdb760415181a596984dcc405ebd031"
+  },
+  {
+   "path": "ai/img/ch19/ch19-fig02-international-trade-balances.webp",
+   "bytes": 36146,
+   "sha256": "d1863ffe1d432bb46b6f1b5e2eeb6a1a2a9c659799f940432fb36caec8fbd686"
+  },
+  {
+   "path": "ai/img/ch19/ch19-fig02-us-trade-balance.webp",
+   "bytes": 42168,
+   "sha256": "2e95870f2f8e8f5f1869901b169af1a55535c62b773f3069458e1eaf95999a9d"
+  },
+  {
+   "path": "ai/img/ch19/ch19-fig03-world-trade-balance-map.webp",
+   "bytes": 75730,
+   "sha256": "c0d46a4ad5f471df75f525019722af891a33ea815ada9d70a4138634f5e308d7"
+  },
+  {
+   "path": "ai/img/ch19/ch19-fig03-world-trade-balances.webp",
+   "bytes": 22024,
+   "sha256": "8de134ae1da315a784a5af0c1f8dcd3cf9398c094655c34d13e4a95d6d248dcb"
+  },
+  {
+   "path": "ai/img/ch19/ch19-fig04-fast-growing-countries.webp",
+   "bytes": 20034,
+   "sha256": "364f72f7b96e5c97a3cfb98158c12937ff363886dc046a9d8818a3656e17927e"
+  },
+  {
+   "path": "ai/img/ch19/ch19-fig04-growth-trade-balance-relationship.webp",
+   "bytes": 46690,
+   "sha256": "83216462921e253c26d3c281004229117370e67510c8d475c7abacc249622177"
+  },
+  {
+   "path": "ai/img/ch19/ch19-fig04-yearly-trade-balances.webp",
+   "bytes": 50980,
+   "sha256": "ab8b1f29bbf8117b62eb3e688b515db1e4a9a17cbab609472c3a85806adba269"
+  },
+  {
+   "path": "ai/img/ch19/ch19-fig05-international-twin-deficits.webp",
+   "bytes": 39600,
+   "sha256": "2631be24442cf684f8a24ae159eb24d97efac9780108698fb7c48c9b7f6ea961"
+  },
+  {
+   "path": "ai/img/ch19/ch19-fig05-us-twin-deficits.webp",
+   "bytes": 55898,
+   "sha256": "4d8a9b7cdf4a47aa436e8b99a0ca28e4cb0fb39df3d3522edfa6e8d4967e947f"
+  },
+  {
+   "path": "ai/img/ch19/ch19-fig06-international-net-foreign-assets.webp",
+   "bytes": 28890,
+   "sha256": "bea26bd78c03c6cc0eb6e6973b37d82914dd95d0fbd1edcd0c8c5b4a9499b7f0"
+  },
+  {
+   "path": "ai/img/ch19/ch19-fig06-us-net-foreign-assets.webp",
+   "bytes": 48368,
+   "sha256": "e76af86d41a01b99fd933539b90bda87fa630096b639dd0a6bc3a979e64d830b"
+  },
+  {
+   "path": "ai/img/ch19/ch19-mind-map.webp",
+   "bytes": 158720,
+   "sha256": "063a357f9ddeae111d827972f4e57a86507fd527e19ca4d94838af501ed89ae0"
+  },
+  {
+   "path": "ai/img/ch19/ch19-problem07-hurricane-repayment.webp",
+   "bytes": 28146,
+   "sha256": "b5bd2f4e4d1b1781b62144db34de1990c0a7d502d3f0c3261d1c12c485fc949d"
+  },
+  {
+   "path": "ai/img/ch19/ch19-problem08-us-foreign-debt.webp",
+   "bytes": 29970,
+   "sha256": "47d557b3e0a1fa76528edbfaab3f2c0ef194c13ea4ba7734bb3455d267cd891b"
+  },
+  {
+   "path": "ai/img/ch19/ch19-problem09-south-growth-trade.webp",
+   "bytes": 27748,
+   "sha256": "090072b0a657c3f370fb31ba6a1631009fd123b67970eae7d6063c82d4a214c9"
+  },
+  {
+   "path": "ai/img/ch20/ch20-fig01-dollar-yen-euro.webp",
+   "bytes": 55000,
+   "sha256": "069c75e9f7f8b93f0a6e20b85ddbc35cb9fb8c4ea814f1764fe4e71eb2e7e701"
+  },
+  {
+   "path": "ai/img/ch20/ch20-fig01-international-dollar-exchange-rates.webp",
+   "bytes": 43172,
+   "sha256": "5ef7222e6abd1eb3ad33a2e3c3856a0f410e868aa138e4e2a5f5a6be22de27d3"
+  },
+  {
+   "path": "ai/img/ch20/ch20-fig02-us-japan-inflation.webp",
+   "bytes": 43746,
+   "sha256": "4876dbceb05eb0761f0d180fe8aaaf0944aa6ced987030ac1d897b1cf1cd94d1"
+  },
+  {
+   "path": "ai/img/ch20/ch20-fig03-big-mac-income.webp",
+   "bytes": 37586,
+   "sha256": "1a4acc81fe811e8e0fabb9537002cc0ac9db3ab8ab3693ea89f5485ad8f60070"
+  },
+  {
+   "path": "ai/img/ch20/ch20-fig03-international-real-exchange-rates.webp",
+   "bytes": 36496,
+   "sha256": "dca389e5d9fab617c5220a0f428f803174321f9ad333ba6cde0d3587d1a8af3e"
+  },
+  {
+   "path": "ai/img/ch20/ch20-fig03-japan-real-exchange-rate.webp",
+   "bytes": 50722,
+   "sha256": "8733452490a8c1915caa85b924e37b704549552d34b7e1d61d3690fa60f2e95c"
+  },
+  {
+   "path": "ai/img/ch20/ch20-fig04-interest-rates-is-curve.webp",
+   "bytes": 30472,
+   "sha256": "418034a8268e24443c1ab2188f30ff9443c526cf33c9c67a08d034350b397d9f"
+  },
+  {
+   "path": "ai/img/ch20/ch20-fig05-foreign-interest-rate-shock.webp",
+   "bytes": 42710,
+   "sha256": "6f49d698eba38da765ef5da599ce5e1e96ec3f14e9bbdc259c4387970a78ae91"
+  },
+  {
+   "path": "ai/img/ch20/ch20-fig06-historical-exchange-rates.webp",
+   "bytes": 41182,
+   "sha256": "3b00b94a75fbb182f99b46d45b5adfa686b631009d5243af3d9e7002928d0ca4"
+  },
+  {
+   "path": "ai/img/ch20/ch20-fig06-pound-dollar-exchange-rate.webp",
+   "bytes": 43892,
+   "sha256": "f9a75d94686dd3c1d1aa0e13558b01bacb6f010a7fe79d2f723e7137693149d4"
+  },
+  {
+   "path": "ai/img/ch20/ch20-fig07-policy-trilemma.webp",
+   "bytes": 30024,
+   "sha256": "b28a68444f671a6572f043d1ec2af503dd179cc055cce5ce9cff831965e1a5da"
+  },
+  {
+   "path": "ai/img/ch20/ch20-fig08-currency-crises.webp",
+   "bytes": 45498,
+   "sha256": "5373cffaf6ac04183e4f354cddc5d388fe89bee2326fee9db71c1c4a5df107ce"
+  },
+  {
+   "path": "ai/img/ch20/ch20-fig08-international-currency-crises.webp",
+   "bytes": 50788,
+   "sha256": "86d9302aa92bbbeb735e79f4a4a52fb322d38eb7ab628cadc7badcc2523a14f0"
+  },
+  {
+   "path": "ai/img/ch20/ch20-fig09-european-bond-yields.webp",
+   "bytes": 57332,
+   "sha256": "509b612fdd0a86924bf10961911b09bb13a19df2223b81422da53f335a276409"
+  },
+  {
+   "path": "ai/img/ch20/ch20-fig10-european-bank-lending.webp",
+   "bytes": 26350,
+   "sha256": "eaeccda4a12c33fa5276ef51d2a15773c93cfc0fce1edb5d7eb5dcae4406c793"
+  },
+  {
+   "path": "ai/img/ch20/ch20-fig11-european-current-accounts.webp",
+   "bytes": 28294,
+   "sha256": "0e8ef106a082260053f8fbd31fd706c26fd453d5d1592c3c6fc1c3d07a9d590a"
+  },
+  {
+   "path": "ai/img/ch20/ch20-fig12-european-government-debt.webp",
+   "bytes": 26956,
+   "sha256": "e39ebe4996a645d0cd1a950bd1bce04b0933436024c97976ef377cb3d196cc34"
+  },
+  {
+   "path": "ai/img/ch20/ch20-fig13-european-unit-labor-costs.webp",
+   "bytes": 49310,
+   "sha256": "aeb82802cd3d20f2fb10f5a1bf8bd6f6bcabe93f164632ced6f26158e3eddec3"
+  },
+  {
+   "path": "ai/img/ch20/ch20-fig14-total-factor-productivity.webp",
+   "bytes": 52560,
+   "sha256": "40b719bf3b45846d1e4d7ba00839be2775cdb6fee8248ffed5ef7afee96721d6"
+  },
+  {
+   "path": "ai/img/ch20/ch20-mind-map.webp",
+   "bytes": 154584,
+   "sha256": "1a92eec7609212cb69e3c74fb5dbcb05e6cc666d56e06a008a1e97efeedbd7f9"
+  },
+  {
+   "path": "ai/img/ch20/ch20-problem08-central-bank-tightening.webp",
+   "bytes": 32024,
+   "sha256": "b2782b3e4855a2b671ff493d16ed2215c0acf2b7fa0b3bd608754ab2ecc0e9ad"
+  },
+  {
+   "path": "ai/img/ch20/ch20-problem09-foreign-shock-policy-response.webp",
+   "bytes": 41622,
+   "sha256": "1210fb256868a2db0cae4a88ddae1516e5670a5f3f8a288d15d2e08a8722322f"
+  },
+  {
+   "path": "ai/img/ch20/ch20-problem10-euro-policy-trilemma.webp",
+   "bytes": 29800,
+   "sha256": "b86ec3ce0abc826c57ee7ca57fbeee0e6f2284b5b02474260b555590f4e81a94"
+  },
+  {
+   "path": "ai/img/ch21/ch21-fig01-income-relative-us.webp",
+   "bytes": 31696,
+   "sha256": "b10f39f61b74e4d6f31508a04f2a009134ebf7a4e48fa47b1c62b94885950460"
+  },
+  {
+   "path": "ai/img/ch21/ch21-fig02-us-phillips-curve.webp",
+   "bytes": 30412,
+   "sha256": "26392ee7244baedc2e74e8998e6f536439c78db169dd22b26aa0fb3a54ea38ad"
+  },
+  {
+   "path": "ai/img/ch21/ch21-mind-map.webp",
+   "bytes": 146630,
+   "sha256": "6334e304900a488c3acbab2e7c90cdabb05ad193ba0b36712e6f0e645f37253e"
+  },
+  {
    "path": "ai/macro102-knowledge-pack.zip",
-   "bytes": 2254149,
-   "sha256": "67978d4120c2ed12cc0e0c983cb467b9ebf8a4779ec5b04359f0733456dd3843"
+   "bytes": 5120411,
+   "sha256": "0f55ea1885fe9503032ce4efc4486c06a23cfdf130da8282785ea71f6f3b8317"
+  },
+  {
+   "path": "ai/md/appA-code.md",
+   "bytes": 19481,
+   "sha256": "5b79fe84b794d3531f967d55d2486a8b8496cae48219bb4b7a45420122f590c6"
+  },
+  {
+   "path": "ai/md/appA-mindmap.md",
+   "bytes": 2010,
+   "sha256": "dfa29e97bfd29bf68e6b2878b4bc90d525a09fbade2feb3c7259a82c6499b6b7"
   },
   {
    "path": "ai/md/appA-slides.md",
@@ -33,6 +1863,16 @@
    "sha256": "6541ec4a0dcb6e0fa11c0eb8b678783c64f99a201e464768abe4611d4b502477"
   },
   {
+   "path": "ai/md/appB-code.md",
+   "bytes": 19641,
+   "sha256": "4548f9f2695ea1f57c7582eda4a9eea8cfb8d574e0c4f51f61adc92959b40c38"
+  },
+  {
+   "path": "ai/md/appB-mindmap.md",
+   "bytes": 1924,
+   "sha256": "3bc51ba1c4535e407c0b7efaf5c599151259c292f60af7f007396c162ab7155d"
+  },
+  {
    "path": "ai/md/appB-slides.md",
    "bytes": 92998,
    "sha256": "e728790e939f9468980d2b53c9282f9e8a6a6c58db250476f40763e169211db4"
@@ -41,6 +1881,16 @@
    "path": "ai/md/appB.md",
    "bytes": 55411,
    "sha256": "84273da3f4cac165cbd91da12325f29d16da1b48aa5072a7445266c664fa7dfa"
+  },
+  {
+   "path": "ai/md/appC-code.md",
+   "bytes": 42686,
+   "sha256": "23d0976dc482928a71b4016ce4833d1396a9dce48f0cc06b5eca03e9bc0cb059"
+  },
+  {
+   "path": "ai/md/appC-mindmap.md",
+   "bytes": 2719,
+   "sha256": "0329329c569687f55c11e607582eeba329a71bf54374d451228e61531b0f648e"
   },
   {
    "path": "ai/md/appC-slides.md",
@@ -53,6 +1903,16 @@
    "sha256": "e9b87dbd67be08cc4ca7f72ef57f3e8595a4e77bc6953649428601042737ce54"
   },
   {
+   "path": "ai/md/appD-code.md",
+   "bytes": 32008,
+   "sha256": "c9c14c667013cec29eae50bea6226a9d6136c893e3778a596b2151830ec1ead4"
+  },
+  {
+   "path": "ai/md/appD-mindmap.md",
+   "bytes": 2030,
+   "sha256": "d21c19ecfd4adc54783686d33a018d25cbb1766e915fd872d8cc4f001eb4bdff"
+  },
+  {
    "path": "ai/md/appD-slides.md",
    "bytes": 34633,
    "sha256": "5151565dd6d7eef229b1cadba81f16a5190ce778a5fe9b34070ba1d55643181f"
@@ -61,6 +1921,16 @@
    "path": "ai/md/appD.md",
    "bytes": 63808,
    "sha256": "1ed2e894c55a074fa030c1eb70b8b284ab7fdaeefcfd60dbac62cb35370835ae"
+  },
+  {
+   "path": "ai/md/appE-code.md",
+   "bytes": 29999,
+   "sha256": "db4458ffe49a8f3a6724762d7f690254c2e001605e5d724d4fbdc0e9999729a5"
+  },
+  {
+   "path": "ai/md/appE-mindmap.md",
+   "bytes": 2104,
+   "sha256": "17c2e3a0828c495d185dcbca921ab4f5aa9afeb331bfd2ef433536982dd3c66a"
   },
   {
    "path": "ai/md/appE-slides.md",
@@ -73,6 +1943,16 @@
    "sha256": "7753a0c65cdddbd40cfa0c167427484638a655d0e323638eb45cf6477da34307"
   },
   {
+   "path": "ai/md/appF-code.md",
+   "bytes": 37098,
+   "sha256": "e07395b9d427b023ce298d5c3eaf33417f23fda964ccce6dfbfded7225977f2d"
+  },
+  {
+   "path": "ai/md/appF-mindmap.md",
+   "bytes": 2109,
+   "sha256": "2013bfad1ff87da09a91c14b185d7a5df541d6497a5b00d9887d046e82a3fb37"
+  },
+  {
    "path": "ai/md/appF-slides.md",
    "bytes": 34120,
    "sha256": "2d303082c295d23950724274c2373a770290e710dcb7f582c0a9a592a1d65927"
@@ -81,6 +1961,16 @@
    "path": "ai/md/appF.md",
    "bytes": 85389,
    "sha256": "66015c06929a33d02e6efeecf8a8d501dd7f668a19c5d893c95fdc7a759f8eba"
+  },
+  {
+   "path": "ai/md/appG-code.md",
+   "bytes": 24878,
+   "sha256": "78a81fcf9d225e9d7d24eb203fe20dbd368e7e9eafab38a6eed5c0e8c538843e"
+  },
+  {
+   "path": "ai/md/appG-mindmap.md",
+   "bytes": 2143,
+   "sha256": "f89d0728862135cca9ac63bddf6a17da41f9d619d14edc61b1f867a22b896961"
   },
   {
    "path": "ai/md/appG-slides.md",
@@ -93,6 +1983,16 @@
    "sha256": "c47bcaeeb290d87a6fe8cb6cb1f5a7bbed5e8278020aa900b38bed3437f7731d"
   },
   {
+   "path": "ai/md/appH-code.md",
+   "bytes": 51978,
+   "sha256": "63924a094e32fc433a7e0d067631802202fd44fc03d3120858dd19c1602e8dea"
+  },
+  {
+   "path": "ai/md/appH-mindmap.md",
+   "bytes": 2494,
+   "sha256": "1e1364bf8159fd7f6ac053e6e1eedfb8abe3b3ee0ae66d35f2f2c67a0898f904"
+  },
+  {
    "path": "ai/md/appH-slides.md",
    "bytes": 151279,
    "sha256": "04f8c3619cc36c1cb0c2fde9057afd0e2020bf3fcf1327dabcab9f45607c4354"
@@ -103,6 +2003,16 @@
    "sha256": "dd01fef8131b0b4d442df9e1d913b0bc9af734fbe738262b984ec2f8f0eacae6"
   },
   {
+   "path": "ai/md/appI-code.md",
+   "bytes": 36544,
+   "sha256": "6918018f9f84baf4bcef24115ec50281202f57bf06af48938bd2de69943f5854"
+  },
+  {
+   "path": "ai/md/appI-mindmap.md",
+   "bytes": 2052,
+   "sha256": "fb1b9b1486d4b88b36b1b61da77201b9ad7f5978a25610fcd7b39f702e602664"
+  },
+  {
    "path": "ai/md/appI-slides.md",
    "bytes": 93517,
    "sha256": "02d802e5d0de4583b8e864e15178194a296aa8c2229d875e1b3b79af37a43bff"
@@ -111,6 +2021,56 @@
    "path": "ai/md/appI.md",
    "bytes": 76527,
    "sha256": "2267910b5bb0bc62aa8a41146ea0bbb152937b91e14cda5e110afd51dbfcf63c"
+  },
+  {
+   "path": "ai/md/apps-bolivia-data.md",
+   "bytes": 80817,
+   "sha256": "9e4a91d7d87f4bf91f45e7139531842e9bb072a689b20ac95de1e630d158fcb0"
+  },
+  {
+   "path": "ai/md/apps-gmd-snapshots.md",
+   "bytes": 13360,
+   "sha256": "e8ba636d1b3e243c4e113f8dcc3933d76c1a9c1b962c5b5d409ef0b88c61e19f"
+  },
+  {
+   "path": "ai/md/apps-pwt-snapshots.md",
+   "bytes": 7788,
+   "sha256": "214a1f7b5b7d3f1e0a1f7ea270c4d33d60bc56796f8bdcb008789c81efe16e2d"
+  },
+  {
+   "path": "ai/md/apps-weo-snapshots.md",
+   "bytes": 8572,
+   "sha256": "2f6f7960053c6a3f3b827f2b57474c2eaf8036e63b8534477b72aef5eccebb82"
+  },
+  {
+   "path": "ai/md/ch01-activities.md",
+   "bytes": 21750,
+   "sha256": "59de6d270aed14cc0e1111bf71d008be614752ff54474e16ca3cd802a9cee5ed"
+  },
+  {
+   "path": "ai/md/ch01-code.md",
+   "bytes": 76706,
+   "sha256": "13c272293671abe167cac1d7db40355f80b4ecedfa6f5add99ededcea9c42db9"
+  },
+  {
+   "path": "ai/md/ch01-lesson-ja.md",
+   "bytes": 73518,
+   "sha256": "08f01063eb94144aa04fabee53162b0307f52565d5eea4a1b7697c5d251197e2"
+  },
+  {
+   "path": "ai/md/ch01-mindmap.md",
+   "bytes": 1877,
+   "sha256": "f7046631330c7392f12e9281bdca6dc707c57dbf435a5c02fa14c81f4daf9c19"
+  },
+  {
+   "path": "ai/md/ch01-notebook.md",
+   "bytes": 170924,
+   "sha256": "6df57bfd93b7ce26c5210cdcb9eccf97531ad27fcb6a0987cd6c4b093813641b"
+  },
+  {
+   "path": "ai/md/ch01-podcast-ja.md",
+   "bytes": 28493,
+   "sha256": "6158cc6a17ace5d809c7fbbe93b164a5d8430cc9b886d0469e14dac05557a2a8"
   },
   {
    "path": "ai/md/ch01-podcast.md",
@@ -133,6 +2093,36 @@
    "sha256": "b596829eca87196c82aed4572264beb8c7473c79527214f8dace8dc2f1176065"
   },
   {
+   "path": "ai/md/ch02-activities.md",
+   "bytes": 22280,
+   "sha256": "2ce4ee4022696de00e41b62aa08b2495505e008b9ed80359942b4b380f296c84"
+  },
+  {
+   "path": "ai/md/ch02-code.md",
+   "bytes": 77326,
+   "sha256": "d2e5087840b6fc5b601b851375e1497fedecabd62851c2ab5f140b03f61dcb06"
+  },
+  {
+   "path": "ai/md/ch02-lesson-ja.md",
+   "bytes": 78617,
+   "sha256": "57434d853cf7bee16dce35e057a71bf75d8e3e6987b75c299447a23686147eb8"
+  },
+  {
+   "path": "ai/md/ch02-mindmap.md",
+   "bytes": 1501,
+   "sha256": "0d7c0649d1cdcf138bfa404f6cf3b3114713d697186b3451b1f4765c14cc7788"
+  },
+  {
+   "path": "ai/md/ch02-notebook.md",
+   "bytes": 174228,
+   "sha256": "0577a927781c1093fa8f0ce5262edfd551ec0a86028a00952124be71d63ed4bd"
+  },
+  {
+   "path": "ai/md/ch02-podcast-ja.md",
+   "bytes": 30792,
+   "sha256": "bf97bcc0b09c756ea946312da52aac40d3f41a246d5da76c4c9716f95e9e1f99"
+  },
+  {
    "path": "ai/md/ch02-podcast.md",
    "bytes": 19809,
    "sha256": "9564fa593377a36e8820b21e0c5fbed301169517c69183f86349117a48363550"
@@ -151,6 +2141,36 @@
    "path": "ai/md/ch02.md",
    "bytes": 135339,
    "sha256": "1263db92f47dab83830ba342042d81a2019f3ddc820293619224842fcdca0dd8"
+  },
+  {
+   "path": "ai/md/ch03-activities.md",
+   "bytes": 24558,
+   "sha256": "8ca99b7b0d4dc466aa00b28a5dfdddb35344c857a7c0541ee9ecb57f4653ca3b"
+  },
+  {
+   "path": "ai/md/ch03-code.md",
+   "bytes": 79090,
+   "sha256": "2f560758e3f42cf766504076fbbe40378882cbaec04d0c39f09f2e50bab7b3a3"
+  },
+  {
+   "path": "ai/md/ch03-lesson-ja.md",
+   "bytes": 74022,
+   "sha256": "035bcbadfb7668decdb642320b1bd48ae63218a2dd6ae19350991454978608c1"
+  },
+  {
+   "path": "ai/md/ch03-mindmap.md",
+   "bytes": 1665,
+   "sha256": "eaaeec1f9b26855f7f7ac1bef19189299608a6469387fad82951f622e23f519b"
+  },
+  {
+   "path": "ai/md/ch03-notebook.md",
+   "bytes": 165160,
+   "sha256": "fdf7a6081c34353e657413112da9d82cb0df78b947b4cd007bc4c761f07ecdd4"
+  },
+  {
+   "path": "ai/md/ch03-podcast-ja.md",
+   "bytes": 27037,
+   "sha256": "c960100cd99a7e9435010ae3ea53a2b46d547a2309c0db45c7fc16fb5a3bf914"
   },
   {
    "path": "ai/md/ch03-podcast.md",
@@ -173,6 +2193,36 @@
    "sha256": "d16648ba6df6fab9b394b7fb7a7c2ef58efcac21e5bb6f10eda2f91f9bbe406a"
   },
   {
+   "path": "ai/md/ch04-activities.md",
+   "bytes": 23856,
+   "sha256": "7d8354b8ae538de851b72403359edf6082d69904a6cb5719bd8d0404e1ea16a9"
+  },
+  {
+   "path": "ai/md/ch04-code.md",
+   "bytes": 81764,
+   "sha256": "12ab61b776274605a1d7708c0962a5ebab7e1275cdcf7609f967ec6d1214a51c"
+  },
+  {
+   "path": "ai/md/ch04-lesson-ja.md",
+   "bytes": 74424,
+   "sha256": "2c8717ef62e86cf4cdee11f8d709d5c6984db41c8e4be01b3fa14894db94e9a4"
+  },
+  {
+   "path": "ai/md/ch04-mindmap.md",
+   "bytes": 1608,
+   "sha256": "6e4d6a7ac2e13b32b39e6946a9606e8e1ff9fcad922b45f5c15c9c0211429fa5"
+  },
+  {
+   "path": "ai/md/ch04-notebook.md",
+   "bytes": 167157,
+   "sha256": "6b311e241e8fea28689bd3807111166ca5e4abf962764b7063a8d6eda40d289d"
+  },
+  {
+   "path": "ai/md/ch04-podcast-ja.md",
+   "bytes": 27674,
+   "sha256": "89f8bb6064098234d20e55abe8c055a8411d3e57bb79c9429115aed5c7e79bcb"
+  },
+  {
    "path": "ai/md/ch04-podcast.md",
    "bytes": 19913,
    "sha256": "66fdceff3ec39595d51d59c10ca062747e5e4a85c2be545863908a62cbdebc17"
@@ -191,6 +2241,36 @@
    "path": "ai/md/ch04.md",
    "bytes": 121416,
    "sha256": "4d3ee9b4442b0af822b35d5bdccc6987bb0abe6ce395b3e4b249960e4e6b962f"
+  },
+  {
+   "path": "ai/md/ch05-activities.md",
+   "bytes": 23160,
+   "sha256": "cb0581193ed5be1c1b06c11eec1fb818abc7e85f3011d30fbe044cf765c14f16"
+  },
+  {
+   "path": "ai/md/ch05-code.md",
+   "bytes": 88687,
+   "sha256": "85e75df688652d42a6570b04a3d41a3d4cd6c8e05e03fb269fa33e2daa518068"
+  },
+  {
+   "path": "ai/md/ch05-lesson-ja.md",
+   "bytes": 72288,
+   "sha256": "dea1f54f70a77997871b2ff1f972443a9e0dabab9df945904bcf12d2cfbbd5e7"
+  },
+  {
+   "path": "ai/md/ch05-mindmap.md",
+   "bytes": 1729,
+   "sha256": "4b106785f0b719294cd553c2da522084914b7bdf45d36e5b5a32d5b2ab41f82a"
+  },
+  {
+   "path": "ai/md/ch05-notebook.md",
+   "bytes": 174342,
+   "sha256": "3c768651e6ac3c9e6a272b277a130dc4cc3a1c68ff4b6b8dd0e05f0efd52797d"
+  },
+  {
+   "path": "ai/md/ch05-podcast-ja.md",
+   "bytes": 26094,
+   "sha256": "503359121e9c0ffd04f3c6309630cac90b07ea36d7f23b97526c21f010e105e5"
   },
   {
    "path": "ai/md/ch05-podcast.md",
@@ -213,6 +2293,36 @@
    "sha256": "64556ba44c1734cb6c78effed7b0c3a6aaa15341f2af5df5264f68fcad9cd9fe"
   },
   {
+   "path": "ai/md/ch06-activities.md",
+   "bytes": 27990,
+   "sha256": "257447c049db2e0692e559f8947c3612c83b8d3d485ce0aaa6eb02018f029502"
+  },
+  {
+   "path": "ai/md/ch06-code.md",
+   "bytes": 86910,
+   "sha256": "5e2fe4af0f73a2ee67c626a114143b2185bf257afd74c55155fd751de5adbdc8"
+  },
+  {
+   "path": "ai/md/ch06-lesson-ja.md",
+   "bytes": 75244,
+   "sha256": "a5a1c9affb21ec1551b0f235c2d3e2aaa5f01101901c7d8ee02259cf7b42a219"
+  },
+  {
+   "path": "ai/md/ch06-mindmap.md",
+   "bytes": 1739,
+   "sha256": "9b2153661b4c181730dde1b84d2de633cd13982e2f538c5358b21983be302a53"
+  },
+  {
+   "path": "ai/md/ch06-notebook.md",
+   "bytes": 195188,
+   "sha256": "0b4b22a2f8e455c86a19b15b6048ec4a481d3872c7000bbfdc5064f5bac3f419"
+  },
+  {
+   "path": "ai/md/ch06-podcast-ja.md",
+   "bytes": 27668,
+   "sha256": "6097fd525fa9f7082bccf1961f26b8bdd2c6976836be3b77d20c9a51795d1f3f"
+  },
+  {
    "path": "ai/md/ch06-podcast.md",
    "bytes": 19669,
    "sha256": "c239dcf8a924114caa847b816c2fd41d38a1b5b584fb4cb32b9c360d8a1cd3de"
@@ -231,6 +2341,36 @@
    "path": "ai/md/ch06.md",
    "bytes": 148163,
    "sha256": "b07e3be9d0c47d692b444e4fe13c461f9bdf93491f8479b992f819f17fee8e81"
+  },
+  {
+   "path": "ai/md/ch07-activities.md",
+   "bytes": 28440,
+   "sha256": "2f520b7328dbe0e67f7d993b883637fe07684bf0492e386591f461008498c569"
+  },
+  {
+   "path": "ai/md/ch07-code.md",
+   "bytes": 128215,
+   "sha256": "372b226c2b7683496c011483afb0650b54f793d73f4400fa945c04b1978d1882"
+  },
+  {
+   "path": "ai/md/ch07-lesson-ja.md",
+   "bytes": 72447,
+   "sha256": "fe74c4c32889cdd3a51cd996623bd0d8ad0e141cc7118a7230aa9efd125eb395"
+  },
+  {
+   "path": "ai/md/ch07-mindmap.md",
+   "bytes": 1656,
+   "sha256": "ef4a4713606dd60acda67069c3c10a3015542074147e7dd15f83a95b37bb9eb1"
+  },
+  {
+   "path": "ai/md/ch07-notebook.md",
+   "bytes": 266121,
+   "sha256": "3687ccc18f5de4513114bb297cb0491404611a684dab4ea397f4fc53cfc50246"
+  },
+  {
+   "path": "ai/md/ch07-podcast-ja.md",
+   "bytes": 25835,
+   "sha256": "017641a4a69310b1e47eca4744535640a8263832fa6d74223de1c17034d637c1"
   },
   {
    "path": "ai/md/ch07-podcast.md",
@@ -253,6 +2393,36 @@
    "sha256": "fa9a89819b03f78865ba73c8bacec27912c8dd968b694903f9ea1e286862af7a"
   },
   {
+   "path": "ai/md/ch08-activities.md",
+   "bytes": 23483,
+   "sha256": "541ae9da193aa1b46d9efa0c5c8e0550480fa963818fcd927d0c4621eddf3ac0"
+  },
+  {
+   "path": "ai/md/ch08-code.md",
+   "bytes": 97924,
+   "sha256": "f33f2101b1a53a766c2334cbde6b899f359f6e0969c279d7ca685120563ceca9"
+  },
+  {
+   "path": "ai/md/ch08-lesson-ja.md",
+   "bytes": 72882,
+   "sha256": "0ed3028a08bcc3e02adda1826288210be9291eb55c36e600268cbbf8ed04151d"
+  },
+  {
+   "path": "ai/md/ch08-mindmap.md",
+   "bytes": 1450,
+   "sha256": "9515ccd64568586a4b133418703319d3c93734cf74fb4e9081f82f061e1750fe"
+  },
+  {
+   "path": "ai/md/ch08-notebook.md",
+   "bytes": 207098,
+   "sha256": "eedc43b17346658545ea963fdbf96e2437d6b183d40ae7c6713dd75b85de3b70"
+  },
+  {
+   "path": "ai/md/ch08-podcast-ja.md",
+   "bytes": 26460,
+   "sha256": "bd1cfad4328bab35543c08b68c08f1cf81c524f328a47cccbd296b2284f7f77f"
+  },
+  {
    "path": "ai/md/ch08-podcast.md",
    "bytes": 19647,
    "sha256": "080fd4f084be2dbba24caf14460e4626e321566a2a003eccf24cd235bc55c118"
@@ -271,6 +2441,36 @@
    "path": "ai/md/ch08.md",
    "bytes": 156005,
    "sha256": "bae82be55268ad8853376e79f27a7e807a987977671007cfd5022634614c2dcc"
+  },
+  {
+   "path": "ai/md/ch09-activities.md",
+   "bytes": 24729,
+   "sha256": "9e8837359487900b5a9c6be35fc7840517ec3d466266624ef15095a87114b1a6"
+  },
+  {
+   "path": "ai/md/ch09-code.md",
+   "bytes": 99931,
+   "sha256": "5a9e9c74dcc47a6086429f3ed8a1739b96f1cda01533b7732ddf3bd86163c181"
+  },
+  {
+   "path": "ai/md/ch09-lesson-ja.md",
+   "bytes": 74542,
+   "sha256": "56099de94af836f1a06cef853a29bfa91e5d6772db3a3be76d06c7ea575a1ad9"
+  },
+  {
+   "path": "ai/md/ch09-mindmap.md",
+   "bytes": 1715,
+   "sha256": "74076d107cdbbe4020ab1d86a3ba7f6978538b43da11aa96b13bd45bdc96a0d5"
+  },
+  {
+   "path": "ai/md/ch09-notebook.md",
+   "bytes": 206789,
+   "sha256": "f963b8f04bd87fa4ec5a786ecf5314bdf61e539e2d789c6daa49a2fbd6aeb9b4"
+  },
+  {
+   "path": "ai/md/ch09-podcast-ja.md",
+   "bytes": 27511,
+   "sha256": "afc9ee626c09d17df2a807853957086f062629dc6189be5ccdb0131ef19c185a"
   },
   {
    "path": "ai/md/ch09-podcast.md",
@@ -293,6 +2493,36 @@
    "sha256": "02cf0b93dfe640f047ef9bab74fe2c2519a273ddd76b1f847258a7765ca3c4c6"
   },
   {
+   "path": "ai/md/ch10-activities.md",
+   "bytes": 26576,
+   "sha256": "a0ed2b5b4120d020b7b96b078c70cab0dff81665e506c2bbb374642eab9d4731"
+  },
+  {
+   "path": "ai/md/ch10-code.md",
+   "bytes": 127081,
+   "sha256": "587ba02d3c3a202ba7d3bd1b4398af5e03f4f78add4c5cde7eaed401c5a9e175"
+  },
+  {
+   "path": "ai/md/ch10-lesson-ja.md",
+   "bytes": 73263,
+   "sha256": "76e42389c23746737a70361cae96f21ef57d8f49b12ef51088628177d26ad7a5"
+  },
+  {
+   "path": "ai/md/ch10-mindmap.md",
+   "bytes": 1763,
+   "sha256": "be6f4f78a8593c6efeb19d7cd02195fe684891a99d3af89ea9638170968d5995"
+  },
+  {
+   "path": "ai/md/ch10-notebook.md",
+   "bytes": 267716,
+   "sha256": "0d3aaa03bf6da9aea54bc6d7aaed967f39b697c58b362741c40c68684dfcffab"
+  },
+  {
+   "path": "ai/md/ch10-podcast-ja.md",
+   "bytes": 25774,
+   "sha256": "95746c30edad64a38b8a5163bf67f9486af216acfff8943a08fd4e06690da33f"
+  },
+  {
    "path": "ai/md/ch10-podcast.md",
    "bytes": 19211,
    "sha256": "4f5a4a232516420bdc137427f48d322dd052a05b3a359ee67b070276535e868c"
@@ -311,6 +2541,36 @@
    "path": "ai/md/ch10.md",
    "bytes": 194412,
    "sha256": "be7598aa5209d944effbdc2165929390ece34381f84abe164cb2493df1d42852"
+  },
+  {
+   "path": "ai/md/ch11-activities.md",
+   "bytes": 27704,
+   "sha256": "c00d6fe3e66510e19fcc352acc4227eccd3d856287a50afefcffd653c316e22a"
+  },
+  {
+   "path": "ai/md/ch11-code.md",
+   "bytes": 56954,
+   "sha256": "f96059eb1bede8733093889af6d457c44ede497dc3f26ccc4748cff08dde9fd3"
+  },
+  {
+   "path": "ai/md/ch11-lesson-ja.md",
+   "bytes": 72571,
+   "sha256": "305d4162a7e891a9c7a57adf8558b97f87d6b9e71961be7e97947486070a5dcd"
+  },
+  {
+   "path": "ai/md/ch11-mindmap.md",
+   "bytes": 1590,
+   "sha256": "515f77848a2d514c41dbcf85ba4ab8b27c2d74b9a51376de87d7675cc640adc8"
+  },
+  {
+   "path": "ai/md/ch11-notebook.md",
+   "bytes": 160223,
+   "sha256": "9f4ed3bb237771fb54f0911af5434f337e6f46eb798017222325231c61922a53"
+  },
+  {
+   "path": "ai/md/ch11-podcast-ja.md",
+   "bytes": 25770,
+   "sha256": "2ca05eec2395328f24d177f12530dcb532816df8c29ffe00f4a79e69f595773f"
   },
   {
    "path": "ai/md/ch11-podcast.md",
@@ -333,6 +2593,36 @@
    "sha256": "acf21705d339f0ad46886bfa224d628cb0bcdfb6e37d13cc43252f853885d1ff"
   },
   {
+   "path": "ai/md/ch12-activities.md",
+   "bytes": 29534,
+   "sha256": "32f7154f714473a4c27c8db61f291d0e1eeef801b5922305b77c92ff97120877"
+  },
+  {
+   "path": "ai/md/ch12-code.md",
+   "bytes": 140587,
+   "sha256": "829aa40edc44364d07836cb62548d31bfa7d1c7655f130c486581c441816f98d"
+  },
+  {
+   "path": "ai/md/ch12-lesson-ja.md",
+   "bytes": 73792,
+   "sha256": "842352701f99aec48abf09caaee361489feae5dd56fee921c285e30d1f1f8dcc"
+  },
+  {
+   "path": "ai/md/ch12-mindmap.md",
+   "bytes": 1821,
+   "sha256": "276a16ea6903f3d5ee337c536c6b74a1dd8d42b7ac1ca6de58ecf988fdabfdba"
+  },
+  {
+   "path": "ai/md/ch12-notebook.md",
+   "bytes": 287581,
+   "sha256": "bb975fe6b052497273b706eaeb904d660ed8185f8baf431cf669f76edbd49fad"
+  },
+  {
+   "path": "ai/md/ch12-podcast-ja.md",
+   "bytes": 26329,
+   "sha256": "c4f455bae400f84b99b0871f30a94df8a0d8fb3a4cbefb9aa068695efe12f7a3"
+  },
+  {
    "path": "ai/md/ch12-podcast.md",
    "bytes": 19410,
    "sha256": "c6258f7bca907ff174962353537929a74519fa1115989b8cfd83b1ef79e59eaa"
@@ -351,6 +2641,36 @@
    "path": "ai/md/ch12.md",
    "bytes": 183765,
    "sha256": "5e274f40260b8063ec781aa43c78c28d45b839ae0b154f49797b89848e5fc4ce"
+  },
+  {
+   "path": "ai/md/ch13-activities.md",
+   "bytes": 26567,
+   "sha256": "1a21efb6d82100f014b248c6ad876794cc705b8d315fc2e644e8fafb01c570f0"
+  },
+  {
+   "path": "ai/md/ch13-code.md",
+   "bytes": 128526,
+   "sha256": "7dd879e12878c3b2e89abbf4fa7b71bac856d4cb957dcd7af084a8997c9a8687"
+  },
+  {
+   "path": "ai/md/ch13-lesson-ja.md",
+   "bytes": 74812,
+   "sha256": "fe38783b9e8fce0100929094d2e1d06636d37af47783235c3788b8680498dfad"
+  },
+  {
+   "path": "ai/md/ch13-mindmap.md",
+   "bytes": 1946,
+   "sha256": "43d2c3267fe5c962660757d777f68323e91d53bcb2e726476b7d42eb1c6a119b"
+  },
+  {
+   "path": "ai/md/ch13-notebook.md",
+   "bytes": 262339,
+   "sha256": "d37f23392d539909fe30bdf6a3e45ff9632469d9da24c0a955209706ad959133"
+  },
+  {
+   "path": "ai/md/ch13-podcast-ja.md",
+   "bytes": 26664,
+   "sha256": "c5ef978ebd87b4a3c6844be32db46d33714d9856eacbcba3afa9c924f7e97809"
   },
   {
    "path": "ai/md/ch13-podcast.md",
@@ -373,6 +2693,36 @@
    "sha256": "5fab8015db34d07017c0660ae66e829f57246daaf7112446b4bf0373a5d5d1b6"
   },
   {
+   "path": "ai/md/ch14-activities.md",
+   "bytes": 25292,
+   "sha256": "1786a310a2fe52ab7d89def98a3a5544a096eafcacb0385a880d92cd06bf7e08"
+  },
+  {
+   "path": "ai/md/ch14-code.md",
+   "bytes": 141321,
+   "sha256": "4f0bf8ceb3d77656c87ba9405ee1c65ff688c187df0c5dd6e47345e951218a48"
+  },
+  {
+   "path": "ai/md/ch14-lesson-ja.md",
+   "bytes": 73767,
+   "sha256": "7aabac7e8c0967b2796e4b6cf185bf401571fe5fb807a5345c8f7d7808a47887"
+  },
+  {
+   "path": "ai/md/ch14-mindmap.md",
+   "bytes": 1809,
+   "sha256": "50e24cb362b54ccc9230a4e797cdb96791ac194bad68bd00833a878cd4aec80a"
+  },
+  {
+   "path": "ai/md/ch14-notebook.md",
+   "bytes": 272572,
+   "sha256": "9fa1b2c5da5e5d95295e7a28ac17cc80c98d97645132e6eaa5babf6e041fad91"
+  },
+  {
+   "path": "ai/md/ch14-podcast-ja.md",
+   "bytes": 26330,
+   "sha256": "3f36d3a6a60f64efe5671764f1b691ae0df5cb4e58081162ce885efa513620c6"
+  },
+  {
    "path": "ai/md/ch14-podcast.md",
    "bytes": 19541,
    "sha256": "5800d8a472161a7f4f30c0fc171e9e96038ea124dddf615f9f960afb0dd75aba"
@@ -391,6 +2741,36 @@
    "path": "ai/md/ch14.md",
    "bytes": 190493,
    "sha256": "35ddb103dce3291c0aa6471799bacbd6cde5cea43eb95b9a53ec785c57584d65"
+  },
+  {
+   "path": "ai/md/ch15-activities.md",
+   "bytes": 25106,
+   "sha256": "ec2d614832245685524a228029562564d7633f370beaeba691246ca49a90faca"
+  },
+  {
+   "path": "ai/md/ch15-code.md",
+   "bytes": 67338,
+   "sha256": "8197f249c1dffac6ea6642a2b5f965c4f3d9a808507fc5671989628c9f4e8c24"
+  },
+  {
+   "path": "ai/md/ch15-lesson-ja.md",
+   "bytes": 74155,
+   "sha256": "5929e00ae3570fe1a0ca89e743d40771d95fa85d17f08da5c75f315fa90943d0"
+  },
+  {
+   "path": "ai/md/ch15-mindmap.md",
+   "bytes": 1806,
+   "sha256": "d1bd6c32fc003391bf31577d7a4f794931d890141c9dc42c63cd369c97bda422"
+  },
+  {
+   "path": "ai/md/ch15-notebook.md",
+   "bytes": 176129,
+   "sha256": "1d787d0e3973d2957bf35ed7c19c834ee40b0053ad1f29cccfed2605f43dd616"
+  },
+  {
+   "path": "ai/md/ch15-podcast-ja.md",
+   "bytes": 26840,
+   "sha256": "78d38c1f815cb0eafe2fb3c6bbc54d16c27da78a1147e52a76013038fbdbf55c"
   },
   {
    "path": "ai/md/ch15-podcast.md",
@@ -413,6 +2793,36 @@
    "sha256": "6d00ac6da99ceec9426a028f879a68c47ed937b9cb530ed578c36feedef8f196"
   },
   {
+   "path": "ai/md/ch16-activities.md",
+   "bytes": 23971,
+   "sha256": "0d4c55fb7bc0b3b50581bd161bb69dab322c123c4f08fb1b0abe821ba551b0ae"
+  },
+  {
+   "path": "ai/md/ch16-code.md",
+   "bytes": 66180,
+   "sha256": "478fb4c2f84dba9759bb30bd64f2b24e3767aa7f01dd0bd09de7e8d3358cb0d8"
+  },
+  {
+   "path": "ai/md/ch16-lesson-ja.md",
+   "bytes": 71663,
+   "sha256": "6ebeddc4829fc43815da2ad40f2cf2ec51779b420fd0b3d485171bbbffc69997"
+  },
+  {
+   "path": "ai/md/ch16-mindmap.md",
+   "bytes": 1782,
+   "sha256": "942fad360d02484bb8594495bb77d1ce8badbfbbc48adf74ee33aa3335e04f16"
+  },
+  {
+   "path": "ai/md/ch16-notebook.md",
+   "bytes": 161231,
+   "sha256": "60d64f5c82d1e6b1e34b1c36fef621037c27b7fb7b24318e1f195852648f5b67"
+  },
+  {
+   "path": "ai/md/ch16-podcast-ja.md",
+   "bytes": 25236,
+   "sha256": "aad7b7fde1c607b507891f3b07368a5d1f04bcb3aedfcf756df3f2d2d96e8362"
+  },
+  {
    "path": "ai/md/ch16-podcast.md",
    "bytes": 19518,
    "sha256": "2c2c9d10c8c67936b29e4d939c1147e0ddf2b4a3b0f73f1134eb527dafd6576d"
@@ -431,6 +2841,36 @@
    "path": "ai/md/ch16.md",
    "bytes": 126692,
    "sha256": "9ad9569fcf72d8578e45850180918b97e8dc1ab90fa57b0682546d0d3e3929d9"
+  },
+  {
+   "path": "ai/md/ch17-activities.md",
+   "bytes": 24549,
+   "sha256": "f38d1c05dcb2b23346976886b02efdb0f4a0c9f661c3f22a8c9daa9454c86159"
+  },
+  {
+   "path": "ai/md/ch17-code.md",
+   "bytes": 58848,
+   "sha256": "ee473ec8f199c6d7d7542b97b3176d5efcd32e35c8317a3dfdf07feca701a352"
+  },
+  {
+   "path": "ai/md/ch17-lesson-ja.md",
+   "bytes": 70080,
+   "sha256": "76bb61012d226f6b4fb0c4fec1a625d4e62590cbf4a48c807a38eb5fc652ca79"
+  },
+  {
+   "path": "ai/md/ch17-mindmap.md",
+   "bytes": 1581,
+   "sha256": "028b87957e5b51d28966a8f0b9dc5d8ab9d94d42cd02c42227df4e4e76a6b0fa"
+  },
+  {
+   "path": "ai/md/ch17-notebook.md",
+   "bytes": 149623,
+   "sha256": "e9933e3dd87765caca51b1b7c48856afcc0fca8c55674124371f431c779c8830"
+  },
+  {
+   "path": "ai/md/ch17-podcast-ja.md",
+   "bytes": 24425,
+   "sha256": "c49d1ce05afda00289b791207f2c1f0ec01abc5de6cca210c5ef915ed611e0f6"
   },
   {
    "path": "ai/md/ch17-podcast.md",
@@ -453,6 +2893,36 @@
    "sha256": "7fe1fcbcee3f27ba869214e5164b22ccf54b75f3aa2f070fe1fe7ab22cb0e4d3"
   },
   {
+   "path": "ai/md/ch18-activities.md",
+   "bytes": 25993,
+   "sha256": "b575860a215865fab79de3752e49ef4a30b944a40c118e1fd96b63e658e18ca6"
+  },
+  {
+   "path": "ai/md/ch18-code.md",
+   "bytes": 105777,
+   "sha256": "6e36dba30de64a251210e1da70119dacfa5e71f8760c61f41eaef971e1f04b70"
+  },
+  {
+   "path": "ai/md/ch18-lesson-ja.md",
+   "bytes": 71322,
+   "sha256": "8d36b27286a870af36c74f5172da07664991fae00d8f3b2a93f1195b86a319aa"
+  },
+  {
+   "path": "ai/md/ch18-mindmap.md",
+   "bytes": 1678,
+   "sha256": "1cfcd67153dff531fd51adf58d299e4ad5d316080e0ed5f7a295f504a2a06c9d"
+  },
+  {
+   "path": "ai/md/ch18-notebook.md",
+   "bytes": 216308,
+   "sha256": "e857c67708995f5dbaaf63854c1aaf67c4444de2b5d41b64f3ba2cd06ca45db6"
+  },
+  {
+   "path": "ai/md/ch18-podcast-ja.md",
+   "bytes": 24907,
+   "sha256": "7776e9d324052cbb896a786d6733a084639a67f56c16750b87f38f661cb4d16a"
+  },
+  {
    "path": "ai/md/ch18-podcast.md",
    "bytes": 19607,
    "sha256": "56f4a3887a71bfa45820f181216224f8dd73480e964bd4190244bbdce34d17c9"
@@ -471,6 +2941,36 @@
    "path": "ai/md/ch18.md",
    "bytes": 162124,
    "sha256": "4b957a0d25c3a43a807cb2780de1e654ba6bb51a4a6b375fe220ae40a9abfba2"
+  },
+  {
+   "path": "ai/md/ch19-activities.md",
+   "bytes": 26780,
+   "sha256": "1e1edba11dc181622f4220e84f5663c07a08fabc30f918dd8723758519d0d2eb"
+  },
+  {
+   "path": "ai/md/ch19-code.md",
+   "bytes": 107614,
+   "sha256": "87d5ffc6bd86b9828f664c53aa22d2a73dafbd36b48f30ae3b1197e49ae7fc12"
+  },
+  {
+   "path": "ai/md/ch19-lesson-ja.md",
+   "bytes": 72787,
+   "sha256": "27da57ae4cc0ef951fa24aa2f58b0c69ec95cb8b5274fe674105b7b7575d4ad7"
+  },
+  {
+   "path": "ai/md/ch19-mindmap.md",
+   "bytes": 1531,
+   "sha256": "fba877edc28a20c959611c015e25d8a1af5d544520dfb4c38e448bbd43e5b764"
+  },
+  {
+   "path": "ai/md/ch19-notebook.md",
+   "bytes": 232554,
+   "sha256": "4a418b50428493b7f2014cc63808b3e230c7c7590b2bb3a8d8de9edb8382463e"
+  },
+  {
+   "path": "ai/md/ch19-podcast-ja.md",
+   "bytes": 25738,
+   "sha256": "8ab423d4cd109027f3cedce4ed4e4c439e6a3d3769921b9898fb28cc29098940"
   },
   {
    "path": "ai/md/ch19-podcast.md",
@@ -493,6 +2993,36 @@
    "sha256": "10a6d8fdf8225a1bf19ea63eb716c2ad2c89b062253639476837c96eba41c807"
   },
   {
+   "path": "ai/md/ch20-activities.md",
+   "bytes": 28201,
+   "sha256": "6a65e07d6e63194be7d9e7cf09dea4dc15a42c0766b0059de94d00b0342aa8bb"
+  },
+  {
+   "path": "ai/md/ch20-code.md",
+   "bytes": 154890,
+   "sha256": "6affef30b0e3cea47046871ccbf4738ca43133aa422e5f3747ece3c5f2510312"
+  },
+  {
+   "path": "ai/md/ch20-lesson-ja.md",
+   "bytes": 74041,
+   "sha256": "06c713e66a1f18ae24d413e9ad6d8fbb5867f757cd20cab5ac442ea6f7d53868"
+  },
+  {
+   "path": "ai/md/ch20-mindmap.md",
+   "bytes": 1735,
+   "sha256": "ed1a77d256afa952702668a74513d14351c20981f388f9c6ac13e8bc9f6390d7"
+  },
+  {
+   "path": "ai/md/ch20-notebook.md",
+   "bytes": 304608,
+   "sha256": "60fe8fc8826168527763776f0e646821fb617eb1490aa03b0fbda1a317cf92af"
+  },
+  {
+   "path": "ai/md/ch20-podcast-ja.md",
+   "bytes": 25997,
+   "sha256": "f346e4439ee47331fc75862fa5802c093e14063a5c5aea7dc4db3229436f3dc4"
+  },
+  {
    "path": "ai/md/ch20-podcast.md",
    "bytes": 19776,
    "sha256": "4b402634d735b206504cac7fbe1bc39226a5747bc08d527aef1ede67c9e7277d"
@@ -513,6 +3043,36 @@
    "sha256": "a34e1902c877b9e9cd740e24a5364a095ac70a4f35c3b8c9a69f3eeab3ae024d"
   },
   {
+   "path": "ai/md/ch21-activities.md",
+   "bytes": 23118,
+   "sha256": "8c2136cda2703dbc462e225ae0f5b69aa369fc4afad9989cc21644efbf45d0d5"
+  },
+  {
+   "path": "ai/md/ch21-code.md",
+   "bytes": 34118,
+   "sha256": "607facf7288b4b95109c1fa9f516266a7ef78422bc234fc313071d21eddddff6"
+  },
+  {
+   "path": "ai/md/ch21-lesson-ja.md",
+   "bytes": 72561,
+   "sha256": "3cd4e9f12519c513e8db6b46e5779ee88f924b40a3d36d57021e89b1684bea75"
+  },
+  {
+   "path": "ai/md/ch21-mindmap.md",
+   "bytes": 1420,
+   "sha256": "1b0776c2ca6cd0f7f401ee593036083ad929e123e2656a2886deefe7d662dc49"
+  },
+  {
+   "path": "ai/md/ch21-notebook.md",
+   "bytes": 109400,
+   "sha256": "2cec0d60c2f62b827775c568dae8d384a06779adfd5d1f72296ed2497f54190c"
+  },
+  {
+   "path": "ai/md/ch21-podcast-ja.md",
+   "bytes": 25543,
+   "sha256": "535be9c2985a74b93cb82cdee7687fb34f88d62e9b9e891d186f2915847f5c1b"
+  },
+  {
    "path": "ai/md/ch21-podcast.md",
    "bytes": 19700,
    "sha256": "2eaca6f8823a030411d427f104a4ea78cb09a58a09f339fc5d4608fafb7657a6"
@@ -531,6 +3091,11 @@
    "path": "ai/md/ch21.md",
    "bytes": 95596,
    "sha256": "d3a15c6d1c95c017933398ca55020f4f9688758cf75d77aacb02896eb8b636b5"
+  },
+  {
+   "path": "ai/md/preface.md",
+   "bytes": 38528,
+   "sha256": "633f78f2fae7aa35823534ce02be8e9a3cd7c4cff796f63459a6aebe0287deee"
   },
   {
    "path": "ai/quiz/ch01.json",
@@ -639,8 +3204,8 @@
   },
   {
    "path": "llms.txt",
-   "bytes": 17804,
-   "sha256": "bfeba26e118bd17d6ef5d429d52d4e17935320aa12455729f91c6b975ac74ebe"
+   "bytes": 32235,
+   "sha256": "5edf57d784f384a8b013c79ccd550def08b88d2ad0223055d8e1fd0cb54c089d"
   },
   {
    "path": "llms-full.txt",

@@ -1,7 +1,7 @@
 {
  "server": "macro102",
  "package": "macro102-mcp",
- "version": "1.0.0",
+ "version": "1.1.0",
  "groups": [
   {
    "group": "the learning filter",
@@ -196,6 +196,65 @@
      ],
      "required": [
       "chapter"
+     ]
+    }
+   ]
+  },
+  {
+   "group": "all materials and data",
+   "tools": [
+    {
+     "name": "list_materials",
+     "description": "What the book offers, chapter by chapter: the text, the full code, the notebook edition with outputs, the mind map, class activities, quiz, podcasts (English and Japanese), Japanese lesson and slides; plus the Preface, the snapshot and data pages, and the data files.",
+     "parameters": [
+      "chapter"
+     ],
+     "required": []
+    },
+    {
+     "name": "read_material",
+     "description": "Read any material of a chapter as Markdown, whole or one section, in pages (offset, next_offset).",
+     "parameters": [
+      "chapter",
+      "material",
+      "section",
+      "offset",
+      "max_chars"
+     ],
+     "required": [
+      "chapter"
+     ]
+    },
+    {
+     "name": "read_preface",
+     "description": "The Preface: why the book exists, its cycle from data to facts to models, how AI is used, and the resources.",
+     "parameters": [
+      "offset",
+      "max_chars"
+     ],
+     "required": []
+    },
+    {
+     "name": "find_data",
+     "description": "The book's data files (CSV and their READMEs): path, columns, number of rows and download URL. Read one with read_data.",
+     "parameters": [
+      "query",
+      "chapter",
+      "limit"
+     ],
+     "required": []
+    },
+    {
+     "name": "read_data",
+     "description": "Read one of the book's data files from its public GitHub repository: a CSV as rows (optionally some columns and a filter), a README or other text file as text. The Sources notes of the chapter (get_data) say where each series comes from.",
+     "parameters": [
+      "path",
+      "columns",
+      "where",
+      "max_rows"
+     ],
+     "required": [
+      "path"
      ]
     }
    ]
