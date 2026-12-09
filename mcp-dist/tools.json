@@ -1,0 +1,245 @@
+{
+ "server": "macro102",
+ "package": "macro102-mcp",
+ "version": "1.0.0",
+ "groups": [
+  {
+   "group": "the learning filter",
+   "tools": [
+    {
+     "name": "frame_question",
+     "description": "Start here for any macroeconomics question. Finds the book's chapters, models, Key results (equations), notation, matching sections (with links and short excerpts) and prerequisites that fit the question, and returns an answer plan that puts the book first and outside information second.",
+     "parameters": [
+      "question",
+      "max_chapters"
+     ],
+     "required": [
+      "question"
+     ]
+    },
+    {
+     "name": "map_outside_info",
+     "description": "File outside information under the book's models: which chapters and models it belongs to, which of the book's variables, parameters or shocks it moves (from the chapters' notation), the matching sections, and how to read it with the model. Use after a web search, to organise what it found.",
+     "parameters": [
+      "text",
+      "max_chapters"
+     ],
+     "required": [
+      "text"
+     ]
+    },
+    {
+     "name": "learning_path",
+     "description": "A reading order through the book for a goal: the prerequisite chapters (in book order), the target chapter with its learning goals, and what to read next.",
+     "parameters": [
+      "goal"
+     ],
+     "required": [
+      "goal"
+     ]
+    }
+   ]
+  },
+  {
+   "group": "reading the book",
+   "tools": [
+    {
+     "name": "book_overview",
+     "description": "The book at a glance: its parts and chapters (each with its guiding question), how to use it with AI, its running example Islandia, and its tools and data sources.",
+     "parameters": [],
+     "required": []
+    },
+    {
+     "name": "list_chapters",
+     "description": "Every chapter and appendix: id, title, part, guiding question and web page.",
+     "parameters": [],
+     "required": []
+    },
+    {
+     "name": "get_chapter",
+     "description": "A chapter's map: learning goals, the big idea (question and answer), notation, Key results (titles and equations), the outline of its sections with links, its figures, the concluding remarks, and its resources.",
+     "parameters": [
+      "chapter"
+     ],
+     "required": [
+      "chapter"
+     ]
+    },
+    {
+     "name": "read_section",
+     "description": "The text of one section of the book as Markdown (prose, math, labelled boxes such as Key result or In words, and the model's Python functions), with its link.",
+     "parameters": [
+      "chapter",
+      "section",
+      "include_subsections",
+      "max_chars"
+     ],
+     "required": [
+      "chapter",
+      "section"
+     ]
+    },
+    {
+     "name": "search_book",
+     "description": "Full-text search over the book, its practice problems and its podcast transcripts. Returns the best sections with a short excerpt and the link to each.",
+     "parameters": [
+      "query",
+      "chapter",
+      "kind",
+      "limit"
+     ],
+     "required": [
+      "query"
+     ]
+    },
+    {
+     "name": "get_key_results",
+     "description": "A chapter's Key results: each boxed result with its equations and the sentence that explains it.",
+     "parameters": [
+      "chapter"
+     ],
+     "required": [
+      "chapter"
+     ]
+    },
+    {
+     "name": "get_concept",
+     "description": "Where the book defines or uses a concept: the chapters and sections (with links), and the best passages that explain it.",
+     "parameters": [
+      "term"
+     ],
+     "required": [
+      "term"
+     ]
+    }
+   ]
+  },
+  {
+   "group": "practice",
+   "tools": [
+    {
+     "name": "get_check_questions",
+     "description": "The Check-your-understanding questions of a chapter's Model overview, with their answers (set with_answers false to quiz a learner first).",
+     "parameters": [
+      "chapter",
+      "with_answers"
+     ],
+     "required": [
+      "chapter"
+     ]
+    },
+    {
+     "name": "get_practice_problems",
+     "description": "A chapter's practice problems (Basic, Intermediate, Challenge) with hints and worked solutions, as Markdown.",
+     "parameters": [
+      "chapter",
+      "kind",
+      "max_chars"
+     ],
+     "required": [
+      "chapter"
+     ]
+    },
+    {
+     "name": "get_quiz",
+     "description": "A chapter's quiz questions. The Practice set comes with the correct answers and feedback on every option; the Exam set has no key (the interactive quiz shows it to learners who pass): help the learner reason instead.",
+     "parameters": [
+      "chapter",
+      "set"
+     ],
+     "required": [
+      "chapter"
+     ]
+    }
+   ]
+  },
+  {
+   "group": "resources",
+   "tools": [
+    {
+     "name": "get_resources",
+     "description": "Every learning resource of a chapter: the web page, the Colab notebook, lecture slides, interactive slides, Data Apps and Model Apps (code-free interactive charts), the quiz, the AI podcast, the mind map and the snapshots.",
+     "parameters": [
+      "chapter"
+     ],
+     "required": [
+      "chapter"
+     ]
+    },
+    {
+     "name": "get_data",
+     "description": "The data behind a chapter's figures: each figure's Sources note (series, provider, citation) and the chapter's CSV files (direct download links), to show the facts or to fetch newer data.",
+     "parameters": [
+      "chapter"
+     ],
+     "required": [
+      "chapter"
+     ]
+    },
+    {
+     "name": "read_podcast",
+     "description": "The transcript of a chapter's AI podcast (two voices, a host and an economist), with the audio link.",
+     "parameters": [
+      "chapter",
+      "max_chars"
+     ],
+     "required": [
+      "chapter"
+     ]
+    },
+    {
+     "name": "read_slides",
+     "description": "The text of a chapter's lecture slides (titles, bullets and speaker notes), with the link to the deck.",
+     "parameters": [
+      "chapter",
+      "max_chars"
+     ],
+     "required": [
+      "chapter"
+     ]
+    }
+   ]
+  }
+ ],
+ "resources": [
+  {
+   "uri": "macro102://book",
+   "description": "The book's structured index (ai/book.json): chapters, goals, sections, Key results, notation, resources."
+  },
+  {
+   "uri": "macro102://chapter/{chapter}",
+   "description": "One chapter or appendix as Markdown (e.g. macro102://chapter/ch05)."
+  }
+ ],
+ "prompts": [
+  {
+   "name": "explain_with_book",
+   "description": "Answer a question with the book as the frame, then outside information.",
+   "arguments": [
+    "question"
+   ]
+  },
+  {
+   "name": "filter_web_info",
+   "description": "Search the web on a topic and organise what you find with the book's models.",
+   "arguments": [
+    "topic"
+   ]
+  },
+  {
+   "name": "study_session",
+   "description": "A guided study session on one chapter.",
+   "arguments": [
+    "chapter"
+   ]
+  },
+  {
+   "name": "quiz_me",
+   "description": "A short quiz from the chapter's Practice set, one question at a time.",
+   "arguments": [
+    "chapter",
+    "n"
+   ]
+  }
+ ]
+}

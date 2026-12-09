@@ -29,13 +29,14 @@ def relocate(s):
  return re.sub(r'(href|src|data-podcast)="(?!https?:|#|mailto:|data:|//|index\.html)([^"]*)"',r'\1="../\2"',s)
 def page(name,title,description,body,lang='en'):
  S=I18N[lang]; C=S['chrome']; home=name=='index.html'; book=BOOK if lang=='en' else BOOK+lang+'/'
- urls=['index.html',book,'podcasts.html',TUTORS,'data-apps.html','figure-apps.html',PWT,WEO,GMD]
+ urls=['index.html',book,'podcasts.html',TUTORS,'for-ai.html','data-apps.html','figure-apps.html',PWT,WEO,GMD]
  if name=='podcasts-ja.html': urls[2]='podcasts-ja.html'
  links=''.join(f'<a href="{url}"'+(' aria-current="page"' if url==name else '')+f'>{label}</a>' for label,url in zip(C['nav'],urls))
  extra=('<link rel="stylesheet" href="'+versioned('assets/home.css')+'">') if home else ''
  if name in ('data-apps.html','figure-apps.html'): extra='<link rel="stylesheet" href="'+versioned('assets/apps.css')+'">'
  if name=='podcasts.html': extra=player_assets+'<link rel="stylesheet" href="'+versioned('assets/podcasts.css')+'"><script src="'+versioned('assets/podcasts.js')+'" defer></script>'
  if name=='podcasts-ja.html': extra=player_assets+'<link rel="stylesheet" href="'+versioned('assets/podcasts.css')+'">'
+ if name=='for-ai.html': extra='<link rel="stylesheet" href="'+versioned('assets/ai.css')+'"><script src="'+versioned('assets/ai.js')+'" defer></script><link rel="alternate" type="text/plain" title="llms.txt" href="llms.txt">'
  canonical=HUB+('' if lang=='en' else lang+'/') if home else HUB+name
  if home:
   # The language versions, the redirect/switcher script and, on es/ja, the strings for site.js and the player
@@ -227,4 +228,5 @@ ja_body=f'''<div class="podcasts-page"><section class="podcast-hero shell" aria-
 page('podcasts-ja.html','日本語版 AIポッドキャスト','マクロ経済学の日本語AIポッドキャスト。音声、英日対訳、ふりがな、用語集を利用できます。',ja_body,'ja')
 body=intro('AI TUTORS · FORTHCOMING','A thinking partner.<br>For your next question.','A dedicated space for AI tutors that accompany the book. This collection is forthcoming.')+f'''<section class="shell tutor-section"><div class="tutor-panel"><div class="tutor-art" aria-hidden="true"><span>?</span><i>Y</i><b>π</b><em>g</em></div><div><span class="coming-badge">IN DEVELOPMENT</span><h2>More ways to work<br>through an idea.</h2><p>The tutors will appear here when they are available. In the meantime, start with the book’s explanations, explore its interactive figures, or listen to a chapter discussion.</p><div class="actions"><a class="button primary" href="{BOOK}">Read the book ↗</a><a class="text-link" href="figure-apps.html">Explore Figure Apps →</a></div></div></div></section>'''
 page('tutors.html','AI Tutors — Forthcoming','AI tutors for Data Science & Macroeconomics are forthcoming. Explore the book and its existing resources today.',body)
-print('Built six static pages.')
+exec((R/'scripts/build_for_ai.py').read_text())   # the For AI page (for-ai.html)
+print('Built seven static pages.')

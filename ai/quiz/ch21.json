@@ -1,0 +1,1440 @@
+{
+ "meta": {
+  "chapter": "21",
+  "chapter_title": "Parting Thoughts",
+  "book_title": "Data Science and Macroeconomic Models",
+  "minutes": 45,
+  "pass_pct": 80,
+  "n_items": 30
+ },
+ "practice": [
+  {
+   "id": "P01",
+   "type": "single",
+   "concept": "Factor prices (Model overview, Long run: the production model)",
+   "stem": "In the production model \\( Y = \\bar A K^{1/3}L^{2/3} \\), suppose output is \\( Y = 240 \\) and the labor force is \\( \\bar L = 60 \\). What is the wage \\( w^* \\)?",
+   "options": [
+    {
+     "text": "4.00",
+     "correct": false,
+     "feedback": "4.00 is output per worker. The wage is the marginal product, which is only \\( 2/3 \\) of output per worker."
+    },
+    {
+     "text": "2.67",
+     "correct": true,
+     "feedback": "Correct. \\( w^* = \\tfrac{2}{3}Y/\\bar L = \\tfrac{2}{3} \\times 4 \\approx 2.67 \\)."
+    },
+    {
+     "text": "1.33",
+     "correct": false,
+     "feedback": "1.33 uses the capital exponent, \\( 1/3 \\). The labor exponent is \\( 2/3 \\)."
+    },
+    {
+     "text": "160",
+     "correct": false,
+     "feedback": "160 is labor's total income, \\( \\tfrac{2}{3}Y \\). Divide by the 60 workers to get the wage."
+    }
+   ],
+   "explanation": "The wage equals the marginal product of labor, \\( MPL = \\tfrac{2}{3}Y/L = \\tfrac{2}{3} \\times 240/60 \\approx 2.67 \\). Labor receives two thirds of output, \\( 2.67 \\times 60 = 160 \\)."
+  },
+  {
+   "id": "P02",
+   "type": "single",
+   "concept": "Development accounting (Key result: output per person and development accounting)",
+   "stem": "Young Islandia had the same TFP as today but only one eighth of today's tools per person. How many times richer is Islandia today?",
+   "options": [
+    {
+     "text": "8 times",
+     "correct": false,
+     "feedback": "That would need an exponent of 1 on capital. With \\( y = \\bar A k^{1/3} \\), the tools ratio enters as a cube root."
+    },
+    {
+     "text": "4 times",
+     "correct": false,
+     "feedback": "4 is \\( 8^{2/3} \\), which uses the labor exponent. Capital enters with \\( 1/3 \\)."
+    },
+    {
+     "text": "2.83 times",
+     "correct": false,
+     "feedback": "2.83 is \\( 8^{1/2} \\), the square root from the Solow steady state. In equation (2), capital enters with the exponent \\( 1/3 \\)."
+    },
+    {
+     "text": "2 times",
+     "correct": true,
+     "feedback": "Correct. By equation (2) with equal TFP, \\( 8^{1/3} = 2 \\)."
+    }
+   ],
+   "explanation": "Equation (2): with equal TFP, \\( y^*_{\\text{today}}/y^*_{\\text{young}} = 8^{1/3} = 2 \\). Eight times the tools buy only twice the income."
+  },
+  {
+   "id": "P03",
+   "type": "single",
+   "concept": "Development accounting (Key result: output per person and development accounting)",
+   "stem": "Why is TFP measured as a residual in development accounting?",
+   "options": [
+    {
+     "text": "Because income and tools per person can be observed but know-how cannot, so TFP is whatever tools leave unexplained.",
+     "correct": true,
+     "feedback": "Correct. Solving equation (1) for TFP gives \\( \\bar A = y^*/\\bar k^{1/3} \\)."
+    },
+    {
+     "text": "Because TFP is always equal to one in the richest country.",
+     "correct": false,
+     "feedback": "The United States is the yardstick in relative terms, but TFP is measured, not assumed, in each country."
+    },
+    {
+     "text": "Because TFP is the capital share of output, which is one third everywhere.",
+     "correct": false,
+     "feedback": "The capital share is the exponent 1/3; TFP is the multiplier \\( \\bar A \\) in front."
+    },
+    {
+     "text": "Because TFP can be counted directly in patents and research spending.",
+     "correct": false,
+     "feedback": "Know-how has no single unit we can count. That is exactly why it is measured as what remains."
+    }
+   ],
+   "explanation": "Development accounting: we measure \\( y^* \\) and \\( \\bar k \\), not \\( \\bar A \\), so \\( \\bar A = y^*/\\bar k^{1/3} \\) collects everything that capital leaves unexplained."
+  },
+  {
+   "id": "P04",
+   "type": "tf",
+   "concept": "Diminishing returns to capital (Long run: the production model, comparative statics)",
+   "stem": "In the production model, 1 percent more capital per person raises output per person by about 1 percent.",
+   "options": [
+    {
+     "text": "True",
+     "correct": false,
+     "feedback": "In logs, \\( \\ln y^* = \\ln\\bar A + \\tfrac{1}{3}\\ln\\bar k \\): 1 percent more capital gives only a third of a percent more output."
+    },
+    {
+     "text": "False",
+     "correct": true,
+     "feedback": "Correct. The elasticity is \\( 1/3 \\): 1 percent more capital per person gives about a third of a percent more output."
+    }
+   ],
+   "explanation": "Comparative statics: \\( \\ln y^* = \\ln\\bar A + \\tfrac{1}{3}\\ln\\bar k \\). One percent more TFP gives 1 percent more output; one percent more capital only a third of a percent."
+  },
+  {
+   "id": "P05",
+   "type": "single",
+   "concept": "The Solow steady state (Key result: the Solow steady state and transition dynamics)",
+   "stem": "Islandia doubles its investment rate from 0.25 to 0.5, with \\( \\bar d = 0.05 \\) and \\( \\bar A = 1 \\). What is the new \\( y^* \\), and by about what percentage does it rise?",
+   "options": [
+    {
+     "text": "\\( y^* \\approx 4.47 \\); it doubles, up 100 percent",
+     "correct": false,
+     "feedback": "Doubling \\( \\bar s \\) multiplies \\( y^* \\) by only \\( 2^{1/2} \\): the exponent on \\( \\bar s/\\bar d \\) is \\( 1/2 \\)."
+    },
+    {
+     "text": "\\( y^* = 10 \\); it rises about 350 percent",
+     "correct": false,
+     "feedback": "10 is \\( \\bar s/\\bar d \\). Equation (3) takes its square root."
+    },
+    {
+     "text": "\\( y^* \\approx 3.16 \\); it rises about 41 percent",
+     "correct": true,
+     "feedback": "Correct. \\( \\bar s/\\bar d = 10 \\), so \\( y^* = 10^{1/2} \\approx 3.16 \\), up from \\( 5^{1/2} \\approx 2.24 \\): about 41 percent."
+    },
+    {
+     "text": "\\( y^* \\approx 2.15 \\); it falls about 4 percent",
+     "correct": false,
+     "feedback": "2.15 is \\( 10^{1/3} \\): equation (3) takes the square root of \\( \\bar s/\\bar d \\), not the cube root, and a higher investment rate raises \\( y^* \\)."
+    }
+   ],
+   "explanation": "Equation (3): \\( y^* = (\\bar s/\\bar d)^{1/2}\\bar A^{3/2} = 10^{1/2} \\approx 3.16 \\). Doubling the investment rate multiplies income by only \\( \\sqrt 2 \\)."
+  },
+  {
+   "id": "P06",
+   "type": "multi",
+   "concept": "Comparative statics of the Solow model (Long run: the Solow model)",
+   "stem": "In the Solow model, which statements are correct? (Select all that apply.)",
+   "options": [
+    {
+     "text": "A 1 percent rise in the investment rate \\( \\bar s \\) (for example, from 0.25 to 0.2525) raises \\( y^* \\) by about 0.5 percent.",
+     "correct": true,
+     "feedback": "Correct. In logs, \\( \\ln y^* = \\tfrac{1}{2}\\ln\\bar s - \\tfrac{1}{2}\\ln\\bar d + \\tfrac{3}{2}\\ln\\bar A \\)."
+    },
+    {
+     "text": "At the steady state, new tools just replace the tools that break.",
+     "correct": true,
+     "feedback": "Correct. \\( \\bar s\\bar A(k^*)^{1/3} = \\bar dk^* \\): investment equals depreciation."
+    },
+    {
+     "text": "Doubling the investment rate doubles \\( y^* \\).",
+     "correct": false,
+     "feedback": "The elasticity is \\( 1/2 \\), so doubling \\( \\bar s \\) raises \\( y^* \\) by about 41 percent."
+    },
+    {
+     "text": "A higher depreciation rate \\( \\bar d \\) raises \\( y^* \\), because more tools are replaced each year.",
+     "correct": false,
+     "feedback": "More of each year's investment only replaces worn-out capital, so \\( y^* \\) falls."
+    }
+   ],
+   "explanation": "Comparative statics of equation (3): the elasticity of \\( y^* \\) with respect to \\( \\bar s \\) is \\( 1/2 \\). At the steady state, new tools just replace broken ones."
+  },
+  {
+   "id": "P07",
+   "type": "single",
+   "concept": "Transition dynamics in the Solow model (Key result: the Solow steady state and transition dynamics)",
+   "stem": "Suppose \\( \\bar d = 0.08 \\) and capital per person is one eighth of its steady-state value, \\( k_t = k^*/8 \\). By equation (4), what is the growth rate of capital per person?",
+   "options": [
+    {
+     "text": "24 percent",
+     "correct": true,
+     "feedback": "Correct. \\( 0.08 \\times (8^{2/3} - 1) = 0.08 \\times 3 = 0.24 \\)."
+    },
+    {
+     "text": "56 percent",
+     "correct": false,
+     "feedback": "56 percent leaves out the exponent \\( 2/3 \\): \\( 8^{2/3} = 4 \\), not 8."
+    },
+    {
+     "text": "8 percent",
+     "correct": false,
+     "feedback": "8 percent uses the exponent \\( 1/3 \\) instead of \\( 2/3 \\)."
+    },
+    {
+     "text": "32 percent",
+     "correct": false,
+     "feedback": "32 percent forgets the \\( -1 \\) inside the brackets."
+    }
+   ],
+   "explanation": "Equation (4): \\( g_{k,t} = \\bar d[(k^*/k_t)^{2/3} - 1] = 0.08 \\times (4 - 1) = 24 \\) percent a year."
+  },
+  {
+   "id": "P08",
+   "type": "tf",
+   "concept": "Growth along the transition (Long run: the Solow model)",
+   "stem": "After the storm destroyed part of Islandia's tools, Islandia's long-run income per person is lower than before the storm.",
+   "options": [
+    {
+     "text": "True",
+     "correct": false,
+     "feedback": "The starting stock of tools is not in equation (3): \\( y^* \\) depends on \\( \\bar s \\), \\( \\bar d \\), and \\( \\bar A \\) only."
+    },
+    {
+     "text": "False",
+     "correct": true,
+     "feedback": "Correct. The steady state does not depend on the starting stock of tools, so Islandia rebuilds toward the same \\( y^* \\)."
+    }
+   ],
+   "explanation": "Equation (3) has no starting capital in it, so the storm leaves \\( y^* \\) unchanged. By equation (4), growth is fast at first and fades as \\( k_t \\) approaches \\( k^* \\)."
+  },
+  {
+   "id": "P09",
+   "type": "single",
+   "concept": "Growth in the Romer model (Key result: the Romer model)",
+   "stem": "In the Romer model, suppose \\( \\gamma = 0.25 \\) and population grows at \\( \\bar n = 0.04 \\). What is the long-run growth rate of income per person?",
+   "options": [
+    {
+     "text": "4.0 percent",
+     "correct": false,
+     "feedback": "4 percent is the growth of ideas, \\( g_A^* = \\bar n \\). Income per person grows at \\( \\gamma g_A^* \\)."
+    },
+    {
+     "text": "1.0 percent",
+     "correct": true,
+     "feedback": "Correct. \\( g_y^* = \\gamma\\bar n = 0.25 \\times 0.04 = 0.01 \\), or 1.0 percent."
+    },
+    {
+     "text": "1.5 percent",
+     "correct": false,
+     "feedback": "1.5 percent is the combined Solow–Romer result, \\( \\tfrac{3}{2}\\gamma\\bar n \\). The Romer model alone gives \\( \\gamma\\bar n \\)."
+    },
+    {
+     "text": "16.0 percent",
+     "correct": false,
+     "feedback": "16 percent divides \\( \\bar n \\) by \\( \\gamma \\). The growth rate of a power is the power times the growth rate."
+    }
+   ],
+   "explanation": "Equation (6): ideas grow at \\( \\bar n \\), and income per person at \\( \\gamma \\) times that: \\( 0.25 \\times 4 = 1.0 \\) percent a year."
+  },
+  {
+   "id": "P10",
+   "type": "tf",
+   "concept": "Nonrival ideas (Long run: ideas, the Romer model and the combined model)",
+   "stem": "Ideas are rival, like tools: when one worker uses an idea, another worker cannot use it at the same time.",
+   "options": [
+    {
+     "text": "True",
+     "correct": false,
+     "feedback": "Ideas are nonrival: every worker can use the whole stock \\( A_t \\) at once. That is what sets them apart from tools."
+    },
+    {
+     "text": "False",
+     "correct": true,
+     "feedback": "Correct. Ideas are nonrival: every islander can use the whole stock at once, unlike a tool."
+    }
+   ],
+   "explanation": "Nonrivalry: a blueprint in Islandia's library can be used by every islander at once, unlike a boat or a net. That is why ideas can sustain growth."
+  },
+  {
+   "id": "P11",
+   "type": "tf",
+   "concept": "Levels and growth rates in the Romer model (Long run: ideas, comparative statics)",
+   "stem": "In the combined Solow–Romer model of this chapter, moving more islanders into research (a higher \\( \\bar\\ell \\)) leaves the long-run growth rate of income per person unchanged.",
+   "options": [
+    {
+     "text": "True",
+     "correct": true,
+     "feedback": "Correct. By equation (7), \\( g_y^* = \\tfrac{3}{2}\\gamma\\bar n \\): it depends only on \\( \\gamma \\) and \\( \\bar n \\). More research raises the level of the path."
+    },
+    {
+     "text": "False",
+     "correct": false,
+     "feedback": "Revisit equation (7): which parameters does the long-run growth rate contain?"
+    }
+   ],
+   "explanation": "Equation (7): \\( g_y^* = \\tfrac{3}{2}\\gamma\\bar n \\). A higher \\( \\bar\\ell \\) raises the stock of ideas, and so the level of the path, but fewer islanders make goods, the factor \\( 1 - \\bar\\ell \\) in equation (8)."
+  },
+  {
+   "id": "P12",
+   "type": "single",
+   "concept": "The combined Solow–Romer model (Key result: the combined Solow–Romer model)",
+   "stem": "In the combined model with \\( \\gamma = 0.5 \\), Islandia's population growth rises from 2 to 3 percent a year. What is the new long-run growth rate of income per person?",
+   "options": [
+    {
+     "text": "1.50 percent",
+     "correct": false,
+     "feedback": "1.50 percent is \\( \\gamma\\bar n \\), the Romer model alone (and, by coincidence, the old combined rate). The combined model multiplies by \\( 3/2 \\)."
+    },
+    {
+     "text": "2.25 percent",
+     "correct": true,
+     "feedback": "Correct. \\( g_y^* = 1.5 \\times 0.5 \\times 0.03 = 0.0225 \\), or 2.25 percent."
+    },
+    {
+     "text": "3.00 percent",
+     "correct": false,
+     "feedback": "3 percent is the growth of ideas, \\( \\bar n \\). Income per person grows at \\( \\tfrac{3}{2}\\gamma\\bar n \\)."
+    },
+    {
+     "text": "4.50 percent",
+     "correct": false,
+     "feedback": "4.50 percent leaves out \\( \\gamma \\): \\( \\tfrac{3}{2} \\times 3 \\)."
+    }
+   ],
+   "explanation": "Equation (7): \\( g_y^* = \\tfrac{3}{2}\\gamma\\bar n = 1.5 \\times 0.5 \\times 3 = 2.25 \\) percent a year, up from 1.5 percent: more people means more researchers."
+  },
+  {
+   "id": "P13",
+   "type": "single",
+   "concept": "The level of the balanced growth path (Key result: the combined Solow–Romer model)",
+   "stem": "On a balanced growth path, suppose \\( \\bar s = 0.25 \\), total output grows at \\( g_Y^* = 0.03 \\), and \\( \\bar d = 0.07 \\). What is the capital-output ratio \\( K^*/Y^* \\)?",
+   "options": [
+    {
+     "text": "3.57",
+     "correct": false,
+     "feedback": "3.57 is \\( \\bar s/\\bar d \\). On a growing path, investment must also keep capital growing with output: divide by \\( g_Y^* + \\bar d \\)."
+    },
+    {
+     "text": "0.40",
+     "correct": false,
+     "feedback": "0.40 is the inverse, \\( Y/K \\)."
+    },
+    {
+     "text": "2.50",
+     "correct": true,
+     "feedback": "Correct. \\( K^*/Y^* = \\bar s/(g_Y^* + \\bar d) = 0.25/0.10 = 2.5 \\)."
+    },
+    {
+     "text": "8.33",
+     "correct": false,
+     "feedback": "8.33 divides by the growth rate only. Depreciation must be replaced too."
+    }
+   ],
+   "explanation": "On the balanced growth path \\( g_K^* = g_Y^* \\), so \\( \\bar sY/K - \\bar d = g_Y^* \\) and \\( K^*/Y^* = \\bar s/(g_Y^* + \\bar d) = 2.5 \\)."
+  },
+  {
+   "id": "P14",
+   "type": "single",
+   "concept": "The natural rate of unemployment (Key result: the natural rate, the quantity theory and the Fisher equation)",
+   "stem": "Jobs on Islandia become harder to find: the job-finding rate falls from 0.3 to 0.18, with a job-losing rate of 0.02. What is the new natural rate of unemployment?",
+   "options": [
+    {
+     "text": "11.1 percent",
+     "correct": false,
+     "feedback": "11.1 percent divides by \\( \\bar f \\) alone. The denominator is \\( \\bar s + \\bar f \\)."
+    },
+    {
+     "text": "6.25 percent",
+     "correct": false,
+     "feedback": "6.25 percent is the old rate, with \\( \\bar f = 0.3 \\)."
+    },
+    {
+     "text": "90 percent",
+     "correct": false,
+     "feedback": "90 percent is the employment rate, \\( \\bar f/(\\bar s + \\bar f) \\)."
+    },
+    {
+     "text": "10 percent",
+     "correct": true,
+     "feedback": "Correct. \\( u^* = 0.02/(0.02 + 0.18) = 0.1 \\), or 10 percent."
+    }
+   ],
+   "explanation": "Equation (10): \\( u^* = \\bar s/(\\bar s + \\bar f) = 0.02/0.20 = 10 \\) percent, up from 6.25 percent."
+  },
+  {
+   "id": "P15",
+   "type": "single",
+   "concept": "The quantity theory and the Fisher equation (Key result: the natural rate, the quantity theory and the Fisher equation)",
+   "stem": "The Bank of Islandia raises money growth from 7 to 9 percent a year, and real growth stays at 3 percent. What happens in the long run to inflation and to the nominal interest rate?",
+   "options": [
+    {
+     "text": "Inflation rises to 6 percent, and the nominal rate rises by 2 points.",
+     "correct": true,
+     "feedback": "Correct. By equation (11), \\( \\pi = 9 - 3 = 6 \\); the real rate is unchanged, so by equation (12) the nominal rate rises by 2 points."
+    },
+    {
+     "text": "Inflation rises to 6 percent, and the nominal rate does not change.",
+     "correct": false,
+     "feedback": "In the long run the real rate is set by the marginal product of capital, so \\( i = R + \\pi \\) rises with inflation."
+    },
+    {
+     "text": "Inflation rises to 12 percent, and the nominal rate rises by 2 points.",
+     "correct": false,
+     "feedback": "Real growth is subtracted, not added: \\( \\pi = \\bar g_M - \\bar g_Y = 9 - 3 \\)."
+    },
+    {
+     "text": "Inflation rises to 6 percent, and the nominal rate falls by 2 points.",
+     "correct": false,
+     "feedback": "More inflation raises the nominal rate: lenders want compensation for the purchasing power inflation takes away."
+    }
+   ],
+   "explanation": "Equations (11) and (12): \\( \\pi = 9 - 3 = 6 \\) percent. The real rate is set by real forces (the classical dichotomy), so the nominal rate rises one for one with inflation."
+  },
+  {
+   "id": "P16",
+   "type": "multi",
+   "concept": "The classical dichotomy (Long run: unemployment, money and inflation; Lesson 3)",
+   "stem": "In the long-run model of unemployment and money, which statements are correct? (Select all that apply.)",
+   "options": [
+    {
+     "text": "Unemployment insurance changes the natural rate of unemployment through money growth.",
+     "correct": false,
+     "feedback": "Institutions such as unemployment insurance act through the job-losing and job-finding rates, \\( \\bar s \\) and \\( \\bar f \\) of equation (10)."
+    },
+    {
+     "text": "With constant velocity, inflation equals money growth plus real GDP growth.",
+     "correct": false,
+     "feedback": "Real growth is subtracted: \\( \\pi = \\bar g_M - \\bar g_Y \\). More goods for the same money means lower prices."
+    },
+    {
+     "text": "Unemployment is steady when as many people find jobs as lose them.",
+     "correct": true,
+     "feedback": "Correct. \\( \\bar sE^* = \\bar fU^* \\) gives equation (10)."
+    },
+    {
+     "text": "A higher job-losing rate raises the natural rate of unemployment.",
+     "correct": true,
+     "feedback": "Correct. \\( u^* = \\bar s/(\\bar s + \\bar f) \\) rises with \\( \\bar s \\)."
+    }
+   ],
+   "explanation": "Equation (10) comes from equal flows into and out of unemployment; equation (11) from the quantity theory with constant velocity. Labor-market institutions act through \\( \\bar s \\) and \\( \\bar f \\)."
+  },
+  {
+   "id": "P17",
+   "type": "single",
+   "concept": "The IS curve and the Phillips curve (Key result: the IS curve and the Phillips curve)",
+   "stem": "With \\( \\bar a = 0 \\), \\( \\bar b = 2 \\), \\( \\bar r = 2 \\) percent, and \\( \\bar\\nu = 0.5 \\), the Bank of Islandia sets a real rate of 1 percent. What are short-run output, the change in inflation, and unemployment relative to its natural rate?",
+   "options": [
+    {
+     "text": "Output −2 percent; inflation falls 1 point; unemployment 1 point above its natural rate",
+     "correct": false,
+     "feedback": "A real rate below \\( \\bar r \\) stimulates spending: \\( \\tilde Y = -2 \\times (1 - 2) = +2 \\)."
+    },
+    {
+     "text": "Output +2 percent; inflation rises 2 points; unemployment 2 points below its natural rate",
+     "correct": false,
+     "feedback": "Inflation rises by \\( \\bar\\nu\\tilde Y = 0.5 \\times 2 = 1 \\) point, and by Okun's law unemployment falls by half the output gap."
+    },
+    {
+     "text": "Output +2 percent; inflation rises 1 point; unemployment 1 point below its natural rate",
+     "correct": true,
+     "feedback": "Correct. \\( \\tilde Y = -2(1 - 2) = 2 \\), \\( \\Delta\\pi = 0.5 \\times 2 = 1 \\), and \\( u - \\bar u = -\\tfrac{1}{2} \\times 2 = -1 \\)."
+    },
+    {
+     "text": "Output +1 percent; inflation rises 0.5 point; unemployment 0.5 point below its natural rate",
+     "correct": false,
+     "feedback": "Output moves by \\( \\bar b = 2 \\) percent per point of the real rate, not by 1."
+    }
+   ],
+   "explanation": "Equations (13) and (14) and Okun's law: \\( \\tilde Y = +2 \\) percent, \\( \\Delta\\pi = +1 \\) point, and unemployment 1 point below its natural rate."
+  },
+  {
+   "id": "P18",
+   "type": "single",
+   "concept": "Shocks in the short-run model (Short run: the IS curve, the MP curve and the Phillips curve)",
+   "stem": "A jump in oil prices hits Islandia, \\( \\bar o > 0 \\), and the Bank of Islandia keeps the real rate unchanged. What happens this year?",
+   "options": [
+    {
+     "text": "The IS curve shifts left, and output falls while inflation is unchanged.",
+     "correct": false,
+     "feedback": "The price shock is in the Phillips curve (14), not in the IS curve (13)."
+    },
+    {
+     "text": "Both curves shift, and output and inflation both fall.",
+     "correct": false,
+     "feedback": "With \\( R_t \\) unchanged, the IS curve gives the same output. Only the Phillips curve moves, and it pushes inflation up."
+    },
+    {
+     "text": "The Phillips curve shifts down, and inflation falls by \\( \\bar o \\).",
+     "correct": false,
+     "feedback": "A positive price shock raises inflation: \\( \\Delta\\pi_t = \\bar\\nu\\tilde Y_t + \\bar o \\)."
+    },
+    {
+     "text": "The Phillips curve shifts up, output does not move, and inflation rises by \\( \\bar o \\).",
+     "correct": true,
+     "feedback": "Correct. With \\( R_t \\) unchanged, \\( \\tilde Y_t \\) stays put, and \\( \\Delta\\pi_t = \\bar o \\)."
+    }
+   ],
+   "explanation": "Equation (14): \\( \\Delta\\pi_t = \\bar\\nu\\tilde Y_t + \\bar o \\). The oil shock shifts the Phillips curve up; with an unchanged real rate, output does not move and inflation rises by \\( \\bar o \\)."
+  },
+  {
+   "id": "P19",
+   "type": "tf",
+   "concept": "Okun's law (Short run: the IS curve, the MP curve and the Phillips curve, building blocks)",
+   "stem": "By Okun's law, when output is 3 percent below potential, unemployment is 1.5 points above its natural rate.",
+   "options": [
+    {
+     "text": "True",
+     "correct": true,
+     "feedback": "Correct. \\( u_t - \\bar u = -\\tfrac{1}{2}\\tilde Y_t = -\\tfrac{1}{2} \\times (-3) = 1.5 \\)."
+    },
+    {
+     "text": "False",
+     "correct": false,
+     "feedback": "Revisit Okun's law, \\( u_t - \\bar u = -\\tfrac{1}{2}\\tilde Y_t \\)."
+    }
+   ],
+   "explanation": "Okun's law: \\( u_t - \\bar u = -\\tfrac{1}{2}\\tilde Y_t \\). Each percent of output below potential adds half a point to unemployment."
+  },
+  {
+   "id": "P20",
+   "type": "single",
+   "concept": "The path of inflation (Key result: the AD curve and the path of inflation)",
+   "stem": "Continue the disinflation from 6 to 2 percent with \\( \\bar\\nu = 0.5 \\), \\( \\bar b = 1 \\), and \\( \\bar m = 0.5 \\): inflation was 5.2 percent in the first year. What are inflation and short-run output in the second year?",
+   "options": [
+    {
+     "text": "Inflation 3.2 percent; output −1.6 percent",
+     "correct": false,
+     "feedback": "3.2 is the first-year gap, not the second-year inflation rate. Divide the gap by 1.25 again and add the target."
+    },
+    {
+     "text": "Inflation 4.16 percent; output −2.08 percent",
+     "correct": false,
+     "feedback": "This divides 5.2, the whole inflation rate, by 1.25. Equation (16) divides the gap above the target."
+    },
+    {
+     "text": "Inflation 2 percent; output 0",
+     "correct": false,
+     "feedback": "With adaptive expectations, inflation closes only part of its gap each year."
+    },
+    {
+     "text": "Inflation 4.56 percent; output −1.28 percent",
+     "correct": true,
+     "feedback": "Correct. The gap falls from 3.2 to \\( 3.2/1.25 = 2.56 \\), so inflation is 4.56 percent, and \\( \\tilde Y = -1 \\times 0.5 \\times 2.56 = -1.28 \\) percent."
+    }
+   ],
+   "explanation": "Equation (16): \\( \\pi_t - \\bar\\pi = (\\pi_{t-1} - \\bar\\pi)/1.25 = 2.56 \\), so \\( \\pi = 4.56 \\) percent; equation (15) with \\( \\bar a = 0 \\) gives \\( \\tilde Y = -\\bar b\\bar m \\times 2.56 = -1.28 \\) percent."
+  },
+  {
+   "id": "P21",
+   "type": "single",
+   "concept": "The cost of a disinflation (Short run: stabilization and the AS/AD framework)",
+   "stem": "In the same disinflation from 6 to 2 percent with \\( \\bar\\nu = 0.5 \\), would a tougher Bank of Islandia, with a larger \\( \\bar m \\), reduce the total output lost if expectations are adaptive?",
+   "options": [
+    {
+     "text": "Yes: a larger \\( \\bar m \\) brings inflation down faster, so less output is lost in total.",
+     "correct": false,
+     "feedback": "Faster, yes, but each year is deeper. Summing the AS curve shows the total is fixed by \\( \\bar\\nu \\)."
+    },
+    {
+     "text": "No: the total loss is the fall in inflation divided by \\( \\bar\\nu \\), whatever \\( \\bar m \\) is.",
+     "correct": true,
+     "feedback": "Correct. Summing the AS curve, \\( 4 = -0.5\\sum\\tilde Y_t \\), so the losses add up to 8 percent; a larger \\( \\bar m \\) packs them into fewer, deeper years."
+    },
+    {
+     "text": "No: a larger \\( \\bar m \\) raises the total loss, because the recession is deeper.",
+     "correct": false,
+     "feedback": "The first years are deeper, but there are fewer of them; the sum stays at \\( 4/\\bar\\nu \\)."
+    },
+    {
+     "text": "Yes: with a larger \\( \\bar m \\), inflation falls without any recession.",
+     "correct": false,
+     "feedback": "Under adaptive expectations, inflation falls only through slack, \\( \\Delta\\pi_t = \\bar\\nu\\tilde Y_t \\)."
+    }
+   ],
+   "explanation": "The cost of a disinflation: adding up the AS curve gives \\( \\pi_{\\text{start}} - \\bar\\pi = -\\bar\\nu\\sum\\tilde Y_t \\), so the sacrifice ratio is \\( 1/\\bar\\nu \\) under adaptive expectations, however fast the central bank moves."
+  },
+  {
+   "id": "P22",
+   "type": "tf",
+   "concept": "Credibility and the policy rule (Short run: stabilization; Lesson 5)",
+   "stem": "Under the policy rule \\( R_t - \\bar r = \\bar m(\\pi_t - \\bar\\pi) \\), each extra point of inflation raises the nominal interest rate by \\( 1 + \\bar m \\) points.",
+   "options": [
+    {
+     "text": "True",
+     "correct": true,
+     "feedback": "Correct. By the Fisher equation, \\( i_t = R_t + \\pi_t = \\bar r + \\pi_t + \\bar m(\\pi_t - \\bar\\pi) \\): one point for inflation itself and \\( \\bar m \\) more from the rule."
+    },
+    {
+     "text": "False",
+     "correct": false,
+     "feedback": "Revisit how the Fisher equation (12) turns the rule for the real rate into a rule for the nominal rate."
+    }
+   ],
+   "explanation": "\\( i_t = \\bar r + \\pi_t + \\bar m(\\pi_t - \\bar\\pi) \\): the nominal rate moves more than one for one with inflation, so the real rate rises when inflation rises."
+  },
+  {
+   "id": "P23",
+   "type": "multi",
+   "concept": "The chain of monetary policy (Short run: the IS curve, the MP curve and the Phillips curve)",
+   "stem": "The Bank of Islandia raises its nominal interest rate. In the short-run model, which statements are correct? (Select all that apply.)",
+   "options": [
+    {
+     "text": "The real interest rate rises too, because inflation is sticky.",
+     "correct": true,
+     "feedback": "Correct. With \\( \\pi_t \\) barely moving, \\( R_t = i_t - \\pi_t \\) rises with \\( i_t \\) (the MP curve)."
+    },
+    {
+     "text": "Short-run output falls, because investment falls.",
+     "correct": true,
+     "feedback": "Correct. By the IS curve (13), \\( \\tilde Y_t \\) falls by \\( \\bar b \\) per point of the real rate."
+    },
+    {
+     "text": "Inflation rises next year, because output is lower.",
+     "correct": false,
+     "feedback": "By the Phillips curve (14), lower output lowers the change in inflation."
+    },
+    {
+     "text": "Unemployment rises above its natural rate.",
+     "correct": true,
+     "feedback": "Correct. By Okun's law, unemployment rises by half the fall in output."
+    }
+   ],
+   "explanation": "The chain of monetary policy: higher \\( i_t \\) raises \\( R_t \\) (MP), which lowers \\( \\tilde Y_t \\) (IS), which lowers the change in inflation (Phillips) and raises unemployment (Okun)."
+  },
+  {
+   "id": "P24",
+   "type": "single",
+   "concept": "The Euler equation (Key result: the Euler equation and the user cost of capital)",
+   "stem": "An islander earns 10 today and 5 in the future, with \\( \\beta = 0.95 \\), \\( R = 0.04 \\), and log utility. How much does the islander consume today, and how much is saved?",
+   "options": [
+    {
+     "text": "Consumes about 7.59 and saves about 2.41",
+     "correct": true,
+     "feedback": "Correct. \\( \\bar X = 10 + 5/1.04 \\approx 14.81 \\) and \\( c_{\\text{today}} = \\bar X/(1 + \\beta) = 14.81/1.95 \\approx 7.59 \\)."
+    },
+    {
+     "text": "Consumes 10 and saves nothing",
+     "correct": false,
+     "feedback": "Income is high now and low later, so the islander saves to smooth consumption."
+    },
+    {
+     "text": "Consumes 7.5 and saves 2.5",
+     "correct": false,
+     "feedback": "This splits the undiscounted sum 15 in half. Lifetime wealth discounts future income, and with \\( \\beta = 0.95 \\) the share is \\( 1/(1+\\beta) \\)."
+    },
+    {
+     "text": "Consumes about 7.40 and saves about 2.60",
+     "correct": false,
+     "feedback": "This divides lifetime wealth by 2. With \\( \\beta = 0.95 \\), \\( c_{\\text{today}} = \\bar X/1.95 \\)."
+    }
+   ],
+   "explanation": "Lifetime wealth \\( \\bar X = 10 + 5/1.04 \\approx 14.81 \\); with log utility \\( c_{\\text{today}} = \\bar X/(1+\\beta) \\approx 7.59 \\), so saving is about 2.41, as equation (17) requires."
+  },
+  {
+   "id": "P25",
+   "type": "multi",
+   "concept": "Consumption over a lifetime (Behind the curves: consumption and investment)",
+   "stem": "In the two-period model of the household, which statements are correct? (Select all that apply.)",
+   "options": [
+    {
+     "text": "A tax cut today, repaid by higher taxes later of the same present value, leaves consumption today unchanged.",
+     "correct": true,
+     "feedback": "Correct. Lifetime wealth \\( \\bar X \\) does not change: Ricardian equivalence."
+    },
+    {
+     "text": "Consumption today equals income today, because households cannot move income from one period to another.",
+     "correct": false,
+     "feedback": "Households can save or borrow; consumption depends on lifetime wealth, not on today's income alone."
+    },
+    {
+     "text": "The present value of consumption equals the present value of income.",
+     "correct": true,
+     "feedback": "Correct. This is the lifetime budget constraint, \\( c_{\\text{today}} + c_{\\text{future}}/(1+R) = \\bar X \\)."
+    },
+    {
+     "text": "With \\( R = 0 \\) and \\( \\beta &lt; 1 \\), consumption rises over time.",
+     "correct": false,
+     "feedback": "Equation (17): \\( c_{\\text{future}}/c_{\\text{today}} = \\beta(1+R) = \\beta &lt; 1 \\), so consumption falls."
+    },
+    {
+     "text": "A temporary rise in income moves consumption today by only a fraction of it.",
+     "correct": true,
+     "feedback": "Correct. The rise is spread over the whole lifetime: the permanent-income hypothesis."
+    }
+   ],
+   "explanation": "The lifetime budget and the Euler equation (17): consumption depends on lifetime wealth, so temporary income changes and tax timing matter little."
+  },
+  {
+   "id": "P26",
+   "type": "single",
+   "concept": "The user cost of capital (Key result: the Euler equation and the user cost of capital)",
+   "stem": "Suppose \\( R = 0.04 \\), \\( \\bar d = 0.10 \\), and the price of capital falls by 2 percent a year, \\( \\Delta p_k/p_k = -0.02 \\). With \\( MPK = \\tfrac{1}{3}Y/K \\), what is the desired capital-output ratio?",
+   "options": [
+    {
+     "text": "2.78",
+     "correct": false,
+     "feedback": "2.78 subtracts the price fall: a falling price is a loss for the owner, so it adds to the user cost."
+    },
+    {
+     "text": "6.25",
+     "correct": false,
+     "feedback": "6.25 is \\( 1/uc \\). With \\( MPK = \\tfrac{1}{3}Y/K \\), the ratio is \\( 1/(3\\,uc) \\)."
+    },
+    {
+     "text": "2.08",
+     "correct": true,
+     "feedback": "Correct. \\( uc = 0.04 + 0.10 + 0.02 = 0.16 \\), so \\( K/Y = 1/(3 \\times 0.16) \\approx 2.08 \\)."
+    },
+    {
+     "text": "0.48",
+     "correct": false,
+     "feedback": "0.48 is \\( 3\\,uc \\), the inverse of the ratio."
+    }
+   ],
+   "explanation": "Equation (18): \\( uc = R + \\bar d - \\Delta p_k/p_k = 0.16 \\): a falling price of capital is a capital loss, which raises the user cost. Then \\( K/Y = 1/(3\\,uc) \\approx 2.08 \\)."
+  },
+  {
+   "id": "P27",
+   "type": "single",
+   "concept": "The debt-GDP ratio (The government and the open economy)",
+   "stem": "The Islandia Treasury runs a deficit of 2 percent of GDP every year, the interest rate is 0.03, and nominal GDP grows at 0.05. Where does the debt-GDP ratio settle?",
+   "options": [
+    {
+     "text": "100 percent of GDP",
+     "correct": true,
+     "feedback": "Correct. \\( b^* = 0.02/(0.05 - 0.03) = 1 \\): debt equal to one year of GDP."
+    },
+    {
+     "text": "25 percent of GDP",
+     "correct": false,
+     "feedback": "25 percent divides by \\( g_Y + i \\). The ratio settles where growth outpaces interest: divide by \\( g_Y - i \\)."
+    },
+    {
+     "text": "67 percent of GDP",
+     "correct": false,
+     "feedback": "67 percent divides by the interest rate alone."
+    },
+    {
+     "text": "40 percent of GDP",
+     "correct": false,
+     "feedback": "40 percent divides by the growth rate alone."
+    }
+   ],
+   "explanation": "Since \\( g_Y > i \\), the ratio settles at \\( b^* = \\frac{(G-T)/Y}{g_Y - i} = 0.02/0.02 = 1 \\), whatever the starting debt."
+  },
+  {
+   "id": "P28",
+   "type": "single",
+   "concept": "Saving, investment, and the trade balance (Key result: the government's budget and the trade balance)",
+   "stem": "Suppose \\( Y = 50 \\), \\( C = 30 \\), \\( I = 8 \\), \\( G = 10 \\), and \\( T = 12 \\). What are net exports?",
+   "options": [
+    {
+     "text": "0",
+     "correct": false,
+     "feedback": "0 uses taxes in place of government purchases: national saving is \\( Y - C - G \\)."
+    },
+    {
+     "text": "−2",
+     "correct": false,
+     "feedback": "The sign is reversed: \\( NX = S - I \\)."
+    },
+    {
+     "text": "+10",
+     "correct": false,
+     "feedback": "10 is national saving. Net exports are saving minus investment."
+    },
+    {
+     "text": "+2",
+     "correct": true,
+     "feedback": "Correct. National saving is \\( 50 - 30 - 10 = 10 \\), so \\( NX = S - I = 10 - 8 = 2 \\)."
+    }
+   ],
+   "explanation": "Equation (20): \\( S = Y - C - G = 10 \\), and \\( NX = S - I = 2 \\). Islandia saves more than it invests, lends abroad, and runs a trade surplus."
+  },
+  {
+   "id": "P29",
+   "type": "multi",
+   "concept": "Transition dynamics in the data (Lesson 2: Transition dynamics explain differences in growth rates)",
+   "stem": "Which statements about transition dynamics and how we measure growth are correct? (Select all that apply.)",
+   "options": [
+    {
+     "text": "A country on its balanced growth path grows at the rate set by the growth of world knowledge.",
+     "correct": true,
+     "feedback": "Correct. On the path, growth comes from ideas."
+    },
+    {
+     "text": "A country above its own steady state grows more slowly than that rate.",
+     "correct": true,
+     "feedback": "Correct. The gap closes from above as well as from below."
+    },
+    {
+     "text": "If income per person rises from 500 to 2,000 in 35 years, its average growth rate is about 4 percent a year.",
+     "correct": true,
+     "feedback": "Correct. \\( g = 100\\ln(2000/500)/35 = 100 \\times 1.386/35 \\approx 4.0 \\) percent."
+    },
+    {
+     "text": "If income per person doubles in 35 years, its average growth rate is about 2.9 percent a year.",
+     "correct": false,
+     "feedback": "2.9 percent divides the 100 percent rise by 35 years. The chapter's formula gives \\( 100\\ln 2/35 \\approx 2.0 \\) percent, because growth compounds."
+    },
+    {
+     "text": "On the balanced growth path, the poorer a country is, the faster it grows.",
+     "correct": false,
+     "feedback": "On the path every country grows at the rate set by world knowledge; only the distance to the path makes growth faster or slower."
+    }
+   ],
+   "explanation": "The principle of transition dynamics (equations 4 and 9) and the average growth rate \\( g = 100\\ln(y_{\\text{end}}/y_{\\text{start}})/T \\) of Lesson 2."
+  },
+  {
+   "id": "P30",
+   "type": "single",
+   "concept": "Open questions (Open questions at the frontier)",
+   "stem": "Which of these does the chapter treat as a question that is still open?",
+   "options": [
+    {
+     "text": "Whether money growth drives inflation in the long run.",
+     "correct": false,
+     "feedback": "That is Lesson 3, the quantity theory, which the data support across many economies."
+    },
+    {
+     "text": "Whether the Phillips curve trade-off holds in the short run.",
+     "correct": false,
+     "feedback": "That is Lesson 4: sticky inflation creates a short-run trade-off."
+    },
+    {
+     "text": "Whether the productivity slowdown since about 2003 is temporary or permanent.",
+     "correct": true,
+     "feedback": "Correct. The chapter measures the slowdown and says nobody knows yet whether it will last."
+    },
+    {
+     "text": "Whether economies far below their steady state grow faster.",
+     "correct": false,
+     "feedback": "That is Lesson 2, the principle of transition dynamics."
+    }
+   ],
+   "explanation": "Open questions at the frontier: the chapter measures the productivity slowdown since about 2003 and says nobody knows yet whether it is temporary or permanent. The five lessons, by contrast, are results the data support."
+  }
+ ],
+ "exam": [
+  {
+   "id": "E01",
+   "type": "single",
+   "concept": "Factor prices (Model overview, Long run: the production model)",
+   "stem": "In the production model \\( Y = \\bar A K^{1/3}L^{2/3} \\), competitive firms pay each input its marginal product. Which statement about the distribution of output is correct?",
+   "explanation": "\\( MPK = \\tfrac{1}{3}Y/K \\) and \\( MPL = \\tfrac{2}{3}Y/L \\), so capital receives \\( 1/3 \\) and labor \\( 2/3 \\) of output, whatever the amounts of the inputs. With constant returns, profit is zero.",
+   "options": [
+    {
+     "text": "Capital receives one third of output, labor two thirds, and profit is zero."
+    },
+    {
+     "text": "Capital receives one third of output, labor one third, and the last third is profit."
+    },
+    {
+     "text": "The rental rate equals output per unit of capital, so capital receives all of output."
+    },
+    {
+     "text": "Each input's share depends on how much of it is used, so the shares change when capital grows."
+    }
+   ]
+  },
+  {
+   "id": "E02",
+   "type": "single",
+   "concept": "Development accounting (Key result: output per person and development accounting)",
+   "stem": "Suppose country 1 has 0.3 times the TFP of country 2 and one eighth of its capital per person. By equation (2), what is country 1's output per person relative to country 2's?",
+   "explanation": "Equation (2): \\( y_1^*/y_2^* = (\\bar A_1/\\bar A_2)(\\bar k_1/\\bar k_2)^{1/3} = 0.3 \\times 0.5 = 0.15 \\).",
+   "options": [
+    {
+     "text": "0.04"
+    },
+    {
+     "text": "0.30"
+    },
+    {
+     "text": "0.15"
+    },
+    {
+     "text": "0.60"
+    }
+   ]
+  },
+  {
+   "id": "E03",
+   "type": "single",
+   "concept": "Development accounting (Key result: output per person and development accounting)",
+   "stem": "Suppose a country's output per person is 0.245 of the U.S. level and its capital per person is 0.343 of the U.S. level. What is its TFP relative to the United States?",
+   "explanation": "Development accounting: \\( \\bar A_1/\\bar A_2 = (y_1^*/y_2^*)/(\\bar k_1/\\bar k_2)^{1/3} = 0.245/0.7 = 0.35 \\). Capital alone would predict 0.7 of U.S. income; TFP explains the rest of the gap.",
+   "options": [
+    {
+     "text": "0.17"
+    },
+    {
+     "text": "0.71"
+    },
+    {
+     "text": "0.35"
+    },
+    {
+     "text": "0.70"
+    }
+   ]
+  },
+  {
+   "id": "E04",
+   "type": "tf",
+   "concept": "Diminishing returns to capital (Long run: the production model, comparative statics)",
+   "stem": "In the production model with the same TFP, a country needs 16 times as many tools per person to become 4 times richer.",
+   "explanation": "Equation (1): \\( y_1/y_2 = (k_1/k_2)^{1/3} \\), so \\( k_1/k_2 = (y_1/y_2)^3 = 64 \\). Strong diminishing returns mean large income gaps point mostly to TFP.",
+   "options": [
+    {
+     "text": "True"
+    },
+    {
+     "text": "False"
+    }
+   ]
+  },
+  {
+   "id": "E05",
+   "type": "single",
+   "concept": "The Solow steady state (Key result: the Solow steady state and transition dynamics)",
+   "stem": "Suppose \\( \\bar s = 0.3 \\), \\( \\bar d = 0.025 \\), and \\( \\bar A = 1 \\). What is steady-state output per person \\( y^* \\)?",
+   "explanation": "Equation (3): \\( y^* = (\\bar s/\\bar d)^{1/2}\\bar A^{3/2} = 12^{1/2} \\approx 3.46 \\). Capital per person is \\( k^* = 12^{3/2} \\approx 41.57 \\).",
+   "options": [
+    {
+     "text": "12.00"
+    },
+    {
+     "text": "3.46"
+    },
+    {
+     "text": "2.29"
+    },
+    {
+     "text": "41.57"
+    }
+   ]
+  },
+  {
+   "id": "E06",
+   "type": "multi",
+   "concept": "Comparative statics of the Solow model (Long run: the Solow model)",
+   "stem": "In the Solow model, which statements about steady-state output per person \\( y^* \\) are correct? (Select all that apply.)",
+   "explanation": "In logs, \\( \\ln y^* = \\tfrac{1}{2}\\ln\\bar s - \\tfrac{1}{2}\\ln\\bar d + \\tfrac{3}{2}\\ln\\bar A \\). TFP works directly (1) and through capital (1/2). At the steady state \\( y^* \\) is constant, so investment raises the level, not the long-run growth rate.",
+   "options": [
+    {
+     "text": "A higher investment rate raises the long-run growth rate of output per person."
+    },
+    {
+     "text": "A 2 percent rise in TFP \\( \\bar A \\) raises \\( y^* \\) by about 3 percent."
+    },
+    {
+     "text": "TFP raises \\( y^* \\) only through the extra capital it pays for."
+    },
+    {
+     "text": "A 2 percent rise in the depreciation rate \\( \\bar d \\) (for example, from 0.050 to 0.051) lowers \\( y^* \\) by about 1 percent."
+    },
+    {
+     "text": "Faster population growth \\( \\bar n \\) lowers \\( y^* \\)."
+    }
+   ]
+  },
+  {
+   "id": "E07",
+   "type": "single",
+   "concept": "Transition dynamics in the Solow model (Key result: the Solow steady state and transition dynamics)",
+   "stem": "Suppose \\( \\bar d = 0.06 \\) and capital per person is one twenty-seventh of its steady-state value, \\( k_t = k^*/27 \\). By equation (4), how fast does capital per person grow this year?",
+   "explanation": "Equation (4): \\( g_{k,t} = \\bar d[(k^*/k_t)^{2/3} - 1] = 0.06 \\times (9 - 1) = 48 \\) percent; output per person grows about a third as fast.",
+   "options": [
+    {
+     "text": "156 percent"
+    },
+    {
+     "text": "12 percent"
+    },
+    {
+     "text": "54 percent"
+    },
+    {
+     "text": "48 percent"
+    }
+   ]
+  },
+  {
+   "id": "E08",
+   "type": "tf",
+   "concept": "Growth along the transition (Long run: the Solow model)",
+   "stem": "In the Solow model, during the transition to the steady state, output per person grows as fast as capital per person.",
+   "explanation": "The power rule: \\( y_t = \\bar A k_t^{1/3} \\) gives \\( g_{y,t} \\approx \\tfrac{1}{3}g_{k,t} \\). Diminishing returns make output grow more slowly than capital.",
+   "options": [
+    {
+     "text": "True"
+    },
+    {
+     "text": "False"
+    }
+   ]
+  },
+  {
+   "id": "E09",
+   "type": "single",
+   "concept": "Growth in the Romer model (Key result: the Romer model)",
+   "stem": "In the Romer model, suppose \\( \\gamma = 0.4 \\) and the population grows at \\( \\bar n = 0.02 \\). What is the long-run growth rate of income per person?",
+   "explanation": "Equation (6): ideas grow at \\( \\bar n = 2 \\) percent, and income per person at \\( \\gamma\\bar n = 0.8 \\) percent.",
+   "options": [
+    {
+     "text": "0.8 percent"
+    },
+    {
+     "text": "2.0 percent"
+    },
+    {
+     "text": "5.0 percent"
+    },
+    {
+     "text": "1.2 percent"
+    }
+   ]
+  },
+  {
+   "id": "E10",
+   "type": "tf",
+   "concept": "Nonrival ideas (Long run: ideas, the Romer model and the combined model)",
+   "stem": "In the Romer model, \\( Y_t = A_t^{\\gamma}L_{yt} \\), doubling both the stock of ideas and the number of workers more than doubles output.",
+   "explanation": "\\( Y_t = A_t^{\\gamma}L_{yt} \\): doubling \\( A_t \\) and \\( L_{yt} \\) multiplies output by \\( 2^{\\gamma} \\times 2 = 2^{1+\\gamma} \\). Nonrival ideas give increasing returns to scale.",
+   "options": [
+    {
+     "text": "True"
+    },
+    {
+     "text": "False"
+    }
+   ]
+  },
+  {
+   "id": "E11",
+   "type": "tf",
+   "concept": "Levels and growth rates in the Romer model (Long run: ideas, comparative statics)",
+   "stem": "In Romer's original version of the idea equation, \\( \\Delta A_{t+1}/A_t = \\bar zL_{at} \\), a higher research share \\( \\bar\\ell \\) raises the growth rate of ideas.",
+   "explanation": "In the chapter's version, \\( \\Delta A_{t+1} = \\bar zL_{at} \\), only \\( \\gamma \\) and \\( \\bar n \\) set long-run growth. In Romer's original, \\( \\Delta A_{t+1}/A_t = \\bar zL_{at} \\), so \\( \\bar z \\) and \\( \\bar\\ell \\) raise the growth rate itself.",
+   "options": [
+    {
+     "text": "True"
+    },
+    {
+     "text": "False"
+    }
+   ]
+  },
+  {
+   "id": "E12",
+   "type": "single",
+   "concept": "The combined Solow–Romer model (Key result: the combined Solow–Romer model)",
+   "stem": "In the combined Solow–Romer model, suppose \\( \\gamma = 0.45 \\) and the population grows at \\( \\bar n = 0.02 \\). What is the long-run growth rate of income per person?",
+   "explanation": "Equation (7): \\( g_y^* = \\tfrac{3}{2}\\gamma\\bar n = 1.35 \\) percent. Growth beats the Romer model alone, \\( \\gamma\\bar n = 0.9 \\), because part of the output that ideas add is invested in tools.",
+   "options": [
+    {
+     "text": "0.9 percent"
+    },
+    {
+     "text": "1.35 percent"
+    },
+    {
+     "text": "2.0 percent"
+    },
+    {
+     "text": "3.0 percent"
+    }
+   ]
+  },
+  {
+   "id": "E13",
+   "type": "single",
+   "concept": "The level of the balanced growth path (Key result: the combined Solow–Romer model)",
+   "stem": "In the combined model, suppose \\( \\bar s = 0.22 \\), \\( \\bar d = 0.06 \\), income per person grows at 1 percent a year, and the population at 1 percent. What is the capital-output ratio on the balanced growth path?",
+   "explanation": "\\( K^*/Y^* = \\bar s/(g_Y^* + \\bar d) \\) with \\( g_Y^* = g_y^* + \\bar n = 0.02 \\): \\( 0.22/0.08 = 2.75 \\).",
+   "options": [
+    {
+     "text": "3.67"
+    },
+    {
+     "text": "3.14"
+    },
+    {
+     "text": "0.36"
+    },
+    {
+     "text": "2.75"
+    }
+   ]
+  },
+  {
+   "id": "E14",
+   "type": "single",
+   "concept": "The natural rate of unemployment (Key result: the natural rate, the quantity theory and the Fisher equation)",
+   "stem": "Suppose 1.1 percent of the employed lose their jobs each year and 18.9 percent of the unemployed find one. What is the natural rate of unemployment?",
+   "explanation": "Equation (10): \\( u^* = \\bar s/(\\bar s + \\bar f) = 0.011/0.20 = 5.5 \\) percent.",
+   "options": [
+    {
+     "text": "5.8 percent"
+    },
+    {
+     "text": "94.5 percent"
+    },
+    {
+     "text": "1.1 percent"
+    },
+    {
+     "text": "5.5 percent"
+    }
+   ]
+  },
+  {
+   "id": "E15",
+   "type": "single",
+   "concept": "The quantity theory and the Fisher equation (Key result: the natural rate, the quantity theory and the Fisher equation)",
+   "stem": "Suppose that in the long run money grows 12 percent a year, real GDP grows 2 percent, velocity is constant, and the real interest rate is 3 percent. What is the nominal interest rate?",
+   "explanation": "Equation (11): \\( \\pi^* = \\bar g_M - \\bar g_Y = 10 \\) percent; equation (12): \\( i = R + \\pi = 13 \\) percent.",
+   "options": [
+    {
+     "text": "13 percent"
+    },
+    {
+     "text": "17 percent"
+    },
+    {
+     "text": "10 percent"
+    },
+    {
+     "text": "9 percent"
+    }
+   ]
+  },
+  {
+   "id": "E16",
+   "type": "multi",
+   "concept": "The classical dichotomy (Long run: unemployment, money and inflation; Lesson 3)",
+   "stem": "In the long run, which statements are correct? (Select all that apply.)",
+   "explanation": "The classical dichotomy: real forces set output and unemployment, money sets prices, \\( \\pi^* = \\bar g_M - \\bar g_Y \\). Behind fast money growth there is usually a government that cannot borrow.",
+   "options": [
+    {
+     "text": "A permanent rise in money growth leaves the natural rate of unemployment unchanged."
+    },
+    {
+     "text": "With constant velocity and unchanged money growth, faster real GDP growth raises inflation."
+    },
+    {
+     "text": "A government with a large deficit that cannot borrow tends to print money, which raises inflation."
+    },
+    {
+     "text": "There is no trade-off between inflation and real GDP."
+    },
+    {
+     "text": "Doubling the money supply doubles real output."
+    }
+   ]
+  },
+  {
+   "id": "E17",
+   "type": "single",
+   "concept": "The IS curve and the Phillips curve (Key result: the IS curve and the Phillips curve)",
+   "stem": "Suppose \\( \\bar a = 0 \\), \\( \\bar b = 2 \\), and \\( \\bar\\nu = 0.4 \\), with no price shock. The central bank sets the real rate 1.25 points above \\( \\bar r \\). By how much does inflation change this year?",
+   "explanation": "Equation (13): \\( \\tilde Y = -\\bar b(R - \\bar r) = -2.5 \\) percent. Equation (14): \\( \\Delta\\pi = \\bar\\nu\\tilde Y = -1.0 \\) point.",
+   "options": [
+    {
+     "text": "−2.5 points"
+    },
+    {
+     "text": "+1.0 point"
+    },
+    {
+     "text": "−1.0 point"
+    },
+    {
+     "text": "−0.5 point"
+    }
+   ]
+  },
+  {
+   "id": "E18",
+   "type": "single",
+   "concept": "Shocks in the short-run model (Short run: the IS curve, the MP curve and the Phillips curve)",
+   "stem": "Suppose consumption rises with current output, \\( C_t/\\bar Y_t = \\bar a_c + \\bar x\\tilde Y_t \\) with \\( \\bar x = 0.6 \\), and the central bank keeps \\( R_t = \\bar r \\). Starting from \\( \\bar a = 0 \\), government purchases rise by 1.4 percent of potential output. What is short-run output now?",
+   "explanation": "With \\( \\tilde Y = \\bar a + \\bar x\\tilde Y - \\bar b(R - \\bar r) \\) and \\( R = \\bar r \\), \\( \\tilde Y = \\bar a/(1 - \\bar x) = 1.4/0.4 = 3.5 \\) percent: each round of spending raises income, which raises consumption again.",
+   "options": [
+    {
+     "text": "1.4 percent"
+    },
+    {
+     "text": "3.5 percent"
+    },
+    {
+     "text": "0.84 percent"
+    },
+    {
+     "text": "2.24 percent"
+    }
+   ]
+  },
+  {
+   "id": "E19",
+   "type": "tf",
+   "concept": "The Phillips curve trade-off (Lesson 4; Short run: building blocks)",
+   "stem": "In Lesson 4's scatter of the yearly change in inflation against short-run output, the years with large price shocks, such as oil shocks, lie far from the fitted line.",
+   "explanation": "Lesson 4: regressing \\( \\Delta\\pi_t \\) on \\( \\tilde Y_t \\) estimates \\( \\bar\\nu \\) in equation (14); oil shocks and other price shocks are the \\( \\bar o \\) that scatter the points.",
+   "options": [
+    {
+     "text": "True"
+    },
+    {
+     "text": "False"
+    }
+   ]
+  },
+  {
+   "id": "E20",
+   "type": "single",
+   "concept": "The path of inflation (Key result: the AD curve and the path of inflation)",
+   "stem": "Suppose \\( \\bar\\nu = 0.5 \\), \\( \\bar b = 2 \\), and \\( \\bar m = 1 \\). Inflation has been 7 percent, and the central bank cuts its target to 2 percent. Expectations are adaptive. What is inflation in the first year?",
+   "explanation": "Equation (16): \\( \\pi_1 - \\bar\\pi = (7 - 2)/(1 + 0.5 \\times 2 \\times 1) = 2.5 \\), so \\( \\pi_1 = 4.5 \\) percent, and by equation (15) output is \\( -2 \\times 2.5 = -5 \\) percent.",
+   "options": [
+    {
+     "text": "4.5 percent"
+    },
+    {
+     "text": "2.5 percent"
+    },
+    {
+     "text": "7.0 percent"
+    },
+    {
+     "text": "2.0 percent"
+    }
+   ]
+  },
+  {
+   "id": "E21",
+   "type": "single",
+   "concept": "The cost of a disinflation (Short run: stabilization and the AS/AD framework)",
+   "stem": "Suppose \\( \\bar\\nu = 0.4 \\) and expectations are adaptive. The central bank brings inflation down by 3 points. In the model, how much output is lost in total, added up over all the years of the adjustment?",
+   "explanation": "Summing the AS curve: \\( \\pi_{\\text{start}} - \\bar\\pi = -\\bar\\nu\\sum\\tilde Y_t \\), so \\( \\sum\\tilde Y_t = -3/0.4 = -7.5 \\): a sacrifice ratio of \\( 1/\\bar\\nu = 2.5 \\) per point.",
+   "options": [
+    {
+     "text": "1.2 percent of a year's potential output"
+    },
+    {
+     "text": "2.5 percent of a year's potential output"
+    },
+    {
+     "text": "3 percent of a year's potential output"
+    },
+    {
+     "text": "7.5 percent of a year's potential output"
+    }
+   ]
+  },
+  {
+   "id": "E22",
+   "type": "tf",
+   "concept": "Expectations in a disinflation (Short run: stabilization and the AS/AD framework; Lesson 5)",
+   "stem": "In the short-run model, even if price setters believe a new, lower inflation target at once, inflation can fall to it only through a recession.",
+   "explanation": "Under adaptive expectations a disinflation costs \\( 1/\\bar\\nu \\) of output per point; if people believe the target, \\( \\pi^e_t = \\bar\\pi \\) and inflation can fall with \\( \\tilde Y_t = 0 \\).",
+   "options": [
+    {
+     "text": "True"
+    },
+    {
+     "text": "False"
+    }
+   ]
+  },
+  {
+   "id": "E23",
+   "type": "multi",
+   "concept": "Monetary policy and financial crises in the short-run model (Short run: stabilization and the AS/AD framework)",
+   "stem": "In the short-run model with financial frictions, which statements are correct? (Select all that apply.)",
+   "explanation": "Firms borrow at \\( R^{ff}_t + \\bar f \\), so a higher premium lowers spending like a fall in \\( \\bar a \\) of \\( \\bar b\\bar f \\); the central bank can offset it only while it can still cut. Leverage makes banks fragile: a fall of \\( 1/\\text{leverage} \\) erases equity.",
+   "options": [
+    {
+     "text": "The central bank can always offset a rise in the risk premium fully by cutting its policy rate."
+    },
+    {
+     "text": "A rise in the risk premium \\( \\bar f \\) works like a negative demand shock of size \\( \\bar b\\bar f \\)."
+    },
+    {
+     "text": "A rise in the risk premium shifts the Phillips curve up."
+    },
+    {
+     "text": "Higher leverage makes a bank safer, because it holds more assets per unit of equity."
+    },
+    {
+     "text": "With a leverage ratio of 20, a 5 percent fall in asset values wipes out a bank's equity."
+    }
+   ]
+  },
+  {
+   "id": "E24",
+   "type": "single",
+   "concept": "The Euler equation (Key result: the Euler equation and the user cost of capital)",
+   "stem": "Suppose \\( \\beta = 0.98 \\), the real interest rate is \\( R = 0.05 \\), and utility is logarithmic. By equation (17), what is the ratio \\( c_{\\text{future}}/c_{\\text{today}} \\)?",
+   "explanation": "Equation (17): \\( c_{\\text{future}}/c_{\\text{today}} = \\beta(1+R) = 1.029 \\). The return on saving outweighs impatience, so consumption grows.",
+   "options": [
+    {
+     "text": "0.933"
+    },
+    {
+     "text": "1.050"
+    },
+    {
+     "text": "1.029"
+    },
+    {
+     "text": "0.980"
+    }
+   ]
+  },
+  {
+   "id": "E25",
+   "type": "multi",
+   "concept": "Consumption over a lifetime (Behind the curves: consumption and investment)",
+   "stem": "In the two-period model with log utility, which statements are correct? (Select all that apply.)",
+   "explanation": "Equation (17): \\( c_{\\text{future}}/c_{\\text{today}} = \\beta(1+R) \\), and with the lifetime budget \\( c_{\\text{today}} = \\bar X/(1+\\beta) \\), which does not depend on \\( R \\) once \\( \\bar X \\) is given.",
+   "options": [
+    {
+     "text": "With \\( \\beta = 1 \\), the household consumes half of its lifetime wealth today."
+    },
+    {
+     "text": "A more patient household (a higher \\( \\beta \\)) chooses a lower ratio \\( c_{\\text{future}}/c_{\\text{today}} \\)."
+    },
+    {
+     "text": "A higher real interest rate makes consumption grow faster from today to the future."
+    },
+    {
+     "text": "For a given lifetime wealth \\( \\bar X \\), a higher \\( R \\) raises consumption today."
+    }
+   ]
+  },
+  {
+   "id": "E26",
+   "type": "single",
+   "concept": "The user cost of capital (Key result: the Euler equation and the user cost of capital)",
+   "stem": "Suppose \\( R = 0.03 \\), \\( \\bar d = 0.08 \\), and the price of capital rises by 2 percent a year. With \\( MPK = \\tfrac{1}{3}Y/K \\), what is the desired capital-output ratio?",
+   "explanation": "Equation (18): \\( uc = R + \\bar d - \\Delta p_k/p_k = 0.09 \\): a rising price of capital is a capital gain, which lowers the user cost. Then \\( K/Y = 1/(3\\,uc) \\approx 3.70 \\).",
+   "options": [
+    {
+     "text": "2.56"
+    },
+    {
+     "text": "3.70"
+    },
+    {
+     "text": "3.03"
+    },
+    {
+     "text": "11.11"
+    }
+   ]
+  },
+  {
+   "id": "E27",
+   "type": "single",
+   "concept": "The debt-GDP ratio (The government and the open economy)",
+   "stem": "Suppose the Treasury runs a deficit of 3 percent of GDP every year, the interest rate on its debt is 0.04, and nominal GDP grows at 0.06. Where does the debt-GDP ratio settle?",
+   "explanation": "With \\( g_Y > i \\), \\( b^* = \\frac{(G-T)/Y}{g_Y - i} = 0.03/0.02 = 1.5 \\): debt of one and a half years of GDP.",
+   "options": [
+    {
+     "text": "150 percent of GDP"
+    },
+    {
+     "text": "30 percent of GDP"
+    },
+    {
+     "text": "75 percent of GDP"
+    },
+    {
+     "text": "50 percent of GDP"
+    }
+   ]
+  },
+  {
+   "id": "E28",
+   "type": "single",
+   "concept": "Saving, investment, and the trade balance (Key result: the government's budget and the trade balance)",
+   "stem": "Suppose \\( Y = 200 \\), \\( C = 120 \\), \\( I = 50 \\), \\( G = 40 \\), and \\( T = 35 \\). What are net exports?",
+   "explanation": "Equation (20): \\( S = Y - C - G = 40 \\) and \\( NX = S - I = -10 \\): the country invests more than it saves, borrows abroad, and runs a trade deficit.",
+   "options": [
+    {
+     "text": "−5"
+    },
+    {
+     "text": "+10"
+    },
+    {
+     "text": "−10"
+    },
+    {
+     "text": "+40"
+    }
+   ]
+  },
+  {
+   "id": "E29",
+   "type": "multi",
+   "concept": "Transition dynamics in the data (Lesson 2: Transition dynamics explain differences in growth rates)",
+   "stem": "Which statements about transition dynamics and growth measurement are correct? (Select all that apply.)",
+   "explanation": "Transition dynamics is about the gap to a country's own steady state, so poor countries with low steady states need not grow fast, and a catch-up can stop short of the leader. Average growth is \\( 100\\ln(y_{\\text{end}}/y_{\\text{start}})/T \\).",
+   "options": [
+    {
+     "text": "Transition dynamics predicts that every poor country grows faster than every rich country."
+    },
+    {
+     "text": "In the combined model, a country whose income per person grows faster than \\( g_y^* \\) must be below its own balanced growth path."
+    },
+    {
+     "text": "If income per person triples in 50 years, its average growth rate is about 2.2 percent a year."
+    },
+    {
+     "text": "A country that catches up fast must end up with the same income as the leader."
+    },
+    {
+     "text": "Catch-up growth depends on the gap to the country's own steady state."
+    }
+   ]
+  },
+  {
+   "id": "E30",
+   "type": "single",
+   "concept": "Open questions (Open questions at the frontier)",
+   "stem": "Which of these does the chapter list as an open question at the frontier of macroeconomics?",
+   "explanation": "The open questions: why investment and TFP are low in poor countries, which institutions work best, how to measure potential output in real time, what to do about bubbles, how to pay for aging, and whether the productivity slowdown will last.",
+   "options": [
+    {
+     "text": "Whether TFP explains most of the income gap between rich and poor countries."
+    },
+    {
+     "text": "Why investment and TFP are so low in poor countries."
+    },
+    {
+     "text": "Whether a credible central bank can lower inflation at a smaller cost."
+    },
+    {
+     "text": "Whether sustained growth comes from new ideas."
+    }
+   ]
+  }
+ ]
+}

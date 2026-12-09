@@ -1,0 +1,1679 @@
+{
+ "meta": {
+  "chapter": "07",
+  "chapter_title": "The Labor Market, Wages, and Unemployment",
+  "book_title": "Data Science and Macroeconomic Models",
+  "minutes": 55,
+  "pass_pct": 80,
+  "n_items": 35
+ },
+ "practice": [
+  {
+   "id": "P01",
+   "type": "single",
+   "concept": "Computing the labor-market ratios (Model overview, Key result: the employment identity)",
+   "stem": "A bad season hits Islandia: three more islanders lose their jobs and keep looking, so the number of unemployed rises from 3 to 6. The labor force stays at 62 of the 100 adults. What are the new unemployment rate \\( u \\) and employment-population ratio \\( E/N \\)?",
+   "options": [
+    {
+     "text": "\\( u \\approx 9.7\\% \\) and \\( E/N = 0.56 \\)",
+     "correct": true,
+     "feedback": "Correct. \\( u = 6/62 \\approx 9.7\\% \\), and \\( E/N = (1 - 6/62) \\times 0.62 = 0.56 \\): 56 of the 100 adults work."
+    },
+    {
+     "text": "\\( u \\approx 9.7\\% \\) and \\( E/N = 0.59 \\)",
+     "correct": false,
+     "feedback": "Three islanders lost their jobs, so fewer adults work: \\( E/N \\) falls from 59 to 56 out of 100."
+    },
+    {
+     "text": "\\( u = 6.0\\% \\) and \\( E/N = 0.56 \\)",
+     "correct": false,
+     "feedback": "Six out of 100 divides the unemployed by all adults. The unemployment rate divides by the labor force, 62."
+    },
+    {
+     "text": "\\( u = 6.0\\% \\) and \\( E/N = 0.59 \\)",
+     "correct": false,
+     "feedback": "The unemployment rate divides by the labor force (62), and \\( E/N \\) falls when three islanders lose their jobs."
+    }
+   ],
+   "explanation": "Identity (1): \\( E/N = (1-u)\\times LF/N \\). With \\( LF/N = 0.62 \\) unchanged, \\( E = 62 - 6 = 56 \\) of 100 adults work."
+  },
+  {
+   "id": "P02",
+   "type": "multi",
+   "concept": "Labor-market definitions (Model overview, Measuring the labor market: Definitions)",
+   "stem": "Islandia's statisticians sort its adults into the employed, the unemployed, and those not in the labor force. Which of these islanders count as <b>unemployed</b>? (Select all that apply.)",
+   "options": [
+    {
+     "text": "An islander who lost a boat-crew job last week, has applied to two other crews, and can start tomorrow.",
+     "correct": true,
+     "feedback": "Correct. She has no job, has searched in the last four weeks, and is ready to start now."
+    },
+    {
+     "text": "A retired fisher who would take a job only if one were offered to him.",
+     "correct": false,
+     "feedback": "He is not searching for work, so he is outside the labor force."
+    },
+    {
+     "text": "A student with no job who looked for a summer job in the last four weeks and could start now.",
+     "correct": true,
+     "feedback": "Correct. Being a student does not matter: she has no job, has searched, and is available."
+    },
+    {
+     "text": "An islander who stopped looking for work months ago because he believes that no job on the island is available for him.",
+     "correct": false,
+     "feedback": "He is a discouraged worker: he has not searched in the last four weeks, so he is outside the labor force."
+    },
+    {
+     "text": "An islander who works ten hours a week at the harbor and would like more hours.",
+     "correct": false,
+     "feedback": "He holds a paid job, so he is employed, even though he wants more hours."
+    }
+   ],
+   "explanation": "Unemployed means three things at once: no job, a search during the last four weeks, and ready to start now. Discouraged workers and retirees are not in the labor force; anyone with a paid job is employed."
+  },
+  {
+   "id": "P03",
+   "type": "single",
+   "concept": "The employment identity at work (Model overview, Solving: how the three ratios fit together)",
+   "stem": "Islandia's unemployment rate falls, while its employment-population ratio does not move. What does identity (1), \\( E/N = (1-u) \\times LF/N \\), imply?",
+   "options": [
+    {
+     "text": "More islanders must have found jobs.",
+     "correct": false,
+     "feedback": "If more islanders had jobs, \\( E/N \\) would have risen. It did not move."
+    },
+    {
+     "text": "Participation \\( LF/N \\) must have risen.",
+     "correct": false,
+     "feedback": "A higher \\( 1-u \\) times a higher \\( LF/N \\) would raise \\( E/N \\), which did not move."
+    },
+    {
+     "text": "Participation \\( LF/N \\) must have fallen.",
+     "correct": true,
+     "feedback": "Correct. With \\( E/N \\) fixed, a higher \\( 1-u \\) must be offset by a lower \\( LF/N \\): some jobless islanders may simply have stopped looking, and nobody needs to have found a job."
+    },
+    {
+     "text": "Nothing: the two statistics are not linked.",
+     "correct": false,
+     "feedback": "Identity (1) links them exactly."
+    }
+   ],
+   "explanation": "By identity (1), if \\( E/N \\) is unchanged while \\( u \\) falls, \\( LF/N \\) must have fallen. A falling unemployment rate is clear good news only if \\( E/N \\) rises too."
+  },
+  {
+   "id": "P04",
+   "type": "multi",
+   "concept": "The parts of unemployment (Model overview, Key result: the parts of unemployment)",
+   "stem": "Which statements about the parts of unemployment, equation (2), are correct? (Select all that apply.)",
+   "options": [
+    {
+     "text": "An islander who quits one boat crew and spends three weeks joining another is frictionally unemployed.",
+     "correct": true,
+     "feedback": "Correct. Frictional unemployment comes from the time it takes to move between jobs."
+    },
+    {
+     "text": "Unemployment that comes from generous unemployment benefits or a high minimum wage is structural.",
+     "correct": true,
+     "feedback": "Correct. Structural unemployment comes from the rules and institutions of the labor market."
+    },
+    {
+     "text": "In a labor market that works well, the natural rate is zero.",
+     "correct": false,
+     "feedback": "The natural rate is frictional plus structural unemployment, the rate in normal years. Moving between jobs takes time even in a smooth market."
+    },
+    {
+     "text": "Cyclical unemployment can be negative, in a boom.",
+     "correct": true,
+     "feedback": "Correct. Cyclical unemployment is \\( u - u^n \\), negative when \\( u \\) is below the natural rate."
+    }
+   ],
+   "explanation": "Equation (2): \\( u = u_{\\text{frictional}} + u_{\\text{structural}} + u_{\\text{cyclical}} \\). The first two form the natural rate \\( u^n \\); only the cyclical part comes and goes with booms and recessions."
+  },
+  {
+   "id": "P05",
+   "type": "tf",
+   "concept": "Discouraged workers and the two statistics (Practice problem 1; Key result: the employment identity)",
+   "stem": "If the statisticians start counting discouraged workers as unemployed, as the broader U-4 rate does, the employment-population ratio changes.",
+   "options": [
+    {
+     "text": "True",
+     "correct": false,
+     "feedback": "Counting a discouraged worker as unemployed moves her into the labor force, but she still has no job. \\( E \\) and \\( N \\) do not change, so \\( E/N \\) does not change."
+    },
+    {
+     "text": "False",
+     "correct": true,
+     "feedback": "Correct. \\( U \\) and \\( LF \\) both rise, so \\( u \\) rises, but \\( E \\) and \\( N \\) are unchanged. In identity (1), the higher \\( u \\) is exactly offset by a higher participation rate."
+    }
+   ],
+   "explanation": "Practice problem 1: who counts as searching changes \\( u \\) and \\( LF/N \\), but not \\( E/N \\). This is one reason to watch the employment-population ratio next to the unemployment rate."
+  },
+  {
+   "id": "P06",
+   "type": "single",
+   "concept": "Labor demand and labor supply (Model overview, Supply and demand: Assumptions)",
+   "stem": "In the chapter's labor market, why does the labor supply curve slope up?",
+   "options": [
+    {
+     "text": "Each extra worker adds less output than the one before.",
+     "correct": false,
+     "feedback": "That is diminishing returns, the reason labor <i>demand</i> slopes down."
+    },
+    {
+     "text": "Firms hire more workers when the wage rises.",
+     "correct": false,
+     "feedback": "Firms hire fewer workers at a higher wage: that is the demand curve, which slopes down."
+    },
+    {
+     "text": "A higher wage makes an hour of free time more costly, so islanders choose to work more.",
+     "correct": true,
+     "feedback": "Correct. The wage is the price of an hour on the beach; when it rises, islanders supply more work."
+    },
+    {
+     "text": "A higher wage raises the taxes islanders pay, so they must work more.",
+     "correct": false,
+     "feedback": "The supply curve comes from the choice between work and free time, not from taxes; the tax enters the model only in Key result (4)."
+    }
+   ],
+   "explanation": "Assumption 2: labor supply slopes up because the wage is the opportunity cost of free time. Labor demand slopes down because of diminishing returns to labor (assumption 1)."
+  },
+  {
+   "id": "P07",
+   "type": "single",
+   "concept": "Solving for the labor-market equilibrium (Key result: the labor-market equilibrium)",
+   "stem": "Islanders come to value their free time more, and the supply intercept rises from \\( \\bar a_s = 10 \\) to 30. The other baseline values stay \\( \\bar a_d = 100 \\), \\( \\bar b_d = 1 \\), and \\( \\bar b_s = 1 \\). What are the new \\( L^* \\) and \\( w^* \\)?",
+   "options": [
+    {
+     "text": "\\( L^* = 35 \\) and \\( w^* = 45 \\)",
+     "correct": false,
+     "feedback": "A supply shift moves the wage and employment in opposite directions: with employment falling, the wage rises."
+    },
+    {
+     "text": "\\( L^* = 35 \\) and \\( w^* = 65 \\)",
+     "correct": true,
+     "feedback": "Correct. \\( L^* = (100-30)/2 = 35 \\) and \\( w^* = (100+30)/2 = 65 \\): supply shifts up, so employment falls and the wage rises."
+    },
+    {
+     "text": "\\( L^* = 45 \\) and \\( w^* = 65 \\)",
+     "correct": false,
+     "feedback": "Employment depends on the gap \\( \\bar a_d - \\bar a_s \\), which narrowed from 90 to 70."
+    },
+    {
+     "text": "\\( L^* = 25 \\) and \\( w^* = 75 \\)",
+     "correct": false,
+     "feedback": "Both slopes are 1, so \\( L^* \\) falls by half the rise in \\( \\bar a_s \\), 10, not by 20."
+    }
+   ],
+   "explanation": "Equation (3): \\( L^* = (\\bar a_d - \\bar a_s)/(\\bar b_d + \\bar b_s) \\) and \\( w^* = (\\bar b_s \\bar a_d + \\bar b_d \\bar a_s)/(\\bar b_d + \\bar b_s) \\)."
+  },
+  {
+   "id": "P08",
+   "type": "tf",
+   "concept": "The equilibrium wage as a weighted average (Key result: the labor-market equilibrium)",
+   "stem": "With the baseline slopes \\( \\bar b_d = \\bar b_s = 1 \\), the equilibrium wage \\( w^* \\) is the simple average of the two intercepts \\( \\bar a_d \\) and \\( \\bar a_s \\).",
+   "options": [
+    {
+     "text": "True",
+     "correct": true,
+     "feedback": "Correct. With equal slopes, equation (3) gives equal weights: \\( w^* = (100 + 10)/2 = 55 \\)."
+    },
+    {
+     "text": "False",
+     "correct": false,
+     "feedback": "Equation (3) weights each intercept by the slope of the other curve. With equal slopes the weights are equal, so the wage is the simple average: \\( (100+10)/2 = 55 \\)."
+    }
+   ],
+   "explanation": "Equation (3): \\( w^* \\) is a weighted average of \\( \\bar a_d \\) and \\( \\bar a_s \\)."
+  },
+  {
+   "id": "P09",
+   "type": "single",
+   "concept": "Comparative statics of the labor market (What the model predicts: comparative statics)",
+   "stem": "One year Islandia's wages rise while employment falls. In the supply-and-demand model, which curve most likely moved, and in which direction?",
+   "options": [
+    {
+     "text": "Labor demand shifted up.",
+     "correct": false,
+     "feedback": "A demand shift moves the wage and employment in the same direction; here they moved apart."
+    },
+    {
+     "text": "Labor demand shifted down.",
+     "correct": false,
+     "feedback": "A fall in demand lowers both the wage and employment, but the wage rose."
+    },
+    {
+     "text": "Labor supply shifted down (to the right).",
+     "correct": false,
+     "feedback": "More supply lowers the wage and raises employment: the opposite of what happened."
+    },
+    {
+     "text": "Labor supply shifted up (to the left).",
+     "correct": true,
+     "feedback": "Correct. Fewer islanders are willing to work at each wage: the wage rises and employment falls."
+    }
+   ],
+   "explanation": "Demand shifts move the wage and employment in the same direction; supply shifts move them in opposite directions."
+  },
+  {
+   "id": "P10",
+   "type": "single",
+   "concept": "Elasticities of the equilibrium (What the model predicts: comparative statics)",
+   "stem": "In Islandia's baseline market (\\( \\bar a_d = 100 \\), \\( \\bar b_d = 1 \\), \\( \\bar a_s = 10 \\), and \\( \\bar b_s = 1 \\)), the demand intercept rises by 10 percent, to 110. By about what percentage does employment \\( L^* \\) rise?",
+   "options": [
+    {
+     "text": "About 11 percent",
+     "correct": true,
+     "feedback": "Correct. \\( L^* \\) rises from 45 to 50, about 11 percent: the elasticity is \\( \\bar a_d/(\\bar a_d - \\bar a_s) = 100/90 \\approx 1.11 \\)."
+    },
+    {
+     "text": "About 10 percent",
+     "correct": false,
+     "feedback": "Employment depends on the gap \\( \\bar a_d - \\bar a_s \\), which rises by more than 10 percent (from 90 to 100)."
+    },
+    {
+     "text": "About 5 percent",
+     "correct": false,
+     "feedback": "\\( L^* \\) rises by 5 workers, from 45 to 50; in percent that is 5/45."
+    },
+    {
+     "text": "About 9 percent",
+     "correct": false,
+     "feedback": "About 9 percent (an elasticity of 0.91) is the response of the wage \\( w^* \\), not of employment."
+    }
+   ],
+   "explanation": "Taking logs of equation (3), the elasticity of \\( L^* \\) with respect to \\( \\bar a_d \\) is \\( \\bar a_d/(\\bar a_d - \\bar a_s) \\approx 1.11 \\) at the baseline. Here the change is exact: \\( 50/45 - 1 \\approx 11\\% \\)."
+  },
+  {
+   "id": "P11",
+   "type": "single",
+   "concept": "The labor market with an income tax (Key result: the labor market with an income tax)",
+   "stem": "With the tax of Key result (4), \\( \\tau = 0.25 \\), and the baseline curves, how much more does Harbor Boatworks pay per unit of work than the no-tax wage of 55, and how much less do islanders keep?",
+   "options": [
+    {
+     "text": "About 7.9 more, and islanders keep about 7.9 less",
+     "correct": true,
+     "feedback": "Correct. The firm pays about 62.9 and islanders keep about 47.1: with equal slopes, the wedge of 15.7 is split evenly."
+    },
+    {
+     "text": "About 15.7 more, and islanders keep the same 55",
+     "correct": false,
+     "feedback": "The firm does not bear the whole wedge: with equal slopes, the two sides share it evenly."
+    },
+    {
+     "text": "The firm pays the same 55, and islanders keep about 15.7 less",
+     "correct": false,
+     "feedback": "The firm's wage rises too, because fewer islanders supply work at each wage it pays."
+    },
+    {
+     "text": "About 13.75 more, and islanders keep about 13.75 less",
+     "correct": false,
+     "feedback": "13.75 is the tax rate times the old wage, \\( 0.25 \\times 55 \\). The wage and employment both change, so this shortcut fails."
+    }
+   ],
+   "explanation": "Equation (4): \\( L_\\tau = 65/1.75 \\approx 37.1 \\), so the firm pays \\( w_\\tau = 100 - 37.1 = 62.9 \\), and islanders keep \\( 0.75 \\times 62.9 \\approx 47.1 \\)."
+  },
+  {
+   "id": "P12",
+   "type": "multi",
+   "concept": "An income tax in the labor market (Fig. 4; What the model predicts)",
+   "stem": "With the baseline curves and a labor income tax of \\( \\tau = 0.25 \\), which statements are correct? (Select all that apply.)",
+   "options": [
+    {
+     "text": "Employment falls from 45 to about 37.1.",
+     "correct": true,
+     "feedback": "Correct. Equation (4): \\( L_\\tau = (75-10)/(0.75+1) \\approx 37.1 \\)."
+    },
+    {
+     "text": "Islanders' take-home wage does not change, because only Harbor Boatworks deals with the Treasury.",
+     "correct": false,
+     "feedback": "Islanders keep \\( (1-\\tau)w \\), about 47.1, less than the 55 they earned without the tax."
+    },
+    {
+     "text": "The tax wedge, the gap between what the firm pays and what islanders keep, is about 15.7 per unit of work.",
+     "correct": true,
+     "feedback": "Correct. \\( 62.9 - 47.1 \\approx 15.7 \\)."
+    },
+    {
+     "text": "Because the tax is proportional to the wage, the taxed supply curve is a little steeper than the old one.",
+     "correct": true,
+     "feedback": "Correct. In \\( w = (\\bar a_s + \\bar b_s L)/(1-\\tau) \\), both the intercept and the slope are divided by \\( 1-\\tau \\)."
+    },
+    {
+     "text": "The tax raises employment, because islanders must work more to keep the same income.",
+     "correct": false,
+     "feedback": "The model has no such effect: islanders decide how much to work from the wage they keep, which falls."
+    }
+   ],
+   "explanation": "Key result (4): employment falls to about 37.1, the firm pays about 62.9, and islanders keep about 47.1."
+  },
+  {
+   "id": "P13",
+   "type": "single",
+   "concept": "Tax revenue and employment (Fig. 4; Practice problem 10)",
+   "stem": "In Islandia's baseline market, the tax per unit of work at employment \\( L \\) is \\( (100 - L) - (10 + L) = 90 - 2L \\), so tax revenue is \\( (90 - 2L)L \\). At which employment level is revenue highest?",
+   "options": [
+    {
+     "text": "45",
+     "correct": false,
+     "feedback": "At 45 the wedge \\( 90 - 2L \\) is zero: no tax, no revenue."
+    },
+    {
+     "text": "37.1",
+     "correct": false,
+     "feedback": "37.1 is employment with a 25 percent tax. Revenue is still rising there: a higher rate raises the wedge by more than it cuts employment."
+    },
+    {
+     "text": "22.5",
+     "correct": true,
+     "feedback": "Correct. Setting the derivative \\( 90 - 4L \\) to zero gives \\( L = 22.5 \\), half the no-tax employment of 45."
+    },
+    {
+     "text": "15.4",
+     "correct": false,
+     "feedback": "15.4 is employment with a 70 percent tax, beyond the peak."
+    }
+   ],
+   "explanation": "Practice problem 10: revenue \\( (90-2L)L \\) is an upside-down parabola with its peak at \\( L = 22.5 \\). There the firm pays 77.5 and islanders keep 32.5, so the tax rate is about 58 percent. Revenue first rises and then falls with the rate: a Laffer curve."
+  },
+  {
+   "id": "P14",
+   "type": "single",
+   "concept": "A fall in labor demand (Fig. 5; Model overview, Solving the model, Step 3)",
+   "stem": "In Islandia's baseline market (both slopes equal to 1), labor demand shifts down by 10, and the wage is free to adjust. What happens?",
+   "options": [
+    {
+     "text": "Employment falls by 10 and the wage does not change.",
+     "correct": false,
+     "feedback": "That happens only if the wage cannot fall. A flexible wage absorbs part of the shock."
+    },
+    {
+     "text": "Employment falls by 5 and the wage falls by 5.",
+     "correct": true,
+     "feedback": "Correct. \\( \\Delta L^* = -10/2 = -5 \\) and \\( \\Delta w^* = -1 \\times 10/2 = -5 \\): with equal slopes, the shock is split evenly."
+    },
+    {
+     "text": "The wage falls by 10 and employment does not change.",
+     "correct": false,
+     "feedback": "Employment would stay put only if supply were vertical. With an upward-sloping supply curve, some islanders work less at the lower wage."
+    },
+    {
+     "text": "Employment falls by 5 and the wage rises by 5.",
+     "correct": false,
+     "feedback": "A demand shift moves the wage and employment in the same direction."
+    }
+   ],
+   "explanation": "Step 3: \\( \\Delta L^* = -\\Delta/(\\bar b_d + \\bar b_s) \\) and \\( \\Delta w^* = -\\bar b_s \\Delta/(\\bar b_d + \\bar b_s) \\). With \\( \\Delta = 10 \\) and slopes of 1, both fall by 5."
+  },
+  {
+   "id": "P15",
+   "type": "single",
+   "concept": "Employment with a rigid wage (Key result: employment with a rigid wage; Fig. 6)",
+   "stem": "Labor demand in Islandia's baseline market falls by 10, but now the wage stays at its old level, \\( \\bar w = 55 \\). How many islanders are employed, and how many want a job at 55 but cannot find one?",
+   "options": [
+    {
+     "text": "40 employed; 5 cannot find a job",
+     "correct": false,
+     "feedback": "40 is employment with a flexible wage. At a stuck wage of 55, Harbor Boatworks hires only what its new demand curve gives at 55."
+    },
+    {
+     "text": "35 employed; nobody is looking in vain",
+     "correct": false,
+     "feedback": "At 55 the supply curve still says that 45 islanders want to work, but only 35 are hired."
+    },
+    {
+     "text": "25 employed; 20 cannot find a job",
+     "correct": false,
+     "feedback": "These are the numbers for a fall in demand of 20, the chapter's example. Here the fall is 10."
+    },
+    {
+     "text": "35 employed; 10 cannot find a job",
+     "correct": true,
+     "feedback": "Correct. Equation (5): \\( L'' = 45 - 10/1 = 35 \\), while 45 islanders still want to work at 55, so 10 cannot find a job."
+    }
+   ],
+   "explanation": "Equation (5): \\( L'' = L^* - \\Delta/\\bar b_d \\). The gap \\( \\Delta/\\bar b_d \\) is the number who want a job at the going wage but cannot find one."
+  },
+  {
+   "id": "P16",
+   "type": "tf",
+   "concept": "Flexible and rigid wages (Model overview, In words: why rigid wages hurt)",
+   "stem": "When the wage is flexible and labor demand in the baseline market falls by 20, the 10 islanders who stop working have chosen not to work at the lower wage, so none of them is looking for work in vain.",
+   "options": [
+    {
+     "text": "True",
+     "correct": true,
+     "feedback": "Correct. The wage falls from 55 to 45, and at 45 the supply curve also gives 35: the market clears, and the islanders who stopped working chose to."
+    },
+    {
+     "text": "False",
+     "correct": false,
+     "feedback": "With a flexible wage the market clears: at the new wage of 45, the number who want to work (35) equals the number hired (35)."
+    }
+   ],
+   "explanation": "With a flexible wage, part of a demand shock falls on the wage, and some islanders choose to work less. With a rigid wage, the whole shock lands on jobs."
+  },
+  {
+   "id": "P17",
+   "type": "single",
+   "concept": "A minimum wage (Fig. 3; Practice problem 9)",
+   "stem": "A minimum wage of 65 is set in Islandia's baseline market (demand \\( w = 100 - L \\), supply \\( w = 10 + L \\)). Firms may not pay less, but may pay more. How many islanders are employed, and how many want a job at that wage but cannot find one?",
+   "options": [
+    {
+     "text": "45 employed; nobody is left out",
+     "correct": false,
+     "feedback": "The floor of 65 is above the market wage of 55, so it binds."
+    },
+    {
+     "text": "55 employed; 20 cannot find a job",
+     "correct": false,
+     "feedback": "55 is the number who want to work at 65. Firms decide how many to hire, and at 65 they want only 35."
+    },
+    {
+     "text": "35 employed; 10 cannot find a job",
+     "correct": false,
+     "feedback": "Ten jobs are lost, but the higher wage also draws ten more islanders into looking for work."
+    },
+    {
+     "text": "35 employed; 20 cannot find a job",
+     "correct": true,
+     "feedback": "Correct. Firms hire \\( 100 - 65 = 35 \\), while \\( 65 - 10 = 55 \\) islanders want to work: 20 cannot find a job."
+    }
+   ],
+   "explanation": "Practice problem 9: a floor binds only if it is above the market wage. Then firms hire along the demand curve, and the number who want to work is read off the supply curve."
+  },
+  {
+   "id": "P18",
+   "type": "single",
+   "concept": "The bathtub equation (Key result: the bathtub equation)",
+   "stem": "Suppose Islandia's labor force is 1,000, with \\( U_t = 50 \\) unemployed, \\( \\bar s = 0.01 \\), and \\( \\bar f = 0.20 \\). By how much does unemployment change this month, \\( \\Delta U_{t+1} = \\bar s E_t - \\bar f U_t \\)?",
+   "options": [
+    {
+     "text": "−0.5",
+     "correct": true,
+     "feedback": "Correct. \\( E_t = 950 \\), so the inflow is \\( 0.01 \\times 950 = 9.5 \\) and the outflow \\( 0.20 \\times 50 = 10 \\): unemployment falls by 0.5."
+    },
+    {
+     "text": "+9.5",
+     "correct": false,
+     "feedback": "9.5 is the inflow alone; the 10 islanders who find jobs flow out."
+    },
+    {
+     "text": "−10",
+     "correct": false,
+     "feedback": "−10 is the outflow alone; 9.5 islanders lose their jobs this month."
+    },
+    {
+     "text": "0, because the unemployment rate is already 5 percent",
+     "correct": false,
+     "feedback": "The natural rate is \\( 0.01/0.21 \\approx 4.8 \\) percent, a little below 5 percent, so unemployment still falls slightly."
+    }
+   ],
+   "explanation": "Equation (6): \\( \\Delta U_{t+1} = \\bar s E_t - \\bar f U_t \\), inflow minus outflow, with \\( E_t = \\bar L - U_t \\)."
+  },
+  {
+   "id": "P19",
+   "type": "single",
+   "concept": "The natural rate of unemployment (Key result: the natural rate of unemployment)",
+   "stem": "Hiring on Islandia slows down: the job finding rate falls from 0.20 to 0.10, while \\( \\bar s \\) stays at 0.01. What is the new natural rate, and about how long does the average spell of unemployment last?",
+   "options": [
+    {
+     "text": "About 10 percent; 10 months",
+     "correct": false,
+     "feedback": "\\( \\bar s/\\bar f = 10 \\) percent is the quick approximation. The exact rate divides by \\( \\bar f + \\bar s = 0.11 \\)."
+    },
+    {
+     "text": "About 9.1 percent; 10 months",
+     "correct": true,
+     "feedback": "Correct. \\( u^* = 0.01/0.11 \\approx 9.1 \\) percent, and the average spell is \\( 1/\\bar f = 10 \\) months, twice the baseline 5."
+    },
+    {
+     "text": "About 9.1 percent; 5 months",
+     "correct": false,
+     "feedback": "The average spell is \\( 1/\\bar f \\); with \\( \\bar f = 0.10 \\) it doubles."
+    },
+    {
+     "text": "About 4.8 percent; 10 months",
+     "correct": false,
+     "feedback": "4.8 percent is the baseline. The natural rate depends on \\( \\bar f \\), which fell."
+    }
+   ],
+   "explanation": "Equation (7): \\( u^* = \\bar s/(\\bar f + \\bar s) \\). The average spell of unemployment is \\( 1/\\bar f \\) months."
+  },
+  {
+   "id": "P20",
+   "type": "tf",
+   "concept": "What moves the natural rate (What the model predicts: comparative statics of the bathtub)",
+   "stem": "If Islandia's labor force doubles and the two flow rates stay the same, the natural rate of unemployment doubles too.",
+   "options": [
+    {
+     "text": "True",
+     "correct": false,
+     "feedback": "\\( \\bar L \\) does not appear in equation (7). Twice as many islanders lose and find jobs each month, so the number of jobless islanders doubles, but the rate stays the same."
+    },
+    {
+     "text": "False",
+     "correct": true,
+     "feedback": "Correct. Only the flow rates enter equation (7): a bigger tub, same water level."
+    }
+   ],
+   "explanation": "Equation (7), \\( u^* = \\bar s/(\\bar f + \\bar s) \\), does not contain the labor force \\( \\bar L \\)."
+  },
+  {
+   "id": "P21",
+   "type": "single",
+   "concept": "The path of unemployment (Key result: the path of unemployment)",
+   "stem": "Islandia starts with an unemployment rate of 10 percent and the baseline rates \\( \\bar s = 0.01 \\) and \\( \\bar f = 0.20 \\), so \\( u^* \\approx 4.76 \\) percent. Using equation (8), what is the unemployment rate one month later?",
+   "options": [
+    {
+     "text": "About 7.9 percent",
+     "correct": false,
+     "feedback": "That multiplies the whole rate by 0.79. Only the <i>gap</i> to \\( u^* \\) shrinks by that factor."
+    },
+    {
+     "text": "About 9.8 percent",
+     "correct": false,
+     "feedback": "The gap does not shrink by 0.21 points; it shrinks by 21 <i>percent</i> of itself."
+    },
+    {
+     "text": "About 8.9 percent",
+     "correct": true,
+     "feedback": "Correct. The gap of 10 − 4.76 = 5.24 points shrinks to \\( 0.79 \\times 5.24 \\approx 4.14 \\), so \\( u_1 \\approx 8.9 \\) percent."
+    },
+    {
+     "text": "About 4.8 percent",
+     "correct": false,
+     "feedback": "Unemployment does not jump to its steady state; it closes the gap step by step."
+    }
+   ],
+   "explanation": "Equation (8): \\( u_t = u^* + (1 - \\bar s - \\bar f)^t (u_0 - u^*) \\). Each month the gap shrinks by the factor 0.79."
+  },
+  {
+   "id": "P22",
+   "type": "single",
+   "concept": "Firing costs and the natural rate (What the model predicts: comparative statics of the bathtub)",
+   "stem": "A firing cost lowers Islandia's job separation rate from 0.01 to 0.008, and hiring does not change (\\( \\bar f = 0.20 \\)). What is the new natural rate?",
+   "options": [
+    {
+     "text": "About 4.0 percent",
+     "correct": false,
+     "feedback": "\\( \\bar s/\\bar f = 4 \\) percent is the quick approximation; the exact rate divides by \\( \\bar f + \\bar s \\)."
+    },
+    {
+     "text": "About 4.8 percent, unchanged",
+     "correct": false,
+     "feedback": "A lower separation rate slows the inflow into unemployment, so the natural rate falls."
+    },
+    {
+     "text": "About 3.85 percent",
+     "correct": true,
+     "feedback": "Correct. \\( u^* = 0.008/0.208 \\approx 3.85 \\) percent."
+    },
+    {
+     "text": "About 0.8 percent",
+     "correct": false,
+     "feedback": "0.8 percent is the separation rate itself; the natural rate also depends on how fast the jobless find work."
+    }
+   ],
+   "explanation": "Equation (7): \\( u^* = \\bar s/(\\bar f + \\bar s) \\) rises with \\( \\bar s \\), so fewer job losses lower the natural rate when hiring is unchanged."
+  },
+  {
+   "id": "P23",
+   "type": "single",
+   "concept": "Moving the natural rate (Practice problem 8; Key result: the natural rate of unemployment)",
+   "stem": "With \\( \\bar s = 0.01 \\), what job finding rate gives a natural rate of exactly 4 percent?",
+   "options": [
+    {
+     "text": "0.25",
+     "correct": false,
+     "feedback": "0.25 comes from the approximation \\( u^* \\approx \\bar s/\\bar f \\). Solve equation (7) exactly instead."
+    },
+    {
+     "text": "About 0.233, the baseline 0.20 raised by 16.7 percent",
+     "correct": false,
+     "feedback": "16.7 percent is how much the <i>separation</i> rate would have to fall. The finding rate must rise by more."
+    },
+    {
+     "text": "0.20, because only \\( \\bar s \\) moves the natural rate",
+     "correct": false,
+     "feedback": "Both flow rates enter equation (7); a higher \\( \\bar f \\) lowers \\( u^* \\)."
+    },
+    {
+     "text": "0.24",
+     "correct": true,
+     "feedback": "Correct. \\( \\bar f = \\bar s(1-u^*)/u^* = 0.01 \\times 0.96/0.04 = 0.24 \\), a rise of 20 percent from 0.20."
+    }
+   ],
+   "explanation": "Practice problem 8: multiply equation (7) by \\( \\bar f + \\bar s \\) to get \\( u^*\\bar f = \\bar s(1-u^*) \\), then solve for \\( \\bar f \\)."
+  },
+  {
+   "id": "P24",
+   "type": "multi",
+   "concept": "Short-time work in the bathtub (Practice problem 2; Key result: the bathtub equation)",
+   "stem": "In spring 2020, Germany's short-time work scheme let firms cut hours instead of jobs. In the bathtub model, which statements are correct? (Select all that apply.)",
+   "options": [
+    {
+     "text": "It worked mainly by raising the job finding rate \\( \\bar f \\).",
+     "correct": false,
+     "feedback": "Workers on short hours keep their jobs; the scheme acts on the inflow into unemployment, not the outflow."
+    },
+    {
+     "text": "It held down the job separation rate \\( \\bar s \\).",
+     "correct": true,
+     "feedback": "Correct. A worker on short hours does not flow into unemployment."
+    },
+    {
+     "text": "It lowered unemployment by shrinking the labor force.",
+     "correct": false,
+     "feedback": "The scheme kept workers in their jobs, so they stayed in the labor force as employed."
+    },
+    {
+     "text": "It kept the unemployment rate close to its steady state even though hours worked fell steeply.",
+     "correct": true,
+     "feedback": "Correct. With the tap barely open, the water level hardly rose."
+    },
+    {
+     "text": "One possible cost is that workers stay in firms or sectors that will not recover.",
+     "correct": true,
+     "feedback": "Correct. Holding down separations can slow the move of workers to growing firms."
+    }
+   ],
+   "explanation": "Practice problem 2(c): the scheme closed the tap (a low \\( \\bar s \\)), so unemployment stayed nearly flat while hours fell. Taxpayers paid part of the wages, and the move of workers to growing firms may have slowed."
+  },
+  {
+   "id": "P25",
+   "type": "tf",
+   "concept": "The speed of recovery (Practice problem 7; Key result: the path of unemployment)",
+   "stem": "Suppose that after a recession unemployment takes 12 months to come halfway back to its steady state, while the bathtub model with \\( \\bar s = 0.01 \\) and \\( \\bar f = 0.20 \\) closes half the gap in about 2.9 months. In the model, this slow recovery suggests that the job finding rate stayed below 0.20 for a long time.",
+   "options": [
+    {
+     "text": "True",
+     "correct": true,
+     "feedback": "Correct. A gap that halves in 12 months needs a factor \\( 1 - \\bar s - \\bar f \\) much closer to 1: the job finding rate must have stayed low."
+    },
+    {
+     "text": "False",
+     "correct": false,
+     "feedback": "With constant rates the gap halves in about 2.9 months; a much slower return means the flow rates themselves changed."
+    }
+   ],
+   "explanation": "Equation (8) with constant rates closes half the gap in about 2.9 months. Slower recoveries in the data mean that the flow rates themselves change after a recession."
+  },
+  {
+   "id": "P26",
+   "type": "single",
+   "concept": "The value today of one payment (Key result: the value today of one payment)",
+   "stem": "An islander is promised 10,000 dollars in 20 years. At \\( R = 3\\% \\), what is the promise worth today?",
+   "options": [
+    {
+     "text": "About 6,250 dollars",
+     "correct": false,
+     "feedback": "That divides by \\( 1 + 20 \\times 0.03 = 1.6 \\): simple interest. With compounding, divide by \\( 1.03^{20} \\)."
+    },
+    {
+     "text": "About 5,537 dollars",
+     "correct": true,
+     "feedback": "Correct. \\( 10{,}000/1.03^{20} \\approx 5{,}537 \\)."
+    },
+    {
+     "text": "About 9,709 dollars",
+     "correct": false,
+     "feedback": "That discounts for one year only. The payment is 20 years away."
+    },
+    {
+     "text": "About 18,061 dollars",
+     "correct": false,
+     "feedback": "That is what 10,000 dollars today would grow into in 20 years, not what a future payment is worth today."
+    }
+   ],
+   "explanation": "Equation (9): \\( pdv = \\text{future value}/(1+R)^T \\)."
+  },
+  {
+   "id": "P27",
+   "type": "single",
+   "concept": "The value today of a stream of payments (Key result: the value today of a stream of payments)",
+   "stem": "At \\( R = 3\\% \\), why is a payment of one dollar a year for 45 years, starting today, worth only about 25 dollars today and not 45?",
+   "options": [
+    {
+     "text": "Each payment is discounted for the year in which it arrives, so later dollars are worth less today.",
+     "correct": true,
+     "feedback": "Correct. Only the first dollar is worth a full dollar; the dollar of year 44 is worth \\( 1/1.03^{44} \\), about a quarter of a dollar."
+    },
+    {
+     "text": "Only the first 25 payments count; the rest are too far away.",
+     "correct": false,
+     "feedback": "Every payment counts, but each is worth less the later it arrives. Equation (10) adds up all 45."
+    },
+    {
+     "text": "Interest is not compounded, so each payment loses 3 cents a year.",
+     "correct": false,
+     "feedback": "The chapter assumes compound interest; discounting divides each payment by \\( (1+R)^t \\)."
+    },
+    {
+     "text": "The later payments are smaller than the first one.",
+     "correct": false,
+     "feedback": "Every payment is one dollar; what shrinks is its value today, through discounting."
+    }
+   ],
+   "explanation": "Equation (10) adds up the discounted payments: \\( S_{45} = (1 - 1.03^{-45})/(1 - 1/1.03) \\approx 25.25 \\)."
+  },
+  {
+   "id": "P28",
+   "type": "single",
+   "concept": "A payment that lasts forever (What the model predicts: present discounted value)",
+   "stem": "At \\( R = 3\\% \\), a payment of one dollar a year that lasts forever, starting today, is worth about 34.33 dollars today. Why is the value of an endless stream of payments finite?",
+   "options": [
+    {
+     "text": "Because after 45 years payments stop counting.",
+     "correct": false,
+     "feedback": "No payment is cut off; each one is just worth less than the one before."
+    },
+    {
+     "text": "Because the interest rate rises over time.",
+     "correct": false,
+     "feedback": "The chapter keeps \\( R \\) constant, and the value is finite even so."
+    },
+    {
+     "text": "Because the first payment is discounted the most.",
+     "correct": false,
+     "feedback": "The first payment, made today, is not discounted at all; later ones are discounted more."
+    },
+    {
+     "text": "Because the discounted payments shrink toward zero, so their sum settles at a limit.",
+     "correct": true,
+     "feedback": "Correct. Each extra year adds the payment times \\( a^n \\), with \\( a = 1/(1+R) \\) below 1; the terms shrink, and the sum approaches \\( 1/(1-a) = (1+R)/R \\)."
+    }
+   ],
+   "explanation": "Letting \\( n \\) grow without limit in Step 4 gives \\( (1+R)/R \\): 34.33 at 3 percent. The 45 years of a working life already give about 74 percent of it."
+  },
+  {
+   "id": "P29",
+   "type": "tf",
+   "concept": "Interest rates and present values (What the model predicts: present discounted value)",
+   "stem": "A rise in the interest rate lowers the present value of a payment due in 30 years by a larger percentage than the present value of a payment due in 5 years.",
+   "options": [
+    {
+     "text": "True",
+     "correct": true,
+     "feedback": "Correct. The payment due in 30 years is divided by \\( (1+R)^{30} \\), so a higher rate compounds 30 times, against 5 times for the nearer payment."
+    },
+    {
+     "text": "False",
+     "correct": false,
+     "feedback": "The payment due in 30 years is divided by \\( (1+R)^{30} \\): a higher \\( R \\) compounds 30 times, against 5 for the nearer payment."
+    }
+   ],
+   "explanation": "Equation (9): \\( \\ln pdv = \\ln(\\text{future value}) - T\\ln(1+R) \\), so the effect of \\( R \\) grows with \\( T \\)."
+  },
+  {
+   "id": "P30",
+   "type": "single",
+   "concept": "The value of a college degree (Key result: the value of a college degree)",
+   "stem": "Suppose the college wage gain on Islandia is 20,000 dollars a year instead of 30,000, with everything else in Key result (12) unchanged: at \\( R = 3\\% \\), \\( S_4 \\approx 3.829 \\), \\( S_{45} \\approx 25.254 \\), \\( 1/1.03^4 \\approx 0.8885 \\), and costs of 75,000 dollars a year for 4 years. Is the degree still worth it?",
+   "options": [
+    {
+     "text": "Yes: \\( NPV \\approx +218{,}000 \\) dollars.",
+     "correct": false,
+     "feedback": "That skips the four-year delay: the gain starts only after college, so it is discounted four more years."
+    },
+    {
+     "text": "Yes: \\( NPV \\approx +162{,}000 \\) dollars.",
+     "correct": true,
+     "feedback": "Correct. The gain is worth about \\( 20{,}000 \\times 25.254 \\times 0.8885 \\approx 449{,}000 \\), and the cost about \\( 75{,}000 \\times 3.829 \\approx 287{,}000 \\)."
+    },
+    {
+     "text": "Yes: \\( NPV \\approx +600{,}000 \\) dollars.",
+     "correct": false,
+     "feedback": "That ignores discounting: \\( 45 \\times 20{,}000 - 4 \\times 75{,}000 \\). Later dollars are worth less today."
+    },
+    {
+     "text": "No: a cost of 287,000 dollars is far larger than a gain of 20,000 dollars.",
+     "correct": false,
+     "feedback": "That compares a total with one year's gain. The gain lasts 45 years and must be valued as a stream."
+    }
+   ],
+   "explanation": "Equation (12): \\( NPV = (w_{\\text{college}} - w_{\\text{high school}}) \\times S_{45}/(1+R)^4 - (w_{\\text{high school}} + \\text{tuition}) \\times S_4 \\). A smaller gain shrinks the NPV, but it stays positive."
+  },
+  {
+   "id": "P31",
+   "type": "single",
+   "concept": "Shifts in the college market (Key result: shifts in the college market)",
+   "stem": "More islanders earn degrees, so college supply shifts out by \\( x_s = 10 \\), while demand for graduates does not move (demand \\( w = 90 - 0.4L \\), supply \\( w = 30 + 0.6L \\), starting at \\( w^* = 66 \\)). What happens to the college wage and to college employment?",
+   "options": [
+    {
+     "text": "The wage falls to 60, and employment rises by 10.",
+     "correct": false,
+     "feedback": "The wage falls by \\( \\bar b_d x_s/(\\bar b_d + \\bar b_s) = 0.4 \\times 10 \\), not by \\( 0.6 \\times 10 \\)."
+    },
+    {
+     "text": "The wage falls to 62, and employment rises by 10.",
+     "correct": true,
+     "feedback": "Correct. Equation (11) with \\( x_d = 0 \\): \\( \\Delta w^* = -0.4 \\times 10 = -4 \\) and \\( \\Delta L^* = 10 \\)."
+    },
+    {
+     "text": "The wage rises to 70, and employment rises by 10.",
+     "correct": false,
+     "feedback": "More supply with no change in demand lowers the wage."
+    },
+    {
+     "text": "The wage falls to 62, and employment does not change.",
+     "correct": false,
+     "feedback": "A lower wage lets Harbor Boatworks hire more graduates: employment rises."
+    }
+   ],
+   "explanation": "Equation (11): \\( \\Delta L^* = (x_d + x_s)/(\\bar b_d + \\bar b_s) \\) and \\( \\Delta w^* = (\\bar b_s x_d - \\bar b_d x_s)/(\\bar b_d + \\bar b_s) \\). A supply shift alone always lowers the college wage."
+  },
+  {
+   "id": "P32",
+   "type": "tf",
+   "concept": "The race between demand and supply (Key result: shifts in the college market; Fig. 13)",
+   "stem": "In the two-market model, the college premium fell in the 1970s because the demand for college graduates fell.",
+   "options": [
+    {
+     "text": "True",
+     "correct": false,
+     "feedback": "Demand kept shifting out in the 1970s. The premium fell because supply shifted out by more, as the baby boom and the Vietnam War sent many more young people to college."
+    },
+    {
+     "text": "False",
+     "correct": true,
+     "feedback": "Correct. Demand still shifted out, but supply shifted out by more, so the college wage fell."
+    }
+   ],
+   "explanation": "Fig. 13: with \\( x_d = 10 \\) and \\( x_s = 25 \\), employment of graduates rises, but their wage falls: supply won the race."
+  },
+  {
+   "id": "P33",
+   "type": "multi",
+   "concept": "Two shifts in the college market (Key result: shifts in the college market; Figs. 9 and 13)",
+   "stem": "Suppose college demand (\\( w = 90 - 0.4L \\)) shifts out by \\( x_d = 5 \\) and college supply (\\( w = 30 + 0.6L \\)) shifts out by \\( x_s = 20 \\), while the high school wage stays at 55. Which statements are correct? (Select all that apply.)",
+   "options": [
+    {
+     "text": "The college wage rises, because demand shifted out.",
+     "correct": false,
+     "feedback": "Demand pushes the wage up by \\( 0.6 \\times 5 = 3 \\), but supply pulls it down by \\( 0.4 \\times 20 = 8 \\)."
+    },
+    {
+     "text": "College employment rises by 25.",
+     "correct": true,
+     "feedback": "Correct. \\( \\Delta L^* = (5 + 20)/1 = 25 \\): both shifts raise employment."
+    },
+    {
+     "text": "The college wage falls by 5, to 61.",
+     "correct": true,
+     "feedback": "Correct. \\( \\Delta w^* = 3 - 8 = -5 \\)."
+    },
+    {
+     "text": "The college premium falls from 20 percent to about 11 percent.",
+     "correct": true,
+     "feedback": "Correct. \\( 61/55 - 1 \\approx 11\\% \\)."
+    }
+   ],
+   "explanation": "Equation (11): both shifts raise employment, but the wage rises only if \\( \\bar b_s x_d > \\bar b_d x_s \\). Here supply wins the race, as in the 1970s (Fig. 13)."
+  },
+  {
+   "id": "P34",
+   "type": "multi",
+   "concept": "Reading the data with care (Unemployment around the world; Manufacturing jobs and income inequality)",
+   "stem": "The chapter's data sections give several warnings about reading labor-market and income data. Which statements agree with them? (Select all that apply.)",
+   "options": [
+    {
+     "text": "Income growth before taxes and after taxes is about the same at every percentile, so either measure can be used.",
+     "correct": false,
+     "feedback": "Taxes and transfers lift the bottom: pre-tax and post-tax growth can differ a lot there, though they agree at the top."
+    },
+    {
+     "text": "A series that switches from West Germany to reunified Germany in 1991 is a splice, so a jump in that year may not be a real change.",
+     "correct": true,
+     "feedback": "Correct. A change in what a series covers can look like a change in the economy."
+    },
+    {
+     "text": "Where labor surveys are rare, ILO estimates come mostly from a statistical model and deserve extra care.",
+     "correct": true,
+     "feedback": "Correct. The chapter warns that such numbers come mostly from the ILO's model."
+    },
+    {
+     "text": "When a data source is revised, results computed with an older version are wrong and should be thrown away.",
+     "correct": false,
+     "feedback": "The chapter's advice is to say which version you used; revisions change levels but often not the ranking."
+    }
+   ],
+   "explanation": "Look at your data: splices, model estimates, pre-tax versus post-tax measures, and revisions all change what a number means."
+  },
+  {
+   "id": "P35",
+   "type": "single",
+   "concept": "Percent and log points (Fig. 8: College versus high school wages)",
+   "stem": "Suppose college graduates earn a premium of 50 <b>log points</b> over high school graduates, that is, \\( 100\\ln(1+\\text{gap}) = 50 \\). About how many <b>percent</b> more do they earn?",
+   "options": [
+    {
+     "text": "About 50 percent",
+     "correct": false,
+     "feedback": "Log points and percent are close only for small gaps; for a gap this large, the percent gap is bigger."
+    },
+    {
+     "text": "About 41 percent",
+     "correct": false,
+     "feedback": "That is \\( 100\\ln(1.5) \\): it turns a 50 percent gap into log points, the wrong direction."
+    },
+    {
+     "text": "About 65 percent",
+     "correct": true,
+     "feedback": "Correct. \\( 1 + \\text{gap} = e^{0.5} \\approx 1.65 \\), so the gap is about 65 percent."
+    },
+    {
+     "text": "About 39 percent",
+     "correct": false,
+     "feedback": "That is \\( 100(1 - e^{-0.5}) \\): how much less high school graduates earn, relative to college graduates."
+    }
+   ],
+   "explanation": "Fig. 8: a gap in log points is \\( 100\\ln(1+\\text{gap}) \\). For large gaps, the log version is smaller than the percent gap."
+  }
+ ],
+ "exam": [
+  {
+   "id": "E01",
+   "type": "single",
+   "concept": "Computing the labor-market ratios (Model overview, Key result: the employment identity)",
+   "stem": "Suppose an island has 200 adults, a labor force of 125, and 10 unemployed. What are its unemployment rate \\( u \\) and its employment-population ratio \\( E/N \\)?",
+   "explanation": "\\( u = U/LF \\), while \\( E/N \\) divides by all adults. Check with identity (1): \\( (1 - 0.08) \\times 125/200 = 0.575 \\).",
+   "options": [
+    {
+     "text": "\\( u = 5\\% \\) and \\( E/N = 0.575 \\)"
+    },
+    {
+     "text": "\\( u = 8\\% \\) and \\( E/N = 0.575 \\)"
+    },
+    {
+     "text": "\\( u = 8\\% \\) and \\( E/N = 0.92 \\)"
+    },
+    {
+     "text": "\\( u = 5\\% \\) and \\( E/N = 0.92 \\)"
+    }
+   ]
+  },
+  {
+   "id": "E02",
+   "type": "multi",
+   "concept": "Labor-market definitions (Model overview, Measuring the labor market: Definitions)",
+   "stem": "Which of these islanders are <b>in the labor force</b>? (Select all that apply.)",
+   "explanation": "The labor force is \\( LF = E + U \\): everyone with a paid job, plus the jobless who searched in the last four weeks and are ready to start now. People caring for family, students who do not search, and people who cannot start yet are outside it.",
+   "options": [
+    {
+     "text": "An islander who cares full time for her young children and has not looked for paid work."
+    },
+    {
+     "text": "A net mender who works 15 hours a week for pay."
+    },
+    {
+     "text": "A jobless islander who looked for work this week but cannot start until her course ends in three months."
+    },
+    {
+     "text": "A jobless islander who sent out applications this month and could start right away."
+    },
+    {
+     "text": "A full-time college student who neither works nor looks for work."
+    }
+   ]
+  },
+  {
+   "id": "E03",
+   "type": "single",
+   "concept": "The employment identity at work (Model overview, Solving: how the three ratios fit together)",
+   "stem": "Suppose participation stays at 62 percent while the unemployment rate rises from 4 to 6 percent. By about what percentage of its initial value does the employment-population ratio fall?",
+   "explanation": "In logs, \\( \\ln(E/N) = \\ln(1-u) + \\ln(LF/N) \\), and \\( \\ln(1-u) \\approx -u \\): two more points of unemployment lower \\( E/N \\) by about 2 percent (2.1 percent exactly).",
+   "options": [
+    {
+     "text": "About 50 percent"
+    },
+    {
+     "text": "About 1.2 percent"
+    },
+    {
+     "text": "It does not change"
+    },
+    {
+     "text": "About 2 percent"
+    }
+   ]
+  },
+  {
+   "id": "E04",
+   "type": "multi",
+   "concept": "The parts of unemployment (Model overview, Key result: the parts of unemployment)",
+   "stem": "Suppose Islandia's natural rate of unemployment is 5 percent, and in a boom year its unemployment rate is 3.5 percent. Which statements are correct? (Select all that apply.)",
+   "explanation": "Equation (2): the natural rate is frictional plus structural unemployment, the rate in normal years. The cyclical part, \\( u - u^n \\), is negative in booms and positive in recessions.",
+   "options": [
+    {
+     "text": "Cyclical unemployment is −1.5 percentage points this year."
+    },
+    {
+     "text": "Because the economy is booming, frictional unemployment has disappeared this year."
+    },
+    {
+     "text": "If a recession later pushes the unemployment rate to 9 percent, with the natural rate unchanged, cyclical unemployment will be 4 percentage points."
+    },
+    {
+     "text": "Because the unemployment rate is below the natural rate, structural unemployment is negative this year."
+    }
+   ]
+  },
+  {
+   "id": "E05",
+   "type": "tf",
+   "concept": "Reading the two statistics together (Model overview, What the definitions tell us)",
+   "stem": "If the unemployment rate returns to its pre-recession level, the employment-population ratio must also be back at its pre-recession level.",
+   "explanation": "Identity (1): the unemployment rate sees only the jobless who search. If people leave the labor force and do not come back, \\( E/N \\) stays low after \\( u \\) has recovered.",
+   "options": [
+    {
+     "text": "True"
+    },
+    {
+     "text": "False"
+    }
+   ]
+  },
+  {
+   "id": "E06",
+   "type": "single",
+   "concept": "Labor demand and labor supply (Model overview, Supply and demand: Assumptions)",
+   "stem": "Harbor Boatworks hires until the marginal product of labor equals the wage: \\( w = \\tfrac{2}{3}\\bar A \\bar K^{1/3} L^{-1/3} \\). Suppose employment rises to 8 times its level, with \\( \\bar A \\) and \\( \\bar K \\) unchanged. What happens to the wage the firm is willing to pay?",
+   "explanation": "Assumption 1: \\( w = \\tfrac{2}{3}\\bar A\\bar K^{1/3}L^{-1/3} \\). Multiplying \\( L \\) by 8 multiplies this wage by \\( 8^{-1/3} = 1/2 \\): diminishing returns make labor demand slope down.",
+   "options": [
+    {
+     "text": "It falls to one eighth of its level."
+    },
+    {
+     "text": "It falls to one quarter of its level."
+    },
+    {
+     "text": "It does not change, because the production function has constant returns to scale."
+    },
+    {
+     "text": "It falls to one half of its level."
+    }
+   ]
+  },
+  {
+   "id": "E07",
+   "type": "single",
+   "concept": "Solving for the labor-market equilibrium (Key result: the labor-market equilibrium)",
+   "stem": "Suppose labor demand is \\( w = 120 - 2L \\) and labor supply is \\( w = 30 + L \\). What is the equilibrium wage \\( w^* \\)?",
+   "explanation": "Equation (3): \\( w^* = (\\bar b_s\\bar a_d + \\bar b_d\\bar a_s)/(\\bar b_d + \\bar b_s) \\), where each intercept is weighted by the slope of the other curve.",
+   "options": [
+    {
+     "text": "60"
+    },
+    {
+     "text": "90"
+    },
+    {
+     "text": "75"
+    },
+    {
+     "text": "30"
+    }
+   ]
+  },
+  {
+   "id": "E08",
+   "type": "tf",
+   "concept": "The equilibrium wage as a weighted average (Key result: the labor-market equilibrium)",
+   "stem": "Suppose labor demand becomes steeper (a larger \\( \\bar b_d \\)) while both intercepts and the supply slope stay the same. Then the equilibrium wage in equation (3) moves closer to the demand intercept \\( \\bar a_d \\).",
+   "explanation": "Equation (3): \\( w^* = (\\bar b_s\\bar a_d + \\bar b_d\\bar a_s)/(\\bar b_d + \\bar b_s) \\). A steep demand curve (large \\( \\bar b_d \\)) pulls the wage toward the supply intercept \\( \\bar a_s \\), and the other way around.",
+   "options": [
+    {
+     "text": "True"
+    },
+    {
+     "text": "False"
+    }
+   ]
+  },
+  {
+   "id": "E09",
+   "type": "single",
+   "concept": "Comparative statics of the labor market (What the model predicts: comparative statics)",
+   "stem": "Suppose a new tool raises the marginal product of every worker at Harbor Boatworks, at every level of employment. In the supply-and-demand model, what happens to the wage and to employment?",
+   "explanation": "A higher marginal product raises what the firm will pay at each \\( L \\): demand shifts up (\\( \\bar a_d \\) rises), and both \\( w^* \\) and \\( L^* \\) rise.",
+   "options": [
+    {
+     "text": "The wage rises and employment falls."
+    },
+    {
+     "text": "The wage falls and employment rises."
+    },
+    {
+     "text": "Both the wage and employment rise."
+    },
+    {
+     "text": "Both the wage and employment fall."
+    }
+   ]
+  },
+  {
+   "id": "E10",
+   "type": "single",
+   "concept": "Elasticities of the equilibrium (What the model predicts: comparative statics)",
+   "stem": "Suppose labor demand is \\( w = 100 - L \\) and labor supply is \\( w = 20 + L \\). The supply intercept \\( \\bar a_s \\) rises by 10 percent, to 22. By how much does employment \\( L^* \\) fall?",
+   "explanation": "From \\( \\ln L^* = \\ln(\\bar a_d - \\bar a_s) - \\ln(\\bar b_d + \\bar b_s) \\), the elasticity of \\( L^* \\) with respect to \\( \\bar a_s \\) is \\( -\\bar a_s/(\\bar a_d - \\bar a_s) = -20/80 \\).",
+   "options": [
+    {
+     "text": "By 2 percent"
+    },
+    {
+     "text": "By 12.5 percent"
+    },
+    {
+     "text": "By 2.5 percent"
+    },
+    {
+     "text": "By 5 percent"
+    }
+   ]
+  },
+  {
+   "id": "E11",
+   "type": "single",
+   "concept": "The labor market with an income tax (Key result: the labor market with an income tax)",
+   "stem": "In Islandia's baseline market (demand \\( w = 100 - L \\), supply \\( w = 10 + L \\)), the Treasury taxes labor income at \\( \\tau = 0.5 \\). Using equation (4), what is employment?",
+   "explanation": "Equation (4): \\( L_\\tau = ((1-\\tau)\\bar a_d - \\bar a_s)/((1-\\tau)\\bar b_d + \\bar b_s) \\). The firm then pays about 73.3, and islanders keep about 36.7.",
+   "options": [
+    {
+     "text": "20.0"
+    },
+    {
+     "text": "26.7"
+    },
+    {
+     "text": "31.3"
+    },
+    {
+     "text": "45.0"
+    }
+   ]
+  },
+  {
+   "id": "E12",
+   "type": "multi",
+   "concept": "An income tax in the labor market (Fig. 4; What the model predicts)",
+   "stem": "Suppose the labor income tax rate rises. According to the model and the chapter, which statements are correct? (Select all that apply.)",
+   "explanation": "Key result (4) and What the model predicts: the tax shifts supply up and to the left and always lowers employment. It widens the wedge between the wage paid and the wage kept; its effect on the unemployment rate is unclear, and who bears it depends on the slopes.",
+   "options": [
+    {
+     "text": "The unemployment rate rises by exactly as much as employment falls."
+    },
+    {
+     "text": "Employment falls, whatever the (positive) slopes of the two curves."
+    },
+    {
+     "text": "A higher tax rate widens the tax wedge between what the firm pays and what islanders keep."
+    },
+    {
+     "text": "The burden of the tax is always split equally between Harbor Boatworks and the islanders."
+    },
+    {
+     "text": "Drawn against the wage the firm pays, the labor supply curve shifts up and to the left."
+    }
+   ]
+  },
+  {
+   "id": "E13",
+   "type": "single",
+   "concept": "Tax revenue and employment (Fig. 4; Practice problem 10)",
+   "stem": "Suppose labor demand is \\( w = 80 - L \\) and labor supply, in terms of the wage islanders keep, is \\( w = 20 + L \\). A finance minister wants the labor income tax rate that raises the most revenue, the wedge times employment. Which rate is it, approximately?",
+   "explanation": "At employment \\( L \\) the wedge is \\( (80 - L) - (20 + L) = 60 - 2L \\), so revenue is \\( (60 - 2L)L \\), highest at \\( L = 15 \\). The tax rate that delivers it solves \\( 1 - \\tau = 35/65 \\).",
+   "options": [
+    {
+     "text": "46 percent"
+    },
+    {
+     "text": "50 percent"
+    },
+    {
+     "text": "54 percent"
+    },
+    {
+     "text": "30 percent"
+    }
+   ]
+  },
+  {
+   "id": "E14",
+   "type": "single",
+   "concept": "A fall in labor demand (Fig. 5; Model overview, Solving the model, Step 3)",
+   "stem": "Suppose labor demand is \\( w = 100 - L \\) and labor supply is \\( w = 20 + 3L \\). Labor demand shifts down by 20, and the wage is free to adjust. What happens?",
+   "explanation": "Step 3: \\( \\Delta L^* = -\\Delta/(\\bar b_d + \\bar b_s) \\) and \\( \\Delta w^* = -\\bar b_s\\Delta/(\\bar b_d + \\bar b_s) \\). The steeper the supply curve, the more of a demand shock lands on the wage.",
+   "options": [
+    {
+     "text": "Employment falls by 15 and the wage by 5."
+    },
+    {
+     "text": "Employment falls by 10 and the wage by 10."
+    },
+    {
+     "text": "Employment falls by 20 and the wage does not change."
+    },
+    {
+     "text": "Employment falls by 5 and the wage by 15."
+    }
+   ]
+  },
+  {
+   "id": "E15",
+   "type": "single",
+   "concept": "Employment with a rigid wage (Key result: employment with a rigid wage; Fig. 6)",
+   "stem": "Suppose labor demand is \\( w = 120 - 2L \\), and the labor market clears at \\( L^* = 20 \\) and \\( w^* = 80 \\). Labor demand then shifts down by 22, but the wage stays at 80. How many people want a job at that wage but cannot find one?",
+   "explanation": "Equation (5): \\( L'' = L^* - \\Delta/\\bar b_d \\), and the people who want a job at \\( \\bar w \\) but cannot find one number \\( \\Delta/\\bar b_d = 22/2 \\).",
+   "options": [
+    {
+     "text": "44"
+    },
+    {
+     "text": "11"
+    },
+    {
+     "text": "22"
+    },
+    {
+     "text": "9"
+    }
+   ]
+  },
+  {
+   "id": "E16",
+   "type": "tf",
+   "concept": "Flexible and rigid wages (Model overview, In words: why rigid wages hurt)",
+   "stem": "Suppose labor supply is much flatter than labor demand (\\( \\bar b_s \\) far below \\( \\bar b_d \\)). Then a wage that does not fall makes a given fall in labor demand cost many times as many jobs as a flexible wage would.",
+   "explanation": "Comparing Step 3 with equation (5), the job loss with a rigid wage is \\( (\\bar b_d + \\bar b_s)/\\bar b_d \\) times the job loss with a flexible wage: 2 with equal slopes, near 1 when supply is flat, and large when supply is steep.",
+   "options": [
+    {
+     "text": "True"
+    },
+    {
+     "text": "False"
+    }
+   ]
+  },
+  {
+   "id": "E17",
+   "type": "single",
+   "concept": "A minimum wage (Fig. 3; Practice problem 9)",
+   "stem": "In Islandia's baseline market (demand \\( w = 100 - L \\), supply \\( w = 10 + L \\)), the government sets a minimum wage of 50. Firms may not pay less, but may pay more. What happens?",
+   "explanation": "A minimum wage binds only if it is above the market wage \\( w^* \\). Here \\( w^* = 55 > 50 \\), so the market clears as before, at \\( L^* = 45 \\).",
+   "options": [
+    {
+     "text": "Employment is 50, the number Harbor Boatworks wants to hire at a wage of 50."
+    },
+    {
+     "text": "Nothing changes: employment stays at 45, and nobody is left looking for work in vain."
+    },
+    {
+     "text": "Employment is 40, the number of islanders who want to work at a wage of 50."
+    },
+    {
+     "text": "The wage is pushed down to 50, and 5 islanders lose their jobs."
+    }
+   ]
+  },
+  {
+   "id": "E18",
+   "type": "single",
+   "concept": "The bathtub equation (Key result: the bathtub equation)",
+   "stem": "Suppose a labor force of 2,000 with 200 unemployed, a monthly job separation rate \\( \\bar s = 0.02 \\), and a job finding rate \\( \\bar f = 0.25 \\). By how much does the number of unemployed change this month?",
+   "explanation": "Equation (6): the inflow is \\( \\bar s E_t \\), with \\( E_t = \\bar L - U_t \\), and the outflow is \\( \\bar f U_t \\).",
+   "options": [
+    {
+     "text": "+36"
+    },
+    {
+     "text": "−10"
+    },
+    {
+     "text": "−14"
+    },
+    {
+     "text": "−50"
+    }
+   ]
+  },
+  {
+   "id": "E19",
+   "type": "single",
+   "concept": "The natural rate of unemployment (Key result: the natural rate of unemployment)",
+   "stem": "Suppose an economy's monthly job separation rate is \\( \\bar s = 0.02 \\) and its job finding rate is \\( \\bar f = 0.30 \\). What is its natural rate of unemployment?",
+   "explanation": "Equation (7): \\( u^* = \\bar s/(\\bar f + \\bar s) \\). The ratio \\( \\bar s/\\bar f \\) is only an approximation, close when \\( \\bar s \\) is small next to \\( \\bar f \\).",
+   "options": [
+    {
+     "text": "6.25 percent"
+    },
+    {
+     "text": "6.67 percent"
+    },
+    {
+     "text": "7.14 percent"
+    },
+    {
+     "text": "2.00 percent"
+    }
+   ]
+  },
+  {
+   "id": "E20",
+   "type": "tf",
+   "concept": "What moves the natural rate (What the model predicts: comparative statics of the bathtub)",
+   "stem": "Starting from the baseline rates \\( \\bar s = 0.01 \\) and \\( \\bar f = 0.20 \\), suppose both rates double. Then the natural rate does not change, but unemployment returns to it faster after a shock.",
+   "explanation": "The natural rate depends only on the ratio of the two flow rates; the speed of return depends on their sum, through the factor \\( 1 - \\bar s - \\bar f \\).",
+   "options": [
+    {
+     "text": "True"
+    },
+    {
+     "text": "False"
+    }
+   ]
+  },
+  {
+   "id": "E21",
+   "type": "single",
+   "concept": "The path of unemployment (Key result: the path of unemployment)",
+   "stem": "Suppose the monthly job separation and job finding rates add up to \\( \\bar s + \\bar f = 0.50 \\), the natural rate is 10 percent, and unemployment starts at 34 percent. Using equation (8), what is the unemployment rate two months later?",
+   "explanation": "Equation (8): \\( u_2 = u^* + (1 - \\bar s - \\bar f)^2 (u_0 - u^*) = 10 + 0.25 \\times 24 \\).",
+   "options": [
+    {
+     "text": "22 percent"
+    },
+    {
+     "text": "8.5 percent"
+    },
+    {
+     "text": "10 percent"
+    },
+    {
+     "text": "16 percent"
+    }
+   ]
+  },
+  {
+   "id": "E22",
+   "type": "single",
+   "concept": "Firing costs and the natural rate (What the model predicts: comparative statics of the bathtub)",
+   "stem": "Suppose an economy has \\( \\bar s = 0.015 \\) and \\( \\bar f = 0.25 \\). A new firing cost lowers the separation rate to 0.012, but it also makes firms slower to hire, and the job finding rate falls to 0.16. What happens to the natural rate?",
+   "explanation": "Equation (7) with the new rates: \\( u^* = 0.012/(0.16 + 0.012) \\approx 7.0 \\) percent. A policy that lowers \\( \\bar s \\) can still raise the natural rate if it lowers \\( \\bar f \\) enough.",
+   "options": [
+    {
+     "text": "It falls, to about 4.6 percent."
+    },
+    {
+     "text": "It stays at about 5.7 percent."
+    },
+    {
+     "text": "It rises, to about 7.5 percent."
+    },
+    {
+     "text": "It rises, to about 7.0 percent."
+    }
+   ]
+  },
+  {
+   "id": "E23",
+   "type": "single",
+   "concept": "The length of unemployment spells (What the model predicts: comparative statics of the bathtub)",
+   "stem": "Suppose the monthly job finding rate is \\( \\bar f = 0.30 \\) and the separation rate is \\( \\bar s = 0.01 \\). On average, about how long does a spell of unemployment last?",
+   "explanation": "The average spell is \\( 1/\\bar f \\) months. (The time for the gap to \\( u^* \\) to halve, about 1.9 months here, is a different number.)",
+   "options": [
+    {
+     "text": "About 30 months"
+    },
+    {
+     "text": "About 1.9 months"
+    },
+    {
+     "text": "About 3.3 months"
+    },
+    {
+     "text": "About 0.3 months"
+    }
+   ]
+  },
+  {
+   "id": "E24",
+   "type": "multi",
+   "concept": "What moves the flows (Key result: the natural rate; Unemployment around the world)",
+   "stem": "In the bathtub model, which of these changes would raise an economy's natural rate of unemployment? (Select all that apply.)",
+   "explanation": "Equation (7): \\( u^* \\) rises with \\( \\bar s \\) and falls with \\( \\bar f \\). The chapter explains Europe's higher unemployment by adverse shocks and by institutions, such as generous benefits, that work through a lower job finding rate.",
+   "options": [
+    {
+     "text": "More generous unemployment benefits that lead the jobless to search less intensively."
+    },
+    {
+     "text": "Firms that train workers more, so that workers stay much longer in each job."
+    },
+    {
+     "text": "Employers who post fewer vacancies, so the jobless take longer to find work."
+    },
+    {
+     "text": "A hiring subsidy that pays firms for each jobless islander they hire, which raises the job finding rate."
+    },
+    {
+     "text": "New boat-building methods that make Harbor Boatworks lay off workers more often, year after year."
+    }
+   ]
+  },
+  {
+   "id": "E25",
+   "type": "tf",
+   "concept": "Unemployment after a shock (Key result: the path of unemployment)",
+   "stem": "In the bathtub model with constant flow rates, a recession that pushes unemployment well above the natural rate also raises the natural rate in the years that follow.",
+   "explanation": "Equation (7) depends only on \\( \\bar s \\) and \\( \\bar f \\). A shock that leaves them unchanged creates a gap that equation (8) closes; only a change in the flow rates moves \\( u^* \\).",
+   "options": [
+    {
+     "text": "True"
+    },
+    {
+     "text": "False"
+    }
+   ]
+  },
+  {
+   "id": "E26",
+   "type": "single",
+   "concept": "The value today of one payment (Key result: the value today of one payment)",
+   "stem": "A payment of 40,000 dollars will arrive in 12 years. At an interest rate of \\( R = 5\\% \\), what is it worth today?",
+   "explanation": "Equation (9): divide the future value by \\( (1+R)^T = 1.05^{12} \\approx 1.796 \\).",
+   "options": [
+    {
+     "text": "About 22,273 dollars"
+    },
+    {
+     "text": "About 25,000 dollars"
+    },
+    {
+     "text": "About 21,614 dollars"
+    },
+    {
+     "text": "About 71,834 dollars"
+    }
+   ]
+  },
+  {
+   "id": "E27",
+   "type": "single",
+   "concept": "The value today of a stream of payments (Key result: the value today of a stream of payments)",
+   "stem": "A scholarship pays 2,000 dollars a year for 4 years, with the first payment today. At \\( R = 5\\% \\), what is it worth today?",
+   "explanation": "Equation (10) with \\( n = 4 \\): the bracket is \\( (1 - 1.05^{-4})/(1 - 1/1.05) \\approx 3.723 \\). The first payment, made today, is not discounted.",
+   "options": [
+    {
+     "text": "About 6,582 dollars"
+    },
+    {
+     "text": "About 7,446 dollars"
+    },
+    {
+     "text": "8,000 dollars"
+    },
+    {
+     "text": "About 7,092 dollars"
+    }
+   ]
+  },
+  {
+   "id": "E28",
+   "type": "single",
+   "concept": "A payment that lasts forever (What the model predicts: present discounted value)",
+   "stem": "At \\( R = 5\\% \\), what is a payment of one dollar a year that lasts forever, starting today, worth today?",
+   "explanation": "Letting \\( n \\) grow without limit in Step 4 gives \\( \\text{payment} \\times (1+R)/R \\): the payment today, plus \\( 1/R = 20 \\) for the payments that start next year.",
+   "options": [
+    {
+     "text": "20 dollars"
+    },
+    {
+     "text": "34.33 dollars"
+    },
+    {
+     "text": "21 dollars"
+    },
+    {
+     "text": "Infinitely many dollars, because the payments never end"
+    }
+   ]
+  },
+  {
+   "id": "E29",
+   "type": "tf",
+   "concept": "Interest rates and present values (What the model predicts: present discounted value)",
+   "stem": "When the interest rate rises from 2 to 3 percent, the present value of a payment due in 20 years falls by more than 15 percent.",
+   "explanation": "From equation (9), \\( \\ln pdv \\approx \\ln(\\text{future value}) - TR \\): one more point of interest lowers the value of a payment \\( T \\) years away by about \\( T \\) percent.",
+   "options": [
+    {
+     "text": "True"
+    },
+    {
+     "text": "False"
+    }
+   ]
+  },
+  {
+   "id": "E30",
+   "type": "single",
+   "concept": "The value of a college degree (Key result: the value of a college degree)",
+   "stem": "Suppose college costs 75,000 dollars a year in years 0 to 3 (a lost high school wage of 60,000 plus tuition of 15,000), and the degree raises pay by the same amount every year for 45 years, starting after the 4 years of college. At \\( R = 3\\% \\), \\( S_4 \\approx 3.829 \\), \\( S_{45} \\approx 25.254 \\), and \\( 1/1.03^4 \\approx 0.8885 \\). About what yearly wage gain makes the degree's net present value zero?",
+   "explanation": "Equation (12) with \\( NPV = 0 \\): \\( \\text{gain} \\times S_{45}/(1+R)^4 = (w_{\\text{high school}} + \\text{tuition}) \\times S_4 \\). Below this break-even gain, the early costs outweigh the delayed gains.",
+   "options": [
+    {
+     "text": "About 12,800 dollars"
+    },
+    {
+     "text": "About 11,400 dollars"
+    },
+    {
+     "text": "About 13,400 dollars"
+    },
+    {
+     "text": "About 2,600 dollars"
+    }
+   ]
+  },
+  {
+   "id": "E31",
+   "type": "single",
+   "concept": "Shifts in the college market (Key result: shifts in the college market)",
+   "stem": "Start from the chapter's college market: demand \\( w = 90 - 0.4L \\) and supply \\( w = 30 + 0.6L \\), with a high school wage of 55. Suppose college demand shifts out by 20 and college supply shifts out by 20. What is the new college premium over high school, approximately?",
+   "explanation": "Equation (11): with equal shifts, the wage rises because demand's pull (weighted by \\( \\bar b_s = 0.6 \\)) beats supply's (weighted by \\( \\bar b_d = 0.4 \\)). The premium is \\( w_{\\text{college}}/w_{\\text{high school}} - 1 \\).",
+   "options": [
+    {
+     "text": "27 percent"
+    },
+    {
+     "text": "20 percent"
+    },
+    {
+     "text": "13 percent"
+    },
+    {
+     "text": "56 percent"
+    }
+   ]
+  },
+  {
+   "id": "E32",
+   "type": "tf",
+   "concept": "The race between demand and supply (Key result: shifts in the college market; Fig. 13)",
+   "stem": "In the chapter's college market (demand slope 0.4, supply slope 0.6), if college demand shifts out by 9 and college supply shifts out by 12, the college wage rises.",
+   "explanation": "Equation (11): the wage rises if \\( \\bar b_s x_d > \\bar b_d x_s \\), that is, if \\( x_d/x_s > 0.4/0.6 \\). Here \\( 9/12 = 0.75 \\), so demand wins even though supply shifts by more.",
+   "options": [
+    {
+     "text": "True"
+    },
+    {
+     "text": "False"
+    }
+   ]
+  },
+  {
+   "id": "E33",
+   "type": "multi",
+   "concept": "More graduates and a higher premium (The rising return to education; Fig. 9)",
+   "stem": "Over a decade, more college graduates are employed and the college wage premium rises, while the high school market does not change. Which conclusions does the two-market model support? (Select all that apply.)",
+   "explanation": "More graduates and a higher premium together mean that demand grew faster than supply (Fig. 9). Employment can rise with demand alone, along the supply curve; skill-biased technical change and globalization are the chapter's two candidate demand shifters.",
+   "options": [
+    {
+     "text": "Demand for college graduates shifted out."
+    },
+    {
+     "text": "If supply also shifted out, its downward pull on the college wage was smaller than the upward pull of demand."
+    },
+    {
+     "text": "Because more graduates are employed, the supply of college graduates must have shifted out."
+    },
+    {
+     "text": "Skill-biased technical change is one candidate explanation for what happened."
+    }
+   ]
+  },
+  {
+   "id": "E34",
+   "type": "multi",
+   "concept": "Reading the data with care (Unemployment around the world; Manufacturing jobs and income inequality)",
+   "stem": "Which of these practices or conclusions agree with the chapter's advice on reading labor-market and income data? (Select all that apply.)",
+   "explanation": "Look at your data: exact zeros, repeated final values, and growth rates of tiny incomes need checking; compare shares, not levels, across sources; and a cross-country association is not a cause.",
+   "options": [
+    {
+     "text": "A series that repeats exactly the same value in its last three years shows an unusually stable economy."
+    },
+    {
+     "text": "An unemployment rate of exactly 0 in some early years should be checked before it is averaged."
+    },
+    {
+     "text": "Countries with more college graduates tend to pay them a lower premium, which proves that more graduates cause a lower premium."
+    },
+    {
+     "text": "Manufacturing employment levels from two different sources can be compared freely across countries."
+    },
+    {
+     "text": "Growth rates of income at the very bottom percentiles can jump wildly when the starting incomes are tiny."
+    }
+   ]
+  },
+  {
+   "id": "E35",
+   "type": "single",
+   "concept": "Percent and log points (Fig. 8: College versus high school wages)",
+   "stem": "Suppose college graduates earn twice as much as high school graduates, a gap of 100 percent. How large is the gap in log points, \\( 100\\ln(1+\\text{gap}) \\)?",
+   "explanation": "Fig. 8: \\( 100\\ln(1 + 1) = 100\\ln 2 \\approx 69 \\) log points.",
+   "options": [
+    {
+     "text": "100"
+    },
+    {
+     "text": "30"
+    },
+    {
+     "text": "172"
+    },
+    {
+     "text": "69"
+    }
+   ]
+  }
+ ]
+}

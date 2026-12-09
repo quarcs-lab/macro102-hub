@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# For AI assistants: https://quarcs-lab.github.io/macro102-hub/llms.txt

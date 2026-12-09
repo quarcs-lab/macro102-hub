@@ -1,0 +1,1195 @@
+{
+ "meta": {
+  "chapter": "16",
+  "chapter_title": "Consumption",
+  "book_title": "Data Science and Macroeconomic Models",
+  "minutes": 40,
+  "pass_pct": 80,
+  "n_items": 25
+ },
+ "practice": [
+  {
+   "id": "P01",
+   "type": "single",
+   "concept": "Diminishing marginal utility and smoothing (Model overview, Assumptions; Figs. 1–2)",
+   "stem": "With log utility, the baseline islander earns 1 today and 5 in the future. His marginal utility of a unit spent today is \\( u'(1) = 1 \\), and in the future \\( u'(5) = 0.2 \\). What does the comparison suggest (with \\( \\beta = 1 \\) and \\( R = 0 \\))?",
+   "options": [
+    {
+     "text": "He should save part of today's income, because the future counts as much as today.",
+     "correct": false,
+     "feedback": "Saving moves spending to the future, where a unit is worth only 0.2. The comparison points the other way."
+    },
+    {
+     "text": "He should borrow and spend more today, because a unit is worth five times as much today as in the future.",
+     "correct": true,
+     "feedback": "Correct. Moving a unit from the future (worth 0.2) to today (worth 1) raises lifetime utility."
+    },
+    {
+     "text": "He should spend each period's income in that period, because utility rises with consumption.",
+     "correct": false,
+     "feedback": "Utility rises with consumption, but by less and less, so an uneven path wastes utility."
+    },
+    {
+     "text": "He should consume nothing today, because his future income is larger.",
+     "correct": false,
+     "feedback": "With log utility, consumption near zero is extremely painful; marginal utility is highest when consumption is low."
+    }
+   ],
+   "explanation": "Rule 4: marginal utility \\( u'(c) = 1/c \\) falls as consumption rises. A unit spent when the islander is poor is worth more than one spent when he is rich, so he borrows to smooth consumption."
+  },
+  {
+   "id": "P02",
+   "type": "single",
+   "concept": "Lifetime utility (Model overview, Assumptions, rule 5)",
+   "stem": "With log utility and \\( \\beta = 1 \\), the islander consumes 3 today and 3 in the future. What is his lifetime utility \\( U \\)?",
+   "options": [
+    {
+     "text": "About 2.197",
+     "correct": true,
+     "feedback": "Correct. \\( U = \\log 3 + 1 \\times \\log 3 = 2\\log 3 \\approx 2.197 \\)."
+    },
+    {
+     "text": "6",
+     "correct": false,
+     "feedback": "6 is lifetime consumption. Utility is the log of each period's consumption, summed."
+    },
+    {
+     "text": "About 1.099",
+     "correct": false,
+     "feedback": "1.099 is \\( \\log 3 \\), the utility of one period. Equation (1) adds both periods."
+    },
+    {
+     "text": "About 1.792",
+     "correct": false,
+     "feedback": "1.792 is \\( \\log 6 \\): the log of total consumption, not the sum of the two logs."
+    }
+   ],
+   "explanation": "Equation (1): \\( U = u(c_{\\text{today}}) + \\beta\\,u(c_{\\text{future}}) \\). With log utility and \\( \\beta = 1 \\), \\( U = 2\\log 3 \\)."
+  },
+  {
+   "id": "P03",
+   "type": "single",
+   "concept": "The intertemporal budget constraint (Key result: the intertemporal budget constraint)",
+   "stem": "Suppose \\( f_{\\text{today}} = 2 \\), \\( y_{\\text{today}} = 1 \\), \\( y_{\\text{future}} = 4.2 \\), and \\( R = 0.05 \\). What is total wealth \\( \\bar X \\)?",
+   "options": [
+    {
+     "text": "7.2",
+     "correct": false,
+     "feedback": "7.2 adds future income without discounting. Future income enters as its present value, \\( 4.2/1.05 \\)."
+    },
+    {
+     "text": "5",
+     "correct": false,
+     "feedback": "This leaves out financial wealth, \\( f_{\\text{today}} = 2 \\)."
+    },
+    {
+     "text": "7",
+     "correct": true,
+     "feedback": "Correct. \\( \\bar X = 2 + 1 + 4.2/1.05 = 2 + 1 + 4 = 7 \\)."
+    },
+    {
+     "text": "About 7.41",
+     "correct": false,
+     "feedback": "This multiplies future income by 1.05; its present value divides by 1.05."
+    }
+   ],
+   "explanation": "Equation (2): total wealth is financial wealth plus human wealth, the present value of labor income: \\( \\bar X = f_{\\text{today}} + y_{\\text{today}} + y_{\\text{future}}/(1+R) \\)."
+  },
+  {
+   "id": "P04",
+   "type": "tf",
+   "concept": "The intertemporal budget constraint (Key result: the intertemporal budget constraint)",
+   "stem": "The intertemporal budget constraint lets the islander spend more than his income today, as long as the present value of his lifetime spending equals his total wealth.",
+   "options": [
+    {
+     "text": "True",
+     "correct": true,
+     "feedback": "Correct. Equation (2) asks only that the whole lifetime plan be paid for; borrowing and lending fill the gaps between periods."
+    },
+    {
+     "text": "False",
+     "correct": false,
+     "feedback": "Equation (2) combines the two period budgets into one: only the present value of the whole plan must equal total wealth."
+    }
+   ],
+   "explanation": "Key result: the intertemporal budget constraint. The student may spend more than he earns today, as long as his later wages repay the loan with interest."
+  },
+  {
+   "id": "P05",
+   "type": "single",
+   "concept": "Lifetime utility (Model overview, Assumptions, rule 5)",
+   "stem": "In lifetime utility \\( U = u(c_{\\text{today}}) + \\beta\\,u(c_{\\text{future}}) \\), what does \\( \\beta &lt; 1 \\) mean?",
+   "options": [
+    {
+     "text": "The islander earns less in the future than today.",
+     "correct": false,
+     "feedback": "Income enters the budget, not the utility function."
+    },
+    {
+     "text": "Future consumption must be smaller than consumption today.",
+     "correct": false,
+     "feedback": "\\( \\beta \\) is a weight on future utility; whether consumption rises or falls also depends on \\( R \\)."
+    },
+    {
+     "text": "Saving earns a negative real interest rate.",
+     "correct": false,
+     "feedback": "The interest rate is \\( R \\), which appears in the budget."
+    },
+    {
+     "text": "The islander values future utility less than today's.",
+     "correct": true,
+     "feedback": "Correct. \\( \\beta \\) is his patience; with \\( \\beta = 1 \\) both periods count the same."
+    }
+   ],
+   "explanation": "Rule 5: \\( \\beta \\) weighs future utility. With \\( \\beta = 1 \\) a unit of utility counts the same today and later; with \\( \\beta &lt; 1 \\) the islander prefers it sooner."
+  },
+  {
+   "id": "P06",
+   "type": "single",
+   "concept": "The Euler equation (Key result: the Euler equation)",
+   "stem": "The islander spends one unit less today and saves it. Which comparison does the Euler equation \\( u'(c_{\\text{today}}) = \\beta(1+R)\\,u'(c_{\\text{future}}) \\) make?",
+   "options": [
+    {
+     "text": "The utility lost today against the utility gained later from saving the unit.",
+     "correct": true,
+     "feedback": "Correct. Today he loses \\( u'(c_{\\text{today}}) \\); the saved unit grows into \\( 1+R \\) future units, each worth \\( \\beta\\,u'(c_{\\text{future}}) \\) today. At the best plan the two are equal."
+    },
+    {
+     "text": "Today's income against future income.",
+     "correct": false,
+     "feedback": "Income is absent from the Euler equation; it enters only through the budget."
+    },
+    {
+     "text": "Total utility today against total utility in the future.",
+     "correct": false,
+     "feedback": "The Euler equation compares <i>marginal</i> utilities, the value of one more unit."
+    },
+    {
+     "text": "The interest rate against the growth rate of income.",
+     "correct": false,
+     "feedback": "The Euler equation links the interest rate to the growth of <i>consumption</i>, not income."
+    }
+   ],
+   "explanation": "Key result: the Euler equation. The value of spending one more unit today equals the value of saving it for the future."
+  },
+  {
+   "id": "P07",
+   "type": "single",
+   "concept": "The consumption plan with log utility (Key result: the consumption plan with log utility)",
+   "stem": "The baseline islander faces \\( R = 0.05 \\) and is impatient, \\( \\beta = 0.9 \\). By equation (4), what is the ratio \\( c_{\\text{future}}/c_{\\text{today}} \\)?",
+   "options": [
+    {
+     "text": "1.05",
+     "correct": false,
+     "feedback": "1.05 ignores patience; equation (4) multiplies by \\( \\beta \\)."
+    },
+    {
+     "text": "0.945",
+     "correct": true,
+     "feedback": "Correct. \\( c_{\\text{future}}/c_{\\text{today}} = \\beta(1+R) = 0.9 \\times 1.05 = 0.945 \\): consumption falls over time."
+    },
+    {
+     "text": "0.9",
+     "correct": false,
+     "feedback": "0.9 ignores the interest rate; equation (4) multiplies by \\( 1+R \\)."
+    },
+    {
+     "text": "About 1.17",
+     "correct": false,
+     "feedback": "This divides \\( 1+R \\) by \\( \\beta \\); equation (4) multiplies them."
+    }
+   ],
+   "explanation": "Equation (4): with log utility, \\( c_{\\text{future}}/c_{\\text{today}} = \\beta(1+R) \\). Since \\( 0.945 &lt; 1 \\), the impatient islander's consumption falls."
+  },
+  {
+   "id": "P08",
+   "type": "single",
+   "concept": "The consumption plan with log utility (Key result: the consumption plan with log utility)",
+   "stem": "The same islander (\\( \\bar X = 5.762 \\), \\( R = 0.05 \\), and \\( \\beta = 0.9 \\)) has log utility. How much does he consume today?",
+   "options": [
+    {
+     "text": "About 2.881",
+     "correct": false,
+     "feedback": "2.881 is \\( \\bar X/2 \\), the answer for \\( \\beta = 1 \\). Equation (5) divides by \\( 1+\\beta = 1.9 \\)."
+    },
+    {
+     "text": "About 2.729",
+     "correct": false,
+     "feedback": "This is \\( \\beta\\bar X/(1+\\beta) \\), the present value of future spending."
+    },
+    {
+     "text": "About 2.866",
+     "correct": false,
+     "feedback": "2.866 is consumption in the <i>future</i>, \\( 0.945 \\times 3.033 \\)."
+    },
+    {
+     "text": "About 3.033",
+     "correct": true,
+     "feedback": "Correct. \\( c_{\\text{today}} = 5.762/1.9 \\approx 3.033 \\): an impatient islander spends more than half of his total wealth today."
+    }
+   ],
+   "explanation": "Equation (5): \\( c_{\\text{today}} = \\bar X/(1+\\beta) \\) and \\( c_{\\text{future}} = \\beta(1+R)\\bar X/(1+\\beta) \\approx 2.866 \\)."
+  },
+  {
+   "id": "P09",
+   "type": "single",
+   "concept": "The interest rate that growth requires (Key result: the interest rate that growth requires)",
+   "stem": "Let one period be a year. Consumption grows by 2 percent a year, and \\( \\beta = 0.99 \\). What real interest rate does equation (7) require?",
+   "options": [
+    {
+     "text": "2 percent",
+     "correct": false,
+     "feedback": "2 percent is the answer for \\( \\beta = 1 \\). Impatience adds a premium."
+    },
+    {
+     "text": "About 1 percent",
+     "correct": false,
+     "feedback": "Impatience raises the required interest rate; it does not lower it."
+    },
+    {
+     "text": "About 0.98 percent",
+     "correct": false,
+     "feedback": "This multiplies \\( 1.02 \\) by 0.99; equation (7) divides by \\( \\beta \\)."
+    },
+    {
+     "text": "About 3.0 percent",
+     "correct": true,
+     "feedback": "Correct. \\( R = 1.02/0.99 - 1 \\approx 0.0303 \\), about 3.0 percent."
+    }
+   ],
+   "explanation": "Equation (7): \\( R = (1+g_c)/\\beta - 1 \\approx g_c - \\log\\beta \\). An impatient islander accepts a rising path only if saving pays a premium of about \\( -\\log\\beta \\)."
+  },
+  {
+   "id": "P10",
+   "type": "tf",
+   "concept": "The interest rate that growth requires (Key result: the interest rate that growth requires)",
+   "stem": "With \\( \\beta = 1 \\), the real interest rate that equation (7) requires equals the growth rate of consumption.",
+   "options": [
+    {
+     "text": "True",
+     "correct": true,
+     "feedback": "Correct. \\( R = (1+g_c)/1 - 1 = g_c \\)."
+    },
+    {
+     "text": "False",
+     "correct": false,
+     "feedback": "With \\( \\beta = 1 \\), equation (7) gives \\( R = g_c \\) exactly."
+    }
+   ],
+   "explanation": "Equation (7): \\( R = (1+g_c)/\\beta - 1 \\). Interest rates and growth rates are equal when \\( \\beta = 1 \\); impatience adds a small premium."
+  },
+  {
+   "id": "P11",
+   "type": "single",
+   "concept": "Comparative statics of consumption (Model overview, The two-period model: What the model predicts)",
+   "stem": "With \\( \\beta = 1 \\) and \\( R = 0.05 \\), the baseline islander receives a gift of 0.2 today. By how much do his consumption today and in the future rise?",
+   "options": [
+    {
+     "text": "0.2 today and 0 in the future",
+     "correct": false,
+     "feedback": "With free borrowing and lending, the islander spreads the gift over both periods."
+    },
+    {
+     "text": "0.1 today and 0.1 in the future",
+     "correct": false,
+     "feedback": "The half saved for the future earns interest, so the future rise is \\( 1.05 \\times 0.1 \\)."
+    },
+    {
+     "text": "0.1 today and 0.105 in the future",
+     "correct": true,
+     "feedback": "Correct. The gift raises \\( \\bar X \\) by 0.2; equation (6) gives \\( 0.2/2 = 0.1 \\) today and \\( 1.05 \\times 0.1 = 0.105 \\) later."
+    },
+    {
+     "text": "0.095 today and 0.1 in the future",
+     "correct": false,
+     "feedback": "These are the effects of future income, which is discounted. A gift today enters \\( \\bar X \\) in full."
+    }
+   ],
+   "explanation": "Equation (6): \\( c_{\\text{today}} = \\bar X/2 \\), so the MPC out of income today is one half; the other half is saved and spent later with interest."
+  },
+  {
+   "id": "P12",
+   "type": "multi",
+   "concept": "What a higher interest rate does (Model overview, Solving the model, step 6)",
+   "stem": "The real interest rate rises, and both islanders have log utility and \\( \\beta = 1 \\). One is the student (income 1 today and 5 later, no financial wealth); the other lives on his bank balance alone. Which statements are correct? (Select all that apply.)",
+   "options": [
+    {
+     "text": "The student consumes more today, because saving now pays more.",
+     "correct": false,
+     "feedback": "The student wants to borrow, not save. His future wages are worth less today, so his consumption today falls."
+    },
+    {
+     "text": "The student's consumption today falls, because the present value of his future wages falls.",
+     "correct": true,
+     "feedback": "Correct. This is the wealth effect of the interest rate: \\( \\bar X \\) contains \\( y_{\\text{future}}/(1+R) \\)."
+    },
+    {
+     "text": "The consumption today of the islander with only a bank balance does not change.",
+     "correct": true,
+     "feedback": "Correct. His \\( \\bar X = f_{\\text{today}} \\) does not depend on \\( R \\), and with log utility the substitution and income effects cancel."
+    },
+    {
+     "text": "The budget line shifts out in parallel, because saving now earns more in the future.",
+     "correct": false,
+     "feedback": "A higher \\( R \\) changes the slope, \\( -(1+R) \\): the line pivots around the no-borrowing point."
+    }
+   ],
+   "explanation": "With log utility, \\( c_{\\text{today}} = \\bar X/(1+\\beta) \\), so \\( R \\) acts only through total wealth. Future labor income loses present value when \\( R \\) rises; financial wealth does not."
+  },
+  {
+   "id": "P13",
+   "type": "single",
+   "concept": "What a higher interest rate does (Model overview, Solving the model, step 6)",
+   "stem": "The baseline islander (\\( \\bar X = 5.762 \\), \\( R = 0.05 \\), and \\( \\beta = 1 \\)) has square-root utility instead of log utility. How much does he consume today?",
+   "options": [
+    {
+     "text": "About 2.881",
+     "correct": false,
+     "feedback": "2.881 is the log-utility answer, \\( \\bar X/2 \\). With square-root utility, \\( R \\) also enters the denominator."
+    },
+    {
+     "text": "About 2.811",
+     "correct": true,
+     "feedback": "Correct. \\( c_{\\text{today}} = \\bar X/[1 + \\beta^2(1+R)] = 5.762/2.05 \\approx 2.811 \\): the substitution effect wins."
+    },
+    {
+     "text": "About 2.951",
+     "correct": false,
+     "feedback": "This puts \\( 1+R \\) on the wrong side; a higher \\( R \\) lowers consumption today here."
+    },
+    {
+     "text": "About 2.741",
+     "correct": false,
+     "feedback": "This divides by \\( 1 + (1+R)^2 \\); only one factor \\( 1+R \\) remains after substituting into the budget."
+    }
+   ],
+   "explanation": "With square-root utility, \\( c_{\\text{future}}/c_{\\text{today}} = \\beta^2(1+R)^2 \\), and the budget gives \\( c_{\\text{today}} = \\bar X/[1 + \\beta^2(1+R)] \\). The effect of \\( R \\) depends on the shape of \\( u \\)."
+  },
+  {
+   "id": "P14",
+   "type": "single",
+   "concept": "The life cycle (Model overview, Permanent income and the life cycle)",
+   "stem": "An islander lives \\( T = 60 \\) periods and works for \\( W = 45 \\) of them at income 1, with \\( R = 0 \\) and \\( \\beta = 1 \\). How high does his wealth climb, on the day he retires?",
+   "options": [
+    {
+     "text": "11.25",
+     "correct": true,
+     "feedback": "Correct. He consumes \\( 45/60 = 0.75 \\), saves 0.25 in each of 45 working periods, and holds \\( 45 \\times 0.25 = 11.25 \\)."
+    },
+    {
+     "text": "0.25",
+     "correct": false,
+     "feedback": "0.25 is his saving in one working period; his wealth is the sum of 45 such savings."
+    },
+    {
+     "text": "3.75",
+     "correct": false,
+     "feedback": "3.75 is \\( 15 \\times 0.25 \\): it counts the retirement periods instead of the working periods."
+    },
+    {
+     "text": "About 13.3",
+     "correct": false,
+     "feedback": "13.3 is the peak with 40 working periods. With 45, retirement is shorter, so he needs less."
+    }
+   ],
+   "explanation": "Equation (8): \\( c = Wy/T \\). While working he saves \\( y - c \\) per period, so his wealth peaks at \\( W(y - c) \\), then runs down to zero in retirement."
+  },
+  {
+   "id": "P15",
+   "type": "single",
+   "concept": "Permanent income (Key result: permanent income)",
+   "stem": "With \\( R = 0 \\) and \\( \\beta = 1 \\), an islander with 40 periods of life left receives a one-time windfall of 2. By how much does his consumption rise in each period?",
+   "options": [
+    {
+     "text": "2",
+     "correct": false,
+     "feedback": "That would spend the whole windfall now; a permanent-income consumer spreads it over all remaining periods."
+    },
+    {
+     "text": "1",
+     "correct": false,
+     "feedback": "1 is the two-period answer (\\( T = 2 \\)). Here the windfall is spread over 40 periods."
+    },
+    {
+     "text": "0.05",
+     "correct": true,
+     "feedback": "Correct. By equation (8), consumption rises by \\( 2/40 = 0.05 \\) in every period: an MPC of \\( 1/T \\)."
+    },
+    {
+     "text": "0.025",
+     "correct": false,
+     "feedback": "0.025 is the MPC \\( 1/40 \\); the windfall is 2, so consumption rises by twice that."
+    }
+   ],
+   "explanation": "Equation (8): \\( c = \\bar X/T \\). A one-time windfall raises \\( \\bar X \\) once and is spread over the whole remaining life."
+  },
+  {
+   "id": "P16",
+   "type": "tf",
+   "concept": "Permanent income (Key result: permanent income)",
+   "stem": "If an islander learns today that his wage will rise next year, his consumption goes up today, not when the raise is paid.",
+   "options": [
+    {
+     "text": "True",
+     "correct": true,
+     "feedback": "Correct. The raise enters total wealth as soon as he knows about it, and equation (8) spreads it over all periods. Payday brings no news."
+    },
+    {
+     "text": "False",
+     "correct": false,
+     "feedback": "The raise is part of \\( \\bar X \\) as soon as it is known, so consumption rises at once and does not jump on payday."
+    }
+   ],
+   "explanation": "Permanent-income hypothesis: expected changes in income are already in today's consumption."
+  },
+  {
+   "id": "P17",
+   "type": "multi",
+   "concept": "Permanent income (Key result: permanent income)",
+   "stem": "Which statements describe the permanent-income hypothesis in this chapter's model? (Select all that apply.)",
+   "options": [
+    {
+     "text": "Consumption depends on an average of lifetime resources, not on this period's income.",
+     "correct": true,
+     "feedback": "Correct. With \\( R = 0 \\) and \\( \\beta = 1 \\), \\( c = \\bar X/T \\)."
+    },
+    {
+     "text": "Consumption rises on the day an expected raise is paid, not before.",
+     "correct": false,
+     "feedback": "A raise he expects is already in \\( \\bar X \\), so his consumption rises as soon as he learns of it and does not jump on payday."
+    },
+    {
+     "text": "The MPC out of a one-time windfall is about \\( 1/T \\).",
+     "correct": true,
+     "feedback": "Correct. The windfall is spread over all \\( T \\) periods."
+    },
+    {
+     "text": "Of two islanders with the same lifetime resources, the one with the higher income this period consumes more.",
+     "correct": false,
+     "feedback": "Only lifetime resources \\( \\bar X \\) matter; their timing does not."
+    },
+    {
+     "text": "Borrowing and saving fill the gaps between a flat consumption path and an uneven income path.",
+     "correct": true,
+     "feedback": "Correct. The islander saves in high-income periods and borrows or dissaves in low-income ones."
+    }
+   ],
+   "explanation": "Key result: permanent income. In every period the islander spends the per-period average of his lifetime resources."
+  },
+  {
+   "id": "P18",
+   "type": "single",
+   "concept": "Ricardian equivalence (Model overview, Taxes, borrowing constraints and uncertainty)",
+   "stem": "With \\( R = 0.05 \\), the Islandia Treasury cuts today's tax by 0.1 and raises the future tax by 0.105. The baseline islander can borrow freely. How does his consumption today change?",
+   "options": [
+    {
+     "text": "It does not change.",
+     "correct": true,
+     "feedback": "Correct. \\( \\Delta\\bar X = 0.1 - 0.105/1.05 = 0 \\), so by equation (5) he still consumes 2.881 and saves the cut (Ricardian equivalence)."
+    },
+    {
+     "text": "It rises by 0.05.",
+     "correct": false,
+     "feedback": "That is the MPC of one half applied to the cut; but the later tax takes the same present value away."
+    },
+    {
+     "text": "It rises by 0.1.",
+     "correct": false,
+     "feedback": "That is what a constrained islander would do. This islander can borrow."
+    },
+    {
+     "text": "It falls by 0.05.",
+     "correct": false,
+     "feedback": "The later tax exactly offsets the cut in present value; it does not outweigh it."
+    }
+   ],
+   "explanation": "Ricardian equivalence: for a given path of government spending, the timing of taxes leaves total wealth, and so consumption, unchanged for households that can borrow and pay the later taxes themselves."
+  },
+  {
+   "id": "P19",
+   "type": "single",
+   "concept": "Consumption with a borrowing constraint (Key result: consumption with a borrowing constraint)",
+   "stem": "The baseline islander (income 1 today and 5 later, \\( R = 0 \\), and \\( \\beta = 1 \\)) now holds financial wealth \\( f_{\\text{today}} = 1 \\) and cannot borrow. How much does he consume today?",
+   "options": [
+    {
+     "text": "3.5",
+     "correct": false,
+     "feedback": "3.5 is the unconstrained plan \\( \\bar X/2 \\); it costs more than the 2 he holds today."
+    },
+    {
+     "text": "1",
+     "correct": false,
+     "feedback": "He can also spend his financial wealth: he holds \\( f_{\\text{today}} + y_{\\text{today}} = 2 \\)."
+    },
+    {
+     "text": "3",
+     "correct": false,
+     "feedback": "3 is the plan without the financial wealth."
+    },
+    {
+     "text": "2",
+     "correct": true,
+     "feedback": "Correct. The plan \\( \\bar X/2 = 7/2 = 3.5 \\) exceeds what he holds, 2, so the constraint binds and he spends 2."
+    }
+   ],
+   "explanation": "Equation (9): \\( c_{\\text{today}} = \\min\\{\\bar X/(1+\\beta),\\ f_{\\text{today}} + y_{\\text{today}}\\} \\). The constraint binds when the present value of future income exceeds what he holds today."
+  },
+  {
+   "id": "P20",
+   "type": "single",
+   "concept": "Consumption with a borrowing constraint (Key result: consumption with a borrowing constraint)",
+   "stem": "The baseline islander cannot borrow: he consumes 1 today and 5 in the future. He learns that his future income will be 0.4 higher. How does his consumption today change?",
+   "options": [
+    {
+     "text": "It rises by 0.4.",
+     "correct": false,
+     "feedback": "He cannot borrow against the extra future income, so he cannot spend any of it today."
+    },
+    {
+     "text": "It does not change.",
+     "correct": true,
+     "feedback": "Correct. The constraint binds, so he already spends all he holds today; extra future income cannot be brought forward."
+    },
+    {
+     "text": "It rises by 0.2.",
+     "correct": false,
+     "feedback": "That would be the unconstrained MPC; this islander is constrained."
+    },
+    {
+     "text": "It falls by 0.2.",
+     "correct": false,
+     "feedback": "Higher future income gives him no reason to save more."
+    }
+   ],
+   "explanation": "Equation (9): a constrained islander spends what he holds today. His MPC out of future income is 0, and out of income today it is 1."
+  },
+  {
+   "id": "P21",
+   "type": "multi",
+   "concept": "Consumption with a borrowing constraint (Key result: consumption with a borrowing constraint)",
+   "stem": "Which statements about islanders who cannot borrow are correct? (Select all that apply.)",
+   "options": [
+    {
+     "text": "Extra future income does not raise their consumption today.",
+     "correct": true,
+     "feedback": "Correct. They cannot bring it forward."
+    },
+    {
+     "text": "Their MPC out of income today is one half, like everyone else's.",
+     "correct": false,
+     "feedback": "A constrained islander already wishes to spend more today, so he spends an extra unit in full: an MPC of 1."
+    },
+    {
+     "text": "Precautionary savers behave much like them: their consumption also reacts strongly to current income.",
+     "correct": true,
+     "feedback": "Correct. Both groups have a high MPC out of current income."
+    },
+    {
+     "text": "Their consumption tracks their current income.",
+     "correct": true,
+     "feedback": "Correct. They spend what they hold today."
+    }
+   ],
+   "explanation": "Equation (9): when the constraint binds, consumption today equals what the islander holds today, so it moves one for one with current income and not at all with future income."
+  },
+  {
+   "id": "P22",
+   "type": "tf",
+   "concept": "Consumption with a borrowing constraint (Key result: consumption with a borrowing constraint)",
+   "stem": "Suppose \\( f_{\\text{today}} = 0 \\), \\( y_{\\text{today}} = 2 \\), \\( y_{\\text{future}} = 1.5 \\), \\( R = 0 \\), and \\( \\beta = 1 \\). If this islander cannot borrow, the borrowing constraint binds.",
+   "options": [
+    {
+     "text": "True",
+     "correct": false,
+     "feedback": "His plan is \\( \\bar X/2 = 3.5/2 = 1.75 \\), less than the 2 he holds today: he wants to save, not borrow, so the constraint does not bind."
+    },
+    {
+     "text": "False",
+     "correct": true,
+     "feedback": "Correct. The plan \\( \\bar X/2 = 1.75 \\) is affordable today. He saves 0.25, and the constraint never comes into play."
+    }
+   ],
+   "explanation": "The constraint binds only when the islander wants to borrow: when the present value of future income exceeds what he holds today. Here \\( 1.5 &lt; 2 \\)."
+  },
+  {
+   "id": "P23",
+   "type": "tf",
+   "concept": "Uncertain income (Model overview, Taxes, borrowing constraints and uncertainty: the random walk and precautionary saving)",
+   "stem": "Risk in future income lowers saving today, because the islander might turn out to earn more than expected.",
+   "options": [
+    {
+     "text": "True",
+     "correct": false,
+     "feedback": "Risk raises saving. Marginal utility is steepest at low consumption, so the bad outcome hurts more than the good one helps, and the islander saves for a rainy day."
+    },
+    {
+     "text": "False",
+     "correct": true,
+     "feedback": "Correct. Precautionary saving: a spread of outcomes raises expected marginal utility in the future, which calls for lower consumption today."
+    }
+   ],
+   "explanation": "With \\( u'(c) = 1/c \\), a spread of outcomes lifts the average of \\( 1/c_{\\text{future}} \\) above \\( 1/E[c_{\\text{future}}] \\), so the expected Euler equation calls for a lower \\( c_{\\text{today}} \\)."
+  },
+  {
+   "id": "P24",
+   "type": "single",
+   "concept": "Uncertain income (Model overview, Taxes, borrowing constraints and uncertainty: the random walk and precautionary saving)",
+   "stem": "Future income is 4 or 6 with equal chances instead of a sure 5 (baseline islander: \\( f_{\\text{today}} = 0 \\), \\( y_{\\text{today}} = 1 \\), \\( R = 0 \\), and \\( \\beta = 1 \\)). About how much does he consume today?",
+   "options": [
+    {
+     "text": "3",
+     "correct": false,
+     "feedback": "3 is the sure case. Risk raises saving, so consumption today falls below 3."
+    },
+    {
+     "text": "About 3.16",
+     "correct": false,
+     "feedback": "Risk lowers consumption today: the islander saves more, not less."
+    },
+    {
+     "text": "About 2.84",
+     "correct": true,
+     "feedback": "Correct. The expected Euler equation gives \\( 2c^2 - 18c + 35 = 0 \\), whose root below 5 is \\( (9 - \\sqrt{11})/2 \\approx 2.84 \\)."
+    },
+    {
+     "text": "About 2.44",
+     "correct": false,
+     "feedback": "2.44 is the answer for the wider spread of 3 or 7. A narrower spread calls for less precautionary saving."
+    }
+   ],
+   "explanation": "Precautionary saving: with \\( c_{\\text{future}} = 5 - c \\) or \\( 7 - c \\), \\( 1/c = \\tfrac12/(5-c) + \\tfrac12/(7-c) \\) gives \\( c \\approx 2.84 \\), between the sure 3 and the 2.44 of the wider spread."
+  },
+  {
+   "id": "P25",
+   "type": "multi",
+   "concept": "Consumption in the data (Consumption in the data: debt, saving and wealth; Figs. 3–5)",
+   "stem": "Which statements about reading the chapter's household data are correct? (Select all that apply.)",
+   "options": [
+    {
+     "text": "Before dividing one series by another, check their units, such as millions and billions of dollars.",
+     "correct": true,
+     "feedback": "Correct. A debt series in millions divided by GDP in billions gives nonsense."
+    },
+    {
+     "text": "A household wealth ratio of 5 means that households own five years of disposable income.",
+     "correct": true,
+     "feedback": "Correct. Net worth is divided by a year of disposable income."
+    },
+    {
+     "text": "The personal saving rate is personal saving divided by GDP.",
+     "correct": false,
+     "feedback": "It is personal saving divided by disposable income, income after taxes."
+    },
+    {
+     "text": "Precautionary saving predicts that households save less after a crisis that raises job risk.",
+     "correct": false,
+     "feedback": "More risk raises precautionary saving; saving rose after the financial crisis."
+    }
+   ],
+   "explanation": "Figs. 3–5: always check units and definitions. The saving rate is a share of disposable income, and the wealth ratio counts years of disposable income."
+  }
+ ],
+ "exam": [
+  {
+   "id": "E01",
+   "type": "single",
+   "concept": "Diminishing marginal utility and smoothing (Model overview, Assumptions; Figs. 1–2)",
+   "stem": "Why does diminishing marginal utility make a household want to smooth its consumption over time?",
+   "explanation": "Fig. 2: with a concave \\( u \\), the utility of the average consumption lies above the average utility of an uneven path. The desire to smooth comes from the curvature of \\( u \\).",
+   "options": [
+    {
+     "text": "Because saving earns interest, so a consumption path that rises over time gives more utility."
+    },
+    {
+     "text": "Because total utility starts to fall once consumption rises above a certain level."
+    },
+    {
+     "text": "Because the household weighs future utility less than today's, so it spends more in the early periods."
+    },
+    {
+     "text": "Because moving a unit from a rich period to a poor one adds more utility than it takes away."
+    }
+   ]
+  },
+  {
+   "id": "E02",
+   "type": "single",
+   "concept": "Lifetime utility (Model overview, Assumptions, rule 5)",
+   "stem": "Suppose log utility, \\( \\beta = 0.9 \\), and a plan with consumption 2 today and 4 in the future. What is lifetime utility \\( U \\)?",
+   "explanation": "Equation (1): \\( U = \\log c_{\\text{today}} + \\beta\\log c_{\\text{future}} \\). The weight \\( \\beta \\) applies to the future period only.",
+   "options": [
+    {
+     "text": "About 2.08"
+    },
+    {
+     "text": "About 1.94"
+    },
+    {
+     "text": "About 2.01"
+    },
+    {
+     "text": "About 1.87"
+    }
+   ]
+  },
+  {
+   "id": "E03",
+   "type": "single",
+   "concept": "The intertemporal budget constraint (Key result: the intertemporal budget constraint)",
+   "stem": "Suppose \\( f_{\\text{today}} = 0.5 \\), \\( y_{\\text{today}} = 1.6 \\), \\( y_{\\text{future}} = 7.28 \\), and \\( R = 0.04 \\). What is total wealth \\( \\bar X \\)?",
+   "explanation": "Equation (2): \\( \\bar X = f_{\\text{today}} + y_{\\text{today}} + y_{\\text{future}}/(1+R) \\). Future income enters as its present value.",
+   "options": [
+    {
+     "text": "9.38"
+    },
+    {
+     "text": "9.1"
+    },
+    {
+     "text": "8.6"
+    },
+    {
+     "text": "About 9.67"
+    }
+   ]
+  },
+  {
+   "id": "E04",
+   "type": "tf",
+   "concept": "The intertemporal budget constraint (Key result: the intertemporal budget constraint)",
+   "stem": "Human wealth is the labor income that the islander earns today.",
+   "explanation": "Equation (2): total wealth is financial wealth plus human wealth, and human wealth is the present value of lifetime labor income.",
+   "options": [
+    {
+     "text": "True"
+    },
+    {
+     "text": "False"
+    }
+   ]
+  },
+  {
+   "id": "E05",
+   "type": "single",
+   "concept": "The intertemporal budget constraint (Key result: the intertemporal budget constraint)",
+   "stem": "Measured in units of future consumption, what is the price of one unit of consumption today?",
+   "explanation": "Equation (2) as a line: \\( c_{\\text{future}} = (1+R)(\\bar X - c_{\\text{today}}) \\). Its slope, \\( -(1+R) \\), is the price of consumption today in future units.",
+   "options": [
+    {
+     "text": "\\( 1+R \\)"
+    },
+    {
+     "text": "\\( 1/(1+R) \\)"
+    },
+    {
+     "text": "\\( \\beta \\)"
+    },
+    {
+     "text": "\\( \\beta(1+R) \\)"
+    }
+   ]
+  },
+  {
+   "id": "E06",
+   "type": "single",
+   "concept": "The Euler equation (Key result: the Euler equation)",
+   "stem": "Suppose log utility, \\( \\beta = 1 \\), \\( R = 0.25 \\), and an affordable plan with consumption 2 today and 2.4 in the future. Can a small change raise lifetime utility?",
+   "explanation": "Euler equation (3): compare \\( u'(c_{\\text{today}}) = 0.5 \\) with \\( \\beta(1+R)u'(c_{\\text{future}}) \\approx 0.521 \\). The gain from saving beats the loss, so the islander should save more until the two are equal.",
+   "options": [
+    {
+     "text": "No: the plan already satisfies the Euler equation."
+    },
+    {
+     "text": "Yes: borrowing one more unit and spending it today raises utility."
+    },
+    {
+     "text": "Yes: putting one more unit aside for the future makes him better off."
+    },
+    {
+     "text": "It cannot be told without knowing the islander's income."
+    }
+   ]
+  },
+  {
+   "id": "E07",
+   "type": "single",
+   "concept": "The consumption plan with log utility (Key result: the consumption plan with log utility)",
+   "stem": "Suppose log utility, \\( \\beta = 0.96 \\), and \\( R = 0.1 \\). By what percent does consumption grow from today to the future, exactly, by equation (4)?",
+   "explanation": "Equation (4): \\( c_{\\text{future}}/c_{\\text{today}} = \\beta(1+R) \\). A higher \\( R \\) and a higher \\( \\beta \\) make consumption grow faster.",
+   "options": [
+    {
+     "text": "10 percent"
+    },
+    {
+     "text": "5.9 percent"
+    },
+    {
+     "text": "−4 percent"
+    },
+    {
+     "text": "5.6 percent"
+    }
+   ]
+  },
+  {
+   "id": "E08",
+   "type": "single",
+   "concept": "The consumption plan with log utility (Key result: the consumption plan with log utility)",
+   "stem": "Suppose log utility, \\( f_{\\text{today}} = 0 \\), \\( y_{\\text{today}} = 1.3 \\), \\( y_{\\text{future}} = 5.5 \\), \\( R = 0.1 \\), and an impatient islander, \\( \\beta = 0.75 \\). How much does he consume today?",
+   "explanation": "Equation (5): \\( c_{\\text{today}} = \\bar X/(1+\\beta) \\). An impatient islander spends more than half of his total wealth today; here \\( c_{\\text{future}} = 0.75 \\times 1.1 \\times 3.6 = 2.97 \\).",
+   "options": [
+    {
+     "text": "3.6"
+    },
+    {
+     "text": "3.15"
+    },
+    {
+     "text": "2.7"
+    },
+    {
+     "text": "3.4"
+    }
+   ]
+  },
+  {
+   "id": "E09",
+   "type": "single",
+   "concept": "The interest rate that growth requires (Key result: the interest rate that growth requires)",
+   "stem": "Let one period be a year. Suppose consumption per person grows by 4 percent a year and \\( \\beta = 0.98 \\). What real interest rate does equation (7) require?",
+   "explanation": "Equation (7): \\( R = (1+g_c)/\\beta - 1 \\approx g_c - \\log\\beta \\). Impatience adds a premium of about 2 points here.",
+   "options": [
+    {
+     "text": "4 percent"
+    },
+    {
+     "text": "About 6.1 percent"
+    },
+    {
+     "text": "2 percent"
+    },
+    {
+     "text": "About 1.9 percent"
+    }
+   ]
+  },
+  {
+   "id": "E10",
+   "type": "tf",
+   "concept": "The interest rate that growth requires (Key result: the interest rate that growth requires)",
+   "stem": "For a given \\( \\beta \\), faster growth of consumption always requires a higher real interest rate, by equation (7).",
+   "explanation": "Equation (7): faster consumption growth raises the required interest rate about one for one, which is why interest rates and growth rates are numbers of similar size.",
+   "options": [
+    {
+     "text": "True"
+    },
+    {
+     "text": "False"
+    }
+   ]
+  },
+  {
+   "id": "E11",
+   "type": "single",
+   "concept": "Comparative statics of consumption (Model overview, The two-period model: What the model predicts)",
+   "stem": "Suppose log utility, \\( \\beta = 1 \\), \\( R = 0.25 \\), and an islander who can borrow freely learns that his future income will be 0.75 higher. By how much does his consumption today rise?",
+   "explanation": "Comparative statics: the MPC out of future income is \\( 1/[(1+\\beta)(1+R)] \\), because future income is discounted before it enters \\( \\bar X \\).",
+   "options": [
+    {
+     "text": "0.3"
+    },
+    {
+     "text": "0.375"
+    },
+    {
+     "text": "0.75"
+    },
+    {
+     "text": "About 0.47"
+    }
+   ]
+  },
+  {
+   "id": "E12",
+   "type": "multi",
+   "concept": "What a higher interest rate does (Model overview, Solving the model, step 6)",
+   "stem": "Which statements about the effects of a higher real interest rate on consumption today are correct? (Select all that apply.)",
+   "explanation": "Step 6: a higher \\( R \\) has a substitution effect (consumption today costs more) and an income effect (savers are richer). With log utility they cancel; with square-root utility the substitution effect wins. The wealth effect works through \\( y_{\\text{future}}/(1+R) \\).",
+   "options": [
+    {
+     "text": "With log utility, the substitution effect is stronger than the income effect."
+    },
+    {
+     "text": "With square-root utility, a higher \\( R \\) lowers consumption today even when total wealth does not change."
+    },
+    {
+     "text": "The substitution effect moves spending toward the future, because consumption today becomes more expensive."
+    },
+    {
+     "text": "A higher \\( R \\) raises the present value of future labor income, because each future unit is now worth more."
+    },
+    {
+     "text": "For a saver, the income effect raises consumption in both periods, today included."
+    }
+   ]
+  },
+  {
+   "id": "E13",
+   "type": "single",
+   "concept": "What a higher interest rate does (Model overview, Solving the model, step 6)",
+   "stem": "Suppose square-root utility, \\( \\beta = 1 \\), \\( R = 0.1 \\), and total wealth \\( \\bar X = 6.6 \\). How much does the islander consume today?",
+   "explanation": "With square-root utility, \\( c_{\\text{future}}/c_{\\text{today}} = \\beta^2(1+R)^2 \\), and the budget gives \\( c_{\\text{today}} = \\bar X/[1 + \\beta^2(1+R)] \\), below the log-utility \\( \\bar X/2 = 3.3 \\).",
+   "options": [
+    {
+     "text": "About 3.46"
+    },
+    {
+     "text": "About 2.99"
+    },
+    {
+     "text": "About 3.14"
+    },
+    {
+     "text": "3.3"
+    }
+   ]
+  },
+  {
+   "id": "E14",
+   "type": "single",
+   "concept": "Permanent income (Key result: permanent income)",
+   "stem": "Suppose \\( R = 0 \\) and \\( \\beta = 1 \\). An islander with financial wealth 6 will live 48 more periods and earn 1.2 in each of the first 30 of them, then nothing. How much does he consume each period?",
+   "explanation": "Equation (8): \\( c = (f_{\\text{today}} + y_1 + \\dots + y_T)/T \\). He spends the per-period average of his lifetime resources.",
+   "options": [
+    {
+     "text": "1.2"
+    },
+    {
+     "text": "0.75"
+    },
+    {
+     "text": "1.4"
+    },
+    {
+     "text": "0.875"
+    }
+   ]
+  },
+  {
+   "id": "E15",
+   "type": "single",
+   "concept": "The life cycle (Model overview, Permanent income and the life cycle)",
+   "stem": "Suppose \\( R = 0 \\), \\( \\beta = 1 \\), and an islander who lives \\( T = 50 \\) periods and works the first \\( W = 35 \\) at income 1. What is the largest amount of wealth he holds at any point in his life?",
+   "explanation": "Life cycle: \\( c = Wy/T \\), so wealth peaks at \\( W(y - c) \\) on the day of retirement and then runs down to zero in the last period.",
+   "options": [
+    {
+     "text": "15"
+    },
+    {
+     "text": "24.5"
+    },
+    {
+     "text": "10.5"
+    },
+    {
+     "text": "4.5"
+    }
+   ]
+  },
+  {
+   "id": "E16",
+   "type": "tf",
+   "concept": "Permanent income (Key result: permanent income)",
+   "stem": "A permanent raise of 1 in every period raises a permanent-income consumer's consumption by only \\( 1/T \\) per period.",
+   "explanation": "Equation (8): a one-time windfall is spread over \\( T \\) periods (MPC \\( 1/T \\)), but a permanent raise raises consumption one for one.",
+   "options": [
+    {
+     "text": "True"
+    },
+    {
+     "text": "False"
+    }
+   ]
+  },
+  {
+   "id": "E17",
+   "type": "multi",
+   "concept": "The life cycle (Model overview, Permanent income and the life cycle)",
+   "stem": "Which statements describe the life-cycle hypothesis in this chapter's model? (Select all that apply.)",
+   "explanation": "Life-cycle hypothesis (Modigliani): income has a hump over life while consumption is flat, so people save while working and dissave in retirement, and wealth is hump-shaped.",
+   "options": [
+    {
+     "text": "Household wealth is hump-shaped over life, peaking near retirement."
+    },
+    {
+     "text": "For the same working years and income, a worker with a longer retirement consumes less in every period of his life."
+    },
+    {
+     "text": "Consumption follows the hump of income over life, rising while income rises and falling in retirement."
+    },
+    {
+     "text": "People save during their working years and draw down their wealth in retirement."
+    }
+   ]
+  },
+  {
+   "id": "E18",
+   "type": "single",
+   "concept": "Ricardian equivalence (Model overview, Taxes, borrowing constraints and uncertainty)",
+   "stem": "Suppose log utility, \\( \\beta = 1 \\), \\( R = 0.2 \\), and an islander who can borrow freely. The Treasury cuts his tax today by 0.5 and repays the debt with a tax of 0.6 later, but only half of that later tax falls on him; the rest falls on a future generation. By how much does his consumption today rise?",
+   "explanation": "Ricardian equivalence needs the household to pay the later taxes itself. When part falls on others, the cut raises its total wealth: here \\( \\Delta\\bar X = 0.5 - 0.3/1.2 = 0.25 \\), and with \\( \\beta = 1 \\) it consumes half of that today.",
+   "options": [
+    {
+     "text": "0"
+    },
+    {
+     "text": "0.25"
+    },
+    {
+     "text": "0.125"
+    },
+    {
+     "text": "0.5"
+    }
+   ]
+  },
+  {
+   "id": "E19",
+   "type": "single",
+   "concept": "Consumption with a borrowing constraint (Key result: consumption with a borrowing constraint)",
+   "stem": "Suppose log utility, \\( \\beta = 1 \\), \\( R = 0 \\), \\( f_{\\text{today}} = 0.5 \\), \\( y_{\\text{today}} = 1.2 \\), and \\( y_{\\text{future}} = 6 \\). The islander cannot borrow. How much does he consume today?",
+   "explanation": "Equation (9): \\( c_{\\text{today}} = \\min\\{\\bar X/(1+\\beta),\\ f_{\\text{today}} + y_{\\text{today}}\\} \\). He would like to borrow against his future income but cannot.",
+   "options": [
+    {
+     "text": "1.7"
+    },
+    {
+     "text": "3.85"
+    },
+    {
+     "text": "1.2"
+    },
+    {
+     "text": "0.5"
+    }
+   ]
+  },
+  {
+   "id": "E20",
+   "type": "single",
+   "concept": "Consumption with a borrowing constraint (Key result: consumption with a borrowing constraint)",
+   "stem": "Suppose log utility, \\( \\beta = 1 \\), \\( R = 0.05 \\), and the baseline islander (income 1 today and 5 later, no financial wealth), who cannot borrow. His income today rises by 4. By how much does his consumption today rise?",
+   "explanation": "Equation (9): consumption today is the smaller of the plan \\( \\bar X/(1+\\beta) \\) and what he holds. A rise of 4 lifts the islander off his constraint, so he spends it in full only up to the point where his plan becomes affordable, and saves the rest.",
+   "options": [
+    {
+     "text": "4"
+    },
+    {
+     "text": "About 3.88"
+    },
+    {
+     "text": "2"
+    },
+    {
+     "text": "About 3.76"
+    }
+   ]
+  },
+  {
+   "id": "E21",
+   "type": "multi",
+   "concept": "Consumption with a borrowing constraint (Key result: consumption with a borrowing constraint)",
+   "stem": "Which statements about borrowing constraints and the marginal propensity to consume are correct (with log utility and \\( \\beta = 1 \\))? (Select all that apply.)",
+   "explanation": "MPC table: an unconstrained household has MPC 1/2 out of income today and 0 out of a debt-financed tax cut; a constrained one has 1 and 1. With both kinds, the average lies in between.",
+   "options": [
+    {
+     "text": "A constrained household spends a small tax cut today in full, even if the cut is repaid by higher taxes later."
+    },
+    {
+     "text": "A household that can borrow spends half of a debt-financed tax cut today, just as it spends half of any extra income today."
+    },
+    {
+     "text": "When an economy has both constrained and unconstrained households, its average MPC lies between theirs."
+    },
+    {
+     "text": "A borrowing constraint lowers the MPC out of income today."
+    },
+    {
+     "text": "For a household that can borrow, the MPC out of income today is larger, the larger its future income."
+    }
+   ]
+  },
+  {
+   "id": "E22",
+   "type": "tf",
+   "concept": "Consumption with a borrowing constraint (Key result: consumption with a borrowing constraint)",
+   "stem": "With \\( \\beta = 1 \\), a ban on borrowing binds for every islander whose future income is larger than his income today.",
+   "explanation": "With \\( \\beta = 1 \\): \\( \\bar X/2 > f_{\\text{today}} + y_{\\text{today}} \\iff y_{\\text{future}}/(1+R) > f_{\\text{today}} + y_{\\text{today}} \\). For example, \\( f_{\\text{today}} = 4 \\), \\( y_{\\text{today}} = 1 \\), \\( y_{\\text{future}} = 2 \\), and \\( R = 0 \\) give a plan of 3.5, less than the 5 he holds.",
+   "options": [
+    {
+     "text": "True"
+    },
+    {
+     "text": "False"
+    }
+   ]
+  },
+  {
+   "id": "E23",
+   "type": "tf",
+   "concept": "Uncertain income (Model overview, Taxes, borrowing constraints and uncertainty: the random walk and precautionary saving)",
+   "stem": "When \\( \\beta(1+R) = 1 \\) and marginal utility is close to a straight line over the relevant range, the best forecast of next period's consumption is this period's consumption.",
+   "explanation": "The random walk of consumption: \\( c_{\\text{future}} = c_{\\text{today}} + \\text{surprise} \\). Expected income changes are already in today's consumption.",
+   "options": [
+    {
+     "text": "True"
+    },
+    {
+     "text": "False"
+    }
+   ]
+  },
+  {
+   "id": "E24",
+   "type": "single",
+   "concept": "Uncertain income (Model overview, Taxes, borrowing constraints and uncertainty: the random walk and precautionary saving)",
+   "stem": "Suppose log utility, \\( R = 0 \\), \\( \\beta = 1 \\), \\( f_{\\text{today}} = 0 \\), \\( y_{\\text{today}} = 2 \\), and future income of 4 or 8 with equal chances. Which value is closest to consumption today?",
+   "explanation": "Precautionary saving: with a sure future income of 6, the islander would consume 4 today. Risk raises the expected marginal utility of the future, so he saves about 0.45 more.",
+   "options": [
+    {
+     "text": "About 4.45"
+    },
+    {
+     "text": "4"
+    },
+    {
+     "text": "2"
+    },
+    {
+     "text": "About 3.55"
+    }
+   ]
+  },
+  {
+   "id": "E25",
+   "type": "multi",
+   "concept": "Consumption in the data (Consumption in the data: debt, saving and wealth; Figs. 3–5)",
+   "stem": "Which conclusions about the household data of Figs. 3–5 are correct? (Select all that apply.)",
+   "explanation": "Figs. 3–5: a ratio moves with its denominator, averaging smooths extremes, a correlation is not proof of cause, and the life-cycle hypothesis predicts that aging lowers saving.",
+   "options": [
+    {
+     "text": "A negative correlation between household wealth and the saving rate proves that higher wealth makes households save less."
+    },
+    {
+     "text": "When monthly values are averaged into quarters, the highest quarterly value is at most the highest monthly value."
+    },
+    {
+     "text": "By the life-cycle hypothesis, an aging population, with more retirees per worker, saves more."
+    },
+    {
+     "text": "A ratio of household debt to GDP can rise because GDP falls, even if debt does not change."
+    }
+   ]
+  }
+ ]
+}

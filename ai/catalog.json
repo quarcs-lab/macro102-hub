@@ -1,0 +1,651 @@
+{
+ "version": "2026-12-10",
+ "base": "https://quarcs-lab.github.io/macro102-hub/",
+ "files": [
+  {
+   "path": "ai/book.json",
+   "bytes": 1102870,
+   "sha256": "d69a51453dbd2e6290441b1bfa230c1c0875ec642967de386439b196b6205b68"
+  },
+  {
+   "path": "ai/chunks.json",
+   "bytes": 4882595,
+   "sha256": "f4ff98f6d5e84aa00ef839177dfb974f50a78f15e242db2d0acb3eaa87552984"
+  },
+  {
+   "path": "ai/concepts.json",
+   "bytes": 546614,
+   "sha256": "b10dcfb0754028aff88c31f6f191e118a68bf4b26008cec89ce9d5b057275092"
+  },
+  {
+   "path": "ai/macro102-knowledge-pack.zip",
+   "bytes": 2254149,
+   "sha256": "6410c663c450f094146106c487fb7102c735ded450ed036e06851f13a3117300"
+  },
+  {
+   "path": "ai/md/appA-slides.md",
+   "bytes": 105195,
+   "sha256": "9dc0f0007e060d4dc350f3988b83dfed23ec274ca04714b2bd9a79457f5b5e0c"
+  },
+  {
+   "path": "ai/md/appA.md",
+   "bytes": 71499,
+   "sha256": "6541ec4a0dcb6e0fa11c0eb8b678783c64f99a201e464768abe4611d4b502477"
+  },
+  {
+   "path": "ai/md/appB-slides.md",
+   "bytes": 92998,
+   "sha256": "e728790e939f9468980d2b53c9282f9e8a6a6c58db250476f40763e169211db4"
+  },
+  {
+   "path": "ai/md/appB.md",
+   "bytes": 55411,
+   "sha256": "84273da3f4cac165cbd91da12325f29d16da1b48aa5072a7445266c664fa7dfa"
+  },
+  {
+   "path": "ai/md/appC-slides.md",
+   "bytes": 121839,
+   "sha256": "2bc0c9f01e24cefaa05ca03b5c699a712c39c4359052ed8c6437e632bc3842ce"
+  },
+  {
+   "path": "ai/md/appC.md",
+   "bytes": 89960,
+   "sha256": "e9b87dbd67be08cc4ca7f72ef57f3e8595a4e77bc6953649428601042737ce54"
+  },
+  {
+   "path": "ai/md/appD-slides.md",
+   "bytes": 34633,
+   "sha256": "5151565dd6d7eef229b1cadba81f16a5190ce778a5fe9b34070ba1d55643181f"
+  },
+  {
+   "path": "ai/md/appD.md",
+   "bytes": 63808,
+   "sha256": "1ed2e894c55a074fa030c1eb70b8b284ab7fdaeefcfd60dbac62cb35370835ae"
+  },
+  {
+   "path": "ai/md/appE-slides.md",
+   "bytes": 35320,
+   "sha256": "cb9b3ab29ce04c538303c327fa217e80d85db2bb58ed2988a7a544685cac444b"
+  },
+  {
+   "path": "ai/md/appE.md",
+   "bytes": 62349,
+   "sha256": "7753a0c65cdddbd40cfa0c167427484638a655d0e323638eb45cf6477da34307"
+  },
+  {
+   "path": "ai/md/appF-slides.md",
+   "bytes": 34120,
+   "sha256": "2d303082c295d23950724274c2373a770290e710dcb7f582c0a9a592a1d65927"
+  },
+  {
+   "path": "ai/md/appF.md",
+   "bytes": 85389,
+   "sha256": "66015c06929a33d02e6efeecf8a8d501dd7f668a19c5d893c95fdc7a759f8eba"
+  },
+  {
+   "path": "ai/md/appG-slides.md",
+   "bytes": 39857,
+   "sha256": "3e35c2abc183688dc61e36415268e4b27b649de739f13de042de8d8e4ecaa346"
+  },
+  {
+   "path": "ai/md/appG.md",
+   "bytes": 71788,
+   "sha256": "c47bcaeeb290d87a6fe8cb6cb1f5a7bbed5e8278020aa900b38bed3437f7731d"
+  },
+  {
+   "path": "ai/md/appH-slides.md",
+   "bytes": 151279,
+   "sha256": "04f8c3619cc36c1cb0c2fde9057afd0e2020bf3fcf1327dabcab9f45607c4354"
+  },
+  {
+   "path": "ai/md/appH.md",
+   "bytes": 106893,
+   "sha256": "dd01fef8131b0b4d442df9e1d913b0bc9af734fbe738262b984ec2f8f0eacae6"
+  },
+  {
+   "path": "ai/md/appI-slides.md",
+   "bytes": 93517,
+   "sha256": "02d802e5d0de4583b8e864e15178194a296aa8c2229d875e1b3b79af37a43bff"
+  },
+  {
+   "path": "ai/md/appI.md",
+   "bytes": 76527,
+   "sha256": "2267910b5bb0bc62aa8a41146ea0bbb152937b91e14cda5e110afd51dbfcf63c"
+  },
+  {
+   "path": "ai/md/ch01-podcast.md",
+   "bytes": 19522,
+   "sha256": "8f0e9246e63fa8a958b20a6c3731812d6790a778acbebe9cb7b4281cbb6b9733"
+  },
+  {
+   "path": "ai/md/ch01-quiz.md",
+   "bytes": 34660,
+   "sha256": "cdf7d7d8e303f0cbdd81ec384bf927bf26e024f9fdf236f0189077bfc932fff3"
+  },
+  {
+   "path": "ai/md/ch01-slides.md",
+   "bytes": 32757,
+   "sha256": "9ac58b19b21463c51f8c22a0792d5c310ea56287ca99c47fd2a88db4073e8c9c"
+  },
+  {
+   "path": "ai/md/ch01.md",
+   "bytes": 125882,
+   "sha256": "b596829eca87196c82aed4572264beb8c7473c79527214f8dace8dc2f1176065"
+  },
+  {
+   "path": "ai/md/ch02-podcast.md",
+   "bytes": 19809,
+   "sha256": "9564fa593377a36e8820b21e0c5fbed301169517c69183f86349117a48363550"
+  },
+  {
+   "path": "ai/md/ch02-quiz.md",
+   "bytes": 23874,
+   "sha256": "5b0444391b3c1f590dfcba55de3a12296a36333092447401e747b216f7cf43f8"
+  },
+  {
+   "path": "ai/md/ch02-slides.md",
+   "bytes": 42849,
+   "sha256": "53a299df711e504dabb2a30a34e310d29b95361f6072c88d889496e30039a38e"
+  },
+  {
+   "path": "ai/md/ch02.md",
+   "bytes": 135339,
+   "sha256": "1263db92f47dab83830ba342042d81a2019f3ddc820293619224842fcdca0dd8"
+  },
+  {
+   "path": "ai/md/ch03-podcast.md",
+   "bytes": 19538,
+   "sha256": "594bfa650f4e5ca7453e6191dde7542028071e439c81ebdb58b358a176f4cbf4"
+  },
+  {
+   "path": "ai/md/ch03-quiz.md",
+   "bytes": 29627,
+   "sha256": "eb0e905b060242c5a147ffc06fb6d86f7258ff98fb3ee735f057dda6d60f79bb"
+  },
+  {
+   "path": "ai/md/ch03-slides.md",
+   "bytes": 45568,
+   "sha256": "12d6cd6081453efa991d1c98f9389de75cb9570d480cdf53ad9b73d329a60429"
+  },
+  {
+   "path": "ai/md/ch03.md",
+   "bytes": 121798,
+   "sha256": "d16648ba6df6fab9b394b7fb7a7c2ef58efcac21e5bb6f10eda2f91f9bbe406a"
+  },
+  {
+   "path": "ai/md/ch04-podcast.md",
+   "bytes": 19913,
+   "sha256": "66fdceff3ec39595d51d59c10ca062747e5e4a85c2be545863908a62cbdebc17"
+  },
+  {
+   "path": "ai/md/ch04-quiz.md",
+   "bytes": 30434,
+   "sha256": "31334382f22a2500e72e08bbf2c4e0b35709c85afefd2957efb21ed8352e3797"
+  },
+  {
+   "path": "ai/md/ch04-slides.md",
+   "bytes": 51467,
+   "sha256": "6b34fa5565f1f5b46411f2d622ba3de3f65c8f57aa6124598d506790a1bae0ed"
+  },
+  {
+   "path": "ai/md/ch04.md",
+   "bytes": 121416,
+   "sha256": "4d3ee9b4442b0af822b35d5bdccc6987bb0abe6ce395b3e4b249960e4e6b962f"
+  },
+  {
+   "path": "ai/md/ch05-podcast.md",
+   "bytes": 19748,
+   "sha256": "880ccea4756edb9cab2091acf9916aa108da4451eb69d46575bc4e4c45c155e9"
+  },
+  {
+   "path": "ai/md/ch05-quiz.md",
+   "bytes": 24548,
+   "sha256": "0057cabb781a0df6046eb9f7cd98ed923f8c7e530af95e72b3b4620e88033c53"
+  },
+  {
+   "path": "ai/md/ch05-slides.md",
+   "bytes": 55221,
+   "sha256": "9bfc84dc63163afc4284a6e75d530a3c9118f0e70084fc0de6942e7906e8cabc"
+  },
+  {
+   "path": "ai/md/ch05.md",
+   "bytes": 117316,
+   "sha256": "64556ba44c1734cb6c78effed7b0c3a6aaa15341f2af5df5264f68fcad9cd9fe"
+  },
+  {
+   "path": "ai/md/ch06-podcast.md",
+   "bytes": 19669,
+   "sha256": "c239dcf8a924114caa847b816c2fd41d38a1b5b584fb4cb32b9c360d8a1cd3de"
+  },
+  {
+   "path": "ai/md/ch06-quiz.md",
+   "bytes": 32438,
+   "sha256": "790c300472f7d1aaca9ee15507b1337a03a6e314fc57191679060a89d5ae21fb"
+  },
+  {
+   "path": "ai/md/ch06-slides.md",
+   "bytes": 61282,
+   "sha256": "9934fdce37c1b7ad7d94e3416c40a46136603b0bb6bddcc279012d0025e25691"
+  },
+  {
+   "path": "ai/md/ch06.md",
+   "bytes": 148163,
+   "sha256": "b07e3be9d0c47d692b444e4fe13c461f9bdf93491f8479b992f819f17fee8e81"
+  },
+  {
+   "path": "ai/md/ch07-podcast.md",
+   "bytes": 19179,
+   "sha256": "c1a7dc2b6cc51f60d923e76b87e7beed95210e954f099490ca1cdb0dc7f2cecd"
+  },
+  {
+   "path": "ai/md/ch07-quiz.md",
+   "bytes": 45870,
+   "sha256": "9bd1e3b27e0264ee943281f37a632081ccfbc577ef523c4aa445f818d7eaa53d"
+  },
+  {
+   "path": "ai/md/ch07-slides.md",
+   "bytes": 74854,
+   "sha256": "ebfcefaa4654f984767ffe65370bfb69a02d41137db9ed3a14a602663c5dad70"
+  },
+  {
+   "path": "ai/md/ch07.md",
+   "bytes": 192819,
+   "sha256": "fa9a89819b03f78865ba73c8bacec27912c8dd968b694903f9ea1e286862af7a"
+  },
+  {
+   "path": "ai/md/ch08-podcast.md",
+   "bytes": 19647,
+   "sha256": "080fd4f084be2dbba24caf14460e4626e321566a2a003eccf24cd235bc55c118"
+  },
+  {
+   "path": "ai/md/ch08-quiz.md",
+   "bytes": 28028,
+   "sha256": "97c67cb12a4c800aca35639056a951ce376bc77057a54de430227c1d4194047e"
+  },
+  {
+   "path": "ai/md/ch08-slides.md",
+   "bytes": 62258,
+   "sha256": "9786f12ff2fef2d3cd64a41e8f0784a1a06eb99088e6e2cc31e3663b56da5d1e"
+  },
+  {
+   "path": "ai/md/ch08.md",
+   "bytes": 156005,
+   "sha256": "bae82be55268ad8853376e79f27a7e807a987977671007cfd5022634614c2dcc"
+  },
+  {
+   "path": "ai/md/ch09-podcast.md",
+   "bytes": 19685,
+   "sha256": "68db247296c99108e4e57a454244e138fc3718fbccb2414c0d7aa88399e73706"
+  },
+  {
+   "path": "ai/md/ch09-quiz.md",
+   "bytes": 30972,
+   "sha256": "227d4791fe2e504b2ab46e0bb31d3b18e1cfa6910cabd51ca4a9bc2315b0c483"
+  },
+  {
+   "path": "ai/md/ch09-slides.md",
+   "bytes": 59253,
+   "sha256": "1adad1d323371d0688756042334e20a2c6e80f74eb248bce4417bb0acfdfc704"
+  },
+  {
+   "path": "ai/md/ch09.md",
+   "bytes": 150550,
+   "sha256": "02cf0b93dfe640f047ef9bab74fe2c2519a273ddd76b1f847258a7765ca3c4c6"
+  },
+  {
+   "path": "ai/md/ch10-podcast.md",
+   "bytes": 19211,
+   "sha256": "4f5a4a232516420bdc137427f48d322dd052a05b3a359ee67b070276535e868c"
+  },
+  {
+   "path": "ai/md/ch10-quiz.md",
+   "bytes": 37113,
+   "sha256": "9f7bc57a9dcd99995a9c1bc343663b0e2d3419e7b2c38445660fb5c83d1ef1b6"
+  },
+  {
+   "path": "ai/md/ch10-slides.md",
+   "bytes": 69359,
+   "sha256": "14362e2b8ff95215344e9336ef8fc231458fdd64fe2a1cc23f8ee8d62c9be972"
+  },
+  {
+   "path": "ai/md/ch10.md",
+   "bytes": 194412,
+   "sha256": "be7598aa5209d944effbdc2165929390ece34381f84abe164cb2493df1d42852"
+  },
+  {
+   "path": "ai/md/ch11-podcast.md",
+   "bytes": 19945,
+   "sha256": "29ec1a9286bab13be055ff3112c45bfafa6c8b47060e28cb20a9cb9251fe5462"
+  },
+  {
+   "path": "ai/md/ch11-quiz.md",
+   "bytes": 25923,
+   "sha256": "bd06a9d1558402ce8dff5a69f114969567d353e97301edfccbef7320c4fa1197"
+  },
+  {
+   "path": "ai/md/ch11-slides.md",
+   "bytes": 58578,
+   "sha256": "90e1c41082780564fab543d65b44abbae1bb0cb93139e42faaa563482db7afdf"
+  },
+  {
+   "path": "ai/md/ch11.md",
+   "bytes": 124115,
+   "sha256": "acf21705d339f0ad46886bfa224d628cb0bcdfb6e37d13cc43252f853885d1ff"
+  },
+  {
+   "path": "ai/md/ch12-podcast.md",
+   "bytes": 19410,
+   "sha256": "c6258f7bca907ff174962353537929a74519fa1115989b8cfd83b1ef79e59eaa"
+  },
+  {
+   "path": "ai/md/ch12-quiz.md",
+   "bytes": 36882,
+   "sha256": "b333447b2b760a65fcbcc2aabad85cf64b4ae1007a8f56e51e706ff96d73d27b"
+  },
+  {
+   "path": "ai/md/ch12-slides.md",
+   "bytes": 72234,
+   "sha256": "6539372a5184ac93258a74b35e25e89f235f4eb7c782bf960a87710956fed2bb"
+  },
+  {
+   "path": "ai/md/ch12.md",
+   "bytes": 183765,
+   "sha256": "5e274f40260b8063ec781aa43c78c28d45b839ae0b154f49797b89848e5fc4ce"
+  },
+  {
+   "path": "ai/md/ch13-podcast.md",
+   "bytes": 19522,
+   "sha256": "1b8cca973213d987d096be9672753545a4ccb0309f712bf6f69fa0e4c3aadd87"
+  },
+  {
+   "path": "ai/md/ch13-quiz.md",
+   "bytes": 40350,
+   "sha256": "b8995c391a2a4f35d36be42c14a247a73d55301972a0743baa857d4a15a62e51"
+  },
+  {
+   "path": "ai/md/ch13-slides.md",
+   "bytes": 71325,
+   "sha256": "7933bd196ea013dbee2eb9ea0f4249c32a508c40d251288cc8dcaa483d517ec1"
+  },
+  {
+   "path": "ai/md/ch13.md",
+   "bytes": 178825,
+   "sha256": "5fab8015db34d07017c0660ae66e829f57246daaf7112446b4bf0373a5d5d1b6"
+  },
+  {
+   "path": "ai/md/ch14-podcast.md",
+   "bytes": 19541,
+   "sha256": "5800d8a472161a7f4f30c0fc171e9e96038ea124dddf615f9f960afb0dd75aba"
+  },
+  {
+   "path": "ai/md/ch14-quiz.md",
+   "bytes": 30391,
+   "sha256": "76472aef2cd026763eace8b0f538ba8ef07f37fcf71ab6d09c6441bf715cce0a"
+  },
+  {
+   "path": "ai/md/ch14-slides.md",
+   "bytes": 66621,
+   "sha256": "1f707f475202cdce1c444be4568331b8776fe5f067ef28d8934d2958170e132f"
+  },
+  {
+   "path": "ai/md/ch14.md",
+   "bytes": 190493,
+   "sha256": "35ddb103dce3291c0aa6471799bacbd6cde5cea43eb95b9a53ec785c57584d65"
+  },
+  {
+   "path": "ai/md/ch15-podcast.md",
+   "bytes": 19855,
+   "sha256": "c041247405767d2ca7396574d7b4ca225fc4c6c305dcac7e3d62b179a28b7ba6"
+  },
+  {
+   "path": "ai/md/ch15-quiz.md",
+   "bytes": 30747,
+   "sha256": "b31896d35790b1ff250acae1783d9839afdadf8f83a497e6ad21e95db2102eb7"
+  },
+  {
+   "path": "ai/md/ch15-slides.md",
+   "bytes": 63642,
+   "sha256": "24a505807163a5a8e0c80b9a3e4a44ac559414af8d78490759ec61d32a89faa4"
+  },
+  {
+   "path": "ai/md/ch15.md",
+   "bytes": 137376,
+   "sha256": "6d00ac6da99ceec9426a028f879a68c47ed937b9cb530ed578c36feedef8f196"
+  },
+  {
+   "path": "ai/md/ch16-podcast.md",
+   "bytes": 19518,
+   "sha256": "2c2c9d10c8c67936b29e4d939c1147e0ddf2b4a3b0f73f1134eb527dafd6576d"
+  },
+  {
+   "path": "ai/md/ch16-quiz.md",
+   "bytes": 29418,
+   "sha256": "f50f8afb3cbb952da4eed04c78685b08f918f9aae69d6d21de15ca62a49ad804"
+  },
+  {
+   "path": "ai/md/ch16-slides.md",
+   "bytes": 59053,
+   "sha256": "e38aac51e77db4fa9ef38be4e1f7526481d4d121b63c1ec3bed97fe5f37b7709"
+  },
+  {
+   "path": "ai/md/ch16.md",
+   "bytes": 126692,
+   "sha256": "9ad9569fcf72d8578e45850180918b97e8dc1ab90fa57b0682546d0d3e3929d9"
+  },
+  {
+   "path": "ai/md/ch17-podcast.md",
+   "bytes": 19016,
+   "sha256": "f5b2af7e00a22eda4e5ae52dcca7365fb77484b068159379646c7acd338ec614"
+  },
+  {
+   "path": "ai/md/ch17-quiz.md",
+   "bytes": 35779,
+   "sha256": "73ed9e9540e785f4b389716a030fe8fd6992f5052f3b7f44364f51eb7f79ad36"
+  },
+  {
+   "path": "ai/md/ch17-slides.md",
+   "bytes": 55681,
+   "sha256": "aeaec5231835a730088fbd8bb79eebe6c27bef1a366a400113d35fbacc6157f9"
+  },
+  {
+   "path": "ai/md/ch17.md",
+   "bytes": 120462,
+   "sha256": "7fe1fcbcee3f27ba869214e5164b22ccf54b75f3aa2f070fe1fe7ab22cb0e4d3"
+  },
+  {
+   "path": "ai/md/ch18-podcast.md",
+   "bytes": 19607,
+   "sha256": "56f4a3887a71bfa45820f181216224f8dd73480e964bd4190244bbdce34d17c9"
+  },
+  {
+   "path": "ai/md/ch18-quiz.md",
+   "bytes": 31273,
+   "sha256": "b79bde2b7155a91778ec52064c35559d8b59e4b370fc4c90bd28dca4848fe851"
+  },
+  {
+   "path": "ai/md/ch18-slides.md",
+   "bytes": 63667,
+   "sha256": "1c7089e463041ee28e33a1b8cfdb02e0290bc049c85b147eeebacdf753490005"
+  },
+  {
+   "path": "ai/md/ch18.md",
+   "bytes": 162124,
+   "sha256": "4b957a0d25c3a43a807cb2780de1e654ba6bb51a4a6b375fe220ae40a9abfba2"
+  },
+  {
+   "path": "ai/md/ch19-podcast.md",
+   "bytes": 19811,
+   "sha256": "493e8fc466d1e6d11183be9cb3cdff5af0b8cd1647340d43c9315788b3b7b119"
+  },
+  {
+   "path": "ai/md/ch19-quiz.md",
+   "bytes": 34364,
+   "sha256": "3c94fe141d35a0b0adcaaf2b6d55aa960ecd1eda3c2aae1dfada781e22c58fed"
+  },
+  {
+   "path": "ai/md/ch19-slides.md",
+   "bytes": 64631,
+   "sha256": "88982af58e5bb6892ae60dc398e8ce4ae84443921730233a199d99d548092a92"
+  },
+  {
+   "path": "ai/md/ch19.md",
+   "bytes": 176021,
+   "sha256": "10a6d8fdf8225a1bf19ea63eb716c2ad2c89b062253639476837c96eba41c807"
+  },
+  {
+   "path": "ai/md/ch20-podcast.md",
+   "bytes": 19776,
+   "sha256": "4b402634d735b206504cac7fbe1bc39226a5747bc08d527aef1ede67c9e7277d"
+  },
+  {
+   "path": "ai/md/ch20-quiz.md",
+   "bytes": 43313,
+   "sha256": "abca0874edf31e0c843c4c3369eefccff91d35a95cd32aa14faee9bee1e00198"
+  },
+  {
+   "path": "ai/md/ch20-slides.md",
+   "bytes": 73251,
+   "sha256": "e358fc1e214c661fc3f8a4b92e0e22d4770f0203ddf19f5ffae2dc39808cbfc0"
+  },
+  {
+   "path": "ai/md/ch20.md",
+   "bytes": 216239,
+   "sha256": "a34e1902c877b9e9cd740e24a5364a095ac70a4f35c3b8c9a69f3eeab3ae024d"
+  },
+  {
+   "path": "ai/md/ch21-podcast.md",
+   "bytes": 19700,
+   "sha256": "2eaca6f8823a030411d427f104a4ea78cb09a58a09f339fc5d4608fafb7657a6"
+  },
+  {
+   "path": "ai/md/ch21-quiz.md",
+   "bytes": 36332,
+   "sha256": "c0828178b281d28168e120b08632765649c46b6b3069e77a73953155e851a2f9"
+  },
+  {
+   "path": "ai/md/ch21-slides.md",
+   "bytes": 36115,
+   "sha256": "12eb089225f07ee28aa46f6bb252833f33f74b0280899e6d936e16fb1123fa6c"
+  },
+  {
+   "path": "ai/md/ch21.md",
+   "bytes": 95596,
+   "sha256": "d3a15c6d1c95c017933398ca55020f4f9688758cf75d77aacb02896eb8b636b5"
+  },
+  {
+   "path": "ai/quiz/ch01.json",
+   "bytes": 58436,
+   "sha256": "cbc8173ec5edfe77ef89559837709f08fd23fa129ab7245f9322edb75f55d335"
+  },
+  {
+   "path": "ai/quiz/ch02.json",
+   "bytes": 39243,
+   "sha256": "3e7572a71eb5acef8e61a354545b56fd602cd783c9e5dcc0bc85d40a7c19938f"
+  },
+  {
+   "path": "ai/quiz/ch03.json",
+   "bytes": 48365,
+   "sha256": "0cd7b3256d8bacffcb645fc134bda09785b2dcdb1c0572918bf6078924b0e993"
+  },
+  {
+   "path": "ai/quiz/ch04.json",
+   "bytes": 52071,
+   "sha256": "7837ec7bf2bcb6cb117ba1ccb282b536911d153042a01a641a95ce4874d9870f"
+  },
+  {
+   "path": "ai/quiz/ch05.json",
+   "bytes": 41587,
+   "sha256": "6bcd44a0b568600745e958aae96895f7f1953011ae058f3cd4510c77f924bc55"
+  },
+  {
+   "path": "ai/quiz/ch06.json",
+   "bytes": 54396,
+   "sha256": "3eb8cb857e4c0a6955a54fb427dae3b1cdcf58a64003b513a0d1af589b709d41"
+  },
+  {
+   "path": "ai/quiz/ch07.json",
+   "bytes": 74714,
+   "sha256": "231295b9288a516cc409e47e4927e2454945f783734a299310c17475c2e48bc6"
+  },
+  {
+   "path": "ai/quiz/ch08.json",
+   "bytes": 47413,
+   "sha256": "15f2ea4418e905c6e8825ae6713f036e89b5c3a7f4a8e45d23023d83d743b99d"
+  },
+  {
+   "path": "ai/quiz/ch09.json",
+   "bytes": 49902,
+   "sha256": "9fc666a36672cdfd312758696a62cc3c198a546d28e9a9163974f6ff03da68a0"
+  },
+  {
+   "path": "ai/quiz/ch10.json",
+   "bytes": 61657,
+   "sha256": "3c921c67b1f179eb982a8e018d051df65c95434d817040cd5d7d231f3b64423c"
+  },
+  {
+   "path": "ai/quiz/ch11.json",
+   "bytes": 41534,
+   "sha256": "678d648183d5a34b12ae5983cdc72a96b014c0ee03742d5d6ec22ab41080d5a7"
+  },
+  {
+   "path": "ai/quiz/ch12.json",
+   "bytes": 60651,
+   "sha256": "1ed563f4dca5af01e7b2ee46059ad21c9eac49649475bdc03d9b327773288330"
+  },
+  {
+   "path": "ai/quiz/ch13.json",
+   "bytes": 67495,
+   "sha256": "bf72f51376e1351f71a529aa62385c7ec294581410c6d306c166f9fead8b1997"
+  },
+  {
+   "path": "ai/quiz/ch14.json",
+   "bytes": 50670,
+   "sha256": "e6af4e5fd1e24b513d0fabf5d1a7860b890881323fb7ff3d0c0ca9f490974dbb"
+  },
+  {
+   "path": "ai/quiz/ch15.json",
+   "bytes": 51725,
+   "sha256": "bcbf9b720d4c847708395c3472ab5256e308e8c8bddaf5140cd93b596872f7c3"
+  },
+  {
+   "path": "ai/quiz/ch16.json",
+   "bytes": 50201,
+   "sha256": "3575c117bebbd4b6ff9b5f25ee4eefdf3d5dcf056f8e23abeec5b350835084e3"
+  },
+  {
+   "path": "ai/quiz/ch17.json",
+   "bytes": 59147,
+   "sha256": "80007b5d996b74ec1c56f1480f13680c2597a0efbb21a6c2fe51d35a9d7be586"
+  },
+  {
+   "path": "ai/quiz/ch18.json",
+   "bytes": 50624,
+   "sha256": "7d52f1bd4ca67081c04388e70605e4330f24d3f7c1def349fa59c62fe0ccfd15"
+  },
+  {
+   "path": "ai/quiz/ch19.json",
+   "bytes": 55900,
+   "sha256": "1a4a633546b76e0a838a1a257bdea9799004b97ecbdf89ad423c8fa96ed66815"
+  },
+  {
+   "path": "ai/quiz/ch20.json",
+   "bytes": 70251,
+   "sha256": "af13836d94381f1e49c6e2f35294a9ac447339ea15b21a87e1738ce5e3fa2412"
+  },
+  {
+   "path": "ai/quiz/ch21.json",
+   "bytes": 61735,
+   "sha256": "47c40ed5481f0aa6011d69e8e6bd85f2d4fdc2e02c6005cf02d0392d4a7d8247"
+  },
+  {
+   "path": "llms.txt",
+   "bytes": 17804,
+   "sha256": "bfeba26e118bd17d6ef5d429d52d4e17935320aa12455729f91c6b975ac74ebe"
+  },
+  {
+   "path": "llms-full.txt",
+   "bytes": 3856509,
+   "sha256": "d6369a0a4ee7e6454d082189921cd1386a19ee8db35fdced97d01107db0b53a2"
+  }
+ ]
+}

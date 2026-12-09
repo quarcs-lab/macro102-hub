@@ -1,0 +1,961 @@
+{
+ "meta": {
+  "chapter": "02",
+  "chapter_title": "Measuring the Macroeconomy",
+  "book_title": "Data Science and Macroeconomic Models",
+  "minutes": 30,
+  "pass_pct": 80,
+  "n_items": 20
+ },
+ "practice": [
+  {
+   "id": "P01",
+   "type": "single",
+   "concept": "Value added and final sales (Model overview, Key result: GDP counted three ways)",
+   "stem": "In Islandia's chain, a farm sells grain worth 40 dollars to a mill, the mill sells flour worth 80 dollars to a bakery, and the bakery sells bread worth 120 dollars to islanders. What is the mill's value added, and what is GDP?",
+   "options": [
+    {
+     "text": "Mill 80; GDP 240",
+     "correct": false,
+     "feedback": "80 is the mill's revenue, not its value added, and 240 adds up all sales, so the grain and the flour are counted more than once."
+    },
+    {
+     "text": "Mill 40; GDP 240",
+     "correct": false,
+     "feedback": "The mill's value added is right, but adding up all sales counts the grain and the flour again inside the bread."
+    },
+    {
+     "text": "Mill 40; GDP 120",
+     "correct": true,
+     "feedback": "Correct. The mill adds \\( 80 - 40 = 40 \\). Value added is 40 + 40 + 40 = 120, the value of the bread."
+    },
+    {
+     "text": "Mill 80; GDP 120",
+     "correct": false,
+     "feedback": "GDP is right, but the mill's value added subtracts what it bought: \\( 80 - 40 = 40 \\)."
+    }
+   ],
+   "explanation": "Equation (1): \\( VA_j = R_j - M_j \\), and the sum of value added equals the value of final goods. A higher flour price moves value added from the bakery to the mill but leaves GDP unchanged."
+  },
+  {
+   "id": "P02",
+   "type": "multi",
+   "concept": "What counts in GDP (Model overview, Production, expenditure and income: Definitions)",
+   "stem": "Which of these add to Islandia's GDP this year? (Select all that apply.)",
+   "options": [
+    {
+     "text": "Harbor Boatworks builds a new boat and sells it to an islander.",
+     "correct": true,
+     "feedback": "Correct. A new final good produced on Islandia: \\( C \\) and GDP rise."
+    },
+    {
+     "text": "An islander sells her five-year-old boat to a neighbor, with no dealer involved.",
+     "correct": false,
+     "feedback": "Only new production counts. Reselling a used boat produces nothing new."
+    },
+    {
+     "text": "The Islandia Treasury pays a pension to a retired fisher.",
+     "correct": false,
+     "feedback": "A pension moves income from some islanders to others and buys nothing, so it is not part of \\( G \\)."
+    },
+    {
+     "text": "The Islandia Treasury hires a new teacher.",
+     "correct": true,
+     "feedback": "Correct. The teacher's services are government purchases, part of \\( G \\)."
+    },
+    {
+     "text": "A mill buys grain that it grinds into flour this year.",
+     "correct": false,
+     "feedback": "The grain is an intermediate good; it is already counted inside the value of the final goods."
+    }
+   ],
+   "explanation": "GDP counts the market value of new final goods and services. Used goods, transfers such as pensions, and intermediate goods are not added separately."
+  },
+  {
+   "id": "P03",
+   "type": "single",
+   "concept": "The national income identity (Model overview, Key result: equation 2; What the framework predicts)",
+   "stem": "An islander buys a new boat built on Mainland for \\( p \\) dollars. How does equation (2) record it?",
+   "options": [
+    {
+     "text": "\\( C \\) rises by \\( p \\) and \\( NX \\) falls by \\( p \\), so GDP does not change.",
+     "correct": true,
+     "feedback": "Correct. The boat is consumption, but also an import; the two entries cancel. The boat is part of Mainland's GDP."
+    },
+    {
+     "text": "\\( C \\) rises by \\( p \\), so GDP rises by \\( p \\).",
+     "correct": false,
+     "feedback": "The boat is also an import, which lowers \\( NX = X - IM \\) by \\( p \\)."
+    },
+    {
+     "text": "\\( NX \\) falls by \\( p \\), so GDP falls by \\( p \\).",
+     "correct": false,
+     "feedback": "The purchase also raises consumption by \\( p \\), so the two changes cancel."
+    },
+    {
+     "text": "Nothing is recorded, because the boat was made abroad.",
+     "correct": false,
+     "feedback": "Both \\( C \\) and \\( NX \\) change; they just cancel in GDP."
+    }
+   ],
+   "explanation": "Imports never add to GDP: an imported good enters \\( C \\), \\( I \\), or \\( G \\) with a plus sign and \\( NX \\) with a minus sign."
+  },
+  {
+   "id": "P04",
+   "type": "tf",
+   "concept": "What counts in GDP (Model overview, Production, expenditure and income: Definitions)",
+   "stem": "When a dealer resells a used boat, the full price of the boat counts in this year's GDP.",
+   "options": [
+    {
+     "text": "True",
+     "correct": false,
+     "feedback": "The boat was produced in an earlier year. Only the dealer's margin, which pays for the service of finding a buyer, is new production."
+    },
+    {
+     "text": "False",
+     "correct": true,
+     "feedback": "Correct. Only new production counts: the dealer's margin is included, the used boat itself is not."
+    }
+   ],
+   "explanation": "Selling a used good a second time produces nothing new; only the dealer's margin is part of GDP."
+  },
+  {
+   "id": "P05",
+   "type": "single",
+   "concept": "Shares of GDP (Model overview, Production, expenditure and income, Step 4; Fig. 2)",
+   "stem": "Suppose that over a decade the consumption share of GDP rises by 6 percentage points and the government share falls by 2 points, while the net-export share does not change. What happens to the investment share?",
+   "options": [
+    {
+     "text": "It falls by 4 points.",
+     "correct": true,
+     "feedback": "Correct. The changes in the four shares add up to zero: \\( 6 - 2 + 0 + \\Delta(I/Y) = 0 \\), so \\( \\Delta(I/Y) = -4 \\)."
+    },
+    {
+     "text": "It falls by 6 points.",
+     "correct": false,
+     "feedback": "This offsets only the rise in consumption; the government share also fell by 2 points."
+    },
+    {
+     "text": "It does not change.",
+     "correct": false,
+     "feedback": "The four shares always add up to 100 percent, so a net rise of 4 points elsewhere must be offset."
+    },
+    {
+     "text": "It falls by 8 points.",
+     "correct": false,
+     "feedback": "This adds the sizes of the two changes. The rise of 6 and the fall of 2 partly offset each other."
+    }
+   ],
+   "explanation": "Step 4: the shares sum to one in every year, so their changes sum to zero. If one share rises, others must fall to make room."
+  },
+  {
+   "id": "P06",
+   "type": "single",
+   "concept": "Production equals income (Model overview, Production, expenditure and income, Step 2)",
+   "stem": "Suppose a producer's value added is 500. It pays compensation of 300 and taxes on production less subsidies of 40, and its depreciation is 60. What is its net operating surplus?",
+   "options": [
+    {
+     "text": "160",
+     "correct": false,
+     "feedback": "This leaves depreciation in. Value added also covers depreciation, so subtract it too."
+    },
+    {
+     "text": "200",
+     "correct": false,
+     "feedback": "This subtracts only compensation. Taxes on production and depreciation are also paid out of value added."
+    },
+    {
+     "text": "140",
+     "correct": false,
+     "feedback": "This leaves taxes on production in. They are part of the split of value added, so subtract them too."
+    },
+    {
+     "text": "100",
+     "correct": true,
+     "feedback": "Correct. The net operating surplus is the leftover: \\( 500 - 300 - 40 - 60 = 100 \\)."
+    }
+   ],
+   "explanation": "Step 2: value added = compensation + taxes on production less subsidies + net operating surplus + depreciation. The surplus is the leftover, so the pieces always add up."
+  },
+  {
+   "id": "P07",
+   "type": "single",
+   "concept": "Labor's share of income (Model overview, Key result: equation 3)",
+   "stem": "Suppose gross domestic income is 200, taxes on production are 14, proprietors' income is 26, and compensation is 112. What is labor's share by equation (3)?",
+   "options": [
+    {
+     "text": "0.56",
+     "correct": false,
+     "feedback": "This is compensation divided by GDI. Equation (3) takes taxes on production and proprietors' income out of the denominator."
+    },
+    {
+     "text": "0.70",
+     "correct": true,
+     "feedback": "Correct. \\( 112/(200 - 14 - 26) = 112/160 = 0.70 \\)."
+    },
+    {
+     "text": "0.60",
+     "correct": false,
+     "feedback": "This takes out taxes but keeps proprietors' income in the denominator: \\( 112/186 \\)."
+    },
+    {
+     "text": "0.64",
+     "correct": false,
+     "feedback": "This takes out proprietors' income but keeps taxes on production in the denominator: \\( 112/174 \\)."
+    }
+   ],
+   "explanation": "Equation (3): labor's share is compensation divided by GDI minus taxes on production minus proprietors' income."
+  },
+  {
+   "id": "P08",
+   "type": "tf",
+   "concept": "Labor's share of income (Model overview, Key result: equation 3)",
+   "stem": "Equation (3) gives the same labor share as splitting proprietors' income between labor and capital in the same proportions as all other income.",
+   "options": [
+    {
+     "text": "True",
+     "correct": true,
+     "feedback": "Correct. Step 5 shows that if labor gets the fraction \\( \\theta \\) of proprietors' income, as of all other income, labor's share of income net of taxes is exactly \\( \\theta \\), equation (3)."
+    },
+    {
+     "text": "False",
+     "correct": false,
+     "feedback": "Step 5 derives equation (3) from exactly this assumption: leaving proprietors out of both the top and the bottom is the same as splitting their income like everybody else's."
+    }
+   ],
+   "explanation": "Leaving proprietors' income out of both the numerator and the denominator is equivalent to splitting it in the same proportions as the rest of income."
+  },
+  {
+   "id": "P09",
+   "type": "multi",
+   "concept": "Comparing data sources: same definitions? (Who buys GDP; Who earns GDP)",
+   "stem": "Two sources report different labor shares for the same country and year. Which of these could explain the difference? (Select all that apply.)",
+   "options": [
+    {
+     "text": "The two sources convert the country's currency into dollars at different exchange rates.",
+     "correct": false,
+     "feedback": "Both the numerator and the denominator are in the same currency, so any conversion cancels in the ratio."
+    },
+    {
+     "text": "One source splits proprietors' income between labor and capital, while the other counts all of it as capital income.",
+     "correct": true,
+     "feedback": "Correct. How the income of the self-employed is treated changes the labor share."
+    },
+    {
+     "text": "One source leaves taxes on production out of the denominator, while the other does not.",
+     "correct": true,
+     "feedback": "Correct. A larger denominator gives a smaller share."
+    },
+    {
+     "text": "The two sources use different base years for real GDP.",
+     "correct": false,
+     "feedback": "The labor share is a ratio of incomes in the same year's dollars; the base year of real GDP does not enter it."
+    }
+   ],
+   "explanation": "Before comparing numbers from two sources, check that they use the same definitions: here, what goes into the numerator and the denominator of the labor share."
+  },
+  {
+   "id": "P10",
+   "type": "single",
+   "concept": "Nominal GDP, real GDP, and the price level (Model overview, Key result: equation 4; What the framework predicts)",
+   "stem": "One year every price on Islandia doubles, and every quantity stays the same. Which is correct?",
+   "options": [
+    {
+     "text": "Nominal GDP and real GDP both double, and the price level is unchanged.",
+     "correct": false,
+     "feedback": "Real GDP holds prices fixed, so it moves only when quantities move. Here they do not."
+    },
+    {
+     "text": "Nominal GDP doubles, Laspeyres growth is positive, and Paasche growth is negative.",
+     "correct": false,
+     "feedback": "With the same quantities, both indexes compare a basket with itself and report zero real growth."
+    },
+    {
+     "text": "Nominal GDP is unchanged, because quantities did not change.",
+     "correct": false,
+     "feedback": "Nominal GDP values each year's goods at that year's prices, so it doubles with the prices."
+    },
+    {
+     "text": "Nominal GDP doubles, every index shows zero real growth, and the price level doubles.",
+     "correct": true,
+     "feedback": "Correct. Every price changes by the same factor, so the indexes agree; quantities did not change, so they all report zero real growth, and by equation (4) the whole change in nominal GDP is in the price level."
+    }
+   ],
+   "explanation": "Equation (4): nominal GDP = \\( P_t \\) × real GDP. When only prices move, real GDP stays put and the price level absorbs the change."
+  },
+  {
+   "id": "P11",
+   "type": "single",
+   "concept": "Laspeyres growth as a weighted average (Model overview, Key result: equation 5)",
+   "stem": "Suppose good A takes 60 percent of Islandia's spending and good B 40 percent in the first year. A's quantity grows 5 percent and B's 15 percent. What is real GDP growth by the Laspeyres index?",
+   "options": [
+    {
+     "text": "11 percent",
+     "correct": false,
+     "feedback": "This swaps the weights. Laspeyres weights each good by its share of spending in the first year: 0.6 for A."
+    },
+    {
+     "text": "20 percent",
+     "correct": false,
+     "feedback": "This adds the growth rates. Equation (5) averages them, with the first year's shares as weights."
+    },
+    {
+     "text": "9 percent",
+     "correct": true,
+     "feedback": "Correct. \\( g^L = 0.6 \\times 5 + 0.4 \\times 15 = 3 + 6 = 9 \\) percent."
+    },
+    {
+     "text": "3 percent",
+     "correct": false,
+     "feedback": "This is only A's part of the average, \\( 0.6 \\times 5 \\). Add B's part."
+    }
+   ],
+   "explanation": "Equation (5): \\( g^L = \\sum_i s_{i,t}\\,g_i \\), a weighted average of the goods' growth rates with the first year's spending shares as weights."
+  },
+  {
+   "id": "P12",
+   "type": "single",
+   "concept": "Laspeyres and Paasche compared (Model overview, Real GDP: When do the two agree?)",
+   "stem": "Islandia's computers grew 20 percent and its apples 10 percent. Without computing anything, why must every index of real growth lie between these two numbers?",
+   "options": [
+    {
+     "text": "Each index adds the two growth rates and divides by two.",
+     "correct": false,
+     "feedback": "Only an unweighted average does that. The indexes weight the goods by their spending shares."
+    },
+    {
+     "text": "Real growth always equals the growth rate of the good with the larger spending share.",
+     "correct": false,
+     "feedback": "Both goods count, each with its own weight."
+    },
+    {
+     "text": "Each index is a weighted average of the goods' growth rates, with positive weights that sum to one.",
+     "correct": true,
+     "feedback": "Correct. An average can never be above the largest item or below the smallest, and the chained rate averages the two again."
+    },
+    {
+     "text": "Prices are held fixed, so real growth equals the growth of nominal GDP.",
+     "correct": false,
+     "feedback": "Nominal GDP also moves with prices; holding prices fixed is what separates real from nominal growth."
+    }
+   ],
+   "explanation": "Equation (5): both indexes are weighted averages of the goods' growth rates, so they lie between the smallest and the largest rate."
+  },
+  {
+   "id": "P13",
+   "type": "single",
+   "concept": "Chain-weighted growth and chained levels (Model overview, Key result: equation 6; Step 5)",
+   "stem": "Suppose that from one year to the next the Laspeyres growth rate of real GDP is 12 percent and the Paasche rate is 8 percent. What is chain-weighted growth by equation (6)?",
+   "options": [
+    {
+     "text": "10 percent",
+     "correct": true,
+     "feedback": "Correct. \\( g^{\\text{chain}} = \\tfrac{1}{2}(12 + 8) = 10 \\) percent."
+    },
+    {
+     "text": "20 percent",
+     "correct": false,
+     "feedback": "This adds the two rates. Equation (6) averages them."
+    },
+    {
+     "text": "4 percent",
+     "correct": false,
+     "feedback": "This is the gap between the two rates, not their average."
+    },
+    {
+     "text": "2 percent",
+     "correct": false,
+     "feedback": "This is half the gap between the two rates. Equation (6) takes half their sum."
+    }
+   ],
+   "explanation": "Equation (6): \\( g^{\\text{chain}} = \\tfrac{1}{2}(g^L + g^P) \\). The Fisher index, the geometric mean of the growth factors, is practically the same when the rates are close."
+  },
+  {
+   "id": "P14",
+   "type": "tf",
+   "concept": "Chained real values (Model overview, Real GDP: What the framework predicts)",
+   "stem": "To compute investment's share of GDP, divide nominal investment by nominal GDP rather than chained real investment by chained real GDP.",
+   "options": [
+    {
+     "text": "True",
+     "correct": true,
+     "feedback": "Correct. Nominal values add up, equation (2), so nominal shares are the shares that sum to one."
+    },
+    {
+     "text": "False",
+     "correct": false,
+     "feedback": "Shares must add up to one, and nominal components add up to nominal GDP by equation (2). Revisit the last bullet of What the framework predicts in the real-GDP block."
+    }
+   ],
+   "explanation": "For shares, use nominal values, which add up by equation (2); for real growth rates, use chained real values."
+  },
+  {
+   "id": "P15",
+   "type": "single",
+   "concept": "Nominal growth, inflation, and real growth (Model overview, Key result: equation 7)",
+   "stem": "Islandia's nominal GDP grows 5 percent in a year and its real GDP 3 percent. What is inflation by the rule of thumb of equation (7), and what is it exactly?",
+   "options": [
+    {
+     "text": "About 8 percent by the rule of thumb; 8.15 percent exactly",
+     "correct": false,
+     "feedback": "Inflation is the gap between nominal and real growth, not their sum; and the exact form divides the growth factors."
+    },
+    {
+     "text": "About 2 percent by the rule of thumb; 1.94 percent exactly",
+     "correct": true,
+     "feedback": "Correct. \\( \\pi \\approx 5 - 3 = 2 \\); exactly, \\( \\pi = 1.05/1.03 - 1 \\approx 1.94 \\) percent."
+    },
+    {
+     "text": "About 2 percent by the rule of thumb; 8.15 percent exactly",
+     "correct": false,
+     "feedback": "The rule of thumb is right, but the exact form divides the growth factors, \\( 1.05/1.03 - 1 \\), rather than multiplying them."
+    },
+    {
+     "text": "About 8 percent by the rule of thumb; 1.94 percent exactly",
+     "correct": false,
+     "feedback": "The exact value is right, but the rule of thumb subtracts real growth from nominal growth: \\( 5 - 3 = 2 \\)."
+    }
+   ],
+   "explanation": "Equation (7): \\( g_{\\text{nominal}} \\approx \\pi + g_{\\text{real}} \\). Exactly, \\( 1 + g_{\\text{nominal}} = (1+\\pi)(1+g_{\\text{real}}) \\), so \\( \\pi = (1+g_{\\text{nominal}})/(1+g_{\\text{real}}) - 1 \\)."
+  },
+  {
+   "id": "P16",
+   "type": "single",
+   "concept": "Average annual rates (Model overview, Price indexes and inflation, Step 3)",
+   "stem": "Islandia's price level doubles over 10 years. What is the average annual inflation rate?",
+   "options": [
+    {
+     "text": "About 10.0 percent",
+     "correct": false,
+     "feedback": "Ten years at 10 percent would multiply prices by \\( 1.1^{10} \\approx 2.59 \\), not by 2: each year's increase builds on the higher prices of the year before."
+    },
+    {
+     "text": "About 20.0 percent",
+     "correct": false,
+     "feedback": "This divides the factor 2 by the 10 years. Step 3 takes the 10th root of the factor."
+    },
+    {
+     "text": "About 107.2 percent",
+     "correct": false,
+     "feedback": "\\( 2^{1/10} \\approx 1.072 \\) is the yearly growth factor; subtract 1 to get the rate."
+    },
+    {
+     "text": "About 7.2 percent",
+     "correct": true,
+     "feedback": "Correct. \\( \\bar g = 2^{1/10} - 1 \\approx 7.18 \\) percent a year."
+    }
+   ],
+   "explanation": "Step 3: \\( \\bar g = (P_T/P_0)^{1/T} - 1 \\), the constant rate that carries the first value to the last."
+  },
+  {
+   "id": "P17",
+   "type": "tf",
+   "concept": "Index levels and rates (Model overview, Price indexes and inflation, Steps 3 and 4)",
+   "stem": "Rebasing the GDP deflator so that it equals 100 in a different year changes the inflation rates computed from it.",
+   "options": [
+    {
+     "text": "True",
+     "correct": false,
+     "feedback": "Rebasing multiplies every value by the same constant, \\( 100/P_b \\), which cancels in every ratio \\( P_{t+1}/P_t \\)."
+    },
+    {
+     "text": "False",
+     "correct": true,
+     "feedback": "Correct. Rebasing shifts the level of the index, but the constant cancels in every growth rate."
+    }
+   ],
+   "explanation": "Step 4: \\( P'_t = 100 \\times P_t/P_b \\), so \\( P'_{t+1}/P'_t = P_{t+1}/P_t \\): growth rates and inflation are unchanged."
+  },
+  {
+   "id": "P18",
+   "type": "single",
+   "concept": "GDP at common prices (Model overview, Key result: equation 8)",
+   "stem": "Suppose that at the exchange rate Islandia's GDP is 40 percent of Mainland's, and that goods on Islandia cost 80 percent of what they cost on Mainland. How large is Islandia's GDP at Mainland's prices, as a share of Mainland's GDP?",
+   "options": [
+    {
+     "text": "32 percent",
+     "correct": false,
+     "feedback": "This multiplies by the relative price level. Equation (8) divides by it: cheaper goods mean more goods for the same money."
+    },
+    {
+     "text": "50 percent",
+     "correct": true,
+     "feedback": "Correct. By equation (8), \\( 40/0.8 = 50 \\) percent: because Islandia is cheaper, the gap shrinks."
+    },
+    {
+     "text": "40 percent",
+     "correct": false,
+     "feedback": "This keeps the comparison at the exchange rate, which values Islandia's goods at its lower prices."
+    },
+    {
+     "text": "60 percent",
+     "correct": false,
+     "feedback": "60 points is the gap at the exchange rate, not Islandia's GDP at common prices."
+    }
+   ],
+   "explanation": "Equation (8): GDP at common prices = GDP at the exchange rate divided by the relative price level."
+  },
+  {
+   "id": "P19",
+   "type": "single",
+   "concept": "The PPP conversion factor (Model overview, Comparing countries, Step 4)",
+   "stem": "Suppose a country's GDP is 80 trillion yuan, the exchange rate is 8 yuan per dollar, and its price level is half the U.S. level. What is its GDP at U.S. prices?",
+   "options": [
+    {
+     "text": "20 trillion dollars",
+     "correct": true,
+     "feedback": "Correct. The PPP factor is \\( 8 \\times 0.5 = 4 \\) yuan per dollar, so GDP at U.S. prices is \\( 80/4 = 20 \\) trillion dollars."
+    },
+    {
+     "text": "10 trillion dollars",
+     "correct": false,
+     "feedback": "This is GDP at the exchange rate, \\( 80/8 \\). It values the country's goods at its own, lower prices."
+    },
+    {
+     "text": "5 trillion dollars",
+     "correct": false,
+     "feedback": "This divides the exchange rate by the relative price level, \\( 8/0.5 = 16 \\), instead of multiplying them."
+    },
+    {
+     "text": "320 trillion dollars",
+     "correct": false,
+     "feedback": "This multiplies by the PPP factor; GDP in yuan is divided by it."
+    }
+   ],
+   "explanation": "Step 4: GDP at U.S. prices = \\( Y^{\\text{yuan}}/\\text{PPP} \\), with \\( \\text{PPP} = e \\times \\text{price level}_{\\text{China}}/\\text{price level}_{\\text{U.S.}} \\)."
+  },
+  {
+   "id": "P20",
+   "type": "multi",
+   "concept": "Exchange rates, prices, and common prices (Model overview, Comparing countries: What the framework predicts)",
+   "stem": "Islandia's currency loses value against Mainland's, while nothing else changes on either island. Which statements are correct? (Select all that apply.)",
+   "options": [
+    {
+     "text": "Islandia's GDP at the exchange rate falls, measured in Mainland's currency.",
+     "correct": true,
+     "feedback": "Correct. Converted at the weaker exchange rate, the same output is worth less in Mainland's currency."
+    },
+    {
+     "text": "Islandia's relative price level falls.",
+     "correct": true,
+     "feedback": "Correct. Its goods are cheaper in Mainland's currency by the same percentage."
+    },
+    {
+     "text": "Islandia's GDP at common prices falls by the same percentage.",
+     "correct": false,
+     "feedback": "The fall in dollar GDP is offset by the fall in the relative price level, so equation (8) is unchanged."
+    },
+    {
+     "text": "Islandia's GDP at common prices does not change.",
+     "correct": true,
+     "feedback": "Correct. The same goods are produced, and the two effects cancel in equation (8)."
+    }
+   ],
+   "explanation": "A swing in the exchange rate moves GDP at the exchange rate one for one, but not GDP at common prices, because the relative price level moves by the same amount."
+  }
+ ],
+ "exam": [
+  {
+   "id": "E01",
+   "type": "single",
+   "concept": "Value added and final sales (Model overview, Key result: GDP counted three ways)",
+   "stem": "Suppose a farm sells wool worth 30 dollars to a spinner, the spinner sells yarn worth 75 dollars to a weaver, and the weaver sells cloth worth 110 dollars to households. Nothing else is produced. What is GDP?",
+   "explanation": "Equation (1): the sum of value added equals final sales. Each sale between firms is revenue for one and a cost for the next, so it cancels: GDP is 110.",
+   "options": [
+    {
+     "text": "215 dollars"
+    },
+    {
+     "text": "110 dollars"
+    },
+    {
+     "text": "35 dollars"
+    },
+    {
+     "text": "185 dollars"
+    }
+   ]
+  },
+  {
+   "id": "E02",
+   "type": "multi",
+   "concept": "What counts in GDP (Model overview, Production, expenditure and income: Definitions)",
+   "stem": "Which of these raise Islandia's GDP this year? (Select all that apply.)",
+   "explanation": "Exports and new investment goods are final production. Work done at home is not market production, interest payments buy nothing, and the flour is an intermediate good counted inside the bread.",
+   "options": [
+    {
+     "text": "An islander cooks dinner for her family at home."
+    },
+    {
+     "text": "A Mainland buyer purchases a new boat that Harbor Boatworks built this year."
+    },
+    {
+     "text": "The Islandia Treasury pays interest on its debt."
+    },
+    {
+     "text": "A bakery buys flour that it bakes into bread sold this year."
+    },
+    {
+     "text": "Harbor Boatworks builds a workshop for its own use."
+    }
+   ]
+  },
+  {
+   "id": "E03",
+   "type": "single",
+   "concept": "The national income identity (Model overview, Key result: equation 2; What the framework predicts)",
+   "stem": "Harbor Boatworks builds new boats worth \\( p \\) dollars this year but cannot sell them. How does equation (2) record this?",
+   "explanation": "Every unit produced has a buyer somewhere in the accounts: unsold output is inventory investment, part of \\( I \\), so production and expenditure stay equal.",
+   "options": [
+    {
+     "text": "Nothing is recorded until the boats are sold."
+    },
+    {
+     "text": "\\( C \\) rises by \\( p \\), and GDP rises by \\( p \\)."
+    },
+    {
+     "text": "\\( I \\) rises by \\( p \\) and \\( NX \\) falls by \\( p \\), so GDP does not change."
+    },
+    {
+     "text": "\\( I \\) rises by \\( p \\), and GDP rises by \\( p \\)."
+    }
+   ]
+  },
+  {
+   "id": "E04",
+   "type": "tf",
+   "concept": "Gross domestic income (Model overview, Production, expenditure and income, Step 2)",
+   "stem": "Because statisticians measure income and spending from different records, published gross domestic income can differ slightly from GDP.",
+   "explanation": "In principle every dollar of value added is somebody's income, but income is measured from tax returns and payrolls and spending from other records; the small gap between GDI and GDP is the statistical discrepancy.",
+   "options": [
+    {
+     "text": "True"
+    },
+    {
+     "text": "False"
+    }
+   ]
+  },
+  {
+   "id": "E05",
+   "type": "single",
+   "concept": "Shares of GDP (Model overview, Production, expenditure and income, Step 4; Fig. 2)",
+   "stem": "Suppose that between two years the consumption share of GDP rises by 4 percentage points, the investment share rises by 2 points, and the government share falls by 1 point. What happens to the net-export share?",
+   "explanation": "Dividing equation (2) by \\( Y \\) gives four shares that add up to one, so their changes add up to zero: \\( -(4 + 2 - 1) = -5 \\).",
+   "options": [
+    {
+     "text": "It falls by 3 points."
+    },
+    {
+     "text": "It falls by 7 points."
+    },
+    {
+     "text": "It does not change."
+    },
+    {
+     "text": "It falls by 5 points."
+    }
+   ]
+  },
+  {
+   "id": "E06",
+   "type": "single",
+   "concept": "Production equals income (Model overview, Production, expenditure and income, Step 2)",
+   "stem": "Suppose that in a year an island's compensation of employees is 450, taxes on production less subsidies are 50, the net operating surplus is 180, and depreciation is 120. What is its GDP, adding up the income split of value added?",
+   "explanation": "Step 2: GDP = compensation + taxes on production less subsidies + net operating surplus + depreciation = 800. GDP is gross, so depreciation stays in.",
+   "options": [
+    {
+     "text": "800"
+    },
+    {
+     "text": "680"
+    },
+    {
+     "text": "750"
+    },
+    {
+     "text": "630"
+    }
+   ]
+  },
+  {
+   "id": "E07",
+   "type": "single",
+   "concept": "Labor's share of income (Model overview, Key result: equation 3)",
+   "stem": "Suppose gross domestic income is 500, taxes on production are 30, proprietors' income is 70, and compensation is 240. What is labor's share by equation (3)?",
+   "explanation": "Equation (3) leaves taxes on production and proprietors' income out of the denominator: \\( 240/400 = 0.60 \\).",
+   "options": [
+    {
+     "text": "0.48"
+    },
+    {
+     "text": "0.51"
+    },
+    {
+     "text": "0.60"
+    },
+    {
+     "text": "0.56"
+    }
+   ]
+  },
+  {
+   "id": "E08",
+   "type": "tf",
+   "concept": "Labor's share of income (Model overview, Key result: equation 3)",
+   "stem": "Labor's share by equation (3) is smaller than the simple ratio of compensation to GDI.",
+   "explanation": "Equation (3) shrinks the denominator by taxes on production and proprietors' income, so its share is above the simple ratio compensation/GDI.",
+   "options": [
+    {
+     "text": "True"
+    },
+    {
+     "text": "False"
+    }
+   ]
+  },
+  {
+   "id": "E09",
+   "type": "multi",
+   "concept": "Comparing data sources: same definitions? (Who buys GDP; Who earns GDP)",
+   "stem": "Source A counts what the government spends on roads, buildings, and equipment as investment; source B counts it as government purchases. For the same country and year, which of these does source A show, compared with source B? (Select all that apply.)",
+   "explanation": "The same spending can sit in different boxes. Moving it changes the shares, not GDP, which is why two sources must use the same definitions before you compare them.",
+   "options": [
+    {
+     "text": "A higher investment share of GDP"
+    },
+    {
+     "text": "A higher consumption share of GDP"
+    },
+    {
+     "text": "A lower government-purchases share of GDP"
+    },
+    {
+     "text": "The same GDP"
+    },
+    {
+     "text": "A lower net-export share of GDP"
+    }
+   ]
+  },
+  {
+   "id": "E10",
+   "type": "single",
+   "concept": "Nominal GDP, real GDP, and the price level (Model overview, Key result: equation 4; What the framework predicts)",
+   "stem": "Suppose that in one year apples become 20 percent more expensive and computers 10 percent cheaper, while every quantity stays the same. Which is correct?",
+   "explanation": "Real GDP ignores pure price changes, including changes in relative prices. With quantities fixed, real growth is zero and the price level moves one for one with nominal GDP.",
+   "options": [
+    {
+     "text": "Real GDP rises, because computers became cheaper."
+    },
+    {
+     "text": "Real GDP falls, because apples became more expensive."
+    },
+    {
+     "text": "Real GDP does not change, and the GDP deflator moves with nominal GDP."
+    },
+    {
+     "text": "The price level must stay the same, because some prices rose and others fell."
+    }
+   ]
+  },
+  {
+   "id": "E11",
+   "type": "single",
+   "concept": "Laspeyres growth as a weighted average (Model overview, Key result: equation 5)",
+   "stem": "Suppose good A takes a quarter of spending and good B three quarters in the first year. A's quantity grows 12 percent and B's 4 percent. What is real GDP growth by the Laspeyres index?",
+   "explanation": "Equation (5): \\( g^L = \\sum_i s_{i,t}\\,g_i = 0.25 \\times 12 + 0.75 \\times 4 = 6 \\) percent.",
+   "options": [
+    {
+     "text": "6 percent"
+    },
+    {
+     "text": "8 percent"
+    },
+    {
+     "text": "16 percent"
+    },
+    {
+     "text": "10 percent"
+    }
+   ]
+  },
+  {
+   "id": "E12",
+   "type": "single",
+   "concept": "Laspeyres and Paasche compared (Model overview, Real GDP: When do the two agree?)",
+   "stem": "Suppose an economy makes only two goods, and the good whose relative price falls is also the good whose quantity grows faster. How do the Laspeyres and Paasche growth rates of real GDP compare?",
+   "explanation": "The two indexes differ only when relative prices change. When the good that gets cheaper grows faster, the starting-price weights favor it, so \\( g^L > g^P \\).",
+   "options": [
+    {
+     "text": "Paasche growth is higher than Laspeyres growth."
+    },
+    {
+     "text": "Laspeyres growth is higher than Paasche growth."
+    },
+    {
+     "text": "They are equal, because both are averages of the same growth rates."
+    },
+    {
+     "text": "The comparison depends only on how fast nominal GDP grows."
+    }
+   ]
+  },
+  {
+   "id": "E13",
+   "type": "single",
+   "concept": "Chain-weighted growth and chained levels (Model overview, Key result: equation 6; Step 5)",
+   "stem": "Suppose chained real GDP equals 500 in the benchmark year. From the benchmark year to the next, the Laspeyres growth rate is 7 percent and the Paasche rate 3 percent. What is chained real GDP in the next year, using equation (6)?",
+   "explanation": "Step 5: \\( X_{t+1} = X_t(1 + g^{\\text{chain}}) \\) with \\( g^{\\text{chain}} = \\tfrac{1}{2}(g^L + g^P) = 5 \\) percent, so \\( 500 \\times 1.05 = 525 \\).",
+   "options": [
+    {
+     "text": "550"
+    },
+    {
+     "text": "525"
+    },
+    {
+     "text": "520"
+    },
+    {
+     "text": "535"
+    }
+   ]
+  },
+  {
+   "id": "E14",
+   "type": "tf",
+   "concept": "Chained real values (Model overview, Real GDP: What the framework predicts)",
+   "stem": "Chained real consumption, investment, government purchases, and net exports always add up exactly to chained real GDP.",
+   "explanation": "Chaining uses different weights for each aggregate, so the chained parts generally do not add up to the chained whole. That is why shares are computed from nominal values.",
+   "options": [
+    {
+     "text": "True"
+    },
+    {
+     "text": "False"
+    }
+   ]
+  },
+  {
+   "id": "E15",
+   "type": "single",
+   "concept": "Nominal growth, inflation, and real growth (Model overview, Key result: equation 7)",
+   "stem": "Suppose nominal GDP grows 12 percent in a year and real GDP 4 percent. Using the exact relation, not the rule of thumb, what is inflation?",
+   "explanation": "Exactly, \\( 1.12 = (1+\\pi) \\times 1.04 \\), so \\( \\pi = 1.12/1.04 - 1 \\approx 7.7 \\) percent; the rule of thumb gives 8.",
+   "options": [
+    {
+     "text": "16.5 percent"
+    },
+    {
+     "text": "3.0 percent"
+    },
+    {
+     "text": "8.0 percent"
+    },
+    {
+     "text": "7.7 percent"
+    }
+   ]
+  },
+  {
+   "id": "E16",
+   "type": "single",
+   "concept": "Average annual rates (Model overview, Price indexes and inflation, Step 3)",
+   "stem": "Suppose the price level rises by 50 percent over 8 years. What is the average annual inflation rate?",
+   "explanation": "Step 3: \\( \\bar g = (P_T/P_0)^{1/T} - 1 = 1.5^{1/8} - 1 \\approx 5.2 \\) percent a year.",
+   "options": [
+    {
+     "text": "About 6.25 percent"
+    },
+    {
+     "text": "About 50 percent"
+    },
+    {
+     "text": "About 5.2 percent"
+    },
+    {
+     "text": "About 105.2 percent"
+    }
+   ]
+  },
+  {
+   "id": "E17",
+   "type": "tf",
+   "concept": "Index levels and rates (Model overview, Price indexes and inflation, Steps 3 and 4)",
+   "stem": "Suppose the price level rises 2 percent in one quarter. Expressed as an annual rate, this is more than 8 percent.",
+   "explanation": "Step 3: an annual rate compounds the quarterly change four times, \\( (P_t/P_{t-1})^4 - 1 \\), which is a little more than four times the quarterly rate.",
+   "options": [
+    {
+     "text": "True"
+    },
+    {
+     "text": "False"
+    }
+   ]
+  },
+  {
+   "id": "E18",
+   "type": "single",
+   "concept": "GDP at common prices (Model overview, Key result: equation 8)",
+   "stem": "Suppose that at the exchange rate Islandia's GDP is 26 percent of Mainland's, while at Mainland's prices it is 40 percent of Mainland's GDP. What is Islandia's price level relative to Mainland's?",
+   "explanation": "Equation (8) says GDP at common prices is dollar GDP divided by the relative price level, so the relative price level is \\( 26/40 = 0.65 \\): Islandia's goods cost about two thirds of Mainland's.",
+   "options": [
+    {
+     "text": "0.65"
+    },
+    {
+     "text": "1.54"
+    },
+    {
+     "text": "0.14"
+    },
+    {
+     "text": "0.40"
+    }
+   ]
+  },
+  {
+   "id": "E19",
+   "type": "single",
+   "concept": "The PPP conversion factor (Model overview, Comparing countries, Step 4)",
+   "stem": "Suppose the exchange rate is 9 yuan per dollar and China's price level is 0.7 of the U.S. level. What is the PPP conversion factor, in yuan per dollar?",
+   "explanation": "The PPP factor is the number of yuan that buy in China what one dollar buys in the United States: \\( 9 \\times 0.7 = 6.3 \\).",
+   "options": [
+    {
+     "text": "12.9"
+    },
+    {
+     "text": "0.078"
+    },
+    {
+     "text": "9.7"
+    },
+    {
+     "text": "6.3"
+    }
+   ]
+  },
+  {
+   "id": "E20",
+   "type": "multi",
+   "concept": "Exchange rates, prices, and common prices (Model overview, Comparing countries: What the framework predicts)",
+   "stem": "Suppose every price on Islandia, in Islandia's own currency, rises 1 percent, while quantities and the exchange rate with Mainland stay the same. Which statements are correct? (Select all that apply.)",
+   "explanation": "Higher prices with the same quantities raise GDP at the exchange rate and the relative price level by the same 1 percent; GDP at common prices, equation (8), is unchanged.",
+   "options": [
+    {
+     "text": "Islandia's relative price level rises by 1 percent."
+    },
+    {
+     "text": "Islandia's GDP at common prices rises by 1 percent."
+    },
+    {
+     "text": "Islandia's GDP at the exchange rate rises by 1 percent."
+    },
+    {
+     "text": "The PPP conversion factor, in Islandia's currency per unit of Mainland's, falls."
+    }
+   ]
+  }
+ ]
+}

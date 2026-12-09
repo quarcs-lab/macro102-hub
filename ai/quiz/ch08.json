@@ -1,0 +1,1205 @@
+{
+ "meta": {
+  "chapter": "08",
+  "chapter_title": "Inflation",
+  "book_title": "Data Science and Macroeconomic Models",
+  "minutes": 40,
+  "pass_pct": 80,
+  "n_items": 25
+ },
+ "practice": [
+  {
+   "id": "P01",
+   "type": "single",
+   "concept": "The inflation rate (Key result: the inflation rate)",
+   "stem": "Islandia's price index falls from 200 one year to 190 the next. What is the inflation rate?",
+   "options": [
+    {
+     "text": "5.0 percent",
+     "correct": false,
+     "feedback": "The index fell, so the rate is negative: prices went down."
+    },
+    {
+     "text": "−10.0 percent",
+     "correct": false,
+     "feedback": "−10 is the change in index points. Inflation divides the change by the old level, 200."
+    },
+    {
+     "text": "−5.0 percent",
+     "correct": true,
+     "feedback": "Correct. \\( (190-200)/200 \\) is a fall of 5 percent in the price level: deflation."
+    },
+    {
+     "text": "−5.3 percent",
+     "correct": false,
+     "feedback": "−5.3 divides by the new level, 190. Equation (1) divides by the old level."
+    }
+   ],
+   "explanation": "Equation (1): \\( \\pi_t = (P_{t+1}-P_t)/P_t = (190-200)/200 \\), a fall of 5 percent. A negative inflation rate is deflation."
+  },
+  {
+   "id": "P02",
+   "type": "single",
+   "concept": "Average inflation over many years (Model overview, Measuring inflation: Working with the definitions)",
+   "stem": "Suppose a price index rises from 100 to 200 over 20 years. What constant yearly inflation rate, exactly, connects the two levels?",
+   "options": [
+    {
+     "text": "5.00 percent",
+     "correct": false,
+     "feedback": "5 percent divides the total rise, 100 percent, by 20 years. Prices compound, so the yearly rate is lower."
+    },
+    {
+     "text": "3.47 percent",
+     "correct": false,
+     "feedback": "3.47 percent is the log shortcut, \\( \\ln 2/20 \\). The exact rate is \\( 2^{1/20} - 1 \\)."
+    },
+    {
+     "text": "3.53 percent",
+     "correct": true,
+     "feedback": "Correct. \\( \\bar\\pi = (200/100)^{1/20} - 1 = 2^{1/20} - 1 \\approx 3.53 \\) percent."
+    },
+    {
+     "text": "100 percent",
+     "correct": false,
+     "feedback": "100 percent is the total rise over 20 years, not the yearly rate."
+    }
+   ],
+   "explanation": "Solve \\( P_T = P_0(1+\\bar\\pi)^T \\): \\( \\bar\\pi = (P_T/P_0)^{1/T} - 1 = 2^{0.05} - 1 \\approx 3.53 \\) percent."
+  },
+  {
+   "id": "P03",
+   "type": "single",
+   "concept": "Doubling times and the rule of 70 (Model overview, Measuring inflation: Working with the definitions)",
+   "stem": "Islandia's prices rise by 3.5 percent a year. About how long does it take for them to double?",
+   "options": [
+    {
+     "text": "About 20 years",
+     "correct": true,
+     "feedback": "Correct. By the rule of 70, \\( 70/3.5 = 20 \\) years; exactly, \\( \\ln 2/\\ln 1.035 \\approx 20.1 \\) years."
+    },
+    {
+     "text": "About 35 years",
+     "correct": false,
+     "feedback": "35 years is the doubling time at 2 percent. Divide 70 by the inflation rate in percent."
+    },
+    {
+     "text": "About 2 years",
+     "correct": false,
+     "feedback": "2 years comes from dividing 70 by 35. Divide 70 by the inflation rate, 3.5."
+    },
+    {
+     "text": "About 24.5 years",
+     "correct": false,
+     "feedback": "24.5 multiplies 3.5 by 7. The rule of 70 divides 70 by the inflation rate."
+    }
+   ],
+   "explanation": "Rule of 70: \\( T \\approx 70/\\pi \\) with \\( \\pi \\) in percent, because \\( T\\ln(1+\\pi) = \\ln 2 \\approx 0.70 \\) and \\( \\ln(1+\\pi) \\approx \\pi \\)."
+  },
+  {
+   "id": "P04",
+   "type": "single",
+   "concept": "Converting dollars between years (Key result: converting dollars between years)",
+   "stem": "A fishing boat cost 400 dollars when Islandia's price index stood at 80. The index is now 120. What is the boat's price in today's dollars?",
+   "options": [
+    {
+     "text": "267 dollars",
+     "correct": false,
+     "feedback": "267 turns the ratio upside down: \\( 400\\times 80/120 \\). Today's dollars use \\( P_{\\text{today}}/P_{\\text{then}} \\)."
+    },
+    {
+     "text": "440 dollars",
+     "correct": false,
+     "feedback": "440 adds the 40 index points to the price. Index points are not dollars; use the ratio of the two index values."
+    },
+    {
+     "text": "200 dollars",
+     "correct": false,
+     "feedback": "200 is only the rise in price. The question asks for the whole price in today's dollars."
+    },
+    {
+     "text": "600 dollars",
+     "correct": true,
+     "feedback": "Correct. By equation (2), \\( 400\\times 120/80 = 600 \\) dollars."
+    }
+   ],
+   "explanation": "Equation (2): \\( X_b = X_a\\times P_b/P_a = 400\\times 1.5 = 600 \\). Only the ratio of the index values matters."
+  },
+  {
+   "id": "P05",
+   "type": "tf",
+   "concept": "From inflation back to the price level (Model overview, Measuring inflation: Working with the definitions)",
+   "stem": "If a price index falls by 20 percent one year and rises by 20 percent the next, it ends 4 percent below where it started.",
+   "options": [
+    {
+     "text": "True",
+     "correct": true,
+     "feedback": "Correct. \\( 0.8\\times 1.2 = 0.96 \\): the rise applies to a lower level, so it does not undo the fall."
+    },
+    {
+     "text": "False",
+     "correct": false,
+     "feedback": "Rates chain by multiplication: \\( P_2 = P_0\\times 0.8\\times 1.2 = 0.96\\,P_0 \\)."
+    }
+   ],
+   "explanation": "Repeating \\( P_{t+1} = (1+\\pi_t)P_t \\) chains the rates: \\( P_2 = P_0(1+\\pi_0)(1+\\pi_1) \\), so a fall and an equal-percentage rise leave the index lower."
+  },
+  {
+   "id": "P06",
+   "type": "single",
+   "concept": "The quantity equation (Key result: the quantity equation)",
+   "stem": "On Islandia, money is \\( M = 100 \\), the price level is \\( P = 1 \\), and real GDP is \\( Y = 200 \\). What is the velocity of money?",
+   "options": [
+    {
+     "text": "0.5",
+     "correct": false,
+     "feedback": "0.5 is \\( M/(PY) \\), money per dollar of spending. Velocity is the other way round, \\( PY/M \\)."
+    },
+    {
+     "text": "2",
+     "correct": true,
+     "feedback": "Correct. \\( V = PY/M = 200/100 = 2 \\): each dollar changes hands twice a year."
+    },
+    {
+     "text": "200",
+     "correct": false,
+     "feedback": "200 is nominal GDP. Velocity divides it by the money stock."
+    },
+    {
+     "text": "300",
+     "correct": false,
+     "feedback": "300 adds money to nominal GDP. Velocity is nominal GDP divided by money."
+    }
+   ],
+   "explanation": "Equation (3), \\( MV = PY \\), solved for velocity: \\( V = PY/M = 2 \\)."
+  },
+  {
+   "id": "P07",
+   "type": "multi",
+   "concept": "The quantity theory of money (Model overview, The quantity theory: Assumptions)",
+   "stem": "In the quantity theory of money, which of the following are taken as given from outside the model? (Select all that apply.)",
+   "options": [
+    {
+     "text": "The price level",
+     "correct": false,
+     "feedback": "The price level is the variable the theory solves for."
+    },
+    {
+     "text": "The money supply",
+     "correct": true,
+     "feedback": "Correct. The central bank chooses it, and the model takes that choice as given."
+    },
+    {
+     "text": "Velocity",
+     "correct": true,
+     "feedback": "Correct. Velocity is assumed constant, a parameter."
+    },
+    {
+     "text": "Real GDP",
+     "correct": true,
+     "feedback": "Correct. By the classical dichotomy, real GDP comes from the growth models."
+    }
+   ],
+   "explanation": "Three of the four equations set a variable equal to something given: \\( M_t = \\bar M_t \\), \\( V_t = \\bar V \\), \\( Y_t = \\bar Y_t \\). The quantity equation then pins down \\( P_t \\)."
+  },
+  {
+   "id": "P08",
+   "type": "single",
+   "concept": "The price level (Key result: the price level)",
+   "stem": "Suppose \\( \\bar M = 60 \\), \\( \\bar V = 5 \\), and \\( \\bar Y = 100 \\). What is the price level \\( P^* \\)?",
+   "options": [
+    {
+     "text": "3",
+     "correct": true,
+     "feedback": "Correct. \\( P^* = \\bar M\\bar V/\\bar Y = 60\\times 5/100 = 3 \\)."
+    },
+    {
+     "text": "0.33",
+     "correct": false,
+     "feedback": "0.33 inverts equation (4): it is \\( \\bar Y/(\\bar M\\bar V) \\)."
+    },
+    {
+     "text": "300",
+     "correct": false,
+     "feedback": "300 is total spending, \\( \\bar M\\bar V \\). Divide it by the goods there are to buy."
+    },
+    {
+     "text": "8.33",
+     "correct": false,
+     "feedback": "8.33 puts real GDP in the numerator, \\( \\bar V\\bar Y/\\bar M \\). Equation (4) divides by \\( \\bar Y \\)."
+    }
+   ],
+   "explanation": "Equation (4): the spending power of all the money, \\( \\bar M\\bar V = 300 \\), divided by the goods there are to buy, 100."
+  },
+  {
+   "id": "P09",
+   "type": "single",
+   "concept": "The quantity theory of inflation (Key result: the quantity theory of inflation)",
+   "stem": "By equation (6), what happens to inflation when the Bank of Islandia raises money growth from 5 to 8 percent a year, while real GDP still grows 3 percent a year?",
+   "options": [
+    {
+     "text": "It rises from 2 to 8 percent.",
+     "correct": false,
+     "feedback": "8 percent is money growth itself. By equation (6), inflation is money growth minus real growth."
+    },
+    {
+     "text": "It rises from 2 to 11 percent.",
+     "correct": false,
+     "feedback": "11 adds real growth instead of subtracting it. By equation (6), \\( \\pi^* = \\bar g_M - \\bar g_Y \\)."
+    },
+    {
+     "text": "It stays at 2 percent, because real GDP growth has not changed.",
+     "correct": false,
+     "feedback": "Money growth is the other term in equation (6): one more point of it adds one point of inflation."
+    },
+    {
+     "text": "It rises from 2 to 5 percent.",
+     "correct": true,
+     "feedback": "Correct. \\( \\pi^* = 8 - 3 = 5 \\) percent; exactly, \\( 1.08/1.03 - 1 \\approx 4.85 \\) percent."
+    }
+   ],
+   "explanation": "Equation (6): \\( \\pi^* = \\bar g_M - \\bar g_Y \\). Here \\( 8 - 3 = 5 \\); the exact rate is \\( (1+\\bar g_M)/(1+\\bar g_Y) - 1 \\)."
+  },
+  {
+   "id": "P10",
+   "type": "multi",
+   "concept": "The neutrality of money (Model overview, The quantity theory: What the model predicts)",
+   "stem": "The Bank of Islandia swaps every old note for ten new ones, once. Which statements are correct in the long run? (Select all that apply.)",
+   "options": [
+    {
+     "text": "The price level jumps tenfold, once.",
+     "correct": true,
+     "feedback": "Correct. By equation (4), \\( P^* \\) moves with \\( \\bar M \\)."
+    },
+    {
+     "text": "Inflation in later years is ten times as high as before.",
+     "correct": false,
+     "feedback": "Inflation depends on money growth, which the one-time swap leaves unchanged."
+    },
+    {
+     "text": "Inflation in later years is unchanged.",
+     "correct": true,
+     "feedback": "Correct. Money growth after the swap is the same, so by equation (6) inflation is too."
+    },
+    {
+     "text": "The real wage \\( W/P \\) stays the same.",
+     "correct": true,
+     "feedback": "Correct. Wages and prices are both multiplied by ten, so their ratio is unchanged: money is neutral."
+    },
+    {
+     "text": "Real GDP rises, because everyone holds more money.",
+     "correct": false,
+     "feedback": "Real GDP is set by real forces; ten times the notes buy the same goods at ten times the prices."
+    }
+   ],
+   "explanation": "A one-time change in the level of money gives a one-time jump in the price level and leaves every ratio between prices and wages, and real GDP, unchanged: money is neutral in the long run."
+  },
+  {
+   "id": "P11",
+   "type": "tf",
+   "concept": "The neutrality of money (Model overview, The quantity theory: What the model predicts)",
+   "stem": "In the long run of the quantity theory, a one-time doubling of the money supply doubles all prices and wages and leaves real GDP unchanged.",
+   "options": [
+    {
+     "text": "True",
+     "correct": true,
+     "feedback": "Correct. With velocity and real GDP unchanged, equation (4) doubles the price level, and every relative price and the real wage stay the same."
+    },
+    {
+     "text": "False",
+     "correct": false,
+     "feedback": "Equation (4) with the money supply multiplied by 2: the price level doubles, and every ratio between prices and wages is unchanged."
+    }
+   ],
+   "explanation": "Money is neutral in the long run: scaling all money scales all prices and wages, and leaves real GDP at its value from the growth models."
+  },
+  {
+   "id": "P12",
+   "type": "single",
+   "concept": "The Fisher equation in the long run (Model overview, The Fisher equation: Step 4)",
+   "stem": "The Bank of Islandia raises money growth by one point for good. In the long run, what happens to the nominal and the real interest rate?",
+   "options": [
+    {
+     "text": "The nominal rate rises by 1 point, and the real rate falls by 1 point.",
+     "correct": false,
+     "feedback": "The real rate is set by the marginal product of capital in the long run, so it does not move."
+    },
+    {
+     "text": "The nominal rate rises by 1 point, and the real rate is unchanged.",
+     "correct": true,
+     "feedback": "Correct. Inflation rises by one point, and by equation (7) the nominal rate follows: \\( i^* = R + \\bar g_M - \\bar g_Y \\)."
+    },
+    {
+     "text": "Both are unchanged, because money is neutral.",
+     "correct": false,
+     "feedback": "Money is neutral for real variables, like the real rate; the nominal rate is a nominal variable and rises with inflation."
+    },
+    {
+     "text": "The real rate rises by 1 point, and the nominal rate is unchanged.",
+     "correct": false,
+     "feedback": "Money growth changes inflation, not the marginal product of capital."
+    }
+   ],
+   "explanation": "Combining (6) and (7): \\( i^* = R + \\bar g_M - \\bar g_Y \\). With \\( R \\) and \\( \\bar g_Y \\) set by real forces, one more point of money growth adds one point to the nominal rate."
+  },
+  {
+   "id": "P13",
+   "type": "single",
+   "concept": "The Fisher equation (Key result: the Fisher equation)",
+   "stem": "By equation (8), what real return does a saver earn when an Islandian bank pays 6 percent on deposits and inflation is 4 percent?",
+   "options": [
+    {
+     "text": "10 percent",
+     "correct": false,
+     "feedback": "10 adds inflation to the nominal rate. The real rate subtracts it: equation (8)."
+    },
+    {
+     "text": "1.5 percent",
+     "correct": false,
+     "feedback": "1.5 divides the two rates. The real rate is their difference (or, exactly, the ratio of one plus each)."
+    },
+    {
+     "text": "−2 percent",
+     "correct": false,
+     "feedback": "The sign is reversed: the nominal rate is above inflation, so the real rate is positive."
+    },
+    {
+     "text": "2 percent",
+     "correct": true,
+     "feedback": "Correct. \\( R = 6 - 4 = 2 \\) percent; exactly, \\( 1.06/1.04 - 1 \\approx 1.92 \\) percent."
+    }
+   ],
+   "explanation": "Equation (8): \\( R = i - \\pi \\). The exact formula, \\( (1+i)/(1+\\pi) - 1 \\), is very close when both rates are low."
+  },
+  {
+   "id": "P14",
+   "type": "multi",
+   "concept": "Nominal and real rates (Model overview, The Fisher equation: What the model predicts)",
+   "stem": "Which statements about nominal and real interest rates are correct? (Select all that apply.)",
+   "options": [
+    {
+     "text": "If the nominal rate is fixed in advance and inflation rises by 1 point, the real rate rises by 1 point.",
+     "correct": false,
+     "feedback": "With \\( i \\) fixed, \\( R = i - \\pi \\) falls when \\( \\pi \\) rises."
+    },
+    {
+     "text": "If the real rate rises by 1 point while inflation is given, the nominal rate rises by 1 point.",
+     "correct": true,
+     "feedback": "Correct. By equation (7), \\( i = R + \\pi \\)."
+    },
+    {
+     "text": "In the long run, one more point of lasting inflation raises the real interest rate by one point.",
+     "correct": false,
+     "feedback": "In the long run the real rate is set by the marginal product of capital, so inflation does not move it; the nominal rate rises instead."
+    },
+    {
+     "text": "Suppose the nominal rate is 20 percent and inflation is 60 percent: the shortcut and the exact formula give about the same real rate.",
+     "correct": false,
+     "feedback": "At rates this high the shortcut is poor: −40 percent against −25 percent exactly."
+    },
+    {
+     "text": "Countries with high inflation should have high nominal interest rates, even when their real rates are normal.",
+     "correct": true,
+     "feedback": "Correct. The nominal rate includes compensation for inflation."
+    }
+   ],
+   "explanation": "The Fisher equation, \\( i = R + \\pi \\): a nominal rate fixed in advance turns higher inflation into a lower real rate; in the long run, lasting inflation raises nominal rates."
+  },
+  {
+   "id": "P15",
+   "type": "single",
+   "concept": "Surprise inflation (Key result: winners and losers)",
+   "stem": "Harbor Boatworks borrowed for its workshop at a nominal rate of 4 percent, set when everyone expected 2 percent inflation, but inflation turns out to be only 1 percent. What real return do the lenders earn, and who gains?",
+   "options": [
+    {
+     "text": "3 percent; the lenders gain.",
+     "correct": true,
+     "feedback": "Correct. \\( R = 4 - 1 = 3 \\) percent, one point more than the expected 2: unexpected disinflation helps lenders."
+    },
+    {
+     "text": "1 percent; Harbor Boatworks gains.",
+     "correct": false,
+     "feedback": "1 percent is inflation, not the real return. With the rate fixed, lower inflation raises the real return."
+    },
+    {
+     "text": "2 percent; nobody gains, because the rate was agreed in advance.",
+     "correct": false,
+     "feedback": "2 percent is the expected real rate. The surprise changes the real rate actually earned."
+    },
+    {
+     "text": "3 percent; Harbor Boatworks gains.",
+     "correct": false,
+     "feedback": "A higher real return is a gain for the lenders and a loss for the borrower, Harbor Boatworks."
+    }
+   ],
+   "explanation": "\\( R = R^e - (\\pi - \\pi^e) = 2 - (1 - 2) = 3 \\) percent: unexpected disinflation shifts one point of real return from the borrower to the lenders."
+  },
+  {
+   "id": "P16",
+   "type": "single",
+   "concept": "Taxes on nominal interest (Key result: winners and losers)",
+   "stem": "With a tax rate \\( \\tau = 25 \\) percent on nominal interest, a real rate \\( R = 2 \\) percent, and expected inflation of 4 percent, what is the effective tax rate on the saver's real return?",
+   "options": [
+    {
+     "text": "25 percent",
+     "correct": false,
+     "feedback": "25 percent is the legal rate. The tax also falls on the part of interest that only makes up for inflation."
+    },
+    {
+     "text": "50 percent",
+     "correct": false,
+     "feedback": "50 percent is the effective rate at 2 percent inflation, \\( 0.25\\times(1 + 2/2) \\). Here inflation is 4 percent."
+    },
+    {
+     "text": "75 percent",
+     "correct": true,
+     "feedback": "Correct. \\( \\tau(1 + \\pi/R) = 0.25\\times(1 + 4/2) = 0.75 \\). The after-tax real return is \\( 0.75\\times 2 - 0.25\\times 4 = 0.5 \\) percent."
+    },
+    {
+     "text": "100 percent",
+     "correct": false,
+     "feedback": "100 percent would leave no real return; here \\( (1-\\tau)R - \\tau\\pi = 0.5 \\) percent remains."
+    }
+   ],
+   "explanation": "The tax takes \\( \\tau(R + \\pi) \\) of a real return \\( R \\), an effective rate of \\( \\tau(1 + \\pi/R) \\): three times the legal rate here."
+  },
+  {
+   "id": "P17",
+   "type": "tf",
+   "concept": "Indexing (Model overview, Who gains and who loses: What the model predicts)",
+   "stem": "If the tax applied only to the real part of interest, \\( i - \\pi \\), the saver's after-tax real return would no longer depend on expected inflation.",
+   "options": [
+    {
+     "text": "True",
+     "correct": true,
+     "feedback": "Correct. With an indexed tax the after-tax real return is \\( (1-\\tau)R \\) at any inflation rate."
+    },
+    {
+     "text": "False",
+     "correct": false,
+     "feedback": "Taxing \\( i - \\pi = R \\) leaves \\( (1-\\tau)R \\), which contains no \\( \\pi \\)."
+    }
+   ],
+   "explanation": "Indexing removes the tax on the inflation part of interest: \\( i - \\tau(i - \\pi) - \\pi = (1-\\tau)R \\)."
+  },
+  {
+   "id": "P18",
+   "type": "single",
+   "concept": "The government budget constraint (Key result: the budget constraint and seigniorage)",
+   "stem": "Islandia's Treasury spends 200, collects 170 in taxes, and borrows 20 in new loans. By equation (9), how much new money must the Bank of Islandia print for it?",
+   "options": [
+    {
+     "text": "50",
+     "correct": false,
+     "feedback": "50 adds the new borrowing to the gap. Borrowing is a source of funds: subtract it."
+    },
+    {
+     "text": "30",
+     "correct": false,
+     "feedback": "30 is the gap between spending and taxes. Part of it is covered by new borrowing."
+    },
+    {
+     "text": "390",
+     "correct": false,
+     "feedback": "390 adds spending, taxes, and borrowing. Taxes and new borrowing are sources of funds: subtract both from spending."
+    },
+    {
+     "text": "10",
+     "correct": true,
+     "feedback": "Correct. \\( \\Delta M = G - T - \\Delta B = 200 - 170 - 20 = 10 \\)."
+    }
+   ],
+   "explanation": "Equation (9): \\( G = T + \\Delta B + \\Delta M \\), so \\( \\Delta M = G - T - \\Delta B = 10 \\)."
+  },
+  {
+   "id": "P19",
+   "type": "single",
+   "concept": "Seigniorage (Key result: the budget constraint and seigniorage)",
+   "stem": "Islandia has 2 percent inflation, 3 percent real growth, and currency velocity \\( \\bar V = 12 \\). By the shortcut in equation (10), about how much of GDP does new money pay for each year?",
+   "options": [
+    {
+     "text": "0.17 percent",
+     "correct": false,
+     "feedback": "0.17 is \\( \\pi/\\bar V \\) alone. Money growth also covers real growth: \\( (\\pi + \\bar g_Y)/\\bar V \\)."
+    },
+    {
+     "text": "0.42 percent",
+     "correct": true,
+     "feedback": "Correct. \\( (2 + 3)/12 \\approx 0.42 \\) percent of GDP."
+    },
+    {
+     "text": "60 percent",
+     "correct": false,
+     "feedback": "60 multiplies by velocity. Equation (10) divides by \\( \\bar V \\)."
+    },
+    {
+     "text": "0.25 percent",
+     "correct": false,
+     "feedback": "0.25 is \\( \\bar g_Y/\\bar V \\) alone, the part with no inflation."
+    }
+   ],
+   "explanation": "Equation (10): \\( \\Delta M/(PY) \\approx (\\pi^* + \\bar g_Y)/\\bar V = 5/12 \\approx 0.42 \\) percent of GDP."
+  },
+  {
+   "id": "P20",
+   "type": "single",
+   "concept": "How much inflation a deficit needs (Model overview, Seigniorage: Step 4)",
+   "stem": "Lenders refuse to lend to the Islandia Treasury, and it must pay for a deficit of 2 percent of GDP with new money. With \\( \\bar V = 12 \\), what money growth does this take?",
+   "options": [
+    {
+     "text": "31.6 percent",
+     "correct": true,
+     "feedback": "Correct. \\( \\sigma\\bar V = 0.24 \\), so \\( \\bar g_M = 0.24/0.76 \\approx 31.6 \\) percent; inflation is \\( 1.316/1.03 - 1 \\approx 27.7 \\) percent with 3 percent growth."
+    },
+    {
+     "text": "24 percent",
+     "correct": false,
+     "feedback": "24 percent is \\( \\sigma\\bar V \\). It must be divided by \\( 1 - \\sigma\\bar V \\), because new money is a fraction \\( \\bar g_M/(1+\\bar g_M) \\) of the stock."
+    },
+    {
+     "text": "2 percent",
+     "correct": false,
+     "feedback": "2 percent is the deficit itself, a share of GDP. Money is only 1/12 of GDP, so it must grow much faster."
+    },
+    {
+     "text": "76 percent",
+     "correct": false,
+     "feedback": "76 percent is \\( 1 - \\sigma\\bar V \\), the denominator of the formula, not money growth."
+    }
+   ],
+   "explanation": "Step 4: \\( \\bar g_M = \\sigma\\bar V/(1 - \\sigma\\bar V) = 0.24/0.76 \\approx 31.6 \\) percent."
+  },
+  {
+   "id": "P21",
+   "type": "tf",
+   "concept": "The ceiling on seigniorage (Model overview, Seigniorage: What the model predicts)",
+   "stem": "With currency velocity \\( \\bar V = 12 \\) and constant velocity, the Islandia Treasury could pay for a deficit of 10 percent of GDP with new money alone, if money grew fast enough.",
+   "options": [
+    {
+     "text": "True",
+     "correct": false,
+     "feedback": "Seigniorage stays below \\( 1/\\bar V = 1/12 \\approx 8.3 \\) percent of GDP however fast money grows."
+    },
+    {
+     "text": "False",
+     "correct": true,
+     "feedback": "Correct. \\( \\bar g_M/(1+\\bar g_M) &lt; 1 \\), so seigniorage is below \\( 1/12 \\approx 8.3 \\) percent of GDP; in step 4, \\( \\sigma\\bar V = 1.2 \\) has no solution."
+    }
+   ],
+   "explanation": "The printing press has a ceiling of \\( 1/\\bar V \\) of GDP. Only lower spending, higher taxes, or new loans can close a larger gap."
+  },
+  {
+   "id": "P22",
+   "type": "multi",
+   "concept": "How much the printing press can raise (Practice problems, Problem 10)",
+   "stem": "Suppose velocity rises as money loses value faster, \\( V = \\bar V(1+\\bar g_M) \\) (the case \\( a = 1 \\) of \\( V = \\bar V(1+\\bar g_M)^a \\)), so that seigniorage is \\( \\bar g_M/[\\bar V(1+\\bar g_M)^2] \\) of GDP. Which statements are correct? (Select all that apply.)",
+   "options": [
+    {
+     "text": "Seigniorage is largest at 100 percent money growth.",
+     "correct": true,
+     "feedback": "Correct. With \\( a = 1 \\) the maximum is at \\( \\bar g_M = 1/a = 1 \\)."
+    },
+    {
+     "text": "Printing money faster than that raises less revenue, not more.",
+     "correct": true,
+     "feedback": "Correct. People hold so much less money that the tax base shrinks faster than the tax rate rises."
+    },
+    {
+     "text": "Any deficit can be paid, as long as money grows fast enough.",
+     "correct": false,
+     "feedback": "The maximum is \\( 1/(4\\bar V) \\) of GDP; a larger deficit cannot be paid with new money."
+    },
+    {
+     "text": "For any positive revenue below the maximum, two money growth rates raise it, and the lower one is the better choice.",
+     "correct": true,
+     "feedback": "Correct. Both raise the same revenue, but the higher one taxes money holders far harder for nothing."
+    },
+    {
+     "text": "Because velocity rises, the most new money can raise is more than \\( 1/\\bar V \\) of GDP.",
+     "correct": false,
+     "feedback": "Rising velocity lowers the ceiling: the maximum is \\( 1/(4\\bar V) \\) of GDP."
+    }
+   ],
+   "explanation": "With velocity rising in money growth, revenue is hump shaped: it peaks at \\( \\bar g_M = 1/a \\) and is \\( 1/(4\\bar V) \\) at most when \\( a = 1 \\). A government that pushes past the peak gets a hyperinflation."
+  },
+  {
+   "id": "P23",
+   "type": "single",
+   "concept": "Testing the quantity theory (Testing the quantity theory; Model overview, Only the long run)",
+   "stem": "Why does the chapter test the quantity theory with average growth rates over decades rather than with single years?",
+   "options": [
+    {
+     "text": "Because money growth affects inflation only after a delay of about ten years.",
+     "correct": false,
+     "feedback": "The chapter states no such delay; the point is that the theory describes long-run averages."
+    },
+    {
+     "text": "Because real GDP does not grow over a decade, so averages isolate money growth.",
+     "correct": false,
+     "feedback": "Real GDP does grow over a decade; equation (6) subtracts its growth from money growth."
+    },
+    {
+     "text": "Because the theory is about the long run, and over a few years other forces also move prices.",
+     "correct": true,
+     "feedback": "Correct. Averaging over long periods lets the long-run relationship show through."
+    },
+    {
+     "text": "Because velocity is constant from year to year but changes over decades.",
+     "correct": false,
+     "feedback": "The theory takes velocity as constant; if anything, velocity changes are what averaging over long periods can smooth."
+    }
+   ],
+   "explanation": "The quantity theory is a theory of the long run. Decade averages smooth out year-to-year swings in prices, real GDP, and velocity."
+  },
+  {
+   "id": "P24",
+   "type": "tf",
+   "concept": "The quantity equation (Key result: the quantity equation)",
+   "stem": "On its own, the quantity equation \\( MV = PY \\) is a theory of the price level.",
+   "options": [
+    {
+     "text": "True",
+     "correct": false,
+     "feedback": "On its own it is close to a definition: given money, prices, and output, it measures velocity. It becomes a theory only with the other three assumptions."
+    },
+    {
+     "text": "False",
+     "correct": true,
+     "feedback": "Correct. On its own, equation (3) measures velocity, \\( V = PY/M \\). The classical dichotomy, constant velocity, and a given money supply turn it into a theory."
+    }
+   ],
+   "explanation": "The quantity equation becomes the quantity theory once real GDP, velocity, and money are taken as given."
+  },
+  {
+   "id": "P25",
+   "type": "single",
+   "concept": "Hyperinflation (Hyperinflation and high inflation)",
+   "stem": "By the chapter's definition, which yearly inflation rate marks a hyperinflation?",
+   "options": [
+    {
+     "text": "Above about 50 percent",
+     "correct": false,
+     "feedback": "50 percent a year is high inflation, but the chapter's threshold for a hyperinflation is much higher."
+    },
+    {
+     "text": "Above about 500 percent",
+     "correct": true,
+     "feedback": "Correct. The chapter calls inflation above about 500 percent a year a hyperinflation."
+    },
+    {
+     "text": "Above about 10 percent",
+     "correct": false,
+     "feedback": "10 percent is high for a rich country, but far from a hyperinflation."
+    },
+    {
+     "text": "Any negative rate",
+     "correct": false,
+     "feedback": "A negative rate is deflation, the opposite of a hyperinflation."
+    }
+   ],
+   "explanation": "A hyperinflation is inflation above about 500 percent a year. Several countries had high inflation, between 100 and 500 percent, that never became one."
+  }
+ ],
+ "exam": [
+  {
+   "id": "E01",
+   "type": "single",
+   "concept": "The inflation rate (Key result: the inflation rate)",
+   "stem": "Suppose a price index rises from 125 one year to 130 the next. What is the inflation rate?",
+   "explanation": "Equation (1): the change in the index, 5 points, divided by the old level, 125, is 4 percent.",
+   "options": [
+    {
+     "text": "5.0 percent"
+    },
+    {
+     "text": "4.0 percent"
+    },
+    {
+     "text": "3.8 percent"
+    },
+    {
+     "text": "104 percent"
+    }
+   ]
+  },
+  {
+   "id": "E02",
+   "type": "single",
+   "concept": "Average inflation over many years (Model overview, Measuring inflation: Working with the definitions)",
+   "stem": "Suppose a price index rises from 100 to 150 over 10 years. What constant yearly inflation rate, exactly, connects the two levels?",
+   "explanation": "\\( \\bar\\pi = (P_T/P_0)^{1/T} - 1 = 1.5^{0.1} - 1 \\approx 4.14 \\) percent. The log shortcut, \\( \\ln 1.5/10 \\approx 4.05 \\), is close but not exact.",
+   "options": [
+    {
+     "text": "4.14 percent"
+    },
+    {
+     "text": "4.05 percent"
+    },
+    {
+     "text": "5.00 percent"
+    },
+    {
+     "text": "50.0 percent"
+    }
+   ]
+  },
+  {
+   "id": "E03",
+   "type": "single",
+   "concept": "Doubling times and the rule of 70 (Model overview, Measuring inflation: Working with the definitions)",
+   "stem": "Suppose a country's price level doubles every 40 years. By the rule of 70, about what is its yearly inflation rate?",
+   "explanation": "The rule of 70 works both ways: a doubling time of \\( T \\) years means inflation of about \\( 70/T \\) percent, here \\( 70/40 = 1.75 \\); exactly, \\( 2^{1/40} - 1 \\approx 1.75 \\) percent.",
+   "options": [
+    {
+     "text": "2.50 percent"
+    },
+    {
+     "text": "20.0 percent"
+    },
+    {
+     "text": "28.0 percent"
+    },
+    {
+     "text": "1.75 percent"
+    }
+   ]
+  },
+  {
+   "id": "E04",
+   "type": "single",
+   "concept": "Converting dollars between years (Key result: converting dollars between years)",
+   "stem": "Suppose a worker earned 18 dollars an hour when the price index was 60. The index is now 140. What was that wage in today's dollars?",
+   "explanation": "Equation (2): \\( X_b = X_a\\times P_b/P_a = 18\\times 140/60 = 42 \\) dollars an hour in today's dollars.",
+   "options": [
+    {
+     "text": "7.71 dollars"
+    },
+    {
+     "text": "98 dollars"
+    },
+    {
+     "text": "42 dollars"
+    },
+    {
+     "text": "24 dollars"
+    }
+   ]
+  },
+  {
+   "id": "E05",
+   "type": "tf",
+   "concept": "From inflation back to the price level (Model overview, Measuring inflation: Working with the definitions)",
+   "stem": "If a price index rises by 10 percent one year and falls by 10 percent the next, it ends where it started.",
+   "explanation": "Inflation rates chain by multiplication, \\( P_T = P_0(1+\\pi_0)(1+\\pi_1)\\cdots \\), not by addition: \\( 100\\times 1.1\\times 0.9 = 99 \\).",
+   "options": [
+    {
+     "text": "True"
+    },
+    {
+     "text": "False"
+    }
+   ]
+  },
+  {
+   "id": "E06",
+   "type": "single",
+   "concept": "The quantity equation (Key result: the quantity equation)",
+   "stem": "Suppose a country's money stock is 40 and its nominal GDP is 480 a year. What is the velocity of money?",
+   "explanation": "Equation (3): \\( V = PY/M = 480/40 = 12 \\): each unit of money pays for 12 units of spending a year.",
+   "options": [
+    {
+     "text": "12"
+    },
+    {
+     "text": "0.08"
+    },
+    {
+     "text": "520"
+    },
+    {
+     "text": "440"
+    }
+   ]
+  },
+  {
+   "id": "E07",
+   "type": "multi",
+   "concept": "The quantity theory of money (Model overview, The quantity theory: Assumptions)",
+   "stem": "Which of these are assumptions of the quantity theory of money? (Select all that apply.)",
+   "explanation": "Besides the quantity equation, the theory assumes the classical dichotomy (real GDP given), constant velocity, and a money supply chosen by the central bank. The price level is what the theory solves for.",
+   "options": [
+    {
+     "text": "Nominal interest rates are set by the central bank."
+    },
+    {
+     "text": "The central bank sets the money supply."
+    },
+    {
+     "text": "The government budget is balanced, so no new money pays for spending."
+    },
+    {
+     "text": "Velocity is constant."
+    },
+    {
+     "text": "Real GDP is set by real forces, such as capital, labor, and ideas."
+    }
+   ]
+  },
+  {
+   "id": "E08",
+   "type": "single",
+   "concept": "The price level (Key result: the price level)",
+   "stem": "Suppose \\( \\bar M = 150 \\), \\( \\bar V = 4 \\), and \\( \\bar Y = 100 \\). What is the price level \\( P^* \\)?",
+   "explanation": "Equation (4): \\( P^* = \\bar M\\bar V/\\bar Y = 600/100 = 6 \\).",
+   "options": [
+    {
+     "text": "0.17"
+    },
+    {
+     "text": "600"
+    },
+    {
+     "text": "6"
+    },
+    {
+     "text": "2.67"
+    }
+   ]
+  },
+  {
+   "id": "E09",
+   "type": "single",
+   "concept": "The quantity theory of inflation (Key result: the quantity theory of inflation)",
+   "stem": "Suppose money grows 9 percent a year, velocity grows 2 percent a year, and real GDP grows 4 percent a year. By equation (5), what is the inflation rate?",
+   "explanation": "Equation (5): \\( \\bar g_M + \\bar g_V = g_P + \\bar g_Y \\), so \\( g_P = 9 + 2 - 4 = 7 \\) percent. When velocity is not constant, its growth adds to inflation.",
+   "options": [
+    {
+     "text": "5 percent"
+    },
+    {
+     "text": "3 percent"
+    },
+    {
+     "text": "7 percent"
+    },
+    {
+     "text": "15 percent"
+    }
+   ]
+  },
+  {
+   "id": "E10",
+   "type": "multi",
+   "concept": "Comparative statics of the quantity theory (Model overview, The quantity theory: What the model predicts)",
+   "stem": "Suppose real GDP growth rises by 1 point for good, while money growth and velocity stay the same. Which statements are correct in the long run? (Select all that apply.)",
+   "explanation": "Equation (6): one more point of real growth means one point less inflation for a given money growth. In Fig. 4 the line \\( \\pi = g_M - g_Y \\) shifts down.",
+   "options": [
+    {
+     "text": "Inflation falls by 1 point."
+    },
+    {
+     "text": "Nominal GDP grows 1 point faster than before."
+    },
+    {
+     "text": "More of the new money is soaked up by the extra goods."
+    },
+    {
+     "text": "If inflation stays positive, the price level keeps rising, but more slowly."
+    }
+   ]
+  },
+  {
+   "id": "E11",
+   "type": "tf",
+   "concept": "The long run and the short run (Model overview, The quantity theory: What the model predicts)",
+   "stem": "The quantity theory describes the long run; in the short run, when many prices and wages are slow to adjust, more money can change real GDP for a while.",
+   "explanation": "The quantity theory and the neutrality of money are long-run results. Chapters 9 to 13 build the short-run model on slow-moving prices and wages.",
+   "options": [
+    {
+     "text": "True"
+    },
+    {
+     "text": "False"
+    }
+   ]
+  },
+  {
+   "id": "E12",
+   "type": "single",
+   "concept": "The Fisher equation in the long run (Model overview, The Fisher equation: Step 4)",
+   "stem": "Suppose the long-run real interest rate is 3 percent, money grows 10 percent a year, and real GDP grows 2 percent a year. What is the long-run nominal interest rate?",
+   "explanation": "Inflation is \\( 10 - 2 = 8 \\) percent, so \\( i^* = R + \\pi^* = 3 + 8 = 11 \\) percent.",
+   "options": [
+    {
+     "text": "13 percent"
+    },
+    {
+     "text": "15 percent"
+    },
+    {
+     "text": "3 percent"
+    },
+    {
+     "text": "11 percent"
+    }
+   ]
+  },
+  {
+   "id": "E13",
+   "type": "single",
+   "concept": "The Fisher equation at high inflation (Key result: the Fisher equation; What the model predicts)",
+   "stem": "Suppose the nominal interest rate is 30 percent and inflation is 20 percent. What is the real interest rate, using the exact formula?",
+   "explanation": "Exactly, \\( 1 + R = (1+i)/(1+\\pi) = 1.30/1.20 \\), so \\( R \\approx 8.3 \\) percent. The shortcut \\( i - \\pi = 10 \\) percent is poor at rates this high.",
+   "options": [
+    {
+     "text": "10.0 percent"
+    },
+    {
+     "text": "8.3 percent"
+    },
+    {
+     "text": "50.0 percent"
+    },
+    {
+     "text": "0.67 percent"
+    }
+   ]
+  },
+  {
+   "id": "E14",
+   "type": "multi",
+   "concept": "Real interest rates (Model overview, The Fisher equation: What the model predicts)",
+   "stem": "Which statements about real interest rates are correct? (Select all that apply.)",
+   "explanation": "Equation (8): \\( R = i - \\pi \\). It is negative when \\( i &lt; \\pi \\), above \\( i \\) when \\( \\pi &lt; 0 \\), and it has to be computed, since banks quote nominal rates.",
+   "options": [
+    {
+     "text": "When the nominal rate is below inflation, the real rate is negative."
+    },
+    {
+     "text": "A negative real rate could not last in the long run of the model, because the marginal product of capital is positive."
+    },
+    {
+     "text": "When prices fall (deflation), the real rate is below the nominal rate."
+    },
+    {
+     "text": "The real rate can be read directly from the rates that banks quote."
+    }
+   ]
+  },
+  {
+   "id": "E15",
+   "type": "single",
+   "concept": "Surprise inflation (Key result: winners and losers)",
+   "stem": "Suppose a loan's nominal rate was fixed when both sides expected 3 percent inflation and wanted a real rate of 2 percent. Inflation turns out to be 9 percent. What real rate does the lender earn, and who gains?",
+   "explanation": "\\( i = R^e + \\pi^e = 5 \\) percent. With 9 percent inflation, the real rate is 5 minus 9, or −4 percent: six points of real return move from the lender to the borrower.",
+   "options": [
+    {
+     "text": "−4 percent; the borrower gains."
+    },
+    {
+     "text": "−4 percent; the lender gains."
+    },
+    {
+     "text": "+4 percent; the borrower gains."
+    },
+    {
+     "text": "+4 percent; the lender gains."
+    }
+   ]
+  },
+  {
+   "id": "E16",
+   "type": "single",
+   "concept": "Taxes on nominal interest (Key result: winners and losers)",
+   "stem": "Suppose interest income is taxed at \\( \\tau = 40 \\) percent of its nominal amount, the real rate is \\( R = 3 \\) percent, and expected inflation is 3 percent. What is the effective tax rate on the saver's real return?",
+   "explanation": "The saver pays \\( \\tau(R + \\pi) = 0.4\\times 6 = 2.4 \\) points of tax on a real return of 3 points: an effective rate of \\( \\tau(1 + \\pi/R) = 80 \\) percent.",
+   "options": [
+    {
+     "text": "40 percent"
+    },
+    {
+     "text": "160 percent"
+    },
+    {
+     "text": "0.6 percent"
+    },
+    {
+     "text": "80 percent"
+    }
+   ]
+  },
+  {
+   "id": "E17",
+   "type": "tf",
+   "concept": "Expected inflation (Model overview, Who gains and who loses: What the model predicts)",
+   "stem": "Fully expected inflation that is built into the nominal interest rate of a loan tends to move wealth from the lender to the borrower.",
+   "explanation": "\\( R = R^e - (\\pi - \\pi^e) \\): with no surprise, \\( \\pi = \\pi^e \\) and \\( R = R^e \\). Expected inflation built into contracts redistributes nothing between lender and borrower.",
+   "options": [
+    {
+     "text": "True"
+    },
+    {
+     "text": "False"
+    }
+   ]
+  },
+  {
+   "id": "E18",
+   "type": "single",
+   "concept": "The government budget constraint (Key result: the budget constraint and seigniorage)",
+   "stem": "Suppose a government spends 120, collects 100 in taxes, and borrows 12.5 in new loans. By equation (9), how much new money must be printed?",
+   "explanation": "Equation (9): uses of funds equal sources, \\( G = T + \\Delta B + \\Delta M \\), so \\( \\Delta M = 120 - 100 - 12.5 = 7.5 \\).",
+   "options": [
+    {
+     "text": "32.5"
+    },
+    {
+     "text": "7.5"
+    },
+    {
+     "text": "20"
+    },
+    {
+     "text": "232.5"
+    }
+   ]
+  },
+  {
+   "id": "E19",
+   "type": "single",
+   "concept": "Seigniorage (Key result: the budget constraint and seigniorage)",
+   "stem": "Suppose inflation is 9 percent, real GDP grows 3 percent, and currency velocity is \\( \\bar V = 8 \\). By the shortcut in equation (10), about how much of GDP does new money raise each year?",
+   "explanation": "Equation (10): money grows by about \\( \\pi + \\bar g_Y = 12 \\) percent, and money is \\( 1/\\bar V \\) of GDP, so new money is about \\( 12/8 = 1.5 \\) percent of GDP.",
+   "options": [
+    {
+     "text": "1.13 percent"
+    },
+    {
+     "text": "1.5 percent"
+    },
+    {
+     "text": "0.38 percent"
+    },
+    {
+     "text": "96 percent"
+    }
+   ]
+  },
+  {
+   "id": "E20",
+   "type": "single",
+   "concept": "How much inflation a deficit needs (Model overview, Seigniorage: Step 4)",
+   "stem": "Suppose a government that cannot borrow must pay for a deficit of 2.5 percent of GDP with new money, and currency velocity is \\( \\bar V = 8 \\). With constant velocity, what money growth does this take?",
+   "explanation": "Set equation (10) equal to the deficit share: \\( \\bar g_M/[(1+\\bar g_M)\\bar V] = \\sigma \\), so \\( \\bar g_M = \\sigma\\bar V/(1 - \\sigma\\bar V) = 0.2/0.8 = 25 \\) percent.",
+   "options": [
+    {
+     "text": "20 percent"
+    },
+    {
+     "text": "2.5 percent"
+    },
+    {
+     "text": "16.7 percent"
+    },
+    {
+     "text": "25 percent"
+    }
+   ]
+  },
+  {
+   "id": "E21",
+   "type": "tf",
+   "concept": "The inflation tax (Model overview, Seigniorage: Step 3)",
+   "stem": "The inflation tax is paid by the people who hold currency, while owners of houses or shares do not pay it.",
+   "explanation": "The tax base of the inflation tax is real money holdings, and its rate is about \\( \\pi \\). Assets whose prices rise with inflation are not taxed by it.",
+   "options": [
+    {
+     "text": "True"
+    },
+    {
+     "text": "False"
+    }
+   ]
+  },
+  {
+   "id": "E22",
+   "type": "multi",
+   "concept": "Ending a high inflation (Model overview, Seigniorage: What the model predicts)",
+   "stem": "Suppose a government spends 30 percent of GDP, collects 24 percent in taxes, cannot borrow, and prints money for the rest. Inflation is very high. By the budget constraint, equation (9), which of these would let money growth, and so inflation, come down? (Select all that apply.)",
+   "explanation": "Equation (9) gives \\( \\Delta M = G - T - \\Delta B \\): new money falls only if spending falls, taxes rise, or borrowing resumes. A new currency changes the units of money, not its growth rate, and a promise leaves the budget as it was.",
+   "options": [
+    {
+     "text": "Introducing a new currency with three fewer zeros"
+    },
+    {
+     "text": "Cutting government spending"
+    },
+    {
+     "text": "Raising taxes"
+    },
+    {
+     "text": "A promise by the central bank to bring inflation down"
+    },
+    {
+     "text": "Regaining access to borrowing"
+    }
+   ]
+  },
+  {
+   "id": "E23",
+   "type": "single",
+   "concept": "Testing the quantity theory (Testing the quantity theory, Fig. 3)",
+   "stem": "A chart plots average inflation against average money growth for many periods, with the 45-degree line \\( \\pi = g_M \\). If velocity is constant and real GDP grows, where should the points lie?",
+   "explanation": "Equation (5) with \\( g_V = 0 \\): \\( \\pi = g_M - g_Y \\). The points should rise one for one with money growth, shifted down by real GDP growth.",
+   "options": [
+    {
+     "text": "Above the line, by about the growth rate of real GDP."
+    },
+    {
+     "text": "On the line, because inflation equals money growth."
+    },
+    {
+     "text": "Below the line, by about the growth rate of real GDP."
+    },
+    {
+     "text": "Below the line, by about the growth rate of money."
+    }
+   ]
+  },
+  {
+   "id": "E24",
+   "type": "tf",
+   "concept": "Changes in velocity (Testing the quantity theory, Key numbers: is velocity constant?)",
+   "stem": "When velocity falls, money can grow faster than nominal GDP without causing extra inflation.",
+   "explanation": "Equation (5): \\( g_P + \\bar g_Y = \\bar g_M + \\bar g_V \\). Nominal GDP grows at \\( \\bar g_M + \\bar g_V \\), so falling velocity lets money outgrow nominal GDP.",
+   "options": [
+    {
+     "text": "True"
+    },
+    {
+     "text": "False"
+    }
+   ]
+  },
+  {
+   "id": "E25",
+   "type": "single",
+   "concept": "Comparing averages in data (Testing the quantity theory, Fig. 4)",
+   "stem": "Suppose that in a cross-country test of the quantity theory, a country's average inflation covers the last 30 years, but its money data cover only the last 22 years, which begin after a hyperinflation ended. Where is the country likely to appear relative to the quantity-theory line?",
+   "explanation": "Check what each average covers before you compare: the hyperinflation years raise average inflation, while the money average misses the fast money growth behind them, so the point sits far above the line.",
+   "options": [
+    {
+     "text": "Above the line, because only its inflation average includes the crisis years."
+    },
+    {
+     "text": "Below the line, because its money data start after the hyperinflation ended."
+    },
+    {
+     "text": "On the line, because both averages cover more than two decades."
+    },
+    {
+     "text": "Below the line, because velocity rises during a hyperinflation."
+    }
+   ]
+  }
+ ]
+}

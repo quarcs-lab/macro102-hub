@@ -1,0 +1,959 @@
+{
+ "meta": {
+  "chapter": "11",
+  "chapter_title": "The IS Curve",
+  "book_title": "Data Science and Macroeconomic Models",
+  "minutes": 30,
+  "pass_pct": 80,
+  "n_items": 20
+ },
+ "practice": [
+  {
+   "id": "P01",
+   "type": "single",
+   "concept": "The investment equation (Model overview, The IS curve: Assumptions)",
+   "stem": "In Islandia's baseline, \\( \\bar a_i = 17 \\), \\( \\bar b = 2 \\), and \\( \\bar r = 5 \\) percent. The Bank of Islandia lowers the real interest rate to 3 percent. What share of potential output does Harbor Boatworks now invest?",
+   "options": [
+    {
+     "text": "13 percent",
+     "correct": false,
+     "feedback": "The rate is <i>below</i> the marginal product of capital, so investment rises above its normal share, not below it."
+    },
+    {
+     "text": "11 percent",
+     "correct": false,
+     "feedback": "Investment reacts to the gap \\( R_t - \\bar r \\), not to the level of \\( R_t \\)."
+    },
+    {
+     "text": "21 percent",
+     "correct": true,
+     "feedback": "Correct. By equation (2), \\( 17 - 2 \\times (3 - 5) = 17 + 4 = 21 \\) percent: each new tool now earns 2 points more than the loan costs."
+    },
+    {
+     "text": "19 percent",
+     "correct": false,
+     "feedback": "Each point of gap moves investment by \\( \\bar b = 2 \\) points, so a gap of 2 points moves it by 4."
+    }
+   ],
+   "explanation": "Equation (2): \\( I_t/\\bar Y_t = \\bar a_i - \\bar b(R_t - \\bar r) \\). Investment rises above normal when borrowing costs less than new capital earns."
+  },
+  {
+   "id": "P02",
+   "type": "tf",
+   "concept": "The interest rate and the return on capital (Model overview, The IS curve: Assumptions)",
+   "stem": "If the Bank of Islandia raises the real interest rate to 8 percent while a new hull design raises the marginal product of capital to 8 percent too, investment falls below its normal share.",
+   "options": [
+    {
+     "text": "True",
+     "correct": false,
+     "feedback": "Equation (2) depends only on the gap \\( R_t - \\bar r \\), which is still zero, so investment stays at its normal share \\( \\bar a_i \\)."
+    },
+    {
+     "text": "False",
+     "correct": true,
+     "feedback": "Correct. Only the gap \\( R_t - \\bar r \\) matters, and it is zero: a high interest rate does not hold investment back when new tools earn just as much."
+    }
+   ],
+   "explanation": "Equation (2): investment reacts to \\( R_t - \\bar r \\), not to \\( R_t \\) alone."
+  },
+  {
+   "id": "P03",
+   "type": "single",
+   "concept": "Solving for short-run output (Key result: the IS curve)",
+   "stem": "In Islandia's baseline (\\( \\bar a = 0 \\), \\( \\bar a_i = 17 \\), \\( \\bar b = 2 \\), and \\( \\bar r = 5 \\) percent), the Bank sets the real interest rate at 6 percent. What share of potential output is invested, and what is short-run output?",
+   "options": [
+    {
+     "text": "Investment 15 percent; short-run output −2 percent",
+     "correct": true,
+     "feedback": "Correct. Investment is \\( 17 - 2 \\times 1 = 15 \\) percent, so \\( Y/\\bar Y = 65 + 15 + 20 + 12 - 14 = 98 \\) percent, and output is 2 percent below potential."
+    },
+    {
+     "text": "Investment 15 percent; short-run output −1 percent",
+     "correct": false,
+     "feedback": "Output falls one for one with investment: 2 points less investment means output 2 percent below potential."
+    },
+    {
+     "text": "Investment 19 percent; short-run output +2 percent",
+     "correct": false,
+     "feedback": "The rate is above the marginal product of capital, so investment falls below normal."
+    },
+    {
+     "text": "Investment 15 percent; short-run output 98 percent",
+     "correct": false,
+     "feedback": "98 percent is \\( Y/\\bar Y \\); short-run output is that ratio minus 1, the percentage gap."
+    }
+   ],
+   "explanation": "Equation (3): \\( \\tilde Y = 0 - 2 \\times (6 - 5) = -2 \\) percent, the same answer as adding up the uses of output."
+  },
+  {
+   "id": "P04",
+   "type": "single",
+   "concept": "The aggregate demand shock (Key result: the IS curve; What the model predicts)",
+   "stem": "A slump on Mainland cuts Islandia's export share from 12 to 10 percent of potential output (baseline shares 65, 17, 20, 12, and 14). What is the new aggregate demand shock \\( \\bar a \\)?",
+   "options": [
+    {
+     "text": "−2",
+     "correct": true,
+     "feedback": "Correct. \\( \\bar a = 65 + 17 + 20 + 10 - 14 - 100 = -2 \\): at \\( R = \\bar r \\), output is 2 percent below potential."
+    },
+    {
+     "text": "+2",
+     "correct": false,
+     "feedback": "Exports enter \\( \\bar a \\) with a plus sign, so a fall in exports lowers \\( \\bar a \\)."
+    },
+    {
+     "text": "98",
+     "correct": false,
+     "feedback": "98 is the sum of the shares; \\( \\bar a \\) subtracts the 100 percent of potential output."
+    },
+    {
+     "text": "0, because \\( \\bar a \\) is zero in the long run",
+     "correct": false,
+     "feedback": "\\( \\bar a = 0 \\) is the normal case; a demand shock pushes it away from zero for a while."
+    }
+   ],
+   "explanation": "Equation (3): \\( \\bar a = \\bar a_c + \\bar a_i + \\bar a_g + \\bar a_{ex} - \\bar a_{im} - 1 \\), with all shares in percent of potential output."
+  },
+  {
+   "id": "P05",
+   "type": "single",
+   "concept": "The IS curve on a graph (Model overview, Solving the model, Step 6; Fig. 2)",
+   "stem": "Islandia's IS curve has \\( \\bar b = 2 \\). Along the curve, by how much must the real interest rate fall to raise short-run output by 1 point?",
+   "options": [
+    {
+     "text": "2 points",
+     "correct": false,
+     "feedback": "2 is \\( \\bar b \\), the fall in output for each point of interest rate; the question goes the other way."
+    },
+    {
+     "text": "1 point",
+     "correct": false,
+     "feedback": "Output and the interest rate do not move one for one unless \\( \\bar b = 1 \\)."
+    },
+    {
+     "text": "It cannot: only the demand shock moves output.",
+     "correct": false,
+     "feedback": "A change in \\( R_t \\) moves the economy along the curve and changes output."
+    },
+    {
+     "text": "Half a point",
+     "correct": true,
+     "feedback": "Correct. Solved for \\( R_t \\), the curve has slope \\( -1/\\bar b = -0.5 \\)."
+    }
+   ],
+   "explanation": "Step 6: \\( R_t = \\bar r + (\\bar a - \\tilde Y_t)/\\bar b \\), a line with slope \\( -1/\\bar b \\) through \\( (\\bar a, \\bar r) \\)."
+  },
+  {
+   "id": "P06",
+   "type": "single",
+   "concept": "Investment equals saving (Key result: investment equals saving)",
+   "stem": "Islandia is at potential with \\( R = \\bar r \\) and the baseline shares. The Treasury raises taxes from 18 to 20 percent of potential output and keeps its purchases unchanged; consumption stays at 65. What happens to the kinds of saving in equation (4)?",
+   "options": [
+    {
+     "text": "Private saving stays at 17, government saving rises to 0, and total saving rises to 19.",
+     "correct": false,
+     "feedback": "Private saving is after-tax income minus consumption, so higher taxes lower it."
+    },
+    {
+     "text": "Private saving falls to 15, government saving rises to 0, and total saving stays at 17.",
+     "correct": true,
+     "feedback": "Correct. \\( 100 - 20 - 65 = 15 \\), \\( 20 - 20 = 0 \\), and foreign saving stays at \\( 14 - 12 = 2 \\): the total is still the investment share."
+    },
+    {
+     "text": "Private saving falls to 15, government saving rises to 0, and total saving falls to 15.",
+     "correct": false,
+     "feedback": "Government saving rises by the same 2 points that private saving loses, so the total does not change."
+    },
+    {
+     "text": "Private saving falls to 15, foreign saving falls to 0, and total saving stays at 17.",
+     "correct": false,
+     "feedback": "Foreign saving is imports minus exports, \\( 14 - 12 = 2 \\); the tax does not change it here. The 2 points go to government saving."
+    }
+   ],
+   "explanation": "Equation (4) is an identity: private, government, and foreign saving always add up to investment, whatever the Treasury does."
+  },
+  {
+   "id": "P07",
+   "type": "multi",
+   "concept": "Deficits and foreign saving (Practice problem 1; Key result: investment equals saving)",
+   "stem": "Suppose a government's deficit grows by 1 percent of GDP, while private saving and investment stay where they are. By equation (4), which statements are correct? (Select all that apply.)",
+   "options": [
+    {
+     "text": "Foreign saving must rise by 1 percent of GDP.",
+     "correct": true,
+     "feedback": "Correct. Government saving falls by 1 point, so foreign saving must make up the difference."
+    },
+    {
+     "text": "Government saving rises by 1 percent of GDP.",
+     "correct": false,
+     "feedback": "A larger deficit means <i>lower</i> government saving, \\( T - G \\)."
+    },
+    {
+     "text": "Imports minus exports, the trade deficit, widens by 1 percent of GDP.",
+     "correct": true,
+     "feedback": "Correct. Foreign saving is \\( IM - EX \\): the country borrows the extra amount from abroad."
+    },
+    {
+     "text": "Equation (4) no longer holds until investment falls.",
+     "correct": false,
+     "feedback": "Equation (4) is an identity: it holds in every period."
+    }
+   ],
+   "explanation": "Practice problem 1(c): with private saving and investment fixed, a larger deficit is financed from abroad, one for one: the twin deficits."
+  },
+  {
+   "id": "P08",
+   "type": "single",
+   "concept": "Moving along or shifting the IS curve (What the model predicts; Figs. 3 and 4)",
+   "stem": "In Islandia's baseline, the Bank raises the real interest rate from 5 to 6 percent, and nothing else changes. What happens?",
+   "options": [
+    {
+     "text": "The economy moves along the IS curve, and output falls 1 percent below potential.",
+     "correct": false,
+     "feedback": "Each point of interest rate costs \\( \\bar b = 2 \\) points of output."
+    },
+    {
+     "text": "The IS curve shifts left, and output falls 2 percent below potential.",
+     "correct": false,
+     "feedback": "The IS curve plots output against the interest rate, so a change in \\( R_t \\) is a movement along it."
+    },
+    {
+     "text": "The economy moves along the IS curve, and output falls 2 percent below potential.",
+     "correct": true,
+     "feedback": "Correct. A change in \\( R_t \\) is read off the same curve: \\( \\tilde Y = -2 \\times (6 - 5) = -2 \\)."
+    },
+    {
+     "text": "The IS curve shifts left, and output falls 1 percent below potential.",
+     "correct": false,
+     "feedback": "A change in \\( R_t \\) moves the economy along the curve, and each point of interest rate costs 2 points of output."
+    }
+   ],
+   "explanation": "A change in \\( R_t \\) is a movement along the IS curve; a change in anything else in equation (3) shifts it."
+  },
+  {
+   "id": "P09",
+   "type": "single",
+   "concept": "A change in the marginal product of capital (What the model predicts; Fig. 9)",
+   "stem": "A better hull design raises Islandia's marginal product of capital from 5 to 6 percent, while the Bank keeps the real interest rate at 5 percent (\\( \\bar a = 0 \\), \\( \\bar b = 2 \\)). What happens?",
+   "options": [
+    {
+     "text": "Output rises 1 percent above potential, and the IS curve shifts up by 1 point.",
+     "correct": false,
+     "feedback": "Each point of \\( \\bar r \\) raises output by \\( \\bar b = 2 \\) points."
+    },
+    {
+     "text": "Output rises 2 percent above potential, and the economy moves along the IS curve.",
+     "correct": false,
+     "feedback": "Only a change in \\( R_t \\) is a movement along the curve; a new \\( \\bar r \\) shifts it."
+    },
+    {
+     "text": "Output rises 2 percent above potential, and the IS curve shifts up by 1 point.",
+     "correct": true,
+     "feedback": "Correct. A new tool earns 1 point more than a loan costs: \\( \\tilde Y = 0 - 2 \\times (5 - 6) = +2 \\)."
+    },
+    {
+     "text": "Output falls 2 percent below potential, and the IS curve shifts down by 1 point.",
+     "correct": false,
+     "feedback": "A higher return on capital makes investment more attractive, so output rises."
+    }
+   ],
+   "explanation": "Equation (3): a rise in \\( \\bar r \\) raises output by \\( \\bar b \\) points per point at a given \\( R_t \\), and shifts the IS curve up by the same amount as \\( \\bar r \\)."
+  },
+  {
+   "id": "P10",
+   "type": "tf",
+   "concept": "What shifts the IS curve (What the model predicts; Fig. 9)",
+   "stem": "A new technology that raises Islandia's actual and potential output in the same proportion leaves the IS curve where it is.",
+   "options": [
+    {
+     "text": "True",
+     "correct": true,
+     "feedback": "Correct. Potential output does not enter equation (3): if actual output rises in the same proportion, the gap \\( \\tilde Y_t \\) is unchanged."
+    },
+    {
+     "text": "False",
+     "correct": false,
+     "feedback": "\\( \\bar Y_t \\) is not in equation (3). When actual and potential output rise in the same proportion, short-run output does not change."
+    }
+   ],
+   "explanation": "Comparative statics: a change in potential output leaves the IS curve unchanged; changes in \\( \\bar a \\) or \\( \\bar r \\) shift it."
+  },
+  {
+   "id": "P11",
+   "type": "single",
+   "concept": "The IS curve with a multiplier (Key result: the IS curve with a multiplier)",
+   "stem": "Suppose islanders spend half of every change in short-run output, \\( \\bar x = 1/2 \\). The Treasury raises its purchases by 1 point of potential output, and the interest rate does not move. By how much does output rise?",
+   "options": [
+    {
+     "text": "1 percent of potential output",
+     "correct": false,
+     "feedback": "That is the first round only; extra income then raises consumption, round after round."
+    },
+    {
+     "text": "2 percent of potential output",
+     "correct": true,
+     "feedback": "Correct. The multiplier is \\( 1/(1 - 1/2) = 2 \\): 1 point from the purchases and 1 more from the rounds of extra consumption."
+    },
+    {
+     "text": "0.5 percent of potential output",
+     "correct": false,
+     "feedback": "That multiplies by \\( \\bar x \\) instead of dividing by \\( 1 - \\bar x \\)."
+    },
+    {
+     "text": "1.5 percent of potential output",
+     "correct": false,
+     "feedback": "1.5 is the multiplier when \\( \\bar x = 1/3 \\). With \\( \\bar x = 1/2 \\) it is larger."
+    }
+   ],
+   "explanation": "Equation (5): \\( \\tilde Y_t = [\\bar a - \\bar b(R_t - \\bar r)]/(1 - \\bar x) \\), so a 1-point rise in \\( \\bar a \\) raises output by \\( 1/(1-\\bar x) \\) points."
+  },
+  {
+   "id": "P12",
+   "type": "single",
+   "concept": "The multiplier, round by round (The multiplier: Solving the model, Step 3)",
+   "stem": "In Islandia's baseline with \\( \\bar x = 1/3 \\), the interest rate rises by 1 point, and investment falls by 2 points of potential output in the first round. How large is the <b>third</b> round of the fall in output?",
+   "options": [
+    {
+     "text": "About 0.67 points",
+     "correct": false,
+     "feedback": "0.67 points is the second round; each round is a third of the one before."
+    },
+    {
+     "text": "3 points",
+     "correct": false,
+     "feedback": "3 points is the total of all the rounds, \\( 2 \\times 1.5 \\)."
+    },
+    {
+     "text": "1 point",
+     "correct": false,
+     "feedback": "1 point is everything after the first round, \\( 3 - 2 \\), not the third round alone."
+    },
+    {
+     "text": "About 0.22 points",
+     "correct": true,
+     "feedback": "Correct. The rounds are 2, \\( \\tfrac{1}{3} \\times 2 = 0.67 \\), and \\( \\tfrac{1}{3} \\times 0.67 \\approx 0.22 \\) points."
+    }
+   ],
+   "explanation": "Step 3: the rounds form a geometric series, \\( 2(1 + \\bar x + \\bar x^2 + \\cdots) = 2/(1 - \\bar x) = 3 \\)."
+  },
+  {
+   "id": "P13",
+   "type": "tf",
+   "concept": "The size of the consumption response (The multiplier: Solving the model, Step 3)",
+   "stem": "The model needs \\( \\bar x &lt; 1 \\) because otherwise each round of spending would be at least as large as the one before, and the rounds would never die out.",
+   "options": [
+    {
+     "text": "True",
+     "correct": true,
+     "feedback": "Correct. With \\( \\bar x = 1 \\) the series \\( 1 + 1 + 1 + \\cdots \\) never stops growing, and \\( 1/(1 - \\bar x) \\) would divide by zero."
+    },
+    {
+     "text": "False",
+     "correct": false,
+     "feedback": "The geometric series \\( 1 + \\bar x + \\bar x^2 + \\cdots \\) has a finite sum only when \\( \\bar x &lt; 1 \\)."
+    }
+   ],
+   "explanation": "Step 3: the multiplier \\( 1/(1 - \\bar x) \\) is the sum of the rounds, which is finite only when each round is smaller than the one before."
+  },
+  {
+   "id": "P14",
+   "type": "multi",
+   "concept": "Comparative statics with a multiplier (The multiplier: What the model predicts)",
+   "stem": "In Islandia's baseline with \\( \\bar x = 1/3 \\), which statements are correct? (Select all that apply.)",
+   "options": [
+    {
+     "text": "The multiplier changes the form of the IS curve, so equation (3) no longer applies.",
+     "correct": false,
+     "feedback": "Equation (5) is equation (3) with larger coefficients, \\( \\bar a/(1-\\bar x) \\) and \\( \\bar b/(1-\\bar x) \\): the form is the same."
+    },
+    {
+     "text": "The multiplier shrinks the effect of a rise in the marginal product of capital.",
+     "correct": false,
+     "feedback": "A 1-point rise in \\( \\bar r \\) now raises output by \\( \\bar b/(1-\\bar x) = 3 \\) points, more than before."
+    },
+    {
+     "text": "A 1-point demand shock raises output by 1.5 percent at a given interest rate.",
+     "correct": true,
+     "feedback": "Correct. \\( 1/(1 - 1/3) = 1.5 \\)."
+    },
+    {
+     "text": "A 1-point rise in the interest rate lowers output by 3 percent.",
+     "correct": true,
+     "feedback": "Correct. \\( \\bar b/(1 - \\bar x) = 2 \\times 1.5 = 3 \\)."
+    }
+   ],
+   "explanation": "Equation (5): every effect of equation (3) is scaled up by \\( 1/(1 - \\bar x) = 1.5 \\), but the form of the curve stays the same."
+  },
+  {
+   "id": "P15",
+   "type": "single",
+   "concept": "Permanent income (Key result: permanent income)",
+   "stem": "With no interest (\\( R = 0 \\)), an islander earns 1, 5, 6, and 0 in the four periods of life. What is permanent income, the constant consumption level the islander can afford?",
+   "options": [
+    {
+     "text": "3",
+     "correct": true,
+     "feedback": "Correct. With \\( R = 0 \\), permanent income is average lifetime income: \\( (1 + 5 + 6 + 0)/4 = 3 \\)."
+    },
+    {
+     "text": "4",
+     "correct": false,
+     "feedback": "That averages only the three periods with income; the islander also consumes in the last period."
+    },
+    {
+     "text": "6",
+     "correct": false,
+     "feedback": "6 is the peak income; consuming that much every period would cost more than lifetime income."
+    },
+    {
+     "text": "12",
+     "correct": false,
+     "feedback": "12 is lifetime income in total; it has to cover four periods of consumption."
+    }
+   ],
+   "explanation": "Step 3: with \\( R = 0 \\) every weight is 1, so \\( y^p = \\frac{1}{T}\\sum_t y_t \\), the life-cycle model."
+  },
+  {
+   "id": "P16",
+   "type": "single",
+   "concept": "A windfall (Permanent income: Solving the model, Step 4)",
+   "stem": "The real interest rate is 4 percent, and an islander who plans to live forever wins a prize of 20,000. How much more can the islander consume every year, for good?",
+   "options": [
+    {
+     "text": "20,000 this year",
+     "correct": false,
+     "feedback": "Spending the whole prize at once would leave nothing for later years; smoothing spreads it."
+    },
+    {
+     "text": "20,800 a year",
+     "correct": false,
+     "feedback": "That adds the interest to the prize every year, which would cost far more than the prize is worth."
+    },
+    {
+     "text": "80 a year",
+     "correct": false,
+     "feedback": "That uses an interest rate of 0.4 percent; 4 percent of 20,000 is 800."
+    },
+    {
+     "text": "800 a year",
+     "correct": true,
+     "feedback": "Correct. By step 4, \\( \\Delta c = R\\,W = 0.04 \\times 20{,}000 = 800 \\) a year, whose present value is exactly the prize."
+    }
+   ],
+   "explanation": "Step 4: the permanent rise in consumption is the interest on the windfall, \\( R\\,W \\), which leaves the windfall itself untouched."
+  },
+  {
+   "id": "P17",
+   "type": "tf",
+   "concept": "The timing of taxes (Permanent income: Solving the model, Step 5)",
+   "stem": "The Treasury cuts an islander's tax by 1,000 today and pays for the cut by borrowing; next year it raises the same islander's tax by 1,020, with \\( R = 2 \\) percent. By the permanent-income logic, the islander consumes more today.",
+   "options": [
+    {
+     "text": "True",
+     "correct": false,
+     "feedback": "In present value the later tax is \\( 1{,}020/1.02 = 1{,}000 \\), exactly the cut, so permanent income and consumption do not change. The islander saves the cut."
+    },
+    {
+     "text": "False",
+     "correct": true,
+     "feedback": "Correct. The present value of the later tax equals the cut, so permanent income is unchanged: Ricardian equivalence."
+    }
+   ],
+   "explanation": "Step 5: only the present value of taxes matters for permanent income, not their timing."
+  },
+  {
+   "id": "P18",
+   "type": "multi",
+   "concept": "The life-cycle model (Fig. 5; Permanent income: Solving the model, Step 3)",
+   "stem": "In the life-cycle model with no interest, which statements are correct? (Select all that apply.)",
+   "options": [
+    {
+     "text": "In retirement, consumption falls to the level of retirement income.",
+     "correct": false,
+     "feedback": "Retirees keep consuming at the smooth level and live off what they saved in middle age."
+    },
+    {
+     "text": "Young people in school consume more than they earn.",
+     "correct": true,
+     "feedback": "Correct. They borrow or receive transfers, because consumption follows average lifetime income."
+    },
+    {
+     "text": "If people expect to live longer, with the same income profile, their constant consumption level falls.",
+     "correct": true,
+     "feedback": "Correct. The same lifetime income has to cover more years, so people save more in middle age."
+    },
+    {
+     "text": "People save in middle age, when income is above its lifetime average.",
+     "correct": true,
+     "feedback": "Correct. Saving in the high-income years pays for consumption later."
+    }
+   ],
+   "explanation": "With \\( R = 0 \\), consumption equals average lifetime income in every year: borrowing when young, saving in middle age, and dissaving in retirement."
+  },
+  {
+   "id": "P19",
+   "type": "single",
+   "concept": "Judging a fiscal stimulus (Fig. 6: Unemployment forecasts from the Congressional Budget Office)",
+   "stem": "Suppose a forecaster predicts unemployment of 8 percent without a fiscal stimulus and 7 percent with it. The stimulus passes, and unemployment turns out to be 9 percent. What can you conclude?",
+   "options": [
+    {
+     "text": "The stimulus raised unemployment by 2 points.",
+     "correct": false,
+     "feedback": "That treats the 7 percent forecast as what would have happened. We do not observe the path without the stimulus."
+    },
+    {
+     "text": "Little on its own: the stimulus may have done less, or demand may have been weaker.",
+     "correct": true,
+     "feedback": "Correct. The outcome is compared with a forecast, not with what would have happened without the stimulus, which we never see."
+    },
+    {
+     "text": "The stimulus worked exactly as forecast, because it lowered unemployment by 1 point.",
+     "correct": false,
+     "feedback": "Unemployment ended above both forecasts, so at least one assumption of the forecast was wrong."
+    },
+    {
+     "text": "The forecaster used the wrong multiplier, but demand was exactly as expected.",
+     "correct": false,
+     "feedback": "The data alone cannot tell a weaker stimulus from weaker private demand."
+    }
+   ],
+   "explanation": "The chapter's two readings of the 2009 forecasts: the stimulus worked less well than expected, or the economy without it would have been even weaker. A forecast miss cannot tell them apart."
+  },
+  {
+   "id": "P20",
+   "type": "single",
+   "concept": "How government spending is paid for (Permanent income: What the model predicts)",
+   "stem": "The Islandia Treasury raises its purchases, and islanders expect higher taxes, now or later, to pay for them. By the chapter's reasoning, what happens to the IS curve?",
+   "options": [
+    {
+     "text": "It shifts out, but by less than the rise in purchases, because permanent income and consumption fall.",
+     "correct": true,
+     "feedback": "Correct. \\( \\bar a_g \\) rises, but expected taxes lower \\( \\bar a_c \\), which offsets part of the shift."
+    },
+    {
+     "text": "It shifts out by more than the rise in purchases, because consumption rises along with them.",
+     "correct": false,
+     "feedback": "Expected taxes lower permanent income, so the consumption share falls, not rises."
+    },
+    {
+     "text": "It shifts in, because the taxes lower consumption by more than purchases rise.",
+     "correct": false,
+     "feedback": "In the chapter's reasoning the fall in consumption offsets only part of the rise in purchases."
+    },
+    {
+     "text": "It does not move; the economy moves along it.",
+     "correct": false,
+     "feedback": "A change in a demand share shifts the curve; only a change in \\( R_t \\) moves the economy along it."
+    }
+   ],
+   "explanation": "Extra purchases raise \\( \\bar a_g \\); if islanders expect to pay for them with taxes, \\( \\bar a_c \\) falls and offsets part of the shift."
+  }
+ ],
+ "exam": [
+  {
+   "id": "E01",
+   "type": "single",
+   "concept": "The investment equation (Model overview, The IS curve: Assumptions)",
+   "stem": "Suppose the normal investment share is \\( \\bar a_i = 18 \\) percent of potential output, \\( \\bar b = 1.5 \\), and the marginal product of capital is \\( \\bar r = 4 \\) percent. The real interest rate is 6 percent. What share of potential output is invested?",
+   "explanation": "Equation (2): \\( I_t/\\bar Y_t = \\bar a_i - \\bar b(R_t - \\bar r) \\), with a gap of 2 points between the interest rate and the marginal product of capital.",
+   "options": [
+    {
+     "text": "21 percent"
+    },
+    {
+     "text": "15 percent"
+    },
+    {
+     "text": "9 percent"
+    },
+    {
+     "text": "16 percent"
+    }
+   ]
+  },
+  {
+   "id": "E02",
+   "type": "tf",
+   "concept": "The interest rate and the return on capital (Model overview, The IS curve: Assumptions)",
+   "stem": "Because the Bank of Islandia can change the real interest rate within a day, the marginal product of capital \\( \\bar r \\) also jumps whenever the Bank changes \\( R_t \\).",
+   "explanation": "In the long run firms add capital until \\( \\bar r \\) equals the interest rate; in the short run the Bank moves \\( R_t \\) while \\( \\bar r \\) stays put, and the gap moves investment.",
+   "options": [
+    {
+     "text": "True"
+    },
+    {
+     "text": "False"
+    }
+   ]
+  },
+  {
+   "id": "E03",
+   "type": "single",
+   "concept": "Solving for short-run output (Key result: the IS curve)",
+   "stem": "Suppose \\( \\bar a = -1 \\), \\( \\bar b = 2.5 \\), and \\( \\bar r = 4 \\) percent, and the real interest rate is 3.2 percent. What is short-run output?",
+   "explanation": "Equation (3): \\( \\tilde Y_t = \\bar a - \\bar b(R_t - \\bar r) \\). A rate below the marginal product of capital adds \\( \\bar b \\) points of output for each point of gap, on top of the demand shock.",
+   "options": [
+    {
+     "text": "−3.0 percent"
+    },
+    {
+     "text": "+3.0 percent"
+    },
+    {
+     "text": "−1.0 percent"
+    },
+    {
+     "text": "+1.0 percent"
+    }
+   ]
+  },
+  {
+   "id": "E04",
+   "type": "single",
+   "concept": "The aggregate demand shock (Key result: the IS curve; What the model predicts)",
+   "stem": "Start from Islandia's baseline shares (consumption 65, investment 17, government purchases 20, exports 12, and imports 14 percent of potential output). Suppose the import share falls to 11 percent and the government purchases share rises to 21 percent. What is the new aggregate demand shock \\( \\bar a \\)?",
+   "explanation": "Equation (3): imports enter \\( \\bar a \\) with a minus sign, so a fall in imports raises \\( \\bar a \\), as does a rise in government purchases.",
+   "options": [
+    {
+     "text": "−2"
+    },
+    {
+     "text": "+2"
+    },
+    {
+     "text": "−4"
+    },
+    {
+     "text": "+4"
+    }
+   ]
+  },
+  {
+   "id": "E05",
+   "type": "single",
+   "concept": "The IS curve on a graph (Model overview, Solving the model, Step 6; Fig. 2)",
+   "stem": "With output on the horizontal axis and the real interest rate on the vertical axis, which change makes the IS curve <b>flatter</b>?",
+   "explanation": "The slope of the curve is \\( -1/\\bar b \\). Changes in \\( \\bar r \\) and \\( \\bar a \\) shift the curve without changing its slope, and potential output does not enter it.",
+   "options": [
+    {
+     "text": "Investment becomes more sensitive to the real interest rate."
+    },
+    {
+     "text": "The marginal product of capital rises."
+    },
+    {
+     "text": "Firms become more optimistic about new boat designs."
+    },
+    {
+     "text": "Potential output grows faster."
+    }
+   ]
+  },
+  {
+   "id": "E06",
+   "type": "single",
+   "concept": "Kinds of saving (Model overview, Solving the model, Step 7)",
+   "stem": "Suppose an economy is at potential, and in percent of potential output its consumption is 60, government purchases 22, taxes 21, exports 10, and imports 13. What is private saving?",
+   "explanation": "Equation (4): private saving \\( Y - T - C = 19 \\), government saving \\( T - G = -1 \\), and foreign saving \\( IM - EX = 3 \\) add up to investment, 21.",
+   "options": [
+    {
+     "text": "40"
+    },
+    {
+     "text": "21"
+    },
+    {
+     "text": "19"
+    },
+    {
+     "text": "18"
+    }
+   ]
+  },
+  {
+   "id": "E07",
+   "type": "multi",
+   "concept": "Equation (4) and the kinds of saving (Model overview, Solving the model, Step 7)",
+   "stem": "Which statements about equation (4), the national income identity rearranged into kinds of saving, are correct? (Select all that apply.)",
+   "explanation": "Equation (4): private saving, government saving (the budget surplus), and foreign saving (imports minus exports) together pay for investment, in every period.",
+   "options": [
+    {
+     "text": "Investment can be financed only by private saving."
+    },
+    {
+     "text": "If investment rises by 1 percent of potential output while private and foreign saving do not change, government saving rises by as much."
+    },
+    {
+     "text": "With output and taxes unchanged, higher consumption lowers private saving."
+    },
+    {
+     "text": "Government saving is the Treasury's purchases minus its tax revenue."
+    },
+    {
+     "text": "The letters IS stand for investment equals saving."
+    }
+   ]
+  },
+  {
+   "id": "E08",
+   "type": "single",
+   "concept": "Moving along or shifting the IS curve (What the model predicts; Figs. 3 and 4)",
+   "stem": "Suppose consumers become pessimistic and the consumption share falls by 3 points of potential output, while the real interest rate stays at \\( \\bar r \\) and \\( \\bar b = 2 \\). What happens?",
+   "explanation": "A demand shock changes \\( \\bar a \\) and shifts the whole curve. At \\( R = \\bar r \\) the interest-rate term is zero, so output moves one for one with \\( \\bar a \\), whatever \\( \\bar b \\).",
+   "options": [
+    {
+     "text": "The economy moves along the IS curve, and output falls 3 percent below potential."
+    },
+    {
+     "text": "The IS curve shifts left, and output falls 3 percent below potential."
+    },
+    {
+     "text": "The IS curve shifts left, and output falls 6 percent below potential."
+    },
+    {
+     "text": "The economy moves along the IS curve, and output falls 6 percent below potential."
+    }
+   ]
+  },
+  {
+   "id": "E09",
+   "type": "single",
+   "concept": "A change in the marginal product of capital (What the model predicts; Fig. 9)",
+   "stem": "Suppose \\( \\bar a = 0 \\) and \\( \\bar b = 3 \\). New technology raises the marginal product of capital from 4 to 4.6 percent, and at the same time the central bank raises the real interest rate from 4 to 5 percent. What is short-run output?",
+   "explanation": "Equation (3): only the gap \\( R_t - \\bar r \\) matters. The higher \\( \\bar r \\) offsets part of the rise in \\( R_t \\).",
+   "options": [
+    {
+     "text": "−1.2 percent"
+    },
+    {
+     "text": "−3.0 percent"
+    },
+    {
+     "text": "+1.2 percent"
+    },
+    {
+     "text": "−0.4 percent"
+    }
+   ]
+  },
+  {
+   "id": "E10",
+   "type": "tf",
+   "concept": "What shifts the IS curve (What the model predicts; Fig. 9)",
+   "stem": "According to the chapter, an earthquake that destroys part of the capital stock can push output above potential in the short run, if the capital that is left earns more.",
+   "explanation": "The earthquake lowers actual and potential output alike (no change in \\( \\tilde Y \\) from that), but it raises \\( \\bar r \\); with \\( R_t \\) unchanged, investment rebuilds and output rises above potential.",
+   "options": [
+    {
+     "text": "True"
+    },
+    {
+     "text": "False"
+    }
+   ]
+  },
+  {
+   "id": "E11",
+   "type": "single",
+   "concept": "The IS curve with a multiplier (Key result: the IS curve with a multiplier)",
+   "stem": "Suppose \\( \\bar x = 0.4 \\) and \\( \\bar b = 2 \\). The real interest rate rises by 1.5 points, and nothing else changes. By how much does short-run output change?",
+   "explanation": "Equation (5): every effect of equation (3) is divided by \\( 1 - \\bar x \\), here 0.6.",
+   "options": [
+    {
+     "text": "−5 percent"
+    },
+    {
+     "text": "−3 percent"
+    },
+    {
+     "text": "−1.8 percent"
+    },
+    {
+     "text": "−7.5 percent"
+    }
+   ]
+  },
+  {
+   "id": "E12",
+   "type": "single",
+   "concept": "The multiplier, round by round (The multiplier: Solving the model, Step 3)",
+   "stem": "Suppose consumption responds with \\( \\bar x = 0.25 \\), and a demand shock raises spending by 3 points of potential output in the first round. How large is the <b>second</b> round of the rise in output?",
+   "explanation": "Step 3: the rounds are 3, 0.75, 0.1875, and so on, adding up to \\( 3/(1 - 0.25) = 4 \\) points.",
+   "options": [
+    {
+     "text": "2.25 points"
+    },
+    {
+     "text": "4 points"
+    },
+    {
+     "text": "0.75 points"
+    },
+    {
+     "text": "1 point"
+    }
+   ]
+  },
+  {
+   "id": "E13",
+   "type": "tf",
+   "concept": "What the multiplier changes (The multiplier: What the model predicts)",
+   "stem": "With output on the horizontal axis and the real interest rate on the vertical axis, adding the multiplier makes the IS curve steeper.",
+   "explanation": "The multiplier scales up the response of output to the interest rate, so the line in the diagram gets flatter, from \\( -1/\\bar b \\) to \\( -(1-\\bar x)/\\bar b \\).",
+   "options": [
+    {
+     "text": "True"
+    },
+    {
+     "text": "False"
+    }
+   ]
+  },
+  {
+   "id": "E14",
+   "type": "multi",
+   "concept": "The multiplier at work (Key result: the IS curve with a multiplier)",
+   "stem": "Suppose \\( \\bar x = 0.5 \\), \\( \\bar b = 1.5 \\), and \\( \\bar r = 4 \\) percent, and a demand shock of \\( \\bar a = -3 \\) hits while the real interest rate is at \\( \\bar r \\). Which statements are correct? (Select all that apply.)",
+   "explanation": "Equation (5): the multiplier doubles the shock, but it also doubles the effect of a rate cut, so the cut that restores potential, \\( R = \\bar r + \\bar a/\\bar b \\), does not depend on \\( \\bar x \\).",
+   "options": [
+    {
+     "text": "Output falls 6 percent below potential."
+    },
+    {
+     "text": "A larger \\( \\bar x \\) would make the same shock lower output by less."
+    },
+    {
+     "text": "Without the multiplier, the same shock would also lower output by 6 percent."
+    },
+    {
+     "text": "Cutting the real interest rate to 2 percent brings output back to potential."
+    },
+    {
+     "text": "In the first round, before consumption reacts, output falls by 3 percent."
+    }
+   ]
+  },
+  {
+   "id": "E15",
+   "type": "single",
+   "concept": "Permanent income (Key result: permanent income)",
+   "stem": "Suppose a household lives two periods, earns nothing in period 0 and 22 in period 1, and can borrow and lend at \\( R = 10 \\) percent. What is its permanent income?",
+   "explanation": "Equation (6): \\( y^p \\) is the constant amount whose two-period stream has the same present value as income, \\( y^p(1 + 1/1.1) = 22/1.1 \\).",
+   "options": [
+    {
+     "text": "11.00"
+    },
+    {
+     "text": "10.00"
+    },
+    {
+     "text": "20.00"
+    },
+    {
+     "text": "10.48"
+    }
+   ]
+  },
+  {
+   "id": "E16",
+   "type": "single",
+   "concept": "A windfall (Permanent income: Solving the model, Step 4)",
+   "stem": "Suppose the real interest rate is 2.5 percent, and a household that plans to live forever wants to consume 1,500 more every year from next year on, for good. By the permanent-income reasoning of the chapter, how large a windfall would it need today?",
+   "explanation": "Step 4: a windfall \\( W \\) supports \\( \\Delta c = R\\,W \\) in every future period, so \\( W = \\Delta c/R \\).",
+   "options": [
+    {
+     "text": "1,500"
+    },
+    {
+     "text": "60,000"
+    },
+    {
+     "text": "37.50"
+    },
+    {
+     "text": "6,000"
+    }
+   ]
+  },
+  {
+   "id": "E17",
+   "type": "tf",
+   "concept": "Taxes and permanent income (Key result: permanent income; Permanent income: Solving the model, Step 5)",
+   "stem": "Suppose the Treasury cuts a household's tax by 5,000 today and raises it by 5,000 ten years from now, with no interest added, while the household can save and borrow at \\( R = 3 \\) percent. By the permanent-income logic, the household's consumption rises.",
+   "explanation": "Only the present value of taxes matters. A later tax of the same face value is worth less today, so this package lowers the present value of taxes and raises permanent income.",
+   "options": [
+    {
+     "text": "True"
+    },
+    {
+     "text": "False"
+    }
+   ]
+  },
+  {
+   "id": "E18",
+   "type": "multi",
+   "concept": "Predictions of the permanent-income theory (Permanent income: What the model predicts; Fig. 5)",
+   "stem": "Which predictions of the permanent-income theory does the chapter state? (Select all that apply.)",
+   "explanation": "People smooth consumption over their lives: it follows permanent income, which rises with lifetime earnings and falls when the present value of taxes rises.",
+   "options": [
+    {
+     "text": "A temporary fall in income lowers consumption by the same amount."
+    },
+    {
+     "text": "Consumption is smoother than income."
+    },
+    {
+     "text": "A household that expects higher future taxes to pay for today's government purchases consumes more today."
+    },
+    {
+     "text": "Working more years before retiring raises the constant level of consumption."
+    },
+    {
+     "text": "Consumption follows this year's income closely, because households cannot borrow."
+    }
+   ]
+  },
+  {
+   "id": "E19",
+   "type": "single",
+   "concept": "Judging a fiscal stimulus (Fig. 6: Unemployment forecasts from the Congressional Budget Office)",
+   "stem": "Suppose a forecast without a stimulus turns out too optimistic because households and firms spend less than the forecaster assumed, at every interest rate. In the IS curve, what did the forecaster misjudge?",
+   "explanation": "Spending that is weaker at every interest rate lowers the demand shares, so \\( \\bar a \\) falls and the IS curve shifts in. The chapter's reading of 2009: private demand may have been much weaker than anyone knew.",
+   "options": [
+    {
+     "text": "The slope \\( \\bar b \\): investment reacted more strongly to the interest rate than assumed."
+    },
+    {
+     "text": "Potential output \\( \\bar Y_t \\), which shifts the IS curve to the left when it falls."
+    },
+    {
+     "text": "The aggregate demand shock \\( \\bar a \\) was lower than assumed."
+    },
+    {
+     "text": "Nothing in the IS curve: weaker spending only moves the economy along it."
+    }
+   ]
+  },
+  {
+   "id": "E20",
+   "type": "single",
+   "concept": "How government spending is paid for (Permanent income: What the model predicts)",
+   "stem": "Suppose the Treasury moves purchases planned for next year to this year, with no change in total taxes or total purchases over time. By the chapter's reasoning, what happens to the IS curve this year?",
+   "explanation": "Ricardian equivalence is about how purchases are financed: taxes now or later. Spending moved forward with no extra tax burden leaves permanent income unchanged, so the curve shifts by the whole rise in \\( \\bar a_g \\).",
+   "options": [
+    {
+     "text": "It shifts out by less than the rise in purchases, because consumption falls to offset part of it."
+    },
+    {
+     "text": "It does not shift, because Ricardian equivalence cancels any change in purchases."
+    },
+    {
+     "text": "The economy moves along the curve, because the interest rate falls."
+    },
+    {
+     "text": "It shifts out by the full rise, because consumption does not change."
+    }
+   ]
+  }
+ ]
+}

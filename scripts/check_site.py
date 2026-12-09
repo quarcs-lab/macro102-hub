@@ -83,6 +83,19 @@ for lang in ('es','ja'):
  if tr.get('source_sha256')!=source:errors.append(f'{lang}.json: the English home-page strings changed since it was translated; update data/i18n/{lang}.json, then run check_site.py --stamp-i18n')
  for c in ('growth','recessions','inflation','employment','policy','global'):
   if not (R/f'assets/charts/{c}-{lang}.svg').is_file():errors.append(f'missing assets/charts/{c}-{lang}.svg')
+# For AI: every file of ai/catalog.json matches its size and SHA-256, the wheel and tools.json exist, and the page lists the tools
+cat=json.loads((R/'ai/catalog.json').read_text())
+for f in cat['files']:
+ fp=R/f['path']
+ if not fp.is_file() or fp.stat().st_size!=f['bytes'] or hashlib.sha256(fp.read_bytes()).hexdigest()!=f['sha256']:errors.append(f'ai/catalog.json: {f["path"]} is missing or changed; run scripts/build_ai.py')
+tools=json.loads((R/'mcp-dist/tools.json').read_text())
+if not (R/f'mcp-dist/macro102_mcp-{tools["version"]}-py3-none-any.whl').is_file():errors.append('mcp-dist: the wheel is missing')
+forai=(R/'for-ai.html').read_text()
+for g in tools['groups']:
+ for t in g['tools']:
+  if f'<code>{t["name"]}</code>' not in forai:errors.append(f'for-ai.html: tool {t["name"]} missing')
+for lang in ('','es/','ja/'):
+ if 'for-ai.html"' not in (R/lang/'index.html').read_text():errors.append(f'{lang}index.html: no For AI link')
 if a.remote:
  urls={r[key] for r in resources for key in ('book','slides','mindmap')}|{app['url'] for r in resources for app in r['apps'].values()}|{ep['audio_sources'][0]['src'] for ep in config['episodes']}
  def check(url):

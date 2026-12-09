@@ -1,0 +1,89 @@
+"""The server through a real stdio client against the local ai/ files."""
+import pytest
+
+pytestmark = pytest.mark.anyio
+
+
+async def test_tools_listed(mcp_call):
+    async with mcp_call.session() as s:
+        tools = {t.name for t in (await s.list_tools()).tools}
+        prompts = {p.name for p in (await s.list_prompts()).prompts}
+    assert {"frame_question", "map_outside_info", "learning_path", "read_section", "search_book", "get_quiz"} <= tools
+    assert len(tools) == 17
+    assert prompts == {"explain_with_book", "filter_web_info", "study_session", "quiz_me"}
+
+
+@pytest.mark.parametrize("question, expect", [
+    ("Why did the Fed raise interest rates so fast in 2022, and how does that lower inflation?", {"ch12", "ch13"}),
+    ("Can a poor country get rich just by saving and investing more?", {"ch05"}),
+    ("Is the US government debt sustainable when interest rates are higher than growth?", {"ch18"}),
+    ("Will tariffs reduce the trade deficit?", {"ch19"}),
+    ("Why is the yen so weak against the dollar?", {"ch20"}),
+    ("Could artificial intelligence raise long-run growth?", {"ch06"}),
+    ("Why do some countries have hyperinflation?", {"ch08"}),
+])
+async def test_frame_question_finds_the_model(mcp_call, question, expect):
+    r = await mcp_call("frame_question", question=question)
+    ids = [f["id"] for f in r["frame"]]
+    assert expect & set(ids[:2]), (question, ids)
+    f = r["frame"][0]
+    assert f["url"].startswith("https://quarcs-lab.github.io/macro102-site/notebooks/")
+    assert f["key_results"] and f["sections"] and r["answer_plan"] and r["cite"]
+    assert all(s["url"].startswith(f["url"]) for s in f["sections"])
+
+
+async def test_map_outside_info(mcp_call):
+    news = ("The European Central Bank cut its deposit rate by a quarter point on Thursday as euro-area inflation "
+            "eased toward its 2 percent target, while growth stayed weak.")
+    r = await mcp_call("map_outside_info", text=news)
+    ids = [f["id"] for f in r["filed_under"]]
+    assert {"ch12", "ch13"} & set(ids[:2]), ids
+    assert r["how_to_read_it"]
+
+
+async def test_chapter_lookup_and_sections(mcp_call):
+    for ref in ("ch05", "5", "Chapter 5", "Solow"):
+        r = await mcp_call("get_chapter", chapter=ref)
+        assert r["id"] == "ch05", ref
+    r = await mcp_call("get_chapter", chapter="C")
+    assert r["id"] == "appC"
+    r = await mcp_call("get_chapter", chapter="ch05")
+    assert len(r["learning_goals"]) >= 5 and r["key_results"] and r["notation"] and r["figures"]
+    s = await mcp_call("read_section", chapter="ch05", section="Model overview")
+    assert "Islandia" in s["text"] and "steady state" in s["text"] and s["url"].endswith("#model-overview")
+    s = await mcp_call("read_section", chapter="5", section="Fig. 4")
+    assert s["section"].startswith("Fig. 4") and "#fig.-4-" in s["url"]
+    bad = await mcp_call("get_chapter", chapter="zzz qqq")
+    assert "error" in bad
+
+
+async def test_search_concept_and_path(mcp_call):
+    r = await mcp_call("search_book", query="Okun's law", limit=5)
+    assert r["results"] and r["results"][0]["chapter"] == "ch09"
+    r = await mcp_call("get_concept", term="steady state")
+    assert any(w["chapter"] == "ch05" for c in r["defined_in"] for w in c["where"])
+    r = await mcp_call("learning_path", goal="the AS/AD model")
+    assert r["target"]["id"] == "ch13"
+    assert [c["id"] for c in r["first_read"]][-1] == "ch12"
+
+
+async def test_practice_and_quiz(mcp_call):
+    r = await mcp_call("get_check_questions", chapter="ch05", with_answers=False)
+    assert r["questions"] and "answer" not in r["questions"][0]
+    r = await mcp_call("get_practice_problems", chapter="ch05", kind="modeling")
+    assert "Problem" in r["text"]
+    r = await mcp_call("get_quiz", chapter="ch05", set="practice")
+    assert any(o.get("correct") for o in r["questions"][0]["options"])
+    r = await mcp_call("get_quiz", chapter="ch05", set="exam")
+    assert all("correct" not in o and "feedback" not in o for q in r["questions"] for o in q["options"])
+
+
+async def test_resources(mcp_call):
+    r = await mcp_call("get_resources", chapter="ch12")
+    assert "Lecture Slides" in r["resources"] and r["podcast"]
+    r = await mcp_call("get_data", chapter="ch05")
+    assert r["files"] and r["files"][0]["csv"].startswith("https://raw.githubusercontent.com/")
+    r = await mcp_call("read_podcast", chapter="ch05")
+    assert "HOST:" in r["text"]
+    r = await mcp_call("read_slides", chapter="ch05")
+    assert r["deck"].endswith("/slides/ch05/")

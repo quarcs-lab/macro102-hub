@@ -1,0 +1,1200 @@
+{
+ "meta": {
+  "chapter": "18",
+  "chapter_title": "The Government and the Macroeconomy",
+  "book_title": "Data Science and Macroeconomic Models",
+  "minutes": 40,
+  "pass_pct": 80,
+  "n_items": 25
+ },
+ "practice": [
+  {
+   "id": "P01",
+   "type": "single",
+   "concept": "Uses and sources of funds (Model overview, Key result: uses equal sources)",
+   "stem": "The Islandia Treasury sends a monthly pension to a retired islander. In the chapter's accounting, what is this payment?",
+   "options": [
+    {
+     "text": "A purchase of goods and services \\( G_t \\)",
+     "correct": false,
+     "feedback": "A purchase buys something, such as a harbor repair or a teacher's work. A pension buys nothing in return."
+    },
+    {
+     "text": "A transfer \\( Tr_t \\): a use of funds that buys nothing in return",
+     "correct": true,
+     "feedback": "Correct. Pensions and help for those out of work are transfers, one of the three uses of funds."
+    },
+    {
+     "text": "A source of funds for the Treasury",
+     "correct": false,
+     "feedback": "The Treasury pays the pension out, so it is a use of funds, not a source."
+    },
+    {
+     "text": "Interest on the debt \\( iB_t \\)",
+     "correct": false,
+     "feedback": "Interest is paid to the holders of government bonds, not to retirees."
+    }
+   ],
+   "explanation": "Equation (1): the uses are purchases \\( G_t \\), transfers \\( Tr_t \\), and interest \\( iB_t \\). A pension is a transfer."
+  },
+  {
+   "id": "P02",
+   "type": "single",
+   "concept": "Primary and total deficits (Model overview, The flow budget constraint)",
+   "stem": "Which deficit do newspapers and Table 18.1 quote, and does it include the interest on the debt?",
+   "options": [
+    {
+     "text": "The total deficit, which includes the interest on the debt",
+     "correct": true,
+     "feedback": "Correct. The total deficit is \\( G_t + iB_t - T_t \\)."
+    },
+    {
+     "text": "The primary deficit, which includes the interest on the debt",
+     "correct": false,
+     "feedback": "The primary deficit, \\( G_t - T_t \\), leaves interest out; newspapers quote the total deficit."
+    },
+    {
+     "text": "The total deficit, which leaves out the interest on the debt",
+     "correct": false,
+     "feedback": "The total deficit is the one that includes interest: \\( G_t + iB_t - T_t \\)."
+    },
+    {
+     "text": "The primary deficit, which leaves out the interest on the debt",
+     "correct": false,
+     "feedback": "The primary deficit does leave interest out, but newspapers and Table 18.1 quote the total deficit."
+    }
+   ],
+   "explanation": "Total deficit \\( G_t + iB_t - T_t \\) (quoted in the news); primary deficit \\( G_t - T_t \\) (what this year's policy adds to the debt)."
+  },
+  {
+   "id": "P03",
+   "type": "single",
+   "concept": "The flow budget constraint (Key result: the flow budget constraint)",
+   "stem": "Suppose the Treasury owes \\( B_t = 40 \\) at \\( i = 0.04 \\), spends \\( G_t = 10 \\) (excluding interest), and collects taxes \\( T_t = 9 \\). What is next year's debt \\( B_{t+1} \\)?",
+   "options": [
+    {
+     "text": "41.0",
+     "correct": false,
+     "feedback": "This leaves out the interest on the old debt, \\( 0.04 \\times 40 = 1.6 \\)."
+    },
+    {
+     "text": "40.6",
+     "correct": false,
+     "feedback": "The primary deficit, \\( G_t - T_t = 1 \\), is added, not subtracted."
+    },
+    {
+     "text": "42.6",
+     "correct": true,
+     "feedback": "Correct. \\( B_{t+1} = 1.04 \\times 40 + 10 - 9 = 41.6 + 1 = 42.6 \\)."
+    },
+    {
+     "text": "2.6",
+     "correct": false,
+     "feedback": "This is the change in the debt, \\( \\Delta B_{t+1} \\); the question asks for its level."
+    }
+   ],
+   "explanation": "Equation (2): \\( B_{t+1} = (1+i)B_t + G_t - T_t \\). The total deficit, 2.6, is the new borrowing."
+  },
+  {
+   "id": "P04",
+   "type": "tf",
+   "concept": "How fast the debt grows (The flow budget constraint, What the model predicts)",
+   "stem": "With a balanced primary budget, where taxes just cover spending excluding interest, the government's debt stays constant.",
+   "options": [
+    {
+     "text": "True",
+     "correct": false,
+     "feedback": "Taxes cover current spending but not the interest, which is borrowed: the debt grows at the rate \\( i \\)."
+    },
+    {
+     "text": "False",
+     "correct": true,
+     "feedback": "Correct. The interest is borrowed, so \\( B_{t+1} = (1+i)B_t \\): the debt grows at the rate \\( i \\)."
+    }
+   ],
+   "explanation": "Divide equation (2) by \\( B_t \\): \\( \\Delta B_{t+1}/B_t = i + (G_t - T_t)/B_t \\). With \\( G_t = T_t \\), the debt grows at \\( i \\)."
+  },
+  {
+   "id": "P05",
+   "type": "single",
+   "concept": "Holding the debt constant (The flow budget constraint, What the model predicts)",
+   "stem": "The Treasury owes 5 billion at 5 percent interest and spends 4 billion (excluding interest). How large must taxes be to keep the debt at exactly 5 billion next year?",
+   "options": [
+    {
+     "text": "4.00 billion",
+     "correct": false,
+     "feedback": "With taxes of 4 billion the primary budget is balanced, but the interest of 0.25 billion is borrowed and the debt grows."
+    },
+    {
+     "text": "3.75 billion",
+     "correct": false,
+     "feedback": "The interest must be covered by a surplus, so it is added to spending, not subtracted."
+    },
+    {
+     "text": "4.25 billion",
+     "correct": true,
+     "feedback": "Correct. A primary surplus equal to the interest bill, \\( 0.05 \\times 5 = 0.25 \\), keeps the debt constant: taxes of \\( 4 + 0.25 = 4.25 \\)."
+    },
+    {
+     "text": "5.25 billion",
+     "correct": false,
+     "feedback": "This is next year's debt with a balanced primary budget, not the taxes."
+    }
+   ],
+   "explanation": "Equation (2): the debt stays put when \\( G_t - T_t = -iB_t \\), a primary surplus as large as the interest bill. The total budget is then balanced."
+  },
+  {
+   "id": "P06",
+   "type": "single",
+   "concept": "The intertemporal budget constraint (Key result: the intertemporal budget constraint)",
+   "stem": "Suppose a government starts with no debt, \\( B_1 = 0 \\), the interest rate is \\( i = 0.10 \\), spending is \\( G_1 = 10 \\) and \\( G_2 = 11 \\), and period-1 taxes are \\( T_1 = 8 \\). With no debt left after period 2, what must period-2 taxes \\( T_2 \\) be?",
+   "options": [
+    {
+     "text": "13.20",
+     "correct": true,
+     "feedback": "Correct. \\( B_2 = 10 - 8 = 2 \\), and \\( T_2 = 1.1 \\times 2 + 11 = 13.2 \\)."
+    },
+    {
+     "text": "13.00",
+     "correct": false,
+     "feedback": "This leaves out the interest on the period-1 borrowing: the 2 borrowed must be repaid as \\( 1.1 \\times 2 = 2.2 \\)."
+    },
+    {
+     "text": "11.00",
+     "correct": false,
+     "feedback": "This covers period-2 spending only; the period-1 deficit must be repaid, with interest."
+    },
+    {
+     "text": "13.42",
+     "correct": false,
+     "feedback": "This charges interest twice, \\( 1.1^2 \\times 2 \\); the period-1 deficit is borrowed for one period."
+    }
+   ],
+   "explanation": "Equation (3): \\( G_1 + G_2/(1+i) + (1+i)B_1 = T_1 + T_2/(1+i) \\), so \\( T_2 = (1+i)[(1+i)B_1 + G_1 - T_1] + G_2 \\)."
+  },
+  {
+   "id": "P07",
+   "type": "single",
+   "concept": "Comparative statics of future taxes (The intertemporal budget constraint, What the model predicts)",
+   "stem": "In the chapter's example (\\( B_1 = 25 \\), \\( G_1 = G_2 = 7 \\), \\( T_1 = 5 \\), \\( i = 0.05 \\)), \\( T_2 \\approx 36.66 \\). The Treasury cuts period-1 taxes from 5 to 4, with spending unchanged. What must period-2 taxes be now?",
+   "options": [
+    {
+     "text": "About 36.66",
+     "correct": false,
+     "feedback": "The tax cut is borrowed, so period-2 taxes must rise."
+    },
+    {
+     "text": "About 37.66",
+     "correct": false,
+     "feedback": "This adds the cut without interest. The borrowed unit must be repaid with interest: \\( 1+i = 1.05 \\)."
+    },
+    {
+     "text": "About 37.77",
+     "correct": false,
+     "feedback": "This compounds the cut over two periods; the period-1 cut is borrowed for one period only."
+    },
+    {
+     "text": "About 37.71",
+     "correct": true,
+     "feedback": "Correct. \\( T_2 \\) rises by \\( 1+i = 1.05 \\): \\( B_2 = 1.05 \\times 25 + 7 - 4 = 29.25 \\) and \\( T_2 = 1.05 \\times 29.25 + 7 \\approx 37.71 \\)."
+    }
+   ],
+   "explanation": "The comparative statics of equation (3): a one-unit tax cut in period 1 raises \\( T_2 \\) by \\( 1+i \\). A tax cut now is a tax rise later."
+  },
+  {
+   "id": "P08",
+   "type": "tf",
+   "concept": "Ricardian equivalence (The intertemporal budget constraint, What the model predicts)",
+   "stem": "Islanders look ahead and save every unit of a debt-financed tax cut in period 1. Then their consumption in period 1 does not change.",
+   "options": [
+    {
+     "text": "True",
+     "correct": true,
+     "feedback": "Correct. Saving the cut, with interest, pays exactly for the higher taxes of period 2: this is Ricardian equivalence."
+    },
+    {
+     "text": "False",
+     "correct": false,
+     "feedback": "If islanders save the whole cut, their spending is the same as before; the saving, with interest, pays the later taxes."
+    }
+   ],
+   "explanation": "Saving the whole cut, with interest, exactly pays the higher period-2 taxes, so period-1 consumption does not change: Ricardian equivalence."
+  },
+  {
+   "id": "P09",
+   "type": "multi",
+   "concept": "Balancing the budget in present value (The intertemporal budget constraint)",
+   "stem": "Suppose a government starts with no debt (\\( B_1 = 0 \\)) and runs a primary deficit in period 1, and no debt may be left after period 2. Which statements are correct? (Select all that apply.)",
+   "options": [
+    {
+     "text": "It must run a primary surplus in period 2.",
+     "correct": true,
+     "feedback": "Correct. By equation (4), with \\( B_1 = 0 \\), the two balances must add up to zero in present value."
+    },
+    {
+     "text": "Its period-2 surplus must equal its period-1 deficit times \\( 1+i \\).",
+     "correct": true,
+     "feedback": "Correct. The deficit is borrowed for one period and repaid with interest."
+    },
+    {
+     "text": "It can avoid any later surplus by borrowing again in period 2.",
+     "correct": false,
+     "feedback": "After period 2 nobody lends: \\( B_3 = 0 \\), so the debt must be repaid in period 2."
+    },
+    {
+     "text": "The present value of its period-2 surplus must exceed its period-1 deficit.",
+     "correct": false,
+     "feedback": "In present value the surplus exactly equals the deficit; only in period-2 money is it larger, by the factor \\( 1+i \\)."
+    },
+    {
+     "text": "In general, with a third period, an amount paid in period 3 would be discounted by \\( (1+i)^2 \\).",
+     "correct": true,
+     "feedback": "Correct. With \\( N \\) periods, an amount of period \\( t \\) is divided by \\( (1+i)^{t-1} \\)."
+    }
+   ],
+   "explanation": "Equation (4) with \\( B_1 = 0 \\): \\( (T_1 - G_1) + (T_2 - G_2)/(1+i) = 0 \\). A deficit now needs a surplus of the same present value later."
+  },
+  {
+   "id": "P10",
+   "type": "single",
+   "concept": "The law of motion of the debt-GDP ratio (Key result: the law of motion of the debt-GDP ratio)",
+   "stem": "Suppose last year's debt-GDP ratio was 60 percent, \\( i = 0.05 \\), \\( g = 0.03 \\), and this year's primary deficit is 2 percent of GDP. What is this year's ratio by equation (5)?",
+   "options": [
+    {
+     "text": "61.2 percent",
+     "correct": false,
+     "feedback": "This leaves out this year's primary deficit of 2 percent of GDP."
+    },
+    {
+     "text": "63.2 percent",
+     "correct": true,
+     "feedback": "Correct. \\( b_t = (1.05/1.03) \\times 60 + 2 \\approx 61.17 + 2 = 63.2 \\)."
+    },
+    {
+     "text": "65.0 percent",
+     "correct": false,
+     "feedback": "This lets the debt grow at \\( i \\) but forgets that GDP grows too: the factor is \\( (1+i)/(1+g) \\)."
+    },
+    {
+     "text": "60.9 percent",
+     "correct": false,
+     "feedback": "The factor is upside down: it is \\( (1+i)/(1+g) \\), not \\( (1+g)/(1+i) \\)."
+    }
+   ],
+   "explanation": "Equation (5): \\( b_t = \\frac{1+i}{1+g}\\,b_{t-1} + d_t \\). Interest pushes the old debt up, GDP growth pulls the ratio down, and the primary deficit adds on top."
+  },
+  {
+   "id": "P11",
+   "type": "single",
+   "concept": "The change in the debt-GDP ratio (Key result: equation 6)",
+   "stem": "Suppose the debt ratio is 100 percent of GDP, \\( i = 0.04 \\), \\( g = 0.05 \\), and the primary deficit is 0.5 percent of GDP. By about how much does the ratio change this year, by the approximation in equation (6)?",
+   "options": [
+    {
+     "text": "It rises by about 1.5 points.",
+     "correct": false,
+     "feedback": "With \\( g > i \\) the term \\( (i-g)\\,b \\) is negative: it subtracts 1 point."
+    },
+    {
+     "text": "It rises by about 0.5 points.",
+     "correct": false,
+     "feedback": "This counts the primary deficit but forgets the term \\( (i-g)\\,b = -1 \\)."
+    },
+    {
+     "text": "It falls by about 1.0 point.",
+     "correct": false,
+     "feedback": "This counts growth outrunning interest but forgets the primary deficit of 0.5."
+    },
+    {
+     "text": "It falls by about 0.5 points.",
+     "correct": true,
+     "feedback": "Correct. \\( (i-g)\\,b + d \\approx -0.01 \\times 100 + 0.5 = -0.5 \\) points."
+    }
+   ],
+   "explanation": "Equation (6): \\( b_t - b_{t-1} \\approx (i-g)\\,b_{t-1} + d_t \\). Growth faster than interest shrinks the ratio, here by more than the primary deficit adds."
+  },
+  {
+   "id": "P12",
+   "type": "single",
+   "concept": "The stabilizing primary surplus (Key result: the stabilizing surplus and the path of the ratio)",
+   "stem": "Islandia's debt is 99.5 percent of GDP and nominal GDP grows at 4 percent. Lenders grow nervous and the interest rate rises to 6 percent. What primary surplus now keeps the ratio constant?",
+   "options": [
+    {
+     "text": "About 1.91 percent of GDP",
+     "correct": true,
+     "feedback": "Correct. \\( -d = (0.06 - 0.04)/1.04 \\times 99.5 \\approx 1.91 \\), twice the surplus needed at 5 percent."
+    },
+    {
+     "text": "About 5.97 percent of GDP",
+     "correct": false,
+     "feedback": "This is the whole interest bill, \\( i\\,b \\); growth of GDP pays for part of it."
+    },
+    {
+     "text": "About 0.96 percent of GDP",
+     "correct": false,
+     "feedback": "This is the surplus needed at an interest rate of 5 percent; the rate is now 6 percent."
+    },
+    {
+     "text": "About 1.99 percent of GDP",
+     "correct": false,
+     "feedback": "This is the approximation \\( (i-g)\\,b \\). Equation (7) divides by \\( 1+g \\)."
+    }
+   ],
+   "explanation": "Equation (7): \\( -d = \\frac{i-g}{1+g}\\,b \\). A higher interest rate raises the surplus that holds the ratio still."
+  },
+  {
+   "id": "P13",
+   "type": "single",
+   "concept": "The steady-state debt ratio (Key result: the stabilizing surplus and the path of the ratio)",
+   "stem": "With \\( i = 0.03 \\), \\( g = 0.04 \\), and a primary deficit of 2 percent of GDP forever, where does Islandia's debt ratio head?",
+   "options": [
+    {
+     "text": "About 208 percent of GDP",
+     "correct": true,
+     "feedback": "Correct. \\( b^* = (1.04/0.01) \\times 2 = 208 \\)."
+    },
+    {
+     "text": "About 200 percent of GDP",
+     "correct": false,
+     "feedback": "This drops the factor \\( 1+g \\): \\( b^* = \\frac{1+g}{g-i}\\,d \\)."
+    },
+    {
+     "text": "About 67 percent of GDP",
+     "correct": false,
+     "feedback": "This divides by \\( i \\) alone; the steady state depends on the gap \\( g - i \\)."
+    },
+    {
+     "text": "It grows without limit.",
+     "correct": false,
+     "feedback": "With \\( i \\lt g \\), \\( a = (1+i)/(1+g) \\lt 1 \\), so the ratio converges to \\( b^* \\)."
+    }
+   ],
+   "explanation": "Equation (8): \\( b^* = \\frac{1+g}{g-i}\\,d \\). With \\( i \\lt g \\) the ratio converges to it, slowly: the gap closes by about 1 percent a year."
+  },
+  {
+   "id": "P14",
+   "type": "multi",
+   "concept": "Sustainability conditions (The debt-GDP ratio and sustainability, What the model predicts)",
+   "stem": "Suppose the interest rate on the debt stays below nominal GDP growth, \\( i \\lt g \\), and the primary deficit is the same share of GDP every year. Which statements are correct? (Select all that apply.)",
+   "options": [
+    {
+     "text": "The ratio converges to \\( b^* \\) from any starting ratio.",
+     "correct": true,
+     "feedback": "Correct. With \\( i \\lt g \\), \\( a^t \\) shrinks to zero, so the gap to \\( b^* \\) disappears."
+    },
+    {
+     "text": "The dollar value of the debt stops growing.",
+     "correct": false,
+     "feedback": "The dollar debt grows forever; it is the ratio to GDP that settles."
+    },
+    {
+     "text": "A constant primary deficit forever is compatible with a finite debt ratio.",
+     "correct": true,
+     "feedback": "Correct. \\( b^* = \\frac{1+g}{g-i}\\,d \\) is finite."
+    },
+    {
+     "text": "Holding the ratio constant takes a primary surplus.",
+     "correct": false,
+     "feedback": "With \\( i \\lt g \\), equation (7) gives a negative \\( -d \\): a primary deficit holds the ratio still."
+    }
+   ],
+   "explanation": "Sustainability: with \\( i \\lt g \\) the ratio converges to the finite \\( b^* \\) of equation (8), even though the dollar debt keeps growing."
+  },
+  {
+   "id": "P15",
+   "type": "tf",
+   "concept": "Comparative statics of the debt ratio (The debt-GDP ratio and sustainability, What the model predicts)",
+   "stem": "Near a debt ratio of 100 percent of GDP, one more point of interest raises the yearly change in the ratio by much less than one more point of primary deficit does.",
+   "options": [
+    {
+     "text": "True",
+     "correct": false,
+     "feedback": "Revisit the table of comparative statics: one point of \\( i \\) adds about \\( b_{t-1}/100 \\) points."
+    },
+    {
+     "text": "False",
+     "correct": true,
+     "feedback": "Correct. One point of \\( i \\) adds about \\( b_{t-1}/100 = 1 \\) point near 100 percent, the same as one point of primary deficit."
+    }
+   ],
+   "explanation": "Equation (6): a one-point rise in \\( i \\) adds about \\( b_{t-1}/100 \\) points to the change in the ratio. Near 100 percent, interest weighs as much as the primary deficit."
+  },
+  {
+   "id": "P16",
+   "type": "single",
+   "concept": "Inflation and the debt ratio (The debt-GDP ratio and sustainability, What the model predicts)",
+   "stem": "The Bank of Islandia lets inflation rise by surprise, after the Treasury has sold its bonds at a fixed interest rate. Why does the debt-GDP ratio fall?",
+   "options": [
+    {
+     "text": "Because the higher inflation raises the interest rate on the old bonds.",
+     "correct": false,
+     "feedback": "The old bonds were sold at a fixed rate, so their interest rate does not change."
+    },
+    {
+     "text": "Because nominal GDP grows faster while the interest rate on the old bonds stays fixed.",
+     "correct": true,
+     "feedback": "Correct. \\( g \\) rises and \\( i \\) does not, so \\( (1+i)/(1+g) \\) falls and the ratio shrinks."
+    },
+    {
+     "text": "Because inflation lowers the primary deficit to zero.",
+     "correct": false,
+     "feedback": "The primary deficit is a policy choice; the effect works through \\( (1+i)/(1+g) \\)."
+    },
+    {
+     "text": "Because the Treasury repays part of the debt with the inflation tax.",
+     "correct": false,
+     "feedback": "Nothing is repaid: the debt in money is the same as without the surprise, but nominal GDP grows faster."
+    }
+   ],
+   "explanation": "Equation (5): a surprise rise in inflation raises \\( g \\) while \\( i \\) on the old bonds is fixed, so the factor \\( (1+i)/(1+g) \\) falls and the ratio shrinks."
+  },
+  {
+   "id": "P17",
+   "type": "tf",
+   "concept": "Confidence and default (The debt-GDP ratio and sustainability, What the model predicts)",
+   "stem": "When lenders begin to doubt that they will be repaid and demand a higher interest rate, the primary surplus needed to hold the debt ratio constant rises.",
+   "options": [
+    {
+     "text": "True",
+     "correct": true,
+     "feedback": "Correct. By equation (7), a higher \\( i \\) raises \\( -d = \\frac{i-g}{1+g}\\,b \\)."
+    },
+    {
+     "text": "False",
+     "correct": false,
+     "feedback": "Revisit equation (7): the stabilizing surplus rises with \\( i \\)."
+    }
+   ],
+   "explanation": "A higher \\( i \\) raises \\( a \\) and the surplus of equation (7). The fear can fulfill itself: a larger surplus is harder to deliver, which raises the doubts further."
+  },
+  {
+   "id": "P18",
+   "type": "single",
+   "concept": "Deficits, growth, and the debt ratio (Fig. 2; Key numbers: primary deficits and growth)",
+   "stem": "Suppose for many years the interest rate on the debt is below nominal GDP growth, and the primary budget is balanced. What happens to the debt in dollars and to the debt-GDP ratio?",
+   "options": [
+    {
+     "text": "The debt in dollars stays the same, and the ratio falls.",
+     "correct": false,
+     "feedback": "With a balanced primary budget the interest is borrowed, so the dollar debt grows at \\( i \\)."
+    },
+    {
+     "text": "The debt in dollars grows, and the ratio rises.",
+     "correct": false,
+     "feedback": "The ratio grows at about \\( i - g \\), which is negative here."
+    },
+    {
+     "text": "The debt in dollars grows, and the ratio falls.",
+     "correct": true,
+     "feedback": "Correct. The debt grows at \\( i \\), GDP at the faster \\( g \\), so the ratio falls at about \\( g - i \\)."
+    },
+    {
+     "text": "The debt in dollars stays the same, and the ratio rises.",
+     "correct": false,
+     "feedback": "Neither part holds: interest is borrowed, and GDP outgrows the debt."
+    }
+   ],
+   "explanation": "The growth rule for a ratio: \\( g_b = g_B - g_Y \\approx i - g \\) with a balanced primary budget. The country outgrows its debt."
+  },
+  {
+   "id": "P19",
+   "type": "single",
+   "concept": "The saving-investment identity (Key result: the saving-investment identity and crowding out)",
+   "stem": "In percent of GDP, suppose \\( C = 60 \\), \\( I = 20 \\), \\( G = 22 \\), \\( T = 20 \\), \\( EX = 12 \\), and \\( IM = 14 \\). How large is foreign saving?",
+   "options": [
+    {
+     "text": "−2 percent of GDP",
+     "correct": false,
+     "feedback": "Foreign saving is \\( IM - EX \\), not \\( EX - IM \\): imports above exports mean foreigners lend to us."
+    },
+    {
+     "text": "26 percent of GDP",
+     "correct": false,
+     "feedback": "Foreign saving is the gap between imports and exports, not their sum."
+    },
+    {
+     "text": "20 percent of GDP",
+     "correct": false,
+     "feedback": "This is private saving, \\( Y - T - C = 100 - 20 - 60 \\)."
+    },
+    {
+     "text": "2 percent of GDP",
+     "correct": true,
+     "feedback": "Correct. \\( IM - EX = 14 - 12 = 2 \\). Private saving 20, government saving −2, and foreign saving 2 add up to \\( I = 20 \\)."
+    }
+   ],
+   "explanation": "Equation (9): private saving \\( Y-T-C \\), government saving \\( T-G \\), and foreign saving \\( IM-EX \\) add up to investment."
+  },
+  {
+   "id": "P20",
+   "type": "single",
+   "concept": "Crowding out (Key result: the saving-investment identity and crowding out)",
+   "stem": "The Treasury's deficit rises by 2 percent of GDP. Islanders save a quarter of it (\\( \\theta = 0.25 \\)) and Mainland lends another quarter (\\( \\phi = 0.25 \\)). By how much does investment change?",
+   "options": [
+    {
+     "text": "−2 percent of GDP",
+     "correct": false,
+     "feedback": "This is full crowding out, with no response of private or foreign saving."
+    },
+    {
+     "text": "−1 percent of GDP",
+     "correct": true,
+     "feedback": "Correct. \\( \\Delta I = -(1 - 0.25 - 0.25) \\times 2 = -1 \\): half of the deficit is crowded out."
+    },
+    {
+     "text": "−1.5 percent of GDP",
+     "correct": false,
+     "feedback": "This counts only the private response; foreign saving also covers a quarter."
+    },
+    {
+     "text": "0",
+     "correct": false,
+     "feedback": "Investment is unchanged only when other saving covers the whole deficit, \\( \\theta + \\phi = 1 \\)."
+    }
+   ],
+   "explanation": "Equation (10): \\( \\Delta I = -(1-\\theta-\\phi)\\,\\Delta \\). The part of the deficit that private and foreign saving do not make up comes out of investment."
+  },
+  {
+   "id": "P21",
+   "type": "multi",
+   "concept": "Reading crowding out (Saving, investment and crowding out; Fig. 5)",
+   "stem": "Which statements about crowding out are correct? (Select all that apply.)",
+   "options": [
+    {
+     "text": "If households save the whole tax cut (\\( \\theta = 1 \\)), a deficit does not lower investment.",
+     "correct": true,
+     "feedback": "Correct. Private saving rises as much as government saving falls (Ricardian equivalence)."
+    },
+    {
+     "text": "With \\( \\theta = 0.5 \\) and \\( \\phi = 0 \\), investment falls by half of the deficit.",
+     "correct": true,
+     "feedback": "Correct. \\( \\Delta I = -(1 - 0.5)\\,\\Delta \\)."
+    },
+    {
+     "text": "Foreign saving can never finance a domestic deficit, because foreigners do not buy domestic bonds.",
+     "correct": false,
+     "feedback": "Foreign saving \\( IM - EX \\) is one of the three sources in equation (9); \\( \\phi > 0 \\) lets foreigners finance part of a deficit."
+    },
+    {
+     "text": "With no response of private or foreign saving, investment falls by the whole deficit.",
+     "correct": true,
+     "feedback": "Correct. This is full crowding out, \\( \\Delta I = -\\Delta \\)."
+    }
+   ],
+   "explanation": "Equation (10): the response of private saving \\( \\theta \\) and of foreign saving \\( \\phi \\) decide how much of a deficit comes out of investment."
+  },
+  {
+   "id": "P22",
+   "type": "single",
+   "concept": "Measuring government across countries (Spending and debt around the world, Figs. 3–4)",
+   "stem": "Why does the chapter compare countries with general government spending rather than central (federal) government spending?",
+   "options": [
+    {
+     "text": "Because only general government data are measured in percent of GDP.",
+     "correct": false,
+     "feedback": "Both measures can be expressed in percent of GDP; the difference is which levels of government they cover."
+    },
+    {
+     "text": "Because general government leaves out transfers, which countries define differently.",
+     "correct": false,
+     "feedback": "General government includes transfers; what it adds is all levels of government."
+    },
+    {
+     "text": "Because central governments do not borrow.",
+     "correct": false,
+     "feedback": "Central governments borrow; the point is which levels of government are counted."
+    },
+    {
+     "text": "Because it counts all levels of government, which countries divide differently.",
+     "correct": true,
+     "feedback": "Correct. In some countries states and cities spend a lot, in others the center does; general government counts them all."
+    }
+   ],
+   "explanation": "General government adds all levels of government, so the size of government can be compared across countries whatever their federal structure."
+  },
+  {
+   "id": "P23",
+   "type": "single",
+   "concept": "The growth of the health share (Key result: the growth of the health share)",
+   "stem": "On Islandia the cost per recipient grows 3 percent a year, income per person 2 percent, and the share of recipients 1 percent. About how fast does the health share of GDP grow, and in about how many years does it double?",
+   "options": [
+    {
+     "text": "About 6 percent a year; it doubles in about 12 years",
+     "correct": false,
+     "feedback": "Income growth is subtracted, not added: \\( g_h = g_{N_r/N} + (g_c - g_y) \\)."
+    },
+    {
+     "text": "About 1 percent a year; it doubles in about 70 years",
+     "correct": false,
+     "feedback": "This leaves out the growing share of recipients, which adds 1 more point."
+    },
+    {
+     "text": "About 2 percent a year; it doubles in about 35 years",
+     "correct": true,
+     "feedback": "Correct. \\( g_h \\approx 1 + (3 - 2) = 2 \\) percent, and by the rule of 70 it doubles in about \\( 70/2 = 35 \\) years."
+    },
+    {
+     "text": "About 4 percent a year; it doubles in about 18 years",
+     "correct": false,
+     "feedback": "This leaves out income growth; costs only raise the share by as much as they outpace income."
+    }
+   ],
+   "explanation": "Equation (11): \\( g_h = g_{N_r/N} + (g_c - g_y) \\). Aging and costs that outpace income each add to the growth of the health share."
+  },
+  {
+   "id": "P24",
+   "type": "tf",
+   "concept": "Health spending and the budget (The arithmetic of rising health spending, What the model predicts)",
+   "stem": "The Treasury keeps revenue at a fixed share of GDP while the health share keeps rising. Even if \\( i = g \\), the debt ratio keeps climbing.",
+   "options": [
+    {
+     "text": "True",
+     "correct": true,
+     "feedback": "Correct. The primary deficit ratio rises every year, and with \\( i = g \\) equation (5) becomes \\( b_t = b_{t-1} + d_t \\): the ratio adds up ever larger deficits."
+    },
+    {
+     "text": "False",
+     "correct": false,
+     "feedback": "With \\( i = g \\), the ratio adds up the primary deficits, and these rise every year with the health share."
+    }
+   ],
+   "explanation": "With \\( i = g \\), \\( b_t = b_{t-1} + d_t \\). Only higher taxes or lower spending elsewhere can stop the rise."
+  },
+  {
+   "id": "P25",
+   "type": "multi",
+   "concept": "Growth or austerity (The debt-GDP ratio and sustainability; Practice problem 9)",
+   "stem": "A country pays \\( i = 4\\% \\), its nominal GDP grows at \\( g = 3\\% \\), its primary budget is balanced, and its debt is 150 percent of GDP. Plan A runs a primary surplus of 1 percent of GDP; Plan B raises nominal growth to 4 percent, with a balanced primary budget. Which statements are correct? (Select all that apply.)",
+   "options": [
+    {
+     "text": "Austerity always lowers the debt ratio more than growth does.",
+     "correct": false,
+     "feedback": "Which plan wins depends on the debt: growth works on the whole stock, a surplus is a fixed amount."
+    },
+    {
+     "text": "In the first year, Plan B lowers the change in the ratio by about 1.46 points.",
+     "correct": true,
+     "feedback": "Correct. It removes \\( \\frac{i-g}{1+g}\\,b = \\frac{0.01}{1.03} \\times 150 \\approx 1.46 \\) points."
+    },
+    {
+     "text": "Under Plan A, the ratio falls below 150 percent within 20 years.",
+     "correct": false,
+     "feedback": "With a debt of 150 percent, interest minus growth adds about 1.46 points a year, more than the surplus of 1 point removes: the ratio rises, to about 160 percent after 20 years."
+    },
+    {
+     "text": "Plan A lowers the yearly change in the ratio by 1 point, whatever the size of the debt.",
+     "correct": true,
+     "feedback": "Correct. The surplus enters equation (6) as a fixed \\( d = -1 \\)."
+    },
+    {
+     "text": "Under Plan B, the ratio stays at 150 percent.",
+     "correct": true,
+     "feedback": "Correct. With \\( i = g \\) and \\( d = 0 \\), equation (5) gives \\( b_t = b_{t-1} \\)."
+    }
+   ],
+   "explanation": "Equation (6): growth removes \\( \\frac{i-g}{1+g}\\,b \\), proportional to the debt; a surplus removes a fixed amount. Above a debt of 103 percent, growth wins (Practice problem 9)."
+  }
+ ],
+ "exam": [
+  {
+   "id": "E01",
+   "type": "single",
+   "concept": "Uses and sources of funds (Model overview, Key result: uses equal sources)",
+   "stem": "By equation (1), uses equal sources. Which three sources can pay for a government's spending?",
+   "explanation": "Equation (1): \\( G_t + Tr_t + iB_t = T_t + \\Delta B_{t+1} + \\Delta M_{t+1} \\). The uses are purchases, transfers, and interest; the sources are taxes, borrowing, and new money.",
+   "options": [
+    {
+     "text": "Taxes, transfers, and interest on the debt"
+    },
+    {
+     "text": "Taxes, purchases of goods, and new borrowing"
+    },
+    {
+     "text": "Taxes, new borrowing, and new money printed by the central bank"
+    },
+    {
+     "text": "New borrowing, interest on the debt, and transfers"
+    }
+   ]
+  },
+  {
+   "id": "E02",
+   "type": "single",
+   "concept": "Primary and total deficits (Model overview, The flow budget constraint)",
+   "stem": "Suppose a government's total deficit is 6.5 percent of GDP, and it pays interest on its debt of 2.3 percent of GDP. What is its primary balance?",
+   "explanation": "Total deficit = primary deficit + interest, \\( G_t + iB_t - T_t = (G_t - T_t) + iB_t \\).",
+   "options": [
+    {
+     "text": "A primary deficit of 4.2 percent of GDP"
+    },
+    {
+     "text": "A primary surplus of 4.2 percent of GDP"
+    },
+    {
+     "text": "A primary deficit of 8.8 percent of GDP"
+    },
+    {
+     "text": "A primary surplus of 8.8 percent of GDP"
+    }
+   ]
+  },
+  {
+   "id": "E03",
+   "type": "single",
+   "concept": "The flow budget constraint (Key result: the flow budget constraint)",
+   "stem": "Suppose the government owes \\( B_t = 60 \\) at \\( i = 0.03 \\), spends \\( G_t = 12 \\) excluding interest, and collects taxes \\( T_t = 14 \\). What is next year's debt \\( B_{t+1} \\)?",
+   "explanation": "Equation (2): \\( B_{t+1} = (1+i)B_t + G_t - T_t \\). The primary surplus of 2 exceeds the interest of 1.8, so the debt falls by 0.2.",
+   "options": [
+    {
+     "text": "63.8"
+    },
+    {
+     "text": "59.8"
+    },
+    {
+     "text": "58.0"
+    },
+    {
+     "text": "61.8"
+    }
+   ]
+  },
+  {
+   "id": "E04",
+   "type": "tf",
+   "concept": "How fast the debt grows (The flow budget constraint, What the model predicts)",
+   "stem": "Suppose a government owes 50 at an interest rate of 6 percent and runs a primary surplus of 2. Its debt falls next year.",
+   "explanation": "Equation (2): \\( \\Delta B_{t+1} = iB_t + G_t - T_t \\). A primary surplus smaller than the interest bill still adds to the debt.",
+   "options": [
+    {
+     "text": "True"
+    },
+    {
+     "text": "False"
+    }
+   ]
+  },
+  {
+   "id": "E05",
+   "type": "single",
+   "concept": "The growth rate of the debt (The flow budget constraint, What the model predicts)",
+   "stem": "Suppose the government owes 80 at an interest rate of 5 percent, spends 30 excluding interest, and collects taxes of 28.4. By about what percent does its debt grow this year?",
+   "explanation": "Dividing equation (2) by \\( B_t \\): \\( \\Delta B_{t+1}/B_t = i + (G_t - T_t)/B_t = 0.05 + 1.6/80 \\).",
+   "options": [
+    {
+     "text": "5 percent"
+    },
+    {
+     "text": "2 percent"
+    },
+    {
+     "text": "5.6 percent"
+    },
+    {
+     "text": "7 percent"
+    }
+   ]
+  },
+  {
+   "id": "E06",
+   "type": "single",
+   "concept": "The intertemporal budget constraint (Key result: the intertemporal budget constraint)",
+   "stem": "Suppose a government starts with debt \\( B_1 = 20 \\), the interest rate is \\( i = 0.05 \\), it spends \\( G_1 = G_2 = 6 \\), and collects \\( T_1 = 5 \\). With no debt left after period 2, what must period-2 taxes \\( T_2 \\) be?",
+   "explanation": "Apply equation (2) twice with \\( B_3 = 0 \\): \\( B_2 = (1+i)B_1 + G_1 - T_1 \\) and \\( T_2 = (1+i)B_2 + G_2 \\).",
+   "options": [
+    {
+     "text": "27.00"
+    },
+    {
+     "text": "7.05"
+    },
+    {
+     "text": "28.00"
+    },
+    {
+     "text": "29.10"
+    }
+   ]
+  },
+  {
+   "id": "E07",
+   "type": "single",
+   "concept": "Comparative statics of future taxes (The intertemporal budget constraint, What the model predicts)",
+   "stem": "In a two-period economy with \\( i = 0.08 \\), suppose the initial debt \\( B_1 \\) were 10 higher, with spending and period-1 taxes unchanged. By how much must period-2 taxes rise?",
+   "explanation": "From equation (3), \\( T_2 = (1+i)[(1+i)B_1 + G_1 - T_1] + G_2 \\): one more unit of initial debt raises \\( T_2 \\) by \\( (1+i)^2 \\).",
+   "options": [
+    {
+     "text": "About 11.66"
+    },
+    {
+     "text": "About 10.80"
+    },
+    {
+     "text": "About 10.00"
+    },
+    {
+     "text": "About 8.57"
+    }
+   ]
+  },
+  {
+   "id": "E08",
+   "type": "tf",
+   "concept": "Ricardian equivalence (The intertemporal budget constraint, What the model predicts)",
+   "stem": "If spending in every period stays the same, a debt-financed tax cut today leaves the present value of the government's taxes unchanged.",
+   "explanation": "Equation (3): pdv of spending plus initial debt equals pdv of taxes. The Treasury can move taxes in time, but not shrink their present value.",
+   "options": [
+    {
+     "text": "True"
+    },
+    {
+     "text": "False"
+    }
+   ]
+  },
+  {
+   "id": "E09",
+   "type": "multi",
+   "concept": "The intertemporal budget constraint with initial debt (Key result: the intertemporal budget constraint)",
+   "stem": "Suppose a government starts with debt \\( B_1 > 0 \\), and no debt may be left after period 2. Which statements are correct? (Select all that apply.)",
+   "explanation": "Equation (4): \\( (T_1 - G_1) + (T_2 - G_2)/(1+i) = (1+i)B_1 \\). A government with debt must run surpluses whose present value covers the debt plus interest, possibly paid by later generations.",
+   "options": [
+    {
+     "text": "Balanced primary budgets in both periods are enough to repay its debt."
+    },
+    {
+     "text": "The present value of its two primary balances must equal \\( (1+i)B_1 \\)."
+    },
+    {
+     "text": "A higher interest rate lowers the surpluses it needs, because later surpluses are discounted more."
+    },
+    {
+     "text": "If period 2 lies far ahead, the taxes that repay the debt may fall on a later generation."
+    }
+   ]
+  },
+  {
+   "id": "E10",
+   "type": "single",
+   "concept": "The law of motion of the debt-GDP ratio (Key result: the law of motion of the debt-GDP ratio)",
+   "stem": "Suppose last year's debt-GDP ratio was 80 percent, \\( i = 0.02 \\), \\( g = 0.06 \\), and this year's primary deficit is 1.5 percent of GDP. What is this year's ratio by equation (5)?",
+   "explanation": "Equation (5): \\( b_t = \\frac{1+i}{1+g}\\,b_{t-1} + d_t \\). GDP growth well above the interest rate shrinks the old debt relative to GDP by more than the deficit adds.",
+   "options": [
+    {
+     "text": "78.3 percent"
+    },
+    {
+     "text": "83.1 percent"
+    },
+    {
+     "text": "78.5 percent"
+    },
+    {
+     "text": "77.0 percent"
+    }
+   ]
+  },
+  {
+   "id": "E11",
+   "type": "single",
+   "concept": "The change in the debt-GDP ratio (Key result: equation 6)",
+   "stem": "Suppose the debt ratio is 120 percent of GDP, \\( i = 0.045 \\), \\( g = 0.03 \\), and the government runs a primary surplus of 0.5 percent of GDP. By about how much does the ratio change this year, by the approximation in equation (6)?",
+   "explanation": "Equation (6): \\( b_t - b_{t-1} \\approx (i-g)\\,b_{t-1} + d_t \\). With a high debt and \\( i > g \\), a surplus of 0.5 percent of GDP is not enough to stop the ratio from rising.",
+   "options": [
+    {
+     "text": "It rises by about 4.9 points."
+    },
+    {
+     "text": "It rises by about 1.3 points."
+    },
+    {
+     "text": "It falls by about 0.5 points."
+    },
+    {
+     "text": "It rises by about 1.8 points."
+    }
+   ]
+  },
+  {
+   "id": "E12",
+   "type": "single",
+   "concept": "The stabilizing primary surplus (Key result: the stabilizing surplus and the path of the ratio)",
+   "stem": "Suppose the debt ratio is 85 percent of GDP, \\( i = 0.05 \\), and \\( g = 0.02 \\). By equation (7), what primary surplus keeps the ratio constant?",
+   "explanation": "Equation (7): \\( -d = \\frac{i-g}{1+g}\\,b \\). The approximation \\( (i-g)\\,b = 2.55 \\) is close, but equation (7) divides by \\( 1+g \\).",
+   "options": [
+    {
+     "text": "2.43 percent of GDP"
+    },
+    {
+     "text": "2.50 percent of GDP"
+    },
+    {
+     "text": "2.55 percent of GDP"
+    },
+    {
+     "text": "1.70 percent of GDP"
+    }
+   ]
+  },
+  {
+   "id": "E13",
+   "type": "single",
+   "concept": "The steady-state debt ratio (Key result: the stabilizing surplus and the path of the ratio)",
+   "stem": "Suppose \\( i = 0.02 \\), \\( g = 0.05 \\), and the government runs a primary deficit of 1.5 percent of GDP every year. What is the steady-state debt ratio \\( b^* \\)?",
+   "explanation": "Equation (8): \\( b^* = \\frac{1+g}{g-i}\\,d \\). With \\( i \\lt g \\) the ratio converges to it from any start.",
+   "options": [
+    {
+     "text": "50.0 percent of GDP"
+    },
+    {
+     "text": "30.0 percent of GDP"
+    },
+    {
+     "text": "51.0 percent of GDP"
+    },
+    {
+     "text": "52.5 percent of GDP"
+    }
+   ]
+  },
+  {
+   "id": "E14",
+   "type": "multi",
+   "concept": "Sustainability conditions (The debt-GDP ratio and sustainability, What the model predicts)",
+   "stem": "Suppose the interest rate on the debt stays above nominal GDP growth, \\( i > g \\), and the debt is positive. Which statements are correct? (Select all that apply.)",
+   "explanation": "With \\( i > g \\), \\( a = (1+i)/(1+g) > 1 \\): the old debt grows faster than GDP, and only primary surpluses of at least equation (7) stop the ratio from rising.",
+   "options": [
+    {
+     "text": "With a balanced primary budget, the debt ratio rises every year."
+    },
+    {
+     "text": "Holding the ratio constant takes a primary surplus."
+    },
+    {
+     "text": "With a constant primary deficit, the ratio settles at a finite level from any start."
+    },
+    {
+     "text": "The larger the debt ratio, the larger the primary surplus that holds it constant."
+    },
+    {
+     "text": "GDP growth alone shrinks the ratio, without any primary surplus."
+    }
+   ]
+  },
+  {
+   "id": "E15",
+   "type": "tf",
+   "concept": "Comparative statics of the debt ratio (The debt-GDP ratio and sustainability, What the model predicts)",
+   "stem": "Suppose two countries have the same \\( i \\) and \\( g \\), with debt ratios of 50 and 150 percent of GDP. If nominal GDP growth rises by one point in both, the yearly change in the debt ratio falls about three times as much in the high-debt country.",
+   "explanation": "Equation (6): \\( b_t - b_{t-1} \\approx (i-g)\\,b_{t-1} + d_t \\). The effect of \\( g \\) (and of \\( i \\)) is multiplied by the debt already owed.",
+   "options": [
+    {
+     "text": "True"
+    },
+    {
+     "text": "False"
+    }
+   ]
+  },
+  {
+   "id": "E16",
+   "type": "single",
+   "concept": "Inflation and the debt ratio (The debt-GDP ratio and sustainability, What the model predicts)",
+   "stem": "Suppose inflation rises unexpectedly by 3 points this year and stays at the new level, after the Treasury sold one-year bonds at a fixed interest rate. Next year the Treasury rolls its debt into new one-year bonds whose rate reflects the higher inflation. What does the factor \\( (1+i)/(1+g) \\) do?",
+   "explanation": "Only surprise inflation erodes the debt: once new bonds are sold, expected inflation is priced into \\( i \\) and cancels out of \\( (1+i)/(1+g) \\).",
+   "options": [
+    {
+     "text": "It falls this year, then returns to about its old value."
+    },
+    {
+     "text": "It falls this year and stays lower in later years, because nominal GDP keeps growing faster."
+    },
+    {
+     "text": "It stays about the same this year, because \\( i \\) and \\( g \\) both rise."
+    },
+    {
+     "text": "It falls this year, then rises above its old value, because lenders now charge for the inflation."
+    }
+   ]
+  },
+  {
+   "id": "E17",
+   "type": "tf",
+   "concept": "Confidence and default (The debt-GDP ratio and sustainability, What the model predicts)",
+   "stem": "In the model, there is a single debt-GDP ratio above which every country faces a debt crisis.",
+   "explanation": "Confidence and default: lenders who doubt repayment raise \\( i \\), which can make a stable ratio explosive. Where that happens depends on growth, tax capacity, and trust.",
+   "options": [
+    {
+     "text": "True"
+    },
+    {
+     "text": "False"
+    }
+   ]
+  },
+  {
+   "id": "E18",
+   "type": "single",
+   "concept": "Splitting the change in the debt ratio (Key result: the law of motion of the debt-GDP ratio)",
+   "stem": "Suppose a country's debt ratio fell by 40 points over 25 years, while its primary surpluses over those years added up to only 10 points of GDP. By equation (6), what explains most of the rest?",
+   "explanation": "Equation (6) splits the change in the ratio into the primary deficit \\( d_t \\) and \\( (i-g)\\,b_{t-1} \\). After World War II, growth, not repayment, paid off most of the U.S. war debt.",
+   "options": [
+    {
+     "text": "Large total deficits in those years"
+    },
+    {
+     "text": "Inflation that lenders expected when they bought the bonds"
+    },
+    {
+     "text": "Nominal GDP growth above the interest rate on the debt"
+    },
+    {
+     "text": "A fall in nominal GDP over those years"
+    }
+   ]
+  },
+  {
+   "id": "E19",
+   "type": "single",
+   "concept": "The saving-investment identity (Key result: the saving-investment identity and crowding out)",
+   "stem": "In percent of GDP, suppose \\( C = 65 \\), \\( I = 21 \\), \\( G = 18 \\), \\( T = 16 \\), \\( EX = 14 \\), and \\( IM = 18 \\). How large is private saving?",
+   "explanation": "Equation (9): \\( (Y-T-C) + (T-G) + (IM-EX) = I \\), so private saving is \\( 21 - (-2) - 4 = 19 \\).",
+   "options": [
+    {
+     "text": "19 percent of GDP"
+    },
+    {
+     "text": "35 percent of GDP"
+    },
+    {
+     "text": "27 percent of GDP"
+    },
+    {
+     "text": "15 percent of GDP"
+    }
+   ]
+  },
+  {
+   "id": "E20",
+   "type": "single",
+   "concept": "Crowding out (Key result: the saving-investment identity and crowding out)",
+   "stem": "Suppose the deficit rises by 4 percent of GDP, private saving rises by half of it (\\( \\theta = 0.5 \\)), and private investment falls by 0.6 percent of GDP. By equation (10), what share of the extra deficit did foreign saving cover (\\( \\phi \\))?",
+   "explanation": "Equation (10): \\( \\Delta I = -(1-\\theta-\\phi)\\,\\Delta \\). Here \\( 0.6/4 = 0.15 \\) of the deficit was crowded out.",
+   "options": [
+    {
+     "text": "0.15"
+    },
+    {
+     "text": "0.85"
+    },
+    {
+     "text": "0.5"
+    },
+    {
+     "text": "0.35"
+    }
+   ]
+  },
+  {
+   "id": "E21",
+   "type": "multi",
+   "concept": "Reading crowding out (Saving, investment and crowding out; Fig. 5)",
+   "stem": "Suppose that in the data, budget deficits rise and private investment falls in recessions. Which statements are correct? (Select all that apply.)",
+   "explanation": "The saving-investment identity holds always; whether a deficit crowds out investment depends on how private and foreign saving respond, and a correlation over the business cycle cannot tell.",
+   "options": [
+    {
+     "text": "A larger deficit always lowers private investment by exactly the same amount, one for one."
+    },
+    {
+     "text": "This co-movement alone does not prove crowding out, because a recession causes both."
+    },
+    {
+     "text": "Equation (9) holds in every year, whatever causes the deficit."
+    },
+    {
+     "text": "If foreigners lend the whole extra deficit, investment need not fall."
+    }
+   ]
+  },
+  {
+   "id": "E22",
+   "type": "single",
+   "concept": "Measuring government across countries (Spending and debt around the world, Figs. 3–4)",
+   "stem": "Fig. 4 compares countries using net government debt. What does net debt measure?",
+   "explanation": "Net debt is the debt of all levels of government minus their financial assets, valued at market prices. Gross debt counts all bonds and loans.",
+   "options": [
+    {
+     "text": "The debt held by the public, outside the government's own accounts"
+    },
+    {
+     "text": "Government debt minus the financial assets the government owns"
+    },
+    {
+     "text": "The debt of the central government only, without state and local debt"
+    },
+    {
+     "text": "The debt minus the interest that is due on it this year"
+    }
+   ]
+  },
+  {
+   "id": "E23",
+   "type": "single",
+   "concept": "The growth of the health share (Key result: the growth of the health share)",
+   "stem": "Suppose income per person grows 1.6 percent a year and the share of the population that receives health benefits grows 0.4 percent a year. By equation (11), about how fast can the cost per recipient grow if the health share of GDP is to stay constant?",
+   "explanation": "Equation (11): \\( g_h = g_{N_r/N} + (g_c - g_y) \\). A constant share needs \\( g_c = g_y - g_{N_r/N} \\).",
+   "options": [
+    {
+     "text": "About 2.0 percent a year"
+    },
+    {
+     "text": "About 1.6 percent a year"
+    },
+    {
+     "text": "About 1.2 percent a year"
+    },
+    {
+     "text": "About −1.2 percent a year"
+    }
+   ]
+  },
+  {
+   "id": "E24",
+   "type": "tf",
+   "concept": "Health spending and the budget (The arithmetic of rising health spending, What the model predicts)",
+   "stem": "In the chapter's explanation, health spending keeps rising faster than income mainly because health care is wasteful.",
+   "explanation": "Diminishing marginal utility of consumption makes extra years of life relatively more valuable as incomes rise. The problem is less waste than how to pay for spending people want.",
+   "options": [
+    {
+     "text": "True"
+    },
+    {
+     "text": "False"
+    }
+   ]
+  },
+  {
+   "id": "E25",
+   "type": "multi",
+   "concept": "Primary deficits and the debt ratio (Fig. 6: What the projection means for the debt)",
+   "stem": "Suppose \\( i = g > 0 \\), the debt ratio starts at 100 percent of GDP, and the primary deficit is 2 percent of GDP in each of the next 30 years. Which statements are correct? (Select all that apply.)",
+   "explanation": "With \\( i = g \\), equation (5) becomes \\( b_t = b_{t-1} + d_t \\): the ratio adds up the primary deficits. Interest above growth adds a compounding term on top.",
+   "options": [
+    {
+     "text": "After 30 years the ratio reaches 160 percent of GDP."
+    },
+    {
+     "text": "If \\( i \\) and \\( g \\) both rose by one point, the same deficits would leave the ratio above 160 percent."
+    },
+    {
+     "text": "Cutting the primary deficit to 1 percent of GDP in every year would leave the ratio at 130 percent after 30 years."
+    },
+    {
+     "text": "If \\( i \\) were one point above \\( g \\), the same deficits would leave the ratio above 160 percent."
+    },
+    {
+     "text": "Even with \\( i = g \\), the debt in dollars grows by more than the primary deficit each year."
+    }
+   ]
+  }
+ ]
+}

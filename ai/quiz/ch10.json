@@ -1,0 +1,1442 @@
+{
+ "meta": {
+  "chapter": "10",
+  "chapter_title": "The Great Recession and the Covid-19 Pandemic: A First Look",
+  "book_title": "Data Science and Macroeconomic Models",
+  "minutes": 45,
+  "pass_pct": 80,
+  "n_items": 30
+ },
+ "practice": [
+  {
+   "id": "P01",
+   "type": "single",
+   "concept": "Peaks, troughs, and the drawdown (Model overview, Measuring booms, busts and recoveries)",
+   "stem": "Suppose a house price index starts at 100, rises to a record of 120, falls to 90, and then climbs to 130. What is the drawdown in the month when the index is at 130?",
+   "options": [
+    {
+     "text": "+8.3 percent",
+     "correct": false,
+     "feedback": "This is the rise from the old record of 120 to 130. The drawdown compares the current value with the highest value reached so far, and at a new record that highest value is the current value itself."
+    },
+    {
+     "text": "+44.4 percent",
+     "correct": false,
+     "feedback": "This is the rise from the trough of 90. The drawdown is measured from the highest value reached so far, not from the lowest."
+    },
+    {
+     "text": "0 percent",
+     "correct": true,
+     "feedback": "Correct. 130 is a new record, the highest value so far, so the drawdown \\( 100\\times(X_t/\\max_{s\\le t}X_s - 1) \\) is zero."
+    },
+    {
+     "text": "−25 percent",
+     "correct": false,
+     "feedback": "−25 percent was the drawdown at the trough, \\( 100\\times(90/120 - 1) \\). At 130 the index is at a new record."
+    }
+   ],
+   "explanation": "The drawdown is the percent change from the highest value reached so far. It is negative after a fall and zero at every new record (Fig. 1)."
+  },
+  {
+   "id": "P02",
+   "type": "multi",
+   "concept": "Percent changes and percentage points (Model overview, Key result: the percent change)",
+   "stem": "Islandia's unemployment rate rises from 5 to 8 percent. Which descriptions of the change are correct? (Select all that apply.)",
+   "options": [
+    {
+     "text": "It rose by 3 percent.",
+     "correct": false,
+     "feedback": "3 is the difference between the two rates, so it is 3 percentage points. Relative to the starting value, the rise is 60 percent."
+    },
+    {
+     "text": "It rose by 3 percentage points.",
+     "correct": true,
+     "feedback": "Correct. For a rate, the difference \\( u_t - u_s = 8 - 5 = 3 \\) is measured in percentage points."
+    },
+    {
+     "text": "It rose by 60 percent of its starting value.",
+     "correct": true,
+     "feedback": "Correct. By equation (1), \\( 100\\times(8/5 - 1) = 60 \\) percent."
+    },
+    {
+     "text": "It rose by 37.5 percent of its starting value.",
+     "correct": false,
+     "feedback": "37.5 percent divides the change by the end value, 8. Equation (1) measures the change relative to the starting value, 5."
+    }
+   ],
+   "explanation": "Both descriptions are right: the rate rose by 3 percentage points, or by 60 percent of its starting value. For a rate, the chapter reports the difference in points."
+  },
+  {
+   "id": "P03",
+   "type": "single",
+   "concept": "Average growth over many years (Key result: average growth and the climb back)",
+   "stem": "Suppose a price index rises from 100 to 133.1 over 3 years. What average growth rate per year does equation (2), \\( g = (X_T/X_0)^{1/T} - 1 \\), give?",
+   "options": [
+    {
+     "text": "10.0 percent",
+     "correct": true,
+     "feedback": "Correct. \\( 1.331^{1/3} = 1.1 \\), so \\( g = 0.10 \\): three years of 10 percent growth multiply the index by \\( 1.1^3 = 1.331 \\)."
+    },
+    {
+     "text": "11.0 percent",
+     "correct": false,
+     "feedback": "11.0 percent divides the total rise, 33.1 percent, by 3. Growth compounds, so this simple average overstates the yearly rate."
+    },
+    {
+     "text": "9.5 percent",
+     "correct": false,
+     "feedback": "9.5 percent is the log shortcut, \\( 100\\ln 1.331/3 \\). It is close to, but not the same as, the rate of equation (2)."
+    },
+    {
+     "text": "33.1 percent",
+     "correct": false,
+     "feedback": "33.1 percent is the total rise over the three years, not the average rate per year."
+    }
+   ],
+   "explanation": "Equation (2): \\( g = (X_T/X_0)^{1/T} - 1 = 1.331^{1/3} - 1 = 0.10 \\). Dividing the total rise by \\( T \\) ignores compounding; the log shortcut \\( \\ln(X_T/X_0)/T \\) is only an approximation."
+  },
+  {
+   "id": "P04",
+   "type": "single",
+   "concept": "The climb back after a fall (Key result: average growth and the climb back)",
+   "stem": "Islandia's real house prices fall by 20 percent from their peak. By how much must they rise to get back to the peak?",
+   "options": [
+    {
+     "text": "25 percent",
+     "correct": true,
+     "feedback": "Correct. By equation (3), \\( 100\\times0.2/0.8 = 25 \\) percent: the climb back starts from a lower base."
+    },
+    {
+     "text": "20 percent",
+     "correct": false,
+     "feedback": "A rise of 20 percent from the trough brings prices only to \\( 0.8\\times1.2 = 0.96 \\) of the peak. The rise is measured from a lower base."
+    },
+    {
+     "text": "16.7 percent",
+     "correct": false,
+     "feedback": "16.7 percent is \\( 0.2/1.2 \\). Equation (3) divides the fall by what is left after it, \\( 1 - f = 0.8 \\)."
+    },
+    {
+     "text": "125 percent",
+     "correct": false,
+     "feedback": "125 percent is the factor \\( 1/(1-f) = 1.25 \\) written as a percent. The rise needed is that factor minus one."
+    }
+   ],
+   "explanation": "Equation (3): rise needed \\( = 100\\times f/(1-f) = 100\\times0.2/0.8 = 25 \\) percent."
+  },
+  {
+   "id": "P05",
+   "type": "tf",
+   "concept": "How the climb back grows with the fall (Model overview, What the measures tell us)",
+   "stem": "After a fall of 50 percent, a rise of 50 percent brings a series back to where it started.",
+   "options": [
+    {
+     "text": "True",
+     "correct": false,
+     "feedback": "The rise starts from half the old level: \\( 0.5\\times1.5 = 0.75 \\), so the series is still 25 percent below its start. By equation (3), it must rise by 100 percent."
+    },
+    {
+     "text": "False",
+     "correct": true,
+     "feedback": "Correct. \\( 0.5\\times1.5 = 0.75 \\): the series ends 25 percent below its start. By equation (3), the climb back needs \\( 100\\times0.5/0.5 = 100 \\) percent."
+    }
+   ],
+   "explanation": "Equation (3) with \\( f = 0.5 \\): the rise needed is 100 percent. A deep fall needs an even bigger climb back, because the climb starts from a lower base."
+  },
+  {
+   "id": "P06",
+   "type": "tf",
+   "concept": "Reading a ratio scale (Model overview, Step 3: why a ratio scale)",
+   "stem": "On a ratio (log) scale, a fall by one half and a rise of 100 percent cover the same vertical distance.",
+   "options": [
+    {
+     "text": "True",
+     "correct": true,
+     "feedback": "Correct. The distance is \\( \\ln(X_t/X_s) \\), which depends only on the ratio: halving and doubling both cover \\( \\ln 2 \\approx 0.69 \\)."
+    },
+    {
+     "text": "False",
+     "correct": false,
+     "feedback": "On a ratio scale the vertical distance is \\( \\ln(X_t/X_s) \\). Halving and doubling both change the level by a factor of 2, so they cover the same distance, \\( \\ln 2 \\approx 0.69 \\)."
+    }
+   ],
+   "explanation": "Step 3: on a ratio scale, equal distances are equal ratios. That is why busts at very different price levels can be compared by eye."
+  },
+  {
+   "id": "P07",
+   "type": "single",
+   "concept": "Log changes and percent changes (Key result: from a log change to a percent change)",
+   "stem": "Suppose the 12-month inflation rate of a price index, measured as a log change, is \\( \\pi^{\\log}_t = 50 \\). What is the same inflation rate as a percent change, by equation (4)?",
+   "options": [
+    {
+     "text": "50.0 percent",
+     "correct": false,
+     "feedback": "Log and percent changes are close only when inflation is low. At 50, equation (4) gives a clearly different number."
+    },
+    {
+     "text": "40.5 percent",
+     "correct": false,
+     "feedback": "40.5 is \\( 100\\ln 1.5 \\): it treats 50 as a percent change and turns it into a log change, the opposite direction."
+    },
+    {
+     "text": "62.5 percent",
+     "correct": false,
+     "feedback": "62.5 is the approximation \\( \\pi^{\\log} + (\\pi^{\\log})^2/200 \\). At such high inflation the higher terms of \\( e^x \\) still matter; equation (4) is exact."
+    },
+    {
+     "text": "64.9 percent",
+     "correct": true,
+     "feedback": "Correct. \\( 100\\times(e^{0.5} - 1) \\approx 64.9 \\) percent."
+    }
+   ],
+   "explanation": "Equation (4): \\( \\pi_t = 100\\times(e^{\\pi^{\\log}_t/100} - 1) = 100\\times(e^{0.5}-1) \\approx 64.9 \\). The gap between the two measures grows with the square of inflation."
+  },
+  {
+   "id": "P08",
+   "type": "single",
+   "concept": "Real prices (The Great Recession of 2007–2009, Figs. 1 and 4)",
+   "stem": "Two analysts deflate the same stock price index by the consumer price index, one in dollars of an earlier year and one in dollars of a later year. How do their measures of a crash compare?",
+   "options": [
+    {
+     "text": "The later-dollar measure shows a larger percent fall, because its levels are higher.",
+     "correct": false,
+     "feedback": "Changing the base year multiplies every value by the same number. The levels move, but the ratio of the trough to the peak does not."
+    },
+    {
+     "text": "The levels differ, but the percent fall from peak to trough is the same.",
+     "correct": true,
+     "feedback": "Correct. Expressing a real index in the dollars of another year rescales all its values by one factor, so percent changes are unchanged."
+    },
+    {
+     "text": "The levels and the percent fall are both the same, because both indexes are real.",
+     "correct": false,
+     "feedback": "Both are real, but in dollars of different years, so their levels differ by a constant factor. Only the percent changes are the same."
+    },
+    {
+     "text": "The percent falls differ by the inflation between the two base years.",
+     "correct": false,
+     "feedback": "Inflation between the base years rescales every value by the same factor, which cancels in the ratio of the trough to the peak."
+    }
+   ],
+   "explanation": "A real index divides a nominal one by the consumer price index. Choosing the dollars of another year rescales the whole series, so levels change but percent changes do not (Fig. 4)."
+  },
+  {
+   "id": "P09",
+   "type": "single",
+   "concept": "The balance sheet and leverage (Key result: the balance sheet and leverage)",
+   "stem": "Suppose a bank has assets of 400 and net worth of 25. What is its leverage ratio \\( \\ell = D/E \\)?",
+   "options": [
+    {
+     "text": "16",
+     "correct": false,
+     "feedback": "16 is \\( A/E = 400/25 \\), which equals \\( 1+\\ell \\). Leverage counts only the borrowed dollars per dollar of equity."
+    },
+    {
+     "text": "0.0625",
+     "correct": false,
+     "feedback": "0.0625 is the capital ratio \\( E/A \\), the share of assets paid for by the owners."
+    },
+    {
+     "text": "0.94",
+     "correct": false,
+     "feedback": "0.94 is \\( D/A = 375/400 \\), the share of assets paid for with borrowed money."
+    },
+    {
+     "text": "15",
+     "correct": true,
+     "feedback": "Correct. \\( D = A - E = 400 - 25 = 375 \\), so \\( \\ell = 375/25 = 15 \\)."
+    }
+   ],
+   "explanation": "Equation (5): \\( A = D + E \\), so \\( D = 375 \\) and \\( \\ell = D/E = 15 \\). Each dollar of the owners' money supports 15 borrowed dollars."
+  },
+  {
+   "id": "P10",
+   "type": "single",
+   "concept": "Capital requirements and leverage (Balance sheets and leverage, Step 1)",
+   "stem": "Islandia's regulators raise the capital requirement from 6 to 8 percent of assets. What is the highest leverage ratio a bank may now have?",
+   "options": [
+    {
+     "text": "12.5",
+     "correct": false,
+     "feedback": "12.5 is \\( A/E = 1/0.08 \\), which equals \\( 1+\\ell \\). Leverage is one less."
+    },
+    {
+     "text": "15.7",
+     "correct": false,
+     "feedback": "15.7 was the limit under the old requirement of 6 percent, \\( 1/0.06 - 1 \\)."
+    },
+    {
+     "text": "11.5",
+     "correct": true,
+     "feedback": "Correct. \\( E/A = 1/(1+\\ell) \\ge 0.08 \\) means \\( 1+\\ell \\le 12.5 \\), so \\( \\ell \\le 11.5 \\)."
+    },
+    {
+     "text": "0.92",
+     "correct": false,
+     "feedback": "0.92 is \\( D/A \\) at the limit, the share of assets paid for with debt, not leverage."
+    }
+   ],
+   "explanation": "Step 1: \\( E/A = 1/(1+\\ell) \\), so a capital requirement is a ceiling on leverage. At 8 percent, \\( \\ell \\le 1/0.08 - 1 = 11.5 \\), and a bank at that limit is wiped out by a fall of 8 percent in the value of its assets."
+  },
+  {
+   "id": "P11",
+   "type": "single",
+   "concept": "Leverage and the owners' returns (Key result: leverage magnifies returns)",
+   "stem": "Suppose a bank has 19 dollars of debt per dollar of equity, \\( \\ell = 19 \\). The value of its assets falls by 1 percent, and its debts do not change. By how much does its net worth fall?",
+   "options": [
+    {
+     "text": "1 percent",
+     "correct": false,
+     "feedback": "The debts do not move, so the whole loss lands on the owners, whose stake is small. The percent change in net worth is much larger than the percent change in assets."
+    },
+    {
+     "text": "20 percent",
+     "correct": true,
+     "feedback": "Correct. By equation (6), \\( \\Delta E/E = (1+\\ell)\\,\\Delta A/A = 20\\times(-1) = -20 \\) percent."
+    },
+    {
+     "text": "19 percent",
+     "correct": false,
+     "feedback": "19 uses \\( \\ell \\) as the multiplier. Equation (6) multiplies by \\( A/E = 1+\\ell \\)."
+    },
+    {
+     "text": "About 0.05 percent",
+     "correct": false,
+     "feedback": "This divides the return on assets by \\( 1+\\ell \\). Leverage magnifies the owners' return; it does not shrink it."
+    }
+   ],
+   "explanation": "Equation (6): \\( \\Delta E/E = (1+\\ell)\\,\\Delta A/A \\). With \\( \\ell = 19 \\), every 1 percent change in assets is a 20 percent change for the owners."
+  },
+  {
+   "id": "P12",
+   "type": "single",
+   "concept": "The cushion against a fall in asset prices (Key result: the cushion and the forced sales)",
+   "stem": "Suppose a bank's leverage ratio is 24. How large a fall in the value of its assets would wipe out its net worth?",
+   "options": [
+    {
+     "text": "About 4.2 percent",
+     "correct": false,
+     "feedback": "About 4.2 percent is \\( 1/24 = 1/\\ell \\). The cushion is equity over assets, \\( 1/(1+\\ell) \\)."
+    },
+    {
+     "text": "4 percent",
+     "correct": true,
+     "feedback": "Correct. By equation (7), \\( f^* = 1/(1+\\ell) = 1/25 = 4 \\) percent."
+    },
+    {
+     "text": "24 percent",
+     "correct": false,
+     "feedback": "24 is the leverage ratio itself. The fall that wipes out the owners is the share of assets they paid for, \\( E/A \\)."
+    },
+    {
+     "text": "96 percent",
+     "correct": false,
+     "feedback": "96 percent is \\( D/A \\), the share of assets funded with debt. The owners are wiped out once the fall equals their own share, \\( E/A \\)."
+    }
+   ],
+   "explanation": "Equation (7): \\( f^* = E/A = 1/(1+\\ell) = 1/25 \\). A fall of 4 percent in the value of the assets uses up all of the equity."
+  },
+  {
+   "id": "P13",
+   "type": "single",
+   "concept": "Forced sales after a loss (Key result: the cushion and the forced sales)",
+   "stem": "Suppose a bank with a leverage ratio of 20 loses 2 on its loans. It wants its leverage back at 20 and cannot raise new equity. How many assets must it sell, by equation (8)?",
+   "options": [
+    {
+     "text": "40",
+     "correct": true,
+     "feedback": "Correct. Each dollar lost forces \\( \\ell \\) dollars of sales: \\( 20\\times2 = 40 \\)."
+    },
+    {
+     "text": "42",
+     "correct": false,
+     "feedback": "42 uses \\( (1+\\ell)x \\). Equation (8) gives \\( \\ell x \\): the loss itself already removed \\( x \\) of the assets."
+    },
+    {
+     "text": "2",
+     "correct": false,
+     "feedback": "Selling only the amount lost leaves leverage above 20, because the equity has shrunk by the whole loss."
+    },
+    {
+     "text": "0",
+     "correct": false,
+     "feedback": "After the loss, equity falls by 2 while debt is unchanged, so leverage rises. Bringing it back down takes asset sales."
+    }
+   ],
+   "explanation": "Equation (8): the sales needed are \\( \\ell x = 20\\times2 = 40 \\). The proceeds repay debt until \\( D/E \\) is back at 20."
+  },
+  {
+   "id": "P14",
+   "type": "multi",
+   "concept": "Leverage, losses, and fire sales (Balance sheets and leverage, What the model predicts)",
+   "stem": "An islander family buys a house, paying 20 percent of the price itself and borrowing the other 80 percent with a mortgage. Which statements are correct? (Select all that apply.)",
+   "options": [
+    {
+     "text": "Each 1 percent change in the price of the house changes the family's equity by 5 percent.",
+     "correct": true,
+     "feedback": "Correct. \\( E/A = 0.2 \\), so \\( 1+\\ell = 5 \\) and equation (6) multiplies every price change by 5."
+    },
+    {
+     "text": "If the house price rises by 10 percent, the mortgage owed rises by 10 percent too.",
+     "correct": false,
+     "feedback": "The mortgage is a promise to repay a fixed amount; only the value of the house moves."
+    },
+    {
+     "text": "A 20 percent fall in the house price wipes out the family's equity.",
+     "correct": true,
+     "feedback": "Correct. By equation (7), \\( f^* = E/A = 0.2 \\): after a 20 percent fall the house is worth just the mortgage."
+    },
+    {
+     "text": "The family's leverage ratio \\( D/E \\) is 4.",
+     "correct": true,
+     "feedback": "Correct. It borrows 80 for every 20 of its own money, so \\( \\ell = 80/20 = 4 \\)."
+    },
+    {
+     "text": "A 10 percent rise in the house price raises the family's equity by 10 percent.",
+     "correct": false,
+     "feedback": "The whole gain goes to the family's small stake: a 10 percent rise in the price is a 50 percent rise in its equity."
+    }
+   ],
+   "explanation": "Households work like banks: with 20 percent down, \\( \\ell = 4 \\), the multiplier is \\( 1+\\ell = 5 \\), and a 20 percent fall in the price wipes out the owner's equity."
+  },
+  {
+   "id": "P15",
+   "type": "single",
+   "concept": "The cost of a run (Key result: the cost of a run)",
+   "stem": "Islandia's bank holds cash of 100. Suppose depositors withdraw 300 and its illiquid assets sell at a fire-sale discount of \\( \\delta = 0.2 \\). How much net worth does the run cost the bank, by equation (9)?",
+   "options": [
+    {
+     "text": "40",
+     "correct": false,
+     "feedback": "40 is \\( \\delta(W-R) \\). To raise 200 in cash at a 20 percent discount, the bank must sell assets with a book value of 250, so it loses more than 40."
+    },
+    {
+     "text": "60",
+     "correct": false,
+     "feedback": "60 is \\( \\delta W \\). The first 100 of withdrawals are paid from cash, at no loss; only the remaining 200 require fire sales."
+    },
+    {
+     "text": "250",
+     "correct": false,
+     "feedback": "250 is the book value of the assets sold, \\( S = 200/0.8 \\). The loss is only the part of it that the sale destroys, \\( \\delta S \\)."
+    },
+    {
+     "text": "50",
+     "correct": true,
+     "feedback": "Correct. The bank sells \\( S = (300-100)/0.8 = 250 \\) of assets and receives 200 in cash, so it loses \\( \\delta S = 50 \\)."
+    }
+   ],
+   "explanation": "Equation (9): loss \\( = \\delta(W-R)/(1-\\delta) = 0.2\\times200/0.8 = 50 \\). The loss comes out of net worth."
+  },
+  {
+   "id": "P16",
+   "type": "single",
+   "concept": "The run that bankrupts a bank (Bank runs and liquidity crises, Solving the model)",
+   "stem": "Islandia's bank holds cash of 100, has net worth of 200, and owes 1,000 in deposits. Suppose the fire-sale discount is only \\( \\delta = 0.2 \\). How large a run would bankrupt it, as a share of its deposits?",
+   "options": [
+    {
+     "text": "15 percent",
+     "correct": false,
+     "feedback": "This uses \\( W^* = R + E\\,\\delta/(1-\\delta) = 150 \\), with the fraction upside down. Solve loss \\( = E \\) for \\( W \\): \\( W^* = R + E(1-\\delta)/\\delta \\)."
+    },
+    {
+     "text": "80 percent",
+     "correct": false,
+     "feedback": "80 percent leaves out the cash: the first 100 of withdrawals are paid from reserves at no loss, so \\( W^* = R + E(1-\\delta)/\\delta \\)."
+    },
+    {
+     "text": "90 percent",
+     "correct": true,
+     "feedback": "Correct. \\( W^* = R + E(1-\\delta)/\\delta = 100 + 200\\times0.8/0.2 = 900 \\), or 90 percent of the deposits."
+    },
+    {
+     "text": "30 percent",
+     "correct": false,
+     "feedback": "30 percent is \\( R + E = 300 \\). It ignores the discount: at \\( \\delta = 0.2 \\), each dollar of loss takes four dollars of extra withdrawals."
+    }
+   ],
+   "explanation": "Set equation (9) equal to the net worth and solve for \\( W \\): \\( W^* = R + E(1-\\delta)/\\delta = 900 \\). A smaller discount makes the bank harder to sink."
+  },
+  {
+   "id": "P17",
+   "type": "tf",
+   "concept": "Liquidity and solvency (Bank runs and liquidity crises, What the model predicts)",
+   "stem": "In the bank-run model, a larger fire-sale discount \\( \\delta \\) lowers the bank's net worth even when withdrawals stay below its cash and reserves \\( R \\).",
+   "options": [
+    {
+     "text": "True",
+     "correct": false,
+     "feedback": "With \\( W \\le R \\), the bank pays everyone from its cash. It sells no illiquid assets, so the discount never comes into play."
+    },
+    {
+     "text": "False",
+     "correct": true,
+     "feedback": "Correct. With \\( W \\le R \\), the bank pays out of its cash and sells nothing, so the discount never applies."
+    }
+   ],
+   "explanation": "Without a run larger than its cash, \\( \\delta \\) never matters. The fire-sale discount bites only when the bank must sell illiquid assets in a hurry."
+  },
+  {
+   "id": "P18",
+   "type": "multi",
+   "concept": "Policies against bank runs (Bank runs and liquidity crises, What the model predicts)",
+   "stem": "Islandia introduces deposit insurance. Which statements about it are correct? (Select all that apply.)",
+   "options": [
+    {
+     "text": "Insured depositors get their money back whatever the others do, so no one needs to rush.",
+     "correct": true,
+     "feedback": "Correct. The guarantee takes away the reason to run."
+    },
+    {
+     "text": "It prevents runs mainly through the large sums that the insurance fund pays out to depositors in quiet years.",
+     "correct": false,
+     "feedback": "In quiet years it pays out nothing. It works by changing what depositors expect, not by paying."
+    },
+    {
+     "text": "It works by lowering the fire-sale discount \\( \\delta \\) on the bank's loans.",
+     "correct": false,
+     "feedback": "The guarantee does not change how much the bank's loans fetch in a hurried sale; it removes the reason for the hurry."
+    },
+    {
+     "text": "Without a run, withdrawals stay below the bank's cash, and equation (9) gives no fire-sale loss.",
+     "correct": true,
+     "feedback": "Correct. With \\( W \\le R \\), nothing is sold, so nothing is lost."
+    },
+    {
+     "text": "It does not protect a bank's short-term debt, which lenders can simply refuse to renew.",
+     "correct": true,
+     "feedback": "Correct. Unlike insured deposits, short-term debt can simply not be renewed, so runs on it remain possible."
+    }
+   ],
+   "explanation": "Deposit insurance removes the reason to run, so withdrawals stay below the cash and no fire sale starts. It does not cover short-term debt, which lenders can refuse to renew."
+  },
+  {
+   "id": "P19",
+   "type": "single",
+   "concept": "Interest rate spreads (Key result: the spread measures the fear of default)",
+   "stem": "On Islandia the safe rate is 2 percent, and banks lend to one another at 3 percent. What probability of default does this imply exactly, from \\( (1-p)(1+i) = 1+i^f \\)?",
+   "options": [
+    {
+     "text": "About 0.97 percent",
+     "correct": true,
+     "feedback": "Correct. \\( p = 1 - 1.02/1.03 \\approx 0.0097 \\), or about 0.97 percent a year."
+    },
+    {
+     "text": "1 percent",
+     "correct": false,
+     "feedback": "1 percent is the shortcut \\( p \\approx i - i^f \\). It is very close here, but the exact solution is slightly smaller."
+    },
+    {
+     "text": "About 99.0 percent",
+     "correct": false,
+     "feedback": "\\( 1.02/1.03 \\approx 0.990 \\) is \\( 1-p \\), the probability that the borrower repays. The probability of default is one minus that."
+    },
+    {
+     "text": "3 percent",
+     "correct": false,
+     "feedback": "3 percent is the interest rate on the risky loan, not the probability of default."
+    }
+   ],
+   "explanation": "From \\( (1-p)(1+i) = 1+i^f \\), \\( p = 1 - (1+i^f)/(1+i) \\approx 0.97 \\) percent. The shortcut of equation (10), \\( p \\approx i - i^f = 1 \\) percent, is very close when rates are low."
+  },
+  {
+   "id": "P20",
+   "type": "multi",
+   "concept": "What moves a spread (Interest rate spreads, What the model predicts)",
+   "stem": "In a panic, lenders on Islandia pull their money out of interbank loans and buy Treasury bills instead. Which statements are correct? (Select all that apply.)",
+   "options": [
+    {
+     "text": "The safe rate \\( i^f \\) is pushed down.",
+     "correct": true,
+     "feedback": "Correct. More demand for Treasury bills lowers the rate the Treasury must pay."
+    },
+    {
+     "text": "The spread narrows, because the two rates move toward each other.",
+     "correct": false,
+     "feedback": "The two rates move apart: the safe rate falls while the interbank rate rises."
+    },
+    {
+     "text": "The interbank rate \\( i \\) is pushed up.",
+     "correct": true,
+     "feedback": "Correct. Fewer lenders in the interbank market means banks must pay more to borrow."
+    },
+    {
+     "text": "The spread stops measuring fear, since the safe rate itself has changed.",
+     "correct": false,
+     "feedback": "The fall in the safe rate is part of the same fear, a flight to safety; it widens the spread."
+    }
+   ],
+   "explanation": "Flight to safety: lenders leave interbank loans for Treasury bills, pushing \\( i^f \\) down and \\( i \\) up, so the spread widens from both sides."
+  },
+  {
+   "id": "P21",
+   "type": "single",
+   "concept": "Short-run output (Key result: short-run output)",
+   "stem": "Suppose actual GDP is 520 and potential output is 500. What is short-run output \\( \\tilde Y \\)?",
+   "options": [
+    {
+     "text": "−4 percent",
+     "correct": false,
+     "feedback": "The sign is wrong: GDP is above potential, so short-run output is positive."
+    },
+    {
+     "text": "+4 percent",
+     "correct": true,
+     "feedback": "Correct. \\( \\tilde Y = (520-500)/500 = 0.04 \\): GDP is 4 percent above potential."
+    },
+    {
+     "text": "About +3.8 percent",
+     "correct": false,
+     "feedback": "This divides by actual GDP, 520. Equation (11) measures the gap relative to potential output."
+    },
+    {
+     "text": "+20 percent",
+     "correct": false,
+     "feedback": "20 is the gap in levels, \\( Y - \\bar Y \\). Equation (11) divides it by potential output."
+    }
+   ],
+   "explanation": "Equation (11): \\( \\tilde Y = (Y - \\bar Y)/\\bar Y = 20/500 = +4 \\) percent. Short-run output is positive in a boom and negative in a slump."
+  },
+  {
+   "id": "P22",
+   "type": "single",
+   "concept": "Growth and the output gap (Short-run output and the cost of a slump, Step 2)",
+   "stem": "Islandia's GDP is 3 percent below potential, and potential output grows by 2 percent a year. Using \\( g_{Y} \\approx \\bar g + \\Delta\\tilde Y \\), how fast must GDP grow to close the gap in three years?",
+   "options": [
+    {
+     "text": "2 percent a year",
+     "correct": false,
+     "feedback": "Growing as fast as potential keeps the gap exactly where it is. GDP must grow faster than potential to catch up."
+    },
+    {
+     "text": "5 percent a year",
+     "correct": false,
+     "feedback": "5 percent a year closes the whole gap in one year. Over three years the gap must shrink by only 1 point a year."
+    },
+    {
+     "text": "1 percent a year",
+     "correct": false,
+     "feedback": "1 point a year is the speed at which the gap must close. Potential output keeps growing, so GDP must also grow by its 2 percent."
+    },
+    {
+     "text": "3 percent a year",
+     "correct": true,
+     "feedback": "Correct. The gap must shrink by 1 point a year, so \\( g_Y \\approx 2 + 1 = 3 \\) percent."
+    }
+   ],
+   "explanation": "Step 2: \\( g_Y \\approx \\bar g + \\Delta\\tilde Y \\). To close a negative gap, GDP must grow faster than potential; here 1 point faster, every year for three years."
+  },
+  {
+   "id": "P23",
+   "type": "single",
+   "concept": "The cumulative loss of output (Key result: the cumulative loss of output)",
+   "stem": "In a pandemic, Islandia's quarterly GDP drops 4 percent below its pre-pandemic level at once and then climbs back in a straight line: the shortfalls are 4, 3, 2, and 1 percent in four quarters, and zero after that. What is the GDP loss of equation (12), in percent of one year's GDP?",
+   "options": [
+    {
+     "text": "10",
+     "correct": false,
+     "feedback": "10 is the sum of the quarterly shortfalls. Each quarter is only a quarter of a year, so the sum must be divided by 4."
+    },
+    {
+     "text": "2",
+     "correct": false,
+     "feedback": "2 is the triangle \\( \\tfrac12\\times4\\times1 \\). Equation (12) adds the actual quarterly shortfalls, which give a bit more."
+    },
+    {
+     "text": "4",
+     "correct": false,
+     "feedback": "4 is the depth of the drop. The loss adds up the shortfall in every quarter of the slump."
+    },
+    {
+     "text": "2.5",
+     "correct": true,
+     "feedback": "Correct. \\( (4+3+2+1)/4 = 2.5 \\) percent of one year's GDP."
+    }
+   ],
+   "explanation": "Equation (12): GDP loss \\( = \\tfrac14\\sum_q\\max(0, 100 - I_q) = 10/4 = 2.5 \\). The trough quarter counts in full, so the sum is a bit larger than the triangle."
+  },
+  {
+   "id": "P24",
+   "type": "tf",
+   "concept": "Depth and length of a slump (Short-run output and the cost of a slump, What it predicts)",
+   "stem": "A slump that keeps Islandia's output 4 percent below normal for five years costs more output than one that keeps it 10 percent below normal for one year.",
+   "options": [
+    {
+     "text": "True",
+     "correct": true,
+     "feedback": "Correct. \\( 4\\times5 = 20 \\) against \\( 10\\times1 = 10 \\) percent of a year's GDP: the long, mild slump costs twice as much."
+    },
+    {
+     "text": "False",
+     "correct": false,
+     "feedback": "The loss is depth times length when the gap is constant: \\( 4\\times5 = 20 \\) against \\( 10\\times1 = 10 \\) percent of a year's GDP. The long, mild slump costs more."
+    }
+   ],
+   "explanation": "By equation (12), a slump's cost is roughly its depth times its length, so a long, moderate slump can cost more than a deep, short one."
+  },
+  {
+   "id": "P25",
+   "type": "multi",
+   "concept": "Comparing countries in international data (Figs. 5–7, Beyond the U.S.)",
+   "stem": "An analyst compares how the pandemic hit employment and lives in many countries. Which choices are sound? (Select all that apply.)",
+   "options": [
+    {
+     "text": "Treat a country whose series stops before 2019Q4 as one whose employment did not fall.",
+     "correct": false,
+     "feedback": "A series that stops before the base date has no data for the pandemic at all; the chart should say “no data”, not zero."
+    },
+    {
+     "text": "Compare employment as an index with 2019Q4 = 100 rather than in thousands of people.",
+     "correct": true,
+     "feedback": "Correct. Countries differ hugely in size; an index puts them on a common base, so the lines show percent changes."
+    },
+    {
+     "text": "Check the first and last dates of each country's series before comparing changes.",
+     "correct": true,
+     "feedback": "Correct. Series start and stop at different dates, so a long-run change may not cover the same years."
+    },
+    {
+     "text": "Remember that countries that paid firms to keep workers on reduced hours may show the slump in hours rather than in jobs.",
+     "correct": true,
+     "feedback": "Correct. Short-time work schemes kept people employed, so the fall in output showed up in hours worked."
+    },
+    {
+     "text": "Count deaths per million people rather than total deaths.",
+     "correct": true,
+     "feedback": "Correct. Per-million counts compare countries of different size; \\( 10^6/m \\) gives “one out of every \\( X \\) people”."
+    }
+   ],
+   "explanation": "International comparisons need a common base (indexes, per-million counts), a check of each series' dates, and care about what a series measures: jobs, hours, or something else."
+  },
+  {
+   "id": "P26",
+   "type": "single",
+   "concept": "Contributions to GDP growth (Key result: contributions to GDP growth)",
+   "stem": "In a recession on Islandia, consumption, 65 percent of GDP, falls by 2 percent, and investment, 17 percent of GDP, falls by 20 percent. Nothing else changes. By about how much does GDP fall?",
+   "options": [
+    {
+     "text": "About 4.7 percent",
+     "correct": true,
+     "feedback": "Correct. By equation (13), \\( 0.65\\times(-2) + 0.17\\times(-20) = -1.3 - 3.4 = -4.7 \\)."
+    },
+    {
+     "text": "22 percent",
+     "correct": false,
+     "feedback": "22 adds the two percent changes. Each change must first be weighted by the component's share of GDP."
+    },
+    {
+     "text": "11 percent",
+     "correct": false,
+     "feedback": "11 averages the two percent changes without weighting them by their shares in GDP."
+    },
+    {
+     "text": "About 1.3 percent",
+     "correct": false,
+     "feedback": "1.3 points is only consumption's contribution. Investment, though smaller, subtracts 3.4 points."
+    }
+   ],
+   "explanation": "Equation (13): each contribution is a share times a percent change. Investment, about a quarter the size of consumption, accounts for almost three quarters of the fall."
+  },
+  {
+   "id": "P27",
+   "type": "tf",
+   "concept": "Consumption in recessions (The components of GDP in a recession, What it predicts)",
+   "stem": "Because consumption is the largest component of GDP, it is usually the component that pulls GDP down the most in a recession.",
+   "options": [
+    {
+     "text": "True",
+     "correct": false,
+     "feedback": "Size is only half of a contribution; the swing matters too. Investment is a much smaller slice but can fall by a large percent, so its contribution is usually larger."
+    },
+    {
+     "text": "False",
+     "correct": true,
+     "feedback": "Correct. A contribution is a share times a percent change. Investment is smaller but swings far more, so it usually pulls GDP down the most."
+    }
+   ],
+   "explanation": "Equation (13): a component's pull on GDP is its share times its percent change. Small but volatile components can matter more than large, steady ones."
+  },
+  {
+   "id": "P28",
+   "type": "single",
+   "concept": "The value of a year of life (Key result: the value of a year of life)",
+   "stem": "The pandemic cuts Islandia's life expectancy by half a year. With a value of a statistical life of \\( V = 10 \\) million dollars, \\( T = 40 \\) years ahead, and no discounting, what is the loss per person?",
+   "options": [
+    {
+     "text": "250,000 dollars",
+     "correct": false,
+     "feedback": "250,000 dollars is the value of one full year of life, \\( V/T \\). The loss is half a year."
+    },
+    {
+     "text": "5,000,000 dollars",
+     "correct": false,
+     "feedback": "This multiplies the whole value of a life, \\( V \\), by half a year. First spread \\( V \\) over the 40 years."
+    },
+    {
+     "text": "125,000 dollars",
+     "correct": true,
+     "feedback": "Correct. \\( v = V/T = 250{,}000 \\) dollars, and half a year costs \\( 0.5\\times250{,}000 = 125{,}000 \\) dollars."
+    },
+    {
+     "text": "500,000 dollars",
+     "correct": false,
+     "feedback": "This divides \\( v \\) by half a year instead of multiplying by it. The loss is \\( \\Delta\\times v \\)."
+    }
+   ],
+   "explanation": "Key result: \\( v = V/T = 250{,}000 \\) dollars without discounting; losing \\( \\Delta \\) years costs about \\( \\Delta\\times v \\)."
+  },
+  {
+   "id": "P29",
+   "type": "tf",
+   "concept": "Discounting and the value of a year of life (Lives lost and their value)",
+   "stem": "With the value of a statistical life \\( V \\) fixed and no discounting, a person with fewer years of life ahead has a higher value per year of life.",
+   "options": [
+    {
+     "text": "True",
+     "correct": true,
+     "feedback": "Correct. \\( v = V/T \\) rises when \\( T \\) falls: the same total is spread over fewer years."
+    },
+    {
+     "text": "False",
+     "correct": false,
+     "feedback": "Without discounting, \\( v = V/T \\): the same \\( V \\) spread over fewer years gives more per year."
+    }
+   ],
+   "explanation": "Key result: \\( v = V/T \\) rises with \\( V \\) and falls with \\( T \\)."
+  },
+  {
+   "id": "P30",
+   "type": "single",
+   "concept": "Headline and core inflation (Macroeconomic outcomes since 2007, Fig. 11)",
+   "stem": "What does core inflation leave out of the consumer price index, and why?",
+   "options": [
+    {
+     "text": "Housing costs, because they are measured with a long delay.",
+     "correct": false,
+     "feedback": "Core inflation keeps housing costs. It leaves out the prices that jump around the most."
+    },
+    {
+     "text": "Food and energy, because their prices jump around with harvests and oil markets.",
+     "correct": true,
+     "feedback": "Correct. Leaving out these volatile prices shows the slower-moving part of inflation."
+    },
+    {
+     "text": "Imported goods, because their prices depend on the exchange rate.",
+     "correct": false,
+     "feedback": "Core inflation keeps imported goods. It leaves out the prices that jump around with harvests and oil markets."
+    },
+    {
+     "text": "Services, because their prices are set in long contracts.",
+     "correct": false,
+     "feedback": "Core inflation keeps services. It leaves out the most volatile prices."
+    }
+   ],
+   "explanation": "Core inflation leaves out food and energy, whose prices swing with harvests and oil markets, to show the slower-moving part of inflation (Fig. 11)."
+  }
+ ],
+ "exam": [
+  {
+   "id": "E01",
+   "type": "single",
+   "concept": "Peaks, troughs, and the drawdown (Model overview, Measuring booms, busts and recoveries)",
+   "stem": "Suppose a stock index reaches a record of 160, falls to 100, and then recovers to 140, without passing 160 at any point. What is its drawdown when it stands at 140?",
+   "explanation": "The drawdown at date \\( t \\) is \\( 100\\times(X_t/\\max_{s\\le t}X_s - 1) \\): the percent change from the highest value reached so far, here \\( 100\\times(140/160-1) = -12.5 \\) percent.",
+   "options": [
+    {
+     "text": "+40 percent"
+    },
+    {
+     "text": "−12.5 percent"
+    },
+    {
+     "text": "−37.5 percent"
+    },
+    {
+     "text": "About −14.3 percent"
+    }
+   ]
+  },
+  {
+   "id": "E02",
+   "type": "multi",
+   "concept": "Percent changes and percentage points (Model overview, Key result: the percent change)",
+   "stem": "Suppose a news report says that a central bank's policy rate “rose by 50 percent” from 4 percent. Which statements are correct? (Select all that apply.)",
+   "explanation": "A 50 percent rise is relative to the starting value: \\( 4\\times1.5 = 6 \\) percent, a rise of \\( 6-4 = 2 \\) percentage points. For a rate, the chapter reports the change in points.",
+   "options": [
+    {
+     "text": "It rose by 50 percentage points."
+    },
+    {
+     "text": "It is now 6 percent."
+    },
+    {
+     "text": "It is now 4.5 percent."
+    },
+    {
+     "text": "It is now 54 percent."
+    },
+    {
+     "text": "It rose by 2 percentage points."
+    }
+   ]
+  },
+  {
+   "id": "E03",
+   "type": "single",
+   "concept": "Average growth over many years (Key result: average growth and the climb back)",
+   "stem": "Suppose an index rises by 60 percent in one year and falls by 10 percent the next. What average growth rate per year over the two years does equation (2) give?",
+   "explanation": "Equation (2): over the two years the index is multiplied by \\( 1.6\\times0.9 = 1.44 \\), so \\( g = 1.44^{1/2} - 1 = 0.20 \\). Averaging the two yearly rates ignores compounding.",
+   "options": [
+    {
+     "text": "25 percent"
+    },
+    {
+     "text": "About 18.2 percent"
+    },
+    {
+     "text": "22 percent"
+    },
+    {
+     "text": "20 percent"
+    }
+   ]
+  },
+  {
+   "id": "E04",
+   "type": "single",
+   "concept": "The climb back after a fall (Key result: average growth and the climb back)",
+   "stem": "Suppose a stock index must rise by 300 percent to get back to its record. By how much had it fallen from the record?",
+   "explanation": "Equation (3) turned around: \\( f/(1-f) = 3 \\), so \\( f = 0.75 \\). The trough is a quarter of the record, and multiplying by 4 is a rise of 300 percent.",
+   "options": [
+    {
+     "text": "About 33.3 percent"
+    },
+    {
+     "text": "About 66.7 percent"
+    },
+    {
+     "text": "25 percent"
+    },
+    {
+     "text": "75 percent"
+    }
+   ]
+  },
+  {
+   "id": "E05",
+   "type": "tf",
+   "concept": "How the climb back grows with the fall (Model overview, What the measures tell us)",
+   "stem": "By equation (3), the rise needed to climb back grows in proportion to the fall: a fall twice as large needs a rise twice as large.",
+   "explanation": "Equation (3) is not proportional: doubling the fall more than doubles the climb back, because the climb starts from an ever lower base.",
+   "options": [
+    {
+     "text": "True"
+    },
+    {
+     "text": "False"
+    }
+   ]
+  },
+  {
+   "id": "E06",
+   "type": "tf",
+   "concept": "Reading a ratio scale (Model overview, Step 3: why a ratio scale)",
+   "stem": "On a ratio (log) scale, a series that grows by the same percent every year is drawn as a straight line.",
+   "explanation": "Step 3: on a ratio scale the vertical distance is \\( \\ln(X_t/X_s) \\). Constant growth multiplies the series by the same factor each year, so it climbs by equal distances.",
+   "options": [
+    {
+     "text": "True"
+    },
+    {
+     "text": "False"
+    }
+   ]
+  },
+  {
+   "id": "E07",
+   "type": "single",
+   "concept": "Log changes and percent changes (Key result: from a log change to a percent change)",
+   "stem": "Suppose the 12-month change in a price index, measured as a log change, is \\( \\pi^{\\log}_t = 30 \\). What is the same change as a percent change, by equation (4)?",
+   "explanation": "Equation (4): \\( \\pi_t = 100\\times(e^{0.3}-1) \\approx 35.0 \\) percent. Undo the log with the exponential function, then subtract one.",
+   "options": [
+    {
+     "text": "35.0 percent"
+    },
+    {
+     "text": "30.0 percent"
+    },
+    {
+     "text": "26.2 percent"
+    },
+    {
+     "text": "39.0 percent"
+    }
+   ]
+  },
+  {
+   "id": "E08",
+   "type": "single",
+   "concept": "Real prices (The Great Recession of 2007–2009, Figs. 1 and 4)",
+   "stem": "Suppose that over one year a nominal house price index rises by 3 percent while the consumer price index rises by 9 percent. What happens to a real house price index like the one in Fig. 1?",
+   "explanation": "A real price index is a nominal index divided by the consumer price index, so it changes by \\( 1.03/1.09 - 1 \\approx -5.5 \\) percent. A fall in the real index means houses became cheaper relative to other goods.",
+   "options": [
+    {
+     "text": "It rises by 3 percent, because house prices rose in dollars."
+    },
+    {
+     "text": "It is unchanged, because a real index removes all price changes."
+    },
+    {
+     "text": "It falls by about 5.5 percent, because houses became cheaper relative to other goods."
+    },
+    {
+     "text": "It rises by about 12.3 percent, because both increases push prices up."
+    }
+   ]
+  },
+  {
+   "id": "E09",
+   "type": "single",
+   "concept": "The balance sheet and leverage (Key result: the balance sheet and leverage)",
+   "stem": "Suppose a bank holds loans and securities of 520 and cash and reserves of 80. It owes 400 in deposits and 150 in short-term debt. What is its leverage ratio?",
+   "explanation": "Equation (5): \\( E = A - D = 600 - 550 = 50 \\), and \\( \\ell = D/E = 11 \\). All liabilities count as borrowed money, not just the deposits.",
+   "options": [
+    {
+     "text": "12"
+    },
+    {
+     "text": "11"
+    },
+    {
+     "text": "8"
+    },
+    {
+     "text": "0.92"
+    }
+   ]
+  },
+  {
+   "id": "E10",
+   "type": "single",
+   "concept": "Capital requirements and leverage (Balance sheets and leverage, Step 1)",
+   "stem": "Suppose regulators cap every bank's leverage ratio at 19. What is the lowest capital ratio \\( E/A \\) a bank may have?",
+   "explanation": "Step 1: \\( A/E = 1+\\ell \\), so \\( E/A = 1/(1+\\ell) \\). A cap of 19 on leverage is a floor of 5 percent on the capital ratio.",
+   "options": [
+    {
+     "text": "5 percent"
+    },
+    {
+     "text": "About 5.3 percent"
+    },
+    {
+     "text": "95 percent"
+    },
+    {
+     "text": "0.05 percent"
+    }
+   ]
+  },
+  {
+   "id": "E11",
+   "type": "single",
+   "concept": "Leverage and the owners' returns (Key result: leverage magnifies returns)",
+   "stem": "Suppose a bank's assets gain 2 percent in value, its debts do not change, and its owners' net worth rises by 30 percent. What is the bank's leverage ratio?",
+   "explanation": "Equation (6): \\( \\Delta E/E = (1+\\ell)\\,\\Delta A/A \\), so \\( 1+\\ell = 30/2 = 15 \\) and \\( \\ell = 14 \\).",
+   "options": [
+    {
+     "text": "15"
+    },
+    {
+     "text": "28"
+    },
+    {
+     "text": "14"
+    },
+    {
+     "text": "About 0.07"
+    }
+   ]
+  },
+  {
+   "id": "E12",
+   "type": "single",
+   "concept": "The cushion against a fall in asset prices (Key result: the cushion and the forced sales)",
+   "stem": "Bank X has a leverage ratio of 7 and bank Y a leverage ratio of 15. Compared with bank Y, how large a fall in the value of its assets can bank X absorb before its net worth is wiped out?",
+   "explanation": "Equation (7): \\( f^* = 1/(1+\\ell) \\), so \\( \\ln f^* = -\\ln(1+\\ell) \\). Doubling \\( 1+\\ell \\), from 8 to 16, halves the cushion.",
+   "options": [
+    {
+     "text": "Half as large."
+    },
+    {
+     "text": "About 2.1 times as large."
+    },
+    {
+     "text": "Twice as large."
+    },
+    {
+     "text": "The same, since the fall that wipes out a bank does not depend on its leverage."
+    }
+   ]
+  },
+  {
+   "id": "E13",
+   "type": "single",
+   "concept": "Forced sales after a loss (Key result: the cushion and the forced sales)",
+   "stem": "Suppose a bank has net worth of 20 and a leverage ratio of 12. It loses 5 on its loans. It cannot raise new equity, and it wants a leverage ratio of 12 again after selling assets and repaying debt. How many assets must it sell?",
+   "explanation": "Equation (8): after a loss \\( x \\), the sales needed to restore leverage \\( \\ell \\) are \\( \\ell x = 60 \\). The bank's debt is \\( 12\\times20 = 240 \\) and its assets 260; after the loss and the sales it keeps assets of \\( (1+\\ell)(E-x) = 195 \\) against debt of 180 and equity of 15.",
+   "options": [
+    {
+     "text": "65"
+    },
+    {
+     "text": "195"
+    },
+    {
+     "text": "12"
+    },
+    {
+     "text": "60"
+    }
+   ]
+  },
+  {
+   "id": "E14",
+   "type": "multi",
+   "concept": "Losses at leveraged banks (Balance sheets and leverage, What the model predicts)",
+   "stem": "Suppose all of an economy's highly leveraged banks lose money on housing loans at the same time, none of them can raise new equity, and regulators require each to bring its leverage back to its old level. Which statements follow from the chapter's frameworks? (Select all that apply.)",
+   "explanation": "Losses land first on the owners, because debts are fixed. Leveraged banks that cannot raise equity must sell assets, and when they all sell at once prices fall again, creating new losses and new sales. Losses spread over unleveraged shareholders hurt but do not bankrupt anyone.",
+   "options": [
+    {
+     "text": "Many banks selling the same assets at once can push the prices of those assets down."
+    },
+    {
+     "text": "Further falls in asset prices create new losses, which force new sales."
+    },
+    {
+     "text": "Once a bank has sold enough assets to restore its leverage, its losses stop affecting other banks."
+    },
+    {
+     "text": "The banks' owners bear the losses first, because the banks' debts are promises to repay fixed amounts."
+    },
+    {
+     "text": "The same losses would bankrupt more institutions if they were spread over many shareholders who had not borrowed."
+    }
+   ]
+  },
+  {
+   "id": "E15",
+   "type": "single",
+   "concept": "The cost of a run (Key result: the cost of a run)",
+   "stem": "Suppose a bank holds cash and reserves of 10. Depositors withdraw 130, and the fire sales needed to pay them cost the bank 80 of net worth. What fire-sale discount \\( \\delta \\) on its illiquid assets does equation (9) imply?",
+   "explanation": "Equation (9): loss \\( = \\delta(W-R)/(1-\\delta) \\). With \\( W - R = 120 \\) and a loss of 80, \\( 80(1-\\delta) = 120\\,\\delta \\), so \\( \\delta = 0.4 \\): the bank sold assets worth 200 to raise 120 in cash.",
+   "options": [
+    {
+     "text": "0.4"
+    },
+    {
+     "text": "About 0.67"
+    },
+    {
+     "text": "About 0.38"
+    },
+    {
+     "text": "0.6"
+    }
+   ]
+  },
+  {
+   "id": "E16",
+   "type": "single",
+   "concept": "The run that bankrupts a bank (Bank runs and liquidity crises, Solving the model)",
+   "stem": "Suppose a bank holds cash and reserves of 20 and has net worth of 50, and its illiquid assets would sell at a fire-sale discount of \\( \\delta = 0.25 \\). What is the largest run it can survive, that is, the withdrawals at which the run's cost just equals its net worth?",
+   "explanation": "Solve equation (9) with loss \\( = E \\) for \\( W \\): \\( W^* = R + E(1-\\delta)/\\delta = 20 + 50\\times0.75/0.25 = 170 \\).",
+   "options": [
+    {
+     "text": "150"
+    },
+    {
+     "text": "170"
+    },
+    {
+     "text": "About 37"
+    },
+    {
+     "text": "70"
+    }
+   ]
+  },
+  {
+   "id": "E17",
+   "type": "tf",
+   "concept": "Liquidity and solvency (Bank runs and liquidity crises, What the model predicts)",
+   "stem": "In the chapter's bank-run model, a bank that cannot pay all the depositors who ask for their money without selling loans at a fire-sale discount is, for that reason alone, insolvent.",
+   "explanation": "Illiquid is not the same as insolvent: a fire sale costs \\( \\delta(W-R)/(1-\\delta) \\), and the bank fails only when that loss exceeds its net worth.",
+   "options": [
+    {
+     "text": "True"
+    },
+    {
+     "text": "False"
+    }
+   ]
+  },
+  {
+   "id": "E18",
+   "type": "multi",
+   "concept": "Comparative statics of the bank-run model (Bank runs and liquidity crises, What the model predicts)",
+   "stem": "In the chapter's bank-run model, which of these changes make a run harder to trigger, that is, raise the size of run \\( W^* \\) that the bank can survive? (Select all that apply.)",
+   "explanation": "\\( W^* = R + E(1-\\delta)/\\delta \\) rises with cash \\( R \\) and equity \\( E \\) and falls with the discount \\( \\delta \\). Reserve requirements raise \\( R \\), capital requirements raise \\( E \\), and a lender of last resort removes the fire sale.",
+   "options": [
+    {
+     "text": "The bank's illiquid assets would sell at a larger fire-sale discount."
+    },
+    {
+     "text": "The bank holds more cash and reserves."
+    },
+    {
+     "text": "The bank has more equity, for example because of a higher capital requirement."
+    },
+    {
+     "text": "The central bank stands ready to lend against the bank's illiquid assets, so the bank need not sell them in a hurry."
+    }
+   ]
+  },
+  {
+   "id": "E19",
+   "type": "single",
+   "concept": "Interest rate spreads (Key result: the spread measures the fear of default)",
+   "stem": "Suppose the safe rate is 4 percent, and lenders believe a bank will fail within the year with probability 0.04, in which case they get nothing back. What spread over the safe rate must the bank pay, exactly, by equation (10)?",
+   "explanation": "Equation (10): \\( i - i^f = (1+i^f)p/(1-p) = 4.33 \\) points, so the bank pays \\( i \\approx 8.33 \\) percent. The shortcut \\( p \\) understates the exact spread a little.",
+   "options": [
+    {
+     "text": "4.00 points"
+    },
+    {
+     "text": "4.16 points"
+    },
+    {
+     "text": "8.33 points"
+    },
+    {
+     "text": "4.33 points"
+    }
+   ]
+  },
+  {
+   "id": "E20",
+   "type": "multi",
+   "concept": "What moves a spread (Interest rate spreads, What the model predicts)",
+   "stem": "Which statements about interest rate spreads are consistent with the chapter? (Select all that apply.)",
+   "explanation": "Equation (10) assumes lenders who care only about the expected payoff and get nothing back. Recovery makes the spread smaller; dislike of risk makes it larger; hoarding of cash adds a liquidity premium. In the exact formula, \\( (1+i^f)p/(1-p) \\) rises slightly with \\( i^f \\).",
+   "options": [
+    {
+     "text": "If lenders dislike risk, they accept less than equation (10) gives, so the spread understates the fear of default."
+    },
+    {
+     "text": "If lenders recover part of their money after a default, the spread is smaller for the same probability of default."
+    },
+    {
+     "text": "When banks worry about their own funding and hoard cash, a liquidity premium can widen the spread."
+    },
+    {
+     "text": "A higher safe rate lowers the spread for the same probability of default."
+    }
+   ]
+  },
+  {
+   "id": "E21",
+   "type": "single",
+   "concept": "Short-run output (Key result: short-run output)",
+   "stem": "Suppose potential output is 400 and actual GDP is 392. What is short-run output \\( \\tilde Y \\)?",
+   "explanation": "Equation (11): \\( \\tilde Y = (Y-\\bar Y)/\\bar Y = -8/400 = -2 \\) percent. The gap is measured relative to potential output and is negative when GDP is below it.",
+   "options": [
+    {
+     "text": "+2 percent"
+    },
+    {
+     "text": "About +2.04 percent"
+    },
+    {
+     "text": "−2 percent"
+    },
+    {
+     "text": "About −2.04 percent"
+    }
+   ]
+  },
+  {
+   "id": "E22",
+   "type": "single",
+   "concept": "Growth and the output gap (Short-run output and the cost of a slump, Step 2)",
+   "stem": "Suppose short-run output is −6 percent. Potential output grows by 2 percent a year, and GDP grows by 3.5 percent a year for two years. About what is short-run output after the two years?",
+   "explanation": "Step 2: \\( \\Delta\\tilde Y \\approx g_Y - \\bar g = 1.5 \\) points a year. Two years close 3 of the 6 points.",
+   "options": [
+    {
+     "text": "About −3 percent"
+    },
+    {
+     "text": "About +1 percent"
+    },
+    {
+     "text": "About −4.5 percent"
+    },
+    {
+     "text": "About −6 percent"
+    }
+   ]
+  },
+  {
+   "id": "E23",
+   "type": "single",
+   "concept": "The cumulative loss of output (Key result: the cumulative loss of output)",
+   "stem": "Suppose real GDP, as an index with its pre-slump level equal to 100, is 90, 96, 103, and 97 in four quarters, and back above 100 after that. What is the cumulative GDP loss of equation (12), in percent of one year's GDP?",
+   "explanation": "Equation (12): GDP loss \\( = \\tfrac14\\sum_q \\max(0, 100 - I_q) = (10+4+0+3)/4 = 4.25 \\). A quarter above the old level counts as no loss, not as a gain.",
+   "options": [
+    {
+     "text": "17"
+    },
+    {
+     "text": "4.25"
+    },
+    {
+     "text": "3.5"
+    },
+    {
+     "text": "10"
+    }
+   ]
+  },
+  {
+   "id": "E24",
+   "type": "tf",
+   "concept": "The cost of a slump (Short-run output and the cost of a slump, What it predicts)",
+   "stem": "Suppose slump A cuts output by \\( d \\) percent at once, after which output climbs back in a straight line over \\( T \\) years. Slump B cuts output by only half as much but takes three times as long to climb back. By the triangle rule \\( \\tfrac12 dT \\), slump B costs less output in total than slump A.",
+   "explanation": "The cost of a slump is roughly depth times length: \\( \\tfrac12 dT \\) for a straight-line climb back. Length matters as much as depth.",
+   "options": [
+    {
+     "text": "True"
+    },
+    {
+     "text": "False"
+    }
+   ]
+  },
+  {
+   "id": "E25",
+   "type": "multi",
+   "concept": "Measuring a slump in practice (Short-run output and the cost of a slump; Fig. 8)",
+   "stem": "Two analysts measure how deep the same country's slump was and get different numbers. Which of these can explain the difference? (Select all that apply.)",
+   "explanation": "The size of a slump depends on the data vintage, on the estimate of potential output, on the benchmark (the pre-slump level or potential), and on how the series is defined. The scale of a chart changes how it looks, not the numbers.",
+   "options": [
+    {
+     "text": "One uses GDP as first published, the other revised GDP."
+    },
+    {
+     "text": "They use different estimates of potential output, which is never observed."
+    },
+    {
+     "text": "One measures the shortfall against GDP's level before the slump, the other against potential output."
+    },
+    {
+     "text": "One draws GDP on a ratio (log) scale in its charts, the other on an ordinary linear scale."
+    },
+    {
+     "text": "One uses a series whose definition changed partway through the period."
+    }
+   ]
+  },
+  {
+   "id": "E26",
+   "type": "single",
+   "concept": "Contributions to GDP growth (Key result: contributions to GDP growth)",
+   "stem": "Suppose consumption is 70 percent of GDP and falls by 1 percent, investment is 20 percent of GDP and falls by 15 percent, and imports are 15 percent of GDP and fall by 10 percent. Nothing else changes. By about how much does GDP change?",
+   "explanation": "Equation (13): contributions are shares times percent changes, and imports enter with a minus sign. A fall in imports adds to GDP growth, because part of the spending that stopped had been on goods made abroad.",
+   "options": [
+    {
+     "text": "About −5.2 percent"
+    },
+    {
+     "text": "About −2.2 percent"
+    },
+    {
+     "text": "About −3.7 percent"
+    },
+    {
+     "text": "About −6.0 percent"
+    }
+   ]
+  },
+  {
+   "id": "E27",
+   "type": "tf",
+   "concept": "Consumption in recessions (The components of GDP in a recession, What it predicts)",
+   "stem": "Households that base their consumption on their long-run income cut their consumption by much less than the fall in their income when they expect that fall to be temporary.",
+   "explanation": "Consumption smoothing: households base consumption on permanent income. Consumption falls a lot only when something cuts permanent income itself, for example a large fall in household wealth.",
+   "options": [
+    {
+     "text": "True"
+    },
+    {
+     "text": "False"
+    }
+   ]
+  },
+  {
+   "id": "E28",
+   "type": "single",
+   "concept": "The value of a year of life (Key result: the value of a year of life)",
+   "stem": "Suppose a pandemic kills 2,000 people per million, and each death costs 10 years of life. Value a statistical life at \\( V = 8 \\) million dollars spread evenly over \\( T = 40 \\) years, with no discounting. What is the value of the life-years lost per person in the population?",
+   "explanation": "The value of a year of life is \\( v = V/T = 200{,}000 \\) dollars. Deaths per million turn into a mortality rate of \\( 2{,}000/10^6 = 0.002 \\), so the life-years lost per person are 0.02, worth 4,000 dollars.",
+   "options": [
+    {
+     "text": "4,000 dollars"
+    },
+    {
+     "text": "2,000,000 dollars"
+    },
+    {
+     "text": "400 dollars"
+    },
+    {
+     "text": "40,000 dollars"
+    }
+   ]
+  },
+  {
+   "id": "E29",
+   "type": "tf",
+   "concept": "Discounting and the value of a year of life (Lives lost and their value)",
+   "stem": "For a given value of a statistical life \\( V \\) and a given number of years ahead \\( T \\), discounting the future at a positive rate raises the value of one year of life.",
+   "explanation": "\\( v = rV/(1-(1+r)^{-T}) \\) is above \\( V/T \\) for any \\( r > 0 \\): distant years are discounted, so each year must be worth more for the total to stay at \\( V \\).",
+   "options": [
+    {
+     "text": "True"
+    },
+    {
+     "text": "False"
+    }
+   ]
+  },
+  {
+   "id": "E30",
+   "type": "single",
+   "concept": "Headline and core inflation (Macroeconomic outcomes since 2007, Fig. 11)",
+   "stem": "Suppose that in some month headline inflation is 7 percent and core inflation is 4 percent. What does the gap between them show?",
+   "explanation": "Headline inflation covers all prices, core inflation all but food and energy. When headline is above core, food and energy prices rose faster than the others; the gap is their contribution, not their own inflation rate.",
+   "options": [
+    {
+     "text": "Food and energy prices rose by 3 percent over the year."
+    },
+    {
+     "text": "Inflation was 3 points higher as a log change than as a percent change."
+    },
+    {
+     "text": "Food and energy prices rose faster over the year than the other prices in the index."
+    },
+    {
+     "text": "Food and energy make up 3 percent of the consumer price index."
+    }
+   ]
+  }
+ ]
+}

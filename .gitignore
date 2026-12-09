@@ -3,3 +3,8 @@ __pycache__/
 *.pyc
 dist/
 .work/
+
+# the MCP server package (mcp/): its local environment and caches
+mcp/.venv/
+mcp/.pytest_cache/
+__pycache__/

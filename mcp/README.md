@@ -1,0 +1,69 @@
+# macro102 MCP server
+
+A local [Model Context Protocol](https://modelcontextprotocol.io) server for the book
+[*Data Science and Macroeconomic Models: An AI-powered Python companion to intermediate macroeconomics*](https://quarcs-lab.github.io/macro102-site/)
+by Carlos Mendez. It turns the book into a **learning filter** for AI assistants (Claude Code, Claude Desktop, Cursor,
+VS Code and other MCP clients): ask a macroeconomics question, and the assistant first finds the chapters, models, Key
+results, notation and sections that fit, answers through the book, and then files outside information (web search,
+news, new data) under the book's models, labelled as outside the book.
+
+The server runs on your computer. On first use it downloads the book's AI files from the hub website (about 6.5 MB:
+`ai/book.json`, `ai/chunks.json`, `ai/concepts.json`, and each quiz, podcast transcript or slide text the first time a
+tool reads it), checks every file against its SHA-256 in `ai/catalog.json`, and caches it in `~/.cache/macro102/`.
+It sends nothing anywhere else.
+
+## Install
+
+Needs [uv](https://docs.astral.sh/uv/). The wheel is served by the hub website.
+
+**Claude Code**
+
+```sh
+claude mcp add macro102 -- uvx --from https://quarcs-lab.github.io/macro102-hub/mcp/macro102_mcp-1.0.0-py3-none-any.whl macro102-mcp
+```
+
+**Claude Desktop** (`claude_desktop_config.json`), **Cursor** (`.cursor/mcp.json`) and other clients:
+
+```json
+{
+  "mcpServers": {
+    "macro102": {
+      "command": "uvx",
+      "args": ["--from", "https://quarcs-lab.github.io/macro102-hub/mcp/macro102_mcp-1.0.0-py3-none-any.whl", "macro102-mcp"]
+    }
+  }
+}
+```
+
+**VS Code** (`.vscode/mcp.json`): the same, under `"servers"` with `"type": "stdio"`.
+
+**From a clone of the repository:** `uv run --directory mcp macro102-mcp`.
+
+Chat apps that cannot start a local server (ChatGPT, Gemini, the Claude web app) can read
+[`llms.txt`](https://quarcs-lab.github.io/macro102-hub/llms.txt) or take the
+[knowledge pack](https://quarcs-lab.github.io/macro102-hub/ai/macro102-knowledge-pack.zip) instead.
+
+## Tools
+
+| group | tools |
+|---|---|
+| the learning filter | `frame_question`, `map_outside_info`, `learning_path` |
+| reading the book | `book_overview`, `list_chapters`, `get_chapter`, `read_section`, `search_book`, `get_key_results`, `get_concept` |
+| practice | `get_check_questions`, `get_practice_problems`, `get_quiz` (the Exam set without its key) |
+| resources | `get_resources`, `get_data`, `read_podcast`, `read_slides` |
+
+Resources: `macro102://book`, `macro102://chapter/{chapter}`.
+Prompts: `explain_with_book`, `filter_web_info`, `study_session`, `quiz_me`.
+
+## Development
+
+```sh
+python3 ../scripts/build_ai.py --book ../../macro102-site   # rebuild ai/ from the book
+uv run pytest                                               # tests against the local ai/ files
+uv build --wheel -o ../mcp-dist && uv run python -m macro102_mcp.describe > ../mcp-dist/tools.json
+```
+
+`MACRO102_BASE` points the server at another copy of the website, `MACRO102_CACHE` at another cache folder.
+
+Licence: CC BY-NC 4.0. The book follows the structure of Jones, *Macroeconomics*, 6th edition (2024); it is original
+text, not affiliated with the textbook, and contains no textbook text.
