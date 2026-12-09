@@ -845,7 +845,6 @@
    "type": "single",
    "concept": "The real interest rate and the MP curve (Key result: the Bank of Islandia sets the real rate)",
    "stem": "Suppose inflation is sticky at 3.5 percent, and the central bank sets its nominal interest rate at 11 percent. Which real interest rate has it chosen?",
-   "explanation": "Equation (1): \\( R_t = i_t - \\pi_t = 7.5 \\) percent. With inflation sticky, the central bank in effect chooses the real rate.",
    "options": [
     {
      "text": "7.5 percent"
@@ -866,7 +865,6 @@
    "type": "tf",
    "concept": "The MP curve in the IS/MP diagram (Key result: the Bank of Islandia sets the real rate)",
    "stem": "In the IS/MP diagram, the MP curve slopes upward, because the real rate the central bank chooses rises with short-run output.",
-   "explanation": "The MP curve is the central bank's choice of \\( R_t \\). It does not depend on \\( \\tilde Y \\), so it is horizontal in the IS/MP diagram.",
    "options": [
     {
      "text": "True"
@@ -881,7 +879,6 @@
    "type": "single",
    "concept": "Ex ante and ex post real rates (The MP curve, Step 3)",
    "stem": "Suppose a firm borrows at a nominal rate of 8 percent, expecting inflation of 3 percent, and inflation turns out to be 1 percent. Which real rate does it actually pay, and who gains from the surprise?",
-   "explanation": "Step 3: \\( R^{\\text{ex post}} = i - \\pi = 7 \\) and \\( R^{\\text{ex ante}} = i - \\pi^e = 5 \\). Inflation below expectations raises the real rate actually paid, which helps the lender.",
    "options": [
     {
      "text": "5 percent; the borrower gains."
@@ -902,7 +899,6 @@
    "type": "single",
    "concept": "The term structure of interest rates (The MP curve, Step 4)",
    "stem": "Suppose markets expect one-year interest rates of 1, 3, 4, and 8 percent over the next four years. About what is the four-year interest rate today?",
-   "explanation": "Step 4: \\( i^{(n)} \\approx (i_1 + i^e_2 + \\dots + i^e_n)/n = 16/4 = 4 \\) percent.",
    "options": [
     {
      "text": "1 percent"
@@ -923,7 +919,6 @@
    "type": "tf",
    "concept": "Short rates, long rates, and the yield curve (The MP curve, What the model predicts; Fig. 6)",
    "stem": "A rise in the overnight rate that markets expect to last only a few months raises the 10-year interest rate by about as much as the overnight rate itself.",
-   "explanation": "A higher short rate lifts long rates more when markets expect it to last. A brief rise barely moves the average of ten years of expected short rates.",
    "options": [
     {
      "text": "True"
@@ -938,7 +933,6 @@
    "type": "single",
    "concept": "The policy instrument (The MP curve, Assumptions)",
    "stem": "Why can no bank on Islandia charge another bank much more than the Bank of Islandia's rate for an overnight loan?",
-   "explanation": "The Bank will lend or borrow any amount overnight at \\( i_t \\). No borrower pays more than \\( i_t \\), since the Bank lends at that rate, and no lender accepts less for long, since the Bank pays \\( i_t \\) on deposits.",
    "options": [
     {
      "text": "Because a law caps the overnight rate that banks may charge at the Bank's rate."
@@ -959,7 +953,6 @@
    "type": "single",
    "concept": "Output in the IS/MP diagram (Key result: the IS curve; Figs. 3–4)",
    "stem": "Suppose inflation is sticky at 2 percent, \\( \\bar a = 1 \\), \\( \\bar b = 2 \\), and \\( \\bar r = 5 \\) percent. The central bank sets a nominal interest rate of 8 percent. What is short-run output?",
-   "explanation": "Step 1: \\( \\tilde Y_t = \\bar a - \\bar b(i_t - \\pi_t - \\bar r) = 1 - 2\\times(8 - 2 - 5) = -1 \\) percent.",
    "options": [
     {
      "text": "−5 percent"
@@ -980,7 +973,6 @@
    "type": "multi",
    "concept": "Shifts and movements in the IS/MP diagram (The IS/MP diagram, What the model predicts)",
    "stem": "Which statements about shifts and slopes in the IS/MP diagram are correct? (Select all that apply.)",
-   "explanation": "The IS curve shifts with \\( \\bar a \\) and \\( \\bar r \\); a larger \\( \\bar b \\) makes it flatter, so the same rate change moves output more. The MP line moves only when the central bank changes its rate.",
    "options": [
     {
      "text": "A rise in the marginal product of capital \\( \\bar r \\) shifts the IS curve up."
@@ -1001,7 +993,6 @@
    "type": "single",
    "concept": "The rate that keeps output at potential (Key result: the rate that keeps output at potential)",
    "stem": "Suppose a demand shock \\( \\bar a = -3 \\) hits, with \\( \\bar b = 1.5 \\) and \\( \\bar r = 5 \\) percent, and inflation is sticky at 3 percent. Which nominal interest rate keeps output at potential?",
-   "explanation": "Equation (3): \\( R = \\bar r + \\bar a/\\bar b = 3 \\) percent; then \\( i = R + \\pi = 6 \\) percent. A fall in demand is offset by cheaper credit.",
    "options": [
     {
      "text": "6 percent"
@@ -1022,7 +1013,6 @@
    "type": "tf",
    "concept": "Offsetting demand shocks (Key result: the rate that keeps output at potential)",
    "stem": "In the model, if the central bank offsets a demand shock by setting the real rate of equation (3), inflation does not change that year, as long as there is no price shock.",
-   "explanation": "Equation (3) gives \\( \\tilde Y_t = 0 \\); with \\( \\bar o = 0 \\), equation (5) gives \\( \\Delta\\pi_t = 0 \\).",
    "options": [
     {
      "text": "True"
@@ -1037,7 +1027,6 @@
    "type": "single",
    "concept": "The Phillips curve (Key result: the Phillips curve)",
    "stem": "Suppose inflation was 4 percent last year, short-run output is −2 percent this year, \\( \\bar\\nu = 0.5 \\), and a price shock \\( \\bar o = 1.5 \\) hits. What is inflation this year, by equation (4)?",
-   "explanation": "Equation (4): \\( \\pi_t = \\pi_{t-1} + \\bar\\nu\\tilde Y_t + \\bar o = 4 - 1 + 1.5 = 4.5 \\). The slump pulls inflation down by 1 point; the price shock pushes it up by 1.5.",
    "options": [
     {
      "text": "3 percent"
@@ -1058,7 +1047,6 @@
    "type": "tf",
    "concept": "Price setting and expectations (The Phillips curve, Assumptions)",
    "stem": "In the chapter's Phillips curve, firms expect this year's inflation to equal last year's inflation.",
-   "explanation": "Assumption 2: \\( \\pi^e_t = \\pi_{t-1} \\). Putting it into the price-setting equation gives equation (4).",
    "options": [
     {
      "text": "True"
@@ -1073,7 +1061,6 @@
    "type": "single",
    "concept": "Price shocks and steady inflation (The Phillips curve, Step 4; Fig. 8)",
    "stem": "Suppose a price shock \\( \\bar o = 1.4 \\) hits, and the slope of the Phillips curve is \\( \\bar\\nu = 0.4 \\). Which short-run output would keep inflation from changing that year?",
-   "explanation": "Set \\( \\Delta\\pi_t = \\bar\\nu\\tilde Y_t + \\bar o = 0 \\): \\( \\tilde Y_t = -\\bar o/\\bar\\nu = -3.5 \\) percent.",
    "options": [
     {
      "text": "+3.5 percent"
@@ -1094,7 +1081,6 @@
    "type": "single",
    "concept": "Demand-pull and cost-push inflation (The Phillips curve, What the model predicts)",
    "stem": "Which of these is cost-push inflation in the chapter's Phillips curve?",
-   "explanation": "In \\( \\Delta\\pi_t = \\bar\\nu\\tilde Y_t + \\bar o \\), the term \\( \\bar\\nu\\tilde Y_t \\) is demand-pull inflation and \\( \\bar o \\) is cost-push inflation, such as a large wage deal or a jump in fuel prices.",
    "options": [
     {
      "text": "Strong order books let firms raise prices by more than their costs have risen."
@@ -1115,7 +1101,6 @@
    "type": "single",
    "concept": "Inflation adds up the past (Key result: inflation adds up the past)",
    "stem": "Suppose inflation was 6 percent before year 0. Short-run output is −2, −4, and 0 percent in years 0, 1, and 2, and a price shock \\( \\bar o = 1 \\) hits in year 1 only. With \\( \\bar\\nu = 0.5 \\), what is inflation in year 2?",
-   "explanation": "Equation (6): \\( \\pi_2 = \\pi_{-1} + \\bar\\nu(\\tilde Y_0 + \\tilde Y_1 + \\tilde Y_2) + (\\bar o_0 + \\bar o_1 + \\bar o_2) = 6 - 3 + 1 = 4 \\).",
    "options": [
     {
      "text": "4 percent"
@@ -1136,7 +1121,6 @@
    "type": "tf",
    "concept": "Booms and inflation over time (The Phillips curve, What the model predicts)",
    "stem": "A central bank can keep output permanently above potential at the price of a higher but constant inflation rate.",
-   "explanation": "No lasting trade-off (Friedman and Phelps): a permanent boom means ever-rising inflation, not a higher but stable rate.",
    "options": [
     {
      "text": "True"
@@ -1151,7 +1135,6 @@
    "type": "single",
    "concept": "Money demand (Microfoundations, Assumptions)",
    "stem": "In the chapter's money market, why do islanders want to hold less money when the nominal interest rate is higher?",
-   "explanation": "Assumption 1 of the money market: cash and checking accounts pay no interest, while a savings account pays \\( i \\). The nominal rate is the opportunity cost of money, so \\( M^d = m_0 - i \\) slopes down.",
    "options": [
     {
      "text": "Because a higher rate pushes the price level down at once, so less money is needed."
@@ -1172,7 +1155,6 @@
    "type": "single",
    "concept": "Designing a disinflation (Key result: the recipe and the price of a disinflation)",
    "stem": "Suppose inflation is 10 percent and the central bank wants 4 percent in two years with a constant real rate. With \\( \\bar\\nu = 0.4 \\), \\( \\bar b = 2 \\), and \\( \\bar r = 5 \\) percent, which real rate should it hold, by equation (8)?",
-   "explanation": "Equation (8): \\( R = \\bar r + (\\pi_{-1} - \\pi^T)/(\\bar\\nu\\bar b T) = 8.75 \\) percent; output is \\( -7.5 \\) percent for two years and inflation falls 3 points a year.",
    "options": [
     {
      "text": "12.5 percent"
@@ -1193,7 +1175,6 @@
    "type": "single",
    "concept": "The cost of a disinflation (Key result: the recipe and the price of a disinflation)",
    "stem": "Suppose a central bank lowers inflation from 9 to 3.5 percent, with \\( \\bar\\nu = 0.5 \\) and no price shocks. How much output does the disinflation cost in total, by equation (9)?",
-   "explanation": "Equation (9): \\( (\\pi_{-1} - \\pi^T)/\\bar\\nu = 5.5/0.5 = 11 \\) percent-years, however the recession is spread over time.",
    "options": [
     {
      "text": "2.75 percent-years"
@@ -1214,7 +1195,6 @@
    "type": "multi",
    "concept": "Dynamics of the full model (The full short-run model, What the model predicts)",
    "stem": "Suppose the central bank holds the real rate 1 point above \\( \\bar r \\) for three years, with \\( \\bar b = 2 \\), \\( \\bar\\nu = 0.5 \\), and no shocks, and then returns it to \\( \\bar r \\) for good. Which statements are correct? (Select all that apply.)",
-   "explanation": "With \\( R = \\bar r + 1 \\), \\( \\tilde Y = -2 \\) and inflation falls by \\( \\bar\\nu\\bar b = 1 \\) point a year. The nominal rate \\( i = R + \\pi \\) falls along with inflation. When the rate returns to \\( \\bar r \\), output is back at potential and inflation stays at its lower level.",
    "options": [
     {
      "text": "Inflation falls by the same amount in each of the three years."
@@ -1238,7 +1218,6 @@
    "type": "single",
    "concept": "A policy mistake (The full short-run model, What the model predicts; Figs. 13 and 21)",
    "stem": "Suppose policymakers set the real rate by equation (3) for a demand shock they believe has hit, while in truth \\( \\bar a = 0 \\). With \\( \\bar b = 2 \\), \\( \\bar r = 5 \\) percent, and \\( \\bar\\nu = 0.4 \\), inflation then rises by 0.8 point a year. Which shock did they believe in?",
-   "explanation": "True output is \\( -\\bar a' \\): the cut of \\( \\bar a'/\\bar b \\) acts on an IS curve that never moved. From \\( \\Delta\\pi = \\bar\\nu\\tilde Y = 0.8 \\), \\( \\tilde Y = 2 \\), so \\( \\bar a' = -2 \\).",
    "options": [
     {
      "text": "\\( \\bar a' = -2 \\)"
@@ -1259,7 +1238,6 @@
    "type": "multi",
    "concept": "The Covid-19 recession and the model (The Covid-19 recession, Figs. 14–17)",
    "stem": "The chapter reads the Covid-19 recession through the short-run model. Which statements are consistent with the model? (Select all that apply.)",
-   "explanation": "A slump lowers inflation, and since \\( \\pi_t \\) is inflation over the coming year, it does so in the same year. Transfers raise the demand shock \\( \\bar a \\); a fall in demand calls for a lower, not a higher, real rate.",
    "options": [
     {
      "text": "A slump that puts output far below potential lowers inflation."
@@ -1283,7 +1261,6 @@
    "type": "single",
    "concept": "Inflation under the rule (Key result: inflation under the rule)",
    "stem": "Suppose a central bank follows \\( R_t - \\bar r = \\bar m(\\pi_t - \\bar\\pi) \\) with \\( \\bar m = 3 \\). The economy has \\( \\bar\\nu = 0.5 \\), \\( \\bar b = 2 \\), and no shocks. Inflation was 10 percent before year 0, and the target is 2 percent. What is inflation in year 1?",
-   "explanation": "Equation (11): \\( \\pi_1 - \\bar\\pi = \\lambda^2(\\pi_{-1} - \\bar\\pi) = 0.0625\\times8 = 0.5 \\), so \\( \\pi_1 = 2.5 \\) percent.",
    "options": [
     {
      "text": "4 percent"
@@ -1304,7 +1281,6 @@
    "type": "multi",
    "concept": "Properties of an interest-rate rule (Looking ahead: the Taylor rule, What the model predicts)",
    "stem": "Compare a central bank with a tough rule (a large \\( \\bar m \\)) and one with a mild rule (a small \\( \\bar m \\)), both starting from the same inflation above the same target, with no shocks. Which statements are correct? (Select all that apply.)",
-   "explanation": "A tougher rule front-loads the recession: faster, deeper, but not cheaper, because the total output lost is \\( (\\pi_{-1} - \\bar\\pi)/\\bar\\nu \\) whatever \\( \\bar m \\). With \\( 0 &lt; \\lambda &lt; 1 \\), the gap shrinks geometrically and never changes sign.",
    "options": [
     {
      "text": "The tough rule loses less output in total."
@@ -1328,7 +1304,6 @@
    "type": "single",
    "concept": "The money market (Key result: the rate that clears the money market)",
    "stem": "Suppose money demand is \\( M^d = 14 - i \\) and the central bank cuts the money supply from 7 to 6 units. What happens to the nominal interest rate?",
-   "explanation": "Equation (12): \\( i^* = m_0 - M^s \\). One unit less money supply raises the rate by one point: tight money means a higher rate.",
    "options": [
     {
      "text": "It falls by 1 point."
@@ -1349,7 +1324,6 @@
    "type": "single",
    "concept": "Targeting the interest rate (Microfoundations, Step 3; Fig. 20)",
    "stem": "Suppose a central bank targets a nominal rate of 4 percent, and money demand rises from \\( M^d = 9 - i \\) to \\( M^d = 11 - i \\). How must it change the money supply to keep its target?",
-   "explanation": "Step 3: \\( M^s = m_0 - i^T \\). When \\( m_0 \\) rises by 2, the supply rises by 2 and the rate stays at 4 percent.",
    "options": [
     {
      "text": "Raise it by 2 units."
@@ -1370,7 +1344,6 @@
    "type": "tf",
    "concept": "Money demand shocks, LM, and MP (Microfoundations, What the model predicts)",
    "stem": "If a central bank keeps the money supply fixed and higher output raises money demand, the interest rate rises with output, which gives an upward-sloping LM curve.",
-   "explanation": "IS/LM: with a fixed money supply, the rate rises with output. A central bank that adjusts \\( M^s \\) to hold its rate turns that curve into the flat MP line.",
    "options": [
     {
      "text": "True"
@@ -1385,7 +1358,6 @@
    "type": "single",
    "concept": "Bond prices and interest rates (Microfoundations, Step 4)",
    "stem": "At what price today does a one-year bond that pays 100 dollars in a year yield an interest rate of 8 percent?",
-   "explanation": "Step 4: \\( P_B = 100/(1+i) = 100/1.08 \\approx 92.59 \\) dollars; the interest is \\( 100 - 92.59 = 7.41 \\) dollars on an outlay of 92.59, or 8 percent.",
    "options": [
     {
      "text": "92.00 dollars"
@@ -1406,7 +1378,6 @@
    "type": "multi",
    "concept": "Open-market operations (Microfoundations, Step 4; Fig. 19)",
    "stem": "A central bank sells government bonds in the open market. Which statements are correct? (Select all that apply.)",
-   "explanation": "Selling bonds takes money out of the economy and pushes bond prices down, so the interest rate rises: tight money (Fig. 19).",
    "options": [
     {
      "text": "Money demand falls, because people hold bonds instead."
@@ -1430,7 +1401,6 @@
    "type": "single",
    "concept": "The rule and the nominal rate (Looking ahead: the Taylor rule, What the model predicts)",
    "stem": "Suppose a central bank follows \\( R_t - \\bar r = \\bar m(\\pi_t - \\bar\\pi) \\) with \\( \\bar m = 0.5 \\), and inflation rises by 2.4 points. By how many points does it raise the nominal interest rate?",
-   "explanation": "\\( i_t = \\bar r + \\pi_t + \\bar m(\\pi_t - \\bar\\pi) \\) rises by \\( (1 + \\bar m)\\times2.4 = 3.6 \\) points: more than one for one, so the real rate rises.",
    "options": [
     {
      "text": "1.2 points"

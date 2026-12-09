@@ -700,7 +700,6 @@
    "type": "single",
    "concept": "Rivalry and excludability (Model overview, The economics of ideas: Definitions)",
    "stem": "An inventor on Islandia patents a new hull design. Which description of the design is correct?",
-   "explanation": "Rivalry is a property of the good itself: a design can be used by many at once, so it is nonrival. Excludability is legal: a patent can stop others from using an idea, but it cannot make it rival.",
    "options": [
     {
      "text": "It is rival and excludable."
@@ -721,7 +720,6 @@
    "type": "single",
    "concept": "Increasing returns (Model overview, The economics of ideas: Solving the model)",
    "stem": "With \\( Y = AK^{1/3}L^{2/3} \\), Islandia doubles its stock of designs \\( A \\) and its tools \\( K \\), but its number of workers \\( L \\) stays the same. By what factor does output rise?",
-   "explanation": "Ideas enter with an exponent of 1 and tools with 1/3, so doubling both multiplies output by \\( 2\\times 2^{1/3} = 2^{4/3} \\approx 2.52 \\). Doubling the workers too would give \\( 2^2 = 4 \\).",
    "options": [
     {
      "text": "2.52"
@@ -742,7 +740,6 @@
    "type": "tf",
    "concept": "A fixed cost and increasing returns (Model overview, The economics of ideas: Step 3; Fig. 1)",
    "stem": "With a fixed research cost \\( \\bar F > 0 \\) and a constant cost \\( c \\) per unit, doubling total spending from any level above \\( \\bar F \\) more than doubles output.",
-   "explanation": "With a fixed cost, \\( Y/X = \\frac{1}{c}(1-\\bar F/X) \\) rises with spending, so twice the spending buys more than twice the output: increasing returns.",
    "options": [
     {
      "text": "True"
@@ -757,7 +754,6 @@
    "type": "single",
    "concept": "Pricing and the fixed cost (Model overview, The economics of ideas: Step 4)",
    "stem": "Suppose a firm pays a research cost of 450 million dollars once and then makes each unit at 5 dollars. It expects to sell 50 million units. What is the lowest price per unit at which it breaks even?",
-   "explanation": "Set profit \\( (p-c)Y - \\bar F \\) to zero: \\( p = c + \\bar F/Y = 5 + 9 = 14 \\) dollars, the marginal cost plus the research cost per unit sold.",
    "options": [
     {
      "text": "5 dollars"
@@ -778,7 +774,6 @@
    "type": "multi",
    "concept": "Paying for ideas (Model overview, The economics of ideas: What the model predicts)",
    "stem": "Which statements about paying for the research behind a new idea are correct? (Select all that apply.)",
-   "explanation": "Perfect competition cannot pay for ideas, because a price equal to marginal cost loses the research cost. Research needs a wedge (patents, copyrights, secrecy) or money from elsewhere (public funding, prizes), and the wedge has a cost: some buyers are priced out.",
    "options": [
     {
      "text": "A patent lets the inventor charge a price above marginal cost, which can cover the research cost."
@@ -799,7 +794,6 @@
    "type": "single",
    "concept": "Income per person and the stock of ideas (Model overview, The Romer model: Solving the model, Step 2)",
    "stem": "In the Romer model, why does income per person depend on the total stock of ideas, rather than on ideas per person?",
-   "explanation": "Equation (2), \\( y_t = A_t^{\\gamma}(1-\\bar\\ell) \\), contains the whole stock \\( A_t \\): ideas are nonrival, so each one serves everyone. In the Solow model, by contrast, income depends on capital per person, because a boat helps only the crew that sails it.",
    "options": [
     {
      "text": "Because the stock of ideas grows faster than the population on the balanced growth path."
@@ -820,7 +814,6 @@
    "type": "single",
    "concept": "Long-run growth in the Romer model (Key result: the balanced growth path)",
    "stem": "Suppose \\( \\gamma = 0.5 \\) and population grows at \\( \\bar n = 0.05 \\). What is the long-run growth rate of output per person in the Romer model?",
-   "explanation": "Equation (5): \\( g_y^* = \\gamma\\bar n = 0.5\\times 5 = 2.5 \\) percent a year: the degree of increasing returns times the growth of the research workforce.",
    "options": [
     {
      "text": "3.75 percent a year"
@@ -841,7 +834,6 @@
    "type": "single",
    "concept": "The stock of ideas on the balanced growth path (Key result: income per person and the stock of ideas)",
    "stem": "Suppose \\( \\bar z = 4 \\), \\( \\bar\\ell = 0.05 \\), \\( N_t = 2{,}000 \\), and \\( \\bar n = 0.02 \\). What is the stock of ideas on the balanced growth path, \\( A_t^* \\)?",
-   "explanation": "Equation (3): the yearly flow of new ideas is \\( \\bar z\\bar\\ell N_t = 400 \\), and on the balanced growth path the stock is that flow divided by \\( \\bar n \\): 20,000.",
    "options": [
     {
      "text": "400"
@@ -862,7 +854,6 @@
    "type": "multi",
    "concept": "The balanced growth path (Model overview, The Romer model: Solving the model, Step 4)",
    "stem": "Which statements describe the balanced growth path of the Romer model? (Select all that apply.)",
-   "explanation": "On the BGP every growth rate is constant: \\( g_A^* = \\bar n \\), \\( L_{at} \\) and \\( L_{yt} \\) grow at \\( \\bar n \\), \\( A_t^* \\) is proportional to \\( \\bar\\ell N_t \\), and output per person grows at \\( \\gamma\\bar n \\).",
    "options": [
     {
      "text": "Output per person grows at the rate \\( \\bar n \\)."
@@ -886,7 +877,6 @@
    "type": "single",
    "concept": "Transition dynamics in the Romer model (Model overview, Step 7, equation 6)",
    "stem": "Suppose an economy on its balanced growth path in the Romer model sees research productivity \\( \\bar z \\) rise fivefold, with \\( \\gamma = 0.6 \\) and \\( \\bar n = 0.04 \\). Using the exact yearly factor \\( (1+g_{At})^{\\gamma} \\), by how much does output per person grow in the first year?",
-   "explanation": "Equation (6): in the first year \\( A_t^* = 5A_t \\), so \\( g_{At} = 0.04\\times 5 = 0.20 \\). Output per person grows by \\( 1.20^{0.6} - 1 \\approx 11.6 \\) percent; the approximation \\( \\gamma g_{At} \\) would give 12.",
    "options": [
     {
      "text": "11.6 percent"
@@ -907,7 +897,6 @@
    "type": "tf",
    "concept": "Growth effects and level effects (Model overview, The Romer model: What the model predicts)",
    "stem": "In the Romer model, a permanent rise in research productivity \\( \\bar z \\) raises the long-run growth rate of output per person.",
-   "explanation": "Equation (5) contains only \\( \\gamma \\) and \\( \\bar n \\). Better research is a level effect: growth is faster for a while (equation 6), then returns to \\( \\gamma\\bar n \\) (Fig. 3).",
    "options": [
     {
      "text": "True"
@@ -922,7 +911,6 @@
    "type": "single",
    "concept": "The research share and the level of the path (Model overview, Experiment 2; Fig. 4)",
    "stem": "Suppose \\( \\gamma = 0.25 \\) in the Romer model. Which research share \\( \\bar\\ell \\) gives the highest balanced growth path of output per person?",
-   "explanation": "The level contains \\( (1-\\bar\\ell)\\bar\\ell^{\\gamma} \\). Its elasticity \\( \\gamma - \\bar\\ell/(1-\\bar\\ell) \\) is zero at \\( \\bar\\ell = \\gamma/(1+\\gamma) \\), here \\( 0.25/1.25 = 0.2 \\).",
    "options": [
     {
      "text": "0.25"
@@ -943,7 +931,6 @@
    "type": "multi",
    "concept": "An experiment with the research share (Fig. 4: A rise in the research share)",
    "stem": "Suppose an economy on its balanced growth path in the Romer model, with \\( \\gamma = 0.6 \\), raises its research share permanently from \\( \\bar\\ell = 0.10 \\) to 0.235. Which statements are correct? (Select all that apply.)",
-   "explanation": "On impact, output per person falls with \\( 1-\\bar\\ell \\) (to 0.85 of its old value). The new path is higher, by \\( \\frac{0.765\\times 0.235^{0.6}}{0.9\\times 0.1^{0.6}} \\approx 1.42 \\), because 0.235 is below the peak share 0.375, so growth is fast during the catch-up.",
    "options": [
     {
      "text": "Output per person falls by 15 percent in the year of the change."
@@ -964,7 +951,6 @@
    "type": "tf",
    "concept": "Romer's original version of the production of ideas (Model overview, The Romer model: What the model predicts)",
    "stem": "In Romer's original version, where researchers raise the growth rate of ideas, \\( \\Delta A_{t+1}/A_t = \\bar zL_{at} \\), growth of income per person would keep speeding up as the population grows.",
-   "explanation": "In the original version the growth rate of ideas is proportional to the number of researchers, so it rises along with the population. The chapter's version, \\( \\Delta A_{t+1} = \\bar zL_{at} \\), avoids this ever-faster growth.",
    "options": [
     {
      "text": "True"
@@ -979,7 +965,6 @@
    "type": "single",
    "concept": "Growth in the combined model (Key result: growth in the combined model)",
    "stem": "Suppose \\( \\gamma = 0.4 \\) and \\( \\bar n = 0.035 \\). What is the long-run growth rate of output per person in the combined Solow–Romer model?",
-   "explanation": "Equation (7): \\( g_y^* = \\tfrac{3}{2}\\gamma\\bar n = 1.5\\times 1.4 = 2.1 \\) percent a year, against \\( \\gamma\\bar n = 1.4 \\) percent in the Romer model without capital.",
    "options": [
     {
      "text": "1.4 percent a year"
@@ -1000,7 +985,6 @@
    "type": "single",
    "concept": "Growth in the combined model (Combining Solow and Romer, Solving the model, Steps 2–5)",
    "stem": "In the combined Solow–Romer model, what role does capital play in the long-run growth of output per person?",
-   "explanation": "Step 5: \\( g_y^* = \\gamma\\bar n + \\tfrac{1}{3}g_y^* \\), so \\( g_y^* = \\tfrac{3}{2}\\gamma\\bar n \\). Tools cannot drive growth on their own, but through rounds of investment they magnify whatever ideas do.",
    "options": [
     {
      "text": "It magnifies the growth from ideas: part of the extra output buys tools that raise output again."
@@ -1021,7 +1005,6 @@
    "type": "single",
    "concept": "The capital-output ratio (Combining Solow and Romer, Solving the model, Step 6, equation 8)",
    "stem": "Suppose \\( \\bar s = 0.33 \\), total output grows at \\( g_Y^* = 0.05 \\), and \\( \\bar d = 0.10 \\). What is the capital-output ratio on the balanced growth path?",
-   "explanation": "Equation (8): \\( K_t^*/Y_t^* = \\bar s/(g_Y^*+\\bar d) = 0.33/0.15 = 2.2 \\), the Solow ratio with \\( g_Y^*+\\bar d \\) in place of \\( \\bar d \\).",
    "options": [
     {
      "text": "3.3"
@@ -1042,7 +1025,6 @@
    "type": "single",
    "concept": "The level of the balanced growth path (Key result: the level of the balanced growth path)",
    "stem": "Suppose an economy in the combined model cuts its investment rate from 0.36 to 0.16, with every other parameter unchanged. By what factor does its balanced growth path of output per person change?",
-   "explanation": "Equation (9): \\( y_t^* \\) is proportional to \\( \\bar s^{1/2} \\) (\\( g_Y^* \\) does not depend on \\( \\bar s \\)), so the path falls to \\( (4/9)^{1/2} = 2/3 \\) of its old level.",
    "options": [
     {
      "text": "0.44"
@@ -1063,7 +1045,6 @@
    "type": "multi",
    "concept": "Transition dynamics in the combined model (Combining Solow and Romer, What the model predicts; Fig. 8)",
    "stem": "An economy on its balanced growth path in the combined model raises its investment rate permanently. Which statements describe the years right after the change? (Select all that apply.)",
-   "explanation": "Transition dynamics: with a higher \\( \\bar s \\), the actual \\( K_t/Y_t \\) lies below its new BGP value, so capital grows faster than output and output grows faster than \\( \\tfrac{3}{2}\\gamma\\bar n \\). Output does not jump, because the capital stock needs time to grow (Fig. 8).",
    "options": [
     {
      "text": "Output per person jumps up in the year of the change, because investment rises."
@@ -1087,7 +1068,6 @@
    "type": "tf",
    "concept": "Why growth rates differ across countries (Combining Solow and Romer, What the model predicts)",
    "stem": "In the combined model, two countries whose growth rates differ for several decades must have different long-run growth rates.",
-   "explanation": "Every country shares the growth of world ideas in the long run. Over decades, countries differ in how far they are from their own balanced growth paths, and policies that change their parameters open new gaps: that explains long periods of different growth.",
    "options": [
     {
      "text": "True"
@@ -1102,7 +1082,6 @@
    "type": "single",
    "concept": "Growth accounting (Key result: growth accounting)",
    "stem": "Suppose output per hour grows by 2.8 percent a year, capital per hour by 2.4 percent, and labor composition adds 0.4 points. How much is TFP growth, by equation (10)?",
-   "explanation": "Equation (10): capital per hour contributes \\( \\tfrac{1}{3}\\times 2.4 = 0.8 \\) points and labor composition 0.4 points, so TFP growth, the residual, is \\( 2.8 - 0.8 - 0.4 = 1.6 \\) points.",
    "options": [
     {
      "text": "1.6 points"
@@ -1123,7 +1102,6 @@
    "type": "single",
    "concept": "Growth accounting terms (Growth accounting, Definitions and Key result)",
    "stem": "In equation (10), what does the labor-composition term, \\( \\tfrac{2}{3}(g_{L_yt}-g_{Lt}) \\), capture?",
-   "explanation": "\\( L_t \\) counts hours, while \\( L_{yt} \\) is the effective labor input. Their gap, weighted by labor's exponent 2/3, is the contribution of a better-skilled workforce.",
    "options": [
     {
      "text": "Growth in total hours worked, as more people take jobs."
@@ -1144,7 +1122,6 @@
    "type": "single",
    "concept": "Growth accounting on a balanced growth path (Growth accounting, What the model predicts)",
    "stem": "In the combined model with \\( \\gamma = 1 \\), TFP grows by 1.8 percent a year on a balanced growth path. How many points of the growth of output per hour does growth accounting credit to capital per hour?",
-   "explanation": "With \\( \\gamma = 1 \\), \\( g_y^* = \\tfrac{3}{2}g_A = 2.7 \\) percent, and capital per hour grows at the same rate. Equation (10) credits \\( \\tfrac{1}{3}\\times 2.7 = 0.9 \\) points to capital, although ideas cause all of the growth: accounting is not causation.",
    "options": [
     {
      "text": "0.6 points"
@@ -1165,7 +1142,6 @@
    "type": "tf",
    "concept": "Population growth and long-run growth (Model overview, The Romer model: Solving the model)",
    "stem": "In the Romer model, if the population stopped growing (\\( \\bar n = 0 \\)), output per person would keep growing at a constant positive rate, because researchers would still add new ideas every year.",
-   "explanation": "Step 3: \\( g_{At} = \\bar z\\bar\\ell N_t/A_t \\). With \\( N_t \\) constant and \\( A_t \\) rising, the growth rate of ideas falls toward zero, consistent with \\( g_y^* = \\gamma\\bar n = 0 \\).",
    "options": [
     {
      "text": "True"
@@ -1180,7 +1156,6 @@
    "type": "single",
    "concept": "Natural resources and growth (Ideas and growth in the data, Fig. 5)",
    "stem": "Suppose world demand for a raw material rises for a century, yet its real price falls. How does the Romer model help explain this?",
-   "explanation": "With fixed technology, rising demand should raise the price. New nonrival ideas (better ways to find, mine, and use resources, and substitutes for them) can expand supply faster than demand, while the material itself stays a rival object.",
    "options": [
     {
      "text": "Competition among suppliers pushes the price down to the marginal cost of extraction."

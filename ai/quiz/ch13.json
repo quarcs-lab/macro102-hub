@@ -840,7 +840,6 @@
    "type": "single",
    "concept": "The policy rule and the AD curve (Model overview, Key result: the policy rule and the AD curve)",
    "stem": "Suppose \\( \\bar a = 1 \\), \\( \\bar b = 2 \\), \\( \\bar m = 0.75 \\), and \\( \\bar\\pi = 2 \\), and inflation this period is \\( \\pi_t = 4.4 \\) percent. What is short-run output \\( \\tilde Y_t \\) by the AD curve (2)?",
-   "explanation": "Equation (2): \\( \\tilde Y_t = \\bar a - \\bar b\\bar m(\\pi_t - \\bar\\pi) = 1 - 1.5 \\times 2.4 = -2.6 \\). The demand shock offsets part of the fall in output.",
    "options": [
     {
      "text": "−3.6 percent"
@@ -861,7 +860,6 @@
    "type": "single",
    "concept": "The policy rule and the AD curve (Model overview, Key result: the policy rule and the AD curve)",
    "stem": "Economy X has \\( \\bar b = 2.5 \\), and its central bank uses \\( \\bar m = 0.6 \\). Economy Y's spending is less sensitive to the interest rate, \\( \\bar b = 1.2 \\). Both have the same \\( \\bar a \\) and \\( \\bar\\pi \\). Which \\( \\bar m \\) must Y's central bank choose for Y to have the same AD curve as X?",
-   "explanation": "The AD curve (2) depends on \\( \\bar b \\) and \\( \\bar m \\) only through \\( \\bar b\\bar m \\). Where spending reacts weakly to the interest rate, the central bank must move the rate further to get the same effect on output.",
    "options": [
     {
      "text": "0.6"
@@ -882,7 +880,6 @@
    "type": "single",
    "concept": "Shifts and movements of the AD curve (Model overview, The policy rule and the AD curve; Figs. 1–3)",
    "stem": "An economy with the chapter's rule and no demand shock is at its steady state when inflation rises above the target. Which chain describes what happens next on the AD curve?",
-   "explanation": "Fig. 2: the AD curve slopes down because the central bank leans against inflation, not because buyers dislike high prices. A change in inflation moves the economy along the curve.",
    "options": [
     {
      "text": "Prices rise faster than incomes, so households can afford less, spending falls, and output drops below potential."
@@ -903,7 +900,6 @@
    "type": "multi",
    "concept": "Shifts and movements of the AD curve (Model overview, The policy rule and the AD curve; Figs. 1–3)",
    "stem": "Suppose \\( \\bar b\\bar m = 1.5 \\), and a demand shock raises \\( \\bar a \\) from 0 to 3 points while the target \\( \\bar\\pi \\) stays the same. Which statements about the AD curve are correct? (Select all that apply.)",
-   "explanation": "A demand shock shifts the AD curve right by \\( \\bar a \\), or up by \\( \\bar a/(\\bar b\\bar m) \\). The slope \\( -1/(\\bar b\\bar m) \\) does not change, and the point with inflation on target moves to \\( \\tilde Y = \\bar a = 3 \\).",
    "options": [
     {
      "text": "At every inflation rate, output on the new curve is 3 points higher than before."
@@ -927,7 +923,6 @@
    "type": "single",
    "concept": "The AS curve (Model overview, Key result: the AS curve)",
    "stem": "Suppose last period's inflation was 3 percent, output this period is 1.5 points below potential (\\( \\tilde Y_t = -1.5 \\)), \\( \\bar\\nu = 0.4 \\), and a fuel shock \\( \\bar o = 1.3 \\) hits. What is this period's inflation by the AS curve (3)?",
-   "explanation": "Equation (3): \\( \\pi_t = \\pi_{t-1} + \\bar\\nu\\tilde Y_t + \\bar o \\). The slump pulls inflation down by 0.6 points, and the shock pushes it up by 1.3.",
    "options": [
     {
      "text": "4.9 percent"
@@ -948,7 +943,6 @@
    "type": "tf",
    "concept": "The AS curve (Model overview, Key result: the AS curve)",
    "stem": "With adaptive expectations, the AS curve keeps shifting from one period to the next until inflation stops changing.",
-   "explanation": "This year's inflation becomes next year's expected inflation, so the AS curve moves until \\( \\pi_t = \\pi_{t-1} \\). That is the engine of every event in the chapter.",
    "options": [
     {
      "text": "True"
@@ -963,7 +957,6 @@
    "type": "single",
    "concept": "Reading the AS/AD diagram (Figs. 4–5)",
    "stem": "In the AS/AD diagram for period \\( t \\), at what height does the AS curve cross the vertical line \\( \\tilde Y = 0 \\)?",
-   "explanation": "Equation (3) at \\( \\tilde Y = 0 \\): \\( \\pi_t = \\pi_{t-1} + \\bar o \\). The target \\( \\bar\\pi \\) appears only in the AD curve.",
    "options": [
     {
      "text": "\\( \\pi_{t-1} + \\bar o \\)"
@@ -984,7 +977,6 @@
    "type": "tf",
    "concept": "The steady state (Model overview, Key result: the steady state)",
    "stem": "A central bank with a weak but positive policy response (a small \\( \\bar m \\)) ends up, in the steady state, with inflation above its target.",
-   "explanation": "Equation (4): with no shocks and constant inflation, the AS curve forces \\( \\tilde Y^* = 0 \\), and the AD curve then forces \\( \\pi^* = \\bar\\pi \\), since \\( \\bar b\\bar m > 0 \\). The parameters \\( \\bar m \\), \\( \\bar b \\), and \\( \\bar\\nu \\) affect only the path.",
    "options": [
     {
      "text": "True"
@@ -999,7 +991,6 @@
    "type": "single",
    "concept": "Output and inflation in one period (Key result: output and inflation in one period)",
    "stem": "Suppose \\( \\bar b = 1.5 \\), \\( \\bar m = 1 \\), and \\( \\bar\\nu = 2 \\). What share of the inflation pressure that reaches the economy in a period shows up as inflation above the target, by equation (6)?",
-   "explanation": "Equation (6): only the share \\( \\lambda = 1/(1 + \\bar b\\bar m\\bar\\nu) \\) of the pressure becomes inflation above the target; the rule absorbs the rest by holding output below potential.",
    "options": [
     {
      "text": "1/3"
@@ -1020,7 +1011,6 @@
    "type": "single",
    "concept": "Output and inflation in one period (Key result: output and inflation in one period)",
    "stem": "Suppose \\( \\bar b = 2 \\), \\( \\bar m = 0.25 \\), \\( \\bar\\nu = 1 \\), and a target of 2 percent. The economy is at its steady state when a one-period inflation shock \\( \\bar o = 2.1 \\) hits. What is inflation in period 1?",
-   "explanation": "Equation (6): \\( \\pi_1 - \\bar\\pi = \\lambda\\bar o \\). With a weak response, \\( \\lambda \\) is large, so two thirds of the shock become inflation, and output falls by \\( 0.5 \\times 1.4 = 0.7 \\) percent.",
    "options": [
     {
      "text": "3.4 percent"
@@ -1041,7 +1031,6 @@
    "type": "multi",
    "concept": "Event 1: an inflation shock (Figs. 6–9)",
    "stem": "An economy with the baseline numbers is at its steady state when a one-period inflation shock hits (a jump in the price of fuel). Which statements are correct? (Select all that apply.)",
-   "explanation": "Figs. 6–9: the shock moves the economy from A to B (stagflation). Expected inflation is now higher, so the AS curve comes down only step by step, and the economy returns along the AD curve with output below potential the whole time.",
    "options": [
     {
      "text": "In period 1, inflation rises and output falls at the same time."
@@ -1065,7 +1054,6 @@
    "type": "single",
    "concept": "The path back to the steady state (Key result: the path back)",
    "stem": "Suppose that after an inflation shock, inflation is 4.5 percent in period 1, the target is 2 percent, \\( \\lambda = 0.6 \\), and no further shocks hit. What is inflation in period 3?",
-   "explanation": "Equation (7): \\( \\pi_t - \\bar\\pi = \\lambda(\\pi_{t-1} - \\bar\\pi) \\), so two periods after period 1 the gap is \\( \\lambda^2 \\) times as large.",
    "options": [
     {
      "text": "3.5 percent"
@@ -1086,7 +1074,6 @@
    "type": "tf",
    "concept": "The path back to the steady state (Key result: the path back)",
    "stem": "Once an inflation shock is over, the inflation gap shrinks by the same number of points in every period until it is gone.",
-   "explanation": "Equation (7): \\( \\pi_t - \\bar\\pi = \\lambda(\\pi_{t-1} - \\bar\\pi) \\), so the fall from one period to the next is \\( (1 - \\lambda)(\\pi_{t-1} - \\bar\\pi) \\): the principle of transition dynamics, as in the Solow model.",
    "options": [
     {
      "text": "True"
@@ -1101,7 +1088,6 @@
    "type": "single",
    "concept": "The total output cost (Key result: the total output cost)",
    "stem": "Suppose that over a disinflation with no inflation shocks, inflation falls from 10 to 2 percent and the output gaps add up to −18 percent of a year's output. What sacrifice ratio, in points of a year's output per point of disinflation, does equation (8) imply?",
-   "explanation": "Equation (8) with no shocks: \\( \\sum \\tilde Y_t = (\\pi_T - \\pi_0)/\\bar\\nu \\). Each point of disinflation costs \\( 1/\\bar\\nu \\) points of a year's output, the sacrifice ratio: here 18 points of output for 8 points of disinflation.",
    "options": [
     {
      "text": "0.44"
@@ -1122,7 +1108,6 @@
    "type": "single",
    "concept": "The role of the parameters (Model overview, What the model predicts; Figs. 9 and 11)",
    "stem": "Two central banks face the same one-period fall in fuel prices, \\( \\bar o = -3 \\), in economies that differ only in the policy response: Bank A uses \\( \\bar m = 0.5 \\) and Bank B uses \\( \\bar m = 2 \\) (\\( \\bar b = 2 \\) and \\( \\bar\\nu = 1 \\)). Compared with A's economy, B's economy has",
-   "explanation": "On impact, output is \\( -\\bar b\\bar m\\lambda\\bar o \\), which rises in size with \\( \\bar m \\); the gap then shrinks faster. The total, \\( -\\bar o/\\bar\\nu = 3 \\) by equation (8), does not depend on \\( \\bar m \\).",
    "options": [
     {
      "text": "a smaller boom in period 1, and the same total output gain."
@@ -1143,7 +1128,6 @@
    "type": "single",
    "concept": "Shifts and movements of the AD curve (Model overview, The policy rule and the AD curve; Figs. 1–3)",
    "stem": "A central bank raises its policy response \\( \\bar m \\), keeping its target. What happens to the AD curve in the AS/AD diagram?",
-   "explanation": "A higher \\( \\bar m \\) turns the AD curve around \\( (\\bar a, \\bar\\pi) \\) and makes it flatter (Fig. 3): the central bank answers each point of inflation with a larger rise in the real rate.",
    "options": [
     {
      "text": "It becomes flatter, turning around the point where inflation is on target."
@@ -1164,7 +1148,6 @@
    "type": "single",
    "concept": "Event 2: disinflation (Figs. 10–11)",
    "stem": "Suppose \\( \\bar b = 2 \\), \\( \\bar m = 1 \\), and \\( \\bar\\nu = 1 \\). A central bank inherits 5 percent inflation and cuts its target to 2 percent. Firms expect last period's inflation, and there are no shocks. What is output in period 1?",
-   "explanation": "The first-period table: \\( \\tilde Y_1 = -\\bar b\\bar m\\lambda(\\bar\\pi - \\bar\\pi') \\). Firms still expect the old inflation, so the rule must push output below potential.",
    "options": [
     {
      "text": "−3 percent"
@@ -1185,7 +1168,6 @@
    "type": "single",
    "concept": "Event 3: a positive aggregate demand shock (Figs. 12–15)",
    "stem": "Suppose \\( \\bar b = 1 \\), \\( \\bar m = 1 \\), \\( \\bar\\nu = 0.25 \\), and a target of 2 percent. A demand shock \\( \\bar a = 2.8 \\) hits an economy at its steady state. What is output in period 1?",
-   "explanation": "Equation (5) with only a demand shock: \\( \\tilde Y_1 = \\lambda\\bar a \\). Inflation rises by \\( \\lambda\\bar\\nu\\bar a = 0.56 \\) points, so part of the shock goes into prices.",
    "options": [
     {
      "text": "2.8 percent"
@@ -1206,7 +1188,6 @@
    "type": "single",
    "concept": "Inflation at point C (Key result: inflation at point C)",
    "stem": "Suppose \\( \\bar b = 2 \\), \\( \\bar m = 0.6 \\), a target of 2 percent, and a lasting demand shock \\( \\bar a = 1.5 \\). At what inflation rate does the economy settle while the shock lasts?",
-   "explanation": "Equation (9): \\( \\pi^c = \\bar\\pi + \\bar a/(\\bar b\\bar m) \\). At \\( \\pi^c \\) the rule raises the real rate just enough to offset the extra spending, so output is back at potential while inflation is above the target.",
    "options": [
     {
      "text": "3.5 percent"
@@ -1227,7 +1208,6 @@
    "type": "multi",
    "concept": "Event 3: a positive aggregate demand shock (Figs. 12–15)",
    "stem": "A positive demand shock hits an economy at its steady state, lasts several periods, and then ends. The central bank follows the chapter's rule. Which statements are correct? (Select all that apply.)",
-   "explanation": "Event 3: A to B (boom), B to C (inflation drifts up while output falls back to potential), C to D when the shock ends (recession with high inflation), then back to A. The path is a counterclockwise loop.",
    "options": [
     {
      "text": "When the shock ends, inflation drops back to the target at once, because the AD curve shifts back to where it was."
@@ -1251,7 +1231,6 @@
    "type": "tf",
    "concept": "A rule that reacts only to inflation (Model overview, Richer rules: What the model predicts)",
    "stem": "A rule that reacts only to inflation ignores booms and slumps entirely, because output does not appear in it.",
-   "explanation": "Even the simple rule watches output, indirectly: a boom raises inflation through the AS curve, and the rule raises the real rate in response. It reacts later than a rule with an output term, which is one reason such a simple rule describes actual policy fairly well.",
    "options": [
     {
      "text": "True"
@@ -1266,7 +1245,6 @@
    "type": "single",
    "concept": "The rule for the nominal interest rate (Key result: the rule for the nominal interest rate)",
    "stem": "Suppose \\( \\bar r = 1.5 \\), \\( \\bar m = 1 \\), and \\( \\bar\\pi = 2 \\), and inflation is 5 percent. What nominal interest rate does rule (10) set?",
-   "explanation": "Equation (10): \\( i_t = \\bar r + \\pi_t + \\bar m(\\pi_t - \\bar\\pi) \\). The nominal rate is the real rate the rule asks for plus inflation.",
    "options": [
     {
      "text": "4.5 percent"
@@ -1287,7 +1265,6 @@
    "type": "single",
    "concept": "The rule for the nominal interest rate (Key result: the rule for the nominal interest rate)",
    "stem": "Suppose a central bank follows rule (10) with \\( \\bar r = 1 \\), \\( \\bar m = 1.5 \\), and \\( \\bar\\pi = 2 \\). Below which inflation rate does the rule ask for a negative nominal interest rate?",
-   "explanation": "Collecting terms, \\( i_t = (\\bar r - \\bar m\\bar\\pi) + (1 + \\bar m)\\pi_t = -2 + 2.5\\pi_t \\). Central banks can hardly set negative rates, so the rule hits a limit at low inflation (Chapter 14).",
    "options": [
     {
      "text": "0.8 percent"
@@ -1308,7 +1285,6 @@
    "type": "tf",
    "concept": "The slope of the nominal-rate rule (Model overview, The rule for the nominal interest rate)",
    "stem": "Suppose a central bank follows rule (10) but raises its nominal rate exactly one for one with inflation. In this chapter's model, the inflation gap left by a one-period inflation shock then never shrinks.",
-   "explanation": "With \\( \\bar m = 0 \\), \\( \\lambda = 1/(1 + 0) = 1 \\): the gap neither grows nor shrinks. Only a nominal rate that outruns inflation (\\( \\bar m > 0 \\)) raises the real rate and pulls inflation back.",
    "options": [
     {
      "text": "True"
@@ -1323,7 +1299,6 @@
    "type": "single",
    "concept": "A rule that also reacts to output (Model overview, Richer rules)",
    "stem": "Suppose a central bank uses the richer rule \\( R_t - \\bar r = \\bar m(\\pi_t - \\bar\\pi) + \\bar x\\tilde Y_t \\), with \\( \\bar b = 2.5 \\) and \\( \\bar x = 0.6 \\). With inflation on target, how much output does a demand shock \\( \\bar a = 4 \\) create?",
-   "explanation": "With the richer rule, \\( \\tilde Y_t = [\\bar a - \\bar b\\bar m(\\pi_t - \\bar\\pi)]/(1 + \\bar b\\bar x) \\). The AD curve keeps its shape but becomes steeper, and demand shocks move output less.",
    "options": [
     {
      "text": "1.6 percent"
@@ -1344,7 +1319,6 @@
    "type": "single",
    "concept": "Testing the model on data (Empirical evidence; Modern monetary policy and inflation targeting)",
    "stem": "Suppose a central bank uses the richer rule with \\( \\bar x = 0.4 \\). A data revision changes its estimate of the current output gap from −1.5 to +1.0 percent, while the inflation data stay the same. How does the nominal rate the rule recommends change?",
-   "explanation": "Every term of the rule cancels across vintages except \\( \\bar x\\,\\Delta\\tilde Y \\). Potential output cannot be observed, so a rule with an output term inherits the errors of the gap estimate.",
    "options": [
     {
      "text": "It falls by 1 point."
@@ -1365,7 +1339,6 @@
    "type": "single",
    "concept": "Expectations and credibility (Key result: the AS curve with expected inflation, and a credible disinflation)",
    "stem": "With the baseline numbers (\\( \\bar b\\bar m = 1 \\) and \\( \\lambda = 1/2 \\)), a central bank cuts its target from 5 to 2 percent, and firms give the announcement a credibility of \\( c = 0.4 \\). What is output in period 1?",
-   "explanation": "The Key result: \\( \\tilde Y_1 = -\\bar b\\bar m\\lambda(1 - c)(\\bar\\pi - \\bar\\pi') \\). Only the part of the cut that firms do not believe has to be squeezed out with a recession.",
    "options": [
     {
      "text": "−1.5 percent"
@@ -1386,7 +1359,6 @@
    "type": "multi",
    "concept": "Expectations and credibility (Key result: the AS curve with expected inflation, and a credible disinflation)",
    "stem": "A central bank cuts its inflation target, and firms find the announcement fully credible (\\( c = 1 \\)). There are no shocks. Which statements about period 1 are correct? (Select all that apply.)",
-   "explanation": "With full credibility, expected inflation drops to the new target, the AS curve moves down with the AD curve, and inflation falls with output at potential. The rule then sees no gap, so the real rate stays at \\( \\bar r \\).",
    "options": [
     {
      "text": "Output still falls below potential, because the AD curve has shifted down."
@@ -1407,7 +1379,6 @@
    "type": "tf",
    "concept": "Expectations and policy (Model overview, Expectations and credibility; Fig. 20)",
    "stem": "A model that keeps the way people form their expectations fixed can give wrong answers about a new policy, if the new policy changes how people form those expectations.",
-   "explanation": "The Lucas critique: if a change in policy changes how people form expectations, a model that holds expectations fixed (such as adaptive expectations) gives wrong answers about that policy. A credible disinflation is the chapter's example.",
    "options": [
     {
      "text": "True"
@@ -1422,7 +1393,6 @@
    "type": "multi",
    "concept": "Testing the model on data (Empirical evidence; Modern monetary policy and inflation targeting)",
    "stem": "Which conclusions about testing the AS/AD model on data are correct? (Select all that apply.)",
-   "explanation": "Equation (10) gives a benchmark for policy rates (Fig. 16), equation (8) links output losses to disinflation but needs the shocks too, a fitted AS slope is biased when shocks move with the gap, and Fig. 21 judges monetary policy by its distance to 2 percent inflation with zero volatility.",
    "options": [
     {
      "text": "A straight line fitted through yearly pairs of the output gap and the change in inflation estimates \\( \\bar\\nu \\) well even when favorable inflation shocks tend to hit in boom years."

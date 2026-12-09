@@ -835,7 +835,6 @@
    "type": "single",
    "concept": "Notation (Model overview, The big idea)",
    "stem": "In the chapter's notation, what does a bar over a letter, as in \\( \\bar d \\) or \\( \\bar A \\), mark?",
-   "explanation": "The notation of the Model overview: a bar marks a parameter that comes from outside the model, such as \\( \\bar d \\) or \\( \\bar A \\).",
    "options": [
     {
      "text": "A value in the long-run steady state of the model."
@@ -856,7 +855,6 @@
    "type": "single",
    "concept": "The arbitrage equation (Model overview, Key result: the arbitrage equation)",
    "stem": "In the arbitrage equation for a machine, \\( R\\cdot p_k = MPK + \\Delta p_k \\), what does the term \\( \\Delta p_k \\) stand for?",
-   "explanation": "In equation (1), the bank pays \\( R\\cdot p_k \\), and the machine pays its marginal product plus its capital gain \\( \\Delta p_k \\) (a loss if negative).",
    "options": [
     {
      "text": "The extra output that one more machine produces in a year."
@@ -877,7 +875,6 @@
    "type": "single",
    "concept": "The user cost of capital (Model overview, Key result: the user cost)",
    "stem": "Suppose \\( R = 0.04 \\), \\( \\bar d = 0.10 \\), and the price of a new machine is expected to rise by 3 percent during the year. What is the user cost of capital?",
-   "explanation": "Equation (2): \\( uc = R + \\bar d - \\Delta p_k/p_k \\). An expected capital gain lowers the cost of using a machine for a year.",
    "options": [
     {
      "text": "0.17"
@@ -898,7 +895,6 @@
    "type": "tf",
    "concept": "Desired capital in Fig. 1 (Model overview, What the model predicts; Fig. 1)",
    "stem": "In Fig. 1's model, the user cost of capital falls as the firm buys more machines, because each extra machine has less work to do.",
-   "explanation": "In Fig. 1 the \\( MPK \\) curve falls with capital (diminishing returns), while the user cost is a flat line. The firm stops where they meet.",
    "options": [
     {
      "text": "True"
@@ -913,7 +909,6 @@
    "type": "single",
    "concept": "Desired capital in Fig. 1 (Model overview, What the model predicts; Fig. 1)",
    "stem": "Suppose productivity \\( \\bar A \\) falls, while \\( R \\), \\( \\bar d \\), and the price of capital do not change. In Fig. 1, what happens?",
-   "explanation": "The user cost does not contain \\( \\bar A \\); the marginal product does. A lower \\( \\bar A \\) shifts the \\( MPK \\) curve down, and desired capital falls.",
    "options": [
     {
      "text": "The \\( MPK \\) curve shifts down, and desired capital falls."
@@ -934,7 +929,6 @@
    "type": "tf",
    "concept": "The parts of the user cost (Model overview, Solving the model, Steps 2–3)",
    "stem": "If capital never wore out and its price never changed, a firm would add capital until its marginal product equaled the real interest rate.",
-   "explanation": "Equation (2): \\( MPK = R + \\bar d - \\Delta p_k/p_k \\). Without depreciation and price changes, only the interest rate is left.",
    "options": [
     {
      "text": "True"
@@ -949,7 +943,6 @@
    "type": "single",
    "concept": "The user cost with a corporate tax (Key result: the user cost with a corporate tax)",
    "stem": "Suppose \\( R = 0.02 \\), \\( \\bar d = 0.10 \\), the price of capital is expected to stay the same, and the corporate tax rate is \\( \\tau = 0.25 \\). What is the user cost of capital?",
-   "explanation": "Equation (3): the tax divides the user cost before tax by \\( 1-\\tau \\), because the firm keeps only \\( (1-\\tau)MPK \\).",
    "options": [
     {
      "text": "0.120"
@@ -970,7 +963,6 @@
    "type": "single",
    "concept": "Taxes and the sensitivity of the user cost (Taxes and the user cost, What the model predicts)",
    "stem": "Suppose the corporate tax rate is \\( \\tau = 0.6 \\), and the depreciation rate \\( \\bar d \\) rises by 1 percentage point while \\( R \\) and the price of capital do not change. By how much does the user cost rise?",
-   "explanation": "Equation (3) divides the whole numerator by \\( 1-\\tau \\), so a change in \\( \\bar d \\) moves the user cost by \\( 1/(1-\\tau) \\) times as much.",
    "options": [
     {
      "text": "1 percentage point"
@@ -991,7 +983,6 @@
    "type": "single",
    "concept": "User costs across countries (Taxes and the user cost; Table 17.1)",
    "stem": "Suppose the user cost before tax is the same in two countries. In Home, the corporate tax rate is 25 percent and the user cost is 0.10. What is the user cost in Foreign, where the tax rate is 40 percent?",
-   "explanation": "\\( uc_F = uc_H\\times(1-\\tau_H)/(1-\\tau_F) = 0.10\\times0.75/0.60 = 0.125 \\), the method behind Table 17.1.",
    "options": [
     {
      "text": "0.125"
@@ -1012,7 +1003,6 @@
    "type": "single",
    "concept": "The marginal product of capital (From desired capital to investment, Step 1)",
    "stem": "With the production function \\( Y = \\bar A K^{1/3}L^{2/3} \\) and labor fixed, why does the marginal product of capital fall as the firm adds capital?",
-   "explanation": "Diminishing returns: in \\( MPK = \\tfrac{1}{3}\\bar A(L/K)^{2/3} \\), the exponent on \\( K \\) is \\( 1/3 - 1 = -2/3 \\), so \\( MPK \\) falls as capital rises.",
    "options": [
     {
      "text": "Because total output falls as capital rises."
@@ -1033,7 +1023,6 @@
    "type": "single",
    "concept": "The desired capital stock (Key result: the marginal product and the desired capital stock)",
    "stem": "Suppose \\( \\bar A = 0.48 \\), \\( L = 1 \\), and the user cost is \\( uc = 0.04 \\). What is the desired capital stock?",
-   "explanation": "Equation (5): \\( K^{\\text{desired}} = L(\\bar A/(3\\,uc))^{3/2} = 4^{3/2} = 8 \\).",
    "options": [
     {
      "text": "4.0"
@@ -1054,7 +1043,6 @@
    "type": "single",
    "concept": "The capital-output ratio (Key result: the marginal product and the desired capital stock)",
    "stem": "Suppose a firm holds its desired capital stock and its user cost is \\( uc = 0.07 \\). Its capital is worth how many years of its output, \\( K/Y \\)?",
-   "explanation": "Equation (6): \\( Y/K = 3\\cdot uc \\), so \\( K/Y = 1/(3\\cdot uc) \\).",
    "options": [
     {
      "text": "About 14.3 years"
@@ -1075,7 +1063,6 @@
    "type": "single",
    "concept": "Investment toward the desired stock (From desired capital to investment, Step 4)",
    "stem": "Suppose a firm owns \\( K_t = 2 \\), its capital depreciates at \\( \\bar d = 0.05 \\), and it wants to own \\( K = 2.4 \\) next year. How much must it invest this year?",
-   "explanation": "Step 4: \\( I_t = K^{\\text{desired}} - (1-\\bar d)K_t \\), growth plus the replacement of the capital that wears out.",
    "options": [
     {
      "text": "0.45"
@@ -1096,7 +1083,6 @@
    "type": "single",
    "concept": "The investment rate (Key result: the investment rate)",
    "stem": "Suppose the capital stock grows at \\( g_K = 0.02 \\), \\( \\bar d = 0.10 \\), and the user cost is \\( uc = 0.18 \\). What is the investment rate \\( I/Y \\)?",
-   "explanation": "Equation (7): \\( I/Y = (g_K + \\bar d)/(3\\cdot uc) \\): new capital per unit of capital, turned into a share of output by \\( Y/K = 3\\cdot uc \\).",
    "options": [
     {
      "text": "22.2 percent"
@@ -1117,7 +1103,6 @@
    "type": "single",
    "concept": "Elasticities of desired capital (From desired capital to investment, What the model predicts)",
    "stem": "Suppose productivity \\( \\bar A \\) rises by 10 percent, while the user cost and \\( L \\) do not change. By about how much does the desired capital stock change?",
-   "explanation": "In logs, \\( \\ln K^{\\text{desired}} = \\ln L + \\tfrac{3}{2}\\ln\\bar A - \\tfrac{3}{2}\\ln 3 - \\tfrac{3}{2}\\ln uc \\): a 10 percent rise in \\( \\bar A \\) raises desired capital by about 15 percent.",
    "options": [
     {
      "text": "It rises by about 10 percent."
@@ -1138,7 +1123,6 @@
    "type": "multi",
    "concept": "Comparative statics of capital and investment (From desired capital to investment, What the model predicts)",
    "stem": "Suppose Islandia's labor force \\( L \\) rises by 10 percent, while \\( \\bar A \\), \\( R \\), \\( \\bar d \\), and the price of capital do not change. Which statements are correct? (Select all that apply.)",
-   "explanation": "More workers raise \\( MPK \\) at every capital stock, so desired capital rises in proportion to \\( L \\). Output rises as much, so \\( Y/K = 3\\cdot uc \\) and \\( I/Y \\) do not change.",
    "options": [
     {
      "text": "The user cost of capital falls, because more workers make each machine more productive."
@@ -1162,7 +1146,6 @@
    "type": "tf",
    "concept": "Depreciation and the investment rate (From desired capital to investment, What the model predicts)",
    "stem": "Suppose \\( R = 0.05 \\), \\( g_K = 0.02 \\), and there is no capital gain. Then a rise in depreciation from 0.06 to 0.10 raises the investment rate.",
-   "explanation": "Depreciation raises the numerator of equation (7) and the user cost in its denominator. The net effect has the sign of \\( R - \\Delta p_k/p_k - g_K \\), positive here.",
    "options": [
     {
      "text": "True"
@@ -1177,7 +1160,6 @@
    "type": "single",
    "concept": "A corporate tax and desired capital (Fig. 2: An increase in the corporate income tax)",
    "stem": "Suppose a country with no corporate tax introduces one at \\( \\tau = 0.19 \\), while \\( R \\), \\( \\bar d \\), and the price of capital do not change. By about how much does the desired capital stock fall?",
-   "explanation": "The tax divides the user cost by \\( 1-\\tau \\), and desired capital is proportional to \\( uc^{-3/2} \\), so it changes by \\( (1-\\tau)^{3/2} = 0.9^3 = 0.729 \\).",
    "options": [
     {
      "text": "By about 19 percent"
@@ -1198,7 +1180,6 @@
    "type": "multi",
    "concept": "Moving to a lower desired stock (Key numbers: from desired capital to investment)",
    "stem": "Suppose a firm with \\( \\bar d = 0.10 \\) holds its desired capital stock, \\( K = 1 \\), when a change in policy lowers its desired capital to 0.6. Which statements are correct? (Select all that apply.)",
-   "explanation": "Reaching 0.6 next year needs \\( I = 0.6 - 0.9 = -0.3 \\), because depreciation already removes 0.1. With \\( I_t = 0 \\), \\( K_{t+1} = 0.9\\,K_t \\), so capital first drops below 0.6 after 5 years. Above the desired stock, \\( MPK \\) is below the user cost.",
    "options": [
     {
      "text": "If it neither buys nor sells capital, its capital is below 0.6 for the first time after 5 years."
@@ -1219,7 +1200,6 @@
    "type": "tf",
    "concept": "The investment rate in the long run (From desired capital to investment, What the model predicts)",
    "stem": "In the long run, a higher corporate tax rate lowers the desired capital stock but leaves the investment rate \\( I/Y \\) unchanged.",
-   "explanation": "Equation (7): \\( I/Y = (g_K + \\bar d)/(3\\cdot uc) \\) with \\( uc \\) divided by \\( 1-\\tau \\). A 35 percent tax cuts the investment rate by 35 percent.",
    "options": [
     {
      "text": "True"
@@ -1234,7 +1214,6 @@
    "type": "single",
    "concept": "The arbitrage equation for a stock (Key result: the arbitrage equation for a stock)",
    "stem": "Suppose the interest rate is \\( R = 0.10 \\) and a share's dividend yield is 4.5 percent, with no risk. By how much must its price be expected to rise during the year for savers to hold it?",
-   "explanation": "Equation (8): \\( R = \\text{dividend}/p_s + \\Delta p_s/p_s \\). With a yield of 4.5 percent, the capital gain must supply the other 5.5 points.",
    "options": [
     {
      "text": "14.5 percent"
@@ -1255,7 +1234,6 @@
    "type": "single",
    "concept": "The price of a share (Key result: the price of a share)",
    "stem": "Suppose a share pays a dividend of 3.50 dollars a year, the dividend is expected to grow at 2 percent a year forever, and \\( R = 0.07 \\). With no risk, what is the share worth?",
-   "explanation": "Equation (9): \\( p_s = \\text{dividend}/(R-g) \\), the present value of all future dividends.",
    "options": [
     {
      "text": "$50.00"
@@ -1276,7 +1254,6 @@
    "type": "single",
    "concept": "The price-earnings ratio (Key result: the price-earnings ratio)",
    "stem": "Suppose firms pay out 60 percent of their earnings, \\( R = 0.07 \\), and expected dividend growth is \\( g = 0.05 \\). What price-earnings ratio does the model give?",
-   "explanation": "Equation (10): \\( p_s/\\text{earnings} = \\text{payout}/(R-g) \\).",
    "options": [
     {
      "text": "30.0"
@@ -1297,7 +1274,6 @@
    "type": "single",
    "concept": "Sensitivity of share prices (The stock market: pricing a share, What the model predicts)",
    "stem": "Suppose \\( R = 0.08 \\) and expected dividend growth rises from \\( g = 0.02 \\) to \\( g = 0.03 \\), while the dividend does not change. By how much does the share price change?",
-   "explanation": "Equation (9): the price is proportional to \\( 1/(R-g) \\). A one-point cut in a gap of 6 points raises the price by the factor 6/5.",
    "options": [
     {
      "text": "It rises by 20 percent."
@@ -1318,7 +1294,6 @@
    "type": "tf",
    "concept": "Reading the P/E ratio (The stock market: pricing a share, What the model predicts; Fig. 3)",
    "stem": "Suppose the payout ratio stays the same while the market's P/E ratio doubles, from 12 to 24. In the model, this shows that expected dividend growth \\( g \\) has risen.",
-   "explanation": "Turned around, equation (10) gives \\( R - g = \\text{payout}/(P/E) \\). The price pins down the gap, not its two parts.",
    "options": [
     {
      "text": "True"
@@ -1333,7 +1308,6 @@
    "type": "tf",
    "concept": "Efficient markets (The stock market: pricing a share, What the model predicts)",
    "stem": "Suppose news arrives today that a firm's dividends will be much higher a few years from now. If share prices reflect everything that is known, the share price rises today, not when the higher dividends are paid.",
-   "explanation": "Efficient markets: news moves prices when it arrives. After that, only new surprises move the price.",
    "options": [
     {
      "text": "True"
@@ -1348,7 +1322,6 @@
    "type": "single",
    "concept": "q and the investment decision (Key result: q for a firm that owns only capital)",
    "stem": "Suppose a firm owns only capital, with \\( p_k = 1 \\), no taxes, and a constant price of capital. Its \\( MPK = 0.12 \\), \\( \\bar d = 0.09 \\), and \\( R = 0.02 \\). What is its Tobin's \\( q \\), and what should it do?",
-   "explanation": "Equation (12): \\( q = (MPK - \\bar d)/R \\). \\( q > 1 \\) exactly when \\( MPK > R + \\bar d \\), the user cost: the firm should invest.",
    "options": [
     {
      "text": "\\( q = 6 \\), so it should invest."
@@ -1369,7 +1342,6 @@
    "type": "multi",
    "concept": "Tobin's q in practice (Tobin's q: the stock market and investment, What the model predicts)",
    "stem": "In the data, Tobin's \\( q \\) often stays away from 1 for long periods. Which explanations does the chapter give? (Select all that apply.)",
-   "explanation": "If adjusting capital were free, \\( q \\) would always be 1. Costly adjustment and assets left out of \\( K \\) keep measured \\( q \\) away from 1.",
    "options": [
     {
      "text": "Installing capital takes time and disrupts production, so firms adjust only gradually."
@@ -1390,7 +1362,6 @@
    "type": "multi",
    "concept": "The price of a house (Key result: the price of a house; Key numbers: house prices and leverage)",
    "stem": "Suppose a house rents for 9,000 dollars a year, \\( R = 0.05 \\), \\( \\bar d = 0.02 \\), the mortgage-interest deduction is at \\( \\tau = 0.35 \\), the down payment is \\( \\bar x = 0.25 \\), and buyers expect its price to grow by 1 percent a year. Which statements are correct? (Select all that apply.)",
-   "explanation": "Equation (13): \\( P^{\\text{house}} = \\text{rent}/(\\tau\\bar xR + (1-\\tau)R + \\bar d - \\Delta P/P) \\). The price is proportional to the rent; the deduction lowers the user cost, and a higher \\( R \\) raises it.",
    "options": [
     {
      "text": "Removing the deduction for mortgage interest (\\( \\tau = 0 \\)) would raise the price."
@@ -1414,7 +1385,6 @@
    "type": "multi",
    "concept": "The parts of private investment (Investment in the data, Fig. 4)",
    "stem": "Which statements about the parts of private investment over the business cycle are correct? (Select all that apply.)",
-   "explanation": "Investment swings much more than GDP. Housing and inventories often fall sharply in recessions, but every recession is different: in some, business investment fell while housing grew.",
    "options": [
     {
      "text": "Inventory investment falls in recessions, and it can turn negative."

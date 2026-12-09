@@ -88,6 +88,9 @@ cat=json.loads((R/'ai/catalog.json').read_text())
 for f in cat['files']:
  fp=R/f['path']
  if not fp.is_file() or fp.stat().st_size!=f['bytes'] or hashlib.sha256(fp.read_bytes()).hexdigest()!=f['sha256']:errors.append(f'ai/catalog.json: {f["path"]} is missing or changed; run scripts/build_ai.py')
+for qf in (R/'ai/quiz').glob('*.json'):   # the Exam set is published without its key
+ for q in json.loads(qf.read_text())['exam']:
+  if set(q)-{'id','type','concept','stem','options'} or any(set(o)!={'text'} for o in q['options']):errors.append(f'{qf.name}: exam item {q.get("id")} carries more than its question')
 tools=json.loads((R/'mcp-dist/tools.json').read_text())
 if not (R/f'mcp-dist/macro102_mcp-{tools["version"]}-py3-none-any.whl').is_file():errors.append('mcp-dist: the wheel is missing')
 forai=(R/'for-ai.html').read_text()

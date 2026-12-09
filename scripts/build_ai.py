@@ -330,8 +330,11 @@ def quiz_md(bank: dict, cid: str, title: str) -> str:
 
 def quiz_json(bank: dict) -> dict:
     """The quiz for the MCP server: the Practice set whole, the Exam set without the key or the feedback."""
-    exam = [{**{k: v for k, v in q.items() if k != 'options'},
-             'options': [{'text': o['text']} for o in q.get('options', [])]} for q in bank.get('exam', [])]
+    keep = ('id', 'type', 'concept', 'stem')          # an allowlist: no explanation, key or feedback ever leaves
+    exam = [{**{k: q[k] for k in keep if k in q}, 'options': [{'text': o['text']} for o in q.get('options', [])]}
+            for q in bank.get('exam', [])]
+    for q in exam:
+        assert set(q) <= {*keep, 'options'} and all(set(o) == {'text'} for o in q['options']), q.get('id')
     return {'meta': bank.get('meta', {}), 'practice': bank.get('practice', []), 'exam': exam}
 
 

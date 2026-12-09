@@ -835,7 +835,6 @@
    "type": "single",
    "concept": "The national income identity (Model overview, The trade balance and the national income identity)",
    "stem": "In the chapter, what is domestic absorption?",
-   "explanation": "Equation (1): \\( NX = Y - (C + I + G) \\). The trade balance is output minus domestic absorption.",
    "options": [
     {
      "text": "\\( C + I + G + NX \\)"
@@ -856,7 +855,6 @@
    "type": "single",
    "concept": "The trade balance identity (Key result: the trade balance identity)",
    "stem": "Suppose a country produces \\( Y = 200 \\), with \\( C = 130 \\), \\( I = 48 \\), and \\( G = 35 \\). What is its trade balance as a share of GDP?",
-   "explanation": "Equation (1): \\( NX = Y - (C + I + G) = -13 \\), a deficit of 6.5 percent of GDP.",
    "options": [
     {
      "text": "A surplus of 6.5 percent of GDP"
@@ -877,7 +875,6 @@
    "type": "single",
    "concept": "The trade balance identity (Key result: the trade balance identity)",
    "stem": "Suppose consumption, investment, and government purchases are 63, 25, and 19 percent of GDP. Which statement is correct?",
-   "explanation": "Equation (2): \\( nx = 1 - c - i - g \\). Domestic use above output is a trade deficit.",
    "options": [
     {
      "text": "Domestic use exceeds output, and \\( nx = -0.07 \\)."
@@ -898,7 +895,6 @@
    "type": "tf",
    "concept": "Trade balances across the world (The trade balance and the national income identity, Step 3; Fig. 3)",
    "stem": "Because every country's imports are some other country's exports, the trade balances of all countries in the world add up to zero.",
-   "explanation": "Step 3: nobody outside the world buys from it, so all trade balances sum to zero. The U.S. deficit must show up as surpluses elsewhere (Fig. 3).",
    "options": [
     {
      "text": "True"
@@ -913,7 +909,6 @@
    "type": "single",
    "concept": "Trade balances across the world (The trade balance and the national income identity, Step 3; Fig. 3)",
    "stem": "Suppose an economy 60 percent as large as the United States runs a trade surplus equal to 2.70 percent of U.S. GDP. How large is that surplus as a share of its own GDP?",
-   "explanation": "\\( NX_j/Y_{US} = (NX_j/Y_j)\\times(Y_j/Y_{US}) \\), so \\( NX_j/Y_j = 0.027/0.6 = 0.045 \\).",
    "options": [
     {
      "text": "2.70 percent"
@@ -934,7 +929,6 @@
    "type": "single",
    "concept": "Saving, investment, and the trade balance (Key result: saving, investment and the trade balance)",
    "stem": "Suppose \\( Y = 100 \\), \\( C = 61 \\), \\( I = 25 \\), \\( G = 18 \\), and \\( T = 16 \\). How large is domestic saving \\( S \\)?",
-   "explanation": "Domestic saving is private plus government saving, \\( S = (Y - T - C) + (T - G) = Y - C - G \\).",
    "options": [
     {
      "text": "21"
@@ -955,7 +949,6 @@
    "type": "single",
    "concept": "The twin deficits (Saving, investment and the trade balance, Step 5; Fig. 5)",
    "stem": "Suppose private saving is 19 percent of GDP, investment is 21.5 percent, and the trade balance is −6 percent. What is the government budget balance \\( T - G \\)?",
-   "explanation": "Step 5: \\( NX = (Y - T - C - I) + (T - G) \\), so \\( T - G = NX - (Y - T - C - I) \\).",
    "options": [
     {
      "text": "−3.5 percent of GDP"
@@ -976,7 +969,6 @@
    "type": "tf",
    "concept": "The twin deficits (Saving, investment and the trade balance, Step 5; Fig. 5)",
    "stem": "Whenever a government's budget deficit rises, its country's trade deficit rises by the same amount.",
-   "explanation": "\\( NX = (Y - T - C - I) + (T - G) \\) is an identity; which term gives way is not settled by it.",
    "options": [
     {
      "text": "True"
@@ -991,7 +983,6 @@
    "type": "multi",
    "concept": "Which term gives way (Saving, investment and the trade balance, What the identity predicts)",
    "stem": "Holding output and saving fixed, Islandia's firms invest 1 point of GDP more. Which statements are correct? (Select all that apply.)",
-   "explanation": "Equation (4), \\( NX = S - I \\): investment above saving is financed from abroad, as a trade deficit.",
    "options": [
     {
      "text": "Islandia lends more to the rest of the world."
@@ -1015,7 +1006,6 @@
    "type": "single",
    "concept": "The current account (Net foreign assets and the intertemporal budget constraint, Definitions)",
    "stem": "Suppose a country owns net foreign assets of 50, the return is \\( \\bar r = 0.04 \\), and its trade deficit this year is 1. What is its current account?",
-   "explanation": "\\( CA_t = NX_t + \\bar rF_{t-1} \\). A creditor's income on its foreign assets can more than pay for a trade deficit.",
    "options": [
     {
      "text": "−1"
@@ -1036,7 +1026,6 @@
    "type": "single",
    "concept": "Foreign assets over time (Key result: foreign assets and the budget constraint)",
    "stem": "Suppose \\( \\bar r = 0 \\), a country starts with net foreign assets \\( F_0 = -10 \\), and runs trade balances of −3, −2, and +4 in years 1 to 3. What are its net foreign assets at the end of year 3?",
-   "explanation": "Equation (5) with \\( \\bar r = 0 \\): \\( F_t = F_0 + NX_1 + \\dots + NX_t \\).",
    "options": [
     {
      "text": "9"
@@ -1057,7 +1046,6 @@
    "type": "tf",
    "concept": "The intertemporal budget constraint (Key result: foreign assets and the budget constraint)",
    "stem": "With a positive return \\( \\bar r \\), a country that starts with a net foreign debt can keep its trade balanced forever and still satisfy its intertemporal budget constraint.",
-   "explanation": "Equation (6): \\( \\sum NX_t/(1+\\bar r)^t = -F_0 \\). A debtor must run trade surpluses in present value.",
    "options": [
     {
      "text": "True"
@@ -1072,7 +1060,6 @@
    "type": "single",
    "concept": "The long-run foreign debt ratio (Key result: the long-run foreign debt ratio)",
    "stem": "Suppose a country runs a trade deficit of 2 percent of GDP every year, its nominal GDP grows at \\( \\bar g = 0.05 \\), and the return on its debt is \\( \\bar r = 0.01 \\). Where does its foreign debt ratio settle?",
-   "explanation": "Equation (7): \\( f^* = (1+\\bar g)\\,nx/(\\bar g - \\bar r) \\).",
    "options": [
     {
      "text": "A debt of 50.5 percent of GDP"
@@ -1093,7 +1080,6 @@
    "type": "multi",
    "concept": "Comparative statics of the foreign debt ratio (Net foreign assets, What the model predicts)",
    "stem": "Suppose a country's constant trade deficit leads to a long-run foreign debt of 72 percent of GDP, with \\( \\bar g = 0.05 \\) and \\( \\bar r = 0 \\). Which statements are correct? (Select all that apply.)",
-   "explanation": "Equation (7): \\( f^* = (1+\\bar g)\\,nx/(\\bar g - \\bar r) \\), here with \\( nx \\approx -0.034 \\). Halving \\( nx \\) halves \\( f^* \\); \\( \\bar r = 0.01 \\) raises the debt to 90 percent; \\( \\bar g = 0.06 \\) lowers it to about 60.6 percent.",
    "options": [
     {
      "text": "If the deficit were half as large, the long-run debt would be 36 percent of GDP."
@@ -1114,7 +1100,6 @@
    "type": "single",
    "concept": "Gains from exchange (Key result: the gains from exchange)",
    "stem": "Suppose each person on island 1 receives 100 bananas and 400 fish a year, and each person on island 2 the reverse. Meals need one banana and one fish. By how many meals per person does trade raise consumption?",
-   "explanation": "Key result: meals rise from \\( \\min(a, b) = 100 \\) to \\( (a + b)/2 = 250 \\).",
    "options": [
     {
      "text": "250"
@@ -1135,7 +1120,6 @@
    "type": "single",
    "concept": "Where the gains from exchange come from (Gains from exchange, What the model predicts)",
    "stem": "Suppose that each person on both islands receives 500 bananas and 500 fish a year. What happens when the islands may trade?",
-   "explanation": "Gains from exchange come from moving idle goods to people who value them more. With identical endowments nothing is idle.",
    "options": [
     {
      "text": "They do not trade, and each person keeps 500 meals."
@@ -1156,7 +1140,6 @@
    "type": "single",
    "concept": "Trade across time (Key result: trade as lending across time)",
    "stem": "Suppose Oddtopia harvests 75 bushels in odd years and 25 in even years, Eventopia the reverse, \\( \\bar r = 0 \\), and \\( F_0 = 0 \\). What are Oddtopia's trade balance in year 3 and its net foreign assets at the end of year 3?",
-   "explanation": "The world harvest is 100 every year, so each island eats 50; Oddtopia lends 25 in odd years and is repaid in even years.",
    "options": [
     {
      "text": "\\( NX_3 = +25 \\) and \\( F_3 = 50 \\)"
@@ -1177,7 +1160,6 @@
    "type": "tf",
    "concept": "Trade across time (Oddtopia and Eventopia, What the model predicts)",
    "stem": "In the chapter's Oddtopia–Eventopia example, where each island harvests 100 bushels in alternate years, banning trade would leave each island's average consumption unchanged but make its consumption swing between 0 and 100 bushels.",
-   "explanation": "Sharing risk: trade across time lets each island borrow in its bad years and lend in its good ones.",
    "options": [
     {
      "text": "True"
@@ -1192,7 +1174,6 @@
    "type": "single",
    "concept": "Absolute and comparative advantage (Comparative advantage: the North and the South, Assumptions)",
    "stem": "Suppose country A's workers can each make 45 apples or 5 computers, and country B's workers 14 apples or 2 computers. Which country has a comparative advantage in computers?",
-   "explanation": "Comparative advantage compares opportunity costs: country B gives up fewer apples per computer, although country A has the absolute advantage in both goods.",
    "options": [
     {
      "text": "Country A"
@@ -1213,7 +1194,6 @@
    "type": "single",
    "concept": "Autarky (Key result: autarky)",
    "stem": "Suppose that in autarky a country's workers can each make 90 apples or 6 computers. What is the price of a computer, in apples?",
-   "explanation": "Equation (9): both sectors must pay the same wage, \\( p\\,z = x \\), so \\( p = x/z \\).",
    "options": [
     {
      "text": "6"
@@ -1234,7 +1214,6 @@
    "type": "single",
    "concept": "The free-trade world price (Key result: free trade)",
    "stem": "Suppose the North has 50 workers who can each make 60 apples or 10 computers, and the South has 250 workers who can each make 80 apples or 1 computer. If both specialize, what is the free-trade price of a computer?",
-   "explanation": "Equation (10): the world price is world apples over world computers.",
    "options": [
     {
      "text": "43 apples"
@@ -1255,7 +1234,6 @@
    "type": "tf",
    "concept": "The condition for specialization (Key result: free trade, condition 11)",
    "stem": "Suppose the North has 50 workers who can each make 100 apples or 20 computers, and the South has 200 workers who can each make 60 apples or 2 computers. Under free trade, both countries specialize completely.",
-   "explanation": "Condition (11): complete specialization requires \\( x_s/z_s > p > x_n/z_n \\).",
    "options": [
     {
      "text": "True"
@@ -1270,7 +1248,6 @@
    "type": "multi",
    "concept": "Who gains from free trade (Comparative advantage, What the model predicts)",
    "stem": "Suppose condition (11) holds, so both countries specialize completely under free trade. Which statements are correct? (Select all that apply.)",
-   "explanation": "Under free trade both countries gain: each gets more of its import and no less of its export, and a northern worker's wage \\( p\\,z_n \\) exceeds \\( x_n \\).",
    "options": [
     {
      "text": "Each country consumes more of the good it imports than in autarky."
@@ -1294,7 +1271,6 @@
    "type": "single",
    "concept": "Comparative statics of free trade (Comparative advantage, What the model predicts)",
    "stem": "In the chapter's North–South model, suppose the South's apple productivity \\( x_s \\) rises by 10 percent, and condition (11) still holds. What happens to the world price of a computer and to the northern wage in apples?",
-   "explanation": "Comparative statics: a 1 percent rise in \\( x_s \\) raises \\( p \\), \\( w_n \\), and southern apples by 1 percent.",
    "options": [
     {
      "text": "The price falls by 10 percent; the wage does not change."
@@ -1315,7 +1291,6 @@
    "type": "single",
    "concept": "Free migration (Key result: free migration)",
    "stem": "Suppose the North's workers can each make 140 apples or 14 computers, the South's 30 apples or 1 computer, and workers may move freely. What wage, in apples, does every worker end up earning?",
-   "explanation": "Free migration: \\( w = x_n \\), \\( p = x_n/z_n \\), and each person consumes \\( x_n/2 \\) apples and \\( z_n/2 \\) computers.",
    "options": [
     {
      "text": "140 apples"
@@ -1336,7 +1311,6 @@
    "type": "multi",
    "concept": "Free migration versus free trade (Free migration, What the model predicts)",
    "stem": "In the chapter's North–South model, compare free migration with free trade. Which statements are correct? (Select all that apply.)",
-   "explanation": "Free migration raises world output most, but the gains go to the migrants; they could compensate the North and still be better off.",
    "options": [
     {
      "text": "Northern-born workers gain, because the North becomes larger."
@@ -1357,7 +1331,6 @@
    "type": "tf",
    "concept": "Trade in real economies (Free migration, What the model predicts)",
    "stem": "Because the winners from trade gain more than the losers lose, the losers from trade in a real economy are compensated as a matter of course.",
-   "explanation": "The model's workers switch sectors at no cost. In real life trade creates losers, who could in principle be compensated through retraining and a safety net.",
    "options": [
     {
      "text": "True"
@@ -1372,7 +1345,6 @@
    "type": "single",
    "concept": "Reading published numbers (Concluding remarks; Figs. 3 and 6)",
    "stem": "A student computes a country's trade balance from a data file and gets a different value from the one printed in a textbook for the same year. What should she check first?",
-   "explanation": "The data teach care: a textbook's bars can be data for another year, and revisions and definitions differ between sources and editions.",
    "options": [
     {
      "text": "Which of the two numbers breaks the national income identity."
@@ -1393,7 +1365,6 @@
    "type": "single",
    "concept": "Reading trade data (Some basic facts about trade, Figs. 1–3)",
    "stem": "Suppose a country's trade balance was −4, −2, +1, and +1 percent of GDP in four years. What is its average trade balance over that window?",
-   "explanation": "The average over a window adds the yearly balances and divides by the number of years.",
    "options": [
     {
      "text": "−4 percent of GDP"
@@ -1414,7 +1385,6 @@
    "type": "multi",
    "concept": "When should a country borrow abroad? (Trade across time, What the model predicts; Fig. 4)",
    "stem": "By the logic of consumption smoothing, which statements are correct? (Select all that apply.)",
-   "explanation": "A country should borrow when its income is low for a while, when it expects to grow faster than the world, or when it has good projects. A permanent fall in income calls for lower consumption, not borrowing; an expected fall calls for saving now.",
    "options": [
     {
      "text": "A country that expects to grow much faster than the rest of the world should borrow and run trade deficits."

@@ -710,7 +710,6 @@
    "type": "single",
    "concept": "The building blocks of a DSGE model (Model overview, Definitions)",
    "stem": "What is a <i>representative agent</i> model?",
-   "explanation": "A representative agent model has one household that stands in for everyone. Models that keep track of differences between people, such as HANK models, are at the research frontier.",
    "options": [
     {
      "text": "A model in which every risk, such as losing one's job, can be insured."
@@ -731,7 +730,6 @@
    "type": "multi",
    "concept": "The building blocks of a DSGE model (Model overview, Definitions)",
    "stem": "Which of these are <i>frictions</i>, in the chapter's sense, rather than shocks? (Select all that apply.)",
-   "explanation": "Frictions (features of the economy) decide how a shock travels: nominal rigidities, adjustment costs, heterogeneity, and complete or incomplete markets. Energy prices and policy surprises are shocks.",
    "options": [
     {
      "text": "Changing the capital stock a lot, and quickly, is costly."
@@ -755,7 +753,6 @@
    "type": "tf",
    "concept": "Real business cycles (Model overview, Real business cycles: the Solow model with TFP shocks)",
    "stem": "Once other shocks and frictions such as sticky prices were added, the method of real business cycle models was dropped.",
-   "explanation": "The RBC method, a growth model with optimizing agents, shocks, and numerical solutions, became the backbone of DSGE models; adding other shocks and frictions made RBC models one special case.",
    "options": [
     {
      "text": "True"
@@ -770,7 +767,6 @@
    "type": "single",
    "concept": "The impulse response of a fading shock (Key result: the impulse response of a fading shock)",
    "stem": "A shock has persistence \\( \\rho = 0.85 \\), and no new shocks arrive. About how much of it is left 3 quarters after it hits?",
-   "explanation": "Equation (1): \\( x_{t+h} = \\rho^h x_t \\). Each quarter the shock keeps 85 percent of what is left, so after 3 quarters \\( 0.85^3 \\approx 0.61 \\) remains.",
    "options": [
     {
      "text": "55 percent"
@@ -791,7 +787,6 @@
    "type": "single",
    "concept": "The impulse response of a fading shock (Key result: the impulse response of a fading shock)",
    "stem": "Suppose a shock loses half of its size in 6 quarters. What is its persistence \\( \\rho \\) per quarter?",
-   "explanation": "Turned around, the half-life formula gives \\( \\rho = (1/2)^{1/h} \\). With \\( h = 6 \\), \\( \\rho \\approx 0.89 \\).",
    "options": [
     {
      "text": "About 0.92"
@@ -812,7 +807,6 @@
    "type": "tf",
    "concept": "The adjustment-cost rule (Model overview, The building blocks: Solving the model)",
    "stem": "In the rule \\( y_t = y_{t-1} + \\lambda(x_t - y_{t-1}) \\) with \\( 0 &lt; \\lambda &lt; 1 \\), if the fading target \\( x_t \\) has started to fall but is still above \\( y_{t-1} \\), then \\( y_t \\) falls too.",
-   "explanation": "Adjustment costs: each quarter a variable closes only the share \\( \\lambda \\) of the gap to its target. It keeps climbing while the target is above it, so the peak comes some quarters after the shock.",
    "options": [
     {
      "text": "True"
@@ -827,7 +821,6 @@
    "type": "single",
    "concept": "Estimated DSGE models (Model overview, The building blocks: What the model predicts)",
    "stem": "What do estimated DSGE models such as the Smets–Wouters model mainly report?",
-   "explanation": "DSGE models are quantitative: estimated models such as Smets–Wouters report impulse responses, how much and for how long GDP, consumption, hours, and inflation move after each shock. They are solved numerically, not by hand.",
    "options": [
     {
      "text": "Impulse responses: how far, and for how long, each variable moves after each kind of shock."
@@ -848,7 +841,6 @@
    "type": "single",
    "concept": "TFP growth as a Solow residual (Key result: TFP growth as a Solow residual)",
    "stem": "Suppose that in one year output grows by 2.4 percent, capital by 1.8 percent, and hours by 0.6 percent. What is TFP growth by equation (3)?",
-   "explanation": "Equation (3): \\( g_A = g_Y - \\tfrac{1}{3}g_K - \\tfrac{2}{3}g_L \\), with the weights of capital's and labor's shares of income.",
    "options": [
     {
      "text": "0 percent"
@@ -869,7 +861,6 @@
    "type": "single",
    "concept": "What the raw residual measures (Key result: what the raw residual measures; Fig. 1)",
    "stem": "Suppose that in a recession year output falls by 2 percent, capital grows by 1.5 percent, and hours fall by 3 percent, while true TFP grows by 1.7 percent. By how much did utilization change?",
-   "explanation": "Equation (4): raw residual = true TFP growth + utilization growth. Here true TFP rose, and the raw residual fell only because utilization fell.",
    "options": [
     {
      "text": "1.2 percent"
@@ -890,7 +881,6 @@
    "type": "multi",
    "concept": "What the raw residual measures (Key result: what the raw residual measures; Fig. 1)",
    "stem": "Which statements about the raw Solow residual and true TFP growth are correct? (Select all that apply.)",
-   "explanation": "Equation (4): the raw residual falls in slumps partly because firms use their workers and machines less, so measured TFP and GDP can move together even when true TFP did not cause the slump. Removing utilization is what makes the test of the RBC story fair.",
    "options": [
     {
      "text": "If utilization falls in a recession while true TFP is unchanged, the raw residual stays unchanged as well."
@@ -911,7 +901,6 @@
    "type": "tf",
    "concept": "Real business cycles (Model overview, Real business cycles: the Solow model with TFP shocks)",
    "stem": "In the RBC model, a persistent TFP shock lifts output only while TFP itself is above normal: once TFP is (almost) back to normal, so is output.",
-   "explanation": "Step 3, propagation through capital: capital is a stock that investment builds up, so a TFP shock lifts GDP for longer than the shock itself lasts.",
    "options": [
     {
      "text": "True"
@@ -926,7 +915,6 @@
    "type": "single",
    "concept": "Labor demand (Key result: the two curves of the labor market)",
    "stem": "Suppose \\( \\bar A = 1 \\), \\( K = 1 \\), and a sales tax \\( \\tau = 0.15 \\). At employment \\( L = 1 \\), what real wage lies on the labor demand curve?",
-   "explanation": "Equation (5): \\( w = (1-\\tau)\\cdot\\tfrac{2}{3}\\cdot\\bar AK^{1/3}/L^{1/3} \\). The tax lowers the after-tax marginal product at every level of employment.",
    "options": [
     {
      "text": "About 0.67"
@@ -947,7 +935,6 @@
    "type": "single",
    "concept": "Labor supply (Key result: the two curves of the labor market)",
    "stem": "Suppose \\( \\bar\\ell = 0.9 \\), consumption is \\( c = 0.5 \\), and the real wage is \\( w = 0.8 \\). How many hours do islanders supply by equation (6)?",
-   "explanation": "Equation (6): \\( L^s = \\bar\\ell\\,w/c \\). Islanders work more when the wage is high compared with what they consume.",
    "options": [
     {
      "text": "1.44"
@@ -968,7 +955,6 @@
    "type": "single",
    "concept": "Equilibrium employment and the real wage (Key result: equilibrium employment and the real wage)",
    "stem": "Suppose \\( \\bar A = 1 \\), \\( K = 1 \\), \\( \\bar\\ell = 1.2 \\), \\( c = 0.5 \\), and no tax. What is equilibrium employment \\( L^* \\)?",
-   "explanation": "Equation (7): \\( L^* = [(1-\\tau)\\tfrac{2}{3}\\bar AK^{1/3}\\bar\\ell/c]^{3/4} \\), and then \\( w^* = cL^*/\\bar\\ell \\approx 0.59 \\).",
    "options": [
     {
      "text": "1.6"
@@ -989,7 +975,6 @@
    "type": "single",
    "concept": "Comparative statics of the labor market (Model overview, The labor market: What the model predicts)",
    "stem": "Suppose islanders become more willing to work: \\( \\bar\\ell \\) rises by 16 percent, with consumption unchanged and flexible prices. By about how much does output rise?",
-   "explanation": "Logs of equation (7): \\( L^* \\) has elasticity 3/4 with respect to \\( \\bar\\ell \\), and output \\( Y = \\bar A K^{1/3}L^{2/3} \\) moves with \\( \\tfrac{2}{3} \\) of the change in employment: \\( 1.16^{1/2} \\approx 1.077 \\).",
    "options": [
     {
      "text": "About 12 percent"
@@ -1010,7 +995,6 @@
    "type": "tf",
    "concept": "Real shocks in the labor market (Real shocks: productivity, taxes and government purchases; Figs. 3–5)",
    "stem": "With flexible prices, and with output given by \\( Y = \\bar AK^{1/3}L^{2/3} \\) (the sales tax does not enter it), a new sales tax raises output per hour, \\( Y/L \\).",
-   "explanation": "A sales tax shifts labor demand down, so employment falls. Technology is unchanged, so with diminishing returns each remaining hour produces more. A fall in TFP, which lowers employment by the same amount, lowers output per hour instead.",
    "options": [
     {
      "text": "True"
@@ -1025,7 +1009,6 @@
    "type": "single",
    "concept": "Real shocks in the labor market (Real shocks: productivity, taxes and government purchases; Figs. 3–5)",
    "stem": "Suppose a permanent rise in government purchases cuts consumption from 0.6 to 0.48, with \\( \\bar A = 1 \\), \\( K = 1 \\), \\( \\bar\\ell = 0.9 \\), and no tax. What is the new real wage?",
-   "explanation": "Lower consumption shifts labor supply down and to the right: employment rises and the wage falls along the flat labor demand curve. \\( w^* = cL^*/\\bar\\ell \\).",
    "options": [
     {
      "text": "About 0.63"
@@ -1046,7 +1029,6 @@
    "type": "multi",
    "concept": "Comparative statics of the labor market (Model overview, The labor market: What the model predicts)",
    "stem": "In this chapter's labor market, which of these shocks move employment and the real wage in the <i>same</i> direction? (Select all that apply.)",
-   "explanation": "Shifts of labor demand (TFP, a sales tax, or, with sticky prices, the output demanded) move employment and the wage together; shifts of labor supply (consumption, \\( \\bar\\ell \\)) move them apart.",
    "options": [
     {
      "text": "A cut in the sales tax, with flexible prices."
@@ -1067,7 +1049,6 @@
    "type": "single",
    "concept": "Comparative statics of the labor market (Model overview, The labor market: What the model predicts)",
    "stem": "Suppose a permanent rise in TFP raises \\( \\bar A \\) by 10 percent, and consumption rises by 5 percent. By about how much does employment change?",
-   "explanation": "In equation (7), \\( \\bar A \\) and \\( c \\) enter as \\( \\bar A/c \\) with the power 3/4. A permanent TFP rise shifts labor demand up and, through \\( c \\), labor supply up; the net effect depends on which rises more.",
    "options": [
     {
      "text": "It rises by about 3.6 percent."
@@ -1088,7 +1069,6 @@
    "type": "single",
    "concept": "Employment with a sticky wage (Key result: employment with a sticky wage; Figs. 6–7)",
    "stem": "Suppose the nominal wage is stuck at \\( \\bar W = 0.8 \\), the price level is \\( P = 1 \\), and otherwise the baseline holds (\\( \\bar A = K = 1 \\), \\( \\bar\\ell = 0.9 \\), and \\( c = 0.6 \\)). How large is involuntary unemployment, \\( L^s - L^d \\)?",
-   "explanation": "Equation (8): above \\( w^* = 2/3 \\), firms are the short side. Labor demand reacts strongly to the wage, so even a modest excess of the wage over \\( w^* \\) costs many jobs.",
    "options": [
     {
      "text": "About 0.37"
@@ -1109,7 +1089,6 @@
    "type": "single",
    "concept": "Employment with a sticky wage (Key result: employment with a sticky wage; Figs. 6–7)",
    "stem": "Suppose the nominal wage is stuck, and the real wage is above the market-clearing \\( w^* \\) both before and after a monetary expansion that raises the price level by 4 percent. By what factor does employment rise?",
-   "explanation": "Along labor demand, \\( \\ln L^d = \\text{const} - 3\\ln\\bar W + 3\\ln P \\): employment has an elasticity of 3 with respect to the price level, as long as the real wage stays above \\( w^* \\).",
    "options": [
     {
      "text": "1.04"
@@ -1130,7 +1109,6 @@
    "type": "single",
    "concept": "Employment with sticky prices (Key result: employment with sticky prices; Fig. 8)",
    "stem": "Suppose prices are sticky, \\( \\bar A = K = 1 \\), and a monetary expansion raises the output demanded from 1 to 1.08. What is employment now?",
-   "explanation": "Equation (9): \\( L = (Y/\\bar AK^{1/3})^{3/2} \\). The real wage then rises along the supply curve, to about \\( 0.6 \\times 1.12/0.9 \\approx 0.75 \\).",
    "options": [
     {
      "text": "1.08"
@@ -1151,7 +1129,6 @@
    "type": "tf",
    "concept": "Employment with a sticky wage (Key result: employment with a sticky wage; Figs. 6–7)",
    "stem": "After a monetary expansion with a sticky nominal wage, once the nominal wage catches up with the higher price level, employment returns to its market-clearing level.",
-   "explanation": "In time the nominal wage catches up, \\( W' = w^*P' \\), the real wage returns to \\( w^* \\), and employment to the flexible equilibrium of equation (7).",
    "options": [
     {
      "text": "True"
@@ -1166,7 +1143,6 @@
    "type": "multi",
    "concept": "Good news about the future (Good news about the future; Figs. 9–10)",
    "stem": "Islanders learn that a discovery will make the economy more productive in a few years, and they raise their consumption today. Nothing about production changes yet. Which statements are correct? (Select all that apply.)",
-   "explanation": "Good news raises consumption today. With flexible prices, labor supply shifts up and to the left: employment falls and the wage rises a little. With sticky prices, the output demanded rises too, so employment rises. Frictions can flip the sign of a shock's effect.",
    "options": [
     {
      "text": "With flexible prices, employment falls today."
@@ -1190,7 +1166,6 @@
    "type": "single",
    "concept": "Sticky wages and sticky prices compared (Model overview, New Keynesian additions: What the model predicts)",
    "stem": "Why does the chapter conclude that sticky wages alone fall short as an account of how monetary policy moves the economy?",
-   "explanation": "Sticky wages let money matter and create unemployment, but they make the real wage countercyclical. Sticky prices make employment and the real wage rise together, which is why new Keynesian models rely on them.",
    "options": [
     {
      "text": "Because with a stuck nominal wage, a monetary expansion lowers employment, while in actual booms employment rises."

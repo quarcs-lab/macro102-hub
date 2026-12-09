@@ -700,7 +700,6 @@
    "type": "single",
    "concept": "Constant returns to scale (Model overview, Assumptions)",
    "stem": "Why is constant returns to scale a natural benchmark for the production function of a whole economy?",
-   "explanation": "Constant returns to scale is the replication argument: a firm can open a twin with the same machines and the same crew, which makes as many tons as the first. Diminishing returns to one input is a different property.",
    "options": [
     {
      "text": "Because each extra machine adds less output than the one before it, with the crew held fixed."
@@ -721,7 +720,6 @@
    "type": "single",
    "concept": "The production function (Model overview, Assumptions)",
    "stem": "Suppose \\( \\bar A = 1.5 \\), and a firm runs 27 machines with 8 workers. How many tons does it make, by equation (1)?",
-   "explanation": "Equation (1): \\( Y = \\bar A K^{1/3}L^{2/3} = 1.5\\times 3\\times 4 = 18 \\). The cube root of 27 is 3, and \\( 8^{2/3} = 4 \\).",
    "options": [
     {
      "text": "27 tons"
@@ -742,7 +740,6 @@
    "type": "tf",
    "concept": "Returns to scale (Model overview, Assumptions)",
    "stem": "With the production function \\( Y = \\bar A K^{0.3}L^{0.6} \\), doubling both capital and labor less than doubles output.",
-   "explanation": "Scaling both inputs by 2 multiplies output by \\( 2^{0.3+0.6} = 2^{0.9} \\approx 1.87 \\), less than 2. A sum of exponents below one means decreasing returns to scale.",
    "options": [
     {
      "text": "True"
@@ -757,7 +754,6 @@
    "type": "single",
    "concept": "Notation (Model overview, Assumptions)",
    "stem": "In equation (1), \\( Y = F(K, L) = \\bar A K^{1/3}L^{2/3} \\), the inputs \\( K \\) and \\( L \\) carry no bar. Why?",
-   "explanation": "The production function describes the technology for any inputs. The bars mark the amounts Islandia actually owns, \\( \\bar K \\) and \\( \\bar L \\), which are parameters; in equilibrium \\( K^* = \\bar K \\) and \\( L^* = \\bar L \\).",
    "options": [
     {
      "text": "The function gives the output of any mix of inputs, not only of the mix Islandia owns."
@@ -778,7 +774,6 @@
    "type": "single",
    "concept": "The marginal products (Key result: the marginal products)",
    "stem": "Suppose \\( \\bar A = 3 \\), and a firm uses \\( K = 8 \\) machines and \\( L = 27 \\) workers. What is the marginal product of capital, by equation (2)?",
-   "explanation": "Equation (2): \\( MPK = \\frac{1}{3}\\bar A(L/K)^{2/3} = \\frac{1}{3}\\cdot Y/K \\). Here \\( Y = 3\\times 2\\times 9 = 54 \\), so \\( MPK = \\frac{1}{3}\\times 54/8 = 2.25 \\).",
    "options": [
     {
      "text": "2.25"
@@ -799,7 +794,6 @@
    "type": "single",
    "concept": "The demand for capital (Model overview, Solving the model, Step 3)",
    "stem": "Suppose the rental price of a machine rises for one small, price-taking firm, while its workforce and productivity stay the same. What does the firm do?",
-   "explanation": "The hiring rule \\( r = MPK = \\frac{1}{3}\\bar A(L/K)^{2/3} \\) is the demand curve for capital. A change in its own price moves the firm along the curve; only a change in \\( \\bar A \\) or \\( L \\) shifts it.",
    "options": [
     {
      "text": "It rents more machines, and its demand curve for capital shifts right."
@@ -820,7 +814,6 @@
    "type": "multi",
    "concept": "The equilibrium of the production model (Key result: the equilibrium of the production model; Fig. 2)",
    "stem": "Which statements describe the equilibrium of the production model? (Select all that apply.)",
-   "explanation": "Equation (4): \\( K^* = \\bar K \\), \\( L^* = \\bar L \\), and prices adjust until the price-taking firm wants exactly these amounts. The supply curves are vertical, and both markets clear together.",
    "options": [
     {
      "text": "The markets for capital and for labor clear at the same time, so it is a general equilibrium."
@@ -844,7 +837,6 @@
    "type": "single",
    "concept": "Equilibrium prices (Key result: the equilibrium of the production model)",
    "stem": "Suppose \\( \\bar A = 2 \\), \\( \\bar K = 64 \\), and \\( \\bar L = 8 \\). What is the equilibrium wage \\( w^* \\)?",
-   "explanation": "Equation (4): \\( w^* = \\frac{2}{3}\\bar A(\\bar K/\\bar L)^{1/3} \\). Here \\( \\bar K/\\bar L = 8 \\), so \\( w^* = \\frac{2}{3}\\times 2\\times 2 \\approx 2.67 \\), two-thirds of output per worker.",
    "options": [
     {
      "text": "4.00"
@@ -865,7 +857,6 @@
    "type": "tf",
    "concept": "Payments and profit (Model overview, Solving the model, Step 6)",
    "stem": "In the production model, after paying the wage bill and the rent on its machines, Harbor Boatworks keeps one-third of its output as economic profit.",
-   "explanation": "Equations (5) and (6): \\( w^*L^* + r^*K^* = Y^* \\), so \\( \\Pi^* = 0 \\). What accountants call profit is the payment to capital, one-third of output.",
    "options": [
     {
      "text": "True"
@@ -880,7 +871,6 @@
    "type": "single",
    "concept": "Comparative statics (Model overview, What the model predicts)",
    "stem": "Suppose productivity \\( \\bar A \\) rises by 6 percent and the stock of machines \\( \\bar K \\) by 9 percent at the same time, with the same workforce. Which is closest to the percentage change in the rental price \\( r^* \\)?",
-   "explanation": "\\( \\ln r^* = \\ln\\frac{1}{3} + \\ln\\bar A - \\frac{2}{3}\\ln\\bar K + \\frac{2}{3}\\ln\\bar L \\). The productivity gain raises the rental price by about 6 percent, and the extra machines lower it by about \\( \\frac{2}{3}\\times 9 = 6 \\) percent, so the two roughly cancel.",
    "options": [
     {
      "text": "About +15 percent"
@@ -901,7 +891,6 @@
    "type": "multi",
    "concept": "Comparative statics (Model overview, What the model predicts; Fig. 2)",
    "stem": "Suppose a storm destroys 20 percent of Islandia's machines, while its workforce and productivity stay the same. Which statements are correct in the new equilibrium? (Select all that apply.)",
-   "explanation": "With fewer machines, \\( Y^* \\) falls by about 7 percent (\\( 0.8^{1/3} \\approx 0.93 \\)), and so does the wage. Each remaining machine has more hands, so the rental price rises (\\( 0.8^{-2/3} \\approx 1.16 \\)), but total rent \\( r^*\\bar K = Y^*/3 \\) falls with output.",
    "options": [
     {
      "text": "The rental price of each remaining machine falls as well."
@@ -925,7 +914,6 @@
    "type": "single",
    "concept": "Output per person (Key result: output per person)",
    "stem": "Suppose \\( \\bar A = 0.4 \\) and each worker has \\( \\bar k = 27 \\) machines. What is output per person \\( y^* \\)?",
-   "explanation": "Equation (7): \\( y^* = \\bar A\\bar k^{1/3} = 0.4\\times 27^{1/3} = 0.4\\times 3 = 1.2 \\).",
    "options": [
     {
      "text": "10.8"
@@ -946,7 +934,6 @@
    "type": "tf",
    "concept": "Reading a ratio scale (Fig. 3: The S&P 500 stock price index)",
    "stem": "On a ratio (log) scale, a real index that rises from 50 to 100 covers the same vertical distance as one that rises from 400 to 800.",
-   "explanation": "On a ratio scale, the vertical distance measures the percentage change: every doubling covers the same distance, so 50 to 100 and 400 to 800 look the same.",
    "options": [
     {
      "text": "True"
@@ -961,7 +948,6 @@
    "type": "single",
    "concept": "The model's prediction with equal TFP (Development accounting, Solving the model, Step 2)",
    "stem": "Suppose the model with equal TFP predicts that a country has \\( 1/5 \\) of the benchmark's income per person. What capital per person, relative to the benchmark, does the country have?",
-   "explanation": "With equal TFP, \\( y^* = \\bar k^{1/3} \\), so \\( \\bar k = y^{*3} = 1/125 \\): an income gap of 5 needs a capital gap of 125.",
    "options": [
     {
      "text": "1/5"
@@ -982,7 +968,6 @@
    "type": "single",
    "concept": "Comparing the model with the data (Fig. 5: The model's prediction for per capita GDP)",
    "stem": "A chart plots each country's actual income per person on the horizontal axis and the income the model predicts with equal TFP on the vertical axis, both relative to the benchmark. Where does the chapter find most poor countries, and what does that mean?",
-   "explanation": "With equal productivity the model ranks countries correctly but predicts income gaps that are far too small: nearly every poor country is poorer than its capital predicts, so it lies above the 45-degree line.",
    "options": [
     {
      "text": "Above the 45-degree line: the model predicts they should be richer than they are."
@@ -1003,7 +988,6 @@
    "type": "tf",
    "concept": "Changing the exponent on capital (Development accounting, What the model predicts; Fig. 5)",
    "stem": "If the exponent on capital were 1 instead of 1/3, workers would receive none of the economy's output.",
-   "explanation": "The factor shares equal the exponents (equation 5). With \\( \\alpha = 1 \\), labor's exponent is 0 and its share is 0, which clashes with the data on factor shares; so a bigger exponent is no fix for the equal-TFP model.",
    "options": [
     {
      "text": "True"
@@ -1018,7 +1002,6 @@
    "type": "single",
    "concept": "Measuring TFP (Key result: total factor productivity)",
    "stem": "Suppose a country has \\( y = 0.3 \\) and \\( \\bar k = 0.216 \\), both relative to the benchmark. What is its implied TFP, by equation (8)?",
-   "explanation": "Equation (8): \\( \\bar A = y^*/\\bar k^{1/3} = 0.3/0.6 = 0.5 \\). The model with the benchmark's TFP would predict 0.6; the country reaches only half of that.",
    "options": [
     {
      "text": "2.0"
@@ -1039,7 +1022,6 @@
    "type": "single",
    "concept": "Measuring TFP with imperfect data (Key result: total factor productivity)",
    "stem": "Suppose a country's statistics overstate both its income per person and its capital per person by 30 percent. Compared with its true TFP, its measured TFP is:",
-   "explanation": "Equation (8): \\( \\bar A = y^*/\\bar k^{1/3} \\). Income enters with an exponent of 1 and capital with 1/3, so the measured TFP is off by the factor \\( 1.3^{1-1/3} = 1.3^{2/3} \\approx 1.19 \\): an output error moves TFP much more than a capital error.",
    "options": [
     {
      "text": "about 8 percent too low."
@@ -1060,7 +1042,6 @@
    "type": "single",
    "concept": "Splitting an income gap (Key result: splitting an income gap)",
    "stem": "Suppose a rich country is 30 times as rich as a poor one and has 27 times its capital per person. By equation (9), by what factor do their TFP levels differ?",
-   "explanation": "Equation (9): \\( 30 = \\frac{\\bar A_{rich}}{\\bar A_{poor}}\\times 27^{1/3} \\), so the TFP factor is \\( 30/3 = 10 \\) and the capital factor is 3.",
    "options": [
     {
      "text": "1.11"
@@ -1081,7 +1062,6 @@
    "type": "single",
    "concept": "Splitting an income gap in logs (Key result: splitting an income gap)",
    "stem": "Suppose a rich country has 8 times the capital per person of a poor one and 32 times its TFP. What share of the log income gap between them does capital explain?",
-   "explanation": "Equation (9) in logs: \\( \\ln 64 = \\ln 32 + \\frac{1}{3}\\ln 8 \\). Capital explains \\( \\ln 2/\\ln 64 = 1/6 \\) of the gap, about 17 percent, and TFP the other \\( 5/6 \\).",
    "options": [
     {
      "text": "20 percent"
@@ -1102,7 +1082,6 @@
    "type": "single",
    "concept": "The return to capital across countries (Development accounting, Solving the model, Step 5)",
    "stem": "Suppose a poor country has \\( 1/64 \\) of a rich country's capital per person and \\( 1/16 \\) of its TFP. How does the marginal product of capital in the poor country compare with the rich country's?",
-   "explanation": "Step 5: \\( MPK_{poor}/MPK_{rich} = \\frac{1}{16}\\times 64^{2/3} = 1 \\). With TFP this low, a machine earns the same return in both countries, so investors have no reason to move capital: the chapter's answer to Lucas's question.",
    "options": [
     {
      "text": "It is the same."
@@ -1123,7 +1102,6 @@
    "type": "multi",
    "concept": "Measuring TFP (Key result: total factor productivity; Development accounting, What the model predicts)",
    "stem": "Which statements about TFP, measured with equation (8), are correct? (Select all that apply.)",
-   "explanation": "Equation (8), \\( \\bar A = y^*/\\bar k^{1/3} \\), defines TFP as a residual: it makes the model fit exactly and measures how much income capital leaves unexplained. The model measures it but takes it as a parameter.",
    "options": [
     {
      "text": "It is chosen so that equation (7) holds exactly."
@@ -1144,7 +1122,6 @@
    "type": "multi",
    "concept": "Comparative statics (Model overview, What the model predicts)",
    "stem": "Suppose Islandia's stock of machines and its workforce both grow by 40 percent, with the same productivity. Which statements are correct in the new equilibrium? (Select all that apply.)",
-   "explanation": "The last row of the elasticity table: a 1 percent rise in both \\( \\bar K \\) and \\( \\bar L \\) raises \\( Y^* \\) by 1 percent and leaves \\( y^* \\), \\( w^* \\), and \\( r^* \\) unchanged, because prices depend only on \\( \\bar K/\\bar L \\). Total rent, \\( r^*\\bar K = Y^*/3 \\), rises by 40 percent with output.",
    "options": [
     {
      "text": "The wage rises by about 12 percent, because each worker has more machines to use."
@@ -1165,7 +1142,6 @@
    "type": "tf",
    "concept": "Human capital and income (Development accounting, What the model predicts)",
    "stem": "If extra schooling raised the wage by 6 percent, the production model would imply that income per person rises by only about 4 percent, because workers receive only part of the economy's income.",
-   "explanation": "Key result: output per person, \\( w^* = \\frac{2}{3}y^* \\). A constant factor drops out of percentage changes, so a 6 percent higher wage means a 6 percent higher income per person.",
    "options": [
     {
      "text": "True"
@@ -1180,7 +1156,6 @@
    "type": "single",
    "concept": "Productivity or capital? (Model overview, What the model predicts; Key result: output per person)",
    "stem": "Suppose Islandia's stock of machines \\( \\bar K \\) rises by 15 percent, with the same workforce. If instead \\( \\bar K \\) stayed the same, by how much would productivity \\( \\bar A \\) have to rise to raise output per person by exactly the same percentage?",
-   "explanation": "Equation (7): \\( y^* = \\bar A\\bar k^{1/3} \\). Matching a 15 percent rise in \\( \\bar K \\) needs \\( \\bar A = 1.15^{1/3} \\approx 1.048 \\), a rise of about 4.8 percent; the elasticity rule, 15/3 = 5, is only an approximation. Percent for percent, productivity is worth about three times as much as capital.",
    "options": [
     {
      "text": "15.0 percent"

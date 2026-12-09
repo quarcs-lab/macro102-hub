@@ -835,7 +835,6 @@
    "type": "single",
    "concept": "Factor prices (Model overview, Long run: the production model)",
    "stem": "In the production model \\( Y = \\bar A K^{1/3}L^{2/3} \\), competitive firms pay each input its marginal product. Which statement about the distribution of output is correct?",
-   "explanation": "\\( MPK = \\tfrac{1}{3}Y/K \\) and \\( MPL = \\tfrac{2}{3}Y/L \\), so capital receives \\( 1/3 \\) and labor \\( 2/3 \\) of output, whatever the amounts of the inputs. With constant returns, profit is zero.",
    "options": [
     {
      "text": "Capital receives one third of output, labor two thirds, and profit is zero."
@@ -856,7 +855,6 @@
    "type": "single",
    "concept": "Development accounting (Key result: output per person and development accounting)",
    "stem": "Suppose country 1 has 0.3 times the TFP of country 2 and one eighth of its capital per person. By equation (2), what is country 1's output per person relative to country 2's?",
-   "explanation": "Equation (2): \\( y_1^*/y_2^* = (\\bar A_1/\\bar A_2)(\\bar k_1/\\bar k_2)^{1/3} = 0.3 \\times 0.5 = 0.15 \\).",
    "options": [
     {
      "text": "0.04"
@@ -877,7 +875,6 @@
    "type": "single",
    "concept": "Development accounting (Key result: output per person and development accounting)",
    "stem": "Suppose a country's output per person is 0.245 of the U.S. level and its capital per person is 0.343 of the U.S. level. What is its TFP relative to the United States?",
-   "explanation": "Development accounting: \\( \\bar A_1/\\bar A_2 = (y_1^*/y_2^*)/(\\bar k_1/\\bar k_2)^{1/3} = 0.245/0.7 = 0.35 \\). Capital alone would predict 0.7 of U.S. income; TFP explains the rest of the gap.",
    "options": [
     {
      "text": "0.17"
@@ -898,7 +895,6 @@
    "type": "tf",
    "concept": "Diminishing returns to capital (Long run: the production model, comparative statics)",
    "stem": "In the production model with the same TFP, a country needs 16 times as many tools per person to become 4 times richer.",
-   "explanation": "Equation (1): \\( y_1/y_2 = (k_1/k_2)^{1/3} \\), so \\( k_1/k_2 = (y_1/y_2)^3 = 64 \\). Strong diminishing returns mean large income gaps point mostly to TFP.",
    "options": [
     {
      "text": "True"
@@ -913,7 +909,6 @@
    "type": "single",
    "concept": "The Solow steady state (Key result: the Solow steady state and transition dynamics)",
    "stem": "Suppose \\( \\bar s = 0.3 \\), \\( \\bar d = 0.025 \\), and \\( \\bar A = 1 \\). What is steady-state output per person \\( y^* \\)?",
-   "explanation": "Equation (3): \\( y^* = (\\bar s/\\bar d)^{1/2}\\bar A^{3/2} = 12^{1/2} \\approx 3.46 \\). Capital per person is \\( k^* = 12^{3/2} \\approx 41.57 \\).",
    "options": [
     {
      "text": "12.00"
@@ -934,7 +929,6 @@
    "type": "multi",
    "concept": "Comparative statics of the Solow model (Long run: the Solow model)",
    "stem": "In the Solow model, which statements about steady-state output per person \\( y^* \\) are correct? (Select all that apply.)",
-   "explanation": "In logs, \\( \\ln y^* = \\tfrac{1}{2}\\ln\\bar s - \\tfrac{1}{2}\\ln\\bar d + \\tfrac{3}{2}\\ln\\bar A \\). TFP works directly (1) and through capital (1/2). At the steady state \\( y^* \\) is constant, so investment raises the level, not the long-run growth rate.",
    "options": [
     {
      "text": "A higher investment rate raises the long-run growth rate of output per person."
@@ -958,7 +952,6 @@
    "type": "single",
    "concept": "Transition dynamics in the Solow model (Key result: the Solow steady state and transition dynamics)",
    "stem": "Suppose \\( \\bar d = 0.06 \\) and capital per person is one twenty-seventh of its steady-state value, \\( k_t = k^*/27 \\). By equation (4), how fast does capital per person grow this year?",
-   "explanation": "Equation (4): \\( g_{k,t} = \\bar d[(k^*/k_t)^{2/3} - 1] = 0.06 \\times (9 - 1) = 48 \\) percent; output per person grows about a third as fast.",
    "options": [
     {
      "text": "156 percent"
@@ -979,7 +972,6 @@
    "type": "tf",
    "concept": "Growth along the transition (Long run: the Solow model)",
    "stem": "In the Solow model, during the transition to the steady state, output per person grows as fast as capital per person.",
-   "explanation": "The power rule: \\( y_t = \\bar A k_t^{1/3} \\) gives \\( g_{y,t} \\approx \\tfrac{1}{3}g_{k,t} \\). Diminishing returns make output grow more slowly than capital.",
    "options": [
     {
      "text": "True"
@@ -994,7 +986,6 @@
    "type": "single",
    "concept": "Growth in the Romer model (Key result: the Romer model)",
    "stem": "In the Romer model, suppose \\( \\gamma = 0.4 \\) and the population grows at \\( \\bar n = 0.02 \\). What is the long-run growth rate of income per person?",
-   "explanation": "Equation (6): ideas grow at \\( \\bar n = 2 \\) percent, and income per person at \\( \\gamma\\bar n = 0.8 \\) percent.",
    "options": [
     {
      "text": "0.8 percent"
@@ -1015,7 +1006,6 @@
    "type": "tf",
    "concept": "Nonrival ideas (Long run: ideas, the Romer model and the combined model)",
    "stem": "In the Romer model, \\( Y_t = A_t^{\\gamma}L_{yt} \\), doubling both the stock of ideas and the number of workers more than doubles output.",
-   "explanation": "\\( Y_t = A_t^{\\gamma}L_{yt} \\): doubling \\( A_t \\) and \\( L_{yt} \\) multiplies output by \\( 2^{\\gamma} \\times 2 = 2^{1+\\gamma} \\). Nonrival ideas give increasing returns to scale.",
    "options": [
     {
      "text": "True"
@@ -1030,7 +1020,6 @@
    "type": "tf",
    "concept": "Levels and growth rates in the Romer model (Long run: ideas, comparative statics)",
    "stem": "In Romer's original version of the idea equation, \\( \\Delta A_{t+1}/A_t = \\bar zL_{at} \\), a higher research share \\( \\bar\\ell \\) raises the growth rate of ideas.",
-   "explanation": "In the chapter's version, \\( \\Delta A_{t+1} = \\bar zL_{at} \\), only \\( \\gamma \\) and \\( \\bar n \\) set long-run growth. In Romer's original, \\( \\Delta A_{t+1}/A_t = \\bar zL_{at} \\), so \\( \\bar z \\) and \\( \\bar\\ell \\) raise the growth rate itself.",
    "options": [
     {
      "text": "True"
@@ -1045,7 +1034,6 @@
    "type": "single",
    "concept": "The combined Solow–Romer model (Key result: the combined Solow–Romer model)",
    "stem": "In the combined Solow–Romer model, suppose \\( \\gamma = 0.45 \\) and the population grows at \\( \\bar n = 0.02 \\). What is the long-run growth rate of income per person?",
-   "explanation": "Equation (7): \\( g_y^* = \\tfrac{3}{2}\\gamma\\bar n = 1.35 \\) percent. Growth beats the Romer model alone, \\( \\gamma\\bar n = 0.9 \\), because part of the output that ideas add is invested in tools.",
    "options": [
     {
      "text": "0.9 percent"
@@ -1066,7 +1054,6 @@
    "type": "single",
    "concept": "The level of the balanced growth path (Key result: the combined Solow–Romer model)",
    "stem": "In the combined model, suppose \\( \\bar s = 0.22 \\), \\( \\bar d = 0.06 \\), income per person grows at 1 percent a year, and the population at 1 percent. What is the capital-output ratio on the balanced growth path?",
-   "explanation": "\\( K^*/Y^* = \\bar s/(g_Y^* + \\bar d) \\) with \\( g_Y^* = g_y^* + \\bar n = 0.02 \\): \\( 0.22/0.08 = 2.75 \\).",
    "options": [
     {
      "text": "3.67"
@@ -1087,7 +1074,6 @@
    "type": "single",
    "concept": "The natural rate of unemployment (Key result: the natural rate, the quantity theory and the Fisher equation)",
    "stem": "Suppose 1.1 percent of the employed lose their jobs each year and 18.9 percent of the unemployed find one. What is the natural rate of unemployment?",
-   "explanation": "Equation (10): \\( u^* = \\bar s/(\\bar s + \\bar f) = 0.011/0.20 = 5.5 \\) percent.",
    "options": [
     {
      "text": "5.8 percent"
@@ -1108,7 +1094,6 @@
    "type": "single",
    "concept": "The quantity theory and the Fisher equation (Key result: the natural rate, the quantity theory and the Fisher equation)",
    "stem": "Suppose that in the long run money grows 12 percent a year, real GDP grows 2 percent, velocity is constant, and the real interest rate is 3 percent. What is the nominal interest rate?",
-   "explanation": "Equation (11): \\( \\pi^* = \\bar g_M - \\bar g_Y = 10 \\) percent; equation (12): \\( i = R + \\pi = 13 \\) percent.",
    "options": [
     {
      "text": "13 percent"
@@ -1129,7 +1114,6 @@
    "type": "multi",
    "concept": "The classical dichotomy (Long run: unemployment, money and inflation; Lesson 3)",
    "stem": "In the long run, which statements are correct? (Select all that apply.)",
-   "explanation": "The classical dichotomy: real forces set output and unemployment, money sets prices, \\( \\pi^* = \\bar g_M - \\bar g_Y \\). Behind fast money growth there is usually a government that cannot borrow.",
    "options": [
     {
      "text": "A permanent rise in money growth leaves the natural rate of unemployment unchanged."
@@ -1153,7 +1137,6 @@
    "type": "single",
    "concept": "The IS curve and the Phillips curve (Key result: the IS curve and the Phillips curve)",
    "stem": "Suppose \\( \\bar a = 0 \\), \\( \\bar b = 2 \\), and \\( \\bar\\nu = 0.4 \\), with no price shock. The central bank sets the real rate 1.25 points above \\( \\bar r \\). By how much does inflation change this year?",
-   "explanation": "Equation (13): \\( \\tilde Y = -\\bar b(R - \\bar r) = -2.5 \\) percent. Equation (14): \\( \\Delta\\pi = \\bar\\nu\\tilde Y = -1.0 \\) point.",
    "options": [
     {
      "text": "−2.5 points"
@@ -1174,7 +1157,6 @@
    "type": "single",
    "concept": "Shocks in the short-run model (Short run: the IS curve, the MP curve and the Phillips curve)",
    "stem": "Suppose consumption rises with current output, \\( C_t/\\bar Y_t = \\bar a_c + \\bar x\\tilde Y_t \\) with \\( \\bar x = 0.6 \\), and the central bank keeps \\( R_t = \\bar r \\). Starting from \\( \\bar a = 0 \\), government purchases rise by 1.4 percent of potential output. What is short-run output now?",
-   "explanation": "With \\( \\tilde Y = \\bar a + \\bar x\\tilde Y - \\bar b(R - \\bar r) \\) and \\( R = \\bar r \\), \\( \\tilde Y = \\bar a/(1 - \\bar x) = 1.4/0.4 = 3.5 \\) percent: each round of spending raises income, which raises consumption again.",
    "options": [
     {
      "text": "1.4 percent"
@@ -1195,7 +1177,6 @@
    "type": "tf",
    "concept": "The Phillips curve trade-off (Lesson 4; Short run: building blocks)",
    "stem": "In Lesson 4's scatter of the yearly change in inflation against short-run output, the years with large price shocks, such as oil shocks, lie far from the fitted line.",
-   "explanation": "Lesson 4: regressing \\( \\Delta\\pi_t \\) on \\( \\tilde Y_t \\) estimates \\( \\bar\\nu \\) in equation (14); oil shocks and other price shocks are the \\( \\bar o \\) that scatter the points.",
    "options": [
     {
      "text": "True"
@@ -1210,7 +1191,6 @@
    "type": "single",
    "concept": "The path of inflation (Key result: the AD curve and the path of inflation)",
    "stem": "Suppose \\( \\bar\\nu = 0.5 \\), \\( \\bar b = 2 \\), and \\( \\bar m = 1 \\). Inflation has been 7 percent, and the central bank cuts its target to 2 percent. Expectations are adaptive. What is inflation in the first year?",
-   "explanation": "Equation (16): \\( \\pi_1 - \\bar\\pi = (7 - 2)/(1 + 0.5 \\times 2 \\times 1) = 2.5 \\), so \\( \\pi_1 = 4.5 \\) percent, and by equation (15) output is \\( -2 \\times 2.5 = -5 \\) percent.",
    "options": [
     {
      "text": "4.5 percent"
@@ -1231,7 +1211,6 @@
    "type": "single",
    "concept": "The cost of a disinflation (Short run: stabilization and the AS/AD framework)",
    "stem": "Suppose \\( \\bar\\nu = 0.4 \\) and expectations are adaptive. The central bank brings inflation down by 3 points. In the model, how much output is lost in total, added up over all the years of the adjustment?",
-   "explanation": "Summing the AS curve: \\( \\pi_{\\text{start}} - \\bar\\pi = -\\bar\\nu\\sum\\tilde Y_t \\), so \\( \\sum\\tilde Y_t = -3/0.4 = -7.5 \\): a sacrifice ratio of \\( 1/\\bar\\nu = 2.5 \\) per point.",
    "options": [
     {
      "text": "1.2 percent of a year's potential output"
@@ -1252,7 +1231,6 @@
    "type": "tf",
    "concept": "Expectations in a disinflation (Short run: stabilization and the AS/AD framework; Lesson 5)",
    "stem": "In the short-run model, even if price setters believe a new, lower inflation target at once, inflation can fall to it only through a recession.",
-   "explanation": "Under adaptive expectations a disinflation costs \\( 1/\\bar\\nu \\) of output per point; if people believe the target, \\( \\pi^e_t = \\bar\\pi \\) and inflation can fall with \\( \\tilde Y_t = 0 \\).",
    "options": [
     {
      "text": "True"
@@ -1267,7 +1245,6 @@
    "type": "multi",
    "concept": "Monetary policy and financial crises in the short-run model (Short run: stabilization and the AS/AD framework)",
    "stem": "In the short-run model with financial frictions, which statements are correct? (Select all that apply.)",
-   "explanation": "Firms borrow at \\( R^{ff}_t + \\bar f \\), so a higher premium lowers spending like a fall in \\( \\bar a \\) of \\( \\bar b\\bar f \\); the central bank can offset it only while it can still cut. Leverage makes banks fragile: a fall of \\( 1/\\text{leverage} \\) erases equity.",
    "options": [
     {
      "text": "The central bank can always offset a rise in the risk premium fully by cutting its policy rate."
@@ -1291,7 +1268,6 @@
    "type": "single",
    "concept": "The Euler equation (Key result: the Euler equation and the user cost of capital)",
    "stem": "Suppose \\( \\beta = 0.98 \\), the real interest rate is \\( R = 0.05 \\), and utility is logarithmic. By equation (17), what is the ratio \\( c_{\\text{future}}/c_{\\text{today}} \\)?",
-   "explanation": "Equation (17): \\( c_{\\text{future}}/c_{\\text{today}} = \\beta(1+R) = 1.029 \\). The return on saving outweighs impatience, so consumption grows.",
    "options": [
     {
      "text": "0.933"
@@ -1312,7 +1288,6 @@
    "type": "multi",
    "concept": "Consumption over a lifetime (Behind the curves: consumption and investment)",
    "stem": "In the two-period model with log utility, which statements are correct? (Select all that apply.)",
-   "explanation": "Equation (17): \\( c_{\\text{future}}/c_{\\text{today}} = \\beta(1+R) \\), and with the lifetime budget \\( c_{\\text{today}} = \\bar X/(1+\\beta) \\), which does not depend on \\( R \\) once \\( \\bar X \\) is given.",
    "options": [
     {
      "text": "With \\( \\beta = 1 \\), the household consumes half of its lifetime wealth today."
@@ -1333,7 +1308,6 @@
    "type": "single",
    "concept": "The user cost of capital (Key result: the Euler equation and the user cost of capital)",
    "stem": "Suppose \\( R = 0.03 \\), \\( \\bar d = 0.08 \\), and the price of capital rises by 2 percent a year. With \\( MPK = \\tfrac{1}{3}Y/K \\), what is the desired capital-output ratio?",
-   "explanation": "Equation (18): \\( uc = R + \\bar d - \\Delta p_k/p_k = 0.09 \\): a rising price of capital is a capital gain, which lowers the user cost. Then \\( K/Y = 1/(3\\,uc) \\approx 3.70 \\).",
    "options": [
     {
      "text": "2.56"
@@ -1354,7 +1328,6 @@
    "type": "single",
    "concept": "The debt-GDP ratio (The government and the open economy)",
    "stem": "Suppose the Treasury runs a deficit of 3 percent of GDP every year, the interest rate on its debt is 0.04, and nominal GDP grows at 0.06. Where does the debt-GDP ratio settle?",
-   "explanation": "With \\( g_Y > i \\), \\( b^* = \\frac{(G-T)/Y}{g_Y - i} = 0.03/0.02 = 1.5 \\): debt of one and a half years of GDP.",
    "options": [
     {
      "text": "150 percent of GDP"
@@ -1375,7 +1348,6 @@
    "type": "single",
    "concept": "Saving, investment, and the trade balance (Key result: the government's budget and the trade balance)",
    "stem": "Suppose \\( Y = 200 \\), \\( C = 120 \\), \\( I = 50 \\), \\( G = 40 \\), and \\( T = 35 \\). What are net exports?",
-   "explanation": "Equation (20): \\( S = Y - C - G = 40 \\) and \\( NX = S - I = -10 \\): the country invests more than it saves, borrows abroad, and runs a trade deficit.",
    "options": [
     {
      "text": "−5"
@@ -1396,7 +1368,6 @@
    "type": "multi",
    "concept": "Transition dynamics in the data (Lesson 2: Transition dynamics explain differences in growth rates)",
    "stem": "Which statements about transition dynamics and growth measurement are correct? (Select all that apply.)",
-   "explanation": "Transition dynamics is about the gap to a country's own steady state, so poor countries with low steady states need not grow fast, and a catch-up can stop short of the leader. Average growth is \\( 100\\ln(y_{\\text{end}}/y_{\\text{start}})/T \\).",
    "options": [
     {
      "text": "Transition dynamics predicts that every poor country grows faster than every rich country."
@@ -1420,7 +1391,6 @@
    "type": "single",
    "concept": "Open questions (Open questions at the frontier)",
    "stem": "Which of these does the chapter list as an open question at the frontier of macroeconomics?",
-   "explanation": "The open questions: why investment and TFP are low in poor countries, which institutions work best, how to measure potential output in real time, what to do about bubbles, how to pay for aging, and whether the productivity slowdown will last.",
    "options": [
     {
      "text": "Whether TFP explains most of the income gap between rich and poor countries."

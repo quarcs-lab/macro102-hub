@@ -840,7 +840,6 @@
    "type": "single",
    "concept": "Peaks, troughs, and the drawdown (Model overview, Measuring booms, busts and recoveries)",
    "stem": "Suppose a stock index reaches a record of 160, falls to 100, and then recovers to 140, without passing 160 at any point. What is its drawdown when it stands at 140?",
-   "explanation": "The drawdown at date \\( t \\) is \\( 100\\times(X_t/\\max_{s\\le t}X_s - 1) \\): the percent change from the highest value reached so far, here \\( 100\\times(140/160-1) = -12.5 \\) percent.",
    "options": [
     {
      "text": "+40 percent"
@@ -861,7 +860,6 @@
    "type": "multi",
    "concept": "Percent changes and percentage points (Model overview, Key result: the percent change)",
    "stem": "Suppose a news report says that a central bank's policy rate “rose by 50 percent” from 4 percent. Which statements are correct? (Select all that apply.)",
-   "explanation": "A 50 percent rise is relative to the starting value: \\( 4\\times1.5 = 6 \\) percent, a rise of \\( 6-4 = 2 \\) percentage points. For a rate, the chapter reports the change in points.",
    "options": [
     {
      "text": "It rose by 50 percentage points."
@@ -885,7 +883,6 @@
    "type": "single",
    "concept": "Average growth over many years (Key result: average growth and the climb back)",
    "stem": "Suppose an index rises by 60 percent in one year and falls by 10 percent the next. What average growth rate per year over the two years does equation (2) give?",
-   "explanation": "Equation (2): over the two years the index is multiplied by \\( 1.6\\times0.9 = 1.44 \\), so \\( g = 1.44^{1/2} - 1 = 0.20 \\). Averaging the two yearly rates ignores compounding.",
    "options": [
     {
      "text": "25 percent"
@@ -906,7 +903,6 @@
    "type": "single",
    "concept": "The climb back after a fall (Key result: average growth and the climb back)",
    "stem": "Suppose a stock index must rise by 300 percent to get back to its record. By how much had it fallen from the record?",
-   "explanation": "Equation (3) turned around: \\( f/(1-f) = 3 \\), so \\( f = 0.75 \\). The trough is a quarter of the record, and multiplying by 4 is a rise of 300 percent.",
    "options": [
     {
      "text": "About 33.3 percent"
@@ -927,7 +923,6 @@
    "type": "tf",
    "concept": "How the climb back grows with the fall (Model overview, What the measures tell us)",
    "stem": "By equation (3), the rise needed to climb back grows in proportion to the fall: a fall twice as large needs a rise twice as large.",
-   "explanation": "Equation (3) is not proportional: doubling the fall more than doubles the climb back, because the climb starts from an ever lower base.",
    "options": [
     {
      "text": "True"
@@ -942,7 +937,6 @@
    "type": "tf",
    "concept": "Reading a ratio scale (Model overview, Step 3: why a ratio scale)",
    "stem": "On a ratio (log) scale, a series that grows by the same percent every year is drawn as a straight line.",
-   "explanation": "Step 3: on a ratio scale the vertical distance is \\( \\ln(X_t/X_s) \\). Constant growth multiplies the series by the same factor each year, so it climbs by equal distances.",
    "options": [
     {
      "text": "True"
@@ -957,7 +951,6 @@
    "type": "single",
    "concept": "Log changes and percent changes (Key result: from a log change to a percent change)",
    "stem": "Suppose the 12-month change in a price index, measured as a log change, is \\( \\pi^{\\log}_t = 30 \\). What is the same change as a percent change, by equation (4)?",
-   "explanation": "Equation (4): \\( \\pi_t = 100\\times(e^{0.3}-1) \\approx 35.0 \\) percent. Undo the log with the exponential function, then subtract one.",
    "options": [
     {
      "text": "35.0 percent"
@@ -978,7 +971,6 @@
    "type": "single",
    "concept": "Real prices (The Great Recession of 2007–2009, Figs. 1 and 4)",
    "stem": "Suppose that over one year a nominal house price index rises by 3 percent while the consumer price index rises by 9 percent. What happens to a real house price index like the one in Fig. 1?",
-   "explanation": "A real price index is a nominal index divided by the consumer price index, so it changes by \\( 1.03/1.09 - 1 \\approx -5.5 \\) percent. A fall in the real index means houses became cheaper relative to other goods.",
    "options": [
     {
      "text": "It rises by 3 percent, because house prices rose in dollars."
@@ -999,7 +991,6 @@
    "type": "single",
    "concept": "The balance sheet and leverage (Key result: the balance sheet and leverage)",
    "stem": "Suppose a bank holds loans and securities of 520 and cash and reserves of 80. It owes 400 in deposits and 150 in short-term debt. What is its leverage ratio?",
-   "explanation": "Equation (5): \\( E = A - D = 600 - 550 = 50 \\), and \\( \\ell = D/E = 11 \\). All liabilities count as borrowed money, not just the deposits.",
    "options": [
     {
      "text": "12"
@@ -1020,7 +1011,6 @@
    "type": "single",
    "concept": "Capital requirements and leverage (Balance sheets and leverage, Step 1)",
    "stem": "Suppose regulators cap every bank's leverage ratio at 19. What is the lowest capital ratio \\( E/A \\) a bank may have?",
-   "explanation": "Step 1: \\( A/E = 1+\\ell \\), so \\( E/A = 1/(1+\\ell) \\). A cap of 19 on leverage is a floor of 5 percent on the capital ratio.",
    "options": [
     {
      "text": "5 percent"
@@ -1041,7 +1031,6 @@
    "type": "single",
    "concept": "Leverage and the owners' returns (Key result: leverage magnifies returns)",
    "stem": "Suppose a bank's assets gain 2 percent in value, its debts do not change, and its owners' net worth rises by 30 percent. What is the bank's leverage ratio?",
-   "explanation": "Equation (6): \\( \\Delta E/E = (1+\\ell)\\,\\Delta A/A \\), so \\( 1+\\ell = 30/2 = 15 \\) and \\( \\ell = 14 \\).",
    "options": [
     {
      "text": "15"
@@ -1062,7 +1051,6 @@
    "type": "single",
    "concept": "The cushion against a fall in asset prices (Key result: the cushion and the forced sales)",
    "stem": "Bank X has a leverage ratio of 7 and bank Y a leverage ratio of 15. Compared with bank Y, how large a fall in the value of its assets can bank X absorb before its net worth is wiped out?",
-   "explanation": "Equation (7): \\( f^* = 1/(1+\\ell) \\), so \\( \\ln f^* = -\\ln(1+\\ell) \\). Doubling \\( 1+\\ell \\), from 8 to 16, halves the cushion.",
    "options": [
     {
      "text": "Half as large."
@@ -1083,7 +1071,6 @@
    "type": "single",
    "concept": "Forced sales after a loss (Key result: the cushion and the forced sales)",
    "stem": "Suppose a bank has net worth of 20 and a leverage ratio of 12. It loses 5 on its loans. It cannot raise new equity, and it wants a leverage ratio of 12 again after selling assets and repaying debt. How many assets must it sell?",
-   "explanation": "Equation (8): after a loss \\( x \\), the sales needed to restore leverage \\( \\ell \\) are \\( \\ell x = 60 \\). The bank's debt is \\( 12\\times20 = 240 \\) and its assets 260; after the loss and the sales it keeps assets of \\( (1+\\ell)(E-x) = 195 \\) against debt of 180 and equity of 15.",
    "options": [
     {
      "text": "65"
@@ -1104,7 +1091,6 @@
    "type": "multi",
    "concept": "Losses at leveraged banks (Balance sheets and leverage, What the model predicts)",
    "stem": "Suppose all of an economy's highly leveraged banks lose money on housing loans at the same time, none of them can raise new equity, and regulators require each to bring its leverage back to its old level. Which statements follow from the chapter's frameworks? (Select all that apply.)",
-   "explanation": "Losses land first on the owners, because debts are fixed. Leveraged banks that cannot raise equity must sell assets, and when they all sell at once prices fall again, creating new losses and new sales. Losses spread over unleveraged shareholders hurt but do not bankrupt anyone.",
    "options": [
     {
      "text": "Many banks selling the same assets at once can push the prices of those assets down."
@@ -1128,7 +1114,6 @@
    "type": "single",
    "concept": "The cost of a run (Key result: the cost of a run)",
    "stem": "Suppose a bank holds cash and reserves of 10. Depositors withdraw 130, and the fire sales needed to pay them cost the bank 80 of net worth. What fire-sale discount \\( \\delta \\) on its illiquid assets does equation (9) imply?",
-   "explanation": "Equation (9): loss \\( = \\delta(W-R)/(1-\\delta) \\). With \\( W - R = 120 \\) and a loss of 80, \\( 80(1-\\delta) = 120\\,\\delta \\), so \\( \\delta = 0.4 \\): the bank sold assets worth 200 to raise 120 in cash.",
    "options": [
     {
      "text": "0.4"
@@ -1149,7 +1134,6 @@
    "type": "single",
    "concept": "The run that bankrupts a bank (Bank runs and liquidity crises, Solving the model)",
    "stem": "Suppose a bank holds cash and reserves of 20 and has net worth of 50, and its illiquid assets would sell at a fire-sale discount of \\( \\delta = 0.25 \\). What is the largest run it can survive, that is, the withdrawals at which the run's cost just equals its net worth?",
-   "explanation": "Solve equation (9) with loss \\( = E \\) for \\( W \\): \\( W^* = R + E(1-\\delta)/\\delta = 20 + 50\\times0.75/0.25 = 170 \\).",
    "options": [
     {
      "text": "150"
@@ -1170,7 +1154,6 @@
    "type": "tf",
    "concept": "Liquidity and solvency (Bank runs and liquidity crises, What the model predicts)",
    "stem": "In the chapter's bank-run model, a bank that cannot pay all the depositors who ask for their money without selling loans at a fire-sale discount is, for that reason alone, insolvent.",
-   "explanation": "Illiquid is not the same as insolvent: a fire sale costs \\( \\delta(W-R)/(1-\\delta) \\), and the bank fails only when that loss exceeds its net worth.",
    "options": [
     {
      "text": "True"
@@ -1185,7 +1168,6 @@
    "type": "multi",
    "concept": "Comparative statics of the bank-run model (Bank runs and liquidity crises, What the model predicts)",
    "stem": "In the chapter's bank-run model, which of these changes make a run harder to trigger, that is, raise the size of run \\( W^* \\) that the bank can survive? (Select all that apply.)",
-   "explanation": "\\( W^* = R + E(1-\\delta)/\\delta \\) rises with cash \\( R \\) and equity \\( E \\) and falls with the discount \\( \\delta \\). Reserve requirements raise \\( R \\), capital requirements raise \\( E \\), and a lender of last resort removes the fire sale.",
    "options": [
     {
      "text": "The bank's illiquid assets would sell at a larger fire-sale discount."
@@ -1206,7 +1188,6 @@
    "type": "single",
    "concept": "Interest rate spreads (Key result: the spread measures the fear of default)",
    "stem": "Suppose the safe rate is 4 percent, and lenders believe a bank will fail within the year with probability 0.04, in which case they get nothing back. What spread over the safe rate must the bank pay, exactly, by equation (10)?",
-   "explanation": "Equation (10): \\( i - i^f = (1+i^f)p/(1-p) = 4.33 \\) points, so the bank pays \\( i \\approx 8.33 \\) percent. The shortcut \\( p \\) understates the exact spread a little.",
    "options": [
     {
      "text": "4.00 points"
@@ -1227,7 +1208,6 @@
    "type": "multi",
    "concept": "What moves a spread (Interest rate spreads, What the model predicts)",
    "stem": "Which statements about interest rate spreads are consistent with the chapter? (Select all that apply.)",
-   "explanation": "Equation (10) assumes lenders who care only about the expected payoff and get nothing back. Recovery makes the spread smaller; dislike of risk makes it larger; hoarding of cash adds a liquidity premium. In the exact formula, \\( (1+i^f)p/(1-p) \\) rises slightly with \\( i^f \\).",
    "options": [
     {
      "text": "If lenders dislike risk, they accept less than equation (10) gives, so the spread understates the fear of default."
@@ -1248,7 +1228,6 @@
    "type": "single",
    "concept": "Short-run output (Key result: short-run output)",
    "stem": "Suppose potential output is 400 and actual GDP is 392. What is short-run output \\( \\tilde Y \\)?",
-   "explanation": "Equation (11): \\( \\tilde Y = (Y-\\bar Y)/\\bar Y = -8/400 = -2 \\) percent. The gap is measured relative to potential output and is negative when GDP is below it.",
    "options": [
     {
      "text": "+2 percent"
@@ -1269,7 +1248,6 @@
    "type": "single",
    "concept": "Growth and the output gap (Short-run output and the cost of a slump, Step 2)",
    "stem": "Suppose short-run output is −6 percent. Potential output grows by 2 percent a year, and GDP grows by 3.5 percent a year for two years. About what is short-run output after the two years?",
-   "explanation": "Step 2: \\( \\Delta\\tilde Y \\approx g_Y - \\bar g = 1.5 \\) points a year. Two years close 3 of the 6 points.",
    "options": [
     {
      "text": "About −3 percent"
@@ -1290,7 +1268,6 @@
    "type": "single",
    "concept": "The cumulative loss of output (Key result: the cumulative loss of output)",
    "stem": "Suppose real GDP, as an index with its pre-slump level equal to 100, is 90, 96, 103, and 97 in four quarters, and back above 100 after that. What is the cumulative GDP loss of equation (12), in percent of one year's GDP?",
-   "explanation": "Equation (12): GDP loss \\( = \\tfrac14\\sum_q \\max(0, 100 - I_q) = (10+4+0+3)/4 = 4.25 \\). A quarter above the old level counts as no loss, not as a gain.",
    "options": [
     {
      "text": "17"
@@ -1311,7 +1288,6 @@
    "type": "tf",
    "concept": "The cost of a slump (Short-run output and the cost of a slump, What it predicts)",
    "stem": "Suppose slump A cuts output by \\( d \\) percent at once, after which output climbs back in a straight line over \\( T \\) years. Slump B cuts output by only half as much but takes three times as long to climb back. By the triangle rule \\( \\tfrac12 dT \\), slump B costs less output in total than slump A.",
-   "explanation": "The cost of a slump is roughly depth times length: \\( \\tfrac12 dT \\) for a straight-line climb back. Length matters as much as depth.",
    "options": [
     {
      "text": "True"
@@ -1326,7 +1302,6 @@
    "type": "multi",
    "concept": "Measuring a slump in practice (Short-run output and the cost of a slump; Fig. 8)",
    "stem": "Two analysts measure how deep the same country's slump was and get different numbers. Which of these can explain the difference? (Select all that apply.)",
-   "explanation": "The size of a slump depends on the data vintage, on the estimate of potential output, on the benchmark (the pre-slump level or potential), and on how the series is defined. The scale of a chart changes how it looks, not the numbers.",
    "options": [
     {
      "text": "One uses GDP as first published, the other revised GDP."
@@ -1350,7 +1325,6 @@
    "type": "single",
    "concept": "Contributions to GDP growth (Key result: contributions to GDP growth)",
    "stem": "Suppose consumption is 70 percent of GDP and falls by 1 percent, investment is 20 percent of GDP and falls by 15 percent, and imports are 15 percent of GDP and fall by 10 percent. Nothing else changes. By about how much does GDP change?",
-   "explanation": "Equation (13): contributions are shares times percent changes, and imports enter with a minus sign. A fall in imports adds to GDP growth, because part of the spending that stopped had been on goods made abroad.",
    "options": [
     {
      "text": "About −5.2 percent"
@@ -1371,7 +1345,6 @@
    "type": "tf",
    "concept": "Consumption in recessions (The components of GDP in a recession, What it predicts)",
    "stem": "Households that base their consumption on their long-run income cut their consumption by much less than the fall in their income when they expect that fall to be temporary.",
-   "explanation": "Consumption smoothing: households base consumption on permanent income. Consumption falls a lot only when something cuts permanent income itself, for example a large fall in household wealth.",
    "options": [
     {
      "text": "True"
@@ -1386,7 +1359,6 @@
    "type": "single",
    "concept": "The value of a year of life (Key result: the value of a year of life)",
    "stem": "Suppose a pandemic kills 2,000 people per million, and each death costs 10 years of life. Value a statistical life at \\( V = 8 \\) million dollars spread evenly over \\( T = 40 \\) years, with no discounting. What is the value of the life-years lost per person in the population?",
-   "explanation": "The value of a year of life is \\( v = V/T = 200{,}000 \\) dollars. Deaths per million turn into a mortality rate of \\( 2{,}000/10^6 = 0.002 \\), so the life-years lost per person are 0.02, worth 4,000 dollars.",
    "options": [
     {
      "text": "4,000 dollars"
@@ -1407,7 +1379,6 @@
    "type": "tf",
    "concept": "Discounting and the value of a year of life (Lives lost and their value)",
    "stem": "For a given value of a statistical life \\( V \\) and a given number of years ahead \\( T \\), discounting the future at a positive rate raises the value of one year of life.",
-   "explanation": "\\( v = rV/(1-(1+r)^{-T}) \\) is above \\( V/T \\) for any \\( r > 0 \\): distant years are discounted, so each year must be worth more for the total to stay at \\( V \\).",
    "options": [
     {
      "text": "True"
@@ -1422,7 +1393,6 @@
    "type": "single",
    "concept": "Headline and core inflation (Macroeconomic outcomes since 2007, Fig. 11)",
    "stem": "Suppose that in some month headline inflation is 7 percent and core inflation is 4 percent. What does the gap between them show?",
-   "explanation": "Headline inflation covers all prices, core inflation all but food and energy. When headline is above core, food and energy prices rose faster than the others; the gap is their contribution, not their own inflation rate.",
    "options": [
     {
      "text": "Food and energy prices rose by 3 percent over the year."

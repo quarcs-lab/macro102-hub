@@ -555,7 +555,6 @@
    "type": "single",
    "concept": "The investment equation (Model overview, The IS curve: Assumptions)",
    "stem": "Suppose the normal investment share is \\( \\bar a_i = 18 \\) percent of potential output, \\( \\bar b = 1.5 \\), and the marginal product of capital is \\( \\bar r = 4 \\) percent. The real interest rate is 6 percent. What share of potential output is invested?",
-   "explanation": "Equation (2): \\( I_t/\\bar Y_t = \\bar a_i - \\bar b(R_t - \\bar r) \\), with a gap of 2 points between the interest rate and the marginal product of capital.",
    "options": [
     {
      "text": "21 percent"
@@ -576,7 +575,6 @@
    "type": "tf",
    "concept": "The interest rate and the return on capital (Model overview, The IS curve: Assumptions)",
    "stem": "Because the Bank of Islandia can change the real interest rate within a day, the marginal product of capital \\( \\bar r \\) also jumps whenever the Bank changes \\( R_t \\).",
-   "explanation": "In the long run firms add capital until \\( \\bar r \\) equals the interest rate; in the short run the Bank moves \\( R_t \\) while \\( \\bar r \\) stays put, and the gap moves investment.",
    "options": [
     {
      "text": "True"
@@ -591,7 +589,6 @@
    "type": "single",
    "concept": "Solving for short-run output (Key result: the IS curve)",
    "stem": "Suppose \\( \\bar a = -1 \\), \\( \\bar b = 2.5 \\), and \\( \\bar r = 4 \\) percent, and the real interest rate is 3.2 percent. What is short-run output?",
-   "explanation": "Equation (3): \\( \\tilde Y_t = \\bar a - \\bar b(R_t - \\bar r) \\). A rate below the marginal product of capital adds \\( \\bar b \\) points of output for each point of gap, on top of the demand shock.",
    "options": [
     {
      "text": "−3.0 percent"
@@ -612,7 +609,6 @@
    "type": "single",
    "concept": "The aggregate demand shock (Key result: the IS curve; What the model predicts)",
    "stem": "Start from Islandia's baseline shares (consumption 65, investment 17, government purchases 20, exports 12, and imports 14 percent of potential output). Suppose the import share falls to 11 percent and the government purchases share rises to 21 percent. What is the new aggregate demand shock \\( \\bar a \\)?",
-   "explanation": "Equation (3): imports enter \\( \\bar a \\) with a minus sign, so a fall in imports raises \\( \\bar a \\), as does a rise in government purchases.",
    "options": [
     {
      "text": "−2"
@@ -633,7 +629,6 @@
    "type": "single",
    "concept": "The IS curve on a graph (Model overview, Solving the model, Step 6; Fig. 2)",
    "stem": "With output on the horizontal axis and the real interest rate on the vertical axis, which change makes the IS curve <b>flatter</b>?",
-   "explanation": "The slope of the curve is \\( -1/\\bar b \\). Changes in \\( \\bar r \\) and \\( \\bar a \\) shift the curve without changing its slope, and potential output does not enter it.",
    "options": [
     {
      "text": "Investment becomes more sensitive to the real interest rate."
@@ -654,7 +649,6 @@
    "type": "single",
    "concept": "Kinds of saving (Model overview, Solving the model, Step 7)",
    "stem": "Suppose an economy is at potential, and in percent of potential output its consumption is 60, government purchases 22, taxes 21, exports 10, and imports 13. What is private saving?",
-   "explanation": "Equation (4): private saving \\( Y - T - C = 19 \\), government saving \\( T - G = -1 \\), and foreign saving \\( IM - EX = 3 \\) add up to investment, 21.",
    "options": [
     {
      "text": "40"
@@ -675,7 +669,6 @@
    "type": "multi",
    "concept": "Equation (4) and the kinds of saving (Model overview, Solving the model, Step 7)",
    "stem": "Which statements about equation (4), the national income identity rearranged into kinds of saving, are correct? (Select all that apply.)",
-   "explanation": "Equation (4): private saving, government saving (the budget surplus), and foreign saving (imports minus exports) together pay for investment, in every period.",
    "options": [
     {
      "text": "Investment can be financed only by private saving."
@@ -699,7 +692,6 @@
    "type": "single",
    "concept": "Moving along or shifting the IS curve (What the model predicts; Figs. 3 and 4)",
    "stem": "Suppose consumers become pessimistic and the consumption share falls by 3 points of potential output, while the real interest rate stays at \\( \\bar r \\) and \\( \\bar b = 2 \\). What happens?",
-   "explanation": "A demand shock changes \\( \\bar a \\) and shifts the whole curve. At \\( R = \\bar r \\) the interest-rate term is zero, so output moves one for one with \\( \\bar a \\), whatever \\( \\bar b \\).",
    "options": [
     {
      "text": "The economy moves along the IS curve, and output falls 3 percent below potential."
@@ -720,7 +712,6 @@
    "type": "single",
    "concept": "A change in the marginal product of capital (What the model predicts; Fig. 9)",
    "stem": "Suppose \\( \\bar a = 0 \\) and \\( \\bar b = 3 \\). New technology raises the marginal product of capital from 4 to 4.6 percent, and at the same time the central bank raises the real interest rate from 4 to 5 percent. What is short-run output?",
-   "explanation": "Equation (3): only the gap \\( R_t - \\bar r \\) matters. The higher \\( \\bar r \\) offsets part of the rise in \\( R_t \\).",
    "options": [
     {
      "text": "−1.2 percent"
@@ -741,7 +732,6 @@
    "type": "tf",
    "concept": "What shifts the IS curve (What the model predicts; Fig. 9)",
    "stem": "According to the chapter, an earthquake that destroys part of the capital stock can push output above potential in the short run, if the capital that is left earns more.",
-   "explanation": "The earthquake lowers actual and potential output alike (no change in \\( \\tilde Y \\) from that), but it raises \\( \\bar r \\); with \\( R_t \\) unchanged, investment rebuilds and output rises above potential.",
    "options": [
     {
      "text": "True"
@@ -756,7 +746,6 @@
    "type": "single",
    "concept": "The IS curve with a multiplier (Key result: the IS curve with a multiplier)",
    "stem": "Suppose \\( \\bar x = 0.4 \\) and \\( \\bar b = 2 \\). The real interest rate rises by 1.5 points, and nothing else changes. By how much does short-run output change?",
-   "explanation": "Equation (5): every effect of equation (3) is divided by \\( 1 - \\bar x \\), here 0.6.",
    "options": [
     {
      "text": "−5 percent"
@@ -777,7 +766,6 @@
    "type": "single",
    "concept": "The multiplier, round by round (The multiplier: Solving the model, Step 3)",
    "stem": "Suppose consumption responds with \\( \\bar x = 0.25 \\), and a demand shock raises spending by 3 points of potential output in the first round. How large is the <b>second</b> round of the rise in output?",
-   "explanation": "Step 3: the rounds are 3, 0.75, 0.1875, and so on, adding up to \\( 3/(1 - 0.25) = 4 \\) points.",
    "options": [
     {
      "text": "2.25 points"
@@ -798,7 +786,6 @@
    "type": "tf",
    "concept": "What the multiplier changes (The multiplier: What the model predicts)",
    "stem": "With output on the horizontal axis and the real interest rate on the vertical axis, adding the multiplier makes the IS curve steeper.",
-   "explanation": "The multiplier scales up the response of output to the interest rate, so the line in the diagram gets flatter, from \\( -1/\\bar b \\) to \\( -(1-\\bar x)/\\bar b \\).",
    "options": [
     {
      "text": "True"
@@ -813,7 +800,6 @@
    "type": "multi",
    "concept": "The multiplier at work (Key result: the IS curve with a multiplier)",
    "stem": "Suppose \\( \\bar x = 0.5 \\), \\( \\bar b = 1.5 \\), and \\( \\bar r = 4 \\) percent, and a demand shock of \\( \\bar a = -3 \\) hits while the real interest rate is at \\( \\bar r \\). Which statements are correct? (Select all that apply.)",
-   "explanation": "Equation (5): the multiplier doubles the shock, but it also doubles the effect of a rate cut, so the cut that restores potential, \\( R = \\bar r + \\bar a/\\bar b \\), does not depend on \\( \\bar x \\).",
    "options": [
     {
      "text": "Output falls 6 percent below potential."
@@ -837,7 +823,6 @@
    "type": "single",
    "concept": "Permanent income (Key result: permanent income)",
    "stem": "Suppose a household lives two periods, earns nothing in period 0 and 22 in period 1, and can borrow and lend at \\( R = 10 \\) percent. What is its permanent income?",
-   "explanation": "Equation (6): \\( y^p \\) is the constant amount whose two-period stream has the same present value as income, \\( y^p(1 + 1/1.1) = 22/1.1 \\).",
    "options": [
     {
      "text": "11.00"
@@ -858,7 +843,6 @@
    "type": "single",
    "concept": "A windfall (Permanent income: Solving the model, Step 4)",
    "stem": "Suppose the real interest rate is 2.5 percent, and a household that plans to live forever wants to consume 1,500 more every year from next year on, for good. By the permanent-income reasoning of the chapter, how large a windfall would it need today?",
-   "explanation": "Step 4: a windfall \\( W \\) supports \\( \\Delta c = R\\,W \\) in every future period, so \\( W = \\Delta c/R \\).",
    "options": [
     {
      "text": "1,500"
@@ -879,7 +863,6 @@
    "type": "tf",
    "concept": "Taxes and permanent income (Key result: permanent income; Permanent income: Solving the model, Step 5)",
    "stem": "Suppose the Treasury cuts a household's tax by 5,000 today and raises it by 5,000 ten years from now, with no interest added, while the household can save and borrow at \\( R = 3 \\) percent. By the permanent-income logic, the household's consumption rises.",
-   "explanation": "Only the present value of taxes matters. A later tax of the same face value is worth less today, so this package lowers the present value of taxes and raises permanent income.",
    "options": [
     {
      "text": "True"
@@ -894,7 +877,6 @@
    "type": "multi",
    "concept": "Predictions of the permanent-income theory (Permanent income: What the model predicts; Fig. 5)",
    "stem": "Which predictions of the permanent-income theory does the chapter state? (Select all that apply.)",
-   "explanation": "People smooth consumption over their lives: it follows permanent income, which rises with lifetime earnings and falls when the present value of taxes rises.",
    "options": [
     {
      "text": "A temporary fall in income lowers consumption by the same amount."
@@ -918,7 +900,6 @@
    "type": "single",
    "concept": "Judging a fiscal stimulus (Fig. 6: Unemployment forecasts from the Congressional Budget Office)",
    "stem": "Suppose a forecast without a stimulus turns out too optimistic because households and firms spend less than the forecaster assumed, at every interest rate. In the IS curve, what did the forecaster misjudge?",
-   "explanation": "Spending that is weaker at every interest rate lowers the demand shares, so \\( \\bar a \\) falls and the IS curve shifts in. The chapter's reading of 2009: private demand may have been much weaker than anyone knew.",
    "options": [
     {
      "text": "The slope \\( \\bar b \\): investment reacted more strongly to the interest rate than assumed."
@@ -939,7 +920,6 @@
    "type": "single",
    "concept": "How government spending is paid for (Permanent income: What the model predicts)",
    "stem": "Suppose the Treasury moves purchases planned for next year to this year, with no change in total taxes or total purchases over time. By the chapter's reasoning, what happens to the IS curve this year?",
-   "explanation": "Ricardian equivalence is about how purchases are financed: taxes now or later. Spending moved forward with no extra tax burden leaves permanent income unchanged, so the curve shifts by the whole rise in \\( \\bar a_g \\).",
    "options": [
     {
      "text": "It shifts out by less than the rise in purchases, because consumption falls to offset part of it."

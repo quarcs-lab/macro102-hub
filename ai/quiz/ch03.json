@@ -700,7 +700,6 @@
    "type": "single",
    "concept": "What a growth rate is (Model overview, Growth rates and the constant growth rule: Definitions)",
    "stem": "Two countries each add 400 dollars to their income per person in a year. One starts at 1,600 dollars, the other at 32,000 dollars. Which is correct?",
-   "explanation": "A growth rate measures change relative to the starting level: the same 400 dollars is a quarter of a small income and a hundredth of a large one.",
    "options": [
     {
      "text": "Both grow at the same rate, because they add the same amount."
@@ -721,7 +720,6 @@
    "type": "single",
    "concept": "The constant growth rule (Model overview, Key result: equation 2)",
    "stem": "Suppose a variable starts at 5 and grows 4 percent a year for 35 years. What is its value at the end?",
-   "explanation": "Equation (2): \\( y_t = y_0(1+\\bar g)^t = 5 \\times 1.04^{35} \\approx 19.7 \\). Simple growth, \\( 5(1 + 35 \\times 0.04) = 12 \\), leaves out compounding.",
    "options": [
     {
      "text": "About 19.7"
@@ -742,7 +740,6 @@
    "type": "tf",
    "concept": "Compound and simple growth (Model overview, Step 3: why the yearly increase keeps getting bigger)",
    "stem": "A variable that grows at 6 percent a year for two years rises by exactly 12 percent in total.",
-   "explanation": "\\( (1+\\bar g)^2 = 1 + 2\\bar g + \\bar g^2 \\). The term \\( \\bar g^2 \\) is compounding, so two years at 6 percent give 12.36 percent, not 12.",
    "options": [
     {
      "text": "True"
@@ -757,7 +754,6 @@
    "type": "single",
    "concept": "A change in the level or in the growth rate (Model overview, What the results predict: comparative statics)",
    "stem": "Policy A raises income per person once, by 20 percent. Policy B raises its growth rate permanently, from 2.0 to 2.2 percent a year. Which policy leaves income higher after 50 years?",
-   "explanation": "A level effect is the same in every year; a growth effect builds up with the horizon: \\( (1.022/1.02)^{50} \\approx 1.10 \\) after 50 years, about 1.22 after 100.",
    "options": [
     {
      "text": "Policy A: 20 percent higher, against about 10 percent for B."
@@ -778,7 +774,6 @@
    "type": "single",
    "concept": "Relative income under different growth rates (Model overview, What the results predict)",
    "stem": "Suppose two countries start out equally rich. One grows 2.5 percent a year and the other 1.5 percent, for 60 years. About how many times richer is the first at the end?",
-   "explanation": "Relative income changes by \\( (1.025/1.015)^{60} \\approx 1.8 \\). In logs, the gap grows by about 0.01 a year, 0.6 in all, and \\( e^{0.6} \\approx 1.8 \\).",
    "options": [
     {
      "text": "About 1.7 times"
@@ -799,7 +794,6 @@
    "type": "multi",
    "concept": "Comparative statics of the constant growth rule (Model overview, What the results predict)",
    "stem": "Suppose a country's growth rate rises from 1 to 1.6 percent a year for 70 years, with the same starting value. Which statements are correct? (Select all that apply.)",
-   "explanation": "\\( \\ln y_t \\) rises by about \\( t\\,\\Delta\\bar g/(1+\\bar g) \\approx 0.41 \\), so income ends about \\( (1.016/1.01)^{70} - 1 \\approx 51 \\) percent above the old path; a 30 percent level shift stays at 30 percent.",
    "options": [
     {
      "text": "The log of income in year 70 is about 0.4 higher than on the old path."
@@ -820,7 +814,6 @@
    "type": "single",
    "concept": "Reading a ratio scale (Model overview, Logarithms, the ratio scale and the Rule of 70)",
    "stem": "On a ratio scale, a country's income per person is a straight line up to some year, and after it the line keeps rising but gets flatter. What does this tell you?",
-   "explanation": "On a ratio scale, the slope of the line is close to the growth rate. A line that flattens shows growth that slows down; it falls only if the line turns down.",
    "options": [
     {
      "text": "Its income dropped to a lower path, with the same growth rate as before."
@@ -841,7 +834,6 @@
    "type": "single",
    "concept": "The time to double or to grow by a factor (Model overview, Key result: equations 4 and 5)",
    "stem": "Suppose a variable grows 4 percent a year. About how many years does it take to triple?",
-   "explanation": "Put \\( y_t = 3y_0 \\) in equation (2) and take logs: \\( t = \\ln 3/\\ln 1.04 \\approx 28 \\) years, about 1.6 doubling times.",
    "options": [
     {
      "text": "About 17.7 years"
@@ -862,7 +854,6 @@
    "type": "single",
    "concept": "How the doubling time responds to the growth rate (Model overview, Logarithms: What the results predict)",
    "stem": "A country's growth rate rises from 3 to 3.6 percent a year. Compute its doubling time before and after with the Rule of 70. By about what percentage does it fall?",
-   "explanation": "The doubling time is \\( 70/g \\): it falls from about 23.3 to about 19.4 years, by \\( 1 - 3/3.6 \\approx 17 \\) percent.",
    "options": [
     {
      "text": "About 20 percent"
@@ -883,7 +874,6 @@
    "type": "tf",
    "concept": "Logs and the ratio scale (Model overview, Logarithms, Step 1)",
    "stem": "If a variable grows at a constant 2 percent a year, the yearly rise in its natural log, \\( \\ln y_{t+1} - \\ln y_t \\), is slightly smaller than the growth rate.",
-   "explanation": "Equation (3) has slope \\( \\ln(1+\\bar g) \\), and \\( \\ln(1+\\bar g) \\approx \\bar g - \\bar g^2/2 \\) is a little below \\( \\bar g \\): at 2 percent, \\( \\ln 1.02 \\approx 0.0198 \\). This is also why \\( 69.3/g \\) makes the doubling time slightly too short.",
    "options": [
     {
      "text": "True"
@@ -898,7 +888,6 @@
    "type": "single",
    "concept": "Doubling times (Model overview, Logarithms, the ratio scale and the Rule of 70)",
    "stem": "Suppose income per person grows 5 percent a year. By the Rule of 70, about how many times its starting value is it after 42 years?",
-   "explanation": "\\( 70/5 = 14 \\) years per doubling, so 42 years are three doublings and the factor is \\( 2^3 = 8 \\) (exactly 7.8).",
    "options": [
     {
      "text": "About 3.1 times"
@@ -919,7 +908,6 @@
    "type": "multi",
    "concept": "Reading a ratio scale (Model overview, Logarithms, the ratio scale and the Rule of 70)",
    "stem": "Suppose a variable grows at a constant 3 percent a year. Which statements about its charts are correct? (Select all that apply.)",
-   "explanation": "On an ordinary scale constant growth bends upward; on a ratio scale, whose height is proportional to the log, it is a straight line.",
    "options": [
     {
      "text": "On an ordinary scale, it curves upward."
@@ -940,7 +928,6 @@
    "type": "single",
    "concept": "Computing an average growth rate (Model overview, Key result: equation 6)",
    "stem": "Suppose a variable rises from 20 to 45 over 30 years. What is its average annual growth rate, by equation (6)?",
-   "explanation": "Equation (6): \\( (45/20)^{1/30} - 1 \\approx 2.7 \\) percent a year.",
    "options": [
     {
      "text": "About 2.7 percent"
@@ -961,7 +948,6 @@
    "type": "single",
    "concept": "The average annual growth rate (Model overview, The average annual growth rate, Step 5)",
    "stem": "Suppose a variable rises 50 percent in one year and falls 40 percent the next. What is its average annual growth rate over the two years, by equation (6)?",
-   "explanation": "The plain average of \\( +50 \\) and \\( -40 \\) is \\( +5 \\), but the variable ends 10 percent lower: \\( 1.5 \\times 0.6 = 0.9 \\), so \\( \\bar g = 0.9^{1/2} - 1 \\approx -5.1 \\) percent.",
    "options": [
     {
      "text": "About \\( +5.0 \\) percent"
@@ -982,7 +968,6 @@
    "type": "tf",
    "concept": "What the average growth rate depends on (Model overview, The average annual growth rate: What the results predict)",
    "stem": "A deep recession in the middle of a period lowers the average annual growth rate over the period, even if the first and last values are the same as without it.",
-   "explanation": "Equation (6) uses only \\( y_0 \\), \\( y_t \\), and \\( t \\); a slump that the economy fully makes up by the end does not change the average.",
    "options": [
     {
      "text": "True"
@@ -997,7 +982,6 @@
    "type": "single",
    "concept": "Comparative statics of the average growth rate (Model overview, The average annual growth rate)",
    "stem": "Suppose a statistical office revises a country's income per person in the final year up by 1 percent. By about how much does this change the average annual growth rate, over a 50-year period and over a one-year period?",
-   "explanation": "From \\( \\ln(1+\\bar g) = (\\ln y_t - \\ln y_0)/t \\), a 1 percent error in \\( y_t \\) moves the average by about \\( 1/t \\) percentage points: long-run growth rates are robust.",
    "options": [
     {
      "text": "About 1 percentage point over 50 years, and about 1 percentage point over one year"
@@ -1018,7 +1002,6 @@
    "type": "single",
    "concept": "The product rule (Model overview, Key result: equation 7)",
    "stem": "Spending on a good is its price times its quantity. Suppose the price rises 4 percent and the quantity 5 percent in a year. About how fast does spending grow?",
-   "explanation": "Equation (7): the growth rate of a product is about the sum of the growth rates, 4 + 5 = 9 percent.",
    "options": [
     {
      "text": "About 1 percent"
@@ -1039,7 +1022,6 @@
    "type": "single",
    "concept": "The ratio rule (Model overview, Key result: equation 8)",
    "stem": "Suppose a country's total GDP grows 2.5 percent a year and its population 3 percent. About how fast does GDP per person grow?",
-   "explanation": "GDP per person is total GDP divided by the population, so \\( g_y \\approx 2.5 - 3 = -0.5 \\) percent: fast GDP growth can hide falling living standards.",
    "options": [
     {
      "text": "About \\( +5.5 \\) percent"
@@ -1060,7 +1042,6 @@
    "type": "single",
    "concept": "The power rule (Model overview, Key result: equation 9)",
    "stem": "Suppose \\( z = x^{-3} \\) and \\( x \\) grows 1.5 percent a year. About how fast does \\( z \\) grow?",
-   "explanation": "Equation (9) holds for negative exponents too: \\( g_z = -3 \\times 1.5 = -4.5 \\) percent.",
    "options": [
     {
      "text": "About \\( +4.5 \\) percent"
@@ -1081,7 +1062,6 @@
    "type": "tf",
    "concept": "How exact the growth rules are (Model overview, Growth rates of products, ratios and powers)",
    "stem": "The growth rules for products, ratios, and powers hold exactly when growth rates are measured as changes in natural logarithms.",
-   "explanation": "Each rule is exact for changes in logs (or in continuous time); with yearly growth rates it is a close approximation.",
    "options": [
     {
      "text": "True"
@@ -1096,7 +1076,6 @@
    "type": "single",
    "concept": "Growth accounting for the production function (Model overview, Key result: equation 10)",
    "stem": "With \\( Y = A K^{1/3} L^{2/3} \\), suppose \\( A \\) grows 1.1 percent a year, \\( K \\) 6 percent, and \\( L \\) 1.5 percent. About how fast does \\( Y \\) grow?",
-   "explanation": "Equation (10): \\( 1.1 + \\tfrac{1}{3} \\times 6 + \\tfrac{2}{3} \\times 1.5 = 4.1 \\) percent.",
    "options": [
     {
      "text": "About 4.1 percent"
@@ -1117,7 +1096,6 @@
    "type": "multi",
    "concept": "Comparative statics of growth accounting (Model overview, Growth rates of products, ratios and powers: What the results predict)",
    "stem": "With \\( Y = A K^{1/3} L^{2/3} \\), consider raising one growth rate by one percentage point while the others stay the same. Which statements are correct? (Select all that apply.)",
-   "explanation": "From equation (10), one point of labor growth adds 2/3 point to \\( g_Y \\) and subtracts 1/3 point from \\( g_y \\); capital and labor together add 1 point to \\( g_Y \\) and nothing to \\( g_y \\).",
    "options": [
     {
      "text": "One point faster capital growth raises the growth of total output by 2/3 point."
@@ -1141,7 +1119,6 @@
    "type": "single",
    "concept": "Growth of output per person (Model overview, Key result: equation 10, per person)",
    "stem": "Suppose productivity grows 1.4 percent a year and capital per person 6.3 percent. About how fast does output per person grow?",
-   "explanation": "Per person, \\( g_y = g_A + \\tfrac{1}{3}g_k = 1.4 + \\tfrac{1}{3} \\times 6.3 = 3.5 \\) percent.",
    "options": [
     {
      "text": "About 7.7 percent"
@@ -1162,7 +1139,6 @@
    "type": "tf",
    "concept": "Growth over the very long run (Growth over the very long run, Fig. 1)",
    "stem": "For most of human history, income per person grew steadily, only more slowly than in the last two centuries.",
-   "explanation": "Before about 1800, income per person hardly changed anywhere. Sustained growth is recent, which is why the long-run chart looks like a hockey stick.",
    "options": [
     {
      "text": "True"
@@ -1177,7 +1153,6 @@
    "type": "multi",
    "concept": "Comparing data across sources and countries (Growth over the very long run, Figs. 1 and 2; Growth across countries, Fig. 7)",
    "stem": "Which practices for comparing long-run income data are sound? (Select all that apply.)",
-   "explanation": "Compare growth within a source and levels within one source; a line that starts late means no data, not no income; look at the data before you use them.",
    "options": [
     {
      "text": "Combine the 1870 level from one source with the 2022 level from another to compute a growth rate."

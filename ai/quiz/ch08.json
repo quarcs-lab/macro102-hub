@@ -705,7 +705,6 @@
    "type": "single",
    "concept": "The inflation rate (Key result: the inflation rate)",
    "stem": "Suppose a price index rises from 125 one year to 130 the next. What is the inflation rate?",
-   "explanation": "Equation (1): the change in the index, 5 points, divided by the old level, 125, is 4 percent.",
    "options": [
     {
      "text": "5.0 percent"
@@ -726,7 +725,6 @@
    "type": "single",
    "concept": "Average inflation over many years (Model overview, Measuring inflation: Working with the definitions)",
    "stem": "Suppose a price index rises from 100 to 150 over 10 years. What constant yearly inflation rate, exactly, connects the two levels?",
-   "explanation": "\\( \\bar\\pi = (P_T/P_0)^{1/T} - 1 = 1.5^{0.1} - 1 \\approx 4.14 \\) percent. The log shortcut, \\( \\ln 1.5/10 \\approx 4.05 \\), is close but not exact.",
    "options": [
     {
      "text": "4.14 percent"
@@ -747,7 +745,6 @@
    "type": "single",
    "concept": "Doubling times and the rule of 70 (Model overview, Measuring inflation: Working with the definitions)",
    "stem": "Suppose a country's price level doubles every 40 years. By the rule of 70, about what is its yearly inflation rate?",
-   "explanation": "The rule of 70 works both ways: a doubling time of \\( T \\) years means inflation of about \\( 70/T \\) percent, here \\( 70/40 = 1.75 \\); exactly, \\( 2^{1/40} - 1 \\approx 1.75 \\) percent.",
    "options": [
     {
      "text": "2.50 percent"
@@ -768,7 +765,6 @@
    "type": "single",
    "concept": "Converting dollars between years (Key result: converting dollars between years)",
    "stem": "Suppose a worker earned 18 dollars an hour when the price index was 60. The index is now 140. What was that wage in today's dollars?",
-   "explanation": "Equation (2): \\( X_b = X_a\\times P_b/P_a = 18\\times 140/60 = 42 \\) dollars an hour in today's dollars.",
    "options": [
     {
      "text": "7.71 dollars"
@@ -789,7 +785,6 @@
    "type": "tf",
    "concept": "From inflation back to the price level (Model overview, Measuring inflation: Working with the definitions)",
    "stem": "If a price index rises by 10 percent one year and falls by 10 percent the next, it ends where it started.",
-   "explanation": "Inflation rates chain by multiplication, \\( P_T = P_0(1+\\pi_0)(1+\\pi_1)\\cdots \\), not by addition: \\( 100\\times 1.1\\times 0.9 = 99 \\).",
    "options": [
     {
      "text": "True"
@@ -804,7 +799,6 @@
    "type": "single",
    "concept": "The quantity equation (Key result: the quantity equation)",
    "stem": "Suppose a country's money stock is 40 and its nominal GDP is 480 a year. What is the velocity of money?",
-   "explanation": "Equation (3): \\( V = PY/M = 480/40 = 12 \\): each unit of money pays for 12 units of spending a year.",
    "options": [
     {
      "text": "12"
@@ -825,7 +819,6 @@
    "type": "multi",
    "concept": "The quantity theory of money (Model overview, The quantity theory: Assumptions)",
    "stem": "Which of these are assumptions of the quantity theory of money? (Select all that apply.)",
-   "explanation": "Besides the quantity equation, the theory assumes the classical dichotomy (real GDP given), constant velocity, and a money supply chosen by the central bank. The price level is what the theory solves for.",
    "options": [
     {
      "text": "Nominal interest rates are set by the central bank."
@@ -849,7 +842,6 @@
    "type": "single",
    "concept": "The price level (Key result: the price level)",
    "stem": "Suppose \\( \\bar M = 150 \\), \\( \\bar V = 4 \\), and \\( \\bar Y = 100 \\). What is the price level \\( P^* \\)?",
-   "explanation": "Equation (4): \\( P^* = \\bar M\\bar V/\\bar Y = 600/100 = 6 \\).",
    "options": [
     {
      "text": "0.17"
@@ -870,7 +862,6 @@
    "type": "single",
    "concept": "The quantity theory of inflation (Key result: the quantity theory of inflation)",
    "stem": "Suppose money grows 9 percent a year, velocity grows 2 percent a year, and real GDP grows 4 percent a year. By equation (5), what is the inflation rate?",
-   "explanation": "Equation (5): \\( \\bar g_M + \\bar g_V = g_P + \\bar g_Y \\), so \\( g_P = 9 + 2 - 4 = 7 \\) percent. When velocity is not constant, its growth adds to inflation.",
    "options": [
     {
      "text": "5 percent"
@@ -891,7 +882,6 @@
    "type": "multi",
    "concept": "Comparative statics of the quantity theory (Model overview, The quantity theory: What the model predicts)",
    "stem": "Suppose real GDP growth rises by 1 point for good, while money growth and velocity stay the same. Which statements are correct in the long run? (Select all that apply.)",
-   "explanation": "Equation (6): one more point of real growth means one point less inflation for a given money growth. In Fig. 4 the line \\( \\pi = g_M - g_Y \\) shifts down.",
    "options": [
     {
      "text": "Inflation falls by 1 point."
@@ -912,7 +902,6 @@
    "type": "tf",
    "concept": "The long run and the short run (Model overview, The quantity theory: What the model predicts)",
    "stem": "The quantity theory describes the long run; in the short run, when many prices and wages are slow to adjust, more money can change real GDP for a while.",
-   "explanation": "The quantity theory and the neutrality of money are long-run results. Chapters 9 to 13 build the short-run model on slow-moving prices and wages.",
    "options": [
     {
      "text": "True"
@@ -927,7 +916,6 @@
    "type": "single",
    "concept": "The Fisher equation in the long run (Model overview, The Fisher equation: Step 4)",
    "stem": "Suppose the long-run real interest rate is 3 percent, money grows 10 percent a year, and real GDP grows 2 percent a year. What is the long-run nominal interest rate?",
-   "explanation": "Inflation is \\( 10 - 2 = 8 \\) percent, so \\( i^* = R + \\pi^* = 3 + 8 = 11 \\) percent.",
    "options": [
     {
      "text": "13 percent"
@@ -948,7 +936,6 @@
    "type": "single",
    "concept": "The Fisher equation at high inflation (Key result: the Fisher equation; What the model predicts)",
    "stem": "Suppose the nominal interest rate is 30 percent and inflation is 20 percent. What is the real interest rate, using the exact formula?",
-   "explanation": "Exactly, \\( 1 + R = (1+i)/(1+\\pi) = 1.30/1.20 \\), so \\( R \\approx 8.3 \\) percent. The shortcut \\( i - \\pi = 10 \\) percent is poor at rates this high.",
    "options": [
     {
      "text": "10.0 percent"
@@ -969,7 +956,6 @@
    "type": "multi",
    "concept": "Real interest rates (Model overview, The Fisher equation: What the model predicts)",
    "stem": "Which statements about real interest rates are correct? (Select all that apply.)",
-   "explanation": "Equation (8): \\( R = i - \\pi \\). It is negative when \\( i &lt; \\pi \\), above \\( i \\) when \\( \\pi &lt; 0 \\), and it has to be computed, since banks quote nominal rates.",
    "options": [
     {
      "text": "When the nominal rate is below inflation, the real rate is negative."
@@ -990,7 +976,6 @@
    "type": "single",
    "concept": "Surprise inflation (Key result: winners and losers)",
    "stem": "Suppose a loan's nominal rate was fixed when both sides expected 3 percent inflation and wanted a real rate of 2 percent. Inflation turns out to be 9 percent. What real rate does the lender earn, and who gains?",
-   "explanation": "\\( i = R^e + \\pi^e = 5 \\) percent. With 9 percent inflation, the real rate is 5 minus 9, or −4 percent: six points of real return move from the lender to the borrower.",
    "options": [
     {
      "text": "−4 percent; the borrower gains."
@@ -1011,7 +996,6 @@
    "type": "single",
    "concept": "Taxes on nominal interest (Key result: winners and losers)",
    "stem": "Suppose interest income is taxed at \\( \\tau = 40 \\) percent of its nominal amount, the real rate is \\( R = 3 \\) percent, and expected inflation is 3 percent. What is the effective tax rate on the saver's real return?",
-   "explanation": "The saver pays \\( \\tau(R + \\pi) = 0.4\\times 6 = 2.4 \\) points of tax on a real return of 3 points: an effective rate of \\( \\tau(1 + \\pi/R) = 80 \\) percent.",
    "options": [
     {
      "text": "40 percent"
@@ -1032,7 +1016,6 @@
    "type": "tf",
    "concept": "Expected inflation (Model overview, Who gains and who loses: What the model predicts)",
    "stem": "Fully expected inflation that is built into the nominal interest rate of a loan tends to move wealth from the lender to the borrower.",
-   "explanation": "\\( R = R^e - (\\pi - \\pi^e) \\): with no surprise, \\( \\pi = \\pi^e \\) and \\( R = R^e \\). Expected inflation built into contracts redistributes nothing between lender and borrower.",
    "options": [
     {
      "text": "True"
@@ -1047,7 +1030,6 @@
    "type": "single",
    "concept": "The government budget constraint (Key result: the budget constraint and seigniorage)",
    "stem": "Suppose a government spends 120, collects 100 in taxes, and borrows 12.5 in new loans. By equation (9), how much new money must be printed?",
-   "explanation": "Equation (9): uses of funds equal sources, \\( G = T + \\Delta B + \\Delta M \\), so \\( \\Delta M = 120 - 100 - 12.5 = 7.5 \\).",
    "options": [
     {
      "text": "32.5"
@@ -1068,7 +1050,6 @@
    "type": "single",
    "concept": "Seigniorage (Key result: the budget constraint and seigniorage)",
    "stem": "Suppose inflation is 9 percent, real GDP grows 3 percent, and currency velocity is \\( \\bar V = 8 \\). By the shortcut in equation (10), about how much of GDP does new money raise each year?",
-   "explanation": "Equation (10): money grows by about \\( \\pi + \\bar g_Y = 12 \\) percent, and money is \\( 1/\\bar V \\) of GDP, so new money is about \\( 12/8 = 1.5 \\) percent of GDP.",
    "options": [
     {
      "text": "1.13 percent"
@@ -1089,7 +1070,6 @@
    "type": "single",
    "concept": "How much inflation a deficit needs (Model overview, Seigniorage: Step 4)",
    "stem": "Suppose a government that cannot borrow must pay for a deficit of 2.5 percent of GDP with new money, and currency velocity is \\( \\bar V = 8 \\). With constant velocity, what money growth does this take?",
-   "explanation": "Set equation (10) equal to the deficit share: \\( \\bar g_M/[(1+\\bar g_M)\\bar V] = \\sigma \\), so \\( \\bar g_M = \\sigma\\bar V/(1 - \\sigma\\bar V) = 0.2/0.8 = 25 \\) percent.",
    "options": [
     {
      "text": "20 percent"
@@ -1110,7 +1090,6 @@
    "type": "tf",
    "concept": "The inflation tax (Model overview, Seigniorage: Step 3)",
    "stem": "The inflation tax is paid by the people who hold currency, while owners of houses or shares do not pay it.",
-   "explanation": "The tax base of the inflation tax is real money holdings, and its rate is about \\( \\pi \\). Assets whose prices rise with inflation are not taxed by it.",
    "options": [
     {
      "text": "True"
@@ -1125,7 +1104,6 @@
    "type": "multi",
    "concept": "Ending a high inflation (Model overview, Seigniorage: What the model predicts)",
    "stem": "Suppose a government spends 30 percent of GDP, collects 24 percent in taxes, cannot borrow, and prints money for the rest. Inflation is very high. By the budget constraint, equation (9), which of these would let money growth, and so inflation, come down? (Select all that apply.)",
-   "explanation": "Equation (9) gives \\( \\Delta M = G - T - \\Delta B \\): new money falls only if spending falls, taxes rise, or borrowing resumes. A new currency changes the units of money, not its growth rate, and a promise leaves the budget as it was.",
    "options": [
     {
      "text": "Introducing a new currency with three fewer zeros"
@@ -1149,7 +1127,6 @@
    "type": "single",
    "concept": "Testing the quantity theory (Testing the quantity theory, Fig. 3)",
    "stem": "A chart plots average inflation against average money growth for many periods, with the 45-degree line \\( \\pi = g_M \\). If velocity is constant and real GDP grows, where should the points lie?",
-   "explanation": "Equation (5) with \\( g_V = 0 \\): \\( \\pi = g_M - g_Y \\). The points should rise one for one with money growth, shifted down by real GDP growth.",
    "options": [
     {
      "text": "Above the line, by about the growth rate of real GDP."
@@ -1170,7 +1147,6 @@
    "type": "tf",
    "concept": "Changes in velocity (Testing the quantity theory, Key numbers: is velocity constant?)",
    "stem": "When velocity falls, money can grow faster than nominal GDP without causing extra inflation.",
-   "explanation": "Equation (5): \\( g_P + \\bar g_Y = \\bar g_M + \\bar g_V \\). Nominal GDP grows at \\( \\bar g_M + \\bar g_V \\), so falling velocity lets money outgrow nominal GDP.",
    "options": [
     {
      "text": "True"
@@ -1185,7 +1161,6 @@
    "type": "single",
    "concept": "Comparing averages in data (Testing the quantity theory, Fig. 4)",
    "stem": "Suppose that in a cross-country test of the quantity theory, a country's average inflation covers the last 30 years, but its money data cover only the last 22 years, which begin after a hyperinflation ended. Where is the country likely to appear relative to the quantity-theory line?",
-   "explanation": "Check what each average covers before you compare: the hyperinflation years raise average inflation, while the money average misses the fast money growth behind them, so the point sits far above the line.",
    "options": [
     {
      "text": "Above the line, because only its inflation average includes the crisis years."

@@ -565,7 +565,6 @@
    "type": "single",
    "concept": "The five rules of the model (Model overview, Assumptions)",
    "stem": "In the Solow model, which equation is the resource constraint?",
-   "explanation": "Rule 2, the resource constraint: with no government and no trade, every unit of output is either consumed or invested, \\( C_t + I_t = Y_t \\). Rearranged, it says that investment equals saving.",
    "options": [
     {
      "text": "\\( \\Delta K_{t+1} = I_t - \\bar d K_t \\)"
@@ -586,7 +585,6 @@
    "type": "tf",
    "concept": "Productivity and investment in the steady state (What the model predicts)",
    "stem": "In the steady state, a 1 percent rise in productivity \\( \\bar A \\) raises output per person by more than a 1 percent rise in the investment rate \\( \\bar s \\).",
-   "explanation": "Equation (4): \\( y^* = (\\bar s/\\bar d)^{1/2}\\bar A^{3/2} \\). Productivity raises output directly (exponent 1) and through the capital it pays for (another 1/2); the investment rate works only through capital.",
    "options": [
     {
      "text": "True"
@@ -601,7 +599,6 @@
    "type": "single",
    "concept": "Capital accumulation per person (Key result: the Solow model in two equations)",
    "stem": "Suppose \\( \\bar A = 1 \\), \\( \\bar s = 0.3 \\), \\( \\bar d = 0.05 \\), and capital per person this year is \\( k_t = 8 \\), so output per person is \\( y_t = 2 \\). What is capital per person next year, \\( k_{t+1} \\)?",
-   "explanation": "Equation (2): \\( \\Delta k_{t+1} = \\bar s y_t - \\bar d k_t = 0.6 - 0.4 = 0.2 \\). Capital per person rises from 8 to 8.2 because investment is larger than depreciation.",
    "options": [
     {
      "text": "8.6"
@@ -622,7 +619,6 @@
    "type": "single",
    "concept": "Notation (Model overview, The big idea)",
    "stem": "In the chapter's notation, what does the bar over a letter, as in \\( \\bar s \\) or \\( \\bar d \\), mark?",
-   "explanation": "A bar marks a parameter, a number we choose from outside the model (\\( \\bar A \\), \\( \\bar s \\), \\( \\bar d \\), \\( \\bar n \\)). Letters without a bar, such as \\( k_t \\) and \\( y_t \\), are endogenous; a star marks the steady state.",
    "options": [
     {
      "text": "A value of the economy in its steady state."
@@ -643,7 +639,6 @@
    "type": "single",
    "concept": "Solving for the steady state (Key result: the steady state)",
    "stem": "Suppose \\( \\bar A = 2 \\), \\( \\bar s = 0.2 \\), and \\( \\bar d = 0.05 \\). Which value is closest to steady-state output per person \\( y^* \\)?",
-   "explanation": "Equation (4): \\( y^* = (\\bar s/\\bar d)^{1/2}\\bar A^{3/2} \\). Here \\( \\bar s/\\bar d = 4 \\), so \\( y^* = 2 \\times 2^{3/2} \\approx 5.66 \\). Capital per person is \\( k^* = (\\bar s\\bar A/\\bar d)^{3/2} = 8^{3/2} \\approx 22.6 \\).",
    "options": [
     {
      "text": "5.66"
@@ -664,7 +659,6 @@
    "type": "single",
    "concept": "Consumption in the steady state (Key result: the steady state; Fig. 2)",
    "stem": "Suppose \\( \\bar A = 1 \\) and \\( \\bar d = 0.1 \\). Compare two steady states, one with \\( \\bar s = 0.3 \\) and one with \\( \\bar s = 0.5 \\). Which statement about steady-state consumption per person, \\( c^* = (1-\\bar s)y^* \\), is correct?",
-   "explanation": "A higher investment rate raises output per person but leaves a smaller share of it to consume. With an exponent of 1/3 on capital, steady-state consumption is highest at \\( \\bar s = 1/3 \\) (the golden rule of Problem 10), so 0.3 beats 0.5.",
    "options": [
     {
      "text": "\\( c^* \\) is higher with \\( \\bar s = 0.5 \\), because \\( y^* \\) is higher there."
@@ -685,7 +679,6 @@
    "type": "multi",
    "concept": "Dynamics in the Solow diagram (Fig. 1: The Solow diagram)",
    "stem": "Suppose an economy starts with capital per person below its steady state \\( k^* \\), and its parameters never change. Which statements describe its path? (Select all that apply.)",
-   "explanation": "In the Solow diagram, investment \\( \\bar s y \\) exceeds depreciation \\( \\bar d k \\) below \\( k^* \\), so capital, output, and consumption per person rise. Output grows about a third as fast as capital, \\( g_y \\approx g_k/3 \\) (Step 5).",
    "options": [
     {
      "text": "Output per person grows faster than capital per person."
@@ -706,7 +699,6 @@
    "type": "tf",
    "concept": "The real interest rate in the steady state (Model overview, Step 7)",
    "stem": "In the steady state, a country that invests a larger share of its output earns a higher real interest rate on capital, other things equal.",
-   "explanation": "Step 7: the real interest rate is the marginal product of capital, \\( \\frac{1}{3}y/k \\), and in the steady state \\( y^*/k^* = \\bar d/\\bar s \\). So \\( r^* = \\bar d/(3\\bar s) \\) falls when \\( \\bar s \\) rises.",
    "options": [
     {
      "text": "True"
@@ -721,7 +713,6 @@
    "type": "single",
    "concept": "The capital–output ratio (Model overview, Step 4; Fig. 3)",
    "stem": "Suppose a country is in its steady state with \\( \\bar s = 0.25 \\), \\( \\bar d = 0.1 \\), and \\( \\bar A = 1.5 \\). What is its capital–output ratio \\( K/Y \\)?",
-   "explanation": "Equation (5): \\( K^*/Y^* = \\bar s/\\bar d \\). The country holds capital worth 2.5 years of output, whatever its productivity.",
    "options": [
     {
      "text": "0.4"
@@ -742,7 +733,6 @@
    "type": "single",
    "concept": "Growth on the way to the steady state (Model overview, Step 5)",
    "stem": "The growth rate of capital per person is \\( g_{k,t} = \\bar d\\left[(k^*/k_t)^{2/3} - 1\\right] \\). Suppose \\( \\bar d = 0.06 \\) and an economy has one eighth of its steady-state capital per person, \\( k_t = k^*/8 \\). How fast does its capital per person grow this year?",
-   "explanation": "Equation (6), the principle of transition dynamics in numbers: the farther below its steady state, the faster an economy grows. At one eighth of \\( k^* \\), capital per person grows by 18 percent a year, and the rate falls as \\( k_t \\) approaches \\( k^* \\).",
    "options": [
     {
      "text": "42 percent"
@@ -763,7 +753,6 @@
    "type": "single",
    "concept": "Comparative statics (What the model predicts)",
    "stem": "Suppose the depreciation rate rises by 10 percent, from 0.05 to 0.055, while \\( \\bar s \\) and \\( \\bar A \\) stay the same. By about how much does steady-state output per person \\( y^* \\) change?",
-   "explanation": "In logs, \\( \\ln y^* = \\tfrac{1}{2}\\ln\\bar s + \\tfrac{3}{2}\\ln\\bar A - \\tfrac{1}{2}\\ln\\bar d \\). A 1 percent rise in \\( \\bar d \\) lowers \\( y^* \\) by 0.5 percent, and \\( k^* \\) by 1.5 percent.",
    "options": [
     {
      "text": "It falls by about 5 percent."
@@ -784,7 +773,6 @@
    "type": "single",
    "concept": "Income gaps across countries (Model overview, Step 6)",
    "stem": "Suppose two countries have the same productivity and the same depreciation rate, but the first invests nine times as large a share of its output as the second. In the steady state, how many times higher is the first country's output per person?",
-   "explanation": "Equation (7): the investment ratio enters with the exponent 1/2. Even a ninefold gap in investment rates explains only a threefold gap in income, which is why productivity explains most income differences.",
    "options": [
     {
      "text": "9 times"
@@ -805,7 +793,6 @@
    "type": "tf",
    "concept": "Long-run effects of the investment rate (What the model predicts; Fig. 5)",
    "stem": "In the Solow model, a permanent rise in the investment rate permanently raises the growth rate of output per person.",
-   "explanation": "Diminishing returns stop capital accumulation at a steady state. A higher \\( \\bar s \\) moves the economy to a higher \\( y^* \\), with growth only during the transition (Fig. 5).",
    "options": [
     {
      "text": "True"
@@ -820,7 +807,6 @@
    "type": "multi",
    "concept": "An experiment with the investment rate (Experiments: more investment, faster depreciation)",
    "stem": "Suppose an economy is in its steady state when its investment rate falls permanently, for example because of a policy that discourages investment. Which statements are correct? (Select all that apply.)",
-   "explanation": "In the year of the change, capital is a stock, so capital and output are unchanged: investment \\( \\bar s y \\) falls and consumption \\( (1-\\bar s)y \\) rises. Then capital and output decline toward the lower steady state (Figs. 4–5 run in reverse).",
    "options": [
     {
      "text": "Investment per person falls at once, in the year the rate falls."
@@ -844,7 +830,6 @@
    "type": "single",
    "concept": "Reading the Solow diagram (Fig. 6: A rise in the depreciation rate)",
    "stem": "Suppose the depreciation rate rises permanently. In the Solow diagram, what happens?",
-   "explanation": "Only the curve that contains the changed parameter moves: the depreciation line \\( \\bar d k \\) rotates up, and the steady state moves to a lower \\( k^* \\), by equation (3).",
    "options": [
     {
      "text": "The depreciation line rotates up, and \\( k^* \\) moves to the left."
@@ -865,7 +850,6 @@
    "type": "single",
    "concept": "Reading a ratio scale (Fig. 5)",
    "stem": "On a chart with a ratio (logarithmic) vertical scale, output per person follows a straight line that slopes upward. What does this mean?",
-   "explanation": "On a ratio scale, the slope of the line is the growth rate. A straight line is constant growth; a line that bends and flattens, as after the rise in \\( \\bar s \\) in Fig. 5, is growth that slows down.",
    "options": [
     {
      "text": "Output per person rises by the same amount every year."
@@ -886,7 +870,6 @@
    "type": "single",
    "concept": "Transition dynamics across countries (Transition dynamics in the data)",
    "stem": "Suppose that across a large group of countries, the ones that were poorer at the start did not grow faster than the richer ones. Which explanation fits the Solow model best?",
-   "explanation": "The principle of transition dynamics predicts catch-up only among countries with similar steady states, as in the OECD (Fig. 8). Across the world, many poor countries have low steady states, so being poor does not mean growing fast (Fig. 9).",
    "options": [
     {
      "text": "The poorer countries are far below the same steady state as the richer ones."
@@ -907,7 +890,6 @@
    "type": "single",
    "concept": "The steady state with population growth (Key result: the Solow model with population growth)",
    "stem": "Suppose \\( \\bar A = 1 \\), \\( \\bar s = 0.42 \\), \\( \\bar d = 0.05 \\), and the population grows at \\( \\bar n = 0.02 \\). Which value is closest to steady-state output per person \\( y^* \\)?",
-   "explanation": "Equation (9): population growth works like extra depreciation, so \\( \\bar d \\) is replaced by \\( \\bar n + \\bar d \\). Without population growth, \\( y^* \\) would be \\( 8.4^{1/2} \\approx 2.90 \\).",
    "options": [
     {
      "text": "2.90"
@@ -928,7 +910,6 @@
    "type": "tf",
    "concept": "Population growth across countries (Population growth, Fig. 11)",
    "stem": "Suppose two economies have the same \\( \\bar A \\) and \\( \\bar s \\). The first has \\( \\bar n = 0.03 \\) and \\( \\bar d = 0.05 \\); the second has \\( \\bar n = 0 \\) and \\( \\bar d = 0.08 \\). In their steady states, the two have the same output per person, but total GDP grows faster in the first.",
-   "explanation": "Equation (9): \\( y^* \\) depends on \\( \\bar n \\) and \\( \\bar d \\) only through \\( \\bar n + \\bar d \\). Total GDP grows at \\( g_Y = g_y + g_L = \\bar n \\) in the steady state.",
    "options": [
     {
      "text": "True"
@@ -943,7 +924,6 @@
    "type": "multi",
    "concept": "A one-time loss of capital (A disaster: the earthquake)",
    "stem": "Suppose an earthquake destroys 19/27 of the capital stock of an economy in its steady state (about 70 percent), while \\( \\bar A \\), \\( \\bar s \\), \\( \\bar d \\), and the population do not change. Which statements are correct? (Select all that apply.)",
-   "explanation": "Diminishing returns work in reverse: the capital that was lost was the least productive. Investment \\( \\bar s y \\) falls with output, but it still exceeds depreciation, so the economy grows back to the same steady state, fastest at first (Figs. 12–13).",
    "options": [
     {
      "text": "Output per person drops at once to about two thirds of its old level."

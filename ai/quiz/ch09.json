@@ -695,7 +695,6 @@
    "type": "single",
    "concept": "Notation of the short-run model (Model overview, The big idea)",
    "stem": "In the chapter's notation, what does the tilde in \\( \\tilde Y_t \\) mark?",
-   "explanation": "A tilde marks a short-run deviation from the long run. Short-run output \\( \\tilde Y_t \\) is positive in a boom, negative in a slump, and zero at potential.",
    "options": [
     {
      "text": "A value that the short-run model takes as given."
@@ -716,7 +715,6 @@
    "type": "single",
    "concept": "Actual output as trend times cycle (Key result: actual output = trend × cycle)",
    "stem": "Suppose potential output is 200 in year 0 and grows by 3 percent a year. In year 2, short-run output is \\( -4 \\) percent. What is actual output in year 2?",
-   "explanation": "Equation (2): first potential output, \\( \\bar Y_2 = \\bar Y_0(1+\\bar g)^2 \\), then the cycle factor \\( 1 + \\tilde Y_2 = 0.96 \\).",
    "options": [
     {
      "text": "About 203.69"
@@ -737,7 +735,6 @@
    "type": "tf",
    "concept": "The gap in logs (Key result: the gap in logs and in growth rates)",
    "stem": "When output is 80 percent of potential, the log difference \\( 100(\\ln Y_t - \\ln\\bar Y_t) \\) is within half a point of the percentage gap of equation (1).",
-   "explanation": "Equation (3) rests on \\( \\ln(1+x) \\approx x \\), which is accurate for gaps of a few percent but drifts away in very deep slumps.",
    "options": [
     {
      "text": "True"
@@ -752,7 +749,6 @@
    "type": "single",
    "concept": "Growth and the change in the gap (Key result: the gap in logs and in growth rates)",
    "stem": "Suppose potential output grows by 2.5 percent a year, and short-run output goes from +1 percent last year to −1 percent this year. About how fast does actual output grow this year?",
-   "explanation": "Equation (4): \\( g_{Y,t} \\approx \\bar g + \\Delta\\tilde Y_t = 2.5 - 2 \\).",
    "options": [
     {
      "text": "About 0.5 percent"
@@ -773,7 +769,6 @@
    "type": "multi",
    "concept": "Growth versus the gap (Trend and cycle: What the framework predicts)",
    "stem": "Suppose potential output grows by 3 percent a year. This year actual output grows by 1 percent, and short-run output started the year at zero. Which statements are correct? (Select all that apply.)",
-   "explanation": "Equation (4): growth below trend lowers the gap. A slump does not need falling output: it is defined by the gap, and the gap is what moves inflation.",
    "options": [
     {
      "text": "Short-run output ends the year at about −2 percent."
@@ -797,7 +792,6 @@
    "type": "tf",
    "concept": "Comparative statics of trend and cycle (Trend and cycle: What the framework predicts)",
    "stem": "If Islandia's potential output were twice as large in every year, with the same cycle, both its short-run output and the growth rate of its actual output would be unchanged.",
-   "explanation": "Comparative statics: a higher \\( \\bar Y_0 \\) scales the whole path up, leaving \\( \\tilde Y_t \\) and \\( g_Y \\) unchanged.",
    "options": [
     {
      "text": "True"
@@ -812,7 +806,6 @@
    "type": "single",
    "concept": "What a slump costs (Trend and cycle: What the framework predicts)",
    "stem": "Suppose an economy's short-run output is +1, +2.5, +1.5, −2, and −3 percent in five years. Measured as in the chapter, what is the net output gained or lost relative to potential over all five years, as a percent of one year's potential output?",
-   "explanation": "Adding up \\( \\tilde Y_t \\) measures output gained (booms) and lost (slumps). Here they cancel, so smoothing these five years out would gain nothing in total.",
    "options": [
     {
      "text": "−5"
@@ -833,7 +826,6 @@
    "type": "single",
    "concept": "Dating recessions (Trend and cycle: Definitions)",
    "stem": "By the chapter's definition, when is a recession usually counted as over?",
-   "explanation": "A recession begins when \\( \\tilde Y_t \\) turns negative and is usually counted as over at its lowest point. The NBER dates U.S. peaks and troughs from employment, sales, and industrial production, not just GDP.",
    "options": [
     {
      "text": "When actual output climbs back to potential and the gap has closed."
@@ -854,7 +846,6 @@
    "type": "single",
    "concept": "Quarterly and annualized growth rates (Trend and cycle: Working with the definitions, Step 5)",
    "stem": "Suppose real GDP grows by 2 percent in one quarter. About what annualized growth rate will the statistics office report?",
-   "explanation": "Step 5: compounding over four quarters gives \\( (1+g_q)^4 - 1 \\), a little more than \\( 4g_q \\).",
    "options": [
     {
      "text": "8.00 percent"
@@ -875,7 +866,6 @@
    "type": "multi",
    "concept": "Measuring potential output (Trend and cycle: What the framework predicts; Figs. 2 and 3)",
    "stem": "Two agencies estimate the same economy's output gap with different models of potential output, and both later revise their estimates. Which statements are correct? (Select all that apply.)",
-   "explanation": "Potential output is never observed, so every gap depends on a model and a data vintage. Agencies can agree on the direction of swings and still disagree on their size.",
    "options": [
     {
      "text": "A revision can change the measured depth of a past recession even though nothing about that year has changed."
@@ -899,7 +889,6 @@
    "type": "single",
    "concept": "The Phillips curve (Key result: the Phillips curve)",
    "stem": "Suppose \\( \\bar\\nu = 0.4 \\), inflation was 4 percent last year, and this year output is 3 percent below potential. What is inflation this year?",
-   "explanation": "Equation (5): \\( \\pi_t = \\pi_{t-1} + \\bar\\nu\\tilde Y_t \\). A slump lowers inflation by \\( \\bar\\nu \\) points for each percent of output below potential.",
    "options": [
     {
      "text": "−1.2 percent"
@@ -920,7 +909,6 @@
    "type": "tf",
    "concept": "Shifts of the Phillips curve (The Phillips curve: What the model predicts, comparative statics)",
    "stem": "According to the chapter, a price shock, such as a jump in the price of oil, can raise inflation even when output is at potential.",
-   "explanation": "Comparative statics: a price shock shifts the line up, so inflation rises even with \\( \\tilde Y = 0 \\); a different \\( \\bar\\pi \\) leaves the line where it is.",
    "options": [
     {
      "text": "True"
@@ -935,7 +923,6 @@
    "type": "single",
    "concept": "Inflation as a running total (Key result: inflation as a running total)",
    "stem": "Suppose \\( \\bar\\nu = 0.3 \\) and inflation is 6 percent in year 0. Short-run output is +2, +2, −1, and −4 percent in years 1 to 4. What is inflation in year 4?",
-   "explanation": "Equation (6): \\( \\pi_4 = \\pi_0 + \\bar\\nu(\\tilde Y_1 + \\tilde Y_2 + \\tilde Y_3 + \\tilde Y_4) \\).",
    "options": [
     {
      "text": "4.8 percent"
@@ -956,7 +943,6 @@
    "type": "single",
    "concept": "When inflation peaks (The Phillips curve: What the model predicts)",
    "stem": "Suppose short-run output is +2.5, +0.6, −1, −2, and +1 percent in years 1 to 5. Following the Phillips curve, in which year is inflation highest?",
-   "explanation": "By equation (5), inflation rises while \\( \\tilde Y > 0 \\) and falls while \\( \\tilde Y &lt; 0 \\), so it peaks in the last year of a run of positive gaps, not in the year the gap is largest.",
    "options": [
     {
      "text": "Year 1"
@@ -977,7 +963,6 @@
    "type": "single",
    "concept": "A boom that lasts (The Phillips curve: Solving the model, Step 4; Fig. 9)",
    "stem": "Suppose policymakers hold output 1.5 percent above potential every year, with \\( \\bar\\nu = 0.4 \\), starting from inflation of 2.5 percent. What is inflation after five years?",
-   "explanation": "Step 4: \\( \\pi_t = \\pi_0 + \\bar\\nu\\tilde Y t = 2.5 + 0.6 \\times 5 \\).",
    "options": [
     {
      "text": "5.5 percent"
@@ -998,7 +983,6 @@
    "type": "single",
    "concept": "The cost of a disinflation (Key result: the cost of a disinflation)",
    "stem": "Suppose \\( \\bar\\nu = 0.25 \\), and a central bank wants to bring inflation down from 10 to 7 percent over two years, with the same gap in each year. What short-run output must it hold each year?",
-   "explanation": "Equation (7): \\( \\sum \\tilde Y_s = -3/0.25 = -12 \\) percent-years, spread over two years.",
    "options": [
     {
      "text": "−1.5 percent"
@@ -1019,7 +1003,6 @@
    "type": "single",
    "concept": "The slope of the Phillips curve (The Phillips curve: What the model predicts, comparative statics)",
    "stem": "Suppose the Phillips curve becomes flatter (a smaller \\( \\bar\\nu \\)). Which statement is correct?",
-   "explanation": "A flatter curve weakens the link from the gap to inflation in both directions: booms raise inflation less, and bringing inflation down takes a larger total slump.",
    "options": [
     {
      "text": "A boom raises inflation faster, and a disinflation costs less output."
@@ -1040,7 +1023,6 @@
    "type": "tf",
    "concept": "Spreading a disinflation over time (Key result: the cost of a disinflation)",
    "stem": "To lower inflation by a given amount, a central bank that spreads a mild slump over many years loses less output in total than one that runs a short, deep slump.",
-   "explanation": "Policy decides how to spread the pain over the years; it does not decide how much pain there is in total (equation 7).",
    "options": [
     {
      "text": "True"
@@ -1055,7 +1037,6 @@
    "type": "tf",
    "concept": "Disinflation and unemployment (Key result: the cost of a disinflation; Okun's law: What the law predicts)",
    "stem": "With \\( \\bar\\nu = 0.4 \\) and the chapter's Okun's law, lowering inflation by one point costs 1.25 point-years of extra unemployment.",
-   "explanation": "Equation (7) gives the output cost, \\( 1/\\bar\\nu \\) percent-years per point, and Okun's law, equation (8), turns each percent of output into half a point of unemployment.",
    "options": [
     {
      "text": "True"
@@ -1070,7 +1051,6 @@
    "type": "single",
    "concept": "Okun's law (Key result: Okun's law)",
    "stem": "Suppose an economy's natural rate of unemployment is 6 percent and its output is 5 percent above potential. By Okun's law, what is its unemployment rate?",
-   "explanation": "Equation (8): output above potential pulls unemployment below its natural rate, by half a point per percent of the gap.",
    "options": [
     {
      "text": "8.5 percent"
@@ -1091,7 +1071,6 @@
    "type": "single",
    "concept": "From unemployment to output and inflation (Okun's law: Working with the law)",
    "stem": "Suppose unemployment is 0.8 point below its natural rate, and \\( \\bar\\nu = 0.4 \\). By Okun's law and the Phillips curve, how does inflation change this year?",
-   "explanation": "Unemployment below its natural rate signals output above potential, \\( \\tilde Y = -2(u - \\bar u) \\), and a positive gap raises inflation by \\( \\bar\\nu\\tilde Y \\).",
    "options": [
     {
      "text": "It falls by 0.64 points."
@@ -1112,7 +1091,6 @@
    "type": "single",
    "concept": "Okun's law in growth rates (Key result: Okun's law in growth rates)",
    "stem": "Suppose potential output grows by 2.5 percent a year, and this year actual output grows by 4.5 percent. By about how much does the unemployment rate change?",
-   "explanation": "Equation (9): unemployment falls only when output grows faster than potential, by half a point for each point of growth above trend.",
    "options": [
     {
      "text": "It falls by about 1 point."
@@ -1133,7 +1111,6 @@
    "type": "multi",
    "concept": "The slope of Okun's law (Okun's law: In words; What the law predicts)",
    "stem": "Which statements about the slope of Okun's law are correct? (Select all that apply.)",
-   "explanation": "The slope is smaller than 1 in size because firms cut hours and keep some workers on the payroll, and some job losers stop searching.",
    "options": [
     {
      "text": "Workers who lose their jobs and stop looking for work make the slope larger in size."
@@ -1154,7 +1131,6 @@
    "type": "single",
    "concept": "The short-run chain (Key result: the short-run chain)",
    "stem": "Suppose the central bank raises the real interest rate while output is at potential. Tracing the signs through the short-run chain, what happens?",
-   "explanation": "The signs run all the way through: a higher \\( R_t \\) means a lower \\( \\tilde Y_t \\), then falling inflation and higher unemployment.",
    "options": [
     {
      "text": "Short-run output turns positive, inflation starts to rise, and unemployment falls below its natural rate."
@@ -1175,7 +1151,6 @@
    "type": "multi",
    "concept": "Policy in the short-run framework (A preview of the full short-run model)",
    "stem": "Which statements about the chapter's short-run framework are correct? (Select all that apply.)",
-   "explanation": "The chain runs \\( R_t \\to \\tilde Y_t \\to \\Delta\\pi_t \\), and \\( \\tilde Y_t \\to u_t - \\bar u \\). The MP curve shows how the central bank sets \\( R_t \\), and Okun's law works through output.",
    "options": [
     {
      "text": "The IS curve links the real interest rate to short-run output."

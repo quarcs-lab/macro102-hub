@@ -20,7 +20,7 @@
   {
    "path": "ai/macro102-knowledge-pack.zip",
    "bytes": 2254149,
-   "sha256": "6410c663c450f094146106c487fb7102c735ded450ed036e06851f13a3117300"
+   "sha256": "67978d4120c2ed12cc0e0c983cb467b9ebf8a4779ec5b04359f0733456dd3843"
   },
   {
    "path": "ai/md/appA-slides.md",
@@ -534,108 +534,108 @@
   },
   {
    "path": "ai/quiz/ch01.json",
-   "bytes": 58436,
-   "sha256": "cbc8173ec5edfe77ef89559837709f08fd23fa129ab7245f9322edb75f55d335"
+   "bytes": 52903,
+   "sha256": "357c096e4accb606c8ebe3256aa82da90675f188b5f5bb0206defae94dc343b5"
   },
   {
    "path": "ai/quiz/ch02.json",
-   "bytes": 39243,
-   "sha256": "3e7572a71eb5acef8e61a354545b56fd602cd783c9e5dcc0bc85d40a7c19938f"
+   "bytes": 35767,
+   "sha256": "2eed025ebef65f3491576f84c3a2336dc5beb0105a04c9a863562e2895e4174b"
   },
   {
    "path": "ai/quiz/ch03.json",
-   "bytes": 48365,
-   "sha256": "0cd7b3256d8bacffcb645fc134bda09785b2dcdb1c0572918bf6078924b0e993"
+   "bytes": 44167,
+   "sha256": "6003501093fb3876f223efb758c1eb54f81b41402379279e30162213467d531a"
   },
   {
    "path": "ai/quiz/ch04.json",
-   "bytes": 52071,
-   "sha256": "7837ec7bf2bcb6cb117ba1ccb282b536911d153042a01a641a95ce4874d9870f"
+   "bytes": 46467,
+   "sha256": "ebf5010c993f439db694ad36e8ad7781c5ff217b8000a094aa7febd43bbdf412"
   },
   {
    "path": "ai/quiz/ch05.json",
-   "bytes": 41587,
-   "sha256": "6bcd44a0b568600745e958aae96895f7f1953011ae058f3cd4510c77f924bc55"
+   "bytes": 36871,
+   "sha256": "968ac6c7a5595d6f1f6ecf70e2d2752fd15abd60532dcc15d7d0feeb7eb3c1df"
   },
   {
    "path": "ai/quiz/ch06.json",
-   "bytes": 54396,
-   "sha256": "3eb8cb857e4c0a6955a54fb427dae3b1cdcf58a64003b513a0d1af589b709d41"
+   "bytes": 48599,
+   "sha256": "7a5560ef3b3350f6a4e3a3678987fd8cc34a8d32cbeb0b9aadc17eb7027dc105"
   },
   {
    "path": "ai/quiz/ch07.json",
-   "bytes": 74714,
-   "sha256": "231295b9288a516cc409e47e4927e2454945f783734a299310c17475c2e48bc6"
+   "bytes": 67652,
+   "sha256": "8eab8e352fd5b0ef02f3e85909a1dc7a291de12993d8eb0a1e7ea366ebaf9f39"
   },
   {
    "path": "ai/quiz/ch08.json",
-   "bytes": 47413,
-   "sha256": "15f2ea4418e905c6e8825ae6713f036e89b5c3a7f4a8e45d23023d83d743b99d"
+   "bytes": 43002,
+   "sha256": "d195ca3dffc7b151878a560b5059aab3573e354512d5ebf370880ace4955a078"
   },
   {
    "path": "ai/quiz/ch09.json",
-   "bytes": 49902,
-   "sha256": "9fc666a36672cdfd312758696a62cc3c198a546d28e9a9163974f6ff03da68a0"
+   "bytes": 45787,
+   "sha256": "f794f1478016ca468f00ad51378381ab5c1c0900f2df82211d572ea041ebace2"
   },
   {
    "path": "ai/quiz/ch10.json",
-   "bytes": 61657,
-   "sha256": "3c921c67b1f179eb982a8e018d051df65c95434d817040cd5d7d231f3b64423c"
+   "bytes": 55523,
+   "sha256": "ae046a5c985b65b23243ec976faaedca9ea7d5e24c5a79adb46eb1b17ae9b997"
   },
   {
    "path": "ai/quiz/ch11.json",
-   "bytes": 41534,
-   "sha256": "678d648183d5a34b12ae5983cdc72a96b014c0ee03742d5d6ec22ab41080d5a7"
+   "bytes": 37795,
+   "sha256": "38d31c8ee801f47ea6e9f9e341a0c3e3d3d70e7506dd3486c12599a4ac9d90f2"
   },
   {
    "path": "ai/quiz/ch12.json",
-   "bytes": 60651,
-   "sha256": "1ed563f4dca5af01e7b2ee46059ad21c9eac49649475bdc03d9b327773288330"
+   "bytes": 55130,
+   "sha256": "165190e687936eb2ab24e08f3f614dedcdaeb0a83e7380ec8427083311f44789"
   },
   {
    "path": "ai/quiz/ch13.json",
-   "bytes": 67495,
-   "sha256": "bf72f51376e1351f71a529aa62385c7ec294581410c6d306c166f9fead8b1997"
+   "bytes": 60664,
+   "sha256": "e9c60a9daa27dbd4e9c7b49c1656e997a8fbbb39d613fc615a6bd6b1a170773a"
   },
   {
    "path": "ai/quiz/ch14.json",
-   "bytes": 50670,
-   "sha256": "e6af4e5fd1e24b513d0fabf5d1a7860b890881323fb7ff3d0c0ca9f490974dbb"
+   "bytes": 45937,
+   "sha256": "c0ac9321cf0fb522b34ccc2c6b531d8ef93706e11f530498e5d6676cb5a8347a"
   },
   {
    "path": "ai/quiz/ch15.json",
-   "bytes": 51725,
-   "sha256": "bcbf9b720d4c847708395c3472ab5256e308e8c8bddaf5140cd93b596872f7c3"
+   "bytes": 46599,
+   "sha256": "534a258df58c8169994214ced40826df3baff9cda73cf637ba57d5500bd1daab"
   },
   {
    "path": "ai/quiz/ch16.json",
-   "bytes": 50201,
-   "sha256": "3575c117bebbd4b6ff9b5f25ee4eefdf3d5dcf056f8e23abeec5b350835084e3"
+   "bytes": 45115,
+   "sha256": "16ad775781a7d9a45c221fb9adbf4a5dfcfec2423dcfa8ca5475b021104ab683"
   },
   {
    "path": "ai/quiz/ch17.json",
-   "bytes": 59147,
-   "sha256": "80007b5d996b74ec1c56f1480f13680c2597a0efbb21a6c2fe51d35a9d7be586"
+   "bytes": 54176,
+   "sha256": "1f729d907ec9e979b14ca63eb4b75879e6474d636acca6ef57e78a86fe24ff48"
   },
   {
    "path": "ai/quiz/ch18.json",
-   "bytes": 50624,
-   "sha256": "7d52f1bd4ca67081c04388e70605e4330f24d3f7c1def349fa59c62fe0ccfd15"
+   "bytes": 46420,
+   "sha256": "52b6daca64114cb18fbaef6e82ec8f0c6c48a6f466ec6767602925fa1cfae57e"
   },
   {
    "path": "ai/quiz/ch19.json",
-   "bytes": 55900,
-   "sha256": "1a4a633546b76e0a838a1a257bdea9799004b97ecbdf89ad423c8fa96ed66815"
+   "bytes": 51760,
+   "sha256": "79f16e29a561e41cbb5b8a1ecf4e846910067721fe6e1af0d26d0f0bc6b62b90"
   },
   {
    "path": "ai/quiz/ch20.json",
-   "bytes": 70251,
-   "sha256": "af13836d94381f1e49c6e2f35294a9ac447339ea15b21a87e1738ce5e3fa2412"
+   "bytes": 63408,
+   "sha256": "dde07b8c91e906e5f621ca3961525fb0af20b6d799913d0967bdf4d51906a27a"
   },
   {
    "path": "ai/quiz/ch21.json",
-   "bytes": 61735,
-   "sha256": "47c40ed5481f0aa6011d69e8e6bd85f2d4fdc2e02c6005cf02d0392d4a7d8247"
+   "bytes": 55648,
+   "sha256": "1737efab5e83e34378fe726d46a8242673146f0f74e2bd6fa116fbf1bbe010fe"
   },
   {
    "path": "llms.txt",

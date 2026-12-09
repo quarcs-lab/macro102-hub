@@ -835,7 +835,6 @@
    "type": "single",
    "concept": "The method of macroeconomics (Learning goals; Concluding remarks)",
    "stem": "Before writing down any equation, an economist collects the unemployment rates of many countries over several decades and describes how they differ. Which of the four steps of macroeconomics is this?",
-   "explanation": "The four steps are: document the facts, build a model, compare the model with the facts, and use the model for experiments. Collecting and describing data is the first.",
    "options": [
     {
      "text": "Documenting the facts"
@@ -856,7 +855,6 @@
    "type": "single",
    "concept": "Rates and ratios: why divide by GDP (Model overview, Measuring the facts, Step 4)",
    "stem": "Suppose that over three decades a country's budget deficit, in dollars, becomes 7 times larger, while its nominal GDP becomes 4 times larger. The deficit as a share of GDP is now how many times its value three decades earlier?",
-   "explanation": "A ratio changes by the factor of its numerator divided by the factor of its denominator: 7/4 = 1.75. Dividing by GDP is what makes deficits of different decades comparable.",
    "options": [
     {
      "text": "3 times"
@@ -877,7 +875,6 @@
    "type": "single",
    "concept": "From inflation back to prices (Model overview, Measuring the facts, Step 1)",
    "stem": "Suppose prices rise 45 percent in one year and 60 percent in the next. By how much is the price level higher at the end of the two years than at the start?",
-   "explanation": "Each year multiplies the price level by \\( 1 + \\pi_t/100 \\): \\( 1.45 \\times 1.6 = 2.32 \\), a rise of 132 percent, not 105.",
    "options": [
     {
      "text": "105 percent"
@@ -898,7 +895,6 @@
    "type": "tf",
    "concept": "From inflation back to prices (Model overview, Measuring the facts, Step 1)",
    "stem": "If the inflation rate falls from 12 percent one year to 5 percent the next, the price level falls in the second year.",
-   "explanation": "Lower inflation means prices rise more slowly, not that they fall. Prices fall only when inflation is negative, which is deflation.",
    "options": [
     {
      "text": "True"
@@ -913,7 +909,6 @@
    "type": "single",
    "concept": "Jobs: the labor force and the three ratios (Model overview, Measuring the facts, Definitions)",
    "stem": "Suppose an island has 120 adults: 66 have a job, 6 have no job and are looking for one, and 48 neither work nor look for work. What is its unemployment rate?",
-   "explanation": "\\( u = U/LF \\), and the labor force counts only those who work or look for work: \\( 6/(66+6) \\approx 8.3 \\) percent. Adults who neither work nor look are out of the labor force, not unemployed.",
    "options": [
     {
      "text": "5.0 percent"
@@ -934,7 +929,6 @@
    "type": "single",
    "concept": "Employment, participation, and unemployment (Model overview, Key result: equation 1)",
    "stem": "Suppose 62.4 percent of a country's adults have a job and its unemployment rate is 4 percent. What is its participation rate?",
-   "explanation": "Solve equation (1) for the participation rate: \\( p = e/(1-u) = 62.4/0.96 = 65 \\) percent.",
    "options": [
     {
      "text": "66.4 percent"
@@ -955,7 +949,6 @@
    "type": "multi",
    "concept": "Employment, participation, and unemployment (Model overview, Key result: equation 1)",
    "stem": "Suppose an island's adult population and its participation rate stay the same over a year, while its unemployment rate rises. Which statements are correct? (Select all that apply.)",
-   "explanation": "With the population and \\( p \\) fixed, the labor force \\( LF = p \\times Pop \\) is fixed. A higher \\( u \\) moves people from employed to unemployed, so \\( U \\) rises while \\( E \\) and \\( e = p(1-u) \\) fall.",
    "options": [
     {
      "text": "The employment-population ratio falls."
@@ -979,7 +972,6 @@
    "type": "single",
    "concept": "Reading equation (1) one input at a time (Model overview, What the numbers tell us)",
    "stem": "Suppose an island's unemployment rate stays at 6 percent while its participation rate rises by 2 percentage points. By about how many percentage points does its employment-population ratio rise?",
-   "explanation": "With \\( u \\) fixed, \\( e = p(1-u) \\) rises by \\( 1-u \\) points for each point of \\( p \\): \\( 0.94 \\times 2 \\approx 1.9 \\).",
    "options": [
     {
      "text": "About 2.0 points"
@@ -1000,7 +992,6 @@
    "type": "single",
    "concept": "The output gap (Model overview, Key result: equation 2)",
    "stem": "Suppose an economy produces 540 while its potential output is 600. What is its output gap, equation (2)?",
-   "explanation": "Equation (2) measures the distance between actual and potential output in percent of potential: \\( 100(540/600 - 1) = -10 \\).",
    "options": [
     {
      "text": "−10 percent"
@@ -1021,7 +1012,6 @@
    "type": "tf",
    "concept": "The output gap (Model overview, Measuring the facts, Step 3)",
    "stem": "If actual output and potential output are both divided by the population, the output gap in percent, equation (2), does not change.",
-   "explanation": "The gap in percent depends only on the ratio \\( Y_t/Y^{pot}_t \\), which is the same per person. The gap in dollars per person is \\( (\\text{gap}_t/100) \\times Y^{pot}_t/Pop_t \\).",
    "options": [
     {
      "text": "True"
@@ -1036,7 +1026,6 @@
    "type": "single",
    "concept": "Budget and trade deficits as shares of GDP (Model overview, Definitions; Fig. 5)",
    "stem": "Suppose a government spends 61 and collects 52 in revenue, in a year when GDP is 360. What is its budget deficit as a share of GDP?",
-   "explanation": "Budget deficit = (government spending − government revenue)/Y = \\( 9/360 = 2.5 \\) percent of GDP.",
    "options": [
     {
      "text": "16.9 percent of GDP"
@@ -1057,7 +1046,6 @@
    "type": "single",
    "concept": "Compound growth (Model overview, Key result: equation 3)",
    "stem": "Suppose income per person grows 4 percent a year for 50 years. By about what factor does it rise?",
-   "explanation": "Equation (3): \\( y_t = y_0(1+g)^t \\), so the factor is \\( 1.04^{50} \\approx 7.1 \\). Adding 4 percent of the starting level each year would give only 3.",
    "options": [
     {
      "text": "About 7.1"
@@ -1078,7 +1066,6 @@
    "type": "tf",
    "concept": "Constant growth, logs, and the ratio scale (Model overview, Growth rates and compound growth, Step 3)",
    "stem": "Suppose income grows at a constant 3 percent a year. It takes as many years to rise from 1,000 to 2,000 dollars as to rise from 8,000 to 16,000 dollars.",
-   "explanation": "The doubling time \\( T = \\ln 2/\\ln(1+g) \\) depends only on the growth rate. On a ratio scale, every doubling covers the same vertical distance.",
    "options": [
     {
      "text": "True"
@@ -1093,7 +1080,6 @@
    "type": "single",
    "concept": "The average annual growth rate (Model overview, Key result: equation 4)",
    "stem": "Suppose income per person rises from 3,000 to 12,000 dollars over 45 years. What is its average annual growth rate, equation (4)?",
-   "explanation": "Equation (4) finds the one constant rate that links two levels: \\( 4^{1/45} - 1 \\approx 3.1 \\) percent a year. Income quadruples, that is, doubles twice, in 45 years.",
    "options": [
     {
      "text": "About 6.7 percent"
@@ -1114,7 +1100,6 @@
    "type": "single",
    "concept": "The rule of 70 (Model overview, Key result: equation 5)",
    "stem": "Suppose income per person grows 3.5 percent a year. About how long does it take to double?",
-   "explanation": "Equation (5): divide 70 by the growth rate in percent, \\( 70/3.5 = 20 \\) years.",
    "options": [
     {
      "text": "About 29 years"
@@ -1135,7 +1120,6 @@
    "type": "single",
    "concept": "Reading a ratio scale (Model overview, Step 3; Fig. 1)",
    "stem": "Suppose the incomes per person of two countries, drawn on a ratio scale, are two parallel straight lines. What does this tell you?",
-   "explanation": "On a ratio scale the slope is the growth rate and the vertical distance between two lines is the log of their ratio. Parallel lines: same growth, constant ratio, and so a dollar gap that grows over time.",
    "options": [
     {
      "text": "The dollar gap between their incomes stays the same over time."
@@ -1156,7 +1140,6 @@
    "type": "single",
    "concept": "Relative income under different growth rates (Model overview, What the model predicts)",
    "stem": "Suppose two countries start out equally rich. One grows 3.2 percent a year and the other 1.2 percent, for 70 years. About how many times richer is the faster-growing country at the end? Choose the closest value.",
-   "explanation": "Write equation (3) for both countries and divide: relative income changes by \\( (1.032/1.012)^{70} \\approx 3.9 \\).",
    "options": [
     {
      "text": "About 2.7 times"
@@ -1177,7 +1160,6 @@
    "type": "multi",
    "concept": "The structure of a model (Model overview, How a model works: Assumptions; Fig. 6)",
    "stem": "A model of an island's fish market has these elements: a catch limit set by law; the island's population, which grows 1 percent a year along a path the modeler sets in advance; the price of fish; the quantity of fish sold; and a number that measures how strongly buyers respond to the price. Supply equals demand. Which of these are endogenous variables? (Select all that apply.)",
-   "explanation": "The catch limit and the buyers' response are parameters, and the population is an exogenous variable: the modeler chooses all three. The price and the quantity are endogenous: the equations determine them.",
    "options": [
     {
      "text": "The catch limit"
@@ -1201,7 +1183,6 @@
    "type": "tf",
    "concept": "Parameters, exogenous variables, and experiments (What a model does, Fig. 6)",
    "stem": "In the labor-market model, an experiment can set employment directly, for example at 57 hours, and let the model's equations determine the wage.",
-   "explanation": "The model builder never sets the wage or employment directly. An experiment changes an input and compares the outcomes the equations give.",
    "options": [
     {
      "text": "True"
@@ -1216,7 +1197,6 @@
    "type": "single",
    "concept": "The equilibrium wage and employment (Model overview, Key result: equations 6 and 7)",
    "stem": "Suppose \\( \\bar a = 1 \\), \\( \\bar\\ell = 16 \\), and \\( \\bar f = 50 \\). What is equilibrium employment \\( L^* \\)?",
-   "explanation": "Equation (7): \\( L^* = (\\bar a\\bar f + \\bar\\ell)/(1+\\bar a) = 66/2 = 33 \\). Check: \\( w^* = 17 \\), and demand \\( \\bar f - w^* = 33 \\) equals supply \\( \\bar a w^* + \\bar\\ell = 33 \\).",
    "options": [
     {
      "text": "66 hours"
@@ -1237,7 +1217,6 @@
    "type": "single",
    "concept": "Comparative statics of the labor market (Model overview, What the model predicts; Fig. 8)",
    "stem": "Suppose some islanders emigrate, so fewer hours are offered at every wage: \\( \\bar\\ell \\) falls. What happens to the equilibrium wage and employment?",
-   "explanation": "\\( \\bar\\ell \\) belongs to labor supply. A shift of supply moves the wage and employment in opposite directions: here the wage rises and employment falls.",
    "options": [
     {
      "text": "The wage rises and employment falls."
@@ -1258,7 +1237,6 @@
    "type": "single",
    "concept": "The effect of a parameter change on the outcomes (Model overview, What the model predicts)",
    "stem": "Suppose \\( \\bar a = 4 \\) and labor demand grows: \\( \\bar f \\) rises by 55 hours. By how much does the equilibrium wage rise?",
-   "explanation": "A demand shift is shared: the wage takes the share \\( 1/(1+\\bar a) \\) and employment the share \\( \\bar a/(1+\\bar a) \\). With \\( \\bar a = 4 \\), the wage rises by \\( 55/5 = 11 \\).",
    "options": [
     {
      "text": "11 dollars"
@@ -1279,7 +1257,6 @@
    "type": "tf",
    "concept": "A change in the slope of labor supply (Model overview, What the model predicts; Fig. 8)",
    "stem": "A rise in \\( \\bar a \\), the response of hours offered to the wage, lowers both the equilibrium wage and equilibrium employment.",
-   "explanation": "\\( dw^*/d\\bar a = -w^*/(1+\\bar a) \\) and, because \\( L^* = \\bar f - w^* \\), employment moves by the same amount in the opposite direction: the wage falls and employment rises.",
    "options": [
     {
      "text": "True"
@@ -1294,7 +1271,6 @@
    "type": "tf",
    "concept": "A minimum wage (Model overview, Extension: a minimum wage)",
    "stem": "A minimum wage creates unemployment only if it is set above the wage the market would reach without it.",
-   "explanation": "Case 1, \\( \\bar w_{\\min} \\le w^* \\): nothing changes. Case 2, \\( \\bar w_{\\min} > w^* \\): the floor binds and unemployment is positive.",
    "options": [
     {
      "text": "True"
@@ -1309,7 +1285,6 @@
    "type": "single",
    "concept": "Unemployment under a binding minimum wage (Model overview, Key result: equation 8)",
    "stem": "Suppose \\( \\bar a = 3 \\), \\( \\bar\\ell = 14 \\), and \\( \\bar f = 54 \\), and a minimum wage of 12 dollars is in force. How many hours of unemployment does the model predict?",
-   "explanation": "First find \\( w^* = 10 \\); the floor of 12 binds. At 12, islanders offer \\( 3 \\times 12 + 14 = 50 \\) hours and the firm hires \\( 54 - 12 = 42 \\), so 8 hours are unemployment, as equation (8) gives.",
    "options": [
     {
      "text": "2 hours"
@@ -1330,7 +1305,6 @@
    "type": "multi",
    "concept": "What a binding minimum wage does (Model overview, Extension: a minimum wage; Fig. 6)",
    "stem": "Suppose a minimum wage is raised from below to above the wage the labor market would reach without it. Compared with the market outcome, which statements are correct? (Select all that apply.)",
-   "explanation": "No curve moves: the floor is a horizontal line, and the market slides up the demand curve. Pay per hour rises, fewer hours are hired, and the extra hours offered are unemployment.",
    "options": [
     {
      "text": "Workers who keep their hours earn more per hour."
@@ -1351,7 +1325,6 @@
    "type": "single",
    "concept": "A binding minimum wage when a curve shifts (Model overview, Extension: a minimum wage; Practice problems)",
    "stem": "Suppose \\( \\bar a = 2 \\) and a minimum wage binds. Labor demand then grows: \\( \\bar f \\) rises by 9 hours, and the floor still binds. How does unemployment change?",
-   "explanation": "With the floor binding, the wage stays put. Supply at the floor is unchanged and demand at the floor rises by 9 hours, so \\( U = L^s - L^d \\) falls by 9.",
    "options": [
     {
      "text": "It falls by 3 hours."
@@ -1372,7 +1345,6 @@
    "type": "single",
    "concept": "Policies as changes in parameters (Solving a model: the labor market; Practice problems)",
    "stem": "Suppose a new law makes firms pay the government a fee of \\( t \\) dollars for every hour they hire, on top of the wage. In the model, the fee has the same effect as which change?",
-   "explanation": "The fee raises the cost of an hour to the firm from \\( w \\) to \\( w + t \\). In \\( L^d = \\bar f - (w + t) \\), that is the same as lowering \\( \\bar f \\) by \\( t \\).",
    "options": [
     {
      "text": "\\( \\bar\\ell \\) falls by \\( t \\)"
@@ -1393,7 +1365,6 @@
    "type": "multi",
    "concept": "The long run and the short run (Learning goals; The long run and the short run, Fig. 7)",
    "stem": "Which of these are questions about the long run, that is, about economic growth? (Select all that apply.)",
-   "explanation": "Long-run questions concern the level and growth of potential output over decades and across countries. Gaps from potential and swings in inflation and unemployment are short-run questions.",
    "options": [
     {
      "text": "Why do firms cut back on hiring when output falls below potential?"
@@ -1414,7 +1385,6 @@
    "type": "multi",
    "concept": "Catching up with compound growth (Model overview, What the model predicts; Practice problems)",
    "stem": "Suppose country H's income per person is one quarter of country R's. H grows 5.6 percent a year and R grows 2 percent. Which statements are correct? (Select all that apply.)",
-   "explanation": "In logs, H closes a gap of \\( \\ln 4 \\approx 1.39 \\) at the speed \\( \\ln 1.056 - \\ln 1.02 \\approx 0.035 \\) a year: about 40 years. In dollars, the gap first widens (5.6 percent of 1 is less than 2 percent of 4) before it closes.",
    "options": [
     {
      "text": "The dollar gap between their incomes starts to shrink in the first year."

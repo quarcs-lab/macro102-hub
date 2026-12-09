@@ -705,7 +705,6 @@
    "type": "single",
    "concept": "The IS curve with a financial friction (Key result: the IS curve with a financial friction)",
    "stem": "Suppose \\( \\bar a = -0.5 \\), \\( \\bar b = 1.5 \\), and \\( \\bar r = 2 \\) percent. The central bank sets a real fed funds rate of 1 percent, and banks add a risk premium of \\( \\bar f = 3 \\) points. What is short-run output?",
-   "explanation": "Equation (2): \\( \\tilde Y = \\bar a - \\bar b\\bar f - \\bar b(R^{ff} - \\bar r) = -0.5 - 4.5 + 1.5 = -3.5 \\) percent.",
    "options": [
     {
      "text": "+1 percent"
@@ -726,7 +725,6 @@
    "type": "single",
    "concept": "The rate that restores potential output (Key result: the IS curve with a financial friction)",
    "stem": "Suppose \\( \\bar a = -1 \\), \\( \\bar b = 0.5 \\), \\( \\bar r = 2 \\) percent, and a risk premium \\( \\bar f = 1 \\) point. Which real fed funds rate brings output back to potential?",
-   "explanation": "Equation (3): \\( R^{ff,*} = \\bar r + \\bar a/\\bar b - \\bar f = -1 \\) percent.",
    "options": [
     {
      "text": "0 percent"
@@ -747,7 +745,6 @@
    "type": "single",
    "concept": "The friction in the IS/MP diagram (The IS/MP model with a financial friction, What the model predicts)",
    "stem": "Suppose \\( \\bar b = 1.2 \\) and the risk premium rises by 3 points. On an IS/MP diagram drawn against the fed funds rate \\( R^{ff}_t \\), as in equation (2), how does the change show up?",
-   "explanation": "Equation (2): \\( \\tilde Y_t = (\\bar a - \\bar b\\bar f) - \\bar b(R^{ff}_t - \\bar r) \\). Seen from the central bank's rate, a rise of 3 points in \\( \\bar f \\) is a demand shock of \\( -1.2\\times3 = -3.6 \\).",
    "options": [
     {
      "text": "The IS curve shifts left by 3.6 points of output."
@@ -768,7 +765,6 @@
    "type": "tf",
    "concept": "Rate cuts and the risk premium (The IS/MP model with a financial friction, What the model predicts)",
    "stem": "Suppose the central bank has cut its rate exactly enough to offset a housing bust, and then holds it there while banks add a risk premium \\( \\bar f \\). The larger the housing bust was, the further output now falls.",
-   "explanation": "Once the cut has offset the bust, what remains is \\( -\\bar b\\bar f \\): the premium alone sets how far output falls.",
    "options": [
     {
      "text": "True"
@@ -783,7 +779,6 @@
    "type": "multi",
    "concept": "The new AD curve (Key result: the new AD curve)",
    "stem": "In the AS/AD diagram with the new AD curve, equation (4), which of these shift the AD curve to the left? (Select all that apply.)",
-   "explanation": "The AD curve, \\( \\tilde Y_t = (\\bar a - \\bar b\\bar f) - \\bar b\\bar m(\\pi_t - \\bar\\pi) \\), shifts left when \\( \\bar a - \\bar b\\bar f \\) falls or when \\( \\bar\\pi \\) is cut. Last year's inflation and \\( \\bar\\nu \\) belong to the AS curve.",
    "options": [
     {
      "text": "A rise in the risk premium \\( \\bar f \\)."
@@ -807,7 +802,6 @@
    "type": "single",
    "concept": "Output and inflation each year (Key result: output and inflation each year)",
    "stem": "Suppose \\( \\bar a = -1 \\), \\( \\bar f = 3 \\), \\( \\bar b = 1 \\), \\( \\bar m = 1.5 \\), \\( \\bar\\nu = 0.5 \\), and inflation starts at its target, \\( \\pi_0 = \\bar\\pi = 2 \\) percent. What is inflation in the first year, by equation (5)?",
-   "explanation": "Equation (5): \\( \\tilde Y_1 = (\\bar a - \\bar b\\bar f)/(1 + \\bar b\\bar m\\bar\\nu) = -4/1.75 \\approx -2.29 \\); then \\( \\pi_1 = \\pi_0 + \\bar\\nu\\tilde Y_1 \\approx 0.86 \\), about 0.9 percent.",
    "options": [
     {
      "text": "0 percent"
@@ -828,7 +822,6 @@
    "type": "single",
    "concept": "Long-run inflation (Key result: the long run and the speed of adjustment)",
    "stem": "Suppose \\( \\bar a = 0 \\), a risk premium \\( \\bar f = 3 \\) points, \\( \\bar b = 1 \\), \\( \\bar m = 1.5 \\), and an inflation target of 2 percent. Where does inflation settle in the long run?",
-   "explanation": "Equation (6): \\( \\pi_C = \\bar\\pi + (\\bar a - \\bar b\\bar f)/(\\bar b\\bar m) = 2 - 2 = 0 \\) percent.",
    "options": [
     {
      "text": "−1 percent"
@@ -849,7 +842,6 @@
    "type": "single",
    "concept": "The speed of adjustment (Key result: the long run and the speed of adjustment)",
    "stem": "In the baseline (\\( \\bar b = \\bar m = 1 \\), \\( \\bar\\nu = 0.5 \\)), inflation starts 9 points above its long-run level \\( \\pi_C \\). By equation (7), how far above \\( \\pi_C \\) is it two years later?",
-   "explanation": "Equation (7): the gap shrinks by the factor \\( 1/(1 + \\bar b\\bar m\\bar\\nu) = 2/3 \\) a year, from 9 to 6 to 4 points.",
    "options": [
     {
      "text": "4 points"
@@ -870,7 +862,6 @@
    "type": "tf",
    "concept": "Assumptions of the AS/AD model (The new AD curve, What the model predicts)",
    "stem": "The path of the AS/AD model to its long run, with output back at potential and possibly deflation, assumes that the central bank can always set the nominal rate its rule asks for.",
-   "explanation": "The rule must always deliver its real rate. Once inflation turns negative the rule asks for a negative nominal rate, which the zero lower bound rules out.",
    "options": [
     {
      "text": "True"
@@ -885,7 +876,6 @@
    "type": "multi",
    "concept": "Comparative statics of the AS/AD model (The new AD curve, What the model predicts)",
    "stem": "After an AD shock \\( \\bar a - \\bar b\\bar f = -7.5 \\), compare a weak policy rule, \\( \\bar m = 0.5 \\), with a strong one, \\( \\bar m = 2 \\) (\\( \\bar b = 1 \\), \\( \\bar\\nu = 0.5 \\), \\( \\bar r = 2 \\) percent, inflation starting at its target \\( \\bar\\pi = 2 \\) percent), assuming the central bank can set any rate. Which statements are correct? (Select all that apply.)",
-   "explanation": "A strong rule gives a milder first-year recession, a smaller fall in long-run inflation (\\( \\pi_C \\) of −1.75 against −13 percent), and faster convergence; but it asks for deeper cuts in the nominal rate, which the zero lower bound may forbid.",
    "options": [
     {
      "text": "First-year output is −3.75 percent under the strong rule, against −6 percent under the weak one."
@@ -906,7 +896,6 @@
    "type": "single",
    "concept": "The floor on the real rate (Deflation and the zero lower bound, Step 2)",
    "stem": "Suppose the nominal fed funds rate is at zero, prices are falling by 2 percent a year, and the risk premium is \\( \\bar f = 3 \\) points. What is the lowest real rate that firms can pay?",
-   "explanation": "Step 2: the lowest rate firms pay is \\( \\bar f - \\pi = 3 - (-2) = 5 \\) percent. Deflation pushes the floor up.",
    "options": [
     {
      "text": "1 percent"
@@ -927,7 +916,6 @@
    "type": "single",
    "concept": "The best output at the zero lower bound (Key result: the best output at the zero lower bound)",
    "stem": "Suppose \\( \\bar a = -1 \\), \\( \\bar f = 2.5 \\), \\( \\bar b = 1.5 \\), \\( \\bar r = 2 \\) percent, and inflation is −1 percent. What is the best output the central bank can reach with its nominal rate at zero?",
-   "explanation": "Equation (10): \\( \\tilde Y^{\\max} = \\bar a - \\bar b\\bar f + \\bar b(\\bar r + \\pi) = -1 - 3.75 + 1.5 = -3.25 \\) percent.",
    "options": [
     {
      "text": "−0.25 percent"
@@ -948,7 +936,6 @@
    "type": "single",
    "concept": "The deflationary spiral (Key result: the deflationary spiral)",
    "stem": "Suppose the nominal rate is frozen, \\( \\bar b = 1.5 \\), \\( \\bar\\nu = 0.4 \\), and output is 2.5 percent below potential this year. By equation (11), what is short-run output two years later?",
-   "explanation": "Equation (11): the gap is multiplied by \\( 1 + \\bar b\\bar\\nu = 1.6 \\) every year: \\( -2.5\\times1.6^2 = -6.4 \\) percent.",
    "options": [
     {
      "text": "−6.4 percent"
@@ -969,7 +956,6 @@
    "type": "tf",
    "concept": "Rules and frozen rates (Deflation and the zero lower bound, What the model predicts)",
    "stem": "In the model, a nominal interest rate that is frozen works like a policy rule with a negative response \\( \\bar m \\) to inflation.",
-   "explanation": "Under a rule, falling inflation lowers the real rate; with a frozen nominal rate, it raises it. That is why one case converges and the other spirals.",
    "options": [
     {
      "text": "True"
@@ -984,7 +970,6 @@
    "type": "multi",
    "concept": "Policy at the zero lower bound (Deflation and the zero lower bound, What the model predicts)",
    "stem": "Output is stuck below potential, and the nominal fed funds rate is at zero. Which of these would raise the best output the central bank can reach, \\( \\tilde Y^{\\max} \\) in equation (10)? (Select all that apply.)",
-   "explanation": "Equation (10): \\( \\tilde Y^{\\max} = \\bar a - \\bar b\\bar f + \\bar b(\\bar r + \\pi) \\) rises with \\( \\bar r \\) and \\( \\pi \\) and falls with \\( \\bar f \\). Bank rescues and higher expected inflation help; further deflation hurts, and the nominal rate itself cannot go lower.",
    "options": [
     {
      "text": "A further fall in inflation, as firms start to cut their prices in the slump."
@@ -1008,7 +993,6 @@
    "type": "single",
    "concept": "The nominal rate a rule asks for (Deflation and the zero lower bound, Step 1)",
    "stem": "In the AS/AD baseline (\\( \\bar r = \\bar\\pi = 2 \\) percent, \\( \\bar m = 1 \\), and no response to output), equation (9) gives the nominal fed funds rate the rule asks for. Suppose inflation is −1.6 percent. Which nominal rate does the rule ask for?",
-   "explanation": "Equation (9) with \\( \\bar x = 0 \\): \\( i^{ff} = \\bar r + \\pi + \\bar m(\\pi - \\bar\\pi) = 2\\pi = -3.2 \\) percent in the baseline. The rule asks for a negative rate as soon as inflation turns negative.",
    "options": [
     {
      "text": "0.4 percent"
@@ -1029,7 +1013,6 @@
    "type": "single",
    "concept": "Leverage and the capital ratio (Balance sheets, leverage and the policy responses, Step 1)",
    "stem": "Suppose a bank's leverage, its liabilities divided by its net worth, is \\( \\lambda = 15 \\). What is its capital ratio \\( \\kappa \\)?",
-   "explanation": "Step 1: \\( \\kappa = 1/(1+\\lambda) = 1/16 = 0.0625 \\), or 6.25 percent of assets.",
    "options": [
     {
      "text": "About 6.7 percent"
@@ -1050,7 +1033,6 @@
    "type": "single",
    "concept": "Leverage and losses (Key result: leverage magnifies losses)",
    "stem": "Suppose a bank's assets lose 1.8 percent of their value, its debts do not change, and its net worth falls by 40 percent. What is its capital ratio \\( \\kappa \\)?",
-   "explanation": "Equation (12): \\( \\Delta\\text{NW}/\\text{NW} = -x/\\kappa \\), so \\( \\kappa = 1.8/40 = 0.045 \\); then \\( 1 + \\lambda = 40/1.8 \\approx 22.2 \\).",
    "options": [
     {
      "text": "About 22.2 percent"
@@ -1071,7 +1053,6 @@
    "type": "single",
    "concept": "The price-earnings ratio (Key result: the price-earnings ratio)",
    "stem": "Suppose profit growth is \\( g = 2 \\) percent and the discount rate on shares rises from 6 to 8 percent, for example because the risk premium rises. By equation (13), by about how much do share prices fall, for given profits?",
-   "explanation": "Equation (13): \\( P/E = 1/(R - g) \\) goes from 25 to about 16.7, so prices fall by \\( 1 - 16.7/25 \\approx 33 \\) percent. The slope at the start, \\( -1/(R-g) = -25 \\), overstates the fall over two whole points.",
    "options": [
     {
      "text": "About 2 percent"
@@ -1092,7 +1073,6 @@
    "type": "tf",
    "concept": "Asset prices and the discount rate (Balance sheets, leverage and the policy responses, Step 3)",
    "stem": "By equation (13), a rise in the expected growth rate of profits \\( g \\) lowers the price-earnings ratio.",
-   "explanation": "Equation (13): a higher \\( g \\) narrows \\( R - g \\) and raises \\( P/E \\).",
    "options": [
     {
      "text": "True"
@@ -1107,7 +1087,6 @@
    "type": "single",
    "concept": "Quantitative easing and the central bank's balance sheet (Balance sheets, leverage and the policy responses, Step 4)",
    "stem": "Which of these central bank operations counts as quantitative easing in the chapter?",
-   "explanation": "Quantitative easing buys assets other than short-term government bonds, such as mortgage-backed securities or long-term Treasuries, to lower borrowing rates beyond the fed funds rate.",
    "options": [
     {
      "text": "Buying mortgage-backed securities and long-term Treasuries."
@@ -1128,7 +1107,6 @@
    "type": "single",
    "concept": "Forward guidance (Balance sheets, leverage and the policy responses, Step 5)",
    "stem": "Suppose a central bank's rate is at zero, and markets expect short rates of 0, 2, 3, and 3 percent over the next four years. It then credibly promises 0, 0, 0, and 1 percent. By how many points does the 4-year rate fall, by equation (14)?",
-   "explanation": "Equation (14): \\( i^L \\approx (i_t + i^e_{t+1} + \\dots)/n \\): 2 percent before the promise, 0.25 percent after, a fall of 1.75 points with today's rate unchanged.",
    "options": [
     {
      "text": "7 points"
@@ -1149,7 +1127,6 @@
    "type": "single",
    "concept": "Fiscal stimulus at the zero lower bound (Balance sheets, leverage and the policy responses, Step 6)",
    "stem": "Why does a rise in government purchases raise output one for one at the zero lower bound in the chapter's model?",
-   "explanation": "Government purchases are part of \\( \\bar a \\). At the bound the rate does not respond, so by equation (10) reachable output rises one for one with \\( \\bar a \\). Delay makes the job bigger, since deflation lowers \\( \\tilde Y^{\\max} \\).",
    "options": [
     {
      "text": "Because the stimulus also lowers the risk premium \\( \\bar f \\)."
@@ -1170,7 +1147,6 @@
    "type": "tf",
    "concept": "Price flexibility and the slump (Deflation and the zero lower bound; Figs. 12 and 13)",
    "stem": "When the nominal interest rate is frozen, a steeper Phillips curve, with prices that fall faster in a slump, makes the slump deeper.",
-   "explanation": "With the nominal rate stuck, faster price cuts raise the real rate faster: the spiral deepens. Flexible prices stabilize only when the central bank can turn falling inflation into a lower real rate.",
    "options": [
     {
      "text": "True"
@@ -1185,7 +1161,6 @@
    "type": "multi",
    "concept": "Reading the crisis data (Figs. 1, 4, 5, 9, and 11)",
    "stem": "Which statements about the concepts behind the chapter's crisis data are correct? (Select all that apply.)",
-   "explanation": "The bond spread measures \\( \\bar f \\); a revision of potential output moves the measured gap; a policy rate below the Taylor rule is looser than the rule; and a larger balance sheet need not mean more currency.",
    "options": [
     {
      "text": "Comparing balance sheets as a share of GDP shows that a central bank has printed currency."

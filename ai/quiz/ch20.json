@@ -835,7 +835,6 @@
    "type": "single",
    "concept": "The nominal exchange rate (Model overview, Exchange rates in the long run: Assumptions)",
    "stem": "In this chapter, \\( E \\) is the number of euros that one dollar buys. Which change is a depreciation of the dollar?",
-   "explanation": "Assumption 1: a fall in \\( E \\) is a depreciation of the dollar. A euro that costs 0.80 instead of 1.00 dollar means \\( E \\) rises from 1.00 to 1.25, an appreciation; a rise in \\( P \\) with \\( E \\) fixed changes the real exchange rate, not the nominal one.",
    "options": [
     {
      "text": "A euro now costs 0.80 dollars instead of 1.00 dollar."
@@ -856,7 +855,6 @@
    "type": "single",
    "concept": "The law of one price (Key result: the law of one price)",
    "stem": "Suppose \\( E = 0.8 \\) euros per dollar and a fishing net costs 60 euros in Mainland. If the law of one price holds for nets, what does a net cost in Islandia?",
-   "explanation": "Equation (1): \\( EP = P^w \\), so \\( P = P^w/E = 60/0.8 = 75 \\) dollars.",
    "options": [
     {
      "text": "48 dollars"
@@ -877,7 +875,6 @@
    "type": "single",
    "concept": "The long-run exchange rate and money (Key result: the long-run exchange rates; steps 1–2)",
    "stem": "Suppose \\( \\bar E = 1.05 \\) euros per dollar in the long run. Islandia's money supply then rises permanently by 50 percent, and nothing else changes in either country. What is the new long-run exchange rate?",
-   "explanation": "Steps 1–2: \\( \\bar P = \\bar M\\bar V/\\bar Y \\) rises by the factor 1.5, so \\( \\bar E = \\bar P^w/\\bar P \\) is divided by 1.5: \\( 1.05/1.5 = 0.70 \\) euros per dollar. A 50 percent rise in prices does not halve \\( \\bar E \\).",
    "options": [
     {
      "text": "1.58 euros per dollar"
@@ -898,7 +895,6 @@
    "type": "multi",
    "concept": "Long-run comparative statics (Exchange rates in the long run, What the model predicts)",
    "stem": "In the long run, under the quantity theory (with velocities \\( \\bar V \\) and \\( \\bar V^w \\) as parameters), which statements about permanent changes are correct? (Select all that apply.)",
-   "explanation": "Step 2: \\( \\bar E = (\\bar M^w/\\bar M)(\\bar V^w/\\bar V)(\\bar Y/\\bar Y^w) \\). Islandia's output enters with \\( +1 \\) (it lowers \\( \\bar P \\)), Mainland's output with \\( -1 \\), and Mainland's velocity with \\( +1 \\) (it raises \\( \\bar P^w \\)).",
    "options": [
     {
      "text": "A 1 percent rise in Islandia's output \\( \\bar Y \\) raises \\( \\bar E \\) by about 1 percent."
@@ -922,7 +918,6 @@
    "type": "single",
    "concept": "The real exchange rate (Model overview, step 3)",
    "stem": "Suppose the real exchange rate between Islandia and Mainland is \\( EP/P^w = 1.2 \\). What does this number say?",
-   "explanation": "Step 3: euros per dollar × dollars per Islandia good × Mainland goods per euro = Mainland goods per Islandia good. A value of 1.2 means Islandia's goods are 20 percent dearer than Mainland's.",
    "options": [
     {
      "text": "One Islandia good trades for 1.2 Mainland goods."
@@ -943,7 +938,6 @@
    "type": "tf",
    "concept": "Nominal and real in the long run (Exchange rates in the long run, What the model predicts)",
    "stem": "Suppose Islandia replaces every 10 old dollars with 1 new dollar, for all prices, wages, and money. Then \\( E \\) rises tenfold, and Islandia's goods become about ten times as expensive for Mainland's buyers.",
-   "explanation": "The classical dichotomy: a reform that divides every dollar amount by 10 multiplies \\( E \\) by 10 and divides \\( P \\) by 10, so the real exchange rate and every real variable stay put.",
    "options": [
     {
      "text": "True"
@@ -958,7 +952,6 @@
    "type": "single",
    "concept": "PPP in growth rates (Key result: PPP in growth rates, equation 4)",
    "stem": "Suppose that, over many years, Islandia's inflation is 6 percent a year and Mainland's is 1 percent. By purchasing power parity, what happens to the dollar against the euro?",
-   "explanation": "Equation (4): \\( g_E \\approx \\pi^w - \\pi = 1 - 6 = -5 \\). The money with the faster inflation loses value at the rate of the inflation gap.",
    "options": [
     {
      "text": "It depreciates by about 7 percent a year."
@@ -979,7 +972,6 @@
    "type": "single",
    "concept": "The real exchange rate in growth rates (Key result: PPP in growth rates, equation 5)",
    "stem": "Suppose that this year \\( E \\) falls by 0.5 percent, Islandia's inflation is 4 percent, and Mainland's inflation is 1.2 percent. By about how much does the real exchange rate \\( EP/P^w \\) change?",
-   "explanation": "Equation (5): \\( g_{RER} \\approx g_E + \\pi - \\pi^w = -0.5 + 4 - 1.2 = 2.3 \\). The dollar fell by less than the inflation gap, so Islandia's goods became dearer relative to Mainland's.",
    "options": [
     {
      "text": "+2.3 percent"
@@ -1000,7 +992,6 @@
    "type": "single",
    "concept": "The Balassa-Samuelson real exchange rate (Key result: the Balassa-Samuelson real exchange rate)",
    "stem": "Suppose \\( \\theta = 1/2 \\) in both countries, and the two ratios \\( A_T/A_N \\) start out equal. Islandia's ratio then rises to 1.96 times Mainland's. By equation (6), what is Islandia's real exchange rate?",
-   "explanation": "Equation (6): \\( RER = (1.96)^{1-\\theta} = 1.96^{1/2} = 1.40 \\). The exponent applies to the ratio, so a 96 percent rise in relative productivity raises the real exchange rate by 40 percent, not by 48.",
    "options": [
     {
      "text": "1.48"
@@ -1021,7 +1012,6 @@
    "type": "multi",
    "concept": "The Balassa-Samuelson mechanism (Why real exchange rates drift: Assumptions and Solving the model)",
    "stem": "Suppose productivity at Harbor Boatworks (traded goods) rises, while productivity in Islandia's cafés and everything in Mainland stay the same. In the Balassa-Samuelson model, which statements are correct? (Select all that apply.)",
-   "explanation": "Steps 1–3: one wage, \\( W = P_TA_T = P_NA_N \\), so \\( P_N = P_TA_T/A_N \\): café prices rise with the boatyard's productivity. Only the nontraded share \\( 1 - \\theta \\) of the price level gets dearer, so a larger \\( \\theta \\) means a smaller effect.",
    "options": [
     {
      "text": "The wage in Islandia's cafés rises, because café workers could switch to the boatyard."
@@ -1042,7 +1032,6 @@
    "type": "tf",
    "concept": "Price levels across countries (Why real exchange rates drift, What the model predicts; Big Mac index)",
    "stem": "In the Balassa-Samuelson model, the country with the higher ratio \\( A_T/A_N \\) has the higher price level, once both price levels are measured in the same currency.",
-   "explanation": "Equation (6): a higher \\( A_T/A_N \\) raises wages and with them the prices of nontraded goods, so the price level in a common currency is higher. Rich countries have a high \\( A_T/A_N \\), so they look expensive.",
    "options": [
     {
      "text": "True"
@@ -1057,7 +1046,6 @@
    "type": "single",
    "concept": "Uncovered interest parity (Key result: uncovered interest parity, equation 8)",
    "stem": "Suppose the Bank of Islandia raises its interest rate \\( i_t \\) by 0.5 point, while Mainland's rate and the anchor \\( E^e_{t+n} \\) stay the same, and investors expect the new gap to last 7 years. By uncovered interest parity, roughly what happens to the dollar today?",
-   "explanation": "Equation (8): \\( \\ln E_t \\approx \\ln E^e_{t+n} + n(i_t - i^w) \\). A half-point gap that lasts 7 years raises the dollar by about \\( 7 \\times 0.5 = 3.5 \\) percent today.",
    "options": [
     {
      "text": "It rises by about 0.5 percent."
@@ -1078,7 +1066,6 @@
    "type": "single",
    "concept": "Uncovered interest parity after the jump (Exchange rates in the short run, step 3)",
    "stem": "Suppose that after a rate rise Islandia's bonds pay \\( i_t = 6 \\) percent and Mainland's bonds pay \\( i^w = 3.9 \\) percent, and the exchange rate has already adjusted to the news. By uncovered interest parity, what must investors expect for the dollar over the next year?",
-   "explanation": "Step 3: \\( E^e_{t+1}/E_t = (1 + i^w)/(1 + i_t) \\), so \\( g^e_E \\approx i^w - i_t = -2.1 \\) percent. Dollar bonds pay 2.1 points more, and the dollar must be expected to lose about as much.",
    "options": [
     {
      "text": "It depreciates by about 9.9 percent."
@@ -1099,7 +1086,6 @@
    "type": "tf",
    "concept": "Long run and short run (Exchange rates in the short run, step 4 and What the model predicts)",
    "stem": "Suppose prices are sticky over the next few weeks. If \\( E \\) rises unexpectedly by 3 percent, the real exchange rate \\( EP/P^w \\) also rises by about 3 percent over those weeks.",
-   "explanation": "Step 4: with sticky prices, \\( \\pi \\approx \\pi^w \\approx 0 \\) over a few weeks, so \\( g_{RER} \\approx g_E \\): every surprise move in \\( E \\) is also a move in the real exchange rate.",
    "options": [
     {
      "text": "True"
@@ -1114,7 +1100,6 @@
    "type": "tf",
    "concept": "The gold standard (Fixed exchange rates and the policy trilemma, step 3)",
    "stem": "Suppose that under a gold standard the United States fixes the price of an ounce of gold at 25 dollars and France fixes it at 100 francs. By the law of one price applied to gold, one dollar is worth 4 francs.",
-   "explanation": "Step 3: under the gold standard, equation (2) applied to gold gives \\( E = P^{gold,w}/P^{gold} = 100/25 = 4 \\) francs per dollar, since 25 dollars and 100 francs buy the same ounce.",
    "options": [
     {
      "text": "True"
@@ -1129,7 +1114,6 @@
    "type": "single",
    "concept": "A peg that markets doubt (Fixed exchange rates and the policy trilemma, step 4)",
    "stem": "Suppose Islandia pegs the dollar to the euro, Mainland's interest rate is 4 percent, and investors start to expect the dollar to lose 20 percent of its value in euros within a year. By equation (7), what interest rate must the Bank of Islandia pay to keep investors holding dollars?",
-   "explanation": "Step 4: \\( 1 + i_t = (1 + i^w)E_{fix}/E^e_{t+1} = 1.04/0.80 = 1.30 \\). The rough rule, \\( 4 + 20 = 24 \\), understates the rate, because a 20 percent fall is not a small change.",
    "options": [
     {
      "text": "24.0 percent"
@@ -1150,7 +1134,6 @@
    "type": "single",
    "concept": "The policy trilemma (Fixed exchange rates and the policy trilemma, What the model predicts)",
    "stem": "In the policy trilemma, a country runs a currency board. Which goal does it give up?",
-   "explanation": "Table of regimes: a currency board keeps a stable rate and free flows and gives up monetary autonomy, because a credible peg with free flows forces \\( i_t = i^w \\), equation (9).",
    "options": [
     {
      "text": "A stable exchange rate."
@@ -1171,7 +1154,6 @@
    "type": "single",
    "concept": "The trilemma model (Fig. 7: The policy trilemma in open economies)",
    "stem": "In the trilemma model of Fig. 7, the foreign central bank raises its rate by 1.25 points, while your economy needs a cut of 0.5 point. Under capital controls, what happens?",
-   "explanation": "Capital controls: \\( \\Delta i = \\Delta i^{need} = -0.5 \\) with \\( E \\) fixed; the cost is that money cannot flow freely. A currency board would have to follow abroad (\\( \\Delta i = +1.25 \\)), and a float would let the currency fall.",
    "options": [
     {
      "text": "Your rate falls by 0.5 point, and your currency depreciates."
@@ -1192,7 +1174,6 @@
    "type": "single",
    "concept": "Reading exchange-rate data (Fig. 1, Other currencies against the dollar; Table 20.1, the Big Mac index)",
    "stem": "Suppose a burger costs 36 pesos in Pesoland, one dollar buys 10 pesos, and the same burger costs 6.00 dollars in the United States. By the burger standard, which statement is correct?",
-   "explanation": "Dollar price = local price / pesos per dollar = 3.60 dollars, 40 percent below the U.S. price of 6.00 dollars. By the burger standard the peso buys too few dollars: it is undervalued.",
    "options": [
     {
      "text": "The peso is overvalued by about 40 percent."
@@ -1213,7 +1194,6 @@
    "type": "single",
    "concept": "The open-economy IS curve (Key result: the open-economy IS curve)",
    "stem": "Suppose \\( \\bar b_i = 1.2 \\), \\( \\bar b_{nx} = 0.8 \\), and \\( \\bar a = 0 \\). The central bank raises the real interest rate from \\( \\bar r = 3 \\) to 4.3 percent. By the open-economy IS curve, what is short-run output \\( \\tilde Y \\)?",
-   "explanation": "Equation (11): \\( \\bar b = \\bar b_i + \\bar b_{nx} = 2 \\), so \\( \\tilde Y = -2 \\times 1.3 = -2.6 \\) percent: −1.56 through investment and −1.04 through net exports.",
    "options": [
     {
      "text": "−1.56 percent"
@@ -1234,7 +1214,6 @@
    "type": "single",
    "concept": "A foreign interest-rate shock in the IS curve (Key results: net exports; the open-economy IS curve)",
    "stem": "Suppose \\( \\bar b_i = 1 \\), \\( \\bar b_{nx} = 0.6 \\), and Islandia starts at potential. Mainland's real interest rate rises 2.5 points above \\( \\bar r \\), and the Bank of Islandia keeps \\( R_t = \\bar r \\). What is Islandia's short-run output \\( \\tilde Y \\)?",
-   "explanation": "Equation (11): \\( \\bar a \\) holds \\( \\bar b_{nx}(\\bar R^w - \\bar r) = 1.5 \\). The higher Mainland rate weakens the dollar and raises net exports; the investment channel stays shut because \\( R_t = \\bar r \\).",
    "options": [
     {
      "text": "1.5 percent"
@@ -1255,7 +1234,6 @@
    "type": "multi",
    "concept": "What moves in the open-economy IS curve (The open-economy IS curve, What the model predicts)",
    "stem": "In the open-economy IS curve, equation (11), which statements are correct? (Select all that apply.)",
-   "explanation": "Equation (11) has the closed-economy form; Mainland's rate and \\( \\bar a_{nx} \\) sit in \\( \\bar a \\), and the trade channel adds \\( \\bar b_{nx} \\) to \\( \\bar b \\). In the long run \\( \\bar R^w = \\bar r \\), so the foreign term drops out and \\( \\bar a = 0 \\).",
    "options": [
     {
      "text": "A recession in Mainland that lowers \\( \\bar a_{nx} \\) shifts Islandia's IS curve to the left."
@@ -1279,7 +1257,6 @@
    "type": "single",
    "concept": "The short-run equilibrium (Key result: the open-economy AD curve and the short-run equilibrium)",
    "stem": "Suppose \\( \\bar b_i = 1 \\), \\( \\bar b_{nx} = 0.5 \\), \\( \\bar m = 1 \\), \\( \\bar\\nu = 1 \\), and \\( \\bar\\pi = 2 \\) percent, with inflation at target in period 0. In period 1, a foreign shock raises \\( \\bar a \\) from 0 to 1. What is Islandia's short-run output in period 1?",
-   "explanation": "Equation (11): \\( \\bar b = \\bar b_i + \\bar b_{nx} = 1.5 \\). Equation (13) with \\( \\pi_0 = \\bar\\pi \\): \\( \\tilde Y_1 = \\bar a/(1 + \\bar b\\bar m\\bar\\nu) = 1/2.5 = 0.4 \\) percent, and \\( \\pi_1 = 2.4 \\) percent.",
    "options": [
     {
      "text": "0.5 percent"
@@ -1300,7 +1277,6 @@
    "type": "single",
    "concept": "Dynamics after a foreign shock (The open economy in the AS/AD model, step 3)",
    "stem": "Suppose \\( \\bar b = 2 \\), \\( \\bar m = 0.8 \\), \\( \\bar\\nu = 1 \\), and \\( \\bar\\pi = 2 \\) percent. A foreign shock raises \\( \\bar a \\) to 2 and keeps it there. Where does Islandia's inflation settle while the shock lasts?",
-   "explanation": "Step 3: the inflation gap heads for \\( x^* = \\bar a/(\\bar b\\bar m) = 1.25 \\). At \\( \\pi = 3.25 \\) percent the Bank's higher real rate exactly offsets the shock, and output is back at potential.",
    "options": [
     {
      "text": "2.0 percent"
@@ -1321,7 +1297,6 @@
    "type": "multi",
    "concept": "The open economy in the AS/AD model (What the model predicts; Fig. 5)",
    "stem": "Compare two versions of Islandia that both start with inflation at target, face the same demand shock \\( \\bar a > 0 \\), and have the same \\( \\bar m \\), \\( \\bar\\nu \\), and \\( \\bar\\pi \\). Version 2 has the larger \\( \\bar b \\). Which statements about version 2 are correct? (Select all that apply.)",
-   "explanation": "The AD curve has slope \\( -1/(\\bar b\\bar m) \\), so a larger \\( \\bar b \\) makes it flatter. For a given \\( \\bar a \\), equation (13) gives a smaller \\( \\tilde Y_1 \\) and so a smaller rise in \\( \\pi_1 \\); the resting gap \\( \\bar a/(\\bar b\\bar m) \\) is smaller too.",
    "options": [
     {
      "text": "Its inflation settles higher while the shock lasts."
@@ -1342,7 +1317,6 @@
    "type": "single",
    "concept": "Spreads and default risk (Key result: spreads and unit labor costs, equation 14)",
    "stem": "Suppose the safe Mainland bond pays 1 percent and the Islandia Treasury's one-year bond pays 6.3 percent. A lender who cares only about the expected return is indifferent between the two. By equation (14), exactly what default probability do investors attach to the Treasury?",
-   "explanation": "Equation (14): \\( (1 - p)(1 + i) = 1 + i^{safe} \\), so \\( p = 1 - 1.01/1.063 \\approx 4.99 \\) percent; the approximation \\( i - i^{safe} = 5.3 \\) overstates it.",
    "options": [
     {
      "text": "4.99 percent"
@@ -1363,7 +1337,6 @@
    "type": "multi",
    "concept": "The interest bill and self-fulfilling crises (The arithmetic of the euro crisis)",
    "stem": "Suppose the Islandia Treasury's debt is 90 percent of GDP and the safe rate is 2 percent. Investors' feared default probability rises from 1 to 6 percent. Using the approximation in equation (14), which statements are correct? (Select all that apply.)",
-   "explanation": "Equation (14): \\( i \\approx 2 + p \\) rises from 3 to 8 percent; the bill \\( i \\times D/Y \\) rises by \\( 0.9 \\times 5 = 4.5 \\) points of GDP. A higher bill makes default more likely, so fears can feed themselves, unless a central bank promise lowers \\( p \\).",
    "options": [
     {
      "text": "The yearly interest bill rises by about 5 points of GDP."
@@ -1387,7 +1360,6 @@
    "type": "single",
    "concept": "Unit labor costs in a currency union (Key result: spreads and unit labor costs, equation 15)",
    "stem": "Suppose Islandia and Mainland share the euro, and firms set prices as a fixed markup over unit labor costs. In Islandia wages grow 4.4 percent a year and output per worker 0.8 percent; in Mainland wages grow 2.2 percent and output per worker 1.3 percent. What happens to Islandia's real exchange rate against Mainland?",
-   "explanation": "Equation (15) and \\( g_{RER} = g_{ULC} - g^w_{ULC} \\) inside a union: \\( 3.6 - 0.9 = 2.7 \\) percent a year. Islandia's goods get dearer relative to Mainland's: it loses competitiveness.",
    "options": [
     {
      "text": "It falls by about 2.7 percent a year."
@@ -1408,7 +1380,6 @@
    "type": "tf",
    "concept": "Competitiveness inside a currency union (The arithmetic of the euro crisis, What the model predicts)",
    "stem": "Suppose Islandia shares Mainland's euro, and its goods have become too dear relative to Mainland's. A fall in the euro against the yen then restores Islandia's competitiveness against Mainland.",
-   "explanation": "Inside a union the nominal exchange rate is fixed at one, so \\( g_{RER} = g_{ULC} - g^w_{ULC} \\). Competitiveness comes back only through wages and productivity, which is slow and painful.",
    "options": [
     {
      "text": "True"
@@ -1423,7 +1394,6 @@
    "type": "tf",
    "concept": "Catching up inside a currency union (Key results: PPP in growth rates and Balassa-Samuelson)",
    "stem": "Suppose Home belongs to a currency union. Output per worker in Home's traded sector grows 6 percent a year and in its nontraded sector 2 percent; in the rest of the union the two grow 2 and 1 percent. With \\( \\theta = 0.6 \\) everywhere and inflation of 2 percent in the rest of the union, the Balassa-Samuelson model puts Home's inflation at about 3.8 percent.",
-   "explanation": "Inside a union \\( g_E = 0 \\), so equation (5) gives \\( g_{RER} = \\pi - \\pi^w \\); the growth form of equation (6) gives \\( g_{RER} = (1-\\theta)[(6 - 2) - (2 - 1)] = 1.2 \\). Home's inflation is \\( 2 + 1.2 = 3.2 \\) percent.",
    "options": [
     {
      "text": "True"
