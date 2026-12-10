@@ -92,6 +92,7 @@ for qf in (R/'ai/quiz').glob('*.json'):   # the Exam set is published without it
  for q in json.loads(qf.read_text())['exam']:
   if set(q)-{'id','type','concept','stem','options'} or any(set(o)!={'text'} for o in q['options']):errors.append(f'{qf.name}: exam item {q.get("id")} carries more than its question')
 tools=json.loads((R/'mcp-dist/tools.json').read_text())
+if 'https://macro102-mcp.vercel.app/mcp' not in (R/'for-ai.html').read_text():errors.append('for-ai.html: the remote MCP address is missing')
 if not (R/f'mcp-dist/macro102_mcp-{tools["version"]}-py3-none-any.whl').is_file():errors.append('mcp-dist: the wheel is missing')
 forai=(R/'for-ai.html').read_text()
 for g in tools['groups']:

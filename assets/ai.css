@@ -45,3 +45,4 @@
 .ai-section:last-child{padding-bottom:50px}
 @media(max-width:1000px){.ai-steps{grid-template-columns:repeat(2,1fr)}.ai-grid,.ai-prompts{grid-template-columns:1fr}}
 @media(max-width:600px){.ai-steps,.ai-layers{grid-template-columns:1fr}.ai-files li{grid-template-columns:1fr}.ai-files .ai-copy{grid-column:1;grid-row:auto;justify-self:start}}
+ul.ai-note{padding-left:1.25rem}ul.ai-note li{margin:6px 0}

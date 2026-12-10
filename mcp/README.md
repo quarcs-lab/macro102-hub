@@ -14,8 +14,11 @@ tool reads it), checks every file against its SHA-256 in `ai/catalog.json`, and 
 else. Everything of the book's own is served; the text, scans, audio and translations of Jones (2024) are not (they are
 not ours to share).
 
-**Changelog.** 1.2.0 (2026-12-10): an HTTP mode (`macro102-mcp-http`, extra `[http]`) for the hosted server on Hugging
-Face Spaces (`mcp/space/`); a long-running server rereads the book every hour (`MACRO102_TTL`). 1.1.0 (2026-12-10): all the book's own materials (`list_materials`, `read_material`, `read_preface`) and
+**Online:** <https://macro102-mcp.vercel.app/mcp> (add it as a custom connector in claude.ai or ChatGPT; Claude Code:
+`claude mcp add --transport http macro102 https://macro102-mcp.vercel.app/mcp`). Deployed from `mcp/vercel/`.
+
+**Changelog.** 1.2.0 (2026-12-10): an HTTP mode (`macro102-mcp-http`, extra `[http]`) for the hosted server on Vercel
+(`mcp/vercel/`); a long-running server rereads the book every hour (`MACRO102_TTL`). 1.1.0 (2026-12-10): all the book's own materials (`list_materials`, `read_material`, `read_preface`) and
 its data (`find_data`, `read_data`). 1.0.0 (2026-12-10): first release.
 
 ## Install

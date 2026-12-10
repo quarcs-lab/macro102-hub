@@ -22,6 +22,7 @@ def section(sid, n, kicker, title, lead, inner):
             f'<h2 id="{sid}-title">{title}</h2><p class="ai-lead">{lead}</p>{inner}</section>')
 
 
+REMOTE = 'https://macro102-mcp.vercel.app/mcp'
 claude_code = f'claude mcp add macro102 -- uvx --from {WHEEL_URL} macro102-mcp'
 desktop = json.dumps({'mcpServers': {'macro102': {'command': 'uvx', 'args': ['--from', WHEEL_URL, 'macro102-mcp']}}}, indent=2)
 vscode = json.dumps({'servers': {'macro102': {'type': 'stdio', 'command': 'uvx', 'args': ['--from', WHEEL_URL, 'macro102-mcp']}}}, indent=2)
@@ -76,16 +77,25 @@ groups = ''.join(f'<div class="ai-card"><p class="eyebrow">{esc(g["group"])}</p>
     f'<dt><code>{esc(t["name"])}</code><span>({esc(", ".join(k if k in t["required"] else k + "?" for k in t["parameters"]))})</span></dt><dd>{esc(t["description"].split(". ")[0].rstrip(".") + ".")}</dd>'
     for t in g['tools']) + '</dl></div>' for g in TOOLS['groups'])
 body += section('mcp', '02', 'THE MCP SERVER', 'Connect your assistant.',
-                f'A <a href="https://modelcontextprotocol.io">Model Context Protocol</a> server that runs on your computer and gives '
-                f'an AI assistant {n_tools} read-only tools over the whole book and all its materials: text, code, outputs, data, quizzes, slides, podcasts and lessons. It needs <a href="https://docs.astral.sh/uv/">uv</a>. '
-                f'On first use it downloads the book’s AI files from this site (about {mb("ai/chunks.json")} for the search index), checks '
+                f'A <a href="https://modelcontextprotocol.io">Model Context Protocol</a> server that gives '
+                f'an AI assistant {n_tools} read-only tools over the whole book and all its materials: text, code, outputs, data, quizzes, slides, podcasts and lessons. Use it two ways: online, with nothing to install (any device, also the phone), or on your own computer. '
+                f'Locally it needs <a href="https://docs.astral.sh/uv/">uv</a>; on first use it downloads the book’s AI files from this site (about {mb("ai/chunks.json")} for the search index), checks '
                 'each against its published SHA-256, and caches it in <code>~/.cache/macro102/</code>. It sends nothing anywhere else.',
-                code_block('Claude Code', claude_code, 'one command in a terminal')
+                '<h3 class="ai-h3">Online <small>nothing to install: the web, the desktop apps and the phone</small></h3>'
+                + code_block('The server address', REMOTE, 'streamable HTTP, read-only, no login')
+                + '<ul class="ai-note"><li><strong>Claude</strong> (claude.ai, Desktop, phone): Settings → Connectors → '
+                  '<em>Add custom connector</em>, name it macro102 and paste the address. Connectors added on the web also appear '
+                  'in the phone app.</li><li><strong>ChatGPT</strong>: Settings → Apps &amp; Connectors → Advanced → turn on '
+                  '<em>Developer mode</em>, then <em>Create</em> a connector with the address, no authentication.</li>'
+                  '<li><strong>Claude Code</strong>: <code>claude mcp add --transport http macro102 ' + REMOTE + '</code></li>'
+                  '<li>Any other client that takes an MCP URL. The first question after a quiet spell can take a few seconds.</li></ul>'
+                + '<h3 class="ai-h3">On your computer <small>faster, works offline once cached</small></h3>'
+                + code_block('Claude Code', claude_code, 'one command in a terminal')
                 + code_block('Claude Desktop, Cursor and other clients', desktop, 'claude_desktop_config.json · .cursor/mcp.json')
                 + code_block('VS Code', vscode, '.vscode/mcp.json')
                 + '<p class="ai-note">Then ask, for example: <em>“Use macro102 to explain why the Fed raised rates in 2022.”</em> '
-                  'Your assistant calls <code>frame_question</code> first and answers through the book. ChatGPT, Gemini and the Claude '
-                  'web app cannot start a local server: use <a href="#chat">llms.txt or the knowledge pack</a> there.</p>'
+                  'Your assistant calls <code>frame_question</code> first and answers through the book. Where an assistant takes no '
+                  'MCP connector (Gemini, NotebookLM), use <a href="#chat">llms.txt or the knowledge pack</a>.</p>'
                 + f'<h3 class="ai-h3">The tools <small>read from the server itself, version {esc(TOOLS["version"])}</small></h3><div class="ai-grid">{groups}</div>'
                 + '<p class="ai-note">Prompts (ready-made workflows in clients that show them): '
                 + ', '.join(f'<code>{esc(p["name"])}</code> ({esc(p["description"].rstrip("."))})' for p in TOOLS['prompts'])
