@@ -110,3 +110,14 @@ async def test_read_data_from_github(mcp_call):
     assert r["rows"] and r["matching_rows"] > 50
     bad = await mcp_call("read_data", path="data/nope.csv")
     assert "error" in bad
+
+
+def test_http_app():
+    from starlette.testclient import TestClient
+    from macro102_mcp.http import build_app
+    with TestClient(build_app()) as c:
+        assert c.get("/health").json()["ok"]
+        assert "/mcp" in c.get("/").text
+        r = c.post("/mcp", headers={"accept": "application/json, text/event-stream"},
+                   json={"jsonrpc": "2.0", "id": 1, "method": "tools/list"})
+        assert r.status_code == 200 and len(r.json()["result"]["tools"]) == 22

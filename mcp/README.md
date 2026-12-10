@@ -14,7 +14,8 @@ tool reads it), checks every file against its SHA-256 in `ai/catalog.json`, and 
 else. Everything of the book's own is served; the text, scans, audio and translations of Jones (2024) are not (they are
 not ours to share).
 
-**Changelog.** 1.1.0 (2026-12-10): all the book's own materials (`list_materials`, `read_material`, `read_preface`) and
+**Changelog.** 1.2.0 (2026-12-10): an HTTP mode (`macro102-mcp-http`, extra `[http]`) for the hosted server on Hugging
+Face Spaces (`mcp/space/`); a long-running server rereads the book every hour (`MACRO102_TTL`). 1.1.0 (2026-12-10): all the book's own materials (`list_materials`, `read_material`, `read_preface`) and
 its data (`find_data`, `read_data`). 1.0.0 (2026-12-10): first release.
 
 ## Install
@@ -24,7 +25,7 @@ Needs [uv](https://docs.astral.sh/uv/). The wheel is served by the hub website.
 **Claude Code**
 
 ```sh
-claude mcp add macro102 -- uvx --from https://quarcs-lab.github.io/macro102-hub/mcp/macro102_mcp-1.1.0-py3-none-any.whl macro102-mcp
+claude mcp add macro102 -- uvx --from https://quarcs-lab.github.io/macro102-hub/mcp/macro102_mcp-1.2.0-py3-none-any.whl macro102-mcp
 ```
 
 **Claude Desktop** (`claude_desktop_config.json`), **Cursor** (`.cursor/mcp.json`) and other clients:
@@ -34,7 +35,7 @@ claude mcp add macro102 -- uvx --from https://quarcs-lab.github.io/macro102-hub/
   "mcpServers": {
     "macro102": {
       "command": "uvx",
-      "args": ["--from", "https://quarcs-lab.github.io/macro102-hub/mcp/macro102_mcp-1.1.0-py3-none-any.whl", "macro102-mcp"]
+      "args": ["--from", "https://quarcs-lab.github.io/macro102-hub/mcp/macro102_mcp-1.2.0-py3-none-any.whl", "macro102-mcp"]
     }
   }
 }

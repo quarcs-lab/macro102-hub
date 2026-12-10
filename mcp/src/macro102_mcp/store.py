@@ -14,6 +14,7 @@ import math
 import os
 import re
 import threading
+import time
 import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -60,10 +61,22 @@ class Store:
         self._catalog: dict | None = None
         self._json: dict[str, object] = {}
         self._index = None
+        self._checked = 0.0
+        self.ttl = float(os.environ.get("MACRO102_TTL", "0"))    # seconds; >0 on a long-running server: pick up book updates
 
     # ------------------------------------------------------------------ files
     def catalog(self) -> dict:
         with self._lock:
+            if self.ttl and self._catalog is not None and time.time() - self._checked > self.ttl:
+                before = self._digest
+                self._catalog = None
+                try:
+                    self.catalog()
+                finally:
+                    self._checked = time.time()
+                if self._digest != before:                 # the book changed: forget parsed files and the index
+                    self._json, self._index = {}, None
+                return self._catalog
             if self._catalog is None:
                 local = self.cache / "ai" / "catalog.json"
                 try:
@@ -77,6 +90,8 @@ class Store:
                         raise RuntimeError(f"cannot reach {self.base}ai/catalog.json and there is no cached copy") from None
                 self._catalog = json.loads(local.read_text())
                 self._catalog["by_path"] = {f["path"]: f for f in self._catalog["files"]}
+                self._checked = time.time()
+                self._digest = self._sha_all(self._catalog)
             return self._catalog
 
     def path(self, rel: str) -> Path:
@@ -96,6 +111,10 @@ class Store:
             p.parent.mkdir(parents=True, exist_ok=True)
             p.write_bytes(r.content)
             return p
+
+    @staticmethod
+    def _sha_all(cat: dict) -> str:
+        return hashlib.sha256("".join(f["sha256"] for f in cat["files"]).encode()).hexdigest()
 
     @staticmethod
     def _sha(p: Path) -> str:
