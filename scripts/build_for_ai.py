@@ -99,7 +99,8 @@ body = ('<section class="ai-hero"><div class="shell ai-hero-grid"><div class="ai
         'Your questions are answered through the book’s chapters, models and data first, and news and web results are '
         'then sorted into that frame, so everything new lands in a structure you already know.</p>'
         '<div class="ai-hero-actions"><a class="button primary" href="#online">Connect in one minute <span aria-hidden="true">→</span></a>'
-        '<a class="button ai-ghost" href="#how">See how it works</a></div>'
+        '<a class="button ai-ghost" href="#how">See how it works</a>'
+        '<a class="button ai-ghost ai-free" href="#muse"><span class="ai-free-tag">Free</span> with Meta Muse</a></div>'
         f'<ul class="ai-hero-facts"><li><b>{n_tools}</b> tools</li><li><b>{len(AI_BOOK["chapters"])}</b> chapters and appendices</li>'
         f'<li><b>{AI_BOOK["data"]["files"]}</b> data files</li><li><b>0</b> sign-ups</li></ul></div>'
         '<div class="ai-hero-art">' + img('hero', 'An open book with a glowing lens rising from it: scattered news, charts and data flow '
@@ -108,7 +109,7 @@ body = ('<section class="ai-hero"><div class="shell ai-hero-grid"><div class="ai
 
 # ------------------------------------------------------------------------------------------------ route chooser
 routes = [('student', 'I am a student', 'Ask questions, get explanations in the book’s notation, quiz yourself.',
-           'Add the online connector to Claude or ChatGPT', '#online'),
+           'No paid plan? Connect for free with Meta Muse', '#muse'),
           ('instructor', 'I teach', 'Turn news into class activities, map a course, write new problems from the book’s data.',
            'Start with the instructor prompts', '#prompts'),
           ('developer', 'I build things', 'Plain files, an open index and an MCP server you can run, test or extend.',
@@ -185,6 +186,42 @@ body += section('ways', '02', 'FOUR WAYS IN', 'Pick the way that suits you.',
                 'All four reach the same content. The online connector is the easiest: one address, any device, no install.',
                 f'<div class="ai-ways">{cards}</div>' + online + local + chat)
 
+# ------------------------------------------------------------------------------------------------ free option: Meta Muse
+MUSE_ASK = f'Create a custom connector called macro102 for the remote MCP server at {REMOTE} (public, no sign-in or API key).'
+MUSE_Q = ('Will AI raise productivity growth? Answer through the macro102 book: frame it with the book first, '
+          'then outside evidence, then how they fit. Keep it short.')
+muse = ('<div class="ai-online ai-muse"><div class="ai-online-copy">'
+        + img('icon-muse', '', 'ai-muse-icon', 240, 240)
+        + '<p class="eyebrow">Meta Muse · free account</p><h3>Ask Muse to connect the book.</h3>'
+          '<p class="ai-note">Muse, Meta’s personal AI assistant, is free to use up to a usage limit. It has no form for '
+          'connectors you add yourself: you ask for one in a chat, and Muse sets it up.</p>'
+          '<ol class="ai-howto">'
+          '<li><strong>Open Muse</strong> at <a href="https://muse.ai/">muse.ai</a> (or the Muse app) and sign in with a '
+          'Meta account. A <em>side chat</em> keeps the setup apart from your main chat.</li>'
+          '<li><strong>Send this request:</strong>' + code_block('Paste into Muse', MUSE_ASK, 'one message') + '</li>'
+          '<li><strong>Say OK.</strong> Muse explains what it will set up and waits. When it asks to share information with '
+          '<code>macro102-mcp.vercel.app</code>, choose <em>Allow once</em>, or <em>Always allow this site</em> so it '
+          'stops asking.</li>'
+          '<li><strong>Ask your question.</strong> Muse lists the server’s ' + str(n_tools) + ' read-only tools, tests one, '
+          'and from then on uses the book in any chat:' + code_block('Try it', MUSE_Q, 'same question as above') + '</li></ol>'
+          '<p class="ai-note"><strong>On your phone:</strong> the connector belongs to your Muse account, so the Muse app '
+          'on iOS and Android can use it too. You can also send the same request from the app. We tested the setup on the web.</p>'
+          '<p class="ai-note">Meta does not review custom connectors. This one only reads the book: it asks for no login, '
+          'stores no key and receives only the questions Muse sends it.</p></div>'
+        + shot('muse-connector', 'A Muse side chat: the request to create the macro102 custom connector, and Muse replying '
+               'that macro102 is set up and verified, with 22 read-only tools.', 'Muse sets up the connector and checks it '
+               'on its own. (The user’s name is blurred.)')
+        + '</div><div class="ai-answer ai-muse-answer">'
+        + shot('muse-allow', 'Muse asking: Allow Muse to share information with macro102-mcp.vercel.app? with the buttons '
+               'Allow once, Always allow this site and Deny.', 'The one permission Muse asks for.')
+        + shot('muse-answer', 'Muse answering “Will AI raise productivity growth?” through the macro102 book: the Romer '
+               'model of Chapter 6 with its equations first, then outside evidence, then how they fit.',
+               'A real Muse answer with the connector: the book first, then the evidence, then how they fit.', tall=True)
+        + '</div>')
+body += section('muse', '03', 'FREE OPTION', 'Free option: Meta Muse',
+                'No paid plan? Muse, Meta’s personal AI assistant, has a generous free account and can use the book’s '
+                'online server. Connecting it takes one message.', muse)
+
 # ------------------------------------------------------------------------------------------------ what the AI can read
 chs = AI_BOOK['chapters']
 have = lambda k: sum(1 for c in chs if k in c.get('materials', {}))
@@ -197,7 +234,7 @@ mats = [('📖', 'Chapter text', f'{len(chs)} chapters and appendices, with math
         ('🎙️', 'Podcasts', f'{have("podcast transcript")} English and {have("podcast transcript (Japanese)")} Japanese transcripts', 'lavender'),
         ('🖥️', 'Slides and activities', f'{have("lecture slides")} decks, {have("class activities (AhaSlides)")} interactive class sets', 'gold'),
         ('🗾', 'Japanese lessons', f'{have("Japanese lesson (N1 study page)")} study pages', 'blue')]
-body += section('content', '03', 'WHAT YOUR AI CAN READ', 'The whole book, not just the text.',
+body += section('content', '04', 'WHAT YOUR AI CAN READ', 'The whole book, not just the text.',
                 'Every material of the book is open to the server and the files, chapter by chapter.',
                 '<ul class="ai-mats">' + ''.join(f'<li class="{c}"><span class="ai-mat-ic" aria-hidden="true">{e}</span><strong>{t}</strong><span>{d}</span></li>'
                                                 for e, t, d, c in mats) + '</ul>'
@@ -213,7 +250,7 @@ for i, (aud, lead, items) in enumerate(prompts):
         tag = '<span class="ai-tag">connector</span>' if need == 'mcp' else '<span class="ai-tag web">any AI</span>'
         pr += f'<div class="ai-prompt"><div><strong>{esc(t)}</strong>{tag}<button type="button" class="ai-copy" data-copy="{esc(text)}">Copy</button></div><p>{esc(text)}</p></div>'
     pr += '</div></div>'
-body += section('prompts', '04', 'EXAMPLE PROMPTS', 'Start with one of these.',
+body += section('prompts', '05', 'EXAMPLE PROMPTS', 'Start with one of these.',
                 'Copy a prompt into your assistant. Those marked “connector” use the server; the others work in any assistant that can read a web page.', pr)
 
 # ------------------------------------------------------------------------------------------------ developers
@@ -250,13 +287,13 @@ dev = (details(f'The {n_tools} tools of the server', f'read from the server itse
                  'tests and changelog: <a href="https://github.com/quarcs-lab/macro102-hub/tree/main/mcp">github.com/quarcs-lab/macro102-hub/mcp</a>. '
                  f'The package: <a href="{WHEEL_URL}">{WHEEL}</a>. The online server runs the same package over streamable HTTP '
                  '(stateless, read-only, rate-limited) and rereads the book every hour.</p>', 'source'))
-body += section('developers', '05', 'FOR DEVELOPERS', 'Everything, open to any tool.',
+body += section('developers', '06', 'FOR DEVELOPERS', 'Everything, open to any tool.',
                 'The details behind the connector: the tools, the files and the code. Open a panel to see it.', dev)
 
 # ------------------------------------------------------------------------------------------------ cite
 cite = ('Mendez, C. (2026). Data Science and Macroeconomic Models: An AI-powered Python companion to intermediate '
         'macroeconomics. https://quarcs-lab.github.io/macro102-site/')
-body += section('cite', '06', 'CITE AND REUSE', 'Credit the book.',
+body += section('cite', '07', 'CITE AND REUSE', 'Credit the book.',
                 'The book, its code and these files are CC BY-NC 4.0: free to use, share and adapt for non-commercial purposes, '
                 'with credit. An AI answer that uses the book should link the sections it used.',
                 code_block('Citation', cite))

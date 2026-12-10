@@ -51,3 +51,8 @@ chart and a pointer. Iconic, centered.
 ## icon-developer (square)
 A single isometric object centered: a laptop with abstract code-like colored lines on the screen, floating curly
 bracket shapes made of glowing cyan glass beside it (shapes only, not letters). Iconic, centered.
+
+## icon-muse (square)
+A single isometric object centered: an open gift box made of soft navy panels with a golden ribbon, and rising out of
+it a friendly rounded chat bubble glowing cyan, with a thin cyan beam linking the bubble to a small open book floating
+beside it. Small, iconic, centered with lots of space. No logos, no letters, no text anywhere.

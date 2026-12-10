@@ -95,6 +95,7 @@ tools=json.loads((R/'mcp-dist/tools.json').read_text())
 fa=(R/'for-ai.html').read_text()
 if 'https://macro102-mcp.vercel.app/mcp' not in fa:errors.append('for-ai.html: the remote MCP address is missing')
 if 'Jones' in fa.split('class="ai-page"',1)[-1].split('<footer',1)[0]:errors.append('for-ai.html: the page mentions Jones')
+if 'id="muse"' not in fa or 'shots/muse-answer.webp' not in fa:errors.append('for-ai.html: the Meta Muse section or its answer screenshot is missing')
 for m in re.finditer(r'<img [^>]*src="(assets/ai/[^"]+)"[^>]*>',fa):
  if not (R/m.group(1)).is_file():errors.append(f'for-ai.html: missing image {m.group(1)}')
  if 'alt=' not in m.group(0):errors.append(f'for-ai.html: no alt text on {m.group(1)}')

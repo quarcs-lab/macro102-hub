@@ -160,3 +160,14 @@ html.light .ai-page{--gold:#b7791f;--green:#047857}
  .ai-tab{white-space:nowrap}
  .ai-route-icon{width:72px;height:72px}
 }
+
+/* free option: Meta Muse */
+.ai-free{gap:10px}
+.ai-free-tag{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--gold,#f4b942);color:#0b1630}
+.ai-muse{margin-top:8px;background:linear-gradient(135deg,color-mix(in srgb,var(--gold,#f4b942) 10%,var(--surface)),var(--surface));border-color:color-mix(in srgb,var(--gold,#f4b942) 40%,var(--line))}
+.ai-muse-icon{width:96px;height:96px;border-radius:16px;background:var(--navy);float:right;margin:0 0 10px 14px}
+.ai-muse .ai-howto .ai-code,.ai-muse .ai-howto pre{margin-top:8px}
+.ai-muse-answer{grid-template-columns:1fr 1.4fr}
+.ai-muse-answer .ai-shot+.ai-shot{grid-column:auto}
+@media (max-width:1000px){.ai-muse-answer{grid-template-columns:1fr}}
+@media (max-width:600px){.ai-muse-icon{width:64px;height:64px}}
