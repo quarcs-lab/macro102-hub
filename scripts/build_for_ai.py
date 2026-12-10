@@ -193,7 +193,7 @@ MUSE_Q = ('Will AI raise productivity growth? Answer through the macro102 book: 
 muse = ('<div class="ai-online ai-muse"><div class="ai-online-copy">'
         + img('icon-muse', '', 'ai-muse-icon', 240, 240)
         + '<p class="eyebrow">Meta Muse · free account</p><h3>Ask Muse to connect the book.</h3>'
-          '<p class="ai-note">Muse, Meta’s personal AI assistant, is free to use up to a usage limit. It has no form for '
+          '<p class="ai-note">Muse, Meta’s personal AI assistant, is free to use up to a weekly usage limit (we tested on a free account). It has no form for '
           'connectors you add yourself: you ask for one in a chat, and Muse sets it up.</p>'
           '<ol class="ai-howto">'
           '<li><strong>Open Muse</strong> at <a href="https://muse.ai/">muse.ai</a> (or the Muse app) and sign in with a '

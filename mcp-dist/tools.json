@@ -1,7 +1,7 @@
 {
  "server": "macro102",
  "package": "macro102-mcp",
- "version": "1.2.0",
+ "version": "1.2.1",
  "groups": [
   {
    "group": "the learning filter",

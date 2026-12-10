@@ -32,6 +32,13 @@ async def test_frame_question_finds_the_model(mcp_call, question, expect):
     assert all(s["url"].startswith(f["url"]) for s in f["sections"])
 
 
+async def test_frame_question_preface_words(mcp_call):
+    """Words the preface matches best (it is in the index but is not a chapter) must not break the ranking."""
+    r = await mcp_call("frame_question", question="How is this book organized: data, stylized facts, then models, "
+                       "with AI-powered Python notebooks and a preface?", max_chapters=5)
+    assert r["frame"] and all(f["id"] != "preface" for f in r["frame"])
+
+
 async def test_map_outside_info(mcp_call):
     news = ("The European Central Bank cut its deposit rate by a quarter point on Thursday as euro-area inflation "
             "eased toward its 2 percent target, while growth stayed weak.")

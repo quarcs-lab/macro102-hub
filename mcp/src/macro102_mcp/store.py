@@ -237,13 +237,13 @@ class Store:
             per[c["chapter"]].append((s, c))
         top = max((s for s, _ in hits), default=1.0)
         topic = self.topic_hits(text)
+        chs = {c["id"]: c for c in self.book["chapters"]}
         scores = {}
-        for cid in set(per) | set(topic):
+        for cid in (set(per) | set(topic)) & set(chs):   # chapters only: the preface and other extra texts are not ranked
             best = sorted((s for s, _ in per.get(cid, [])), reverse=True)[:3]
             textual = (best[0] + 0.4 * sum(best[1:])) / top if best else 0.0
             scores[cid] = textual + 2.0 * min(len(set(topic.get(cid, []))), 3)
         ranked = sorted(scores, key=lambda c: -scores[c])[:limit]
-        chs = {c["id"]: c for c in self.book["chapters"]}
         out = []
         for cid in ranked:
             secs = [c for _, c in sorted(per.get(cid, []), key=lambda x: -x[0]) if c["kind"] != "podcast"][:4]
