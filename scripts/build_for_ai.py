@@ -52,73 +52,161 @@ prompts = [
     ]),
 ]
 
-steps = [('1', 'Ask', 'A question in your own words, or a news story, a chart or a paper you want to understand.'),
-         ('2', 'Frame', 'The server finds the chapters, models, Key results, notation and sections of the book that fit, and the chapters to read first.'),
-         ('3', 'Fill', 'Your assistant adds outside information (web search, new data) and files each piece under a model and a variable, labelled as outside the book.'),
-         ('4', 'Check', 'It ends with a Check-your-understanding question, a practice problem or the quiz, and links to the figures, slides and podcast.')]
+steps = [('Ask', 'Your question in your own words, or a news story, a chart or a paper you want to understand.'),
+         ('Frame', 'The book finds the chapters, models, key results and notation that fit, and what to read first.'),
+         ('Fill', 'Your assistant adds outside evidence (web search, new data) and files each piece under a model, labelled as outside the book.'),
+         ('Check', 'It closes with a check question, a practice problem or a quiz, and links to figures, slides and podcasts.')]
 
-body = intro('FOR AI · MCP SERVER · LLMS.TXT · KNOWLEDGE PACK',
-             'The book as a<br><span>learning filter</span> for AI.',
-             'Connect your AI assistant to the book. It answers your macroeconomics questions through the book’s chapters, '
-             'models and notation first, and then fits news, web results and new data into that frame, so new information '
-             'lands in a structure you already know.')
-body += ('<div class="shell ai-quick"><a class="button primary" href="#mcp">Connect the MCP server <span aria-hidden="true">↓</span></a>'
-         '<a class="button secondary" href="#chat">Use it in any chat AI <span aria-hidden="true">↓</span></a>'
-         f'<a class="text-link" href="llms.txt">llms.txt</a><a class="text-link" href="llms-full.txt">llms-full.txt</a>'
-         f'<a class="text-link" href="ai/macro102-knowledge-pack.zip">Knowledge pack (zip)</a></div>')
-body += section('filter', '01', 'HOW IT WORKS', 'Book first, the world second.',
-                'The book gives every answer a frame: a model, its equations, its running example Islandia, and the data behind '
-                'its figures. Outside information is then sorted into that frame instead of piling up beside it.',
-                '<ol class="ai-steps">' + ''.join(f'<li><span class="ai-step-n">{n}</span><h3>{t}</h3><p>{d}</p></li>' for n, t, d in steps) + '</ol>'
-                + '<div class="ai-layers"><p class="eyebrow">EVERY ANSWER IN THREE LABELLED LAYERS</p><div><strong>What the book says</strong><span>the model, notation and Islandia, with links to the sections</span></div>'
-                  '<div><strong>What is new or outside</strong><span>news, web results and data, each with its source and date</span></div>'
-                  '<div><strong>How they fit</strong><span>where the outside facts confirm, update or challenge the model</span></div></div>')
+
+def img(name, alt, cls='', w=None, h=None, eager=False):
+    size = f' width="{w}" height="{h}"' if w else ''
+    return (f'<img class="{cls}" src="assets/ai/{name}.webp" alt="{esc(alt)}"{size} '
+            f'{"fetchpriority=" + chr(34) + "high" + chr(34) if eager else "loading=" + chr(34) + "lazy" + chr(34)} decoding="async">')
+
+
+def shot(name, alt, caption):
+    """A real screenshot, if it has been taken (assets/ai/shots/<name>.webp)."""
+    f = R / 'assets/ai/shots' / f'{name}.webp'
+    if not f.is_file():
+        return ''
+    from PIL import Image
+    with Image.open(f) as im:
+        w, h = im.size
+    return (f'<figure class="ai-shot"><div class="ai-shot-frame"><img src="assets/ai/shots/{name}.webp" alt="{esc(alt)}" '
+            f'width="{w}" height="{h}" loading="lazy" decoding="async"></div><figcaption>{caption}</figcaption></figure>')
+
+
+def details(title, sub, inner, did):
+    return (f'<details class="ai-details" id="{did}"><summary><span><strong>{title}</strong><small>{sub}</small></span>'
+            f'<span class="ai-chev" aria-hidden="true"></span></summary><div class="ai-details-body">{inner}</div></details>')
+
+
+# ------------------------------------------------------------------------------------------------ hero
+body = ('<section class="ai-hero"><div class="shell ai-hero-grid"><div class="ai-hero-copy">'
+        '<p class="eyebrow">For AI · MCP connector · llms.txt · knowledge pack</p>'
+        '<h1>Ask any AI.<br><span>Learn through the book.</span></h1>'
+        '<p class="ai-hero-lead">Connect ChatGPT, Claude or any AI assistant to <em>Data Science and Macroeconomic Models</em>. '
+        'Your questions are answered through the book’s chapters, models and data first, and news and web results are '
+        'then sorted into that frame, so everything new lands in a structure you already know.</p>'
+        '<div class="ai-hero-actions"><a class="button primary" href="#online">Connect in one minute <span aria-hidden="true">→</span></a>'
+        '<a class="button ai-ghost" href="#how">See how it works</a></div>'
+        f'<ul class="ai-hero-facts"><li><b>{n_tools}</b> tools</li><li><b>{len(AI_BOOK["chapters"])}</b> chapters and appendices</li>'
+        f'<li><b>{AI_BOOK["data"]["files"]}</b> data files</li><li><b>0</b> sign-ups</li></ul></div>'
+        '<div class="ai-hero-art">' + img('hero', 'An open book with a glowing lens rising from it: scattered news, charts and data flow '
+                                         'in on the left and come out sorted into neat rows of cards on the right.', w=1600, h=900, eager=True)
+        + '</div></div></section>')
+
+# ------------------------------------------------------------------------------------------------ route chooser
+routes = [('student', 'I am a student', 'Ask questions, get explanations in the book’s notation, quiz yourself.',
+           'Add the online connector to Claude or ChatGPT', '#online'),
+          ('instructor', 'I teach', 'Turn news into class activities, map a course, write new problems from the book’s data.',
+           'Start with the instructor prompts', '#prompts'),
+          ('developer', 'I build things', 'Plain files, an open index and an MCP server you can run, test or extend.',
+           'Go to the developer details', '#developers')]
+body += ('<section class="shell ai-routes" aria-label="Choose your route">' + ''.join(
+    f'<a class="ai-route" href="{href}">{img("icon-" + k, "", "ai-route-icon", 240, 240)}<span class="ai-route-text">'
+    f'<strong>{t}</strong><span>{d}</span><em>{cta} <span aria-hidden="true">→</span></em></span></a>'
+    for k, t, d, cta, href in routes) + '</section>')
+
+# ------------------------------------------------------------------------------------------------ how it works
+body += section('how', '01', 'HOW IT WORKS', 'Book first, the world second.',
+                'The book gives every answer a frame: a model, its equations, the running example of Islandia and the data behind '
+                'its figures. Outside information is then filed into that frame instead of piling up beside it.',
+                '<figure class="ai-flow">' + img('workflow', 'Four connected islands: a student asking a question at a desk, an open book '
+                                                 'selecting the right chapter, a globe and newspapers filed into a drawer, and a '
+                                                 'checklist with a shield.', w=1600, h=508)
+                + '<ol class="ai-flow-steps">' + ''.join(f'<li><span class="ai-step-n">{i}</span><h3>{t}</h3><p>{d}</p></li>'
+                                                         for i, (t, d) in enumerate(steps, 1)) + '</ol></figure>'
+                + '<div class="ai-answer"><div class="ai-answer-copy"><p class="eyebrow">Every answer in three labelled layers</p>'
+                  '<h3>“Will AI raise productivity growth?”</h3>'
+                  '<div class="ai-layer l1"><strong>1 · What the book says</strong><span>The Romer model of Chapter 6: ideas drive '
+                  'long-run growth, so AI that helps research lifts the level of income for good and growth for a while.</span></div>'
+                  '<div class="ai-layer l2"><strong>2 · What is new or outside</strong><span>Recent studies and surveys, each with '
+                  'its source and date: gains so far are real at the firm level and small in aggregate productivity.</span></div>'
+                  '<div class="ai-layer l3"><strong>3 · How they fit</strong><span>The evidence matches the model’s timing; a lasting '
+                  'rise in growth would need AI to scale up the production of ideas itself.</span></div></div>'
+                + (shot('claude-code-answer', 'Claude Code answering “Will AI raise productivity growth?” with the macro102 server: '
+                        'what the book says, outside sources, and how they fit.', 'A real answer in Claude Code, using the online server.')
+                   or '')
+                + '</div>')
+
+# ------------------------------------------------------------------------------------------------ ways in
+ways = [('online', 'Online connector', 'Recommended · nothing to install', 'Claude (web, desktop, phone), ChatGPT, Claude Code and any client that takes an MCP address.', '#online'),
+        ('local', 'On your computer', 'Fast · works offline once cached', 'Run the same server locally in Claude Code, Claude Desktop, Cursor or VS Code.', '#local'),
+        ('chat', 'Any chat AI', 'No connector needed', 'Point Gemini, NotebookLM or any assistant to llms.txt and the book-first instructions.', '#chat'),
+        ('pack', 'Knowledge pack', f'One zip · {mb("ai/macro102-knowledge-pack.zip")}', 'Upload everything to a Claude or ChatGPT Project, a Gemini Gem or NotebookLM.', '#chat')]
+cards = ''.join(f'<a class="ai-way" href="{href}">{img("icon-" + k, "", "ai-way-icon", 240, 240)}<span class="ai-way-tag">{tag}</span>'
+                f'<strong>{t}</strong><span>{d}</span></a>' for k, t, tag, d, href in ways)
+online = ('<div class="ai-online" id="online"><div class="ai-online-copy"><p class="eyebrow">Online connector · recommended</p>'
+          '<h3>Paste one address. That is all.</h3>'
+          + code_block('The server address', REMOTE, 'read-only · no login · free')
+          + '<ol class="ai-howto">'
+            '<li><strong>Claude</strong> (claude.ai, desktop app, phone): <em>Settings → Connectors → Add custom connector</em>. '
+            'Name it <code>macro102</code>, paste the address and add it. It then appears in the phone app too.</li>'
+            '<li><strong>ChatGPT</strong>: <em>Settings → Apps &amp; Connectors → Advanced</em>, turn on <em>Developer mode</em>, '
+            'then <em>Create</em> a connector with the address and no authentication.</li>'
+            f'<li><strong>Claude Code</strong>: <code>claude mcp add --transport http macro102 {REMOTE}</code></li>'
+            '<li>Then ask: <em>“Using macro102, will AI raise productivity growth?”</em> The first question after a quiet spell '
+            'can take a few seconds.</li></ol></div>'
+          + shot('claude-connector', 'The Add custom connector dialog in claude.ai with the name macro102 and the server address.',
+                 'Adding the connector in claude.ai.')
+          + '</div>')
+local = details('On your computer', f'Install with uv · the same {n_tools} tools, cached in ~/.cache/macro102',
+                '<p class="ai-note">It needs <a href="https://docs.astral.sh/uv/">uv</a>. On first use it downloads the book’s AI files '
+                f'from this site (about {mb("ai/chunks.json")} for the search index), checks each against its published SHA-256, '
+                'and caches them. It sends nothing anywhere else.</p>'
+                + code_block('Claude Code', claude_code, 'one command in a terminal')
+                + code_block('Claude Desktop, Cursor and other clients', desktop, 'claude_desktop_config.json · .cursor/mcp.json')
+                + code_block('VS Code', vscode, '.vscode/mcp.json'), 'local')
+files = [('llms.txt', 'A short map of the book for AI: how to use it, every chapter with its question and links.'),
+         ('llms-full.txt', f'The whole book in one file ({mb("llms-full.txt")}), as Markdown.'),
+         ('ai/macro102-knowledge-pack.zip', f'Every Markdown file in one zip ({mb("ai/macro102-knowledge-pack.zip")}): chapters, code, outputs, quizzes, podcasts, slides.')]
+chat = ('<div class="ai-chat" id="chat"><div><p class="eyebrow">Any chat AI · knowledge pack</p><h3>No connector? Give it the book.</h3>'
+        '<p class="ai-note">Paste a link or upload the pack in ChatGPT, Claude, Gemini or NotebookLM. Add the instructions to a '
+        'Project or a Gem so that every answer uses the book as its frame.</p>'
+        '<ul class="ai-files">' + ''.join(f'<li><a href="{f}">{f}</a><span>{esc(d)}</span><button type="button" class="ai-copy" data-copy="{HUB}{f}">Copy link</button></li>' for f, d in files) + '</ul></div>'
+        '<div>' + code_block('Book-first instructions for a Project or a Gem', custom, 'paste, then upload the knowledge pack')
+        + '<p class="ai-note"><strong>NotebookLM:</strong> unzip the pack, add the chapters you study as sources, and ask it to answer '
+          '“through the book’s models, then with outside information labelled as such”.</p></div></div>')
+body += section('ways', '02', 'FOUR WAYS IN', 'Pick the way that suits you.',
+                'All four reach the same content. The online connector is the easiest: one address, any device, no install.',
+                f'<div class="ai-ways">{cards}</div>' + online + local + chat)
+
+# ------------------------------------------------------------------------------------------------ what the AI can read
+chs = AI_BOOK['chapters']
+have = lambda k: sum(1 for c in chs if k in c.get('materials', {}))
+mats = [('📖', 'Chapter text', f'{len(chs)} chapters and appendices, with math and the Islandia example', 'blue'),
+        ('🧮', 'Every line of code', f'{have("code")} notebooks, model and chart code', 'lavender'),
+        ('📊', 'Outputs and charts', f'{have("notebook edition (saved outputs and charts)")} notebooks with saved results', 'green'),
+        ('🗂️', 'Data files', f'{AI_BOOK["data"]["files"]} files with columns and links', 'gold'),
+        ('🧠', 'Mind maps', f'{have("mind map outline")} outlines with key numbers', 'blue'),
+        ('✅', 'Quizzes and practice', f'{have("quiz")} quizzes plus practice problems', 'green'),
+        ('🎙️', 'Podcasts', f'{have("podcast transcript")} English and {have("podcast transcript (Japanese)")} Japanese transcripts', 'lavender'),
+        ('🖥️', 'Slides and activities', f'{have("lecture slides")} decks, {have("class activities (AhaSlides)")} interactive class sets', 'gold'),
+        ('🗾', 'Japanese lessons', f'{have("Japanese lesson (N1 study page)")} study pages', 'blue')]
+body += section('content', '03', 'WHAT YOUR AI CAN READ', 'The whole book, not just the text.',
+                'Every material of the book is open to the server and the files, chapter by chapter.',
+                '<ul class="ai-mats">' + ''.join(f'<li class="{c}"><span class="ai-mat-ic" aria-hidden="true">{e}</span><strong>{t}</strong><span>{d}</span></li>'
+                                                for e, t, d, c in mats) + '</ul>'
+                + '<p class="ai-note">The Exam set of each quiz is shared without its answer key, so it stays useful for self-testing.</p>')
+
+# ------------------------------------------------------------------------------------------------ prompts
+pr = '<div class="ai-tabs" role="tablist">' + ''.join(
+    f'<button type="button" role="tab" class="ai-tab" aria-selected="{"true" if i == 0 else "false"}" aria-controls="pr-{i}" id="tab-{i}">{esc(aud)}</button>'
+    for i, (aud, _, _) in enumerate(prompts)) + '</div>'
+for i, (aud, lead, items) in enumerate(prompts):
+    pr += f'<div class="ai-tabpanel" role="tabpanel" id="pr-{i}" aria-labelledby="tab-{i}"{"" if i == 0 else " hidden"}><p class="ai-note">{esc(lead)}</p><div class="ai-prompts">'
+    for t, need, text in items:
+        tag = '<span class="ai-tag">connector</span>' if need == 'mcp' else '<span class="ai-tag web">any AI</span>'
+        pr += f'<div class="ai-prompt"><div><strong>{esc(t)}</strong>{tag}<button type="button" class="ai-copy" data-copy="{esc(text)}">Copy</button></div><p>{esc(text)}</p></div>'
+    pr += '</div></div>'
+body += section('prompts', '04', 'EXAMPLE PROMPTS', 'Start with one of these.',
+                'Copy a prompt into your assistant. Those marked “connector” use the server; the others work in any assistant that can read a web page.', pr)
+
+# ------------------------------------------------------------------------------------------------ developers
 groups = ''.join(f'<div class="ai-card"><p class="eyebrow">{esc(g["group"])}</p><dl>' + ''.join(
     f'<dt><code>{esc(t["name"])}</code><span>({esc(", ".join(k if k in t["required"] else k + "?" for k in t["parameters"]))})</span></dt><dd>{esc(t["description"].split(". ")[0].rstrip(".") + ".")}</dd>'
     for t in g['tools']) + '</dl></div>' for g in TOOLS['groups'])
-body += section('mcp', '02', 'THE MCP SERVER', 'Connect your assistant.',
-                f'A <a href="https://modelcontextprotocol.io">Model Context Protocol</a> server that gives '
-                f'an AI assistant {n_tools} read-only tools over the whole book and all its materials: text, code, outputs, data, quizzes, slides, podcasts and lessons. Use it two ways: online, with nothing to install (any device, also the phone), or on your own computer. '
-                f'Locally it needs <a href="https://docs.astral.sh/uv/">uv</a>; on first use it downloads the book’s AI files from this site (about {mb("ai/chunks.json")} for the search index), checks '
-                'each against its published SHA-256, and caches it in <code>~/.cache/macro102/</code>. It sends nothing anywhere else.',
-                '<h3 class="ai-h3">Online <small>nothing to install: the web, the desktop apps and the phone</small></h3>'
-                + code_block('The server address', REMOTE, 'streamable HTTP, read-only, no login')
-                + '<ul class="ai-note"><li><strong>Claude</strong> (claude.ai, Desktop, phone): Settings → Connectors → '
-                  '<em>Add custom connector</em>, name it macro102 and paste the address. Connectors added on the web also appear '
-                  'in the phone app.</li><li><strong>ChatGPT</strong>: Settings → Apps &amp; Connectors → Advanced → turn on '
-                  '<em>Developer mode</em>, then <em>Create</em> a connector with the address, no authentication.</li>'
-                  '<li><strong>Claude Code</strong>: <code>claude mcp add --transport http macro102 ' + REMOTE + '</code></li>'
-                  '<li>Any other client that takes an MCP URL. The first question after a quiet spell can take a few seconds.</li></ul>'
-                + '<h3 class="ai-h3">On your computer <small>faster, works offline once cached</small></h3>'
-                + code_block('Claude Code', claude_code, 'one command in a terminal')
-                + code_block('Claude Desktop, Cursor and other clients', desktop, 'claude_desktop_config.json · .cursor/mcp.json')
-                + code_block('VS Code', vscode, '.vscode/mcp.json')
-                + '<p class="ai-note">Then ask, for example: <em>“Use macro102 to explain why the Fed raised rates in 2022.”</em> '
-                  'Your assistant calls <code>frame_question</code> first and answers through the book. Where an assistant takes no '
-                  'MCP connector (Gemini, NotebookLM), use <a href="#chat">llms.txt or the knowledge pack</a>.</p>'
-                + f'<h3 class="ai-h3">The tools <small>read from the server itself, version {esc(TOOLS["version"])}</small></h3><div class="ai-grid">{groups}</div>'
-                + '<p class="ai-note">Prompts (ready-made workflows in clients that show them): '
-                + ', '.join(f'<code>{esc(p["name"])}</code> ({esc(p["description"].rstrip("."))})' for p in TOOLS['prompts'])
-                + '. Resources: ' + ', '.join(f'<code>{esc(r["uri"])}</code>' for r in TOOLS['resources']) + '.</p>'
-                + f'<p class="ai-note">Source code, tests and changelog: <a href="https://github.com/quarcs-lab/macro102-hub/tree/main/mcp">github.com/quarcs-lab/macro102-hub/mcp</a> · the wheel: <a href="{WHEEL_URL}">{WHEEL}</a></p>')
-files = [('llms.txt', 'A short map of the book for AI (llmstxt.org format): how to use it, every chapter with its question and links.'),
-         ('llms-full.txt', f'The whole book in one file ({mb("llms-full.txt")}): every chapter and appendix as Markdown.'),
-         ('ai/macro102-knowledge-pack.zip', f'All Markdown files in one zip ({mb("ai/macro102-knowledge-pack.zip")}): chapters, quizzes, podcast transcripts and slides, to upload as project knowledge.')]
-body += section('chat', '03', 'NO INSTALL', 'Use it in any chat AI.',
-                'Paste a link or upload the files in ChatGPT, Claude, Gemini or NotebookLM. Add the instructions below to a '
-                'ChatGPT Project, a Claude Project or a Gemini Gem, so that every answer uses the book as its frame.',
-                '<ul class="ai-files">' + ''.join(f'<li><a href="{f}">{HUB}{f}</a><span>{esc(d)}</span><button type="button" class="ai-copy" data-copy="{HUB}{f}">Copy link</button></li>' for f, d in files) + '</ul>'
-                + code_block('Custom instructions for a project or a Gem', custom, 'paste, then upload the knowledge pack')
-                + '<p class="ai-note"><strong>NotebookLM:</strong> unzip the knowledge pack and add the chapters you study as sources; ask it to answer “through the book’s models, then with outside information labelled as such”.</p>')
-pr = ''
-for aud, lead, items in prompts:
-    pr += f'<h3 class="ai-h3">{esc(aud)} <small>{esc(lead)}</small></h3><div class="ai-prompts">'
-    for t, need, text in items:
-        tag = '<span class="ai-tag">MCP</span>' if need == 'mcp' else '<span class="ai-tag web">any AI</span>'
-        pr += f'<div class="ai-prompt"><div><strong>{esc(t)}</strong>{tag}<button type="button" class="ai-copy" data-copy="{esc(text)}">Copy</button></div><p>{esc(text)}</p></div>'
-    pr += '</div>'
-body += section('prompts', '04', 'EXAMPLE PROMPTS', 'Start with one of these.',
-                'Those marked MCP need the server; the others work in any assistant that can read a web page.', pr)
 SHORT = {'chapter text': 'text', 'quiz': 'quiz', 'podcast transcript': 'podcast', 'lecture slides': 'slides', 'code': 'code',
          'notebook edition (saved outputs and charts)': 'notebook', 'mind map outline': 'mind map',
          'class activities (AhaSlides)': 'activities', 'podcast transcript (Japanese)': 'podcast (ja)',
@@ -127,28 +215,37 @@ ORDER = list(SHORT)
 rows = ''.join(
     f'<tr><td><a href="{c["url"]}">{esc(c["title"])}</a></td><td>' + ' · '.join(
         f'<a href="{c["materials"][k].replace(HUB, "")}">{SHORT[k]}</a>' for k in ORDER if k in c.get('materials', {})) + '</td></tr>'
-    for c in AI_BOOK['chapters'])
-idx = [('ai/book.json', 'The structured index: parts, chapters, learning goals, the big idea, sections with links, Key results, check questions, notation, figures, data sources, resources and the topic map.'),
-       ('ai/chunks.json', 'The search corpus: every section of the book, its practice problems and podcast transcripts, with links.'),
+    for c in chs)
+idx = [('llms.txt', 'The map of the book for AI (llmstxt.org format).'),
+       ('llms-full.txt', 'The whole book in one file.'),
+       ('ai/book.json', 'The structured index: parts, chapters, learning goals, sections with links, key results, check questions, notation, figures, data sources, resources and the topic map.'),
+       ('ai/chunks.json', 'The search corpus: every section, practice problem and podcast transcript, with links.'),
        ('ai/concepts.json', 'Every term the book defines, and where.'),
        ('ai/data.json', f'Every data file of the book ({AI_BOOK["data"]["files"]} files): columns, rows and download link.'),
        ('ai/md/preface.md', 'The Preface.'),
        ('ai/catalog.json', 'Every file with its size and SHA-256.')]
-body += section('index', '05', 'MACHINE-READABLE', 'Every file, open to any tool.',
-                f'Static files on this site: plain GET requests, no key. Rebuilt from the book on {esc(AI_BOOK["built"])}. '
-                'Everything of the book’s own is here: the text, every line of code, the saved outputs and charts, the data, '
-                'mind maps, quizzes, class activities, slides, and the podcasts and lessons in English and Japanese. Not '
-                'included: the text, scans, transcriptions, audio and translations of Jones (2024), which are not ours to share. '
-                'The Exam set of each quiz is published without its key on purpose.',
-                '<ul class="ai-files">' + ''.join(f'<li><a href="{f}">{f}</a><span>{esc(d)}</span></li>' for f, d in idx) + '</ul>'
-                + f'<div class="ai-table"><table><thead><tr><th>Chapter or appendix</th><th>Everything of the chapter, as Markdown</th></tr></thead><tbody>{rows}</tbody></table></div>')
+dev = (details(f'The {n_tools} tools of the server', f'read from the server itself, version {esc(TOOLS["version"])}',
+               f'<div class="ai-grid">{groups}</div><p class="ai-note">Prompts: '
+               + ', '.join(f'<code>{esc(p["name"])}</code> ({esc(p["description"].rstrip("."))})' for p in TOOLS['prompts'])
+               + '. Resources: ' + ', '.join(f'<code>{esc(r["uri"])}</code>' for r in TOOLS['resources']) + '.</p>', 'tools')
+       + details('Machine-readable files', f'static files, plain GET, no key · rebuilt {esc(AI_BOOK["built"])}',
+                 '<ul class="ai-files">' + ''.join(f'<li><a href="{f}">{f}</a><span>{esc(d)}</span></li>' for f, d in idx) + '</ul>', 'files')
+       + details('Every chapter as Markdown', 'text, code, notebook outputs, mind map, quiz, podcasts, slides, activities, lessons',
+                 f'<div class="ai-table"><table><thead><tr><th>Chapter or appendix</th><th>Materials</th></tr></thead><tbody>{rows}</tbody></table></div>', 'markdown')
+       + details('Source code and hosting', 'open source, tested, CC BY-NC 4.0',
+                 '<p class="ai-note">The server (Python, <a href="https://modelcontextprotocol.io">Model Context Protocol</a>) with its '
+                 'tests and changelog: <a href="https://github.com/quarcs-lab/macro102-hub/tree/main/mcp">github.com/quarcs-lab/macro102-hub/mcp</a>. '
+                 f'The package: <a href="{WHEEL_URL}">{WHEEL}</a>. The online server runs the same package over streamable HTTP '
+                 '(stateless, read-only, rate-limited) and rereads the book every hour.</p>', 'source'))
+body += section('developers', '05', 'FOR DEVELOPERS', 'Everything, open to any tool.',
+                'The details behind the connector: the tools, the files and the code. Open a panel to see it.', dev)
+
+# ------------------------------------------------------------------------------------------------ cite
 cite = ('Mendez, C. (2026). Data Science and Macroeconomic Models: An AI-powered Python companion to intermediate '
         'macroeconomics. https://quarcs-lab.github.io/macro102-site/')
 body += section('cite', '06', 'CITE AND REUSE', 'Credit the book.',
                 'The book, its code and these files are CC BY-NC 4.0: free to use, share and adapt for non-commercial purposes, '
-                'with credit. An AI answer that uses the book should link the sections it used. The book follows the structure '
-                'of Jones, <em>Macroeconomics</em>, 6th edition (2024); it is original text, not affiliated with the textbook, and '
-                'these files contain no textbook text.',
+                'with credit. An AI answer that uses the book should link the sections it used.',
                 code_block('Citation', cite))
-page('for-ai.html', 'For AI', 'Use the book Data Science and Macroeconomic Models with AI: a local MCP server that makes the book a learning filter, llms.txt, a knowledge pack and example prompts.',
+page('for-ai.html', 'For AI', 'Use the book Data Science and Macroeconomic Models with AI: an online MCP connector for Claude and ChatGPT, a local server, llms.txt, a knowledge pack and example prompts.',
      '<div class="ai-page">' + body + '</div>')
