@@ -121,3 +121,15 @@ def test_http_app():
         r = c.post("/mcp", headers={"accept": "application/json, text/event-stream"},
                    json={"jsonrpc": "2.0", "id": 1, "method": "tools/list"})
         assert r.status_code == 200 and len(r.json()["result"]["tools"]) == 22
+
+
+def test_http_rate_limit_not_forgeable(monkeypatch):
+    from starlette.testclient import TestClient
+    import macro102_mcp.http as h
+    monkeypatch.setattr(h, "RATE", 3)
+    with TestClient(h.build_app()) as c:
+        body = {"jsonrpc": "2.0", "id": 1, "method": "tools/list"}
+        hd = {"accept": "application/json, text/event-stream"}
+        codes = [c.post("/mcp", json=body, headers={**hd, "x-forwarded-for": f"10.0.0.{i}, 1.2.3.4"}).status_code
+                 for i in range(5)]
+        assert codes == [200, 200, 200, 429, 429]      # a forged first hop does not reset the limit

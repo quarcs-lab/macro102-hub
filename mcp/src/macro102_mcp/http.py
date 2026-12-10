@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import os
 import time
-from collections import defaultdict, deque
+from collections import OrderedDict, deque
 
 from mcp.server.transport_security import TransportSecuritySettings
 from starlette.middleware.base import BaseHTTPMiddleware
@@ -18,7 +18,9 @@ from starlette.routing import Route
 from . import __version__
 from .server import PAGE, mcp
 
-RATE = int(os.environ.get("MACRO102_RATE", "120"))      # requests per minute per client address
+RATE = int(os.environ.get("MACRO102_RATE", "120"))           # requests per minute per client address
+RATE_ALL = int(os.environ.get("MACRO102_RATE_ALL", "3000"))  # requests per minute in all
+MAX_CLIENTS = 10000                                          # clients remembered at most
 
 
 def landing(request):
@@ -40,17 +42,33 @@ def build_app():
     app = mcp.streamable_http_app(stateless_http=True, json_response=True, host="0.0.0.0",
                                   transport_security=TransportSecuritySettings(enable_dns_rebinding_protection=False))
     app.router.routes += [Route("/", landing), Route("/health", health)]
-    hits: dict[str, deque] = defaultdict(deque)
+    hits: OrderedDict[str, deque] = OrderedDict()    # client -> request times in the last minute (bounded)
+    total: deque = deque()                             # all requests in the last minute
+
+    def client_of(request) -> str:
+        # The rightmost X-Forwarded-For hop is the one the platform's proxy added: a client cannot forge it.
+        hops = [h.strip() for h in request.headers.get("x-forwarded-for", "").split(",") if h.strip()]
+        return hops[-1] if hops else (request.client.host if request.client else "?")
 
     async def limit(request, call_next):
         if request.url.path.startswith("/mcp"):
-            who = (request.headers.get("x-forwarded-for") or (request.client.host if request.client else "?")).split(",")[0].strip()
-            q, now = hits[who], time.monotonic()
+            now = time.monotonic()
+            while total and now - total[0] > 60:
+                total.popleft()
+            if len(total) >= RATE_ALL:
+                return PlainTextResponse("The server is busy: try again in a minute.", status_code=429)
+            who = client_of(request)
+            q = hits.pop(who, None) or deque()
             while q and now - q[0] > 60:
                 q.popleft()
             if len(q) >= RATE:
+                hits[who] = q
                 return PlainTextResponse("Too many requests: at most %d a minute." % RATE, status_code=429)
             q.append(now)
+            total.append(now)
+            hits[who] = q                              # most recent last
+            while len(hits) > MAX_CLIENTS:             # forget the least recent clients
+                hits.popitem(last=False)
         return await call_next(request)
 
     app.add_middleware(BaseHTTPMiddleware, dispatch=limit)
