@@ -64,14 +64,24 @@ def img(name, alt, cls='', w=None, h=None, eager=False):
             f'{"fetchpriority=" + chr(34) + "high" + chr(34) if eager else "loading=" + chr(34) + "lazy" + chr(34)} decoding="async">')
 
 
+def webp_size(path):
+    """Width and height of a WebP file from its header (CI has only the standard library)."""
+    b = path.read_bytes()[:40]
+    kind = b[12:16]
+    if kind == b'VP8X':
+        return 1 + int.from_bytes(b[24:27], 'little'), 1 + int.from_bytes(b[27:30], 'little')
+    if kind == b'VP8L':
+        v = int.from_bytes(b[21:25], 'little')
+        return 1 + (v & 0x3FFF), 1 + ((v >> 14) & 0x3FFF)
+    return int.from_bytes(b[26:28], 'little') & 0x3FFF, int.from_bytes(b[28:30], 'little') & 0x3FFF
+
+
 def shot(name, alt, caption, tall=False):
     """A real screenshot, if it has been taken (assets/ai/shots/<name>.webp)."""
     f = R / 'assets/ai/shots' / f'{name}.webp'
     if not f.is_file():
         return ''
-    from PIL import Image
-    with Image.open(f) as im:
-        w, h = im.size
+    w, h = webp_size(f)
     return (f'<figure class="ai-shot{" tall" if tall else ""}"><div class="ai-shot-frame"><img src="assets/ai/shots/{name}.webp" alt="{esc(alt)}" '
             f'width="{w}" height="{h}" loading="lazy" decoding="async"></div><figcaption>{caption}</figcaption></figure>')
 
