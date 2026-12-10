@@ -64,6 +64,9 @@ html.light .ai-page{--gold:#b7791f;--green:#047857}
 .ai-shot-frame{border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:#141414}
 .ai-shot-frame:before{content:'';display:block;height:26px;background:radial-gradient(circle at 16px 13px,#ff5f57 5px,transparent 6px),radial-gradient(circle at 34px 13px,#febc2e 5px,transparent 6px),radial-gradient(circle at 52px 13px,#28c840 5px,transparent 6px),#2a2a2a}
 .ai-shot img{display:block;width:100%;height:auto}
+.ai-shot.tall .ai-shot-frame{max-height:620px;overflow-y:auto;scrollbar-width:thin}
+.ai-answer .ai-shot+.ai-shot{grid-column:1/-1}
+.ai-online .ai-shot{max-width:480px;justify-self:center}
 .ai-shot figcaption{font-size:12.5px;color:var(--muted);margin-top:8px;text-align:center}
 
 /* ways in */

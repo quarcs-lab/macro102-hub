@@ -64,7 +64,7 @@ def img(name, alt, cls='', w=None, h=None, eager=False):
             f'{"fetchpriority=" + chr(34) + "high" + chr(34) if eager else "loading=" + chr(34) + "lazy" + chr(34)} decoding="async">')
 
 
-def shot(name, alt, caption):
+def shot(name, alt, caption, tall=False):
     """A real screenshot, if it has been taken (assets/ai/shots/<name>.webp)."""
     f = R / 'assets/ai/shots' / f'{name}.webp'
     if not f.is_file():
@@ -72,7 +72,7 @@ def shot(name, alt, caption):
     from PIL import Image
     with Image.open(f) as im:
         w, h = im.size
-    return (f'<figure class="ai-shot"><div class="ai-shot-frame"><img src="assets/ai/shots/{name}.webp" alt="{esc(alt)}" '
+    return (f'<figure class="ai-shot{" tall" if tall else ""}"><div class="ai-shot-frame"><img src="assets/ai/shots/{name}.webp" alt="{esc(alt)}" '
             f'width="{w}" height="{h}" loading="lazy" decoding="async"></div><figcaption>{caption}</figcaption></figure>')
 
 
@@ -125,9 +125,10 @@ body += section('how', '01', 'HOW IT WORKS', 'Book first, the world second.',
                   'its source and date: gains so far are real at the firm level and small in aggregate productivity.</span></div>'
                   '<div class="ai-layer l3"><strong>3 · How they fit</strong><span>The evidence matches the model’s timing; a lasting '
                   'rise in growth would need AI to scale up the production of ideas itself.</span></div></div>'
-                + (shot('claude-code-answer', 'Claude Code answering “Will AI raise productivity growth?” with the macro102 server: '
-                        'what the book says, outside sources, and how they fit.', 'A real answer in Claude Code, using the online server.')
-                   or '')
+                + shot('claude-answer', 'A real answer in claude.ai using the macro102 connector to the question “Will AI raise '
+                       'productivity growth?”: the book’s answer from the Romer model of Chapter 6, outside evidence from 2026 with '
+                       'sources, and how they fit.', 'A real answer in claude.ai with the connector on. Scroll inside the frame to read it all.', tall=True)
+                + shot('claude-code-answer', 'Claude Code answering the same question with the macro102 server.', 'The same question in Claude Code.')
                 + '</div>')
 
 # ------------------------------------------------------------------------------------------------ ways in
@@ -148,8 +149,8 @@ online = ('<div class="ai-online" id="online"><div class="ai-online-copy"><p cla
             f'<li><strong>Claude Code</strong>: <code>claude mcp add --transport http macro102 {REMOTE}</code></li>'
             '<li>Then ask: <em>“Using macro102, will AI raise productivity growth?”</em> The first question after a quiet spell '
             'can take a few seconds.</li></ol></div>'
-          + shot('claude-connector', 'The Add custom connector dialog in claude.ai with the name macro102 and the server address.',
-                 'Adding the connector in claude.ai.')
+          + shot('claude-connector', 'The connectors menu of a claude.ai chat, with the macro102-mcp connector switched on.',
+                 'Once added, the connector appears in every chat: <em>+ → Plugins → Connectors</em>. Leave it switched on.')
           + '</div>')
 local = details('On your computer', f'Install with uv · the same {n_tools} tools, cached in ~/.cache/macro102',
                 '<p class="ai-note">It needs <a href="https://docs.astral.sh/uv/">uv</a>. On first use it downloads the book’s AI files '
