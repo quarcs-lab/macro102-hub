@@ -138,7 +138,9 @@ body += section('how', '01', 'HOW IT WORKS', 'Book first, the world second.',
                 + shot('claude-answer', 'A real answer in claude.ai using the macro102 connector to the question “Will AI raise '
                        'productivity growth?”: the book’s answer from the Romer model of Chapter 6, outside evidence from 2026 with '
                        'sources, and how they fit.', 'A real answer in claude.ai with the connector on. Scroll inside the frame to read it all.', tall=True)
-                + shot('claude-code-answer', 'Claude Code answering the same question with the macro102 server.', 'The same question in Claude Code.')
+                + shot('claude-code-answer', 'Claude Code answering the same question with the online macro102 server: what the book says '
+                       '(Romer model, Chapter 6), what outside sources say (2025–26) and how they fit, with sources.',
+                       'The same question in Claude Code, connected to the online server: its real output, redrawn from the terminal text.', tall=True)
                 + '</div>')
 
 # ------------------------------------------------------------------------------------------------ ways in
