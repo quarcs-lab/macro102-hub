@@ -27,6 +27,13 @@ by_digest = {d['id']: d for d in DIGESTS}
 latest = DIGESTS[0]
 used = sorted({ch for d in DIGESTS for c in d['cases'] for ch in c['chapters']})
 ext = 'target="_blank" rel="noopener"'
+# Illustrations from assets/art/ (made with OpenAI image generation, issue #10): a banner on the latest digest and one
+# picture per economy. Each is used only if its file is there, so the page builds without them.
+ART_ALT = {'digest-hero': 'Illustration: four island cities at night, a port, a central bank, Tokyo and La Paz, joined by arcs of light',
+           'world': 'Illustration: gas tanks and a tanker at a harbour at night', 'us': 'Illustration: a petrol station and a shop on a quiet street at dusk',
+           'japan': 'Illustration: the Bank of Japan building by a river at dusk', 'bolivia': 'Illustration: cable cars over La Paz at night, Illimani behind'}
+def art(name): return (R / f'assets/art/{name}.jpg').is_file()
+def art_img(name, cls, path='assets/art/'): return f'<img class="{cls}" src="{path}{name}.jpg" alt="{esc(ART_ALT[name])}" loading="lazy" decoding="async">'
 
 
 def short(ch): return 'Ch. ' + str(int(ch[2:]))
@@ -70,6 +77,12 @@ def followup_html(f):
             f'<p class="case-checked">Sources checked on {day_label(f["sources_checked"])}</p>' + (f'<ul class="followup-sources">{src}</ul>' if src else '') + '</article>')
 
 
+def strip(d):   # the economies' pictures, one per case, in the archive entry
+    pics = [c['economy'] for c in d['cases'] if art(eco_class[c['economy']])]
+    if not pics: return ''
+    return '<div class="digest-strip" aria-hidden="true">' + ''.join(f'<span>{art_img(eco_class[e], "")}<em>{esc(e)}</em></span>' for e in pics) + '</div>'
+
+
 def date_parts(d):
     day = datetime.date.fromisoformat(d['id'])
     return f'{day.day} {day.strftime("%b")}', str(day.year)
@@ -79,7 +92,7 @@ feature_cases = ''.join(f'<li>{tag(c["economy"])}<div><p>{esc(c["headline"])}</p
                         + ''.join(f' and {short(ch)}' for ch in c['chapters'][1:]) + f' · {esc(c["model"])}</small></div></li>'
                         for c in latest['cases'])
 n = len(DIGESTS)
-hero = f'''<section class="digest-hero shell" aria-labelledby="page-title"><div class="digest-hero-copy"><p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>Weekly · World · U.S. · Japan · Bolivia</p><h1 id="page-title">Macro <span>Digest</span></h1><p class="digest-hook">This week’s news.<br>Read through the book’s models.</p><p class="digest-description">Every week, four short case studies take a story from the world economy, the United States, Japan and Bolivia and explain it with a model from the book: what moved, which variable or parameter it touches, and what the model predicts. Move the sliders, look at the real data, and rerun it all in Python.</p><div class="actions"><a class="button primary" href="{esc(latest['page'])}">Open the latest digest <span aria-hidden="true">→</span></a><a class="text-link" href="tracker.html">Macro Tracker <span aria-hidden="true">→</span></a><a class="text-link" href="#archive">All digests <span aria-hidden="true">↓</span></a></div><div class="digest-facts"><span><strong>{n}</strong> weekly digest{'s' if n != 1 else ''}</span><span><strong>4</strong> economies each week</span><span><strong>{len(used)}</strong> book chapters in use</span></div></div><figure class="digest-feature" aria-labelledby="latest-title"><div class="digest-feature-top"><span class="eyebrow">Latest digest</span><span>{esc(latest['week'])}</span></div><h2 id="latest-title">{esc(latest['title'])}</h2><ol class="feature-cases">{feature_cases}</ol><figcaption><a href="{esc(latest['page'])}"><span class="digest-launch-icon" aria-hidden="true">▶</span><span>Open the interactive digest<small>Model in brief, equations, sliders, real data, check questions</small></span><span class="digest-launch-arrow" aria-hidden="true">→</span></a><a class="digest-colab" href="{esc(latest['colab'])}" {ext}>Run this week’s notebook in Colab <span aria-hidden="true">↗</span></a></figcaption></figure></section>'''
+hero = f'''<section class="digest-hero shell" aria-labelledby="page-title"><div class="digest-hero-copy"><p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>Weekly · World · U.S. · Japan · Bolivia</p><h1 id="page-title">Macro <span>Digest</span></h1><p class="digest-hook">This week’s news.<br>Read through the book’s models.</p><p class="digest-description">Every week, four short case studies take a story from the world economy, the United States, Japan and Bolivia and explain it with a model from the book: what moved, which variable or parameter it touches, and what the model predicts. Move the sliders, look at the real data, and rerun it all in Python.</p><div class="actions"><a class="button primary" href="{esc(latest['page'])}">Open the latest digest <span aria-hidden="true">→</span></a><a class="text-link" href="tracker.html">Macro Tracker <span aria-hidden="true">→</span></a><a class="text-link" href="#archive">All digests <span aria-hidden="true">↓</span></a></div><div class="digest-facts"><span><strong>{n}</strong> weekly digest{'s' if n != 1 else ''}</span><span><strong>4</strong> economies each week</span><span><strong>{len(used)}</strong> book chapters in use</span></div></div><figure class="digest-feature{' has-art' if art('digest-hero') else ''}" aria-labelledby="latest-title">{art_img('digest-hero', 'digest-feature-art') if art('digest-hero') else ''}<div class="digest-feature-top"><span class="eyebrow">Latest digest</span><span>{esc(latest['week'])}</span></div><h2 id="latest-title">{esc(latest['title'])}</h2><ol class="feature-cases">{feature_cases}</ol><figcaption><a href="{esc(latest['page'])}"><span class="digest-launch-icon" aria-hidden="true">▶</span><span>Open the interactive digest<small>Model in brief, equations, sliders, real data, check questions</small></span><span class="digest-launch-arrow" aria-hidden="true">→</span></a><a class="digest-colab" href="{esc(latest['colab'])}" {ext}>Run this week’s notebook in Colab <span aria-hidden="true">↗</span></a></figcaption></figure></section>'''
 
 inside_items = [
     ('The model in brief', 'A plain-language picture of the model before any equation, with a table of its variables and parameters, so the case works even before you read the chapter.'),
@@ -134,7 +147,7 @@ for d in DIGESTS:
     entries += (f'<article class="digest-entry" id="digest-{esc(d["id"])}" aria-labelledby="digest-{esc(d["id"])}-title" data-search="{esc(search)}" '
                 f'data-economies="{esc("|".join(c["economy"] for c in d["cases"]))}" data-chapters="{" ".join(sorted({ch for c in d["cases"] for ch in c["chapters"]}))}">'
                 f'<div class="digest-date"><span>Week of</span><strong>{day}</strong><span>{year}</span></div><div class="digest-entry-body">'
-                f'<h3 id="digest-{esc(d["id"])}-title">{esc(d["title"])}</h3><p>{esc(d["summary"])}</p><ul class="digest-cases">{cases}</ul>{summaries(d, d is latest)}'
+                f'<h3 id="digest-{esc(d["id"])}-title">{esc(d["title"])}</h3><p>{esc(d["summary"])}</p>' + strip(d) + f'<ul class="digest-cases">{cases}</ul>{summaries(d, d is latest)}'
                 + (f'<div class="entry-followups"><p class="eyebrow">What happened next</p>{fus}</div>' if fus else '') +
                 f'<div class="digest-actions"><a class="button primary" href="{esc(d["page"])}">Open the digest <span aria-hidden="true">→</span></a>'
                 f'<a class="text-link" href="{esc(d["colab"])}" {ext}>Run it in Colab <span aria-hidden="true">↗</span></a>'

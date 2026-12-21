@@ -143,3 +143,16 @@ html.light .digest-page{--green:#047857;--gold:#a16207}
 @media(max-width:600px){.inside-grid{grid-template-columns:1fr}.digest-cases,.followup-predictions{grid-template-columns:1fr}.summary-panel li{grid-template-columns:1fr;gap:6px}.digest-filters select,.digest-filters label:nth-child(3) select{min-width:0}}
 @media(max-width:520px){.digest-hero{padding-block:32px 38px}.digest-hero h1{font-size:53px}.digest-hook{font-size:23px}.digest-feature{padding:20px 18px}.feature-cases li{grid-template-columns:1fr;gap:8px}.digest-heading h2,.layers-grid h2{font-size:30px}.digest-section,.layers-grid{padding-block:44px}.digest-entry h3{font-size:21px}.digest-close{padding:30px 20px}.digest-close h2{font-size:26px}}
 @media(prefers-reduced-motion:reduce){.digest-cases li{transition:none}}
+
+/* Illustrations (issue #10): the banner on the latest digest and a picture strip on each archive entry. The images
+   are in assets/art/ and the page builds without them. */
+.digest-feature.has-art{padding-top:0}
+.digest-feature-art{display:block;max-width:none;width:calc(100% + 56px);margin:0 -28px 20px;height:clamp(150px,15vw,210px);object-fit:cover;object-position:50% 45%;border-bottom:1px solid var(--line)}
+.digest-feature.has-art::before{z-index:1}
+.digest-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 18px;max-width:780px}
+.digest-strip span{position:relative;display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line);aspect-ratio:3/2;background:#0b1425}
+.digest-strip img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.digest-entry:hover .digest-strip img{transform:scale(1.04)}
+.digest-strip em{position:absolute;left:8px;bottom:6px;font:600 9.5px Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;font-style:normal;color:#fff;text-shadow:0 1px 4px #000c}
+@media(max-width:520px){.digest-feature-art{width:calc(100% + 36px);margin:0 -18px 16px}.digest-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.digest-strip img{transition:none}}

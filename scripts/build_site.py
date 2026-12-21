@@ -36,7 +36,7 @@ def page(name,title,description,body,lang='en'):
  if name in ('data-apps.html','figure-apps.html','snapshots.html'): extra='<link rel="stylesheet" href="'+versioned('assets/apps.css')+'">'
  if name=='podcasts.html': extra=player_assets+'<link rel="stylesheet" href="'+versioned('assets/podcasts.css')+'"><script src="'+versioned('assets/podcasts.js')+'" defer></script>'
  if name=='podcasts-ja.html': extra=player_assets+'<link rel="stylesheet" href="'+versioned('assets/podcasts.css')+'">'
- if name=='tracker.html': extra='<link rel="stylesheet" href="'+versioned('assets/apps.css')+'"><link rel="stylesheet" href="'+versioned('assets/tracker.css')+'">'
+ if name=='tracker.html': extra='<link rel="stylesheet" href="'+versioned('assets/apps.css')+'"><link rel="stylesheet" href="'+versioned('assets/tracker.css')+'"><script src="'+versioned('assets/tracker.js')+'" defer></script>'
  if name=='digest.html': extra='<link rel="stylesheet" href="'+versioned('assets/digest.css')+'"><script src="'+versioned('assets/digest.js')+'" defer></script>'
  if name=='for-ai.html': extra='<link rel="stylesheet" href="'+versioned('assets/ai.css')+'"><script src="'+versioned('assets/ai.js')+'" defer></script><link rel="alternate" type="text/plain" title="llms.txt" href="llms.txt">'
  canonical=HUB+('' if lang=='en' else lang+'/') if home else HUB+name
