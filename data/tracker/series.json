@@ -1,0 +1,257 @@
+{
+ "about": "The Macro Tracker (tracker.html): the series the weekly macro digests keep coming back to. One CSV per series in this folder (columns date,value; monthly dates YYYY-MM, annual dates YYYY). scripts/refresh_tracker.py downloads every series whose method is fred or worldbank again and updates last_obs and last_checked; manual series are typed in from the named source and updated by hand (with last_checked) when a digest finds new figures. scripts/build_tracker.py draws the page from these files.",
+ "start": "2000-01-01",
+ "refreshed": "2026-12-21",
+ "charts": [
+  {
+   "id": "rates",
+   "title": "Policy rates",
+   "unit": "% a year",
+   "from": "2015",
+   "series": [
+    "FEDFUNDS",
+    "ECBDFR",
+    "JPCALL"
+   ],
+   "digests": "Every short-run case reads the central bank’s rate through the MP curve (Chapter 12).",
+   "note": "Monthly averages. Japan’s call rate is the market overnight rate the Bank of Japan targets."
+  },
+  {
+   "id": "inflation",
+   "title": "Inflation",
+   "unit": "% change from a year earlier",
+   "from": "2015",
+   "series": [
+    "US_CPI",
+    "EA_HICP",
+    "JP_CPI",
+    "JP_CORE"
+   ],
+   "digests": "Inflation above target is what the policy rule in the AS/AD model (Chapter 13) reacts to.",
+   "note": "FRED’s monthly Japan CPI ends in 2021, so Japan is shown with annual World Bank data (dots, placed mid-year) plus recent monthly core CPI (excluding fresh food) from press reports."
+  },
+  {
+   "id": "yen",
+   "title": "The yen",
+   "unit": "yen per U.S. dollar",
+   "from": "2015",
+   "series": [
+    "JPY_USD"
+   ],
+   "digests": "Interest parity (Chapter 20) links the yen to the gap between U.S. and Japanese rates. Up means a weaker yen.",
+   "note": "Monthly average of daily rates."
+  },
+  {
+   "id": "bol_res",
+   "title": "Bolivia: foreign reserves",
+   "unit": "US$ billion",
+   "from": "2005",
+   "kind": "bars",
+   "series": [
+    "BOL_RES"
+   ],
+   "digests": "Reserves are what a central bank spends to hold a peg: the trilemma of Chapter 20.",
+   "note": "Annual, end of year, including gold. The World Bank and Bolivia’s central bank (BCB) measure reserves differently, so levels differ from BCB figures."
+  },
+  {
+   "id": "bol_inf",
+   "title": "Bolivia: inflation",
+   "unit": "% change from a year earlier",
+   "from": "2005",
+   "series": [
+    "BOL_INF",
+    "BOL_INF_M"
+   ],
+   "digests": "Relative purchasing power parity (Chapter 20) ties the boliviano’s long-run value to the inflation gap with the U.S.",
+   "note": "Annual average inflation (World Bank) and, for 2026, monthly twelve-month inflation from Bolivia’s statistics office (INE) as reported in the press."
+  },
+  {
+   "id": "bol_fx",
+   "title": "Bolivia: exchange rate",
+   "unit": "bolivianos per U.S. dollar",
+   "from": "2005",
+   "series": [
+    "BOL_FX",
+    "BOL_FX_REF"
+   ],
+   "digests": "The boliviano was fixed from November 2011 and set to float in late June 2026. Up means a weaker boliviano.",
+   "note": "Annual official rate (World Bank: the average of the buying and selling rates, about 6.91 while the peg held) and the central bank’s official reference rate after the float, as reported in the press."
+  }
+ ],
+ "series": [
+  {
+   "id": "FEDFUNDS",
+   "name": "U.S.: federal funds rate",
+   "short": "Fed",
+   "frequency": "monthly",
+   "method": "fred",
+   "code": "FEDFUNDS",
+   "opts": {},
+   "source": "Board of Governors of the Federal Reserve System, via FRED",
+   "source_url": "https://fred.stlouisfed.org/series/FEDFUNDS",
+   "last_obs": "2026-11",
+   "last_checked": "2026-12-17"
+  },
+  {
+   "id": "ECBDFR",
+   "name": "Euro area: ECB deposit facility rate",
+   "short": "ECB",
+   "frequency": "monthly",
+   "method": "fred",
+   "code": "ECBDFR",
+   "opts": {
+    "fq": "Monthly",
+    "fam": "avg"
+   },
+   "source": "European Central Bank, via FRED",
+   "source_url": "https://fred.stlouisfed.org/series/ECBDFR",
+   "last_obs": "2026-11",
+   "last_checked": "2026-12-17"
+  },
+  {
+   "id": "JPCALL",
+   "name": "Japan: overnight call rate",
+   "short": "Bank of Japan",
+   "frequency": "monthly",
+   "method": "fred",
+   "code": "IRSTCI01JPM156N",
+   "opts": {},
+   "source": "OECD Main Economic Indicators, via FRED",
+   "source_url": "https://fred.stlouisfed.org/series/IRSTCI01JPM156N",
+   "last_obs": "2026-10",
+   "last_checked": "2026-12-20"
+  },
+  {
+   "id": "US_CPI",
+   "name": "U.S.: consumer prices (CPI)",
+   "short": "U.S.",
+   "frequency": "monthly",
+   "method": "fred",
+   "code": "CPIAUCSL",
+   "opts": {
+    "transformation": "pc1"
+   },
+   "source": "U.S. Bureau of Labor Statistics, via FRED",
+   "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
+   "last_obs": "2026-09",
+   "last_checked": "2026-12-09"
+  },
+  {
+   "id": "EA_HICP",
+   "name": "Euro area: consumer prices (HICP)",
+   "short": "Euro area",
+   "frequency": "monthly",
+   "method": "fred",
+   "code": "CP0000EZ19M086NEST",
+   "opts": {
+    "transformation": "pc1"
+   },
+   "source": "Eurostat, via FRED",
+   "source_url": "https://fred.stlouisfed.org/series/CP0000EZ19M086NEST",
+   "last_obs": "2026-10",
+   "last_checked": "2026-12-17"
+  },
+  {
+   "id": "JP_CPI",
+   "name": "Japan: consumer prices, annual average",
+   "short": "Japan (annual)",
+   "frequency": "annual",
+   "method": "worldbank",
+   "code": "FP.CPI.TOTL.ZG",
+   "country": "JPN",
+   "source": "World Bank, World Development Indicators",
+   "source_url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=JP",
+   "last_obs": "2025",
+   "last_checked": "2026-12-21"
+  },
+  {
+   "id": "JP_CORE",
+   "name": "Japan: core CPI excluding fresh food",
+   "short": "Japan core (monthly)",
+   "frequency": "monthly",
+   "method": "manual",
+   "source": "Statistics Bureau of Japan, as reported by Trading Economics and StockAnalysis",
+   "source_url": "https://www.stat.go.jp/english/data/cpi/",
+   "last_obs": "2026-11",
+   "last_checked": "2026-12-20"
+  },
+  {
+   "id": "JPY_USD",
+   "name": "Yen per U.S. dollar",
+   "short": "Yen per dollar",
+   "frequency": "monthly",
+   "method": "fred",
+   "code": "DEXJPUS",
+   "opts": {
+    "fq": "Monthly",
+    "fam": "avg"
+   },
+   "source": "Board of Governors of the Federal Reserve System, via FRED",
+   "source_url": "https://fred.stlouisfed.org/series/DEXJPUS",
+   "last_obs": "2026-09",
+   "last_checked": "2026-12-20"
+  },
+  {
+   "id": "BOL_RES",
+   "name": "Bolivia: total reserves including gold",
+   "short": "Reserves",
+   "frequency": "annual",
+   "method": "worldbank",
+   "code": "FI.RES.TOTL.CD",
+   "country": "BOL",
+   "scale": 1000000000,
+   "source": "World Bank, World Development Indicators",
+   "source_url": "https://data.worldbank.org/indicator/FI.RES.TOTL.CD?locations=BO",
+   "last_obs": "2025",
+   "last_checked": "2026-12-21"
+  },
+  {
+   "id": "BOL_INF",
+   "name": "Bolivia: consumer prices, annual average",
+   "short": "Annual",
+   "frequency": "annual",
+   "method": "worldbank",
+   "code": "FP.CPI.TOTL.ZG",
+   "country": "BOL",
+   "source": "World Bank, World Development Indicators",
+   "source_url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=BO",
+   "last_obs": "2025",
+   "last_checked": "2026-12-21"
+  },
+  {
+   "id": "BOL_INF_M",
+   "name": "Bolivia: twelve-month inflation, 2026",
+   "short": "Monthly, 2026",
+   "frequency": "monthly",
+   "method": "manual",
+   "source": "Instituto Nacional de Estadística (INE), as reported by Correo del Sur and finanzasdigital.com",
+   "source_url": "https://www.ine.gob.bo/",
+   "last_obs": "2026-11",
+   "last_checked": "2026-12-03"
+  },
+  {
+   "id": "BOL_FX",
+   "name": "Bolivia: official exchange rate, annual average",
+   "short": "Official, annual",
+   "frequency": "annual",
+   "method": "worldbank",
+   "code": "PA.NUS.FCRF",
+   "country": "BOL",
+   "source": "World Bank, World Development Indicators",
+   "source_url": "https://data.worldbank.org/indicator/PA.NUS.FCRF?locations=BO",
+   "last_obs": "2025",
+   "last_checked": "2026-12-21"
+  },
+  {
+   "id": "BOL_FX_REF",
+   "name": "Bolivia: official reference rate after the float",
+   "short": "Reference rate",
+   "frequency": "monthly",
+   "method": "manual",
+   "source": "Banco Central de Bolivia, as reported by Correo del Sur (rate of 2 December 2026)",
+   "source_url": "https://correodelsur.com/economia/20261202/vuelve-a-subir-el-dolar-oficial-y-se-acerca-a-los-12-bolivianos.html",
+   "last_obs": "2026-12",
+   "last_checked": "2026-12-02"
+  }
+ ]
+}

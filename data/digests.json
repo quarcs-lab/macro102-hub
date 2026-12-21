@@ -1,5 +1,40 @@
 {
- "about": "The weekly interactive macro digests listed on digest.html, newest first. Each digest is a static page hosted on this site at digests/<id>/index.html (the page the Claude artifact shows, with a site bar added), with a companion Colab notebook. To add a week, copy its page there, put a new entry at the top and run scripts/build_site.py.",
+ "about": "The weekly interactive macro digests listed on digest.html, newest first. Each digest is a static page hosted on this site at digests/<id>/index.html (the page the Claude artifact shows, with a site bar added), with its Colab notebook kept next to it at digests/<id>/notebook.ipynb and opened in Colab from GitHub. To add a week, copy its page and notebook there, put a new entry at the top and run scripts/build_site.py, then scripts/check_digests.py. The fields are described in schema below.",
+ "schema": {
+  "digest": {
+   "id": "the date of the digest, YYYY-MM-DD; also its folder name under digests/",
+   "week": "label, e.g. 'Week of 21 December 2026'",
+   "title": "one-line title",
+   "summary": "two or three sentences",
+   "page": "digests/<id>/",
+   "notebook": "digests/<id>/notebook.ipynb, the notebook kept in this repository",
+   "colab": "https://colab.research.google.com/github/quarcs-lab/macro102-hub/blob/main/<notebook>, Colab opening the notebook from GitHub",
+   "colab_drive": "optional: the older copy in Google Drive (kept, not linked from the site)",
+   "cases": "four cases, World, U.S., Japan, Bolivia in that order (see case)",
+   "followups": "optional list of 'What happened next' follow-ups (see followup); [] when there is none"
+  },
+  "case": {
+   "economy": "World | U.S. | Japan | Bolivia",
+   "headline": "the case's headline",
+   "chapters": "book chapter ids, e.g. ['ch13']",
+   "model": "the book model used, in a few words",
+   "model_says": "one or two sentences: what the model says about this news, in the book's terms",
+   "takeaway": "one line to remember",
+   "prediction": "one line: what the model predicts will happen next, so a later digest can check it",
+   "sources_checked": "YYYY-MM-DD: the day the case's sources and links were last checked",
+   "i18n": "{'es': {headline, model_says, takeaway}, 'ja': {headline, model_says, takeaway}}: the same three fields in Spanish and Japanese"
+  },
+  "followup": {
+   "of": "id of the earlier digest",
+   "economy": "which of its cases",
+   "prediction": "that case's prediction, as written then",
+   "outcome": "what happened since, with figures and dates",
+   "verdict": "held | partly held | did not hold | too early to tell",
+   "lesson": "one line: what this tells us about the model",
+   "sources": "list of {title, url}",
+   "sources_checked": "YYYY-MM-DD"
+  }
+ },
  "digests": [
   {
    "id": "2026-12-21",
@@ -7,13 +42,100 @@
    "title": "Two central banks raise rates into an energy shock, while Bolivia rebuilds after its float",
    "summary": "The ECB and the Bank of Japan both tighten, cheaper gasoline keeps U.S. shoppers spending, and IMF money rebuilds Bolivia's reserves after the boliviano was set free. Four short cases, each read through one of the book's models.",
    "page": "digests/2026-12-21/",
-   "colab": "https://colab.research.google.com/drive/1J7gnOuY_1H21IfV0rBi2eV_I8a0v25hk",
+   "notebook": "digests/2026-12-21/notebook.ipynb",
+   "colab": "https://colab.research.google.com/github/quarcs-lab/macro102-hub/blob/main/digests/2026-12-21/notebook.ipynb",
+   "colab_drive": "https://colab.research.google.com/drive/1J7gnOuY_1H21IfV0rBi2eV_I8a0v25hk",
    "cases": [
-    {"economy": "World", "headline": "The ECB raises rates because the energy shock keeps coming back", "chapters": ["ch13"], "model": "the AS/AD model"},
-    {"economy": "U.S.", "headline": "Cheaper gasoline kept U.S. shoppers spending, even after the Fed raised rates", "chapters": ["ch11"], "model": "the IS curve and permanent income"},
-    {"economy": "Japan", "headline": "The BoJ raised rates to a 31-year high, yet its real rate is still below zero", "chapters": ["ch12", "ch20"], "model": "the MP curve and interest parity"},
-    {"economy": "Bolivia", "headline": "IMF money rebuilds Bolivia's reserves after the boliviano was set free", "chapters": ["ch20"], "model": "the trilemma and purchasing power parity"}
-   ]
+    {
+     "economy": "World",
+     "headline": "The ECB raises rates because the energy shock keeps coming back",
+     "chapters": ["ch13"],
+     "model": "the AS/AD model",
+     "model_says": "A shock that keeps adding to inflation lifts the AS curve period after period. The ECB's hikes move the economy along the AD curve: a deeper but shorter slump in exchange for a faster return to 2% inflation.",
+     "takeaway": "The ECB cannot undo the energy shock; it only chooses how to spread its output cost over time.",
+     "prediction": "Euro-area inflation stays above 2% and output below potential while energy prices keep rising; once the shock fades, inflation falls toward target and the ECB stops hiking.",
+     "sources_checked": "2026-12-21",
+     "i18n": {
+      "es": {
+       "headline": "El BCE sube su tasa de interés porque el shock energético persiste",
+       "model_says": "Un shock que añade inflación período tras período desplaza la curva de oferta agregada (OA) hacia arriba una y otra vez. Las subidas del BCE mueven la economía a lo largo de la curva de demanda agregada (DA): una recesión más profunda pero más corta a cambio de un regreso más rápido de la inflación al 2%.",
+       "takeaway": "El BCE no puede deshacer el shock energético; solo decide cómo repartir en el tiempo su costo en producción."
+      },
+      "ja": {
+       "headline": "エネルギーショックが長引き、ECBが利上げ",
+       "model_says": "インフレを毎期押し上げるショックは、総供給（AS）曲線を繰り返し上方にシフトさせる。ECBの利上げは経済を総需要（AD）曲線に沿って動かし、より深いが短い景気後退と引き換えに、インフレ率をより早く2%へ戻す。",
+       "takeaway": "ECBはエネルギーショックを打ち消せない。選べるのは、その産出コストを時間の中でどう配分するかだけである。"
+      }
+     }
+    },
+    {
+     "economy": "U.S.",
+     "headline": "Cheaper gasoline kept U.S. shoppers spending, even after the Fed raised rates",
+     "chapters": ["ch11"],
+     "model": "the IS curve and permanent income",
+     "model_says": "Cheaper gasoline is a real income gain that shifts the IS curve right if households expect it to last, while the Fed's hike lowers spending along the curve. Strong sales outside gasoline suggest the two roughly offset, for now.",
+     "takeaway": "Whether a fuel windfall gets spent depends on whether people expect it to last.",
+     "prediction": "If gasoline stays cheap, real consumer spending keeps growing despite the Fed's higher rate; if fuel prices rebound, spending growth slows.",
+     "sources_checked": "2026-12-21",
+     "i18n": {
+      "es": {
+       "headline": "La gasolina más barata mantuvo el gasto de los consumidores en EE. UU., incluso después de que la Fed subiera las tasas",
+       "model_says": "La gasolina más barata es un aumento del ingreso real que desplaza la curva IS a la derecha si los hogares creen que durará, mientras que la subida de la Fed reduce el gasto a lo largo de la curva. Las sólidas ventas fuera de la gasolina sugieren que, por ahora, ambos efectos se compensan.",
+       "takeaway": "Que un ahorro en combustible se gaste depende de si la gente cree que durará."
+      },
+      "ja": {
+       "headline": "ガソリン安で米国の消費は堅調、FRBの利上げ後も",
+       "model_says": "ガソリン安は実質所得の増加であり、家計がそれが続くと考えればIS曲線を右にシフトさせる。一方、FRBの利上げは曲線に沿って支出を減らす。ガソリン以外の売上が堅調なことから、今のところ二つの効果はほぼ相殺していると考えられる。",
+       "takeaway": "燃料費の節約分が消費に回るかどうかは、それが続くと人々が考えるかどうかで決まる。"
+      }
+     }
+    },
+    {
+     "economy": "Japan",
+     "headline": "The BoJ raised rates to a 31-year high, yet its real rate is still below zero",
+     "chapters": ["ch12", "ch20"],
+     "model": "the MP curve and interest parity",
+     "model_says": "With core inflation at 2.6%, a 1.5% policy rate still means a real rate of about −1.1%, below any plausible natural rate, so policy still supports output. The wide gap with U.S. rates keeps the yen weak.",
+     "takeaway": "The BoJ's hike makes policy less loose, not tight.",
+     "prediction": "With the real rate still negative and U.S. rates about 2.4 points higher, the yen stays weak unless that gap narrows; a 0.25-point hike alone moves it only slightly.",
+     "sources_checked": "2026-12-21",
+     "i18n": {
+      "es": {
+       "headline": "El Banco de Japón sube su tasa al nivel más alto en 31 años, pero su tasa real sigue bajo cero",
+       "model_says": "Con una inflación subyacente de 2,6%, una tasa de política de 1,5% implica una tasa real de alrededor de −1,1%, por debajo de cualquier tasa natural plausible, así que la política monetaria sigue apoyando la producción. La amplia brecha con las tasas de EE. UU. mantiene débil al yen.",
+       "takeaway": "La subida del Banco de Japón hace la política menos expansiva, pero todavía no restrictiva."
+      },
+      "ja": {
+       "headline": "日銀が政策金利を31年ぶりの水準に引き上げ、それでも実質金利はマイナス",
+       "model_says": "コアインフレ率が2.6%なら、1.5%の政策金利でも実質金利は約−1.1%で、妥当な自然利子率を下回る。したがって金融政策はなお産出を下支えしている。米国との大きな金利差が円安を続かせている。",
+       "takeaway": "今回の利上げは金融緩和の度合いを弱めただけで、引き締めに転じたわけではない。"
+      }
+     }
+    },
+    {
+     "economy": "Bolivia",
+     "headline": "IMF money rebuilds Bolivia's reserves after the boliviano was set free",
+     "chapters": ["ch20"],
+     "model": "the trilemma and purchasing power parity",
+     "model_says": "Bolivia gave up its fixed exchange rate once reserves ran out. Purchasing power parity says the boliviano's long-run value follows the inflation gap with the U.S.; IMF money adds reserves but does not change that long-run rate.",
+     "takeaway": "Only lower inflation, not the IMF loan, strengthens the boliviano in the long run.",
+     "prediction": "Under the float, reserves rebuild (the central bank expects about US$1.5 billion at the end of 2026) and the boliviano keeps weakening roughly with the inflation gap instead of returning to 6.96.",
+     "sources_checked": "2026-12-21",
+     "i18n": {
+      "es": {
+       "headline": "El dinero del FMI reconstruye las reservas de Bolivia tras la liberación del boliviano",
+       "model_says": "Bolivia renunció al tipo de cambio fijo cuando se agotaron sus reservas. La paridad del poder adquisitivo (PPA) dice que el valor de largo plazo del boliviano sigue la brecha de inflación con EE. UU.; el dinero del FMI suma reservas, pero no cambia ese tipo de cambio de largo plazo.",
+       "takeaway": "Solo una inflación más baja, no el préstamo del FMI, fortalece al boliviano en el largo plazo."
+      },
+      "ja": {
+       "headline": "ボリビアーノの変動相場制移行後、IMF資金でボリビアの外貨準備が回復",
+       "model_says": "ボリビアは外貨準備が尽きた時点で固定為替相場を放棄した。購買力平価（PPP）によれば、ボリビアーノの長期的な価値は米国とのインフレ格差に従う。IMFの資金は外貨準備を増やすが、その長期的な為替レートは変えない。",
+       "takeaway": "長期的にボリビアーノを強くするのは、IMFの融資ではなくインフレの低下だけである。"
+      }
+     }
+    }
+   ],
+   "followups": []
   }
  ]
 }

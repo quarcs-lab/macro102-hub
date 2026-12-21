@@ -1,0 +1,51 @@
+/* The Macro Tracker page (tracker.html, scripts/build_tracker.py): static SVG charts drawn from data/tracker/.
+   Shared tokens of site.css: --bg, --surface, --surface2, --text, --muted, --line, --blue, --lavender, --coral, --green. */
+.tk-page{--gold:#f5b942;padding-bottom:90px}
+html.light .tk-page{--gold:#a16207}
+.tk-s1{--c:var(--blue)}.tk-s2{--c:var(--lavender)}.tk-s3{--c:var(--coral)}.tk-s4{--c:var(--gold)}
+#bol_res .tk-s1,#bol_inf .tk-s1,#bol_fx .tk-s1{--c:var(--green)}#bol_inf .tk-s2,#bol_fx .tk-s2{--c:var(--gold)}
+
+.tk-stats{list-style:none;margin:0 0 26px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tk-stats li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.tk-stats span{font-size:10.5px;color:var(--muted)}
+.tk-stats strong{font-size:24px;letter-spacing:-.03em;font-weight:600;line-height:1.3}
+.tk-stats small{font:10px 'JetBrains Mono',monospace;color:var(--muted)}
+.tk-toc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.tk-toc a{font-size:11.5px;padding:6px 12px;border:1px solid var(--line);border-radius:20px;color:var(--muted)}
+.tk-toc a:hover{color:var(--text);border-color:var(--blue)}
+
+.tk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.tk-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 24px 18px;min-width:0;scroll-margin-top:100px}
+.tk-card header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:6px}
+.tk-card h2{font-size:20px;letter-spacing:-.03em;font-weight:600;margin:0}
+.tk-unit{font-size:11px;color:var(--muted);margin:0;text-align:right}
+.tk-card figure{margin:0}
+.tk-svg{display:block;width:100%;height:auto;overflow:visible}
+.tk-svg .tk-gl{stroke:var(--line);stroke-width:1}
+.tk-svg .tk-zero{stroke:var(--muted);stroke-opacity:.6}
+.tk-svg .tk-axis,.tk-svg .tk-tick{stroke:var(--muted);stroke-opacity:.6}
+.tk-svg text{font:11px Inter,system-ui,sans-serif;fill:var(--muted)}
+.tk-svg .tk-ylab{text-anchor:end}.tk-svg .tk-xlab{text-anchor:middle}
+.tk-svg .tk-line{fill:none;stroke:var(--c);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.tk-svg .tk-line.tk-dash{stroke-dasharray:5 4;stroke-width:1.6}
+.tk-svg .tk-pt{fill:var(--c);fill-opacity:0;stroke:none}
+.tk-svg .tk-pt.tk-dot{fill-opacity:1}
+.tk-svg .tk-pt:hover{fill-opacity:1;stroke:var(--surface);stroke-width:2}
+.tk-svg .tk-bar{fill:var(--c);fill-opacity:.85}.tk-svg .tk-bar:hover{fill-opacity:1}
+.tk-legend{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:5px}
+.tk-legend li{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:4px 10px;align-items:center;font-size:12px}
+.tk-swatch{width:16px;height:3px;border-radius:2px;background:var(--c)}
+.tk-swatch.tk-dash{background:repeating-linear-gradient(90deg,var(--c) 0 5px,transparent 5px 8px)}
+.tk-name{font-weight:550}
+.tk-latest{font-size:11.5px;color:var(--muted);text-align:right}.tk-latest strong{color:var(--text);font-size:13px}
+.tk-freq{grid-column:2/4;font-size:10px;color:var(--muted);margin-top:-4px}
+.tk-why{font-size:12.5px;line-height:1.7;margin:14px 0 6px}
+.tk-note{font-size:11.5px;line-height:1.7;color:var(--muted);margin:0 0 8px}
+.tk-sources summary{font-size:11.5px;font-weight:600;color:var(--blue);cursor:pointer}
+.tk-sources ul{margin:8px 0 0;padding-left:18px;font-size:11px;line-height:1.7;color:var(--muted)}
+.tk-sources a{color:var(--blue)}
+.tk-page .resource-note code{font-size:11px}
+.tk-page .resource-note a{color:var(--blue)}
+
+@media (max-width:960px){.tk-grid{grid-template-columns:1fr}.tk-stats{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.tk-card{padding:18px 16px 14px}.tk-stats strong{font-size:20px}}

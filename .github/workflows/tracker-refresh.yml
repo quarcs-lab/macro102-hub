@@ -1,0 +1,52 @@
+# Refresh the Macro Tracker (tracker.html) every Monday before the weekly digest, or by hand (Actions → Run workflow).
+# It downloads the FRED and World Bank series again (scripts/refresh_tracker.py), rebuilds and checks the site, and
+# pushes the result to the branch tracker-refresh. It then opens a pull request if the repository lets GitHub Actions
+# do so (Settings → Actions → General); otherwise the weekly digest routine or the author opens it. Nothing reaches
+# the live site until that pull request is merged.
+name: Refresh the Macro Tracker
+on:
+  schedule:
+    - cron: '0 0 * * 1'   # Mondays 00:00 UTC (09:00 in Japan)
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: tracker-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Download the series
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}   # a free FRED API key, saved as a repository secret
+        run: python3 scripts/refresh_tracker.py
+      - name: Build pages
+        run: python3 scripts/build_site.py
+      - name: Validate
+        run: |
+          python3 scripts/check_site.py
+          python3 scripts/check_digests.py
+      - name: Push to the tracker-refresh branch
+        id: push
+        run: |
+          if git diff --quiet; then echo "No new data."; echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B tracker-refresh
+          git add data/tracker tracker.html
+          git commit -m "Refresh the Macro Tracker data ($(date -u +%Y-%m-%d))"
+          git push --force origin tracker-refresh
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Open a pull request
+        if: steps.push.outputs.changed == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(gh pr list --head tracker-refresh --state open --json number --jq length)" != "0" ]; then echo "A pull request is already open."; exit 0; fi
+          gh pr create --head tracker-refresh --base main --title "Refresh the Macro Tracker data ($(date -u +%Y-%m-%d))" \
+            --body "Weekly download of the Macro Tracker series by scripts/refresh_tracker.py. The pages were rebuilt and checked in the workflow run. Merge to publish." \
+            || echo "::warning::Could not open the pull request (GitHub Actions may not be allowed to open pull requests here). Open it from the tracker-refresh branch."

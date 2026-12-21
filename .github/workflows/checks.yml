@@ -1,0 +1,42 @@
+# Checks on every pull request (scripts/check_digests.py explains each check). A failed check blocks nothing by itself:
+# it shows on the pull request so the author sees it before merging. Warnings (outside links that do not answer,
+# stale tracker data) show as annotations and do not fail the run.
+name: Check pull request
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Build pages
+        run: python3 scripts/build_site.py
+      - name: Built pages match the committed ones
+        run: |
+          if ! git diff --quiet; then
+            echo "::error::The committed pages differ from what scripts/build_site.py builds. Run it and commit the result."
+            git diff --stat; exit 1
+          fi
+      - name: Validate static site
+        run: python3 scripts/check_site.py
+      - name: Check digests, their links and the tracker data
+        run: python3 scripts/check_digests.py --remote
+  tracker-sources:
+    # Downloads every tracker series again without changing the pull request, to show that the sources still answer
+    # and how far the data have moved. The refreshed files are kept as an artifact of this run.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Download the tracker series (dry run)
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: python3 scripts/refresh_tracker.py --out /tmp/tracker
+      - name: Show the downloaded data
+        run: tail -n +1 /tmp/tracker/*.csv /tmp/tracker/series.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tracker-refreshed
+          path: /tmp/tracker

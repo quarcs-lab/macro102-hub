@@ -36,6 +36,7 @@ def page(name,title,description,body,lang='en'):
  if name in ('data-apps.html','figure-apps.html','snapshots.html'): extra='<link rel="stylesheet" href="'+versioned('assets/apps.css')+'">'
  if name=='podcasts.html': extra=player_assets+'<link rel="stylesheet" href="'+versioned('assets/podcasts.css')+'"><script src="'+versioned('assets/podcasts.js')+'" defer></script>'
  if name=='podcasts-ja.html': extra=player_assets+'<link rel="stylesheet" href="'+versioned('assets/podcasts.css')+'">'
+ if name=='tracker.html': extra='<link rel="stylesheet" href="'+versioned('assets/apps.css')+'"><link rel="stylesheet" href="'+versioned('assets/tracker.css')+'">'
  if name=='digest.html': extra='<link rel="stylesheet" href="'+versioned('assets/digest.css')+'"><script src="'+versioned('assets/digest.js')+'" defer></script>'
  if name=='for-ai.html': extra='<link rel="stylesheet" href="'+versioned('assets/ai.css')+'"><script src="'+versioned('assets/ai.js')+'" defer></script><link rel="alternate" type="text/plain" title="llms.txt" href="llms.txt">'
  canonical=HUB+('' if lang=='en' else lang+'/') if home else HUB+name
@@ -231,4 +232,5 @@ body=intro('AI TUTORS · FORTHCOMING','A thinking partner.<br>For your next ques
 page('tutors.html','AI Tutors — Forthcoming','AI tutors for Data Science & Macroeconomics are forthcoming. Explore the book and its existing resources today.',body)
 exec((R/'scripts/build_for_ai.py').read_text())   # the For AI page (for-ai.html)
 exec((R/'scripts/build_digest.py').read_text())   # the Macro Digest (digest.html) and Snapshots (snapshots.html) pages
+exec((R/'scripts/build_tracker.py').read_text())   # the Macro Tracker (tracker.html), linked from the Macro Digest page
 print('Built nine static pages.')
