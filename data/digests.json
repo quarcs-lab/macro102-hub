@@ -1,12 +1,12 @@
 {
- "about": "The weekly interactive macro digests listed on digest.html, newest first. To add a week, put a new entry at the top and run scripts/build_site.py. Each digest is a public Claude artifact with a companion Colab notebook.",
+ "about": "The weekly interactive macro digests listed on digest.html, newest first. Each digest is a static page hosted on this site at digests/<id>/index.html (the page the Claude artifact shows, with a site bar added), with a companion Colab notebook. To add a week, copy its page there, put a new entry at the top and run scripts/build_site.py.",
  "digests": [
   {
    "id": "2026-12-21",
    "week": "Week of 21 December 2026",
    "title": "Two central banks raise rates into an energy shock, while Bolivia rebuilds after its float",
    "summary": "The ECB and the Bank of Japan both tighten, cheaper gasoline keeps U.S. shoppers spending, and IMF money rebuilds Bolivia's reserves after the boliviano was set free. Four short cases, each read through one of the book's models.",
-   "artifact": "https://claude.ai/artifact/9CyYhpB1Ev1Yt8M2BsZ5D3",
+   "page": "digests/2026-12-21/",
    "colab": "https://colab.research.google.com/drive/1J7gnOuY_1H21IfV0rBi2eV_I8a0v25hk",
    "cases": [
     {"economy": "World", "headline": "The ECB raises rates because the energy shock keeps coming back", "chapters": ["ch13"], "model": "the AS/AD model"},
