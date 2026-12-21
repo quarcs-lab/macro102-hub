@@ -5,7 +5,7 @@ A public resource hub for Carlos Mendez’s *Data Science and Macroeconomic Mode
 - Website: https://quarcs-lab.github.io/macro102-hub/
 - Book: https://quarcs-lab.github.io/macro102-site/
 
-Nine static pages: Home, AI Podcasts, AI Tutors (forthcoming), For AI, Data Apps, Figure Apps, Snapshots, Macro Digest, and a separate Japanese AI Podcasts page. The English podcast page links to the Japanese collection beside its episode directory button. The Japanese page lists published Japanese audio and marks chapters still in production. The Book navigation item opens the existing book. The homepage presents all 21 chapters as question-led cards with expandable mind maps, resource buttons, and inline podcast players; nine appendix cards sit in a disclosure below them. Its three pillars follow the preface: From data to facts, From facts to models, and AI-powered learning.
+Nine static pages: Home, AI Podcasts, AI Notebook, For AI, Data Apps, Figure Apps, Snapshots, Macro Digest, and a separate Japanese AI Podcasts page. The English podcast page links to the Japanese collection beside its episode directory button. The Japanese page lists published Japanese audio and marks chapters still in production. The Book navigation item opens the existing book. The homepage presents all 21 chapters as question-led cards with expandable mind maps, resource buttons, and inline podcast players; nine appendix cards sit in a disclosure below them. Its three pillars follow the preface: From data to facts, From facts to models, and AI-powered learning.
 
 The hub catalogs 21 chapter data-app collections, 17 model-app collections, 21 English podcasts, and each publicly verified Japanese podcast episode. Audio remains hosted by the book website; timed transcripts and reading pages are local. Japanese episodes use the same generated player as the English collection, with Japanese timed read-along text and an English Japanese study-transcript link.
 
@@ -100,6 +100,21 @@ information (web search, news, new data) under those models, labelled as outside
   `check_site.py` checks the catalogue hashes, the wheel, the tool list and the For AI link on the home pages.
 
 After the book changes: `python3 scripts/build_ai.py`, then rebuild the site (and the wheel only if the server changed).
+
+## AI Notebook: the Gemini notebook
+
+The AI Notebook page (`tutors.html`, `es/tutors.html`, `ja/tutors.html`) explains how to study with the book's shared
+Gemini Notebook (`TUTORS` in `scripts/build_site.py`; its sources are the 21 chapters): getting started, prompts with
+Copy buttons, Studio and copies, the rest of the site, ideas for instructors, and its limits. The navigation's AI
+Notebook tab opens this page; the page's buttons open the notebook with `?hl=` set to the page's language (Google may keep the
+reader's account language instead).
+
+- `scripts/build_tutors.py` (run by `build_site.py`) writes the three versions from `data/tutors/en.json`, `es.json`
+  and `ja.json` (same keys; the Japanese one links the Japanese podcasts). It reuses the For AI page's styles and
+  Copy buttons (`assets/ai.css`, `assets/ai.js`), plus `assets/tutors.css`.
+- `assets/tutors/hero.webp` is a Codex illustration; `assets/tutors/shots/` holds screenshots of the notebook's
+  English interface (December 2026), cropped to the notebook's own panels. Retake them if Google's interface changes.
+- `check_site.py` checks that each version's nav tab stays on the page, its hreflang links, images and alt text.
 
 ## Home page in English, Spanish and Japanese
 

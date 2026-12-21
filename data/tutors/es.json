@@ -1,0 +1,139 @@
+{
+  "page_title": "Cuaderno de IA",
+  "page_description": "Estudia Data Science and Macroeconomic Models con su cuaderno de Gemini: una IA que responde a partir de los 21 capítulos del libro, con citas, cuestionarios, tarjetas y vídeos. Cómo abrirlo, estudiar con él y usarlo en clase.",
+  "copy": "Copiar",
+  "copied": "Copiado",
+  "copy_failed": "Selecciona y copia",
+  "read_book": "Leer el libro",
+  "routes_label": "Elige por dónde empezar",
+  "hero": {
+    "eyebrow": "Cuaderno de IA · Gemini Notebook",
+    "title": "Estudia con una IA que <span>ha leído el libro.</span>",
+    "lead": "El cuaderno <em>Data science and macroeconomics</em> contiene los 21 capítulos del libro. Hazle una pregunta y responde a partir de esos capítulos, con citas numeradas que puedes abrir para leer el pasaje que usó.",
+    "open": "Abrir el cuaderno de IA",
+    "start": "Cómo usarlo",
+    "facts": ["<b>21</b> capítulos como fuentes", "<b>Gratis</b> con una cuenta de Google", "Respuestas <b>con citas</b>"],
+    "alt": "Un libro abierto sobre un escritorio de noche lanza hilos de luz hacia un cuaderno flotante y tarjetas en blanco, con una ciudad portuaria tras la ventana."
+  },
+  "routes": [
+    {"id": "start", "icon": "student", "title": "Estudiantes", "text": "Ábrelo, elige tus capítulos y pregunta. Luego repasa con un cuestionario.", "link": "Empezar"},
+    {"id": "teach", "icon": "instructor", "title": "Docentes", "text": "Comparte un enlace y organiza actividades de clase en torno a él.", "link": "Ideas para la clase"},
+    {"id": "limits", "icon": "chat", "title": "Buenas prácticas", "text": "Qué sabe, qué no sabe y cómo comprobarlo.", "link": "Léelo antes de confiar en él"}
+  ],
+  "start": {
+    "kicker": "EMPEZAR",
+    "title": "Ábrelo y haz tu primera pregunta.",
+    "lead": "El cuaderno es un <a href=\"https://notebook.google.com/\">Gemini Notebook</a> de Google (antes NotebookLM). Sus fuentes son los 21 capítulos del libro, un archivo por capítulo, así que sus respuestas salen del libro y no de toda la web.",
+    "steps_title": "Cuatro pasos",
+    "steps": [
+      "<strong>Abre el cuaderno</strong> con el botón de esta página. Está compartido con cualquiera que tenga el enlace.",
+      "<strong>Inicia sesión con una cuenta de Google.</strong> Una cuenta personal de Gmail funciona sin coste. Una cuenta de tu universidad o trabajo funciona si tu institución permite Gemini Notebook.",
+      "<strong>Elige tus capítulos.</strong> En <em>Sources</em> (Fuentes), marca el capítulo que estudias, varios capítulos o <em>Select all</em> (Seleccionar todo). El cuaderno responde solo a partir de los capítulos marcados.",
+      "<strong>Pregunta en el cuadro de chat</strong> de abajo. Cada respuesta lleva citas numeradas: pasa el puntero por una para ver el pasaje del capítulo y elige <em>View source</em> (Ver fuente) para leerlo completo."
+    ],
+    "note": "Como lector puedes chatear, leer los capítulos y abrir todo lo que hay en el panel Studio. Para crear tus propios cuestionarios, tarjetas o audios, haz una copia (sección 03)."
+  },
+  "ask": {
+    "kicker": "PREGUNTA A TRAVÉS DEL LIBRO",
+    "title": "Úsalo como compañero de estudio, no como máquina de respuestas.",
+    "lead": "Lee primero el capítulo y luego usa el cuaderno para poner a prueba y profundizar lo que leíste. Abajo, una respuesta real del cuaderno a una pregunta sobre el capítulo 5 (el modelo de Solow).",
+    "habits_title": "Hábitos que funcionan",
+    "habits": [
+      "Marca solo los capítulos que estudias: las respuestas se centran y las citas son fáciles de comprobar.",
+      "Pídele que use la notación del libro (una barra marca un parámetro; un asterisco, un estado estacionario) y su ejemplo de siempre, Islandia.",
+      "Termina cada petición con «luego hazme una pregunta para comprobar que lo entendí» y respóndela antes de seguir leyendo.",
+      "Abre al menos una cita por respuesta. Si una afirmación no tiene cita, trátala como no respaldada."
+    ],
+    "prompts_title": "Peticiones para empezar",
+    "prompts_lead": "Copia una, cambia el número de capítulo y pégala en el cuadro de chat. Si preguntas en español, responde en español.",
+    "prompts": [
+      {"title": "Después de leer un capítulo", "text": "Usando el capítulo 5, explica en palabras sencillas las tres ideas más importantes. Luego hazme una pregunta sobre cada una, de una en una, y espera mi respuesta."},
+      {"title": "Explícalo tú", "text": "Voy a explicar con mis palabras el estado estacionario del modelo de Solow. Compara mi explicación con el capítulo 5 y dime exactamente qué falta o qué está mal, con citas."},
+      {"title": "Las ecuaciones", "text": "Enumera las ecuaciones clave del capítulo 11. Para cada una, di qué significa cada símbolo y cuáles son parámetros (con barra) y cuáles son variables."},
+      {"title": "Con Islandia", "text": "Usando el capítulo 13, explica qué hace el Banco de Islandia cuando la inflación supera su objetivo y qué pasa con la producción a corto plazo. Muestra la ecuación que sigue."},
+      {"title": "Compara dos modelos", "text": "Compara el modelo de Solow (capítulo 5) y el modelo de Romer (capítulo 6): ¿qué impulsa el crecimiento a largo plazo en cada uno y por qué difieren sus respuestas? Usa los dos capítulos."},
+      {"title": "Antes de un examen", "text": "Prepara una hoja de repaso de una página para el capítulo 12: las ideas principales, las ecuaciones clave y tres preguntas típicas de examen con respuestas breves, cada una con una cita."}
+    ]
+  },
+  "studio": {
+    "kicker": "STUDIO",
+    "title": "Mira, ponte a prueba y crea tus propias herramientas de estudio.",
+    "lead": "El panel Studio, a la derecha, convierte capítulos en vídeos, cuestionarios, tarjetas, mapas mentales y más. Algunos ya están ahí para todos; para crear los tuyos, haz una copia del cuaderno.",
+    "ready_kicker": "Listo para todos",
+    "ready_title": "Abre lo que ya hay en Studio",
+    "ready": "El cuaderno ya tiene Video Overviews (resúmenes en vídeo) de varios capítulos y un cuestionario sobre el capítulo 5 (el modelo de Solow). Ábrelos desde el panel Studio: cualquiera con el enlace puede verlos y hacerlos.",
+    "copy_kicker": "Tu propia copia",
+    "copy_title": "Haz una copia para crear los tuyos",
+    "copy_steps": [
+      "En el cuaderno, elige <strong>Copy</strong> (Copiar) arriba. Google copia todos los capítulos y los elementos de Studio en tu propio Gemini Notebook (tu historial de chat y tus notas no se copian).",
+      "En tu copia, marca los capítulos que quieras y elige una herramienta en <strong>Studio</strong>, como <em>Quiz</em> (Cuestionario) o <em>Flashcards</em> (Tarjetas).",
+      "Ajusta las opciones (número de preguntas, dificultad, tipos de pregunta, idioma, tema) y elige <strong>Generate now</strong> (Generar ahora)."
+    ],
+    "th_tool": "Herramienta de Studio",
+    "th_use": "Úsala para",
+    "tools": [
+      ["Quiz (Cuestionario)", "ponerte a prueba sobre un capítulo, con una explicación para cada opción, en el idioma que elijas."],
+      ["Flashcards (Tarjetas)", "repasar definiciones, resultados y ecuaciones poco a poco."],
+      ["Audio Overview", "escuchar una conversación sobre el capítulo antes de leerlo, o repasarlo en el camino."],
+      ["Video Overview", "ver un recorrido narrado por la historia de un capítulo."],
+      ["Mind Map (Mapa mental)", "ver cómo se conectan las ideas de un capítulo antes de entrar en los detalles."],
+      ["Reports (Informes)", "obtener una guía de estudio, unas preguntas frecuentes o un documento informativo de un capítulo."],
+      ["Slide Deck · Infographic", "preparar una presentación o un resumen visual de una página."]
+    ],
+    "limits": "Crear elementos de Studio cuenta para los límites de uso de tu cuenta de Google, que se renuevan tras un día o un mes según tu plan. Los <a href=\"podcasts.html\">pódcasts de IA</a> y los cuestionarios de cada capítulo (en la <a href=\"index.html#curriculum\">página de inicio</a>) están hechos para el libro y no cuestan nada."
+  },
+  "site": {
+    "kicker": "CON EL RESTO DEL SITIO",
+    "title": "Combínalo con los recursos del propio libro.",
+    "lead": "El cuaderno explica; el sitio te deja escuchar, mover los modelos y mirar los datos. Úsalos juntos.",
+    "cards": [
+      {"href": "podcasts.html", "title": "Pódcasts de IA", "text": "Escucha un capítulo (en inglés) y luego pregunta al cuaderno por la parte que no seguiste."},
+      {"href": "figure-apps.html", "title": "Apps de figuras", "text": "Mueve los parámetros de un modelo en una figura y luego pregunta al cuaderno por qué se desplazó la curva."},
+      {"href": "data-apps.html", "title": "Apps de datos", "text": "Mira los datos reales que usa un capítulo y luego pregunta qué modelo explica el patrón."},
+      {"href": "index.html#curriculum", "title": "Cuestionarios y diapositivas", "text": "Cada tarjeta de capítulo de la página de inicio enlaza a su cuestionario, sus diapositivas y su cuaderno de Colab."},
+      {"href": "digest.html", "title": "Resumen macro", "text": "Las noticias de la semana leídas con los modelos del libro. El cuaderno conoce los capítulos, no las noticias: el resumen une ambos."},
+      {"href": "for-ai.html", "title": "Para IA", "text": "¿Prefieres Claude, ChatGPT u otro asistente? Conéctalo al libro con el servidor MCP o el paquete de conocimiento."}
+    ]
+  },
+  "teach": {
+    "kicker": "PARA DOCENTES",
+    "title": "Un enlace para toda la clase.",
+    "lead": "Comparte el enlace del cuaderno en la página del curso o en tus diapositivas. Todos los estudiantes reciben los mismos 21 capítulos y los mismos elementos de Studio, y no hay nada que configurar.",
+    "activities": [
+      {"title": "Antes de clase", "text": "Asigna una petición, por ejemplo «explica las tres ideas principales del capítulo 9 y hazme una pregunta sobre cada una». Los estudiantes traen la pregunta que fallaron."},
+      {"title": "Explícalo tú", "text": "Los estudiantes explican una figura o un resultado con sus palabras y piden al cuaderno que lo compare con el capítulo. Entregan su explicación con las correcciones."},
+      {"title": "Comprueba las citas", "text": "Da a la clase una respuesta del cuaderno. En parejas, abren cada cita y marcan cada afirmación como respaldada, en parte respaldada o no respaldada por el libro."},
+      {"title": "Cuestionario en clase", "text": "Usa el cuestionario del capítulo 5 del panel Studio, o crea uno sobre cualquier capítulo en tu propia copia y elige su dificultad y tipos de pregunta."},
+      {"title": "Modelo frente a noticias", "text": "Une un caso del Resumen macro con el capítulo que usa. Los estudiantes preguntan al cuaderno cómo lee las noticias el modelo del capítulo y luego juzgan la respuesta."},
+      {"title": "Tu propia versión", "text": "Haz una copia y añade como fuentes tu programa, tus listas de ejercicios o tus apuntes, y comparte tu copia con tu clase."}
+    ],
+    "setup_title": "Qué decir a los estudiantes",
+    "setup": [
+      "Necesitan una cuenta de Google y haber iniciado sesión para abrir el cuaderno. Una cuenta personal de Gmail funciona sin coste.",
+      "Con una cuenta de la universidad, la institución tiene que permitir Gemini Notebook; si no, pueden usar una cuenta personal.",
+      "Gemini Notebook está disponible para usuarios mayores de la edad de consentimiento en los países admitidos.",
+      "Los lectores no pueden añadir fuentes ni crear elementos de Studio en el cuaderno compartido: para eso hacen una copia."
+    ]
+  },
+  "limits": {
+    "kicker": "BUENAS PRÁCTICAS Y LÍMITES",
+    "title": "Confía en él hasta donde llegan sus citas.",
+    "lead": "El cuaderno es un gran compañero de lectura, pero sigue siendo una IA. El propio aviso de Google bajo el cuadro de chat dice que puede cometer errores.",
+    "rules": [
+      {"title": "Conoce los 21 capítulos, nada más.", "text": "Sus fuentes son los capítulos del libro: no los apéndices, ni las noticias de esta semana, ni datos nuevos. Para la actualidad, usa el <a href=\"digest.html\">Resumen macro</a> y el <a href=\"tracker.html\">Macro Tracker</a>."},
+      {"title": "Puede equivocarse.", "text": "Comprueba una afirmación importante abriendo su cita y lee la sección en el libro. Si una respuesta no tiene cita, trátala como no respaldada."},
+      {"title": "Aprende con él, no entregues su trabajo.", "text": "Úsalo para entender, practicar y comprobarte. Pregunta a tu docente qué uso de la IA se permite en los trabajos evaluados."},
+      {"title": "No compartas datos personales.", "text": "No pegues información personal o sensible en el chat. Si usas los botones de pulgar arriba o abajo, Google puede revisar esa conversación para mejorar el producto."},
+      {"title": "Es un servicio de Google.", "text": "Se aplican los <a href=\"https://policies.google.com/terms?hl=es\">términos</a> y la <a href=\"https://policies.google.com/privacy?hl=es\">política de privacidad</a> de Google, y sus botones, planes y límites pueden cambiar. Si algo de aquí ya no coincide, la referencia es el propio cuaderno."}
+    ],
+    "fine": "Gemini Notebook es un producto de Google. Este sitio no está afiliado a Google. Las capturas muestran la interfaz en inglés del cuaderno en diciembre de 2026."
+  },
+  "shots": {
+    "sources": {"alt": "El panel Sources del cuaderno: los 21 archivos de capítulo, de ch01-introduction-to-macroeconomics.md a ch20-exchange-rates-and-international-finance.md, con solo el capítulo 5 marcado.", "caption": "<em>Sources</em>: marca los capítulos sobre los que quieres preguntar (aquí solo el 5)."},
+    "overview": {"alt": "El cuaderno con el final de una respuesta sobre el modelo de Solow en el chat, con el ejemplo de Islandia y una pregunta de comprobación, y el panel Studio con sus herramientas, un cuestionario y cinco Video Overviews de capítulos.", "caption": "El chat en el centro y Studio a la derecha: las herramientas, el cuestionario del capítulo 5 y los vídeos de los capítulos."},
+    "answer": {"alt": "El cuaderno responde a una pregunta sobre el capítulo 5: por qué una tasa de inversión más alta eleva la renta por persona solo durante un tiempo, con las ecuaciones clave, el estado estacionario y el ejemplo de Islandia, cada afirmación seguida de citas numeradas.", "caption": "Una respuesta real: las ecuaciones, la notación y el ejemplo de Islandia del libro, con citas numeradas."},
+    "citation": {"alt": "Al pasar el puntero por la cita 3 se abre una tarjeta con el pasaje de ch05-the-solow-growth-model.md que usó la respuesta y un enlace View source.", "caption": "Pasa el puntero por una cita para ver el pasaje del que sale."},
+    "quiz-options": {"alt": "Las opciones del cuestionario: número de preguntas, nivel de dificultad, imágenes, tipos de pregunta, idioma, fuentes y tema, con los botones Generate later y Generate now.", "caption": "Opciones del cuestionario en tu copia: extensión, dificultad, tipos de pregunta, idioma y tema."},
+    "quiz": {"alt": "La pregunta 1 de 12 del cuestionario sobre el modelo de Solow, sobre el exponente un tercio de la función de producción, con la respuesta correcta marcada «That's right!» y una explicación bajo cada opción.", "caption": "El cuestionario del capítulo 5 en el cuaderno: una explicación para cada opción."}
+  }
+}

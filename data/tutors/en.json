@@ -1,0 +1,139 @@
+{
+  "page_title": "AI Notebook",
+  "page_description": "Study Data Science and Macroeconomic Models with its Gemini notebook: an AI that answers from the book's 21 chapters, with citations, quizzes, flashcards and videos. How to open it, study with it and use it in class.",
+  "copy": "Copy",
+  "copied": "Copied",
+  "copy_failed": "Select and copy",
+  "read_book": "Read the book",
+  "routes_label": "Choose where to start",
+  "hero": {
+    "eyebrow": "AI notebook · Gemini Notebook",
+    "title": "Study with an AI that has <span>read the book.</span>",
+    "lead": "The <em>Data science and macroeconomics</em> notebook holds the book’s 21 chapters. Ask it a question and it answers from those chapters, with numbered citations you can open to read the passage it used.",
+    "open": "Open the AI notebook",
+    "start": "How to use it",
+    "facts": ["<b>21</b> chapters as sources", "<b>Free</b> with a Google account", "Answers <b>with citations</b>"],
+    "alt": "An open book on a desk at night sends threads of light up into a floating notebook and blank cards, with a harbour city behind the window."
+  },
+  "routes": [
+    {"id": "start", "icon": "student", "title": "Students", "text": "Open it, pick your chapters, ask. Then review with a quiz.", "link": "Get started"},
+    {"id": "teach", "icon": "instructor", "title": "Instructors", "text": "Share one link and build class activities around it.", "link": "Ideas for class"},
+    {"id": "limits", "icon": "chat", "title": "Good practice", "text": "What it knows, what it does not, and how to check it.", "link": "Read before you rely on it"}
+  ],
+  "start": {
+    "kicker": "GET STARTED",
+    "title": "Open it and ask your first question.",
+    "lead": "The notebook is a Google <a href=\"https://notebook.google.com/\">Gemini Notebook</a> (formerly NotebookLM). Its sources are the book’s 21 chapters, one file each, so its answers come from the book rather than from the whole web.",
+    "steps_title": "Four steps",
+    "steps": [
+      "<strong>Open the notebook</strong> with the button on this page. It is shared with anyone who has the link.",
+      "<strong>Sign in with a Google account.</strong> A personal Gmail account works at no charge. A school or work account works if your institution allows Gemini Notebook.",
+      "<strong>Pick your chapters.</strong> In <em>Sources</em>, tick the chapter you are studying, a few chapters, or <em>Select all</em>. The notebook answers only from the ticked chapters.",
+      "<strong>Ask in the chat box</strong> at the bottom. Each answer carries numbered citations: point at one to see the passage from the chapter, and choose <em>View source</em> to read it in full."
+    ],
+    "note": "As a viewer you can chat, read the chapters and open everything in the Studio panel. To make your own quizzes, flashcards or audio, make a copy (section 03)."
+  },
+  "ask": {
+    "kicker": "ASK THROUGH THE BOOK",
+    "title": "Use it as a study partner, not an answer machine.",
+    "lead": "Read the chapter first, then use the notebook to test and deepen what you read. Below, a real answer from the notebook to a question about Chapter 5 (the Solow model).",
+    "habits_title": "Habits that work",
+    "habits": [
+      "Tick only the chapters you are studying: answers stay focused and the citations are easy to check.",
+      "Ask it to use the book’s notation (a bar marks a parameter, a star a steady state) and its running example, Islandia.",
+      "End every request with “then ask me one question to check my understanding”, and answer it before reading on.",
+      "Open at least one citation per answer. If a claim has no citation, treat it as unsupported."
+    ],
+    "prompts_title": "Prompts to start from",
+    "prompts_lead": "Copy one, change the chapter number, and paste it into the chat box.",
+    "prompts": [
+      {"title": "After reading a chapter", "text": "Using Chapter 5, explain the three most important ideas in plain words. Then ask me one question about each, one at a time, and wait for my answer."},
+      {"title": "Explain it back", "text": "I will explain the steady state of the Solow model in my own words. Check my explanation against Chapter 5 and tell me exactly what is missing or wrong, with citations."},
+      {"title": "The equations", "text": "List the key equations of Chapter 11. For each, say what every symbol means and which symbols are parameters (with a bar) and which are variables."},
+      {"title": "Through Islandia", "text": "Using Chapter 13, explain what the Bank of Islandia does when inflation rises above its target, and what happens to output in the short run. Show the equation it follows."},
+      {"title": "Compare two models", "text": "Compare the Solow model (Chapter 5) and the Romer model (Chapter 6): what drives long-run growth in each, and why do their answers differ? Use both chapters."},
+      {"title": "Before an exam", "text": "Make a one-page revision sheet for Chapter 12: the main ideas, the key equations, and three typical exam questions with short answers, each with a citation."}
+    ]
+  },
+  "studio": {
+    "kicker": "STUDIO",
+    "title": "Watch, quiz yourself, and make your own study tools.",
+    "lead": "The Studio panel on the right turns chapters into videos, quizzes, flashcards, mind maps and more. Some are already there for everyone; for your own, make a copy of the notebook.",
+    "ready_kicker": "Ready for everyone",
+    "ready_title": "Open what is already in Studio",
+    "ready": "The notebook already holds chapter Video Overviews and a quiz on Chapter 5 (the Solow model). Open them from the Studio panel: anyone with the link can watch and take them.",
+    "copy_kicker": "Your own copy",
+    "copy_title": "Make a copy to create your own",
+    "copy_steps": [
+      "In the notebook, choose <strong>Copy</strong> at the top. Google copies all the chapters and Studio items into your own Gemini Notebook (your chat history and notes stay out).",
+      "In your copy, tick the chapters you want and choose a tool in <strong>Studio</strong>, such as <em>Quiz</em> or <em>Flashcards</em>.",
+      "Set the options (number of questions, difficulty, question types, language, topic) and choose <strong>Generate now</strong>."
+    ],
+    "th_tool": "Studio tool",
+    "th_use": "Use it to",
+    "tools": [
+      ["Quiz", "test yourself on a chapter, with feedback on every option, in the language you choose."],
+      ["Flashcards", "review definitions, results and equations a little at a time."],
+      ["Audio Overview", "hear a conversation about the chapter before reading it, or review it on the go."],
+      ["Video Overview", "watch a narrated tour of a chapter’s story."],
+      ["Mind Map", "see how a chapter’s ideas connect before you dive into the details."],
+      ["Reports", "get a study guide, an FAQ or a briefing document for a chapter."],
+      ["Slide Deck · Infographic", "prepare a presentation or a one-page visual summary."]
+    ],
+    "limits": "Creating Studio items counts towards your Google account’s usage limits, which reset after a day or a month depending on your plan. The book’s own <a href=\"podcasts.html\">AI Podcasts</a> and chapter quizzes (on the <a href=\"index.html#curriculum\">home page</a>) are made for the book and cost nothing to use."
+  },
+  "site": {
+    "kicker": "WITH THE REST OF THE SITE",
+    "title": "Pair it with the book’s own resources.",
+    "lead": "The notebook explains; the site lets you listen, move the models and look at the data. Use them together.",
+    "cards": [
+      {"href": "podcasts.html", "title": "AI Podcasts", "text": "Listen to a chapter, then ask the notebook about the part you did not follow."},
+      {"href": "figure-apps.html", "title": "Figure Apps", "text": "Move a model’s parameters in a figure, then ask the notebook why the curve shifted."},
+      {"href": "data-apps.html", "title": "Data Apps", "text": "Look at the real data a chapter uses, then ask which model explains the pattern."},
+      {"href": "index.html#curriculum", "title": "Chapter quizzes and slides", "text": "Each chapter card on the home page links to its quiz, slides and notebook."},
+      {"href": "digest.html", "title": "Macro Digest", "text": "This week’s news read through the book’s models. The notebook knows the chapters, not the news: the digest connects the two."},
+      {"href": "for-ai.html", "title": "For AI", "text": "Prefer Claude, ChatGPT or another assistant? Connect it to the book with the MCP server or the knowledge pack."}
+    ]
+  },
+  "teach": {
+    "kicker": "FOR INSTRUCTORS",
+    "title": "One link for the whole class.",
+    "lead": "Share the notebook link in your course page or slides. Every student gets the same 21 chapters and the same Studio items, and there is nothing to set up.",
+    "activities": [
+      {"title": "Before class", "text": "Assign one prompt, such as “explain the three main ideas of Chapter 9 and ask me one question about each”. Students bring the question they got wrong."},
+      {"title": "Explain it back", "text": "Students explain a figure or a result in their own words and ask the notebook to check it against the chapter. They hand in their explanation with its corrections."},
+      {"title": "Check the citations", "text": "Give the class one notebook answer. In pairs, students open every citation and mark each claim as supported, partly supported or unsupported by the book."},
+      {"title": "Quiz in class", "text": "Run the Chapter 5 quiz from the Studio panel, or make a quiz on any chapter in your own copy and set its difficulty and question types."},
+      {"title": "Model versus news", "text": "Pair a Macro Digest case with the chapter it uses. Students ask the notebook how the chapter’s model reads the news, then judge the answer."},
+      {"title": "Your own version", "text": "Make a copy and add your syllabus, problem sets or lecture notes as sources, then share your copy with your class."}
+    ],
+    "setup_title": "What to tell students",
+    "setup": [
+      "They need a Google account, and must be signed in to open the notebook. A personal Gmail account works at no charge.",
+      "With a school account, Gemini Notebook must be allowed by the institution; otherwise students can use a personal account.",
+      "Gemini Notebook is available to users above the age of consent in supported countries.",
+      "Viewers cannot add sources or create Studio items in the shared notebook: for that they make a copy."
+    ]
+  },
+  "limits": {
+    "kicker": "GOOD PRACTICE AND LIMITS",
+    "title": "Trust it as far as its citations go.",
+    "lead": "The notebook is a strong reading companion, but it is still an AI. Google’s own reminder under the chat box says it can make mistakes.",
+    "rules": [
+      {"title": "It knows the 21 chapters, nothing more.", "text": "Its sources are the book’s chapters: not the appendices, not this week’s news, not new data. For current events, use the <a href=\"digest.html\">Macro Digest</a> and the <a href=\"tracker.html\">Macro Tracker</a>."},
+      {"title": "It can be wrong.", "text": "Check an important claim by opening its citation, and read the section in the book. If an answer has no citation, treat it as unsupported."},
+      {"title": "Learn with it, do not hand in its work.", "text": "Use it to understand, practise and check yourself. Ask your instructor what use of AI is allowed in graded work."},
+      {"title": "Keep personal data out.", "text": "Do not paste personal or sensitive information into the chat. If you use the thumbs up or down buttons, Google may review that conversation to improve the product."},
+      {"title": "It is Google’s service.", "text": "Google’s <a href=\"https://policies.google.com/terms\">terms</a> and <a href=\"https://policies.google.com/privacy\">privacy policy</a> apply, and its buttons, plans and limits can change. If something here no longer matches, the notebook itself is the reference."}
+    ],
+    "fine": "Gemini Notebook is a Google product. This site is not affiliated with Google. The screenshots show the notebook’s English interface in December 2026."
+  },
+  "shots": {
+    "sources": {"alt": "The Sources panel of the notebook: the 21 chapter files, from ch01-introduction-to-macroeconomics.md to ch20-exchange-rates-and-international-finance.md, with only Chapter 5 ticked.", "caption": "<em>Sources</em>: tick the chapters to ask about (here only Chapter 5)."},
+    "overview": {"alt": "The notebook with the end of an answer about the Solow model in the chat, including the Islandia example and a check question, and the Studio panel with its tools, a Solow Model Quiz and five chapter Video Overviews.", "caption": "The chat in the middle, Studio on the right: the tools, the Chapter 5 quiz and the chapter Video Overviews."},
+    "answer": {"alt": "The notebook answering a question about Chapter 5: why a higher investment rate raises income per person only for a while, with the key equations, the steady state and the Islandia example, each claim followed by numbered citations.", "caption": "A real answer: the book’s equations, notation and Islandia example, with numbered citations."},
+    "citation": {"alt": "Pointing at citation 3 opens a card with the passage from ch05-the-solow-growth-model.md that the answer used, and a View source link.", "caption": "Point at a citation to see the passage it comes from."},
+    "quiz-options": {"alt": "The Quiz options: number of questions, level of difficulty, images, question types, language, sources and the topic, with Generate later and Generate now buttons.", "caption": "Quiz options in your own copy: length, difficulty, question types, language and topic."},
+    "quiz": {"alt": "Question 1 of 12 of the Solow Model Quiz, on the exponent one third in the production function, with the right answer marked “That's right!” and an explanation under every option.", "caption": "The Chapter 5 quiz in the notebook: feedback on every option."}
+  }
+}

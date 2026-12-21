@@ -3,7 +3,7 @@ import json,re,html,hashlib
 from pathlib import Path
 R=Path(__file__).resolve().parents[1]; resources=json.loads((R/'data/resources.json').read_text()); esc=html.escape
 BOOK='https://quarcs-lab.github.io/macro102-site/'
-TUTORS='https://notebook.google.com/notebook/837887f1-e221-4181-b42f-ef2ae52378fa?hl=en'   # the AI Tutors notebook (NotebookLM)
+TUTORS='https://notebook.google.com/notebook/837887f1-e221-4181-b42f-ef2ae52378fa'   # the Gemini notebook explained on the AI notebook page (tutors.html)
 PWT=BOOK+'apps/pwt-snapshots.html'   # the book's interactive PWT Snapshots page: the long run (English only)
 WEO=BOOK+'apps/weo-snapshots.html'   # its WEO Snapshots page: the short run and policy (English only)
 GMD=BOOK+'apps/gmd-snapshots.html'   # its GMD Snapshots page: each economy's whole recorded history (English only)
@@ -20,16 +20,18 @@ players={r['id']:widget_chunks[r['podcast']['id']] for r in english_podcasts}
 players[english_podcasts[-1]['id']]=players[english_podcasts[-1]['id']][:-1]
 player_assets='<link rel="stylesheet" href="audio-player/podcast-player.css"><script src="audio-player/podcast-player.js" defer></script>'
 # The home page exists in English (index.html), Spanish (es/index.html) and Japanese (ja/index.html);
+# so does the AI notebook page (tutors.html, es/tutors.html, ja/tutors.html: scripts/build_tutors.py);
 # every other page is English only. data/i18n/<lang>.json holds the home page's strings.
 LANGS=('en','es','ja')
 I18N={lang:json.loads((R/f'data/i18n/{lang}.json').read_text()) for lang in LANGS}
 HUB='https://quarcs-lab.github.io/macro102-hub/'
 def relocate(s):
- """Make the relative links of a page written for the site root work one folder down (es/, ja/)."""
- return re.sub(r'(href|src|data-podcast)="(?!https?:|#|mailto:|data:|//|index\.html)([^"]*)"',r'\1="../\2"',s)
+ """Make the relative links of a page written for the site root work one folder down (es/, ja/).
+ index.html and tutors.html exist in every language, so links to them stay in the same folder; ../ is already relative."""
+ return re.sub(r'(href|src|data-podcast)="(?!https?:|#|mailto:|data:|//|index\.html|tutors\.html|\.\./)([^"]*)"',r'\1="../\2"',s)
 def page(name,title,description,body,lang='en'):
  S=I18N[lang]; C=S['chrome']; home=name=='index.html'; book=BOOK if lang=='en' else BOOK+lang+'/'
- urls=['index.html',book,'podcasts.html',TUTORS,'for-ai.html','data-apps.html','figure-apps.html','snapshots.html','digest.html']   # the PWT, WEO and GMD Snapshots share one tab (snapshots.html)
+ urls=['index.html',book,'podcasts.html','tutors.html','for-ai.html','data-apps.html','figure-apps.html','snapshots.html','digest.html']   # the PWT, WEO and GMD Snapshots share one tab (snapshots.html)
  if name=='podcasts-ja.html': urls[2]='podcasts-ja.html'
  links=''.join(f'<a href="{url}"'+(' aria-current="page"' if url==name else '')+f'>{label}</a>' for label,url in zip(C['nav'],urls))
  extra=('<link rel="stylesheet" href="'+versioned('assets/home.css')+'">') if home else ''
@@ -38,17 +40,25 @@ def page(name,title,description,body,lang='en'):
  if name=='podcasts-ja.html': extra=player_assets+'<link rel="stylesheet" href="'+versioned('assets/podcasts.css')+'">'
  if name=='tracker.html': extra='<link rel="stylesheet" href="'+versioned('assets/apps.css')+'"><link rel="stylesheet" href="'+versioned('assets/tracker.css')+'"><script src="'+versioned('assets/tracker.js')+'" defer></script>'
  if name=='digest.html': extra='<link rel="stylesheet" href="'+versioned('assets/digest.css')+'"><script src="'+versioned('assets/digest.js')+'" defer></script>'
+ if name=='tutors.html': extra='<link rel="stylesheet" href="'+versioned('assets/ai.css')+'"><link rel="stylesheet" href="'+versioned('assets/tutors.css')+'"><script src="'+versioned('assets/ai.js')+'" defer></script>'
  if name=='for-ai.html': extra='<link rel="stylesheet" href="'+versioned('assets/ai.css')+'"><script src="'+versioned('assets/ai.js')+'" defer></script><link rel="alternate" type="text/plain" title="llms.txt" href="llms.txt">'
- canonical=HUB+('' if lang=='en' else lang+'/') if home else HUB+name
+ multi=home or name=='tutors.html'   # pages that exist in English, Spanish and Japanese
+ folder=lambda l:'' if l=='en' else l+'/'
+ canonical=HUB+folder(lang)+('' if home else name) if multi else HUB+name
+ if name=='tutors.html':
+  extra=''.join(f'<link rel="alternate" hreflang="{l}" href="{HUB}{folder(l)}tutors.html">' for l in LANGS)+f'<link rel="alternate" hreflang="x-default" href="{HUB}tutors.html">'+extra
  if home:
   # The language versions, the redirect/switcher script and, on es/ja, the strings for site.js and the player
   extra=''.join(f'<link rel="alternate" hreflang="{l}" href="{HUB}{"" if l=="en" else l+"/"}">' for l in LANGS)+f'<link rel="alternate" hreflang="x-default" href="{HUB}">'+extra
   extra='<script src="'+versioned('assets/i18n.js')+'"></script>'+extra
   if lang!='en': extra='<script>window.SITE_I18N='+json.dumps(S['js'],ensure_ascii=False)+';</script>'+extra   # before i18n.js
  bt=S['brand_title']
- # English · Español · 日本語 in the header, after the theme button (home pages only). The hrefs are relative
- # to the site root; relocate() adjusts them on es/ja. Narrow screens show EN · ES · JA (assets/home.css).
- switcher='' if not home else '<div class="lang-switch" role="group" aria-label="Language" translate="no">'+'<span class="lang-sep" aria-hidden="true">·</span>'.join(f'<a href="{href}" lang="{l}" hreflang="{l}" data-lang="{l}" title="{name}"'+(' aria-current="true"' if l==lang else '')+f'><span class="lang-long">{name}</span><span class="lang-short" aria-hidden="true">{l.upper()}</span></a>' for l,name,href in [('en','English','./'),('es','Español','es/'),('ja','日本語','ja/')])+'</div>'
+ # English · Español · 日本語 in the header, after the theme button (home and AI notebook pages). On the home
+ # pages the hrefs are relative to the site root and relocate() adjusts them on es/ja; on the AI notebook pages
+ # they are written relative to the page's own folder. Narrow screens show EN · ES · JA (assets/site.css).
+ up='' if lang=='en' else '../'
+ targets=[('en','English','./'),('es','Español','es/'),('ja','日本語','ja/')] if home else [(l,n,(up if l=='en' else up+l+'/')+'tutors.html' if l!=lang else 'tutors.html') for l,n in [('en','English'),('es','Español'),('ja','日本語')]]
+ switcher='' if not multi else '<div class="lang-switch" role="group" aria-label="Language" translate="no">'+'<span class="lang-sep" aria-hidden="true">·</span>'.join(f'<a href="{href}" lang="{l}" hreflang="{l}" data-lang="{l}" title="{name}"'+(' aria-current="true"' if l==lang else '')+f'><span class="lang-long">{name}</span><span class="lang-short" aria-hidden="true">{l.upper()}</span></a>' for l,name,href in targets)+'</div>'
  s=f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)} | {bt}</title><meta name="description" content="{esc(description)}"><meta name="theme-color" content="#0b1425"><meta property="og:title" content="{esc(title)} — {bt}"><meta property="og:description" content="{esc(description)}"><meta property="og:image" content="https://quarcs-lab.github.io/macro102-hub/assets/economic-world.jpg"><meta property="og:type" content="website"><link rel="canonical" href="{canonical}"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><script src="assets/theme.js"></script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550;600;650;700;750;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="{versioned('assets/site.css')}"><script src="{versioned('assets/site.js')}" defer></script>{extra}</head><body><a class="skip" href="#main">{C['skip']}</a><header class="header"><div class="nav-shell"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">m<span>↗</span></span><span>{C['brand_html']}</span></a><nav id="navigation" aria-label="{C['nav_aria']}">{links}</nav><button class="icon-button" id="theme-toggle" aria-label="{C['theme_aria']}" title="{C['theme_title']}">☼</button>{switcher}<button class="menu-button" aria-controls="navigation" aria-expanded="false">{C['menu']}</button></div></header><main id="main">{body}</main><footer><div class="shell footer-inner"><div><a class="brand" href="index.html">{bt}</a><p>{C['footer_tagline']}</p><p>{C['footer_by']} <a href="https://carlos-mendez.org/">Carlos Mendez</a> · <a href="{book}">{C['read_book']}</a></p></div><div class="footer-meta"><a href="https://github.com/quarcs-lab/macro102-hub">{C['source_github']}</a><a href="https://github.com/quarcs-lab/macro102-hub/issues">{C['report_issue']}</a><p>© 2026 Carlos Mendez · <a href="{C['license']}">CC BY-NC 4.0</a></p></div></div><div class="shell credit">{C['credit_html']}</div></footer></body></html>'''
  if lang=='en' or name=='podcasts-ja.html': (R/name).write_text(s)
  else: (R/lang).mkdir(exist_ok=True); (R/lang/name).write_text(relocate(s))
@@ -228,8 +238,7 @@ production_fact=(f'第{JAPANESE_IN_PRODUCTION[0]["chapter"]}章は音声を確�
 pending_note='公開準備中の章は、状況を表示しています。' if any(e.get('status')!='publicly_verified' for e in ja_episodes) else ''
 ja_body=f'''<div class="podcasts-page"><section class="podcast-hero shell" aria-labelledby="page-title"><div class="podcast-hero-copy"><p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>日本語版 · {len(ja_episodes)}章の音声を公開中</p><h1 id="page-title">AI <span>ポッドキャスト</span></h1><p class="podcast-hook">問いを聞き、<br>考え方をたどる。</p><p class="podcast-description">マクロ経済学の問いや、経済学者が答えを考えるために使うモデルを、日本語の会話で紹介します。音声を聞きながら、英語との対訳、ふりがな、用語集も利用できます。</p><div class="podcast-hero-actions"><a class="button primary" href="#episodes">日本語版のエピソードを聴く <span aria-hidden="true">↓</span></a><a class="button secondary" href="{esc(show_url)}" target="_blank" rel="noopener">Spotifyで番組を開く <span aria-hidden="true">↗</span></a></div><div class="collection-facts"><span><strong>{len(ja_episodes)}</strong> 章の音声を再生可能</span><span>{esc(production_fact)}</span><span>対訳・ふりがな付き</span></div></div><figure class="podcast-feature" aria-labelledby="featured-title"><div class="feature-top"><span class="eyebrow">最初に聴くエピソード</span><span class="tiny-tag">第{first_ja["chapter"]}章 · {first_duration}</span></div><a class="featured-art" href="#chapter-{first_ja["chapter"]}" aria-label="第{first_ja["chapter"]}章 {esc(first_ja["title"])}"><img src="{esc(first_ja["artwork"])}" width="320" height="320" alt="第{first_ja["chapter"]}章のマインドマップ" fetchpriority="high"></a><h2 id="featured-title">{esc(first_ja["question"])}</h2><p>{esc(first_ja["description"])}</p><figcaption><a class="feature-listen" href="#chapter-{first_ja["chapter"]}"><span class="listen-circle" aria-hidden="true">↓</span><span>第{first_ja["chapter"]}章を聴く<small>{esc(first_ja["title"])}</small></span><span class="listen-arrow" aria-hidden="true">↘</span></a></figcaption></figure></section><section class="shell episode-collection" id="episodes" aria-labelledby="episodes-title"><div class="collection-heading"><div><p class="eyebrow">日本語版のエピソード</p><h2 id="episodes-title">エピソード一覧</h2></div><p>音声を聞き、対訳で内容を確認し、用語集で専門用語を復習できます。{pending_note}</p></div><nav class="episode-directory" aria-label="日本語ポッドキャストの章">{ja_directory}</nav><div class="listening-guide"><span class="guide-icon" aria-hidden="true">♫</span><p><strong>聞きながら学ぶ。</strong>プレーヤーの「English Japanese transcript」から英日対訳を確認できます。Spotifyへのリンクは番組で配信中の章に表示されます。</p><span class="guide-label">聴く · 止める · 振り返る</span></div><div class="episodes">{"".join(ja_cards)}</div><p class="resource-note">日本語版の音声はAIによるナレーションです。教科書 Charles I. Jones, <i>Macroeconomics</i>, 第6版（2024年）に基づく独立した学習用コンテンツであり、著者・出版社による承認や提携を示すものではありません。</p><div class="listening-close"><p class="eyebrow">次の問いへ</p><h2>聞いた内容を、本書で確かめる。</h2><p>データを見て、モデルを動かし、経済の考え方を自分で試してみましょう。</p><a class="button primary" href="https://quarcs-lab.github.io/macro102-site/ja/">日本語版の本を開く <span aria-hidden="true">↗</span></a></div></section></div>'''
 page('podcasts-ja.html','日本語版 AIポッドキャスト','マクロ経済学の日本語AIポッドキャスト。音声、英日対訳、ふりがな、用語集を利用できます。',ja_body,'ja')
-body=intro('AI TUTORS · FORTHCOMING','A thinking partner.<br>For your next question.','A dedicated space for AI tutors that accompany the book. This collection is forthcoming.')+f'''<section class="shell tutor-section"><div class="tutor-panel"><div class="tutor-art" aria-hidden="true"><span>?</span><i>Y</i><b>π</b><em>g</em></div><div><span class="coming-badge">IN DEVELOPMENT</span><h2>More ways to work<br>through an idea.</h2><p>The tutors will appear here when they are available. In the meantime, start with the book’s explanations, explore its interactive figures, or listen to a chapter discussion.</p><div class="actions"><a class="button primary" href="{BOOK}">Read the book ↗</a><a class="text-link" href="figure-apps.html">Explore Figure Apps →</a></div></div></div></section>'''
-page('tutors.html','AI Tutors — Forthcoming','AI tutors for Data Science & Macroeconomics are forthcoming. Explore the book and its existing resources today.',body)
+exec((R/'scripts/build_tutors.py').read_text())   # the AI notebook page (tutors.html, es/tutors.html, ja/tutors.html)
 exec((R/'scripts/build_for_ai.py').read_text())   # the For AI page (for-ai.html)
 exec((R/'scripts/build_digest.py').read_text())   # the Macro Digest (digest.html) and Snapshots (snapshots.html) pages
 exec((R/'scripts/build_tracker.py').read_text())   # the Macro Tracker (tracker.html), linked from the Macro Digest page

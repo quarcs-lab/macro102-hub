@@ -1,0 +1,45 @@
+/* The AI notebook page (tutors.html, es/, ja/). It builds on assets/ai.css (the For AI page's hero, routes, sections,
+   screenshot frames, cards, prompts and tables); these rules add only what that page does not have. */
+.nb-wide{margin-top:28px}
+.nb-wide .ai-shot{max-width:none}
+.nb-pair{display:grid;grid-template-columns:1.05fr 1fr;gap:28px;align-items:start;margin-top:28px}
+.nb-pair.nb-even{grid-template-columns:1fr 1fr}
+.nb-side{display:grid;gap:22px}
+.nb-h3{font-size:22px;letter-spacing:-.02em;margin:40px 0 0}
+.nb-list{margin:0;padding-left:18px;display:grid;gap:8px;color:var(--muted);font-size:14px;line-height:1.6}
+.nb-list li::marker{color:var(--blue)}
+.nb-two{margin:28px 0 18px}
+.nb-two h3,.nb-cards h3{font-size:19px;letter-spacing:-.02em;margin:0 0 8px}
+.nb-two .ai-card p:not(.eyebrow){color:var(--muted);font-size:14px;line-height:1.6;margin:0}
+.nb-two .eyebrow{margin-bottom:8px}
+.nb-cards{grid-template-columns:repeat(3,1fr);margin-top:28px}
+.nb-cards .ai-card{display:flex;flex-direction:column;gap:6px}
+.nb-cards .ai-card strong{font-size:16px;letter-spacing:-.01em}
+.nb-cards .ai-card span,.nb-cards .ai-card p{color:var(--muted);font-size:13.5px;line-height:1.55;margin:0}
+.nb-card{transition:transform .2s,border-color .2s}
+.nb-card:hover{transform:translateY(-3px);border-color:var(--blue);color:inherit}
+.nb-card strong span{color:var(--blue)}
+.nb-box{margin-top:22px}
+.nb-rules{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:12px}
+.nb-rules li{display:grid;grid-template-columns:minmax(220px,.75fr) 2fr;gap:6px 24px;padding:16px 20px;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:0 14px 14px 0;background:var(--surface)}
+.nb-rules strong{font-size:15px}
+.nb-rules span{color:var(--muted);font-size:14px;line-height:1.6}
+.nb-fine{font-size:12.5px}
+.nb-rules a,.nb-list a,.nb-cards p a,.ai-online a:not(.button){color:var(--blue);text-decoration:underline;text-underline-offset:2px}
+.nb-close{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
+.nb-close .button,.ai-online-copy .button{font-size:14px;padding:14px 22px;gap:12px}
+.nb-page .ai-online .ai-shot{max-width:400px}
+.nb-page .ai-shot.tall .ai-shot-frame{max-height:760px}
+.nb-page .ai-table{margin-top:18px}
+.nb-page .ai-table td:first-child{white-space:nowrap}
+.nb-page .ai-section:last-child{padding-bottom:90px}
+html:lang(ja) .nb-page{line-break:strict;word-break:normal}
+@media (max-width:1000px){
+ .nb-pair,.nb-pair.nb-even{grid-template-columns:1fr}
+ .nb-cards{grid-template-columns:1fr 1fr}
+ .nb-rules li{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+ .nb-cards{grid-template-columns:1fr}
+ .nb-page .ai-table td:first-child{white-space:normal}
+}

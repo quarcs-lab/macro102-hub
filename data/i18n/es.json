@@ -79,7 +79,7 @@
    "Inicio",
    "Libro",
    "Pódcasts de IA",
-   "Tutores de IA",
+   "Cuaderno de IA",
    "Para IA",
    "Apps de datos",
    "Apps de figuras",
@@ -108,7 +108,7 @@
  "card": {
   "read_chapter": "Leer el capítulo",
   "read_appendix": "Leer el apéndice",
-  "open_notebook": "Abrir el cuaderno de IA",
+  "open_notebook": "Abrir en Colab",
   "slides": "Diapositivas",
   "quiz": "Cuestionario",
   "interactive_slides": "Diapositivas interactivas",
@@ -344,5 +344,5 @@
    "of": "$1 de $2"
   }
  },
- "source_sha256": "02958d8202c9a86f9acae97ae1e298eab434c4491601202408e1b50a607eb8e3"
+ "source_sha256": "bbbf278f1cf5a08b9403096243134d451f27b1547c3dac0ba1afc9fc04541a6b"
 }

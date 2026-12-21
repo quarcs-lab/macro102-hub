@@ -79,7 +79,7 @@
    "ホーム",
    "本",
    "AIポッドキャスト",
-   "AIチューター",
+   "AIノートブック",
    "AI向け",
    "データアプリ",
    "図表アプリ",
@@ -108,7 +108,7 @@
  "card": {
   "read_chapter": "章を読む",
   "read_appendix": "付録を読む",
-  "open_notebook": "AIノートブックを開く",
+  "open_notebook": "Colabで開く",
   "slides": "スライド",
   "quiz": "クイズ",
   "interactive_slides": "インタラクティブスライド",
@@ -345,5 +345,5 @@
    "of": "$1 / $2"
   }
  },
- "source_sha256": "02958d8202c9a86f9acae97ae1e298eab434c4491601202408e1b50a607eb8e3"
+ "source_sha256": "bbbf278f1cf5a08b9403096243134d451f27b1547c3dac0ba1afc9fc04541a6b"
 }

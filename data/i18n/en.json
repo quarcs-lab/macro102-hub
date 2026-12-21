@@ -79,7 +79,7 @@
    "Home",
    "Book",
    "AI Podcasts",
-   "AI Tutors",
+   "AI Notebook",
    "For AI",
    "Data Apps",
    "Figure Apps",
@@ -108,7 +108,7 @@
  "card": {
   "read_chapter": "Read chapter",
   "read_appendix": "Read appendix",
-  "open_notebook": "Open AI notebook",
+  "open_notebook": "Open Colab notebook",
   "slides": "Slides",
   "quiz": "Quiz",
   "interactive_slides": "Interactive Slides",

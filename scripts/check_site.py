@@ -121,9 +121,22 @@ if not (R/'tracker.html').is_file():errors.append('tracker.html is missing')
 sn=(R/'snapshots.html').read_text()
 for s in ('pwt-snapshots.html','weo-snapshots.html','gmd-snapshots.html','bolivia-data.html'):
  if s not in sn:errors.append(f'snapshots.html: no link to {s}')
-for f in [*R.glob('*.html'),R/'es/index.html',R/'ja/index.html']:
+for f in [*R.glob('*.html'),*(R/l/n for l in ('es','ja') for n in ('index.html','tutors.html'))]:
  nav=re.search(r'<nav id="navigation".*?</nav>',f.read_text(),re.S)
  if not nav or 'snapshots.html"' not in nav.group(0) or 'digest.html"' not in nav.group(0):errors.append(f'{f.name}: navigation lacks the Snapshots or Macro Digest tab')
+# The AI notebook page (scripts/build_tutors.py, data/tutors/*.json) exists in English, Spanish and Japanese: each
+# version's nav tab stays on the notebook pages, every image is there (the hero and screenshots with alt text), and only its buttons
+# and text open the Gemini notebook itself
+for lang in ('','es/','ja/'):
+ f=R/lang/'tutors.html'
+ if not f.is_file():errors.append(f'{lang}tutors.html is missing');continue
+ t=f.read_text(); nav=re.search(r'<nav id="navigation".*?</nav>',t,re.S)
+ if not nav or 'href="tutors.html"' not in nav.group(0) or 'notebook.google.com' in nav.group(0):errors.append(f'{lang}tutors.html: the nav tab does not open the AI notebook page')
+ if t.count('hreflang=')<4:errors.append(f'{lang}tutors.html: hreflang alternates missing')
+ for m in re.finditer(r'<img [^>]*src="([^"]+)"[^>]*>',t):
+  if not (f.parent/m.group(1)).resolve().is_file():errors.append(f'{lang}tutors.html: missing image {m.group(1)}')
+  if 'alt="' not in m.group(0) or 'alt=""' in m.group(0) and '/tutors/' in m.group(1):errors.append(f'{lang}tutors.html: no alt text on {m.group(1)}')
+ if 'notebook.google.com/notebook/' not in t:errors.append(f'{lang}tutors.html: no link to the notebook')
 if a.remote:
  urls={r[key] for r in resources for key in ('book','slides','mindmap')}|{app['url'] for r in resources for app in r['apps'].values()}|{ep['audio_sources'][0]['src'] for ep in config['episodes']}
  def check(url):

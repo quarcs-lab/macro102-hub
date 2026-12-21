@@ -1,11 +1,11 @@
-// The For AI page: copy buttons, the prompt tabs, and panels that open when their anchor is targeted.
+// The For AI and AI notebook pages: copy buttons, the prompt tabs, and panels that open when their anchor is targeted.
 document.querySelectorAll('.ai-copy').forEach((b) => b.addEventListener('click', async () => {
   const label = b.textContent;
   try {
     await navigator.clipboard.writeText(b.getAttribute('data-copy'));
-    b.textContent = 'Copied';
+    b.textContent = b.dataset.copied || 'Copied';   // the AI notebook page translates these (es/, ja/)
   } catch {
-    b.textContent = 'Select and copy';
+    b.textContent = b.dataset.failed || 'Select and copy';
   }
   setTimeout(() => { b.textContent = label; }, 1500);
 }));
