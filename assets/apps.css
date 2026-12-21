@@ -105,3 +105,13 @@
 .snap-bolivia p:not(.eyebrow) { font-size:13px; color:var(--muted); margin:0; max-width:640px; }
 .snap-bolivia .button { flex:0 0 auto; gap:14px; }
 @media(max-width:1000px) { .snap-grid { grid-template-columns:1fr; } .snap-bolivia { flex-direction:column; align-items:flex-start; } }
+/* Illustrations in the Snapshots boxes (issue #13): assets/art/snapshots/ and assets/art/bolivia.jpg, used when present. */
+.snap-card.has-art { padding-top:0; }
+.snap-card.has-art::before { z-index:1; }
+.snap-art { display:block; max-width:none; width:calc(100% + 56px); margin:0 -28px 24px; aspect-ratio:16/9; height:auto; object-fit:cover; border-bottom:1px solid var(--line); transition:transform .4s ease; }
+.snap-card.has-art:hover .snap-art { transform:scale(1.03); }
+.snap-bolivia.has-art { padding:0 28px 0 0; overflow:hidden; }
+.snap-bolivia-art { flex:0 0 220px; align-self:stretch; width:220px; min-height:150px; object-fit:cover; border-right:1px solid var(--line); }
+.snap-bolivia.has-art > div { flex:1; padding-block:28px; }
+@media(max-width:1000px) { .snap-bolivia.has-art { padding:0 24px 24px; } .snap-bolivia-art { width:calc(100% + 48px); max-width:none; margin:0 -24px; flex-basis:auto; height:180px; border-right:0; border-bottom:1px solid var(--line); } .snap-bolivia.has-art > div { padding-block:4px 0; } }
+@media(prefers-reduced-motion:reduce) { .snap-art { transition:none; } }
