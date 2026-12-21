@@ -156,3 +156,9 @@ html.light .digest-page{--green:#047857;--gold:#a16207}
 .digest-strip em{position:absolute;left:8px;bottom:6px;font:600 9.5px Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;font-style:normal;color:#fff;text-shadow:0 1px 4px #000c}
 @media(max-width:520px){.digest-feature-art{width:calc(100% + 36px);margin:0 -18px 16px}.digest-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.digest-strip img{transition:none}}
+
+/* An illustration at the top of each "What every digest holds" box (issue #12), from assets/art/inside/. */
+.inside-grid li.has-art{padding-top:0;overflow:hidden}
+.inside-art{display:block;max-width:none;width:calc(100% + 48px);margin:0 -24px 20px;aspect-ratio:16/9;height:auto;object-fit:cover;border-bottom:1px solid var(--line);transition:transform .4s ease}
+.inside-grid li.has-art:hover .inside-art{transform:scale(1.03)}
+@media(prefers-reduced-motion:reduce){.inside-art{transition:none}}
