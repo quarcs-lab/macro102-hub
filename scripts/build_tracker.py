@@ -36,7 +36,7 @@ def tk_chart(c):
     W, H, L, Rm, T, B = 720, 300, 52, 18, 14, 30
     data = {sid: [(d, v) for d, v in tk_rows(sid) if int(d[:4]) >= int(c['from'])] for sid in c['series']}
     xs = [tk_x(d) for rows in data.values() for d, _ in rows]; ys = [v for rows in data.values() for _, v in rows]
-    x0, x1 = int(c['from']), max(xs) + .25
+    x0, x1 = max(int(c['from']), int(min(xs))), max(xs) + .25   # start at 'from', or later if the data start later
     bars = c.get('kind') == 'bars'
     lo, hi = min(ys + ([0] if bars or min(ys) < 0 else [])), max(ys)
     pad = (hi - lo) * .06 or 1; ticks = tk_ticks(lo - (0 if bars and lo == 0 else pad), hi + pad)
@@ -66,7 +66,7 @@ def tk_chart(c):
     for i, sid in enumerate(c['series'], 1):
         s, rows = TSERIES[sid], data[sid]
         tags = [s['frequency']] + (['typed in from press reports'] if s['method'] == 'manual' else [])
-        legend += (f'<li><span class="tk-swatch tk-s{i}{" tk-dash" if s["frequency"] == "annual" or s["method"] == "manual" else ""}" aria-hidden="true"></span><span class="tk-name">{esc(s["short"])}</span>'
+        legend += (f'<li><span class="tk-swatch tk-s{i}{" tk-dash" if (s["frequency"] == "annual" or s["method"] == "manual") and not bars else ""}" aria-hidden="true"></span><span class="tk-name">{esc(s["short"])}</span>'
                    f'<span class="tk-latest"><strong>{tk_fmt(rows[-1][1], c["unit"])}</strong> {tk_label(rows[-1][0])}</span><span class="tk-freq">{esc(", ".join(tags))}</span></li>')
     sources = ''.join(f'<li><a href="{esc(TSERIES[sid]["source_url"])}" target="_blank" rel="noopener">{esc(TSERIES[sid]["name"])}</a>: {esc(TSERIES[sid]["source"])}'
                       + (f' ({esc(TSERIES[sid]["code"])})' if TSERIES[sid].get('code') else '') + f'. Latest observation {tk_label(TSERIES[sid]["last_obs"])}, checked {tk_day(TSERIES[sid]["last_checked"])}. '

@@ -106,7 +106,7 @@ html.light .digest-page{--green:#047857;--gold:#a16207}
 .summary-panel+.summary-panel{border-top:1px solid var(--line)}
 .summaries-ready .summary-panel+.summary-panel{border-top:0}
 .summary-panel ul{list-style:none;margin:0;padding:0}
-.summary-panel li{display:grid;grid-template-columns:86px 1fr;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.summary-panel li{display:grid;grid-template-columns:86px 1fr;align-items:start;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
 .summary-panel li:last-child{border-bottom:0}
 .summary-panel .economy{justify-self:start;margin-top:3px}
 .summary-panel p{font-size:12.5px;line-height:1.75;color:var(--muted);margin:0 0 4px}
