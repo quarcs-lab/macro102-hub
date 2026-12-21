@@ -1,24 +1,56 @@
 /* The Macro Tracker page (tracker.html, scripts/build_tracker.py): static SVG charts drawn from data/tracker/.
    Shared tokens of site.css: --bg, --surface, --surface2, --text, --muted, --line, --blue, --lavender, --coral, --green. */
-.tk-page{--gold:#f5b942;padding-bottom:90px}
-html.light .tk-page{--gold:#a16207}
-.tk-s1{--c:var(--blue)}.tk-s2{--c:var(--lavender)}.tk-s3{--c:var(--coral)}.tk-s4{--c:var(--gold)}
-#bol_res .tk-s1,#bol_inf .tk-s1,#bol_fx .tk-s1{--c:var(--green)}#bol_inf .tk-s2,#bol_fx .tk-s2{--c:var(--gold)}
+.tk-root{--us:#5aa0d8;--ea:#2bb3a0;--jp:#a3d65c;--bo:#2bb3a0;--bo2:#f5b942}
+html.light .tk-root{--us:#16528c;--ea:#008070;--jp:#7fb23a;--bo:#008070;--bo2:#b7791f}
+.tk-page{padding-bottom:90px}
+/* series colors: the book's palette (blue, teal, green; amber for Bolivia's hand-entered series), by economy */
+#rates .tk-s1,#inflation .tk-s1{--c:var(--us)}#rates .tk-s2,#inflation .tk-s2{--c:var(--ea)}#rates .tk-s3,#inflation .tk-s3,#inflation .tk-s4,#yen .tk-s1{--c:var(--jp)}
+#bol_res .tk-s1,#bol_inf .tk-s1,#bol_fx .tk-s1{--c:var(--bo)}#bol_inf .tk-s2,#bol_fx .tk-s2{--c:var(--bo2)}
 
-.tk-stats{list-style:none;margin:0 0 26px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.tk-stats li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
-.tk-stats span{font-size:10.5px;color:var(--muted)}
-.tk-stats strong{font-size:24px;letter-spacing:-.03em;font-weight:600;line-height:1.3}
-.tk-stats small{font:10px 'JetBrains Mono',monospace;color:var(--muted)}
-.tk-toc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
-.tk-toc a{font-size:11.5px;padding:6px 12px;border:1px solid var(--line);border-radius:20px;color:var(--muted)}
+/* hero: the apps pages' hero (apps.css) with the tracker illustration and the latest readings */
+.tk-feature{padding-bottom:22px}
+.tk-hero-img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:12px;border:1px solid var(--line);margin-bottom:16px}
+.tk-stats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tk-stats li{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:9px 11px;display:flex;flex-direction:column;gap:1px;min-width:0}
+.tk-stats span{font-size:9.5px;color:var(--muted);line-height:1.35}
+.tk-stats strong{font-size:19px;letter-spacing:-.03em;font-weight:600;line-height:1.3}
+.tk-stats small{font:9.5px 'JetBrains Mono',monospace;color:var(--muted)}
+
+/* controls: the economy selector and the chart links */
+.tk-controls{position:sticky;top:76px;z-index:5;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 20px;padding:12px 0;margin-bottom:26px;border-block:1px solid var(--line);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px)}
+.tk-picker{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tk-picker>span{font-size:10px;font-weight:650;letter-spacing:.13em;text-transform:uppercase;color:var(--blue);margin-right:4px}
+.tk-picker button{display:inline-flex;align-items:center;gap:7px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:6px 13px;font-size:12px;color:var(--muted)}
+.tk-picker button[aria-pressed=true]{color:var(--text);border-color:var(--blue)}
+.tk-picker button[aria-pressed=false] .tk-dot{opacity:.3}
+.tk-dot{width:9px;height:9px;border-radius:50%;display:inline-block}.tk-us{background:var(--us)}.tk-ea{background:var(--ea)}.tk-jp{background:var(--jp)}
+.tk-toc{display:flex;flex-wrap:wrap;gap:6px}
+.tk-toc a{font-size:11px;padding:5px 11px;border:1px solid var(--line);border-radius:20px;color:var(--muted)}
 .tk-toc a:hover{color:var(--text);border-color:var(--blue)}
+.tk-js-note{font-size:12px;color:var(--muted)}
 
+/* a group of charts opens with an illustrated banner */
+.tk-group{margin-bottom:48px;scroll-margin-top:150px}
+.tk-banner{display:grid;grid-template-columns:1fr;gap:0;align-items:stretch;margin-bottom:22px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:linear-gradient(155deg,var(--surface),var(--bg))}
+.tk-banner.has-art{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.tk-banner img{display:block;width:100%;height:100%;min-height:200px;max-height:260px;object-fit:cover}
+.tk-banner>div{padding:28px 32px;align-self:center}
+.tk-banner .eyebrow{margin-bottom:10px}
+.tk-banner h2{font-size:30px;letter-spacing:-.045em;font-weight:550;line-height:1.2;margin-bottom:10px}
+.tk-banner p:last-child{font-size:13px;color:var(--muted);line-height:1.8;margin:0;max-width:520px}
 .tk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-.tk-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 24px 18px;min-width:0;scroll-margin-top:100px}
-.tk-card header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:6px}
-.tk-card h2{font-size:20px;letter-spacing:-.03em;font-weight:600;margin:0}
-.tk-unit{font-size:11px;color:var(--muted);margin:0;text-align:right}
+.tk-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 24px 18px;min-width:0;scroll-margin-top:150px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.tk-card::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--blue),var(--lavender))}
+.tk-group-bolivia .tk-card::before{background:linear-gradient(90deg,var(--bo),var(--bo2))}
+.tk-card header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:6px}
+.tk-card h3{font-size:20px;letter-spacing:-.03em;font-weight:600;margin:0}
+.tk-unit{font-size:11px;color:var(--muted);margin:2px 0 0}
+.tk-csv{background:none;border:1px solid var(--line);border-radius:20px;padding:5px 12px;font-size:11px;color:var(--blue);white-space:nowrap}
+.tk-csv:hover{border-color:var(--blue)}
+.tk-plot{min-height:300px}
+.tk-plot.is-live{min-height:380px}
+.tk-plotly{width:100%;height:380px}
+
 .tk-card figure{margin:0}
 .tk-svg{display:block;width:100%;height:auto;overflow:visible}
 .tk-svg .tk-gl{stroke:var(--line);stroke-width:1}
@@ -47,5 +79,6 @@ html.light .tk-page{--gold:#a16207}
 .tk-page .resource-note code{font-size:11px}
 .tk-page .resource-note a{color:var(--blue)}
 
-@media (max-width:960px){.tk-grid{grid-template-columns:1fr}.tk-stats{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:560px){.tk-card{padding:18px 16px 14px}.tk-stats strong{font-size:20px}}
+@media (max-width:1100px){.tk-grid{grid-template-columns:1fr}}
+@media (max-width:850px){.tk-banner.has-art{grid-template-columns:1fr}.tk-banner img{max-height:200px}.tk-controls{top:64px}}
+@media (max-width:560px){.tk-card{padding:18px 14px 14px}.tk-stats{grid-template-columns:repeat(2,1fr)}.tk-banner>div{padding:20px}.tk-banner h2{font-size:24px}.tk-toc{display:none}.tk-plotly{height:340px}.tk-plot.is-live{min-height:340px}}

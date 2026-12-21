@@ -1,5 +1,5 @@
 {
- "about": "The Macro Tracker (tracker.html): the series the weekly macro digests keep coming back to. One CSV per series in this folder (columns date,value; monthly dates YYYY-MM, annual dates YYYY). scripts/refresh_tracker.py downloads every series whose method is fred or worldbank again and updates last_obs and last_checked; manual series are typed in from the named source and updated by hand (with last_checked) when a digest finds new figures. scripts/build_tracker.py draws the page from these files.",
+ "about": "The Macro Tracker (tracker.html): the series the weekly macro digests keep coming back to. One CSV per series in this folder (columns date,value; monthly dates YYYY-MM, annual dates YYYY). scripts/refresh_tracker.py downloads every series whose method is fred or worldbank again and updates last_obs and last_checked; manual series are typed in from the named source and updated by hand (with last_checked) when a digest finds new figures. scripts/build_tracker.py draws the page from these files (static SVG, replaced in the browser by interactive Plotly charts, assets/tracker.js). economy: us, ea (euro area), jp or bo (Bolivia), for the page's economy selector.",
  "start": "2000-01-01",
  "refreshed": "2026-12-21",
  "charts": [
@@ -14,7 +14,8 @@
     "JPCALL"
    ],
    "digests": "Every short-run case reads the central bank’s rate through the MP curve (Chapter 12).",
-   "note": "Monthly averages. Japan’s call rate is the market overnight rate the Bank of Japan targets."
+   "note": "Monthly averages. Japan’s call rate is the market overnight rate the Bank of Japan targets.",
+   "group": "global"
   },
   {
    "id": "inflation",
@@ -28,7 +29,8 @@
     "JP_CORE"
    ],
    "digests": "Inflation above target is what the policy rule in the AS/AD model (Chapter 13) reacts to.",
-   "note": "FRED’s monthly Japan CPI ends in 2021, so Japan is shown with annual World Bank data (dots, placed mid-year) plus recent monthly core CPI (excluding fresh food) from press reports."
+   "note": "FRED’s monthly Japan CPI ends in 2021, so Japan is shown with annual World Bank data (dots, placed mid-year) plus recent monthly core CPI (excluding fresh food) from press reports.",
+   "group": "global"
   },
   {
    "id": "yen",
@@ -39,7 +41,8 @@
     "JPY_USD"
    ],
    "digests": "Interest parity (Chapter 20) links the yen to the gap between U.S. and Japanese rates. Up means a weaker yen.",
-   "note": "Monthly average of daily rates."
+   "note": "Monthly average of daily rates.",
+   "group": "global"
   },
   {
    "id": "bol_res",
@@ -51,7 +54,8 @@
     "BOL_RES"
    ],
    "digests": "Reserves are what a central bank spends to hold a peg: the trilemma of Chapter 20.",
-   "note": "Annual, end of year, including gold. The World Bank and Bolivia’s central bank (BCB) measure reserves differently, so levels differ from BCB figures."
+   "note": "Annual, end of year, including gold. The World Bank and Bolivia’s central bank (BCB) measure reserves differently, so levels differ from BCB figures.",
+   "group": "bolivia"
   },
   {
    "id": "bol_inf",
@@ -63,7 +67,8 @@
     "BOL_INF_M"
    ],
    "digests": "Relative purchasing power parity (Chapter 20) ties the boliviano’s long-run value to the inflation gap with the U.S.",
-   "note": "Annual average inflation (World Bank) and, for 2026, monthly twelve-month inflation from Bolivia’s statistics office (INE) as reported in the press."
+   "note": "Annual average inflation (World Bank) and, for 2026, monthly twelve-month inflation from Bolivia’s statistics office (INE) as reported in the press.",
+   "group": "bolivia"
   },
   {
    "id": "bol_fx",
@@ -75,7 +80,8 @@
     "BOL_FX_REF"
    ],
    "digests": "The boliviano was fixed from November 2011 and set to float in late June 2026. Up means a weaker boliviano.",
-   "note": "Annual official rate (World Bank: the average of the buying and selling rates, about 6.91 while the peg held) and the central bank’s official reference rate after the float, as reported in the press."
+   "note": "Annual official rate (World Bank: the average of the buying and selling rates, about 6.91 while the peg held) and the central bank’s official reference rate after the float, as reported in the press.",
+   "group": "bolivia"
   }
  ],
  "series": [
@@ -83,6 +89,7 @@
    "id": "FEDFUNDS",
    "name": "U.S.: federal funds rate",
    "short": "Fed",
+   "economy": "us",
    "frequency": "monthly",
    "method": "fred",
    "code": "FEDFUNDS",
@@ -96,6 +103,7 @@
    "id": "ECBDFR",
    "name": "Euro area: ECB deposit facility rate",
    "short": "ECB",
+   "economy": "ea",
    "frequency": "monthly",
    "method": "fred",
    "code": "ECBDFR",
@@ -112,6 +120,7 @@
    "id": "JPCALL",
    "name": "Japan: overnight call rate",
    "short": "Bank of Japan",
+   "economy": "jp",
    "frequency": "monthly",
    "method": "fred",
    "code": "IRSTCI01JPM156N",
@@ -125,6 +134,7 @@
    "id": "US_CPI",
    "name": "U.S.: consumer prices (CPI)",
    "short": "U.S.",
+   "economy": "us",
    "frequency": "monthly",
    "method": "fred",
    "code": "CPIAUCSL",
@@ -140,6 +150,7 @@
    "id": "EA_HICP",
    "name": "Euro area: consumer prices (HICP)",
    "short": "Euro area",
+   "economy": "ea",
    "frequency": "monthly",
    "method": "fred",
    "code": "CP0000EZ19M086NEST",
@@ -155,6 +166,7 @@
    "id": "JP_CPI",
    "name": "Japan: consumer prices, annual average",
    "short": "Japan (annual)",
+   "economy": "jp",
    "frequency": "annual",
    "method": "worldbank",
    "code": "FP.CPI.TOTL.ZG",
@@ -168,6 +180,7 @@
    "id": "JP_CORE",
    "name": "Japan: core CPI excluding fresh food",
    "short": "Japan core (monthly)",
+   "economy": "jp",
    "frequency": "monthly",
    "method": "manual",
    "source": "Statistics Bureau of Japan, as reported by Trading Economics and StockAnalysis",
@@ -179,6 +192,7 @@
    "id": "JPY_USD",
    "name": "Yen per U.S. dollar",
    "short": "Yen per dollar",
+   "economy": "jp",
    "frequency": "monthly",
    "method": "fred",
    "code": "DEXJPUS",
@@ -195,6 +209,7 @@
    "id": "BOL_RES",
    "name": "Bolivia: total reserves including gold",
    "short": "Reserves",
+   "economy": "bo",
    "frequency": "annual",
    "method": "worldbank",
    "code": "FI.RES.TOTL.CD",
@@ -209,6 +224,7 @@
    "id": "BOL_INF",
    "name": "Bolivia: consumer prices, annual average",
    "short": "Annual",
+   "economy": "bo",
    "frequency": "annual",
    "method": "worldbank",
    "code": "FP.CPI.TOTL.ZG",
@@ -222,6 +238,7 @@
    "id": "BOL_INF_M",
    "name": "Bolivia: twelve-month inflation, 2026",
    "short": "Monthly, 2026",
+   "economy": "bo",
    "frequency": "monthly",
    "method": "manual",
    "source": "Instituto Nacional de Estadística (INE), as reported by Correo del Sur and finanzasdigital.com",
@@ -233,6 +250,7 @@
    "id": "BOL_FX",
    "name": "Bolivia: official exchange rate, annual average",
    "short": "Official, annual",
+   "economy": "bo",
    "frequency": "annual",
    "method": "worldbank",
    "code": "PA.NUS.FCRF",
@@ -246,6 +264,7 @@
    "id": "BOL_FX_REF",
    "name": "Bolivia: official reference rate after the float",
    "short": "Reference rate",
+   "economy": "bo",
    "frequency": "monthly",
    "method": "manual",
    "source": "Banco Central de Bolivia, as reported by Correo del Sur (rate of 2 December 2026)",
