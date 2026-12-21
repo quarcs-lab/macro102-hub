@@ -87,3 +87,21 @@
   .apps-chapter-actions .button,.apps-chapter-actions .text-link { font-size:11px; }
   .apps-chapter-actions .button { gap:12px; padding:12px 14px; }
 }
+
+/* The Snapshots page (snapshots.html): the book's three country-snapshot collections and its Bolivia data guide */
+.snap-section { padding-bottom:90px; }
+.snap-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+.snap-card { display:flex; flex-direction:column; background:linear-gradient(155deg,var(--surface),var(--bg)); border:1px solid var(--line); border-radius:18px; padding:28px; position:relative; overflow:hidden; }
+.snap-card::before { content:""; position:absolute; inset:0 0 auto; height:3px; background:linear-gradient(90deg,var(--blue),var(--lavender)); }
+.snap-card .eyebrow { margin-bottom:12px; }
+.snap-card h2 { font-size:28px; letter-spacing:-.045em; font-weight:600; line-height:1.2; margin-bottom:8px; }
+.snap-scope { font:11px 'JetBrains Mono',monospace; color:var(--text); margin-bottom:14px; }
+.snap-card p { font-size:13px; color:var(--muted); line-height:1.8; }
+.snap-card .snap-source { font-size:11px; margin-bottom:22px; }
+.snap-card .button { margin-top:auto; align-self:flex-start; gap:14px; }
+.snap-bolivia { display:flex; justify-content:space-between; align-items:center; gap:30px; margin-top:24px; padding:28px; border:1px solid var(--line); border-radius:18px; background:var(--surface); }
+.snap-bolivia h2 { font-size:24px; letter-spacing:-.04em; font-weight:600; margin-bottom:8px; }
+.snap-bolivia p:last-child { font-size:13px; color:var(--muted); margin:0; max-width:640px; }
+.snap-bolivia .eyebrow { margin-bottom:10px; }
+.snap-bolivia .button { flex:0 0 auto; gap:14px; }
+@media(max-width:1000px) { .snap-grid { grid-template-columns:1fr; } .snap-bolivia { flex-direction:column; align-items:flex-start; } }

@@ -83,9 +83,8 @@
    "Para IA",
    "Apps de datos",
    "Apps de figuras",
-   "Fichas PWT",
-   "Fichas WEO",
-   "Fichas GMD"
+   "Fichas de países",
+   "Resumen macro"
   ],
   "nav_aria": "Navegación principal",
   "brand_html": "Ciencia de Datos <span class=\"brand-second\">y Macroeconomía</span>",
@@ -345,5 +344,5 @@
    "of": "$1 de $2"
   }
  },
- "source_sha256": "6b9dc855a850f166997ce1d00c005972b7bc3d82ea631fe68596f0dccbd6786e"
+ "source_sha256": "02958d8202c9a86f9acae97ae1e298eab434c4491601202408e1b50a607eb8e3"
 }
