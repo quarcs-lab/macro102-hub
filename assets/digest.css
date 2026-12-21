@@ -147,7 +147,7 @@ html.light .digest-page{--green:#047857;--gold:#a16207}
 /* Illustrations (issue #10): the banner on the latest digest and a picture strip on each archive entry. The images
    are in assets/art/ and the page builds without them. */
 .digest-feature.has-art{padding-top:0}
-.digest-feature-art{display:block;width:calc(100% + 56px);margin:0 -28px 20px;height:clamp(150px,15vw,210px);object-fit:cover;object-position:50% 45%;border-bottom:1px solid var(--line)}
+.digest-feature-art{display:block;max-width:none;width:calc(100% + 56px);margin:0 -28px 20px;height:clamp(150px,15vw,210px);object-fit:cover;object-position:50% 45%;border-bottom:1px solid var(--line)}
 .digest-feature.has-art::before{z-index:1}
 .digest-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 18px;max-width:780px}
 .digest-strip span{position:relative;display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line);aspect-ratio:3/2;background:#0b1425}
