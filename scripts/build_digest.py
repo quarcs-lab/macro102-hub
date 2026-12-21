@@ -94,6 +94,14 @@ feature_cases = ''.join(f'<li>{tag(c["economy"])}<div><p>{esc(c["headline"])}</p
 n = len(DIGESTS)
 hero = f'''<section class="digest-hero shell" aria-labelledby="page-title"><div class="digest-hero-copy"><p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>Weekly · World · U.S. · Japan · Bolivia</p><h1 id="page-title">Macro <span>Digest</span></h1><p class="digest-hook">This week’s news.<br>Read through the book’s models.</p><p class="digest-description">Every week, four short case studies take a story from the world economy, the United States, Japan and Bolivia and explain it with a model from the book: what moved, which variable or parameter it touches, and what the model predicts. Move the sliders, look at the real data, and rerun it all in Python.</p><div class="actions"><a class="button primary" href="{esc(latest['page'])}">Open the latest digest <span aria-hidden="true">→</span></a><a class="text-link" href="tracker.html">Macro Tracker <span aria-hidden="true">→</span></a><a class="text-link" href="#archive">All digests <span aria-hidden="true">↓</span></a></div><div class="digest-facts"><span><strong>{n}</strong> weekly digest{'s' if n != 1 else ''}</span><span><strong>4</strong> economies each week</span><span><strong>{len(used)}</strong> book chapters in use</span></div></div><figure class="digest-feature{' has-art' if art('digest-hero') else ''}" aria-labelledby="latest-title">{art_img('digest-hero', 'digest-feature-art') if art('digest-hero') else ''}<div class="digest-feature-top"><span class="eyebrow">Latest digest</span><span>{esc(latest['week'])}</span></div><h2 id="latest-title">{esc(latest['title'])}</h2><ol class="feature-cases">{feature_cases}</ol><figcaption><a href="{esc(latest['page'])}"><span class="digest-launch-icon" aria-hidden="true">▶</span><span>Open the interactive digest<small>Model in brief, equations, sliders, real data, check questions</small></span><span class="digest-launch-arrow" aria-hidden="true">→</span></a><a class="digest-colab" href="{esc(latest['colab'])}" {ext}>Run this week’s notebook in Colab <span aria-hidden="true">↗</span></a></figcaption></figure></section>'''
 
+# One illustration per box (issue #12), from assets/art/inside/, in the order of inside_items; decorative, so alt="".
+INSIDE_ART = ['model-brief', 'equations', 'model-graphs', 'real-data', 'check', 'notebook', 'languages', 'what-next']
+def inside_art(i):
+    name = INSIDE_ART[i - 1]
+    if not (R / f'assets/art/inside/{name}.jpg').is_file(): return '', ''
+    return ' class="has-art"', f'<img class="inside-art" src="assets/art/inside/{name}.jpg" alt="" loading="lazy" decoding="async" width="800" height="450">'
+
+
 inside_items = [
     ('The model in brief', 'A plain-language picture of the model before any equation, with a table of its variables and parameters, so the case works even before you read the chapter.'),
     ('Key equations', 'The book’s Key results in its own notation (a bar marks a parameter, a star a steady state), with the term this week’s news moves pointed out.'),
@@ -106,7 +114,7 @@ inside_items = [
 ]
 inside = ('<section class="digest-section shell" aria-labelledby="inside-title"><div class="digest-heading"><div><p class="eyebrow">What every digest holds</p>'
           '<h2 id="inside-title">One story. One model. <span>Real data.</span></h2></div><p>Each case follows the same path, so a reader new to the book can follow it and a reader who knows the book can go deeper.</p></div>'
-          '<ol class="inside-grid">' + ''.join(f'<li><span class="inside-number" aria-hidden="true">{i:02}</span><h3>{t}</h3><p>{p}</p></li>' for i, (t, p) in enumerate(inside_items, 1)) + '</ol></section>')
+          '<ol class="inside-grid">' + ''.join(f'<li{inside_art(i)[0]}>{inside_art(i)[1]}<span class="inside-number" aria-hidden="true">{i:02}</span><h3>{t}</h3><p>{p}</p></li>' for i, (t, p) in enumerate(inside_items, 1)) + '</ol></section>')
 
 layers = ('<section class="digest-layers" aria-labelledby="layers-title"><div class="shell layers-grid"><div><p class="eyebrow">How a case is written</p>'
           '<h2 id="layers-title">Three layers.<br>Always labelled.</h2><p>Every digest keeps apart what the book says, what this week’s news and data say, and the reasoning that connects them. When the news updates, extends or contradicts the book, the digest says so.</p></div>'
@@ -171,9 +179,15 @@ snaps = [
     ('WEO Snapshots', 'The short run and policy', WEO, '197 countries and 12 groups · 1980–2031', 'IMF World Economic Outlook, October 2026, with projections', 'Business cycles, inflation, unemployment, government budgets and debt, and the external accounts.'),
     ('GMD Snapshots', 'The whole recorded history', GMD, '239 countries · 1210–2031', 'Global Macro Database, release 2026_09, with projections', 'Output and growth, prices, interest rates and money, exchange rates, trade, budgets and debt, and house prices.'),
 ]
-cards = ''.join(f'<article class="snap-card"><p class="eyebrow">{esc(kicker)}</p><h2>{esc(name)}</h2><p class="snap-scope">{esc(scope)}</p><p>{esc(desc)}</p><p class="snap-source">{esc(source)}</p><a class="button primary" href="{url}" {ext}>Open {esc(name)} <span aria-hidden="true">↗</span></a></article>' for name, kicker, url, scope, source, desc in snaps)
+# One illustration per Snapshot collection (issue #13), from assets/art/snapshots/; the Bolivia box uses assets/art/bolivia.jpg.
+SNAP_ART = {'PWT Snapshots': 'pwt', 'WEO Snapshots': 'weo', 'GMD Snapshots': 'gmd'}
+def snap_art(name):
+    f = f'assets/art/snapshots/{SNAP_ART[name]}.jpg'
+    return (f'<img class="snap-art" src="{f}" alt="" loading="lazy" decoding="async" width="800" height="450">', ' has-art') if (R / f).is_file() else ('', '')
+bol_art = (R / 'assets/art/bolivia.jpg').is_file()
+cards = ''.join(f'<article class="snap-card{snap_art(name)[1]}">{snap_art(name)[0]}<p class="eyebrow">{esc(kicker)}</p><h2>{esc(name)}</h2><p class="snap-scope">{esc(scope)}</p><p>{esc(desc)}</p><p class="snap-source">{esc(source)}</p><a class="button primary" href="{url}" {ext}>Open {esc(name)} <span aria-hidden="true">↗</span></a></article>' for name, kicker, url, scope, source, desc in snaps)
 body = (intro('COUNTRY SNAPSHOTS · LEARN BY EXPLORING', 'Every economy.<br>On one page.', 'Interactive one-page summaries of every country, built from three public databases. Hover over a chart to read its values, compare up to five countries, change the years, and open the Python code behind any chart in Google Colab.')
         + f'<section class="shell snap-section" aria-label="Snapshot collections"><div class="snap-grid">{cards}</div>'
-        + f'<aside class="snap-bolivia"><div><p class="eyebrow">For readers in Bolivia</p><h2>Bolivia in every chart</h2><p>Bolivia is in the data of almost every chart, but never drawn by default. The guide opens each Snapshot with Bolivia and its neighbours already drawn.</p></div><a class="button primary" href="{BOLIVIA}" {ext}>Open the Bolivia data guide <span aria-hidden="true">↗</span></a></aside>'
+        + f'<aside class="snap-bolivia{" has-art" if bol_art else ""}">' + ('<img class="snap-bolivia-art" src="assets/art/bolivia.jpg" alt="" loading="lazy" decoding="async" width="1200" height="800">' if bol_art else '') + f'<div><p class="eyebrow">For readers in Bolivia</p><h2>Bolivia in every chart</h2><p>Bolivia is in the data of almost every chart, but never drawn by default. The guide opens each Snapshot with Bolivia and its neighbours already drawn.</p></div><a class="button primary" href="{BOLIVIA}" {ext}>Open the Bolivia data guide <span aria-hidden="true">↗</span></a></aside>'
         + '<p class="resource-note">The Snapshots live in the book. Third-party datasets keep their source terms.</p></section>')
 page('snapshots.html', 'Country Snapshots', 'Interactive one-page summaries of every economy: the long run (PWT), the short run and policy (WEO) and the whole recorded history (GMD), plus a guide to Bolivia in every chart.', '<div class="apps-page">' + body + '</div>')
