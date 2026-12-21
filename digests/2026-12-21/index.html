@@ -437,7 +437,7 @@ footer{font-size:14px;color:var(--mut)}
 <div class="grid2">
 <div>
 <div class="eq"><div class="tex d" data-t="R_t - \bar{r} = \bar{m}\,(\pi_t - \bar{\pi}) \tag{13.1}"></div><div class="w">The policy rule. With inflation at 4.8%, a 3% target and <span class="tex" data-t="\bar{m} = 0.5"></span>, the rule wants the real rate 0.9 points above normal.</div></div>
-<div class="eq"><div class="tex d" data-t="\text{AD:}\ \tilde{Y}_t = \bar{a} - \bar{b}\bar{m}\,(\pi_t - \bar{\pi}) \qquad \text{AS:}\ \pi_t = \pi_{t-1} + \bar{\nu}\tilde{Y}_t + \bar{o} \tag{13.2–3}"></div><div class="w">Weak spending is a negative <span class="tex" data-t="\bar{a}"></span> (AD shifts left); dearer fuel and imports are a positive <span class="tex" data-t="\bar{o}"></span> (AS shifts up).</div></div>
+<div class="eq"><div class="tex d" data-t="\begin{aligned}\text{AD:}\quad \tilde{Y}_t &= \bar{a} - \bar{b}\bar{m}\,(\pi_t - \bar{\pi}) \\ \text{AS:}\quad \pi_t &= \pi_{t-1} + \bar{\nu}\tilde{Y}_t + \bar{o}\end{aligned} \tag{13.2–3}"></div><div class="w">Weak spending is a negative <span class="tex" data-t="\bar{a}"></span> (AD shifts left); dearer fuel and imports are a positive <span class="tex" data-t="\bar{o}"></span> (AS shifts up).</div></div>
 </div>
 <div>
 <div class="eq"><div class="tex d" data-t="\tilde{Y}_t = \frac{\bar{a} - \bar{b}\bar{m}\,(\pi_{t-1} - \bar{\pi} + \bar{o})}{1 + \bar{b}\bar{m}\bar{\nu}}, \qquad \pi_t - \bar{\pi} = \frac{(\pi_{t-1} - \bar{\pi}) + \bar{o} + \bar{\nu}\bar{a}}{1 + \bar{b}\bar{m}\bar{\nu}} \tag{13.5–6}"></div><div class="w">Output and inflation this year. A larger <span class="tex" data-t="\bar{o}"></span> lowers output and raises inflation at the same time.</div></div>
@@ -654,7 +654,7 @@ $('c-pre').addEventListener('click',()=>{$('c-pi').value=4.8;$('c-pe').value=3.2
 $('c-nos').addEventListener('click',()=>{$('c-o').value=0;cl()});
 function clData(){const c=D.cl,rate=[...c.rate,...c.tpm];const tg=[c.inf[0][0],c.inf[c.inf.length-1][0]];
 P('c-d1',[{x:xs(rate),y:ys(rate),name:'Policy rate i, %',line:{color:K.slate,width:2.5,shape:'hv'}},{x:xs(c.inf),y:ys(c.inf),name:'Inflation, 12 months, %',line:{color:K.red,width:2}},{x:[tg[0]+'-01',tg[1]+'-01'],y:[3,3],name:'Target 3%',line:{color:K.green,width:1.5,dash:'dash'}}],{title:ttl('Policy rate and inflation'),yaxis:{title:{text:'Percent'}}});
-P('c-d2',[{x:xs(c.fx),y:ys(c.fx),name:'Pesos per U.S. dollar (left; up = weaker peso)',line:{color:K.slate,width:2.5}},{x:xs(c.cu),y:ys(c.cu),name:'Copper, US$ per ton (right)',yaxis:'y2',line:{color:K.cu,width:2}}],{title:ttl('The peso and the copper price'),yaxis:{title:{text:'Pesos per dollar'}},yaxis2:{overlaying:'y',side:'right',showgrid:false,title:{text:'US$ per ton'}}})}
+P('c-d2',[{x:xs(c.fx),y:ys(c.fx),name:'Pesos per dollar (left; up = weaker peso)',line:{color:K.slate,width:2.5}},{x:xs(c.cu),y:ys(c.cu),name:'Copper, US$/t (right)',yaxis:'y2',line:{color:K.cu,width:2}}],{title:ttl('The peso and the copper price'),margin:{l:52,r:70,t:44,b:92},yaxis:{title:{text:'Pesos per dollar'}},yaxis2:{overlaying:'y',side:'right',showgrid:false,title:{text:'US$ per ton',standoff:8}}})}
 
 function all(){K=C();tiles();world();us();jp();bol();triDraw(triK);worldData();usData();jpData();bolData();cl();clData()}
 renderTex();

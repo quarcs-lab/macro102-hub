@@ -86,7 +86,7 @@
   {
    "id": "cl_rate",
    "title": "Chile: policy rate and inflation",
-   "unit": "% a year; inflation as % change from a year earlier",
+   "unit": "percent",
    "from": "2015",
    "series": [
     "CL_RATE",
