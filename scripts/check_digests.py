@@ -44,7 +44,9 @@ for d in digests:
         if not d.get(k): errors.append(f'{where}: missing {k}')
     if not date_ok(d.get('id')): errors.append(f'{where}: id must be a date, YYYY-MM-DD')
     if d.get('page') != f'digests/{d.get("id")}/': errors.append(f'{where}: page must be digests/{d.get("id")}/')
-    if not (R / d.get('page', '') / 'index.html').is_file(): errors.append(f'{where}: {d.get("page")}index.html is missing')
+    page = R / d.get('page', '') / 'index.html'
+    if not page.is_file(): errors.append(f'{where}: {d.get("page")}index.html is missing')
+    elif 'assets/digest-page.css' not in page.read_text(): errors.append(f'{where}: {d["page"]}index.html lacks the site style; run python3 scripts/style_digest_page.py {d["page"]}index.html')
     nb = R / d.get('notebook', 'missing')
     if d.get('notebook') != f'digests/{d.get("id")}/notebook.ipynb': errors.append(f'{where}: notebook must be digests/{d.get("id")}/notebook.ipynb')
     elif not nb.is_file(): errors.append(f'{where}: {d["notebook"]} is missing')

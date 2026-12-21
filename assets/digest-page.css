@@ -1,0 +1,65 @@
+/* The weekly digest pages (digests/<date>/index.html) in the look of the book website: the site's navy and white
+   palette, Inter headings, rounded panels, an illustrated banner and a picture for each case. Linked after the page's
+   own <style>, so it only re-skins it: every page keeps its own layout and scripts. The page's charts read the colours
+   below (--red is the page's highlight colour, here the site's coral) and redraw when data-theme changes, which
+   assets/digest-page.js sets from the site's saved theme (dark unless the reader chose light). */
+:root{--bg:light-dark(#f7f9fc,#0b1425);--ink:light-dark(#182a44,#edf2fb);--mut:light-dark(#526580,#9eafc7);--red:light-dark(#b94233,#ffa698);
+  --slate:light-dark(#16528c,#5aa0d8);--teal:light-dark(#008070,#2bb3a0);--green:light-dark(#5b8c1f,#a3d65c);--panel:light-dark(#edf2f9,#14233a);
+  --panel2:light-dark(#ffffff,#111e33);--rule:light-dark(#d6dfec,#26364d);
+  --blue:light-dark(#2462b9,#8dcaff);--lavender:light-dark(#6b50b3,#bcaaff);--surface:light-dark(#ffffff,#111e33);--shadow:light-dark(0 20px 60px #29456714,0 25px 80px #03091455)}
+body{-webkit-font-smoothing:antialiased;font-size:15.5px}
+h1,h2,h3{font-family:Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-.035em;line-height:1.15}
+h1{font-size:clamp(34px,4.6vw,56px);letter-spacing:-.05em}
+h2{font-size:clamp(26px,3vw,36px);letter-spacing:-.045em}
+h3{font-size:19px;letter-spacing:-.02em}
+a{color:var(--blue)}
+.alt{background:var(--panel2);border-block:1px solid var(--rule)}
+
+/* the site bar, in the style of the site's header */
+.sitebar{position:relative;z-index:6;padding-inline:max(5vw,16px);background:color-mix(in srgb,var(--bg) 94%,transparent);border-bottom:1px solid var(--rule)}
+.sitebar .in{max-width:1240px;padding-block:12px}
+.sitebar .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:13px;letter-spacing:-.02em;color:var(--ink)}
+.sitebar .brand-mark{font:24px/30px Georgia,serif;color:var(--blue);border:1px solid var(--rule);border-radius:9px;width:34px;height:34px;text-align:center}
+.sitebar nav a{font-size:12.5px;font-weight:500;color:var(--mut)}
+.sitebar nav a:hover{color:var(--blue)}
+.sitebar .theme-toggle{min-height:36px;min-width:40px;padding:2px 10px;border:1px solid var(--rule);border-radius:9px;background:none;color:var(--ink);font-size:18px;line-height:1}
+
+/* the header: the illustrated banner, a gradient tab and rounded tiles */
+header.band{background:radial-gradient(ellipse at 85% 10%,light-dark(#5166a70d,#5166a71c),transparent 60%)}
+.digest-banner{position:relative;margin:0 0 26px;border-radius:20px;overflow:hidden;border:1px solid var(--rule);box-shadow:var(--shadow);background:#0b1425}
+.digest-banner img{display:block;width:100%;height:clamp(180px,30vw,360px);object-fit:cover}
+.digest-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b142599,transparent 55%)}
+.digest-banner span{position:absolute;z-index:1;left:22px;bottom:18px;font-size:10px;font-weight:650;letter-spacing:.16em;text-transform:uppercase;color:#d2e0f7}
+.tab{background:linear-gradient(110deg,#366de4,#6856c8);border-radius:20px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:6px 14px}
+.dek{font-size:18px}
+.tiles{gap:12px;background:none;border:0}
+.tile{background:var(--surface);border:1px solid var(--rule);border-radius:14px;box-shadow:var(--shadow)}
+.tile:hover{border-color:var(--blue);background:var(--surface)}
+.tile .n,.reads b{font-family:Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-.04em}
+nav.scroll{background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px)}
+nav.scroll a{font-size:13px;font-weight:550;border:1px solid var(--rule);border-radius:20px;padding:6px 13px}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--panel);border-color:var(--blue)}
+
+/* each case opens with its economy's picture */
+.case-head{border-top:0;padding-top:0;margin-bottom:8px}
+.case-head.has-art{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:0;align-items:stretch;border:1px solid var(--rule);border-radius:20px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow);margin-bottom:26px}
+.case-art{display:block;width:100%;height:100%;min-height:200px;max-height:300px;object-fit:cover}
+.case-head.has-art>div{padding:26px 30px;align-self:center}
+.case-head.has-art h2{margin:0}
+.kicker{color:var(--blue);font-size:11px;font-weight:650;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
+#world .kicker{color:var(--lavender)}#us .kicker{color:var(--blue)}#japan .kicker{color:var(--red)}#bolivia .kicker{color:var(--teal)}
+
+/* panels, equations, labs and buttons: rounded, as on the site */
+.panel,.ex{border-radius:14px;border:1px solid var(--rule)}
+.eq{border-radius:0 12px 12px 0;border-left-color:var(--blue)}
+.lab{border:1px solid var(--rule);border-radius:18px;background:var(--surface);box-shadow:var(--shadow)}
+.reads{gap:8px;background:none}.reads div{border:1px solid var(--rule);border-radius:10px;background:var(--panel2)}
+button{border-radius:8px;border:1px solid var(--rule);font-size:13.5px}
+button.p{background:linear-gradient(110deg,#366de4,#6856c8);color:#fff;border-color:transparent}
+input[type=range]{accent-color:var(--blue)}
+.ctrl output{color:var(--blue)}
+pre{border-radius:12px}
+.layer{border-top-width:2px}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline-color:var(--blue)}
+
+@media(max-width:760px){.case-head.has-art{grid-template-columns:1fr}.case-art{max-height:200px}.case-head.has-art>div{padding:20px}.sitebar nav a:not(:first-child){display:none}}

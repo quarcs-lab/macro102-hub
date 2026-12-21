@@ -44,12 +44,12 @@ The Macro Digest tab (`digest.html`) introduces and collects the weekly interact
 
 Each week lives in its own folder:
 
-- `digests/<date>/index.html`: the interactive page built with Claude, plus a small site bar linking back to the Macro Digest page and to the Macro Tracker.
+- `digests/<date>/index.html`: the interactive page built with Claude, in the site's style: `scripts/style_digest_page.py` adds the site bar (links back to the Macro Digest and the Macro Tracker, and a light and dark theme button), links `assets/digest-page.css` and `assets/digest-page.js`, and adds the illustrations from `assets/art/`.
 - `digests/<date>/notebook.ipynb`: its Python notebook. The site opens it in Colab straight from GitHub (`https://colab.research.google.com/github/quarcs-lab/macro102-hub/blob/main/digests/<date>/notebook.ipynb`), so the link keeps working and every week is versioned. The 21 December 2026 notebook also has an older copy in Google Drive (`colab_drive`), which the site no longer links.
 
 To add a week:
 
-1. Copy its page and notebook to `digests/<date>/`.
+1. Copy its page and notebook to `digests/<date>/`, then run `python3 scripts/style_digest_page.py digests/<date>/index.html` (running it twice changes nothing).
 2. Put a new entry at the top of `data/digests.json`: date id, week label, title, summary, `page`, `notebook`, `colab`, and the four cases. Each case has its chapters and model, `model_says`, `takeaway`, `prediction` (what the model predicts next, so a later digest can check it), `sources_checked` (the day its sources were last checked), and `i18n.es` and `i18n.ja` with the headline, `model_says` and `takeaway` in Spanish and Japanese.
 3. When a digest revisits an earlier case, add it to that digest's `followups`: the earlier digest's id and economy, the prediction as written then, what happened, a verdict (held, partly held, did not hold, too early to tell), the lesson, sources and the day they were checked. Follow-ups show in the "What happened next" section and under their digest.
 4. Run `scripts/build_site.py`, `scripts/check_site.py` and `scripts/check_digests.py`, then open a pull request.
@@ -62,7 +62,11 @@ The case summaries show in English, Spanish or Japanese on `digest.html`. They o
 
 - `data/tracker/series.json` describes each series (source, code, frequency, last observation, the day it was last checked) and each chart; one CSV per series sits next to it.
 - `scripts/refresh_tracker.py` downloads the FRED and World Bank series again. The World Bank needs no key. For FRED, set `FRED_API_KEY` (a free key from FRED; in GitHub Actions, a repository secret of that name) to use FRED's official API; without it the script tries FRED's CSV download, which FRED refuses from GitHub's machines (HTTP 403), so those series then keep their old files. Series marked `manual` are typed in from official figures reported in the press (Japan's monthly core CPI, Bolivia's 2026 inflation and its reference exchange rate after the float); update their CSV and `last_checked` by hand.
-- `scripts/build_tracker.py` (run by `build_site.py`) draws the charts as static SVG; `assets/tracker.css` styles them.
+- `scripts/build_tracker.py` (run by `build_site.py`) draws each chart as a static SVG, which `assets/tracker.js` replaces with an interactive Plotly chart in the book's style: hover values, drag to zoom, time-range buttons and slider, legend toggles, an economy selector, and downloads as a picture (PNG) or as data (CSV). Without JavaScript the SVG stays. `assets/tracker.css` styles the page.
+
+### Illustrations
+
+`assets/art/` holds six illustrations made with OpenAI image generation through the Codex CLI (issue #10): `digest-hero.jpg` and `tracker-hero.jpg` (1600 px wide) and one picture per economy, `world.jpg`, `us.jpg`, `japan.jpg` and `bolivia.jpg` (1200×800), each under 350 KB and without text. The Macro Digest, the Macro Tracker and the digest pages use them only when the files exist.
 - The workflow "Refresh the Macro Tracker" (`.github/workflows/tracker-refresh.yml`) runs the download every Monday at 00:00 UTC and on demand, rebuilds and checks the site, and pushes the result to the `tracker-refresh` branch, opening a pull request if GitHub Actions may do so in this repository.
 
 ### Checks on pull requests

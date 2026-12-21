@@ -89,13 +89,17 @@ footer{font-size:14px;color:var(--mut)}
 .sitebar{border-bottom:1px solid var(--rule);padding-inline:max(5vw,16px);background:var(--panel2);font-family:Inter,system-ui,sans-serif;font-size:13px}.sitebar .in{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;justify-content:space-between;padding-block:10px}.sitebar a{color:var(--ink);text-decoration:none;font-weight:600}.sitebar a:hover{color:var(--slate)}.sitebar nav{display:flex;flex-wrap:wrap;gap:6px 18px}.sitebar nav a{font-weight:500;color:var(--mut)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<!-- site style: scripts/style_digest_page.py -->
+<link rel="stylesheet" href="../../assets/digest-page.css">
+<script src="../../assets/digest-page.js"></script>
 </head>
 <body>
-<div class="sitebar"><div class="in"><a href="../../digest.html">← All macro digests</a><nav aria-label="Book website"><a href="../../tracker.html">Macro Tracker</a><a href="../../index.html">Data Science &amp; Macroeconomics</a><a href="https://quarcs-lab.github.io/macro102-site/">Read the book ↗</a></nav></div></div>
+<div class="sitebar"><div class="in"><a class="brand" href="../../digest.html"><span class="brand-mark" aria-hidden="true">m</span><span>← All macro digests</span></a><nav aria-label="Book website"><a href="../../tracker.html">Macro Tracker</a><a href="../../index.html">Data Science &amp; Macroeconomics</a><a href="https://quarcs-lab.github.io/macro102-site/">Read the book ↗</a><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch theme" title="Switch theme">☼</button></nav></div></div>
 
 
 <header class="band">
 <div class="in">
+<figure class="digest-banner"><img src="../../assets/art/digest-hero.jpg" alt="Illustration: four island cities at night, a port, a central bank, Tokyo and La Paz, joined by arcs of light" decoding="async"><span>World · U.S. · Japan · Bolivia</span></figure>
 <span class="tab">Macro digest · week of 21 December 2026</span>
 <h1>Two central banks raise rates into an energy shock, while Bolivia rebuilds after its float</h1>
 <p class="dek">Four news stories, four models from <em>Data Science and Macroeconomic Models</em> (Mendez, 2026). For each one: what happened, how the model works, sliders to move the model yourself, the real data, and questions to check your understanding. No prior reading needed.</p>
@@ -129,8 +133,8 @@ footer{font-size:14px;color:var(--mut)}
 <!-- WORLD -->
 <section class="band" id="world">
 <div class="in">
-<div class="case-head"><div class="kicker">World · Chapter 13, the AS/AD model</div>
-<h2>The ECB raises rates because the energy shock keeps coming back</h2></div>
+<div class="case-head has-art"><img class="case-art" src="../../assets/art/world.jpg" alt="Illustration: gas tanks and a tanker at a harbour at night" loading="lazy" decoding="async"><div><div class="kicker">World · Chapter 13, the AS/AD model</div>
+<h2>The ECB raises rates because the energy shock keeps coming back</h2></div></div>
 <div class="grid2">
 <div>
 <h3 style="margin-top:.6em">The news</h3>
@@ -200,8 +204,8 @@ footer{font-size:14px;color:var(--mut)}
 <!-- US -->
 <section class="band alt" id="us">
 <div class="in">
-<div class="case-head"><div class="kicker">U.S. · Chapter 11, the IS curve and permanent income</div>
-<h2>Cheaper gasoline kept U.S. shoppers spending, even after the Fed raised rates</h2></div>
+<div class="case-head has-art"><img class="case-art" src="../../assets/art/us.jpg" alt="Illustration: a petrol station and a shop on a quiet street at dusk" loading="lazy" decoding="async"><div><div class="kicker">U.S. · Chapter 11, the IS curve and permanent income</div>
+<h2>Cheaper gasoline kept U.S. shoppers spending, even after the Fed raised rates</h2></div></div>
 <div class="grid2">
 <div>
 <h3 style="margin-top:.6em">The news</h3>
@@ -264,8 +268,8 @@ footer{font-size:14px;color:var(--mut)}
 <!-- JAPAN -->
 <section class="band" id="japan">
 <div class="in">
-<div class="case-head"><div class="kicker">Japan · Chapter 12, the MP curve, and Chapter 20, interest parity</div>
-<h2>The BoJ raised rates to a 31-year high, yet its real rate is still below zero</h2></div>
+<div class="case-head has-art"><img class="case-art" src="../../assets/art/japan.jpg" alt="Illustration: the Bank of Japan building by a river at dusk" loading="lazy" decoding="async"><div><div class="kicker">Japan · Chapter 12, the MP curve, and Chapter 20, interest parity</div>
+<h2>The BoJ raised rates to a 31-year high, yet its real rate is still below zero</h2></div></div>
 <div class="grid2">
 <div>
 <h3 style="margin-top:.6em">The news</h3>
@@ -333,8 +337,8 @@ footer{font-size:14px;color:var(--mut)}
 <!-- BOLIVIA -->
 <section class="band alt" id="bolivia">
 <div class="in">
-<div class="case-head"><div class="kicker">Bolivia · Chapter 20, the trilemma and purchasing power parity</div>
-<h2>IMF money rebuilds Bolivia's reserves after the boliviano was set free</h2></div>
+<div class="case-head has-art"><img class="case-art" src="../../assets/art/bolivia.jpg" alt="Illustration: cable cars over La Paz at night, Illimani behind" loading="lazy" decoding="async"><div><div class="kicker">Bolivia · Chapter 20, the trilemma and purchasing power parity</div>
+<h2>IMF money rebuilds Bolivia's reserves after the boliviano was set free</h2></div></div>
 <div class="grid2">
 <div>
 <h3 style="margin-top:.6em">The news</h3>
