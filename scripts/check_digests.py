@@ -102,8 +102,14 @@ for d in digests:
 
 if a.remote:
     SKIP = ('fonts.googleapis.com', 'fonts.gstatic.com')   # preconnect hosts, not pages
+    OWN = ('https://github.com/quarcs-lab/macro102-hub/blob/main/', COLAB, 'https://quarcs-lab.github.io/macro102-hub/')
     def check(url):
         if urllib.parse.urlsplit(url).hostname in SKIP: return None
+        for prefix in OWN:   # this site's own files: check them here, since they may not be on main or live yet
+            if url.startswith(prefix):
+                path = urllib.parse.unquote(url[len(prefix):].split('#')[0]) or 'index.html'
+                target = R / path
+                return None if target.is_file() or (target / 'index.html').is_file() else f'{url}: no file {path} in this repository'
         for method in ('HEAD', 'GET'):
             try:
                 req = urllib.request.Request(url, method=method, headers={'User-Agent': 'Mozilla/5.0 (macro102-hub link check)'})

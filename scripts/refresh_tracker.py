@@ -1,7 +1,9 @@
 """Download the Macro Tracker series again and rewrite data/tracker/ (tracker.html is built from those files).
 
 The series are listed in data/tracker/series.json. Each one is fetched from its public source with no API key:
-  method "fred"       FRED's CSV download (fredgraph.csv), monthly; `opts` adds FRED options such as fq/fam/transformation
+  method "fred"       FRED, monthly; `opts` holds FRED options (fq/fam/transformation). With the environment variable
+                      FRED_API_KEY set (a free key; in GitHub Actions the repository secret FRED_API_KEY) it uses FRED's
+                      official API; without it, the CSV download (fredgraph.csv), which FRED may refuse from cloud machines
   method "worldbank"  the World Bank API (api.worldbank.org/v2), annual
   method "manual"     typed in by hand from a named source (press reports of official data); never downloaded here.
                       Update its CSV and its `last_checked` date in series.json when the weekly digest finds new figures.
@@ -11,7 +13,7 @@ download failed. Run it where those two hosts can be reached, e.g. GitHub Action
     python3 scripts/refresh_tracker.py            # rewrite data/tracker/
     python3 scripts/refresh_tracker.py --out DIR  # write to DIR instead (a dry run)
 """
-import argparse, csv, datetime, io, json, shutil, sys, urllib.parse, urllib.request
+import argparse, csv, datetime, io, json, os, shutil, sys, urllib.parse, urllib.request
 from pathlib import Path
 
 R = Path(__file__).resolve().parents[1]
@@ -24,14 +26,20 @@ def get(url):
 
 
 def fred(s, start):
-    q = {'id': s['code'], 'cosd': start, **s.get('opts', {})}
-    text = get('https://fred.stlouisfed.org/graph/fredgraph.csv?' + urllib.parse.urlencode(q))
-    rows = list(csv.reader(io.StringIO(text)))
-    out = []
-    for row in rows[1:]:
-        if len(row) < 2 or row[1].strip() in ('', '.'): continue
-        out.append((row[0][:7], round(float(row[1]), 4)))   # monthly: keep YYYY-MM
-    return out
+    opts = s.get('opts', {})
+    key = os.environ.get('FRED_API_KEY')
+    if key:   # FRED's official API (free key: https://fred.stlouisfed.org/docs/api/api_key.html)
+        q = {'series_id': s['code'], 'api_key': key, 'file_type': 'json', 'observation_start': start}
+        if opts.get('fq') == 'Monthly': q['frequency'] = 'm'
+        if opts.get('fam'): q['aggregation_method'] = opts['fam']
+        if opts.get('transformation'): q['units'] = opts['transformation']
+        obs = json.loads(get('https://api.stlouisfed.org/fred/series/observations?' + urllib.parse.urlencode(q)))['observations']
+        pairs = [(o['date'], o['value']) for o in obs]
+    else:     # FRED's CSV download, no key; FRED may turn this away from cloud machines (HTTP 403)
+        q = {'id': s['code'], 'cosd': start, **opts}
+        rows = list(csv.reader(io.StringIO(get('https://fred.stlouisfed.org/graph/fredgraph.csv?' + urllib.parse.urlencode(q)))))
+        pairs = [(r[0], r[1]) for r in rows[1:] if len(r) >= 2]
+    return [(d[:7], round(float(v), 4)) for d, v in pairs if v.strip() not in ('', '.')]   # monthly: keep YYYY-MM
 
 
 def worldbank(s, start):

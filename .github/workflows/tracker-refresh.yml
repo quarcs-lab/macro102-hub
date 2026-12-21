@@ -20,6 +20,8 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - name: Download the series
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}   # a free FRED API key, saved as a repository secret
         run: python3 scripts/refresh_tracker.py
       - name: Build pages
         run: python3 scripts/build_site.py
