@@ -22,3 +22,28 @@
   [search, economy, chapter].forEach(el => el.addEventListener(el === search ? 'input' : 'change', filter));
   filter();
 })();
+
+// The case summaries (digest.html): English, Spanish and Japanese. They open in the language the reader last picked
+// on the site (the home pages' saved choice, shared with assets/i18n.js); a pick here is saved the same way.
+// Without JavaScript all three languages show.
+(() => {
+  const boxes = [...document.querySelectorAll('.digest-summaries')];
+  if (!boxes.length) return;
+  const KEY = 'macro102-home-lang';
+  let lang = 'en';
+  try { const saved = localStorage.getItem(KEY); if (saved === 'es' || saved === 'ja') lang = saved; } catch {}
+  function show(l, save) {
+    boxes.forEach(box => {
+      box.querySelectorAll('.summary-panel').forEach(p => { p.hidden = p.dataset.lang !== l; });
+      box.querySelectorAll('.summary-switch button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
+    });
+    if (save) { try { localStorage.setItem(KEY, l); } catch {} }
+  }
+  boxes.forEach(box => {
+    box.classList.add('summaries-ready');
+    box.querySelector('.summary-switch').hidden = false;
+    box.querySelectorAll('.summary-switch button').forEach(b => b.addEventListener('click', () => show(b.dataset.lang, true)));
+  });
+  if (lang !== 'en') boxes[0].open = true;   // a Spanish or Japanese reader sees the latest digest's summaries at once
+  show(lang, false);
+})();

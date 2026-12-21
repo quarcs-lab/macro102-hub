@@ -116,6 +116,8 @@ for d in json.loads((R/'data/digests.json').read_text())['digests']:
  if not hosted.is_file():errors.append(f'{d["page"]}: the hosted digest is missing')
  elif 'href="../../digest.html"' not in hosted.read_text():errors.append(f'{d["page"]}: no link back to the Macro Digest page')
  if f'id="digest-{d["id"]}"' not in dg:errors.append(f'digest.html: no entry for {d["id"]}')
+if 'href="tracker.html"' not in dg:errors.append('digest.html: no link to the Macro Tracker')
+if not (R/'tracker.html').is_file():errors.append('tracker.html is missing')
 sn=(R/'snapshots.html').read_text()
 for s in ('pwt-snapshots.html','weo-snapshots.html','gmd-snapshots.html','bolivia-data.html'):
  if s not in sn:errors.append(f'snapshots.html: no link to {s}')
