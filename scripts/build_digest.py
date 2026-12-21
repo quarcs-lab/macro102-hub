@@ -6,15 +6,15 @@
 import datetime
 DIGESTS = json.loads((R / 'data/digests.json').read_text())['digests']
 assert DIGESTS, 'data/digests.json lists no digest'
-ECONOMIES = ['World', 'U.S.', 'Japan', 'Bolivia']   # the four cases of every digest, in this order
-eco_class = {'World': 'world', 'U.S.': 'us', 'Japan': 'japan', 'Bolivia': 'bolivia'}
+ECONOMIES = ['World', 'U.S.', 'Japan', 'Bolivia', 'Chile']   # the cases of every digest, in this order (Chile from 21 Dec 2026, issue #15)
+eco_class = {'World': 'world', 'U.S.': 'us', 'Japan': 'japan', 'Bolivia': 'bolivia', 'Chile': 'chile'}
 REPO = 'https://github.com/quarcs-lab/macro102-hub/blob/main/'
 COLAB_GITHUB = 'https://colab.research.google.com/github/quarcs-lab/macro102-hub/blob/main/'
 LANG_NAMES = {'en': 'English', 'es': 'Español', 'ja': '日本語'}
 # the summaries' own labels and the economies' names in each language (the rest of the page stays English)
-SUMMARY_LABELS = {'en': ('What the model says', 'Takeaway', {'World': 'World', 'U.S.': 'U.S.', 'Japan': 'Japan', 'Bolivia': 'Bolivia'}),
-                  'es': ('Lo que dice el modelo', 'Para recordar', {'World': 'Mundo', 'U.S.': 'EE. UU.', 'Japan': 'Japón', 'Bolivia': 'Bolivia'}),
-                  'ja': ('モデルの見方', 'ポイント', {'World': '世界', 'U.S.': '米国', 'Japan': '日本', 'Bolivia': 'ボリビア'})}
+SUMMARY_LABELS = {'en': ('What the model says', 'Takeaway', {'World': 'World', 'U.S.': 'U.S.', 'Japan': 'Japan', 'Bolivia': 'Bolivia', 'Chile': 'Chile'}),
+                  'es': ('Lo que dice el modelo', 'Para recordar', {'World': 'Mundo', 'U.S.': 'EE. UU.', 'Japan': 'Japón', 'Bolivia': 'Bolivia', 'Chile': 'Chile'}),
+                  'ja': ('モデルの見方', 'ポイント', {'World': '世界', 'U.S.': '米国', 'Japan': '日本', 'Bolivia': 'ボリビア', 'Chile': 'チリ'})}
 VERDICTS = {'held': 'positive', 'partly held': 'mixed', 'did not hold': 'negative', 'too early to tell': 'open'}
 for d in DIGESTS:   # scripts/check_digests.py checks the same fields with clearer messages
     assert (R / d['page'] / 'index.html').is_file() and (R / d['notebook']).is_file(), d['id']
@@ -31,7 +31,8 @@ ext = 'target="_blank" rel="noopener"'
 # picture per economy. Each is used only if its file is there, so the page builds without them.
 ART_ALT = {'digest-hero': 'Illustration: four island cities at night, a port, a central bank, Tokyo and La Paz, joined by arcs of light',
            'world': 'Illustration: gas tanks and a tanker at a harbour at night', 'us': 'Illustration: a petrol station and a shop on a quiet street at dusk',
-           'japan': 'Illustration: the Bank of Japan building by a river at dusk', 'bolivia': 'Illustration: cable cars over La Paz at night, Illimani behind'}
+           'japan': 'Illustration: the Bank of Japan building by a river at dusk', 'bolivia': 'Illustration: cable cars over La Paz at night, Illimani behind',
+           'chile': 'Illustration: Santiago at dusk, its towers lit and the snow-capped Andes behind'}
 def art(name): return (R / f'assets/art/{name}.jpg').is_file()
 def art_img(name, cls, path='assets/art/'): return f'<img class="{cls}" src="{path}{name}.jpg" alt="{esc(ART_ALT[name])}" loading="lazy" decoding="async">'
 
@@ -80,7 +81,7 @@ def followup_html(f):
 def strip(d):   # the economies' pictures, one per case, in the archive entry
     pics = [c['economy'] for c in d['cases'] if art(eco_class[c['economy']])]
     if not pics: return ''
-    return '<div class="digest-strip" aria-hidden="true">' + ''.join(f'<span>{art_img(eco_class[e], "")}<em>{esc(e)}</em></span>' for e in pics) + '</div>'
+    return f'<div class="digest-strip" style="--n:{len(pics)}" aria-hidden="true">' + ''.join(f'<span>{art_img(eco_class[e], "")}<em>{esc(e)}</em></span>' for e in pics) + '</div>'
 
 
 def date_parts(d):
@@ -92,7 +93,7 @@ feature_cases = ''.join(f'<li>{tag(c["economy"])}<div><p>{esc(c["headline"])}</p
                         + ''.join(f' and {short(ch)}' for ch in c['chapters'][1:]) + f' · {esc(c["model"])}</small></div></li>'
                         for c in latest['cases'])
 n = len(DIGESTS)
-hero = f'''<section class="digest-hero shell" aria-labelledby="page-title"><div class="digest-hero-copy"><p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>Weekly · World · U.S. · Japan · Bolivia</p><h1 id="page-title">Macro <span>Digest</span></h1><p class="digest-hook">This week’s news.<br>Read through the book’s models.</p><p class="digest-description">Every week, four short case studies take a story from the world economy, the United States, Japan and Bolivia and explain it with a model from the book: what moved, which variable or parameter it touches, and what the model predicts. Move the sliders, look at the real data, and rerun it all in Python.</p><div class="actions"><a class="button primary" href="{esc(latest['page'])}">Open the latest digest <span aria-hidden="true">→</span></a><a class="text-link" href="tracker.html">Macro Tracker <span aria-hidden="true">→</span></a><a class="text-link" href="#archive">All digests <span aria-hidden="true">↓</span></a></div><div class="digest-facts"><span><strong>{n}</strong> weekly digest{'s' if n != 1 else ''}</span><span><strong>4</strong> economies each week</span><span><strong>{len(used)}</strong> book chapters in use</span></div></div><figure class="digest-feature{' has-art' if art('digest-hero') else ''}" aria-labelledby="latest-title">{art_img('digest-hero', 'digest-feature-art') if art('digest-hero') else ''}<div class="digest-feature-top"><span class="eyebrow">Latest digest</span><span>{esc(latest['week'])}</span></div><h2 id="latest-title">{esc(latest['title'])}</h2><ol class="feature-cases">{feature_cases}</ol><figcaption><a href="{esc(latest['page'])}"><span class="digest-launch-icon" aria-hidden="true">▶</span><span>Open the interactive digest<small>Model in brief, equations, sliders, real data, check questions</small></span><span class="digest-launch-arrow" aria-hidden="true">→</span></a><a class="digest-colab" href="{esc(latest['colab'])}" {ext}>Run this week’s notebook in Colab <span aria-hidden="true">↗</span></a></figcaption></figure></section>'''
+hero = f'''<section class="digest-hero shell" aria-labelledby="page-title"><div class="digest-hero-copy"><p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>Weekly · World · U.S. · Japan · Bolivia · Chile</p><h1 id="page-title">Macro <span>Digest</span></h1><p class="digest-hook">This week’s news.<br>Read through the book’s models.</p><p class="digest-description">Every week, five short case studies take a story from the world economy, the United States, Japan, Bolivia and Chile and explain it with a model from the book: what moved, which variable or parameter it touches, and what the model predicts. Move the sliders, look at the real data, and rerun it all in Python.</p><div class="actions"><a class="button primary" href="{esc(latest['page'])}">Open the latest digest <span aria-hidden="true">→</span></a><a class="text-link" href="tracker.html">Macro Tracker <span aria-hidden="true">→</span></a><a class="text-link" href="#archive">All digests <span aria-hidden="true">↓</span></a></div><div class="digest-facts"><span><strong>{n}</strong> weekly digest{'s' if n != 1 else ''}</span><span><strong>{len(ECONOMIES)}</strong> economies each week</span><span><strong>{len(used)}</strong> book chapters in use</span></div></div><figure class="digest-feature{' has-art' if art('digest-hero') else ''}" aria-labelledby="latest-title">{art_img('digest-hero', 'digest-feature-art') if art('digest-hero') else ''}<div class="digest-feature-top"><span class="eyebrow">Latest digest</span><span>{esc(latest['week'])}</span></div><h2 id="latest-title">{esc(latest['title'])}</h2><ol class="feature-cases">{feature_cases}</ol><figcaption><a href="{esc(latest['page'])}"><span class="digest-launch-icon" aria-hidden="true">▶</span><span>Open the interactive digest<small>Model in brief, equations, sliders, real data, check questions</small></span><span class="digest-launch-arrow" aria-hidden="true">→</span></a><a class="digest-colab" href="{esc(latest['colab'])}" {ext}>Run this week’s notebook in Colab <span aria-hidden="true">↗</span></a></figcaption></figure></section>'''
 
 # One illustration per box (issue #12), from assets/art/inside/, in the order of inside_items; decorative, so alt="".
 INSIDE_ART = ['model-brief', 'equations', 'model-graphs', 'real-data', 'check', 'notebook', 'languages', 'what-next']
@@ -134,7 +135,7 @@ track = ('<section class="digest-section shell" id="what-next" aria-labelledby="
          '<h2 id="next-title">What happened next. <span>And the longer line.</span></h2></div><p>Every case ends with a prediction from its model. A few weeks later, a digest goes back to one of them and checks it against what happened: held, partly held, did not hold, or too early to tell.</p></div>'
          + fu_body +
          '<a class="tracker-teaser" href="tracker.html"><span class="eyebrow">Macro Tracker</span><strong>The rates, prices and exchange rates behind every digest, on one page</strong>'
-         '<span>Fed, ECB and Bank of Japan policy rates, inflation in the U.S., the euro area and Japan, the yen, and Bolivia’s reserves, inflation and exchange rate, with sources and dates.</span>'
+         '<span>Fed, ECB and Bank of Japan policy rates, inflation in the U.S., the euro area and Japan, the yen, Bolivia’s reserves, inflation and exchange rate, and Chile’s policy rate, inflation, peso and copper price, with sources and dates.</span>'
          '<span class="digest-launch-arrow" aria-hidden="true">→</span></a></section>')
 
 uses = [
@@ -169,7 +170,7 @@ archive = (f'<section class="digest-archive shell" id="archive" aria-labelledby=
            f'{filters}<div class="digest-list">{entries}</div><p class="empty" hidden>No digest matches. Try another search, economy or chapter.</p>'
            '<p class="resource-note">The digests are written with AI assistance from public news and data. Each one lists its sources and anything it could not verify; check important facts against those sources before you rely on them. Each digest opens on this site, with no account needed; the notebooks are kept in the <a href="https://github.com/quarcs-lab/macro102-hub/tree/main/digests">site’s repository</a> and open in Google Colab. The Spanish and Japanese summaries are translated with AI assistance.</p>'
            f'<div class="digest-close"><p class="eyebrow">Keep the question going</p><h2>Found a model you want to see whole?</h2><p>Every case links to its chapter. Work through the full model, its data and its figures in the book.</p><a class="button primary" href="{BOOK}">Open the book <span aria-hidden="true">↗</span></a></div></section>')
-page('digest.html', 'Macro Digest', 'A weekly interactive macro digest: news from the world, the U.S., Japan and Bolivia read through the book’s models, with equations, interactive graphs, real data and a Colab notebook.',
+page('digest.html', 'Macro Digest', 'A weekly interactive macro digest: news from the world, the U.S., Japan, Bolivia and Chile read through the book’s models, with equations, interactive graphs, real data and a Colab notebook.',
      '<div class="digest-page">' + hero + inside + layers + track + use + archive + '</div>')
 
 # The Snapshots page: the book's three country-snapshot collections and its Bolivia data guide, in one navigation
@@ -180,14 +181,19 @@ snaps = [
     ('GMD Snapshots', 'The whole recorded history', GMD, '239 countries · 1210–2031', 'Global Macro Database, release 2026_09, with projections', 'Output and growth, prices, interest rates and money, exchange rates, trade, budgets and debt, and house prices.'),
 ]
 # One illustration per Snapshot collection (issue #13), from assets/art/snapshots/; the Bolivia box uses assets/art/bolivia.jpg.
+# The Chile box (issue #16) opens each Snapshot with Chile and its neighbours drawn: the Snapshots read #c=ISO3,... from the address.
 SNAP_ART = {'PWT Snapshots': 'pwt', 'WEO Snapshots': 'weo', 'GMD Snapshots': 'gmd'}
 def snap_art(name):
     f = f'assets/art/snapshots/{SNAP_ART[name]}.jpg'
     return (f'<img class="snap-art" src="{f}" alt="" loading="lazy" decoding="async" width="800" height="450">', ' has-art') if (R / f).is_file() else ('', '')
 bol_art = (R / 'assets/art/bolivia.jpg').is_file()
+cl_art = (R / 'assets/art/chile.jpg').is_file()
+CHILE_SET = 'CHL,PER,ARG,BOL,BRA'
 cards = ''.join(f'<article class="snap-card{snap_art(name)[1]}">{snap_art(name)[0]}<p class="eyebrow">{esc(kicker)}</p><h2>{esc(name)}</h2><p class="snap-scope">{esc(scope)}</p><p>{esc(desc)}</p><p class="snap-source">{esc(source)}</p><a class="button primary" href="{url}" {ext}>Open {esc(name)} <span aria-hidden="true">↗</span></a></article>' for name, kicker, url, scope, source, desc in snaps)
 body = (intro('COUNTRY SNAPSHOTS · LEARN BY EXPLORING', 'Every economy.<br>On one page.', 'Interactive one-page summaries of every country, built from three public databases. Hover over a chart to read its values, compare up to five countries, change the years, and open the Python code behind any chart in Google Colab.')
         + f'<section class="shell snap-section" aria-label="Snapshot collections"><div class="snap-grid">{cards}</div>'
-        + f'<aside class="snap-bolivia{" has-art" if bol_art else ""}">' + ('<img class="snap-bolivia-art" src="assets/art/bolivia.jpg" alt="" loading="lazy" decoding="async" width="1200" height="800">' if bol_art else '') + f'<div><p class="eyebrow">For readers in Bolivia</p><h2>Bolivia in every chart</h2><p>Bolivia is in the data of almost every chart, but never drawn by default. The guide opens each Snapshot with Bolivia and its neighbours already drawn.</p></div><a class="button primary" href="{BOLIVIA}" {ext}>Open the Bolivia data guide <span aria-hidden="true">↗</span></a></aside>'
+        + f'<aside class="snap-country snap-bolivia{" has-art" if bol_art else ""}">' + ('<img class="snap-country-art" src="assets/art/bolivia.jpg" alt="" loading="lazy" decoding="async" width="1200" height="800">' if bol_art else '') + f'<div><p class="eyebrow">For readers in Bolivia</p><h2>Bolivia in every chart</h2><p>Bolivia is in the data of almost every chart, but never drawn by default. The guide opens each Snapshot with Bolivia and its neighbours already drawn.</p></div><a class="button primary" href="{BOLIVIA}" {ext}>Open the Bolivia data guide <span aria-hidden="true">↗</span></a></aside>'
+        + f'<aside class="snap-country snap-chile{" has-art" if cl_art else ""}">' + ('<img class="snap-country-art" src="assets/art/chile.jpg" alt="" loading="lazy" decoding="async" width="1200" height="800">' if cl_art else '') + '<div><p class="eyebrow">Chile in the Macro Digest</p><h2>Chile in every Snapshot</h2><p>Chile has a case in every weekly digest. Open each Snapshot with Chile and its neighbours, Peru, Argentina, Bolivia and Brazil, already drawn: the long run, the short run and policy, and the whole recorded history.</p></div>'
+        + '<div class="snap-country-links">' + ''.join(f'<a class="button{" primary" if i == 0 else ""}" href="{url}#c={CHILE_SET}" {ext}>{esc(name.split()[0])} <span aria-hidden="true">↗</span></a>' for i, (name, _, url, *_r) in enumerate(snaps)) + '</div></aside>'
         + '<p class="resource-note">The Snapshots live in the book. Third-party datasets keep their source terms.</p></section>')
 page('snapshots.html', 'Country Snapshots', 'Interactive one-page summaries of every economy: the long run (PWT), the short run and policy (WEO) and the whole recorded history (GMD), plus a guide to Bolivia in every chart.', '<div class="apps-page">' + body + '</div>')

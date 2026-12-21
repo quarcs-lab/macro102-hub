@@ -1,5 +1,5 @@
 {
- "about": "The Macro Tracker (tracker.html): the series the weekly macro digests keep coming back to. One CSV per series in this folder (columns date,value; monthly dates YYYY-MM, annual dates YYYY). scripts/refresh_tracker.py downloads every series whose method is fred or worldbank again and updates last_obs and last_checked; manual series are typed in from the named source and updated by hand (with last_checked) when a digest finds new figures. scripts/build_tracker.py draws the page from these files (static SVG, replaced in the browser by interactive Plotly charts, assets/tracker.js). economy: us, ea (euro area), jp or bo (Bolivia), for the page's economy selector.",
+ "about": "The Macro Tracker (tracker.html): the series the weekly macro digests keep coming back to. One CSV per series in this folder (columns date,value; monthly dates YYYY-MM, annual dates YYYY). scripts/refresh_tracker.py downloads every series whose method is fred or worldbank again and updates last_obs and last_checked; manual series are typed in from the named source and updated by hand (with last_checked) when a digest finds new figures. scripts/build_tracker.py draws the page from these files (static SVG, replaced in the browser by interactive Plotly charts, assets/tracker.js). economy: us, ea (euro area), jp, bo (Bolivia) or cl (Chile), for the page's economy selector. A series with \"ended\" has stopped at its source and is not flagged as stale.",
  "start": "2000-01-01",
  "refreshed": "2026-12-21",
  "charts": [
@@ -82,6 +82,45 @@
    "digests": "The boliviano was fixed from November 2011 and set to float in late June 2026. Up means a weaker boliviano.",
    "note": "Annual official rate (World Bank: the average of the buying and selling rates, about 6.91 while the peg held) and the central bank’s official reference rate after the float, as reported in the press.",
    "group": "bolivia"
+  },
+  {
+   "id": "cl_rate",
+   "title": "Chile: policy rate and inflation",
+   "unit": "% a year; inflation as % change from a year earlier",
+   "from": "2015",
+   "series": [
+    "CL_RATE",
+    "CL_TPM",
+    "CL_CPI",
+    "CL_INF_M"
+   ],
+   "digests": "An inflation-targeting central bank (target 3%) leaning against inflation with the policy rule of the AS/AD model (Chapter 13).",
+   "note": "The policy rate is the monthly average of the overnight interbank rate that the Banco Central de Chile targets (OECD, via FRED), extended with the monetary policy rate set at its meetings. Inflation is the OECD monthly series to 2023 and, from 2024, the official figures of Chile's statistics office (INE).",
+   "group": "chile"
+  },
+  {
+   "id": "cl_fx",
+   "title": "Chile: the peso",
+   "unit": "Chilean pesos per U.S. dollar",
+   "from": "2015",
+   "series": [
+    "CL_FX"
+   ],
+   "digests": "Interest parity and the terms of trade (Chapter 20): a lower copper price and a narrower rate gap with the U.S. weaken the peso. Up means a weaker peso.",
+   "note": "Monthly average of daily rates.",
+   "group": "chile"
+  },
+  {
+   "id": "copper",
+   "title": "The copper price",
+   "unit": "U.S. dollars per metric ton",
+   "from": "2015",
+   "series": [
+    "COPPER"
+   ],
+   "digests": "Copper is about half of Chile's exports, so its price moves Chile's income, the peso and the public budget.",
+   "note": "Monthly average, London Metal Exchange grade A cathode, as compiled by the IMF.",
+   "group": "chile"
   }
  ],
  "series": [
@@ -271,6 +310,87 @@
    "source_url": "https://correodelsur.com/economia/20261202/vuelve-a-subir-el-dolar-oficial-y-se-acerca-a-los-12-bolivianos.html",
    "last_obs": "2026-12",
    "last_checked": "2026-12-02"
+  },
+  {
+   "id": "CL_RATE",
+   "name": "Chile: overnight interbank rate (policy rate target)",
+   "short": "Policy rate",
+   "economy": "cl",
+   "frequency": "monthly",
+   "method": "fred",
+   "code": "IRSTCI01CLM156N",
+   "opts": {},
+   "source": "OECD Main Economic Indicators, via FRED",
+   "source_url": "https://fred.stlouisfed.org/series/IRSTCI01CLM156N",
+   "last_obs": "2026-08",
+   "last_checked": "2026-12-21"
+  },
+  {
+   "id": "CL_TPM",
+   "name": "Chile: monetary policy rate (TPM) set at each meeting, end of month",
+   "short": "Policy rate, latest decisions",
+   "economy": "cl",
+   "frequency": "monthly",
+   "method": "manual",
+   "source": "Banco Central de Chile, monetary policy statement of 15 December 2026 (raised from 4.50% to 4.75%)",
+   "source_url": "https://www.bcentral.cl/contenido/-/detalle/prensa/comunicados-rpm/comunicado-rpm-diciembre-2026",
+   "last_obs": "2026-12",
+   "last_checked": "2026-12-21"
+  },
+  {
+   "id": "CL_CPI",
+   "name": "Chile: consumer prices, change from a year earlier (OECD, to 2023)",
+   "short": "Inflation (OECD)",
+   "economy": "cl",
+   "frequency": "monthly",
+   "method": "fred",
+   "code": "CPALTT01CLM659N",
+   "opts": {},
+   "source": "OECD Main Economic Indicators, via FRED (the series ends in December 2023)",
+   "source_url": "https://fred.stlouisfed.org/series/CPALTT01CLM659N",
+   "last_obs": "2023-12",
+   "last_checked": "2026-12-21",
+   "ended": "The OECD stopped this series in December 2023; later months come from CL_INF_M."
+  },
+  {
+   "id": "CL_INF_M",
+   "name": "Chile: twelve-month CPI inflation, 2024–2026",
+   "short": "Inflation (INE)",
+   "economy": "cl",
+   "frequency": "monthly",
+   "method": "manual",
+   "source": "Instituto Nacional de Estadísticas (INE), as tabulated by calculadoraipc.cl; November 2026 checked against Cooperativa.cl, 7 Dec 2026",
+   "source_url": "https://www.ine.gob.cl/estadisticas-por-tema/precios-e-inflacion/indice-de-precios-al-consumidor",
+   "last_obs": "2026-11",
+   "last_checked": "2026-12-21"
+  },
+  {
+   "id": "CL_FX",
+   "name": "Chilean pesos per U.S. dollar",
+   "short": "Pesos per dollar",
+   "economy": "cl",
+   "frequency": "monthly",
+   "method": "fred",
+   "code": "CCUSMA02CLM618N",
+   "opts": {},
+   "source": "OECD Main Economic Indicators, via FRED",
+   "source_url": "https://fred.stlouisfed.org/series/CCUSMA02CLM618N",
+   "last_obs": "2026-11",
+   "last_checked": "2026-12-21"
+  },
+  {
+   "id": "COPPER",
+   "name": "Copper price, U.S. dollars per metric ton",
+   "short": "Copper",
+   "economy": "cl",
+   "frequency": "monthly",
+   "method": "fred",
+   "code": "PCOPPUSDM",
+   "opts": {},
+   "source": "International Monetary Fund, Global Price of Copper, via FRED",
+   "source_url": "https://fred.stlouisfed.org/series/PCOPPUSDM",
+   "last_obs": "2026-10",
+   "last_checked": "2026-12-21"
   }
  ]
 }
