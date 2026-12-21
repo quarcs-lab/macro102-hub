@@ -110,8 +110,11 @@ for lang in ('','es/','ja/'):
 # Macro Digest tabs (scripts/build_digest.py)
 dg=(R/'digest.html').read_text()
 for d in json.loads((R/'data/digests.json').read_text())['digests']:
- for key in ('artifact','colab'):
+ for key in ('page','colab'):
   if f'href="{d[key]}"' not in dg:errors.append(f'digest.html: {d["id"]} {key} link missing')
+ hosted=R/d['page']/'index.html'
+ if not hosted.is_file():errors.append(f'{d["page"]}: the hosted digest is missing')
+ elif 'href="../../digest.html"' not in hosted.read_text():errors.append(f'{d["page"]}: no link back to the Macro Digest page')
  if f'id="digest-{d["id"]}"' not in dg:errors.append(f'digest.html: no entry for {d["id"]}')
 sn=(R/'snapshots.html').read_text()
 for s in ('pwt-snapshots.html','weo-snapshots.html','gmd-snapshots.html','bolivia-data.html'):

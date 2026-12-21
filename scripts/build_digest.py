@@ -1,14 +1,15 @@
 # The Macro Digest page (digest.html) and the Snapshots page (snapshots.html). Run by build_site.py (exec, in its
 # namespace: page, intro, esc, byid, BOOK, PWT, WEO, GMD, BOLIVIA, R, json). English only, like the other non-home pages.
 # data/digests.json lists the weekly interactive macro digests, newest first: to add a week, put a new entry at the
-# top and rebuild. Each digest is a public Claude artifact with a companion Colab notebook (user decision, 2026-12-21).
+# top and rebuild. Each digest is a static page hosted here at digests/<id>/ (copied from the Claude artifact, with a
+# site bar) and a companion Colab notebook (user decision, 2026-12-21: host on the site instead of sharing the artifact).
 import datetime
 DIGESTS = json.loads((R / 'data/digests.json').read_text())['digests']
 assert DIGESTS, 'data/digests.json lists no digest'
 ECONOMIES = ['World', 'U.S.', 'Japan', 'Bolivia']   # the four cases of every digest, in this order
 eco_class = {'World': 'world', 'U.S.': 'us', 'Japan': 'japan', 'Bolivia': 'bolivia'}
 for d in DIGESTS:
-    assert d['artifact'].startswith('https://claude.ai/') and d['colab'].startswith('https://colab.research.google.com/'), d['id']
+    assert (R / d['page'] / 'index.html').is_file() and d['colab'].startswith('https://colab.research.google.com/'), d['id']
     for c in d['cases']:
         assert c['economy'] in ECONOMIES, (d['id'], c['economy'])
         for ch in c['chapters']: assert ch in byid, (d['id'], ch)
@@ -36,7 +37,7 @@ feature_cases = ''.join(f'<li>{tag(c["economy"])}<div><p>{esc(c["headline"])}</p
                         + ''.join(f' and {short(ch)}' for ch in c['chapters'][1:]) + f' · {esc(c["model"])}</small></div></li>'
                         for c in latest['cases'])
 n = len(DIGESTS)
-hero = f'''<section class="digest-hero shell" aria-labelledby="page-title"><div class="digest-hero-copy"><p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>Weekly · World · U.S. · Japan · Bolivia</p><h1 id="page-title">Macro <span>Digest</span></h1><p class="digest-hook">This week’s news.<br>Read through the book’s models.</p><p class="digest-description">Every week, four short case studies take a story from the world economy, the United States, Japan and Bolivia and explain it with a model from the book: what moved, which variable or parameter it touches, and what the model predicts. Move the sliders, look at the real data, and rerun it all in Python.</p><div class="actions"><a class="button primary" href="{esc(latest['artifact'])}" {ext}>Open the latest digest <span aria-hidden="true">↗</span></a><a class="text-link" href="#archive">All digests <span aria-hidden="true">↓</span></a></div><div class="digest-facts"><span><strong>{n}</strong> weekly digest{'s' if n != 1 else ''}</span><span><strong>4</strong> economies each week</span><span><strong>{len(used)}</strong> book chapters in use</span></div></div><figure class="digest-feature" aria-labelledby="latest-title"><div class="digest-feature-top"><span class="eyebrow">Latest digest</span><span>{esc(latest['week'])}</span></div><h2 id="latest-title">{esc(latest['title'])}</h2><ol class="feature-cases">{feature_cases}</ol><figcaption><a href="{esc(latest['artifact'])}" {ext}><span class="digest-launch-icon" aria-hidden="true">↗</span><span>Open the interactive digest<small>Model in brief, equations, sliders, real data, check questions</small></span><span class="digest-launch-arrow" aria-hidden="true">→</span></a><a class="digest-colab" href="{esc(latest['colab'])}" {ext}>Run this week’s notebook in Colab <span aria-hidden="true">↗</span></a></figcaption></figure></section>'''
+hero = f'''<section class="digest-hero shell" aria-labelledby="page-title"><div class="digest-hero-copy"><p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>Weekly · World · U.S. · Japan · Bolivia</p><h1 id="page-title">Macro <span>Digest</span></h1><p class="digest-hook">This week’s news.<br>Read through the book’s models.</p><p class="digest-description">Every week, four short case studies take a story from the world economy, the United States, Japan and Bolivia and explain it with a model from the book: what moved, which variable or parameter it touches, and what the model predicts. Move the sliders, look at the real data, and rerun it all in Python.</p><div class="actions"><a class="button primary" href="{esc(latest['page'])}">Open the latest digest <span aria-hidden="true">→</span></a><a class="text-link" href="#archive">All digests <span aria-hidden="true">↓</span></a></div><div class="digest-facts"><span><strong>{n}</strong> weekly digest{'s' if n != 1 else ''}</span><span><strong>4</strong> economies each week</span><span><strong>{len(used)}</strong> book chapters in use</span></div></div><figure class="digest-feature" aria-labelledby="latest-title"><div class="digest-feature-top"><span class="eyebrow">Latest digest</span><span>{esc(latest['week'])}</span></div><h2 id="latest-title">{esc(latest['title'])}</h2><ol class="feature-cases">{feature_cases}</ol><figcaption><a href="{esc(latest['page'])}"><span class="digest-launch-icon" aria-hidden="true">▶</span><span>Open the interactive digest<small>Model in brief, equations, sliders, real data, check questions</small></span><span class="digest-launch-arrow" aria-hidden="true">→</span></a><a class="digest-colab" href="{esc(latest['colab'])}" {ext}>Run this week’s notebook in Colab <span aria-hidden="true">↗</span></a></figcaption></figure></section>'''
 
 inside_items = [
     ('The model in brief', 'A plain-language picture of the model before any equation, with a table of its variables and parameters, so the case works even before you read the chapter.'),
@@ -74,7 +75,7 @@ for d in DIGESTS:
                 f'data-economies="{esc("|".join(c["economy"] for c in d["cases"]))}" data-chapters="{" ".join(sorted({ch for c in d["cases"] for ch in c["chapters"]}))}">'
                 f'<div class="digest-date"><span>Week of</span><strong>{day}</strong><span>{year}</span></div><div class="digest-entry-body">'
                 f'<h3 id="digest-{esc(d["id"])}-title">{esc(d["title"])}</h3><p>{esc(d["summary"])}</p><ul class="digest-cases">{cases}</ul>'
-                f'<div class="digest-actions"><a class="button primary" href="{esc(d["artifact"])}" {ext}>Open the digest <span aria-hidden="true">↗</span></a>'
+                f'<div class="digest-actions"><a class="button primary" href="{esc(d["page"])}">Open the digest <span aria-hidden="true">→</span></a>'
                 f'<a class="text-link" href="{esc(d["colab"])}" {ext}>Run it in Colab <span aria-hidden="true">↗</span></a></div></div></article>')
 filters = ('<div class="filter-bar digest-filters"><label>Search digests<input type="search" id="digest-search" placeholder="Try inflation, BoJ, or exchange rate…"></label>'
            '<label>Economy<select id="digest-economy"><option value="">All economies</option>' + ''.join(f'<option>{esc(e)}</option>' for e in ECONOMIES) + '</select></label>'
@@ -83,7 +84,7 @@ filters = ('<div class="filter-bar digest-filters"><label>Search digests<input t
 archive = (f'<section class="digest-archive shell" id="archive" aria-labelledby="archive-title"><div class="digest-heading"><div><p class="eyebrow">Archive</p>'
            f'<h2 id="archive-title">All digests <span>newest first</span></h2></div><p>A new digest is added every week. Filter by economy or chapter to find the case that fits a lecture.</p></div>'
            f'{filters}<div class="digest-list">{entries}</div><p class="empty" hidden>No digest matches. Try another search, economy or chapter.</p>'
-           '<p class="resource-note">The digests are written with AI assistance from public news and data. Each one lists its sources and anything it could not verify; check important facts against those sources before you rely on them. Digests open on claude.ai and the notebooks in Google Colab.</p>'
+           '<p class="resource-note">The digests are written with AI assistance from public news and data. Each one lists its sources and anything it could not verify; check important facts against those sources before you rely on them. Each digest opens on this site, with no account needed; the notebooks open in Google Colab.</p>'
            f'<div class="digest-close"><p class="eyebrow">Keep the question going</p><h2>Found a model you want to see whole?</h2><p>Every case links to its chapter. Work through the full model, its data and its figures in the book.</p><a class="button primary" href="{BOOK}">Open the book <span aria-hidden="true">↗</span></a></div></section>')
 page('digest.html', 'Macro Digest', 'A weekly interactive macro digest: news from the world, the U.S., Japan and Bolivia read through the book’s models, with equations, interactive graphs, real data and a Colab notebook.',
      '<div class="digest-page">' + hero + inside + layers + use + archive + '</div>')

@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive macro digest, 21 December 2026</title>
+<meta name="description" content="Interactive macro digest for the week of 21 December 2026: four news stories from the world, the U.S., Japan and Bolivia read through the models of Data Science and Macroeconomic Models (Mendez, 2026)."><link rel="canonical" href="https://quarcs-lab.github.io/macro102-hub/digests/2026-12-21/"><link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<meta name="claude:search" content="An interactive weekly macroeconomics digest that turns four news stories (euro-area rate hike, U.S. gasoline and consumer spending, Japan's rate hike, Bolivia's reserves after floating its currency) into short lessons. Readers move sliders on AS/AD, IS-MP, interest parity and purchasing power parity models, read real-data charts, and check their understanding with quiz questions. It looks like a newspaper leader page with charts and equations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef1);--mut:light-dark(#4b5761,#a3b3bc);--red:light-dark(#e3120b,#ff5b50);--slate:light-dark(#2e6f8e,#7cc3e2);--teal:light-dark(#00806f,#45c4b0);--green:light-dark(#5b8c1f,#a3d65f);--panel:light-dark(#e3ecf0,#182730);--panel2:light-dark(#f3f7f9,#142028);--rule:light-dark(#c5d1d7,#2c3d47)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.1;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(27px,3.6vw,38px)}h3{font-size:21px;margin-top:1.4em}
+p{margin:0 0 .9em;max-width:70ch}
+a{color:var(--slate)}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.alt{background:var(--panel2)}
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:700;padding:6px 14px;margin-bottom:18px;font-size:15px}
+.dek{font-size:19px;color:var(--mut);max-width:62ch}
+.meta{font-size:14px;color:var(--mut)}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-block:1px solid var(--rule);background:var(--bg);position:sticky;top:0;z-index:5}
+nav.scroll a{flex:none;padding:8px 14px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;border-radius:2px}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--panel)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:2px;background:var(--rule);border:2px solid var(--rule);margin-top:26px}
+.tile{background:var(--bg);padding:18px 18px 12px;text-decoration:none;color:var(--ink);display:block}
+.tile:hover{background:var(--panel2)}
+.tile .k{font-size:14px;color:var(--mut);font-weight:600}
+.tile .n{font-family:"Source Serif 4",Georgia,serif;font-size:44px;line-height:1.05;margin:6px 0 2px}
+.tile .c{font-size:14px;color:var(--mut)}
+.tile svg{width:100%;height:70px;display:block;margin-top:8px}
+.case-head{border-top:4px solid var(--red);padding-top:16px}
+.kicker{font-weight:700;color:var(--red);font-size:15px;margin-bottom:8px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px}
+.panel{background:var(--panel);padding:18px 20px}
+.panel h4{margin:0 0 8px;font-size:16px}
+ul.news{padding-left:20px;margin:0}ul.news li{margin-bottom:8px}
+.src{font-size:14px;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--mut);font-size:14px}
+td:first-child{white-space:nowrap}
+.eq{background:var(--panel2);border-left:3px solid var(--slate);padding:12px 16px;margin:12px 0;overflow-x:auto}
+.eq .w{font-size:15px;color:var(--mut);margin-top:4px}
+.lab{border:2px solid var(--ink);padding:18px;margin-top:18px}
+.lab h3{margin-top:0}
+.ctrls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px 22px;margin:10px 0 14px}
+.ctrl label{display:flex;justify-content:space-between;font-size:15px;font-weight:600}
+.ctrl output{font-variant-numeric:tabular-nums;color:var(--red)}
+.ctrl .h{font-size:13px;color:var(--mut)}
+input[type=range]{width:100%;height:44px;accent-color:var(--red)}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:8px 16px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button.p{background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.plot{width:100%;height:360px}
+.plot.s{height:300px}
+.reads{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:2px;background:var(--rule);margin-top:12px}
+.reads div{background:var(--bg);padding:10px 12px}
+.reads b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:28px;font-weight:600;font-variant-numeric:tabular-nums}
+.reads span{font-size:13px;color:var(--mut)}
+.layers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin-top:12px}
+.layer{border-top:3px solid var(--slate);padding-top:10px}
+.layer.d{border-color:var(--teal)}.layer.r{border-color:var(--red)}
+.layer h4{margin:0 0 6px;font-size:16px}
+details{border-bottom:1px solid var(--rule);padding:10px 0}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+details div{padding-top:8px;color:var(--ink)}
+.ex{background:var(--panel);padding:14px 18px;margin-top:14px}
+.note{font-size:14px;color:var(--mut)}
+.tri{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px;align-items:center}
+@media(max-width:640px){.tri{grid-template-columns:minmax(0,1fr)}}
+.tri svg{width:100%;max-width:300px}
+pre{background:var(--panel2);padding:14px;overflow-x:auto;font-size:14px;border:1px solid var(--rule)}
+code{overflow-wrap:anywhere}
+.scrollx{overflow-x:auto}
+footer{font-size:14px;color:var(--mut)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:7em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut);font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* site bar added when hosted on the book website (macro102-hub) */
+.sitebar{border-bottom:1px solid var(--rule);padding-inline:max(5vw,16px);background:var(--panel2);font-family:Inter,system-ui,sans-serif;font-size:13px}.sitebar .in{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;justify-content:space-between;padding-block:10px}.sitebar a{color:var(--ink);text-decoration:none;font-weight:600}.sitebar a:hover{color:var(--slate)}.sitebar nav{display:flex;flex-wrap:wrap;gap:6px 18px}.sitebar nav a{font-weight:500;color:var(--mut)}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="sitebar"><div class="in"><a href="../../digest.html">← All macro digests</a><nav aria-label="Book website"><a href="../../index.html">Data Science &amp; Macroeconomics</a><a href="https://quarcs-lab.github.io/macro102-site/">Read the book ↗</a></nav></div></div>
+
+
+<header class="band">
+<div class="in">
+<span class="tab">Macro digest · week of 21 December 2026</span>
+<h1>Two central banks raise rates into an energy shock, while Bolivia rebuilds after its float</h1>
+<p class="dek">Four news stories, four models from <em>Data Science and Macroeconomic Models</em> (Mendez, 2026). For each one: what happened, how the model works, sliders to move the model yourself, the real data, and questions to check your understanding. No prior reading needed.</p>
+<p class="meta">Data retrieved from FRED, the World Bank and Bolivia's INE between October and December 2026. Each chart names its source and date. Notation follows the book: a bar marks a parameter (fixed outside the model), a star marks a steady state.</p>
+<div class="tiles" id="tiles"></div>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#start">How to read the models</a><a href="#world">World: ECB</a><a href="#us">U.S.: gasoline</a><a href="#japan">Japan: BoJ</a><a href="#bolivia">Bolivia: float</a><a href="#python">Python notebook</a><a href="#sources">Sources</a>
+</nav>
+
+<section class="band alt" id="start">
+<div class="in">
+<h2>Before you start: the short-run model in one picture</h2>
+<div class="grid2">
+<div>
+<p>Macroeconomists split the economy into a <strong>long run</strong>, where output sits at its potential level, and a <strong>short run</strong>, where shocks push output above or below that level for a while. The three short-run cases this week (euro area, U.S., Japan) use one chain of cause and effect:</p>
+<p><strong>The central bank sets the interest rate → the rate changes spending → spending changes output → output changes inflation.</strong> The central bank then watches inflation and adjusts the rate again.</p>
+<p>The fourth case (Bolivia) is about the long run of an open economy: what pins down a currency's value, and why a country cannot fix its exchange rate, run its own monetary policy and allow free capital flows all at once.</p>
+</div>
+<div class="panel">
+<h4>The five variables you will meet most</h4>
+<table class="stack"><thead><tr><th>Symbol</th><th>Name</th><th>What it means</th></tr></thead><tbody id="gloss"></tbody></table>
+<p class="note" style="margin-top:10px">A tilde marks a gap from normal: <span class="tex" data-t="\tilde{Y}_t = -2"></span> means output is 2 percent below potential, a recession.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- WORLD -->
+<section class="band" id="world">
+<div class="in">
+<div class="case-head"><div class="kicker">World · Chapter 13, the AS/AD model</div>
+<h2>The ECB raises rates because the energy shock keeps coming back</h2></div>
+<div class="grid2">
+<div>
+<h3 style="margin-top:.6em">The news</h3>
+<ul class="news">
+<li>On 17 December 2026 the European Central Bank raised its deposit facility rate from 2.50% to 2.75%, its third hike of 2026; the main refinancing rate rose to 2.90%.</li>
+<li>The ECB said the energy shock that began in March "has proved more persistent", and it did not promise further hikes.</li>
+<li>Euro-area inflation was 3.7% in November, down from 4.0% in October. Staff now project inflation of 3.1% in 2026 and 2027, back to 2.0% in 2029, with growth of 1.1% in 2026 and 1.4% in 2027.</li>
+</ul>
+<p class="src">Source: <a href="https://stockanalysis.com/news/ecb-raises-rates-december-2026/">StockAnalysis, 17 Dec 2026</a>, reporting the ECB decision and Eurostat data.</p>
+</div>
+<div class="panel">
+<h4>The model in brief</h4>
+<p><strong>Question it answers:</strong> when prices jump for reasons outside the economy (an oil or gas shock), what should a central bank do, and what does it cost?</p>
+<p><strong>How it works.</strong> Two curves in a diagram with output on the horizontal axis and inflation on the vertical axis. The <strong>AD curve</strong> (aggregate demand) slopes down: when inflation rises, the central bank raises the real interest rate, people and firms spend less, so output falls. The <strong>AS curve</strong> (aggregate supply, the Phillips curve) slopes up: a booming economy pushes inflation up from last period's level. An energy shock <span class="tex" data-t="\bar{o}"></span> lifts the AS curve. Where the curves cross gives this period's output and inflation.</p>
+<p style="margin:0"><strong>Intuition.</strong> The central bank cannot undo an energy shock. It can only choose how to split the pain: more recession now and faster return of inflation to target, or less recession and inflation that stays high longer.</p>
+</div>
+</div>
+
+<h3>Key variables and parameters</h3>
+<div class="scrollx"><table class="stack"><thead><tr><th>Symbol</th><th>Meaning</th><th>Value in our sliders</th></tr></thead><tbody id="tw"></tbody></table></div>
+
+<h3>Key equations</h3>
+<div class="grid2">
+<div>
+<div class="eq"><div class="tex d" data-t="R_t - \bar{r} = \bar{m}\,(\pi_t - \bar{\pi}) \tag{1}"></div><div class="w">The policy rule: when inflation is above target, the central bank sets the real rate above normal, by <span class="tex" data-t="\bar{m}"></span> points per point of excess inflation.</div></div>
+<div class="eq"><div class="tex d" data-t="\text{AD:}\quad \tilde{Y}_t = \bar{a} - \bar{b}\bar{m}\,(\pi_t - \bar{\pi}) \tag{2}"></div><div class="w">Put the rule into the IS curve: higher inflation means a higher real rate, so lower output. Slope of AD in the diagram: <span class="tex" data-t="-1/(\bar{b}\bar{m})"></span>.</div></div>
+</div>
+<div>
+<div class="eq"><div class="tex d" data-t="\text{AS:}\quad \pi_t = \pi_{t-1} + \bar{\nu}\tilde{Y}_t + \bar{o} \tag{3}"></div><div class="w">Inflation starts from last period's rate, rises in a boom, and jumps with an energy shock.</div></div>
+<div class="eq"><div class="tex d" data-t="\sum_{t}\tilde{Y}_t = \frac{(\pi_T - \pi_0) - \sum_{t}\bar{o}_t}{\bar{\nu}} \tag{8}"></div><div class="w">Total output cost of an episode. <span class="tex" data-t="\bar{m}"></span> is missing: a tougher central bank makes the slump deeper but shorter, not larger in total.</div></div>
+</div>
+</div>
+
+<div class="lab">
+<h3>Try it: an energy shock that lasts</h3>
+<p>Islandia (the book's imaginary economy) starts at its steady state: inflation at the 2% target, output at potential. Then an energy shock hits for several periods. Step through the periods and watch the AS curve climb while the shock lasts.</p>
+<div class="btns"><button class="p" id="w-pre" type="button">Apply this week's case</button><button id="w-res" type="button">Book baseline</button></div>
+<div class="ctrls">
+<div class="ctrl"><label for="w-o">Energy shock <span class="tex" data-t="\bar{o}"></span><output id="w-o-v"></output></label><input id="w-o" type="range" min="0" max="3" step="0.25" value="2"><div class="h">Points added to inflation each period it lasts</div></div>
+<div class="ctrl"><label for="w-n">Periods the shock lasts<output id="w-n-v"></output></label><input id="w-n" type="range" min="1" max="8" step="1" value="1"><div class="h">The book's example: 1 period. This week's news: more.</div></div>
+<div class="ctrl"><label for="w-m">Policy response <span class="tex" data-t="\bar{m}"></span><output id="w-m-v"></output></label><input id="w-m" type="range" min="0.1" max="2" step="0.1" value="0.5"><div class="h">How hard the bank leans on inflation</div></div>
+<div class="ctrl"><label for="w-t">Show period <span class="tex" data-t="t"></span><output id="w-t-v"></output></label><input id="w-t" type="range" min="1" max="16" step="1" value="1"><div class="h">Step through time in the diagram</div></div>
+</div>
+<div class="grid2"><div class="plot" id="w-p1"></div><div class="plot" id="w-p2"></div></div>
+<div class="reads" id="w-r"></div>
+<p class="note">Dotted lines in the right chart: the same shock with the book's baseline <span class="tex" data-t="\bar{m} = 0.5"></span>, for comparison. Fixed values: <span class="tex" data-t="\bar{b} = 2,\ \bar{\nu} = 1,\ \bar{\pi} = 2,\ \bar{a} = 0"></span>. A period is a year in the book; "this week's case" (a 1-point shock for 3 periods) is our illustration, not an ECB estimate.</p>
+</div>
+
+<h3>Real data: energy prices, inflation and the ECB's rate</h3>
+<div class="grid2"><div class="plot" id="w-d1"></div><div class="plot" id="w-d2"></div></div>
+<p class="src">Sources: FRED series CP0000EZ19M086NEST (euro-area HICP, % change from a year earlier, Eurostat, to Oct 2026), ECBDFR (deposit facility rate, monthly average, to Nov 2026), DCOILBRENTEU (Brent crude, US$ per barrel, monthly average, to Nov 2026). Retrieved from FRED 19 Nov to 17 Dec 2026. The real rate on the right is our approximation <span class="tex" data-t="R \approx i - \pi"></span>, using current rather than expected inflation.</p>
+
+<div class="layers">
+<div class="layer"><h4>What the book says</h4><p>A one-period shock raises inflation and lowers output (stagflation), then both gaps shrink by the factor <span class="tex" data-t="\lambda = 1/(1+\bar{b}\bar{m}\bar{\nu})"></span> each period. See <a href="https://quarcs-lab.github.io/macro102-site/notebooks/ch13-stabilization-policy-and-the-as-ad-framework.html">Chapter 13</a> and its Problem 9 on the ECB in 2022.</p></div>
+<div class="layer d"><h4>What the data say</h4><p>Brent jumped from about $67 in January 2026 to $103 in March and $124 in October (FRED). Euro-area inflation rose from 1.6% in January to 4.0% in October, then 3.7% in November. The deposit rate went from 2.00% to 2.75% in three steps.</p></div>
+<div class="layer r"><h4>Our reasoning</h4><p>This is a shock <span class="tex" data-t="\bar{o} > 0"></span> repeated over several periods, not the book's single jump. By equation (8), every point of shock that is not later reversed costs <span class="tex" data-t="1/\bar{\nu}"></span> points of output in total, whatever the ECB does. The ECB's choice of <span class="tex" data-t="\bar{m}"></span> only decides the timing. The news <strong>extends</strong> the book: the shock is persistent.</p></div>
+</div>
+
+<h3>Check your understanding</h3>
+<details><summary>1. Why does the ECB raise rates when growth is only about 1%?</summary><div>Because inflation (3.7%) is above the 2% target, rule (1) asks for a real rate above normal. The hike is a movement along the AD curve, not a shift: the bank is responding to higher <span class="tex" data-t="\pi_t"></span>, and accepting lower <span class="tex" data-t="\tilde{Y}_t"></span> in return.</div></details>
+<details><summary>2. In the lab, set the shock to 1 point for 4 periods. Compare m̄ = 0.5 and m̄ = 1.5. What happens to the deepest recession and to the total output cost?</summary><div>With <span class="tex" data-t="\bar{m} = 1.5"></span> inflation peaks lower and the recession is deeper while the shock lasts, but the total output cost stays at −4 percent of a year's output in both cases, as equation (8) predicts: <span class="tex" data-t="-\sum \bar{o}_t/\bar{\nu} = -4"></span>.</div></details>
+<details><summary>3. Why does inflation stay high while the shock lasts, even though output is below potential?</summary><div>In the AS curve, each period starts from last period's inflation and adds the shock again. Output below potential pulls inflation down by <span class="tex" data-t="\bar{\nu}\tilde{Y}_t"></span>, but the shock pushes it up by <span class="tex" data-t="\bar{o}"></span>. Inflation stays steady only if <span class="tex" data-t="\tilde{Y}_t = -\bar{o}/\bar{\nu}"></span>: a recession just deep enough to offset the shock.</div></details>
+<div class="ex"><strong>Exercise with the data.</strong> In the right-hand chart, find the months when the real rate (deposit rate minus inflation) was most negative. Was ECB policy tight or loose in 2022? Is it tight or loose now? What does the AS/AD model say a central bank should do when the real rate is below <span class="tex" data-t="\bar{r}"></span> while inflation is above target?</div>
+</div>
+</section>
+
+<!-- US -->
+<section class="band alt" id="us">
+<div class="in">
+<div class="case-head"><div class="kicker">U.S. · Chapter 11, the IS curve and permanent income</div>
+<h2>Cheaper gasoline kept U.S. shoppers spending, even after the Fed raised rates</h2></div>
+<div class="grid2">
+<div>
+<h3 style="margin-top:.6em">The news</h3>
+<ul class="news">
+<li>U.S. retail and food services sales were unchanged in November 2026 at $748.7 billion (advance estimate); October was revised up to +0.3%.</li>
+<li>Sales at gasoline stations fell 5.3% in the month as fuel prices dropped; sales excluding autos and gasoline rose 0.7%.</li>
+<li>These are nominal (dollar) figures: they mix changes in prices and in quantities.</li>
+</ul>
+<p class="src">Source: U.S. Census Bureau advance retail sales, 16 Dec 2026, via <a href="https://stockanalysis.com/news/us-retail-sales-november-2026/">StockAnalysis, 16 Dec 2026</a>.</p>
+</div>
+<div class="panel">
+<h4>The model in brief</h4>
+<p><strong>Question it answers:</strong> what makes total spending, and so short-run output, go up or down?</p>
+<p><strong>How it works.</strong> Output in the short run is driven by spending: consumption, investment, government purchases and net exports. The <strong>IS curve</strong> says spending falls when the real interest rate <span class="tex" data-t="R_t"></span> rises above its normal level <span class="tex" data-t="\bar{r}"></span>, because borrowing to buy a house, a car or a machine gets more expensive. Anything else that changes spending at a given rate is a <strong>demand shock</strong> <span class="tex" data-t="\bar{a}"></span>, which shifts the whole curve.</p>
+<p style="margin:0"><strong>Intuition.</strong> Cheaper fuel is like a small pay rise for drivers. Whether they spend it depends on whether they think it will last: the <strong>permanent income</strong> idea. A one-month windfall is mostly saved; a lasting one is spent.</p>
+</div>
+</div>
+
+<h3>Key variables and parameters</h3>
+<div class="scrollx"><table class="stack"><thead><tr><th>Symbol</th><th>Meaning</th><th>Value in our sliders</th></tr></thead><tbody id="tu"></tbody></table></div>
+
+<h3>Key equations</h3>
+<div class="grid2">
+<div class="eq"><div class="tex d" data-t="\tilde{Y}_t = \bar{a} - \bar{b}\,(R_t - \bar{r}), \qquad \bar{a} \equiv \bar{a}_c + \bar{a}_i + \bar{a}_g + \bar{a}_{ex} - \bar{a}_{im} - 1 \tag{3}"></div><div class="w">The IS curve. Each point of real rate above <span class="tex" data-t="\bar{r}"></span> cuts output by <span class="tex" data-t="\bar{b}"></span> percent. A rise in the consumption share <span class="tex" data-t="\bar{a}_c"></span> raises <span class="tex" data-t="\bar{a}"></span> and shifts the curve right.</div></div>
+<div class="eq"><div class="tex d" data-t="\sum_{t=0}^{T-1}\frac{y^p}{(1+R)^t} = \sum_{t=0}^{T-1}\frac{y_t}{(1+R)^t} \tag{6}"></div><div class="w">Permanent income <span class="tex" data-t="y^p"></span> is the steady income worth the same, over the household's horizon, as its actual income path <span class="tex" data-t="y_t"></span>. A household that smooths spending consumes <span class="tex" data-t="y^p"></span> every period.</div></div>
+</div>
+
+<div class="lab">
+<h3>Try it: a fuel windfall meets a rate hike</h3>
+<p>Two forces hit spending at once. Cheaper gasoline raises households' real income (shifts IS right, if they expect it to last). The Fed's hike raises the real rate (a move along IS). Which one wins?</p>
+<div class="btns"><button class="p" id="u-pre" type="button">Apply this week's case</button><button id="u-res" type="button">No shocks</button></div>
+<div class="ctrls">
+<div class="ctrl"><label for="u-w">Fuel saving, % of income<output id="u-w-v"></output></label><input id="u-w" type="range" min="0" max="3" step="0.25" value="1"><div class="h">Extra real income while fuel stays cheap</div></div>
+<div class="ctrl"><label for="u-k">Months households expect it to last<output id="u-k-v"></output></label><input id="u-k" type="range" min="1" max="12" step="1" value="12"><div class="h">Horizon in this example: 12 months</div></div>
+<div class="ctrl"><label for="u-r">Rise in the real rate, points<output id="u-r-v"></output></label><input id="u-r" type="range" min="0" max="1" step="0.05" value="0"><div class="h">Fed hike, with expected inflation unchanged</div></div>
+</div>
+<div class="grid2"><div class="plot" id="u-p1"></div><div class="plot" id="u-p2"></div></div>
+<div class="reads" id="u-r-out"></div>
+<p class="note">Fixed value: <span class="tex" data-t="\bar{b} = 2"></span> (the book's baseline). We plot <span class="tex" data-t="R_t - \bar{r}"></span>, the rate's distance from normal, so no estimate of the U.S. <span class="tex" data-t="\bar{r}"></span> is needed. The household example takes <span class="tex" data-t="R \approx 0"></span> over one year, so <span class="tex" data-t="y^p"></span> is the average of monthly income; the shift in <span class="tex" data-t="\bar{a}_c"></span> equals the rise in that average. These are our simplifying assumptions.</p>
+</div>
+
+<h3>Real data: the gasoline price, inflation and real spending</h3>
+<div class="grid2"><div class="plot" id="u-d1"></div><div class="plot" id="u-d2"></div></div>
+<p class="src">Sources: FRED series GASREGW (U.S. regular gasoline, $ per gallon, EIA, monthly average, to Nov 2026), CPIAUCSL (CPI, % change from a year earlier, BLS, to Sep 2026; Oct 2025 missing in FRED), PCEC96 (real personal consumption expenditures, chained 2017 dollars, BEA, to Sep 2026), RSGASS (gasoline station sales, $ millions, Census, to Sep 2026). Retrieved from FRED 16 Nov to 9 Dec 2026.</p>
+
+<div class="layers">
+<div class="layer"><h4>What the book says</h4><p>Output follows spending: a higher real rate lowers <span class="tex" data-t="\tilde{Y}"></span> along the IS curve, and a demand shock shifts the curve. Households that smooth consumption respond to permanent, not temporary, income. See <a href="https://quarcs-lab.github.io/macro102-site/notebooks/ch11-the-is-curve.html">Chapter 11</a>.</p></div>
+<div class="layer d"><h4>What the data say</h4><p>Gasoline fell from $4.31 a gallon in October to $3.82 in November (FRED), after peaking at $4.48 in May. Real consumption kept rising through September. In November, total sales were flat only because gas station sales fell 5.3%; other sales rose 0.7% (Census).</p></div>
+<div class="layer r"><h4>Our reasoning</h4><p>Falling fuel prices act twice: as a lower price shock <span class="tex" data-t="\bar{o} < 0"></span> in the Phillips curve (Chapter 12), and as a real income gain that lifts <span class="tex" data-t="\bar{a}_c"></span> if households expect it to last. Strong non-gas spending after a Fed hike <strong>fits</strong> the model: the right shift of IS roughly offsets the move along it, for now. One month of nominal advance data is noisy.</p></div>
+</div>
+
+<h3>Check your understanding</h3>
+<details><summary>1. Is cheaper gasoline a shift of the IS curve or a movement along it?</summary><div>A shift. The IS curve is drawn for a given real rate; anything that changes spending at that rate changes <span class="tex" data-t="\bar{a}"></span>. Here it is <span class="tex" data-t="\bar{a}_c"></span>, households' normal spending share. A Fed hike, by contrast, is a movement along the curve.</div></details>
+<details><summary>2. In the lab, keep the saving at 1% and the hike at 0.25. How many months must households expect cheap fuel to last for output to stay at potential?</summary><div>Output stays at potential when <span class="tex" data-t="\Delta\bar{a}_c = \bar{b}\,\Delta R = 2 \times 0.25 = 0.5"></span>. With a 1% saving, the average income rises by <span class="tex" data-t="k/12"></span> percent, so <span class="tex" data-t="k = 6"></span> months.</div></details>
+<details><summary>3. Why does the news warn that retail sales are "nominal"?</summary><div>Sales in dollars fall when the price of gasoline falls, even if people buy the same number of gallons. The model is about real output, so we look at real consumption (PCEC96) rather than dollar sales. <a href="https://quarcs-lab.github.io/macro102-site/notebooks/ch02-measuring-the-macroeconomy.html">Chapter 2</a> explains real versus nominal.</div></details>
+<div class="ex"><strong>Exercise with the data.</strong> In the left chart, compare the gasoline price with CPI inflation in 2022 and in 2026. Do they move together? Use the Phillips curve <span class="tex" data-t="\Delta\pi_t = \bar{\nu}\tilde{Y}_t + \bar{o}"></span> to explain which term gasoline enters.</div>
+</div>
+</section>
+
+<!-- JAPAN -->
+<section class="band" id="japan">
+<div class="in">
+<div class="case-head"><div class="kicker">Japan · Chapter 12, the MP curve, and Chapter 20, interest parity</div>
+<h2>The BoJ raised rates to a 31-year high, yet its real rate is still below zero</h2></div>
+<div class="grid2">
+<div>
+<h3 style="margin-top:.6em">The news</h3>
+<ul class="news">
+<li>On 18 December 2026 the Bank of Japan raised its policy rate from 1.25% to 1.5% by a 7–2 vote, effective 21 December, the highest since 1995. It follows hikes in June and September.</li>
+<li>Core CPI (excluding fresh food) rose 2.6% in November from a year earlier, up from 2.2% in October.</li>
+<li>Real GDP shrank at an annualized 0.8% in July–September, after growing 1.4% in April–June. The yen remains weak.</li>
+</ul>
+<p class="src">Sources: <a href="https://stockanalysis.com/news/boj-raises-rates-december-2026/">StockAnalysis, 18 Dec 2026</a>; <a href="https://aljazeera.com/economy/2026/12/18/japan-hikes-interest-rates-to-highest-level-since-1995">Al Jazeera, 18 Dec 2026</a>.</p>
+</div>
+<div class="panel">
+<h4>The models in brief</h4>
+<p><strong>The MP curve.</strong> A central bank sets the <em>nominal</em> rate <span class="tex" data-t="i_t"></span>, the number in the news. What matters for spending is the <em>real</em> rate, the nominal rate minus inflation: <span class="tex" data-t="R_t = i_t - \pi_t"></span>. Because prices adjust slowly, moving <span class="tex" data-t="i_t"></span> moves <span class="tex" data-t="R_t"></span> one for one in the short run. Policy is tight when <span class="tex" data-t="R_t > \bar{r}"></span> and loose when <span class="tex" data-t="R_t < \bar{r}"></span>.</p>
+<p style="margin:0"><strong>Interest parity.</strong> Investors move money to where it earns more. If U.S. bonds pay more than Japanese ones, the yen must be expected to <em>rise</em> later to make up the gap, which means it has to be weak today. Raising Japan's rate narrows the gap and lifts the yen today.</p>
+</div>
+</div>
+
+<h3>Key variables and parameters</h3>
+<div class="scrollx"><table class="stack"><thead><tr><th>Symbol</th><th>Meaning</th><th>Value in our sliders</th></tr></thead><tbody id="tj"></tbody></table></div>
+
+<h3>Key equations</h3>
+<div class="grid2">
+<div>
+<div class="eq"><div class="tex d" data-t="R_t = i_t - \pi_t \tag{12.1}"></div><div class="w">The real rate is what borrowing really costs after inflation. With <span class="tex" data-t="i = 1.5"></span> and <span class="tex" data-t="\pi = 2.6"></span>, <span class="tex" data-t="R = -1.1"></span> percent.</div></div>
+<div class="eq"><div class="tex d" data-t="\tilde{Y}_t = \bar{a} - \bar{b}\,(R_t - \bar{r}), \qquad R_t = \bar{r} + \frac{\bar{a}}{\bar{b}} \;\Rightarrow\; \tilde{Y}_t = 0 \tag{12.2–3}"></div><div class="w">The IS curve, and the real rate that keeps output at potential. Below it, policy still supports spending.</div></div>
+</div>
+<div>
+<div class="eq"><div class="tex d" data-t="\ln E_t \approx \ln E^e_{t+n} + n\,(i_t - i^w) \tag{20.8}"></div><div class="w">Uncovered interest parity. <span class="tex" data-t="E_t"></span> is the value of the yen (dollars per yen). If the home rate is below the world rate for <span class="tex" data-t="n"></span> years, the yen trades about <span class="tex" data-t="n(i^w - i_t)"></span> percent below its expected future value.</div></div>
+</div>
+</div>
+
+<div class="lab">
+<h3>Try it: is a 1.5% rate tight or loose?</h3>
+<div class="btns"><button class="p" id="j-pre" type="button">Apply this week's case</button><button id="j-old" type="button">Before the hike</button></div>
+<div class="ctrls">
+<div class="ctrl"><label for="j-i">Policy rate <span class="tex" data-t="i_t"></span>, %<output id="j-i-v"></output></label><input id="j-i" type="range" min="0" max="4" step="0.05" value="1.5"></div>
+<div class="ctrl"><label for="j-p">Expected inflation <span class="tex" data-t="\pi^e"></span>, %<output id="j-p-v"></output></label><input id="j-p" type="range" min="0" max="4" step="0.1" value="2.6"><div class="h">We use November's core CPI, 2.6%</div></div>
+<div class="ctrl"><label for="j-r">Normal real rate <span class="tex" data-t="\bar{r}"></span>, %<output id="j-r-v"></output></label><input id="j-r" type="range" min="-1" max="2" step="0.1" value="0.5"><div class="h">Unobserved: our assumption, try others</div></div>
+<div class="ctrl"><label for="j-w">World rate <span class="tex" data-t="i^w"></span>, %<output id="j-w-v"></output></label><input id="j-w" type="range" min="0" max="6" step="0.05" value="3.9"><div class="h">U.S. federal funds rate, Nov 2026: 3.88%</div></div>
+<div class="ctrl"><label for="j-n">Years the gap is expected to last <span class="tex" data-t="n"></span><output id="j-n-v"></output></label><input id="j-n" type="range" min="1" max="10" step="1" value="5"></div>
+</div>
+<div class="grid2"><div class="plot" id="j-p1"></div><div class="plot" id="j-p2"></div></div>
+<div class="reads" id="j-out"></div>
+<p class="note">Fixed values: <span class="tex" data-t="\bar{a} = 0,\ \bar{b} = 2"></span>. In the right chart the expected future yen value is set to 100, and the grey line is the same chart before the hike (policy rate 1.25%).</p>
+</div>
+
+<h3>Real data: the policy rate, inflation, the real rate and the yen</h3>
+<div class="grid2"><div class="plot" id="j-d1"></div><div class="plot" id="j-d2"></div></div>
+<p class="src">Sources: FRED series IRSTCI01JPM156N (Japan overnight call rate, OECD, monthly, to Oct 2026) and DEXJPUS (yen per U.S. dollar, Federal Reserve, monthly average, to Sep 2026); World Bank FP.CPI.TOTL.ZG (Japan CPI inflation, annual, to 2025); core CPI excluding fresh food for Aug–Nov 2026 from Trading Economics and StockAnalysis. Retrieved 8 Oct to 20 Dec 2026. Annual real rate = average call rate minus annual CPI inflation (our calculation).</p>
+
+<div class="layers">
+<div class="layer"><h4>What the book says</h4><p>The central bank chooses the real rate by moving the nominal rate while inflation is sticky; output responds through the IS curve. Interest gaps move exchange rates today. See <a href="https://quarcs-lab.github.io/macro102-site/notebooks/ch12-monetary-policy-and-the-phillips-curve.html">Chapter 12</a> and <a href="https://quarcs-lab.github.io/macro102-site/notebooks/ch20-exchange-rates-and-international-finance.html">Chapter 20</a>.</p></div>
+<div class="layer d"><h4>What the data say</h4><p>Japan's real rate was about −2.5% to −3.3% a year in 2022–2025. Even after three hikes in 2026, it is about −1.1% (1.5% minus 2.6%). The yen weakened from about 104 per dollar in early 2021 to 156–162 in 2026.</p></div>
+<div class="layer r"><h4>Our reasoning</h4><p>The hike makes policy less loose, not tight: <span class="tex" data-t="R"></span> stays below any plausible <span class="tex" data-t="\bar{r}"></span>, so the model still predicts support for output. That is how the BoJ can hike while GDP shrinks. The ECB and Fed also hiked in 2026, so the gap <span class="tex" data-t="i^w - i"></span> barely narrowed, which helps explain the weak yen. The news <strong>fits</strong> the MP logic and <strong>extends</strong> the book's examples to a slow exit from negative real rates.</p></div>
+</div>
+
+<h3>Check your understanding</h3>
+<details><summary>1. The nominal rate rose by 0.25 points. By how much did the real rate rise, and is it now above r̄?</summary><div>With inflation sticky in the short run, the real rate rose by the same 0.25 points (<span class="tex" data-t="\Delta R_t = \Delta i_t"></span>). But its level is about <span class="tex" data-t="1.5 - 2.6 = -1.1"></span> percent, below any <span class="tex" data-t="\bar{r}"></span> between −1 and 2, so policy is still loose.</div></details>
+<details><summary>2. In the lab, find the policy rate at which output is exactly at potential when π = 2.6 and r̄ = 0.5.</summary><div>Set <span class="tex" data-t="R = \bar{r}"></span>: <span class="tex" data-t="i = \bar{r} + \pi = 0.5 + 2.6 = 3.1"></span> percent. The BoJ is still 1.6 points below that "neutral" nominal rate.</div></details>
+<details><summary>3. Why did the yen not jump after the hike?</summary><div>By equation (20.8), a 0.25-point hike expected to last 5 years should lift the yen by only about <span class="tex" data-t="5 \times 0.25 = 1.25"></span> percent, and markets largely expected it. The gap with the U.S. (about 2.4 points) is still wide.</div></details>
+<div class="ex"><strong>Exercise with the data.</strong> In the yen chart, find 2022, when U.S. rates rose fast and Japan's stayed near zero. Use interest parity to explain the yen's fall. Then predict what a narrower gap in 2027 would do.</div>
+</div>
+</section>
+
+<!-- BOLIVIA -->
+<section class="band alt" id="bolivia">
+<div class="in">
+<div class="case-head"><div class="kicker">Bolivia · Chapter 20, the trilemma and purchasing power parity</div>
+<h2>IMF money rebuilds Bolivia's reserves after the boliviano was set free</h2></div>
+<div class="grid2">
+<div>
+<h3 style="margin-top:.6em">The news</h3>
+<ul class="news">
+<li>The IMF staff agreed on the first review of Bolivia's 36-month program; a second disbursement of about US$212 million (outlets report 211–214) was expected in late December.</li>
+<li>The central bank (BCB) said foreign-currency reserves are above US$1 billion and could close 2026 near US$1.5 billion, and that the flexible exchange rate in place since late June 2026 will continue in 2027.</li>
+<li>The official reference rate was Bs 11.96 per dollar on 2 December 2026, against the old fixed 6.96. Twelve-month inflation was 7.83% in November, down from 20.96% a year earlier.</li>
+</ul>
+<p class="src">Sources: <a href="https://correodelsur.com/economia/20261126/fmi-aprueba-aplicacion-de-reformas-en-bolivia-y-analiza-segundo-desembolso-de-us-212-millones.html">Correo del Sur, 26 Nov 2026</a>; <a href="https://correodelsur.com/economia/20261202/vuelve-a-subir-el-dolar-oficial-y-se-acerca-a-los-12-bolivianos.html">Correo del Sur, 2 Dec 2026</a>; <a href="https://correodelsur.com/economia/20261203/bolivia-registro-una-inflacion-de-1-10-en-noviembre-y-el-acumulado-alcanzo-el-7-20.html">Correo del Sur (INE data), 3 Dec 2026</a>; reserve outlook as reported by <a href="https://asuntoscentrales.com/bcb-preve-cerrar-2026-con-reservas-en-divisas-de-hasta-us-1-500-millones/">Asuntos Centrales, 19 Dec 2026</a> (not re-checked).</p>
+</div>
+<div class="panel">
+<h4>The models in brief</h4>
+<p><strong>Purchasing power parity (PPP).</strong> In the long run, a dollar should buy about the same basket of goods everywhere. So if Bolivian prices rise faster than U.S. prices, the boliviano must lose value against the dollar at about the inflation gap each year.</p>
+<p style="margin:0"><strong>The policy trilemma.</strong> A country can have at most two of three things: a fixed exchange rate, its own monetary policy, and free movement of capital. A peg forces the central bank to follow the anchor country. If it prints money to fund deficits instead, people swap bolivianos for dollars, and the central bank must sell its reserves to hold the peg, until they run out.</p>
+</div>
+</div>
+
+<h3>Key variables and parameters</h3>
+<div class="scrollx"><table class="stack"><thead><tr><th>Symbol</th><th>Meaning</th><th>In this case</th></tr></thead><tbody id="tb"></tbody></table></div>
+
+<h3>Key equations</h3>
+<div class="grid2">
+<div class="eq"><div class="tex d" data-t="g_E \approx \pi^w - \pi \tag{20.4}"></div><div class="w">PPP in growth rates. With <span class="tex" data-t="E"></span> measured as dollars per boliviano, Bolivian inflation <span class="tex" data-t="\pi"></span> above U.S. inflation <span class="tex" data-t="\pi^w"></span> makes <span class="tex" data-t="g_E < 0"></span>: the boliviano buys fewer dollars, so the price of a dollar in bolivianos rises.</div></div>
+<div class="eq"><div class="tex d" data-t="i_t = i^w \tag{20.9}"></div><div class="w">A credible peg with open capital markets ties the home interest rate to the world rate: no room for independent monetary policy.</div></div>
+</div>
+
+<div class="lab">
+<h3>Try it: where should the boliviano be?</h3>
+<p>Start from the peg of Bs 6.96 per dollar in November 2011 and let relative PPP move it with the real inflation gap each year (World Bank and INE data). Then choose inflation for 2027–2030 and see where PPP puts the rate.</p>
+<div class="btns"><button class="p" id="b-pre" type="button">Apply this week's case</button></div>
+<div class="ctrls">
+<div class="ctrl"><label for="b-pb">Bolivian inflation 2027–30, % a year<output id="b-pb-v"></output></label><input id="b-pb" type="range" min="0" max="25" step="0.5" value="6"><div class="h">The BCB projects 9.2% for 2026 (eju.tv)</div></div>
+<div class="ctrl"><label for="b-pu">U.S. inflation 2027–30, % a year<output id="b-pu-v"></output></label><input id="b-pu" type="range" min="0" max="6" step="0.25" value="2.5"></div>
+<div class="ctrl"><label for="b-us26">U.S. inflation 2026 (assumed), %<output id="b-us26-v"></output></label><input id="b-us26" type="range" min="2" max="5" step="0.25" value="3"><div class="h">FRED data stop at Sep 2026 (3.7%)</div></div>
+</div>
+<div class="plot" id="b-p1"></div>
+<div class="reads" id="b-out"></div>
+<p class="note">Relative PPP from a 2011 base assumes the 2011 peg was at its PPP value; if the boliviano was already overvalued in 2011, the true PPP rate is higher. Bolivia 2026 uses INE's January–November 7.19%. Our calculation, for teaching.</p>
+
+<h3 style="margin-top:1.6em">The trilemma: pick a regime</h3>
+<div class="tri">
+<svg viewBox="0 0 300 270" role="img" aria-label="Trilemma triangle" id="b-tri"></svg>
+<div>
+<div class="btns" id="b-tri-b"></div>
+<p id="b-tri-t" style="min-height:7em"></p>
+</div>
+</div>
+</div>
+
+<h3>Real data: reserves and inflation</h3>
+<div class="grid2"><div class="plot" id="b-d1"></div><div class="plot" id="b-d2"></div></div>
+<p class="src">Sources: World Bank FI.RES.TOTL.CD (total reserves including gold, current US$, annual, to 2025; the World Bank and BCB measure reserves differently, so levels differ from BCB figures) and FP.CPI.TOTL.ZG (CPI inflation, annual, to 2025), retrieved 5 Nov 2026; INE twelve-month inflation, January–November 2026, via finanzasdigital.com and Correo del Sur, 3 Dec 2026.</p>
+
+<div class="layers">
+<div class="layer"><h4>What the book says</h4><p>Faster inflation means a weaker currency in the long run (PPP). A peg without enough reserves or discipline breaks, and the currency falls fast, as in the crisis episodes of the book's Fig. 8. See <a href="https://quarcs-lab.github.io/macro102-site/notebooks/ch20-exchange-rates-and-international-finance.html">Chapter 20</a>.</p></div>
+<div class="layer d"><h4>What the data say</h4><p>Reserves fell from about US$15.1 billion in 2014 to US$0.6 billion in 2025 (World Bank). Inflation rose to 19.5% in 2025 and peaked near 20% early 2026, then fell to 7.83% in November. The official rate moved from 6.96 to about 11.96 per dollar.</p></div>
+<div class="layer r"><h4>Our reasoning</h4><p>Bolivia tried to keep a fixed rate while financing deficits, so the trilemma showed up as a steady loss of reserves. Relative PPP from 2011 points to roughly Bs 9 per dollar for 2026; the market rate near 12 is above that, either because the 2011 peg was overvalued or because the rate overshoots after a crisis. IMF money does not change the long-run rate; it buys time while subsidy cuts slow money growth. The news <strong>fits</strong> Fig. 8 and <strong>extends</strong> it with the recovery stage.</p></div>
+</div>
+
+<h3>Check your understanding</h3>
+<details><summary>1. Which corner of the trilemma did Bolivia give up in 2026?</summary><div>The fixed exchange rate. By letting the boliviano float, the BCB no longer has to spend reserves to defend 6.96, and can rebuild them.</div></details>
+<details><summary>2. With Bolivian inflation at 8% and U.S. inflation at 2.5%, by how much does PPP say the boliviano should fall each year?</summary><div><span class="tex" data-t="g_E \approx \pi^w - \pi = 2.5 - 8 = -5.5"></span> percent a year: the price of a dollar in bolivianos rises by about 5.5% a year.</div></details>
+<details><summary>3. Does the IMF loan raise the long-run value of the boliviano?</summary><div>Not in the PPP model: the long-run rate depends on price levels, so on money growth. The loan adds reserves that can smooth short-run swings; only lower inflation (from lower deficits and money growth) strengthens the long-run rate.</div></details>
+<div class="ex"><strong>Exercise with the lab.</strong> Find the Bolivian inflation rate for 2027–30 at which the PPP line reaches today's 11.96 by 2030. What does that say about whether the market rate is "too high" or simply early?</div>
+</div>
+</section>
+
+<section class="band" id="python">
+<div class="in">
+<h2>Run it yourself in Python</h2>
+<div class="grid2">
+<div>
+<p>The Colab notebook downloads every series on this page straight from FRED and the World Bank, draws the same charts, and contains the four models as short Python functions with sliders, written in the style of the book's code. Open it, then choose <strong>Runtime → Run all</strong>.</p>
+<p><a href="https://colab.research.google.com/drive/1J7gnOuY_1H21IfV0rBi2eV_I8a0v25hk"><strong>Open the macro digest notebook in Colab</strong></a></p>
+<p class="note">The notebook needs an internet connection to download the data, so its charts may include newer months than this page.</p>
+</div>
+<div>
+<div class="btns"><button id="cp" type="button">Copy the code</button><span class="note" id="cp-m" style="align-self:center"></span></div>
+<pre id="code">import pandas as pd
+
+def fred(series, start="2019-01-01", **opts):
+    """Download one FRED series as a pandas Series (no API key needed)."""
+    url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series}&amp;cosd={start}"
+    url += "".join(f"&amp;{k}={v}" for k, v in opts.items())
+    df = pd.read_csv(url, parse_dates=["observation_date"], index_col=0)
+    return pd.to_numeric(df.iloc[:, 0], errors="coerce")
+
+hicp = fred("CP0000EZ19M086NEST", transformation="pc1")   # euro-area inflation
+ecb  = fred("ECBDFR", fq="Monthly", fam="avg")           # ECB deposit rate
+real = (ecb - hicp).dropna()                              # R = i - pi (approx.)
+real.plot(title="Euro area: approximate real policy rate, %")</pre>
+</div>
+</div>
+</div>
+</section>
+
+<footer class="band alt" id="sources">
+<div class="in">
+<h2>Sources and citation</h2>
+<p>Book: Mendez, C. (2026). <em>Data Science and Macroeconomic Models: An AI-powered Python companion to intermediate macroeconomics</em>. <a href="https://quarcs-lab.github.io/macro102-site/">quarcs-lab.github.io/macro102-site</a>. CC BY-NC 4.0. Chapters used: 11, 12, 13 and 20. Equations are quoted from the book's Key results; the sliders reimplement its model functions.</p>
+<p>Data: Federal Reserve Bank of St. Louis, FRED (series named under each chart); World Bank, World Development Indicators; Instituto Nacional de Estadística de Bolivia, via Correo del Sur and finanzasdigital.com. News: StockAnalysis, Al Jazeera, Correo del Sur, Asuntos Centrales, as linked in each case.</p>
+<p>Not verified: the IMF's own press release on the Bolivia review; the BCB's own statement on reserves (we rely on press reports); exact BCB month-end exchange rates between June and November 2026.</p>
+<p>Built from this week's written digest, "Macro case studies – week of December 21, 2026".</p>
+</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdn.plot.ly/plotly-basic-2.35.2.min.js"></script>
+<script>
+{
+const D={"monthly":{"ECBDFR":[["2019-01",-0.4],["2019-02",-0.4],["2019-03",-0.4],["2019-04",-0.4],["2019-05",-0.4],["2019-06",-0.4],["2019-07",-0.4],["2019-08",-0.4],["2019-09",-0.44],["2019-10",-0.5],["2019-11",-0.5],["2019-12",-0.5],["2020-01",-0.5],["2020-02",-0.5],["2020-03",-0.5],["2020-04",-0.5],["2020-05",-0.5],["2020-06",-0.5],["2020-07",-0.5],["2020-08",-0.5],["2020-09",-0.5],["2020-10",-0.5],["2020-11",-0.5],["2020-12",-0.5],["2021-01",-0.5],["2021-02",-0.5],["2021-03",-0.5],["2021-04",-0.5],["2021-05",-0.5],["2021-06",-0.5],["2021-07",-0.5],["2021-08",-0.5],["2021-09",-0.5],["2021-10",-0.5],["2021-11",-0.5],["2021-12",-0.5],["2022-01",-0.5],["2022-02",-0.5],["2022-03",-0.5],["2022-04",-0.5],["2022-05",-0.5],["2022-06",-0.5],["2022-07",-0.42],["2022-08",0.0],["2022-09",0.43],["2022-10",0.75],["2022-11",1.48],["2022-12",1.68],["2023-01",2.0],["2023-02",2.38],["2023-03",2.66],["2023-04",3.0],["2023-05",3.18],["2023-06",3.33],["2023-07",3.5],["2023-08",3.74],["2023-09",3.84],["2023-10",4.0],["2023-11",4.0],["2023-12",4.0],["2024-01",4.0],["2024-02",4.0],["2024-03",4.0],["2024-04",4.0],["2024-05",4.0],["2024-06",3.84],["2024-07",3.75],["2024-08",3.75],["2024-09",3.64],["2024-10",3.43],["2024-11",3.25],["2024-12",3.14],["2025-01",3.0],["2025-02",2.79],["2025-03",2.59],["2025-04",2.43],["2025-05",2.25],["2025-06",2.08],["2025-07",2.0],["2025-08",2.0],["2025-09",2.0],["2025-10",2.0],["2025-11",2.0],["2025-12",2.0],["2026-01",2.0],["2026-02",2.0],["2026-03",2.0],["2026-04",2.0],["2026-05",2.0],["2026-06",2.12],["2026-07",2.25],["2026-08",2.25],["2026-09",2.38],["2026-10",2.5],["2026-11",2.5]],"HICP":[["2019-01",1.38115],["2019-02",1.49197],["2019-03",1.40053],["2019-04",1.71877],["2019-05",1.2254],["2019-06",1.27349],["2019-07",1.01611],["2019-08",1.0146],["2019-09",0.83806],["2019-10",0.72535],["2019-11",0.96427],["2019-12",1.33581],["2020-01",1.36233],["2020-02",1.22088],["2020-03",0.73992],["2020-04",0.31835],["2020-05",0.0856],["2020-06",0.26859],["2020-07",0.39254],["2020-08",-0.17148],["2020-09",-0.31777],["2020-10",-0.26852],["2020-11",-0.29387],["2020-12",-0.28073],["2021-01",0.91245],["2021-02",0.93538],["2021-03",1.33431],["2021-04",1.61113],["2021-05",1.97923],["2021-06",1.89943],["2021-07",2.16276],["2021-08",2.94479],["2021-09",3.35949],["2021-10",4.05091],["2021-11",4.87535],["2021-12",4.9694],["2022-01",5.10753],["2022-02",5.87733],["2022-03",7.44141],["2022-04",7.44745],["2022-05",8.0508],["2022-06",8.63902],["2022-07",8.86258],["2022-08",9.15375],["2022-09",9.92883],["2022-10",10.62103],["2022-11",10.04684],["2022-12",9.20009],["2023-01",8.63753],["2023-02",8.49937],["2023-03",6.88104],["2023-04",6.94243],["2023-05",6.09824],["2023-06",5.51034],["2023-07",5.28455],["2023-08",5.20856],["2023-09",4.31639],["2023-10",2.87081],["2023-11",2.37285],["2023-12",2.90443],["2024-01",2.76083],["2024-02",2.56873],["2024-03",2.409],["2024-04",2.35208],["2024-05",2.5499],["2024-06",2.50182],["2024-07",2.57748],["2024-08",2.1588],["2024-09",1.72753],["2024-10",1.99483],["2024-11",2.23469],["2024-12",2.42814],["2025-01",2.49922],["2025-02",2.29742],["2025-03",2.16744],["2025-04",2.15504],["2025-05",1.86487],["2025-06",1.96278],["2025-07",2.01424],["2025-08",2.02174],["2025-09",2.2168],["2025-10",2.07742],["2025-11",2.11468],["2025-12",1.93496],["2026-01",1.63568],["2026-02",1.87152],["2026-03",2.53368],["2026-04",2.9994],["2026-05",3.14126],["2026-06",2.73289],["2026-07",2.93179],["2026-08",3.22645],["2026-09",3.76045],["2026-10",4.01072]],"BRENT":[["2019-01",59.41],["2019-02",63.96],["2019-03",66.14],["2019-04",71.23],["2019-05",71.32],["2019-06",64.22],["2019-07",63.92],["2019-08",59.04],["2019-09",62.83],["2019-10",59.71],["2019-11",63.21],["2019-12",67.22],["2020-01",63.65],["2020-02",55.66],["2020-03",32.01],["2020-04",18.38],["2020-05",29.38],["2020-06",40.27],["2020-07",43.24],["2020-08",44.74],["2020-09",40.91],["2020-10",40.19],["2020-11",42.69],["2020-12",49.99],["2021-01",54.77],["2021-02",62.28],["2021-03",65.41],["2021-04",64.81],["2021-05",68.53],["2021-06",73.16],["2021-07",75.17],["2021-08",70.75],["2021-09",74.49],["2021-10",83.54],["2021-11",81.05],["2021-12",74.17],["2022-01",86.51],["2022-02",97.13],["2022-03",117.25],["2022-04",104.58],["2022-05",113.34],["2022-06",122.71],["2022-07",111.93],["2022-08",100.45],["2022-09",89.76],["2022-10",93.33],["2022-11",91.42],["2022-12",80.92],["2023-01",82.5],["2023-02",82.59],["2023-03",78.43],["2023-04",84.64],["2023-05",75.47],["2023-06",74.84],["2023-07",80.11],["2023-08",86.15],["2023-09",93.72],["2023-10",90.6],["2023-11",82.94],["2023-12",77.63],["2024-01",80.12],["2024-02",83.48],["2024-03",85.41],["2024-04",89.94],["2024-05",81.75],["2024-06",82.25],["2024-07",85.15],["2024-08",80.36],["2024-09",74.02],["2024-10",75.63],["2024-11",74.35],["2024-12",73.86],["2025-01",79.27],["2025-02",75.44],["2025-03",72.73],["2025-04",68.13],["2025-05",64.45],["2025-06",71.44],["2025-07",71.04],["2025-08",67.87],["2025-09",67.99],["2025-10",64.54],["2025-11",63.8],["2025-12",62.54],["2026-01",66.6],["2026-02",70.89],["2026-03",103.13],["2026-04",117.29],["2026-05",107.14],["2026-06",85.4],["2026-07",83.76],["2026-08",91.08],["2026-09",114.16],["2026-10",123.93],["2026-11",95.66]],"GAS":[["2019-01",2.248],["2019-02",2.309],["2019-03",2.516],["2019-04",2.798],["2019-05",2.859],["2019-06",2.716],["2019-07",2.74],["2019-08",2.621],["2019-09",2.592],["2019-10",2.627],["2019-11",2.598],["2019-12",2.555],["2020-01",2.548],["2020-02",2.442],["2020-03",2.234],["2020-04",1.841],["2020-05",1.87],["2020-06",2.082],["2020-07",2.183],["2020-08",2.182],["2020-09",2.183],["2020-10",2.158],["2020-11",2.108],["2020-12",2.195],["2021-01",2.334],["2021-02",2.501],["2021-03",2.81],["2021-04",2.858],["2021-05",2.985],["2021-06",3.064],["2021-07",3.136],["2021-08",3.158],["2021-09",3.175],["2021-10",3.291],["2021-11",3.395],["2021-12",3.307],["2022-01",3.315],["2022-02",3.517],["2022-03",4.222],["2022-04",4.109],["2022-05",4.444],["2022-06",4.929],["2022-07",4.559],["2022-08",3.975],["2022-09",3.7],["2022-10",3.815],["2022-11",3.685],["2022-12",3.21],["2023-01",3.339],["2023-02",3.389],["2023-03",3.422],["2023-04",3.603],["2023-05",3.555],["2023-06",3.571],["2023-07",3.597],["2023-08",3.84],["2023-09",3.836],["2023-10",3.613],["2023-11",3.318],["2023-12",3.134],["2024-01",3.075],["2024-02",3.212],["2024-03",3.426],["2024-04",3.611],["2024-05",3.603],["2024-06",3.455],["2024-07",3.484],["2024-08",3.389],["2024-09",3.214],["2024-10",3.137],["2024-11",3.053],["2024-12",3.018],["2025-01",3.076],["2025-02",3.121],["2025-03",3.096],["2025-04",3.171],["2025-05",3.15],["2025-06",3.15],["2025-07",3.125],["2025-08",3.133],["2025-09",3.166],["2025-10",3.06],["2025-11",3.05],["2025-12",2.894],["2026-01",2.809],["2026-02",2.908],["2026-03",3.638],["2026-04",4.103],["2026-05",4.479],["2026-06",4.05],["2026-07",3.932],["2026-08",4.058],["2026-09",4.355],["2026-10",4.31],["2026-11",3.82]],"USCPI":[["2019-01",1.48759],["2019-02",1.51886],["2019-03",1.88319],["2019-04",2.00058],["2019-05",1.79591],["2019-06",1.67119],["2019-07",1.82633],["2019-08",1.73764],["2019-09",1.6845],["2019-10",1.73397],["2019-11",2.09229],["2019-12",2.31953],["2020-01",2.59977],["2020-02",2.34132],["2020-03",1.49404],["2020-04",0.31305],["2020-05",0.1982],["2020-06",0.71666],["2020-07",0.99686],["2020-08",1.28107],["2020-09",1.39102],["2020-10",1.23039],["2020-11",1.17575],["2020-12",1.32042],["2021-01",1.37384],["2021-02",1.66982],["2021-03",2.66782],["2021-04",4.13308],["2021-05",4.91826],["2021-06",5.29563],["2021-07",5.24517],["2021-08",5.15202],["2021-09",5.35122],["2021-10",6.23504],["2021-11",6.90197],["2021-12",7.17434],["2022-01",7.55881],["2022-02",7.93728],["2022-03",8.5722],["2022-04",8.23175],["2022-05",8.53817],["2022-06",8.97936],["2022-07",8.46258],["2022-08",8.22258],["2022-09",8.19211],["2022-10",7.75881],["2022-11",7.12286],["2022-12",6.4046],["2023-01",6.32718],["2023-02",5.95782],["2023-03",4.91772],["2023-04",4.95008],["2023-05",4.13185],["2023-06",3.07062],["2023-07",3.28775],["2023-08",3.7225],["2023-09",3.68721],["2023-10",3.25127],["2023-11",3.13335],["2023-12",3.31591],["2024-01",3.08834],["2024-02",3.15707],["2024-03",3.48683],["2024-04",3.3608],["2024-05",3.24428],["2024-06",2.97026],["2024-07",2.94148],["2024-08",2.60714],["2024-09",2.42648],["2024-10",2.57884],["2024-11",2.71947],["2024-12",2.87069],["2025-01",2.99098],["2025-02",2.80158],["2025-03",2.38198],["2025-04",2.32539],["2025-05",2.37727],["2025-06",2.68045],["2025-07",2.74262],["2025-08",2.93859],["2025-09",3.02257],["2025-10",null],["2025-11",2.69644],["2025-12",2.6533],["2026-01",2.3912],["2026-02",2.434],["2026-03",3.28596],["2026-04",3.77925],["2026-05",4.16661],["2026-06",3.46353],["2026-07",3.30386],["2026-08",3.35302],["2026-09",3.71725]],"FEDFUNDS":[["2019-01",2.4],["2019-02",2.4],["2019-03",2.41],["2019-04",2.42],["2019-05",2.39],["2019-06",2.38],["2019-07",2.4],["2019-08",2.13],["2019-09",2.04],["2019-10",1.83],["2019-11",1.55],["2019-12",1.55],["2020-01",1.55],["2020-02",1.58],["2020-03",0.65],["2020-04",0.05],["2020-05",0.05],["2020-06",0.08],["2020-07",0.09],["2020-08",0.1],["2020-09",0.09],["2020-10",0.09],["2020-11",0.09],["2020-12",0.09],["2021-01",0.09],["2021-02",0.08],["2021-03",0.07],["2021-04",0.07],["2021-05",0.06],["2021-06",0.08],["2021-07",0.1],["2021-08",0.09],["2021-09",0.08],["2021-10",0.08],["2021-11",0.08],["2021-12",0.08],["2022-01",0.08],["2022-02",0.08],["2022-03",0.2],["2022-04",0.33],["2022-05",0.77],["2022-06",1.21],["2022-07",1.68],["2022-08",2.33],["2022-09",2.56],["2022-10",3.08],["2022-11",3.78],["2022-12",4.1],["2023-01",4.33],["2023-02",4.57],["2023-03",4.65],["2023-04",4.83],["2023-05",5.06],["2023-06",5.08],["2023-07",5.12],["2023-08",5.33],["2023-09",5.33],["2023-10",5.33],["2023-11",5.33],["2023-12",5.33],["2024-01",5.33],["2024-02",5.33],["2024-03",5.33],["2024-04",5.33],["2024-05",5.33],["2024-06",5.33],["2024-07",5.33],["2024-08",5.33],["2024-09",5.13],["2024-10",4.83],["2024-11",4.64],["2024-12",4.48],["2025-01",4.33],["2025-02",4.33],["2025-03",4.33],["2025-04",4.33],["2025-05",4.33],["2025-06",4.33],["2025-07",4.33],["2025-08",4.33],["2025-09",4.22],["2025-10",4.09],["2025-11",3.88],["2025-12",3.72],["2026-01",3.64],["2026-02",3.64],["2026-03",3.64],["2026-04",3.64],["2026-05",3.63],["2026-06",3.63],["2026-07",3.63],["2026-08",3.63],["2026-09",3.75],["2026-10",3.88],["2026-11",3.88]],"PCEC96":[["2019-01",13721.7],["2019-02",13728.5],["2019-03",13824.8],["2019-04",13825.9],["2019-05",13877.1],["2019-06",13924.1],["2019-07",13989.9],["2019-08",14043.6],["2019-09",14066.2],["2019-10",14067.2],["2019-11",14142.8],["2019-12",14165.7],["2020-01",14230.7],["2020-02",14181.4],["2020-03",13249.1],["2020-04",11798.6],["2020-05",12780.5],["2020-06",13476.8],["2020-07",13683.5],["2020-08",13793.0],["2020-09",13964.6],["2020-10",14007.1],["2020-11",13970.3],["2020-12",14026.7],["2021-01",14215.2],["2021-02",14073.1],["2021-03",14682.2],["2021-04",14801.6],["2021-05",14782.2],["2021-06",14899.5],["2021-07",14878.5],["2021-08",14972.2],["2021-09",15002.1],["2021-10",15094.3],["2021-11",15118.0],["2021-12",15062.3],["2022-01",15085.8],["2022-02",15079.5],["2022-03",15152.9],["2022-04",15244.4],["2022-05",15225.4],["2022-06",15222.2],["2022-07",15217.9],["2022-08",15290.7],["2022-09",15313.2],["2022-10",15341.8],["2022-11",15289.6],["2022-12",15278.5],["2023-01",15483.1],["2023-02",15463.6],["2023-03",15459.9],["2023-04",15495.1],["2023-05",15490.6],["2023-06",15525.2],["2023-07",15586.4],["2023-08",15602.4],["2023-09",15638.6],["2023-10",15680.8],["2023-11",15733.4],["2023-12",15780.4],["2024-01",15744.7],["2024-02",15801.8],["2024-03",15854.0],["2024-04",15884.2],["2024-05",15960.6],["2024-06",16013.0],["2024-07",16058.8],["2024-08",16071.4],["2024-09",16165.2],["2024-10",16185.1],["2024-11",16246.1],["2024-12",16370.1],["2025-01",16266.3],["2025-02",16251.3],["2025-03",16362.3],["2025-04",16372.0],["2025-05",16349.6],["2025-06",16413.3],["2025-07",16491.2],["2025-08",16529.7],["2025-09",16557.6],["2025-10",16587.7],["2025-11",16615.4],["2025-12",16610.6],["2026-01",16596.8],["2026-02",16631.3],["2026-03",16674.3],["2026-04",16727.4],["2026-05",16784.6],["2026-06",16854.0],["2026-07",16882.2],["2026-08",16975.0],["2026-09",16977.6]],"RSGASS":[["2019-01",39578.0],["2019-02",41267.0],["2019-03",42919.0],["2019-04",44159.0],["2019-05",43643.0],["2019-06",42006.0],["2019-07",42493.0],["2019-08",42484.0],["2019-09",42223.0],["2019-10",42539.0],["2019-11",42432.0],["2019-12",43655.0],["2020-01",42696.0],["2020-02",40966.0],["2020-03",34503.0],["2020-04",26606.0],["2020-05",29593.0],["2020-06",33532.0],["2020-07",35023.0],["2020-08",35860.0],["2020-09",36250.0],["2020-10",36027.0],["2020-11",35067.0],["2020-12",38329.0],["2021-01",40188.0],["2021-02",41099.0],["2021-03",45664.0],["2021-04",44235.0],["2021-05",44823.0],["2021-06",46294.0],["2021-07",46730.0],["2021-08",47806.0],["2021-09",49851.0],["2021-10",50987.0],["2021-11",52009.0],["2021-12",53352.0],["2022-01",52441.0],["2022-02",54698.0],["2022-03",61663.0],["2022-04",62064.0],["2022-05",65155.0],["2022-06",67187.0],["2022-07",64484.0],["2022-08",59809.0],["2022-09",57964.0],["2022-10",59469.0],["2022-11",58584.0],["2022-12",55705.0],["2023-01",55581.0],["2023-02",54394.0],["2023-03",54103.0],["2023-04",53534.0],["2023-05",52500.0],["2023-06",52294.0],["2023-07",52133.0],["2023-08",55725.0],["2023-09",57377.0],["2023-10",55877.0],["2023-11",54122.0],["2023-12",53627.0],["2024-01",52593.0],["2024-02",53284.0],["2024-03",53985.0],["2024-04",55219.0],["2024-05",54132.0],["2024-06",53430.0],["2024-07",53682.0],["2024-08",52910.0],["2024-09",51865.0],["2024-10",52331.0],["2024-11",52410.0],["2024-12",53745.0],["2025-01",54144.0],["2025-02",53679.0],["2025-03",51983.0],["2025-04",51873.0],["2025-05",51386.0],["2025-06",51997.0],["2025-07",52399.0],["2025-08",52840.0],["2025-09",53119.0],["2025-10",53041.0],["2025-11",54172.0],["2025-12",54476.0],["2026-01",52755.0],["2026-02",53408.0],["2026-03",60359.0],["2026-04",63594.0],["2026-05",65205.0],["2026-06",61634.0],["2026-07",61509.0],["2026-08",63950.0],["2026-09",68021.0]],"DEXJPUS":[["2019-01",108.96],["2019-02",110.44],["2019-03",111.14],["2019-04",111.64],["2019-05",109.97],["2019-06",108.07],["2019-07",108.29],["2019-08",106.19],["2019-09",107.54],["2019-10",108.14],["2019-11",108.86],["2019-12",109.1],["2020-01",109.27],["2020-02",110.03],["2020-03",107.67],["2020-04",107.74],["2020-05",107.2],["2020-06",107.58],["2020-07",106.68],["2020-08",106.01],["2020-09",105.59],["2020-10",105.21],["2020-11",104.41],["2020-12",103.8],["2021-01",103.79],["2021-02",105.38],["2021-03",108.7],["2021-04",109.04],["2021-05",109.11],["2021-06",110.11],["2021-07",110.21],["2021-08",109.85],["2021-09",110.16],["2021-10",113.12],["2021-11",113.97],["2021-12",113.83],["2022-01",114.83],["2022-02",115.28],["2022-03",118.58],["2022-04",126.37],["2022-05",128.85],["2022-06",133.96],["2022-07",136.71],["2022-08",135.28],["2022-09",143.28],["2022-10",147.05],["2022-11",142.45],["2022-12",134.91],["2023-01",130.45],["2023-02",133.05],["2023-03",133.66],["2023-04",133.47],["2023-05",137.05],["2023-06",141.36],["2023-07",140.94],["2023-08",144.78],["2023-09",147.85],["2023-10",149.59],["2023-11",149.68],["2023-12",143.98],["2024-01",146.29],["2024-02",149.62],["2024-03",149.82],["2024-04",153.89],["2024-05",155.87],["2024-06",157.86],["2024-07",157.52],["2024-08",146.26],["2024-09",142.95],["2024-10",149.89],["2024-11",153.71],["2024-12",153.81],["2025-01",156.48],["2025-02",151.57],["2025-03",149.06],["2025-04",144.13],["2025-05",144.88],["2025-06",144.48],["2025-07",147.2],["2025-08",147.48],["2025-09",147.86],["2025-10",151.35],["2025-11",155.14],["2025-12",155.92],["2026-01",156.65],["2026-02",155.1],["2026-03",158.68],["2026-04",159.12],["2026-05",158.15],["2026-06",160.77],["2026-07",162.33],["2026-08",158.85],["2026-09",156.42]],"JPCALL":[["2019-01",-0.064],["2019-02",-0.055],["2019-03",-0.041],["2019-04",-0.067],["2019-05",-0.049],["2019-06",-0.062],["2019-07",-0.071],["2019-08",-0.045],["2019-09",-0.059],["2019-10",-0.021],["2019-11",-0.043],["2019-12",-0.038],["2020-01",-0.032],["2020-02",-0.016],["2020-03",-0.047],["2020-04",-0.036],["2020-05",-0.047],["2020-06",-0.048],["2020-07",-0.028],["2020-08",-0.035],["2020-09",-0.054],["2020-10",-0.02],["2020-11",-0.032],["2020-12",-0.026],["2021-01",-0.017],["2021-02",-0.016],["2021-03",-0.017],["2021-04",-0.012],["2021-05",-0.017],["2021-06",-0.029],["2021-07",-0.036],["2021-08",-0.034],["2021-09",-0.022],["2021-10",-0.027],["2021-11",-0.039],["2021-12",-0.026],["2022-01",-0.02],["2022-02",-0.018],["2022-03",-0.008],["2022-04",-0.012],["2022-05",-0.018],["2022-06",-0.038],["2022-07",-0.012],["2022-08",-0.018],["2022-09",-0.049],["2022-10",-0.05],["2022-11",-0.067],["2022-12",-0.07],["2023-01",-0.02],["2023-02",-0.019],["2023-03",-0.017],["2023-04",-0.015],["2023-05",-0.051],["2023-06",-0.066],["2023-07",-0.046],["2023-08",-0.064],["2023-09",-0.054],["2023-10",-0.02],["2023-11",-0.015],["2023-12",-0.012],["2024-01",-0.014],["2024-02",-0.006],["2024-03",0.022],["2024-04",0.077],["2024-05",0.077],["2024-06",0.077],["2024-07",0.078],["2024-08",0.227],["2024-09",0.227],["2024-10",0.227],["2024-11",0.227],["2024-12",0.227],["2025-01",0.293],["2025-02",0.478],["2025-03",0.477],["2025-04",0.477],["2025-05",0.477],["2025-06",0.477],["2025-07",0.478],["2025-08",0.477],["2025-09",0.477],["2025-10",0.477],["2025-11",0.478],["2025-12",0.557],["2026-01",0.728],["2026-02",0.728],["2026-03",0.728],["2026-04",0.727],["2026-05",0.727],["2026-06",0.841],["2026-07",0.978],["2026-08",0.977],["2026-09",1.043],["2026-10",1.227]]},"bol_res":{"2005":1.795,"2006":3.194,"2007":5.314,"2008":7.72,"2009":8.575,"2010":9.731,"2011":11.995,"2012":13.924,"2013":14.429,"2014":15.129,"2015":13.05,"2016":10.054,"2017":10.246,"2018":8.93,"2019":6.455,"2020":5.247,"2021":4.73,"2022":3.752,"2023":1.8,"2024":1.977,"2025":0.58},"bol_inf":{"2005":5.393,"2006":4.282,"2007":8.706,"2008":14.007,"2009":3.346,"2010":2.503,"2011":9.884,"2012":4.516,"2013":5.736,"2014":5.767,"2015":4.06,"2016":3.623,"2017":2.823,"2018":2.272,"2019":1.84,"2020":0.941,"2021":0.737,"2022":1.746,"2023":2.577,"2024":5.1,"2025":19.517},"bol_m26":[["2026-01",19.64],["2026-02",17.41],["2026-03",15.05],["2026-04",14.18],["2026-05",12.52],["2026-06",9.24],["2026-07",4.93],["2026-08",5.02],["2026-09",5.7],["2026-10",7.08],["2026-11",7.83]],"us_inf":{"2012":2.069,"2013":1.465,"2014":1.622,"2015":0.119,"2016":1.262,"2017":2.13,"2018":2.443,"2019":1.812,"2020":1.234,"2021":4.698,"2022":8.003,"2023":4.116,"2024":2.95},"jp_inf":{"2019":0.469,"2020":-0.025,"2021":-0.233,"2022":2.498,"2023":3.268,"2024":2.739,"2025":3.173},"jp_real":[[2019,-0.051,0.469,-0.52],[2020,-0.035,-0.025,-0.01],[2021,-0.024,-0.233,0.21],[2022,-0.032,2.498,-2.53],[2023,-0.033,3.268,-3.3],[2024,0.12,2.739,-2.62],[2025,0.469,3.173,-2.7]],"jp_core26":[["2026-08",1.7],["2026-09",2.1],["2026-10",2.2],["2026-11",2.6]],"ppp":{"bol_cum":1.799358045855462,"us_cum":1.431524652868767,"ppp2025":8.748387234587215}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tex=(s,d)=>{try{return window.katex?katex.renderToString(s,{displayMode:!!d,throwOnError:false}):esc(s)}catch(e){return esc(s)}};
+const f=(x,n=1)=>(x<0?'−':'')+Math.abs(x).toFixed(n);
+const sgn=(x,n=1)=>(x>0?'+':x<0?'−':'')+Math.abs(x).toFixed(n);
+function renderTex(root=document){root.querySelectorAll('.tex').forEach(e=>{if(e.dataset.done)return;e.innerHTML=tex(e.dataset.t,e.classList.contains('d'));e.dataset.done=1})}
+const cv=n=>getComputedStyle(document.body).getPropertyValue(n).trim()||'#888';
+function C(){const b=document.body;const g=n=>{const s=document.createElement('span');s.style.color=`var(${n})`;b.appendChild(s);const c=getComputedStyle(s).color;s.remove();return c};return{ink:g('--ink'),mut:g('--mut'),red:g('--red'),slate:g('--slate'),teal:g('--teal'),green:g('--green'),rule:g('--rule')}}
+let K=C();
+const hasP=()=>!!window.Plotly;
+function lay(o){return Object.assign({margin:{l:52,r:16,t:44,b:46},paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',font:{family:'Inter, sans-serif',size:13,color:K.ink},legend:{orientation:'h',y:-0.2,x:0},hovermode:'closest'},o,{xaxis:Object.assign({gridcolor:K.rule,zerolinecolor:K.mut,linecolor:K.rule},o.xaxis||{}),yaxis:Object.assign({gridcolor:K.rule,zerolinecolor:K.mut,linecolor:K.rule},o.yaxis||{})})}
+function P(id,data,o){if(!hasP())return;Plotly.react($(id),data,lay(o),{displayModeBar:false,responsive:true})}
+const ttl=t=>({text:t,font:{size:15},x:0,xanchor:'left'});
+const M=k=>D.monthly[k];
+const xs=a=>a.map(r=>r[0]+'-01'),ys=a=>a.map(r=>r[1]);
+
+/* glossary */
+const G=[['\\tilde{Y}_t','Output gap','How far output is above (+) or below (−) its potential, in percent'],['\\pi_t','Inflation','How fast prices rise, percent a year'],['i_t','Nominal interest rate','The rate the central bank announces'],['R_t','Real interest rate','The nominal rate minus inflation: what borrowing really costs'],['\\bar{r}','Normal real rate','The real rate at which spending keeps output at potential']];
+$('gloss').innerHTML=G.map(r=>`<tr><td>${tex(r[0])}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+const TW=[['\\pi_t','Inflation this period','Starts at 2%'],['\\bar{\\pi}','Inflation target','2%'],['\\tilde{Y}_t','Output gap','Starts at 0'],['\\bar{o}','Inflation (energy) shock','Slider'],['\\bar{m}','How strongly the central bank raises the real rate per point of excess inflation','Slider, book baseline 0.5'],['\\bar{b}','How strongly spending falls when the real rate rises','2'],['\\bar{\\nu}','Slope of the Phillips curve: how much a boom raises inflation','1'],['\\bar{a}','Demand shock','0'],['\\lambda','Share of the inflation gap left after one period, 1/(1+b̄m̄ν̄)','Computed']];
+$('tw').innerHTML=TW.map(r=>`<tr><td>${tex(r[0])}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+const TU=[['\\tilde{Y}_t','Output gap, percent','Computed'],['R_t-\\bar{r}','Real rate above its normal level','Slider (the Fed hike)'],['\\bar{a}','Demand shock: spending changes at a given rate','From the fuel windfall'],['\\bar{a}_c','Normal consumption share of potential output','Rises with permanent income'],['\\bar{b}','How strongly spending reacts to the real rate','2'],['y_t,\\ y^p','Household income each month, and permanent income','Example household']];
+$('tu').innerHTML=TU.map(r=>`<tr><td>${tex(r[0])}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+const TJ=[['i_t','BoJ policy rate (nominal)','1.5% after 18 Dec'],['\\pi^e','Expected inflation','2.6% (core CPI, Nov)'],['R_t','Real rate, i − π','Computed'],['\\bar{r}','Normal real rate (unobserved)','Slider, 0.5% assumed'],['i^w','World (U.S.) interest rate','3.88% (Fed funds, Nov)'],['E_t,\\ E^e_{t+n}','Value of the yen today, and expected in n years','Index, expected = 100'],['n','Years the interest gap is expected to last','Slider']];
+$('tj').innerHTML=TJ.map(r=>`<tr><td>${tex(r[0])}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+const TB=[['E','Exchange rate: dollars per boliviano (we also show its inverse, bolivianos per dollar)','6.96 Bs/$ fixed, ~11.96 Bs/$ on 2 Dec 2026'],['\\pi,\\ \\pi^w','Inflation in Bolivia and in the U.S.','7.83% and about 3% (Nov / Sep 2026)'],['g_E','Growth rate of E, percent a year','Negative: boliviano weakens'],['i_t,\\ i^w','Home and world interest rates','Tied together under a credible peg'],['\\text{Reserves}','Dollars the central bank holds to defend the currency','About US$1 bn in foreign currency (BCB, Dec 2026)']];
+$('tb').innerHTML=TB.map(r=>`<tr><td>${tex(r[0])}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+
+/* tiles */
+function spark(a,col){const v=a.filter(r=>r[1]!=null),w=240,h=70,mn=Math.min(...v.map(r=>r[1])),mx=Math.max(...v.map(r=>r[1])),sx=i=>i/(v.length-1)*w,sy=y=>h-4-(y-mn)/((mx-mn)||1)*(h-8);return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="${col}" stroke-width="2.5" vector-effect="non-scaling-stroke" points="${v.map((r,i)=>sx(i).toFixed(1)+','+sy(r[1]).toFixed(1)).join(' ')}"/></svg>`}
+function tiles(){const T=[['#world','Euro area · ECB deposit rate','2.75%','Raised 0.25 on 17 Dec; line: 2019–Nov 2026',M('ECBDFR'),K.slate],['#us','U.S. · regular gasoline','$3.82','per gallon in Nov, down from $4.31; line: 2019–2026',M('GAS'),K.red],['#japan','Japan · policy rate','1.5%','Highest since 1995; line: call rate 2019–Oct 2026',M('JPCALL'),K.teal],['#bolivia','Bolivia · inflation, 12 months','7.83%','November, down from 20.96% a year earlier; line: 2026',D.bol_m26,K.green]];$('tiles').innerHTML=T.map(t=>`<a class="tile" href="${t[0]}"><div class="k">${t[1]}</div><div class="n">${t[2]}</div><div class="c">${t[3]}</div>${spark(t[4],t[5])}</a>`).join('')}
+
+/* ---------- WORLD: AS/AD ---------- */
+const WB={b:2,nu:1,pb:2};
+function sim(o,N,m,T=16){let pp=WB.pb,out=[];for(let t=1;t<=T;t++){const ot=t<=N?o:0;const Y=(0-WB.b*m*(pp+ot-WB.pb))/(1+WB.b*m*WB.nu);const pi=pp+WB.nu*Y+ot;out.push({t,o:ot,Y,pi,pprev:pp});pp=pi}return out}
+function world(){const o=+$('w-o').value,N=+$('w-n').value,m=+$('w-m').value,t=+$('w-t').value;
+$('w-o-v').textContent=o.toFixed(2);$('w-n-v').textContent=N;$('w-m-v').textContent=m.toFixed(1);$('w-t-v').textContent=t;
+const s=sim(o,N,m),base=sim(o,N,0.5),cur=s[t-1];const X=[-6,3];
+const AD=X.map(Y=>WB.pb+(0-Y)/(WB.b*m));const AS0=X.map(Y=>WB.pb+WB.nu*Y);const ASt=X.map(Y=>cur.pprev+WB.nu*Y+cur.o);
+const path=s.slice(0,t);
+P('w-p1',[{x:X,y:AD,mode:'lines',name:'AD',line:{color:K.slate,width:3}},{x:X,y:AS0,mode:'lines',name:'AS before the shock',line:{color:K.mut,width:2,dash:'dot'}},{x:X,y:ASt,mode:'lines',name:`AS in period ${t}`,line:{color:K.red,width:3}},{x:[0,...path.map(p=>p.Y)],y:[2,...path.map(p=>p.pi)],mode:'lines+markers',name:'Path',line:{color:K.ink,width:1.5},marker:{size:7,color:K.ink}}],
+{title:ttl(`AS/AD diagram, period ${t}`),xaxis:{title:{text:'Output gap Ỹ, %'},range:X},yaxis:{title:{text:'Inflation π, %'},range:[0,Math.max(8,WB.pb+o*N+1)]},showlegend:true,annotations:[{x:cur.Y,y:cur.pi,text:`(${f(cur.Y,2)}, ${f(cur.pi,2)})`,showarrow:true,arrowcolor:K.ink,ax:40,ay:-30,font:{color:K.ink}}]});
+const T=s.map(p=>p.t);
+P('w-p2',[{x:[0,...T],y:[2,...s.map(p=>p.pi)],name:'Inflation π',mode:'lines+markers',line:{color:K.red,width:3}},{x:[0,...T],y:[0,...s.map(p=>p.Y)],name:'Output gap Ỹ',mode:'lines+markers',line:{color:K.slate,width:3}},{x:[0,...T],y:[2,...base.map(p=>p.pi)],name:'π, m̄ = 0.5',mode:'lines',line:{color:K.red,width:1.5,dash:'dot'},showlegend:m!==0.5},{x:[0,...T],y:[0,...base.map(p=>p.Y)],name:'Ỹ, m̄ = 0.5',mode:'lines',line:{color:K.slate,width:1.5,dash:'dot'},showlegend:m!==0.5},{x:[t,t],y:[-6,10],mode:'lines',line:{color:K.mut,width:1},showlegend:false,hoverinfo:'skip'}],
+{title:ttl('Paths over time'),xaxis:{title:{text:'Period t'},range:[0,16]},yaxis:{title:{text:'Percent'}},shapes:[{type:'rect',x0:0.5,x1:N+0.5,y0:0,y1:1,yref:'paper',fillcolor:K.red,opacity:0.07,line:{width:0}}]});
+const lam=1/(1+WB.b*m*WB.nu),pk=Math.max(...s.map(p=>p.pi)),tr=Math.min(...s.map(p=>p.Y)),sum=s.reduce((a,p)=>a+p.Y,0);
+$('w-r').innerHTML=[[f(lam,2),'λ: share of the gap left each period'],[f(pk,2)+'%','Peak inflation'],[f(tr,2)+'%','Deepest output gap'],[f(sum,2),'Total output cost over 16 periods, % of a year (eq. 8 in the long run: '+f(-o*N/WB.nu,1)+')']].map(r=>`<div><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')}
+['w-o','w-n','w-m','w-t'].forEach(i=>$(i).addEventListener('input',world));
+$('w-pre').addEventListener('click',()=>{$('w-o').value=1;$('w-n').value=3;$('w-m').value=0.5;$('w-t').value=3;world()});
+$('w-res').addEventListener('click',()=>{$('w-o').value=2;$('w-n').value=1;$('w-m').value=0.5;$('w-t').value=1;world()});
+function worldData(){const h=M('HICP'),e=M('ECBDFR'),b=M('BRENT');
+P('w-d1',[{x:xs(h),y:ys(h),name:'Euro-area inflation, %',line:{color:K.red,width:2.5}},{x:xs(b),y:ys(b),name:'Brent oil, $/barrel (right)',yaxis:'y2',line:{color:K.mut,width:1.5}}],{title:ttl('Energy prices and inflation'),yaxis:{title:{text:'Inflation, %'}},yaxis2:{overlaying:'y',side:'right',showgrid:false,title:{text:'$ per barrel'},color:K.mut},margin:{l:52,r:56,t:44,b:46},shapes:[{type:'line',x0:'2026-03-01',x1:'2026-03-01',y0:0,y1:1,yref:'paper',line:{color:K.red,dash:'dot',width:1}}],annotations:[{x:'2026-03-01',y:1,yref:'paper',text:'Energy shock',showarrow:false,xanchor:'right',font:{size:12,color:K.red}}]});
+const hm=Object.fromEntries(h);const rr=e.filter(r=>hm[r[0]]!=null).map(r=>[r[0],r[1]-hm[r[0]]]);
+P('w-d2',[{x:xs(e),y:ys(e),name:'Deposit rate i, %',line:{color:K.slate,width:2.5,shape:'hv'}},{x:xs(rr),y:ys(rr),name:'Real rate ≈ i − π',line:{color:K.teal,width:2}}],{title:ttl('ECB policy rate and the real rate'),yaxis:{title:{text:'Percent'}}})}
+
+/* ---------- US: IS + permanent income ---------- */
+function us(){const w=+$('u-w').value,k=+$('u-k').value,dr=+$('u-r').value;$('u-w-v').textContent=w.toFixed(2);$('u-k-v').textContent=k;$('u-r-v').textContent=dr.toFixed(2);
+const da=w*k/12,b=2,Y=da-b*dr;const X=[-4,4];
+P('u-p1',[{x:X,y:X.map(x=>-x/b),name:'IS before',line:{color:K.mut,width:2,dash:'dot'}},{x:X,y:X.map(x=>(da-x)/b),name:'IS after the fuel windfall',line:{color:K.slate,width:3}},{x:X,y:[dr,dr],name:'MP: real rate after the hike',line:{color:K.red,width:3}},{x:[0,Y],y:[0,dr],mode:'markers+text',text:['A','B'],textposition:'top right',marker:{size:11,color:[K.mut,K.ink]},name:'Equilibrium',showlegend:false}],
+{title:ttl('IS/MP: output gap against the rate gap'),xaxis:{title:{text:'Output gap Ỹ, %'},range:X},yaxis:{title:{text:'R − r̄, points'},range:[-1,1.5]}});
+const mo=Array.from({length:12},(_,i)=>i+1),inc=mo.map(m=>100+(m<=k?w:0)),yp=inc.reduce((a,v)=>a+v,0)/12;
+P('u-p2',[{x:mo,y:inc,type:'bar',name:'Income y_t (spent at once by a hand-to-mouth household)',marker:{color:K.slate,opacity:0.55}},{x:mo,y:mo.map(()=>yp),name:'Consumption with smoothing = y^p',line:{color:K.red,width:3}}],{title:ttl('One household: income and smoothed spending'),xaxis:{title:{text:'Month'},dtick:1},yaxis:{title:{text:'Income, normal = 100'},range:[99,100+Math.max(3,w)+0.5]},bargap:0.15});
+$('u-r-out').innerHTML=[[sgn(da,2),'Shift in ā_c (rise in permanent income)'],[sgn(-b*dr,2),'Effect of the hike, −b̄ΔR'],[sgn(Y,2)+'%','Output gap Ỹ'],[(Y>0.005?'Above':Y<-0.005?'Below':'At')+' potential','Net verdict']].map(r=>`<div><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')}
+['u-w','u-k','u-r'].forEach(i=>$(i).addEventListener('input',us));
+$('u-pre').addEventListener('click',()=>{$('u-w').value=1;$('u-k').value=6;$('u-r').value=0.25;us()});
+$('u-res').addEventListener('click',()=>{$('u-w').value=0;$('u-k').value=12;$('u-r').value=0;us()});
+function usData(){const g=M('GAS'),c=M('USCPI'),p=M('PCEC96'),s=M('RSGASS');const p0=p.find(r=>r[0]==='2019-12')[1];
+P('u-d1',[{x:xs(g),y:ys(g),name:'Gasoline, $/gallon (left)',line:{color:K.red,width:2.5}},{x:xs(c),y:ys(c),name:'CPI inflation, % (right)',yaxis:'y2',line:{color:K.slate,width:2},connectgaps:false}],{title:ttl('Gasoline price and CPI inflation'),yaxis:{title:{text:'$ per gallon'}},yaxis2:{overlaying:'y',side:'right',showgrid:false,title:{text:'Inflation, %'}},margin:{l:52,r:56,t:44,b:46}});
+P('u-d2',[{x:xs(p),y:p.map(r=>r[1]/p0*100),name:'Real consumption (PCEC96)',line:{color:K.teal,width:2.5}},{x:xs(s),y:s.map(r=>r[1]/1000),name:'Gas station sales, $ bn (right)',yaxis:'y2',line:{color:K.mut,width:1.5}}],{title:ttl('Real spending kept growing'),yaxis:{title:{text:'Dec 2019 = 100'}},yaxis2:{overlaying:'y',side:'right',showgrid:false,title:{text:'$ billion a month'}},margin:{l:52,r:56,t:44,b:46}})}
+
+/* ---------- JAPAN: MP + UIP ---------- */
+function jp(){const i=+$('j-i').value,pe=+$('j-p').value,rb=+$('j-r').value,iw=+$('j-w').value,n=+$('j-n').value;
+$('j-i-v').textContent=i.toFixed(2);$('j-p-v').textContent=pe.toFixed(1);$('j-r-v').textContent=rb.toFixed(1);$('j-w-v').textContent=iw.toFixed(2);$('j-n-v').textContent=n;
+const b=2,R=i-pe,Y=0-b*(R-rb),X=[-6,6];
+P('j-p1',[{x:X,y:X.map(x=>rb-x/b),name:'IS curve',line:{color:K.slate,width:3}},{x:X,y:[R,R],name:`MP: R = ${f(R,2)}%`,line:{color:K.red,width:3}},{x:X,y:[rb,rb],name:'r̄ (normal rate)',line:{color:K.mut,width:1.5,dash:'dot'}},{x:[Y],y:[R],mode:'markers',marker:{size:12,color:K.ink},name:'Equilibrium',showlegend:false}],
+{title:ttl('IS/MP: Japan after the hike'),xaxis:{title:{text:'Output gap Ỹ, %'},range:X},yaxis:{title:{text:'Real rate R, %'},range:[-4,4]}});
+const yrs=Array.from({length:n+1},(_,k)=>k);const path=(ih)=>yrs.map(k=>100*Math.exp((n-k)*(ih-iw)/100));
+P('j-p2',[{x:yrs,y:path(1.25),name:'Before the hike (1.25%)',line:{color:K.mut,width:2,dash:'dot'}},{x:yrs,y:path(i),name:`Policy rate ${i.toFixed(2)}%`,line:{color:K.teal,width:3}}],{title:ttl('Yen value implied by interest parity'),xaxis:{title:{text:'Years from today'},dtick:1},yaxis:{title:{text:'Yen value, expected future = 100'}}});
+const jump=(Math.exp(n*(i-1.25)/100)-1)*100;
+$('j-out').innerHTML=[[f(R,2)+'%','Real rate R = i − π'],[sgn(Y,2)+'%','Output gap from IS (ā = 0)'],[f(rb+pe,2)+'%','Neutral nominal rate r̄ + π'],[sgn(jump,2)+'%','Yen jump today vs 1.25%'],[sgn(iw-i,2)+'%','Expected yen change per year, iʷ − i']].map(r=>`<div><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')}
+['j-i','j-p','j-r','j-w','j-n'].forEach(x=>$(x).addEventListener('input',jp));
+$('j-pre').addEventListener('click',()=>{$('j-i').value=1.5;$('j-p').value=2.6;$('j-r').value=0.5;$('j-w').value=3.9;$('j-n').value=5;jp()});
+$('j-old').addEventListener('click',()=>{$('j-i').value=1.25;$('j-p').value=2.2;jp()});
+function jpData(){const c=M('JPCALL'),y=M('DEXJPUS');const jr=D.jp_real;const pts=[...jr.map(r=>[r[0]+'-07-01',r[3]])];
+const core=D.jp_core26,callm=Object.fromEntries(c);const pol={"2026-08":1.0,"2026-09":1.0,"2026-10":1.25,"2026-11":1.25};
+P('j-d1',[{x:xs(c),y:ys(c),name:'Call rate i, %',line:{color:K.slate,width:2.5}},{x:jr.map(r=>r[0]+'-07-01'),y:jr.map(r=>r[2]),name:'CPI inflation (annual), %',mode:'lines+markers',line:{color:K.red,width:2}},{x:core.map(r=>r[0]+'-01'),y:core.map(r=>r[1]),name:'Core CPI, monthly 2026, %',mode:'markers',marker:{color:K.red,size:8,symbol:'diamond'}},{x:pts.map(p=>p[0]),y:pts.map(p=>p[1]),name:'Real rate ≈ i − π (annual)',mode:'lines+markers',line:{color:K.teal,width:2,dash:'dash'}},{x:core.map(r=>r[0]+'-01'),y:core.map(r=>pol[r[0]]-r[1]),name:'Real rate, 2026 (policy rate − core CPI)',mode:'markers',marker:{color:K.teal,size:8,symbol:'diamond'}}],{title:ttl('Policy rate, inflation and the real rate'),yaxis:{title:{text:'Percent'}}});
+P('j-d2',[{x:xs(y),y:ys(y),name:'Yen per U.S. dollar',line:{color:K.teal,width:2.5}},{x:xs(M('FEDFUNDS')),y:ys(M('FEDFUNDS')).map((v,k)=>{const d=M('FEDFUNDS')[k][0];return callm[d]!=null?v-callm[d]:null}),name:'U.S. − Japan rate gap, points (right)',yaxis:'y2',line:{color:K.red,width:1.5}}],{title:ttl('The yen and the interest gap'),yaxis:{title:{text:'Yen per dollar (up = weaker yen)'}},yaxis2:{overlaying:'y',side:'right',showgrid:false,title:{text:'Points'}},margin:{l:56,r:56,t:44,b:46}})}
+
+/* ---------- BOLIVIA: PPP + trilemma ---------- */
+function bol(){const pb=+$('b-pb').value,pu=+$('b-pu').value,u26=+$('b-us26').value;$('b-pb-v').textContent=pb.toFixed(1);$('b-pu-v').textContent=pu.toFixed(2);$('b-us26-v').textContent=u26.toFixed(2);
+const bi=D.bol_inf,ui=D.us_inf;let e=6.96,yrs=[2011],ppp=[6.96];
+for(let y=2012;y<=2025;y++){const u=y===2025?2.65:ui[y];e=e*(1+bi[y]/100)/(1+u/100);yrs.push(y);ppp.push(e)}
+e=e*1.0719/(1+u26/100);yrs.push(2026);ppp.push(e);const e26=e;
+for(let y=2027;y<=2030;y++){e=e*(1+pb/100)/(1+pu/100);yrs.push(y);ppp.push(e)}
+const off=[[2011,6.96],[2025,6.96],[2026.48,6.96],[2026.5,null],[2026.92,11.96]];
+P('b-p1',[{x:yrs.slice(0,16),y:ppp.slice(0,16),name:'PPP-implied, real inflation data',line:{color:K.slate,width:3}},{x:yrs.slice(15),y:ppp.slice(15),name:'PPP-implied, your inflation path',line:{color:K.slate,width:3,dash:'dash'}},{x:[2011,2026.48],y:[6.96,6.96],name:'Official fixed rate 6.96',line:{color:K.red,width:3}},{x:[2026.92],y:[11.96],name:'Official rate, 2 Dec 2026: 11.96',mode:'markers',marker:{color:K.red,size:12}}],{title:ttl('Bolivianos per U.S. dollar: peg, float and PPP'),xaxis:{title:{text:'Year'},range:[2010.5,2030.5],dtick:2},yaxis:{title:{text:'Bs per US$ (up = weaker boliviano)'},rangemode:'tozero'}});
+$('b-out').innerHTML=[[f(ppp[14],2),'PPP-implied Bs/$, end 2025'],[f(e26,2),'PPP-implied Bs/$, 2026'],[sgn((11.96/e26-1)*100,0)+'%','Official rate above PPP, 2026'],[f(e,2),'PPP-implied Bs/$, 2030'],[sgn(pu-pb,1)+'%','g_E per year from 2027, πʷ − π']].map(r=>`<div><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')}
+['b-pb','b-pu','b-us26'].forEach(x=>$(x).addEventListener('input',bol));
+$('b-pre').addEventListener('click',()=>{$('b-pb').value=8;$('b-pu').value=2.5;$('b-us26').value=3;bol()});
+const TRI=[['Bolivia 2011–2025',[1,1,1],'Bolivia tried to hold all three: a fixed rate of 6.96, room to finance large public deficits through the central bank, and a mostly open financial system. The trilemma says that cannot last. The gap showed up as reserves falling from about US$15 billion (2014) to under US$1 billion (2025), dollar shortages and a parallel market.'],['Bolivia since June 2026',[0,1,1],'The boliviano floats. Bolivia keeps its own monetary policy and open capital flows, and gives up the fixed rate. The exchange rate now absorbs pressure, so reserves can be rebuilt, helped by IMF disbursements.'],['Hong Kong (currency board)',[1,0,1],'A fixed rate to the U.S. dollar with free capital flows. Hong Kong gives up independent monetary policy: its interest rates follow U.S. rates, as equation (20.9) says.'],['Euro area as a whole',[0,1,1],'The euro floats against the dollar, the ECB sets its own rates, and capital moves freely. This is why the ECB can raise rates this week without asking what the Fed does.']];
+function triDraw(k){const s=TRI[k][1];const P3=[[150,22],[22,240],[278,240]];const L=['Fixed exchange rate','Own monetary policy','Free capital flows'];const on=s.map(v=>!!v);const all=on.every(x=>x);
+const edges=[[0,1],[1,2],[0,2]].map(([a,b])=>{const keep=on[a]&&on[b];return `<line x1="${P3[a][0]}" y1="${P3[a][1]}" x2="${P3[b][0]}" y2="${P3[b][1]}" stroke="${keep?(all?K.red:K.teal):K.rule}" stroke-width="${keep?6:3}" ${all&&keep?'stroke-dasharray="8 6"':''}/>`}).join('');
+const nodes=P3.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="11" fill="${on[i]?K.ink:'none'}" stroke="${K.ink}" stroke-width="2"/><text x="${p[0]}" y="${i===0?p[1]+34:p[1]+30}" text-anchor="${i===1?'start':i===2?'end':'middle'}" font-size="14" font-weight="600" fill="${on[i]?K.ink:K.mut}">${L[i]}</text>`).join('');
+$('b-tri').innerHTML=edges+nodes;$('b-tri-t').textContent=TRI[k][2];document.querySelectorAll('#b-tri-b button').forEach((b,i)=>{b.classList.toggle('p',i===k);b.setAttribute('aria-pressed',i===k)})}
+let triK=0;$('b-tri-b').innerHTML=TRI.map((t,i)=>`<button type="button" data-k="${i}">${t[0]}</button>`).join('');
+$('b-tri-b').addEventListener('click',e=>{const b=e.target.closest('button');if(b){triK=+b.dataset.k;triDraw(triK)}});
+function bolData(){const r=D.bol_res,yr=Object.keys(r).map(Number);
+P('b-d1',[{x:yr,y:yr.map(y=>r[y]),type:'bar',name:'Total reserves, US$ bn',marker:{color:yr.map(y=>y>=2023?K.red:K.slate)}}],{title:ttl('Reserves drained before the float'),yaxis:{title:{text:'US$ billion (World Bank)'}},xaxis:{dtick:2},showlegend:false});
+const bi=D.bol_inf,iy=Object.keys(bi).map(Number),m26=D.bol_m26;
+P('b-d2',[{x:iy.map(y=>y+'-07-01'),y:iy.map(y=>bi[y]),name:'Annual CPI inflation (World Bank)',mode:'lines+markers',line:{color:K.slate,width:2.5}},{x:m26.map(r=>r[0]+'-01'),y:m26.map(r=>r[1]),name:'12-month inflation, 2026 (INE)',mode:'lines+markers',line:{color:K.red,width:2.5}}],{title:ttl('Inflation spiked, then fell after the float'),yaxis:{title:{text:'Percent'}},shapes:[{type:'line',x0:'2026-06-27',x1:'2026-06-27',y0:0,y1:1,yref:'paper',line:{color:K.red,dash:'dot',width:1}}],annotations:[{x:'2026-06-27',y:1,yref:'paper',text:'Float',showarrow:false,xanchor:'right',font:{size:12,color:K.red}}]})}
+
+function all(){K=C();tiles();world();us();jp();bol();triDraw(triK);worldData();usData();jpData();bolData()}
+renderTex();
+all();
+new MutationObserver(all).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+const mq=matchMedia('(prefers-color-scheme: dark)');mq.addEventListener?.('change',all);
+$('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('code').textContent);$('cp-m').textContent='Copied'}catch(e){$('cp-m').textContent='Select the code and copy it by hand'}});
+}
+</script>
+</body>
+</html>
