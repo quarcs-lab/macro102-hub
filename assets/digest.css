@@ -70,6 +70,7 @@ html.light .digest-page{--green:#047857;--gold:#a16207}
 
 /* the archive */
 .digest-archive{border-top:1px solid var(--line);padding-block:64px 90px}
+.digest-filters input,.digest-filters select{height:44px}
 .digest-filters select{min-width:200px}
 .digest-filters label:nth-child(3) select{min-width:280px}
 .digest-list{border-top:1px solid var(--line)}
