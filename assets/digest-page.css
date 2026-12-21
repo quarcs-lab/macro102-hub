@@ -57,7 +57,9 @@ nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--panel);border-col
 button{border-radius:8px;border:1px solid var(--rule);font-size:13.5px}
 button.p{background:linear-gradient(110deg,#366de4,#6856c8);color:#fff;border-color:transparent}
 input[type=range]{accent-color:var(--blue)}
-.ctrl output{color:var(--blue)}
+.ctrl output{color:var(--blue);margin-left:auto;padding-left:10px}
+.ctrl label{gap:4px;align-items:baseline;font-size:14px}
+.plot{height:400px}
 pre{border-radius:12px}
 .layer{border-top-width:2px}
 button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline-color:var(--blue)}
