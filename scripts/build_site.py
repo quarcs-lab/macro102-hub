@@ -31,13 +31,14 @@ def relocate(s):
  return re.sub(r'(href|src|data-podcast)="(?!https?:|#|mailto:|data:|//|index\.html|tutors\.html|\.\./)([^"]*)"',r'\1="../\2"',s)
 def page(name,title,description,body,lang='en'):
  S=I18N[lang]; C=S['chrome']; home=name=='index.html'; book=BOOK if lang=='en' else BOOK+lang+'/'
- urls=['index.html',book,'podcasts.html','tutors.html','for-ai.html','data-apps.html','figure-apps.html','snapshots.html','digest.html']   # the PWT, WEO and GMD Snapshots share one tab (snapshots.html)
- if name=='podcasts-ja.html': urls[2]='podcasts-ja.html'
+ urls=['index.html',book,'videos.html','podcasts.html','tutors.html','for-ai.html','data-apps.html','figure-apps.html','snapshots.html','digest.html']   # the PWT, WEO and GMD Snapshots share one tab (snapshots.html)
+ if name=='podcasts-ja.html': urls[3]='podcasts-ja.html'
  links=''.join(f'<a href="{url}"'+(' aria-current="page"' if url==name else '')+f'>{label}</a>' for label,url in zip(C['nav'],urls))
  extra=('<link rel="stylesheet" href="'+versioned('assets/home.css')+'">') if home else ''
  if name in ('data-apps.html','figure-apps.html','snapshots.html'): extra='<link rel="stylesheet" href="'+versioned('assets/apps.css')+'">'
  if name=='podcasts.html': extra=player_assets+'<link rel="stylesheet" href="'+versioned('assets/podcasts.css')+'"><script src="'+versioned('assets/podcasts.js')+'" defer></script>'
  if name=='podcasts-ja.html': extra=player_assets+'<link rel="stylesheet" href="'+versioned('assets/podcasts.css')+'">'
+ if name=='videos.html': extra='<link rel="stylesheet" href="'+versioned('assets/podcasts.css')+'"><link rel="stylesheet" href="'+versioned('assets/videos.css')+'"><script src="'+versioned('assets/videos.js')+'" defer></script>'   # the AI Videos page reuses the AI Podcasts layout
  if name=='tracker.html': extra='<link rel="stylesheet" href="'+versioned('assets/apps.css')+'"><link rel="stylesheet" href="'+versioned('assets/tracker.css')+'"><script src="'+versioned('assets/tracker.js')+'" defer></script>'
  if name=='digest.html': extra='<link rel="stylesheet" href="'+versioned('assets/digest.css')+'"><script src="'+versioned('assets/digest.js')+'" defer></script>'
  if name=='tutors.html': extra='<link rel="stylesheet" href="'+versioned('assets/ai.css')+'"><link rel="stylesheet" href="'+versioned('assets/tutors.css')+'"><script src="'+versioned('assets/ai.js')+'" defer></script>'
@@ -242,4 +243,5 @@ exec((R/'scripts/build_tutors.py').read_text())   # the AI notebook page (tutors
 exec((R/'scripts/build_for_ai.py').read_text())   # the For AI page (for-ai.html)
 exec((R/'scripts/build_digest.py').read_text())   # the Macro Digest (digest.html) and Snapshots (snapshots.html) pages
 exec((R/'scripts/build_tracker.py').read_text())   # the Macro Tracker (tracker.html), linked from the Macro Digest page
-print('Built nine static pages.')
+exec((R/'scripts/build_videos.py').read_text())   # the AI Videos page (videos.html), from data/videos.json
+print('Built ten static pages.')

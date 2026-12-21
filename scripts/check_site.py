@@ -124,6 +124,18 @@ for s in ('pwt-snapshots.html','weo-snapshots.html','gmd-snapshots.html','bolivi
 for f in [*R.glob('*.html'),*(R/l/n for l in ('es','ja') for n in ('index.html','tutors.html'))]:
  nav=re.search(r'<nav id="navigation".*?</nav>',f.read_text(),re.S)
  if not nav or 'snapshots.html"' not in nav.group(0) or 'digest.html"' not in nav.group(0):errors.append(f'{f.name}: navigation lacks the Snapshots or Macro Digest tab')
+# The AI Videos page (scripts/build_videos.py, data/videos.json): a card for each of the 21 chapters, each lecture of
+# data/videos.json with its thumbnail and, once on YouTube, its player; every page's navigation has the tab, before AI Podcasts
+vp=(R/'videos.html').read_text() if (R/'videos.html').is_file() else ''
+if not vp:errors.append('videos.html is missing')
+elif vp.count('<article class="episode resource')!=21:errors.append('videos.html: not 21 chapter cards')
+for v in json.loads((R/'data/videos.json').read_text())['videos'] if (R/'data/videos.json').is_file() else []:
+ if not (R/v['thumbnail']).is_file():errors.append(f'data/videos.json: {v["id"]} thumbnail {v["thumbnail"]} missing')
+ if v['status']=='published' and f'data-video="{v["youtube_id"]}"' not in vp:errors.append(f'videos.html: no player for {v["id"]}')
+ if v['status'] not in ('published','ready'):errors.append(f'data/videos.json: {v["id"]} has an unknown status')
+for f in [*R.glob('*.html'),*(R/l/n for l in ('es','ja') for n in ('index.html','tutors.html'))]:
+ nav=re.search(r'<nav id="navigation".*?</nav>',f.read_text(),re.S)
+ if not nav or not re.search(r'href="(\.\./)?videos\.html"[^<]*>[^<]*</a><a href="(\.\./)?podcasts(-ja)?\.html"',nav.group(0)):errors.append(f'{f.name}: navigation lacks the AI Videos tab before AI Podcasts')
 # The AI notebook page (scripts/build_tutors.py, data/tutors/*.json) exists in English, Spanish and Japanese: each
 # version's nav tab stays on the notebook pages, every image is there (the hero and screenshots with alt text), and only its buttons
 # and text open the Gemini notebook itself

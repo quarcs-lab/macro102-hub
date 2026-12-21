@@ -1,0 +1,123 @@
+{
+ "about": "AI video lectures of the book's chapters (create-video-lectures skill in the private macro102 repo, vl_hub.py). status: published (on YouTube, unlisted) or ready (made, not yet uploaded); chapters not listed are in production.",
+ "playlist": null,
+ "videos": [
+  {
+   "chapter": 1,
+   "id": "ch01",
+   "duration": 889.3,
+   "parts": [
+    "The questions and the facts",
+    "How a model works",
+    "Long run, short run and policy"
+   ],
+   "pauses": 2,
+   "thumbnail": "assets/videos/ch01.jpg",
+   "status": "ready"
+  },
+  {
+   "chapter": 2,
+   "id": "ch02",
+   "duration": 892.4,
+   "parts": [
+    "The facts",
+    "The accounting framework",
+    "Uses and limits"
+   ],
+   "pauses": 2,
+   "thumbnail": "assets/videos/ch02.jpg",
+   "status": "ready"
+  },
+  {
+   "chapter": 3,
+   "id": "ch03",
+   "duration": 869.1,
+   "parts": [
+    "The long-run facts",
+    "The mathematics of growth",
+    "Across countries and people"
+   ],
+   "pauses": 2,
+   "thumbnail": "assets/videos/ch03.jpg",
+   "status": "ready"
+  },
+  {
+   "chapter": 4,
+   "id": "ch04",
+   "duration": 892.7,
+   "parts": [
+    "The production model",
+    "The model meets the data",
+    "TFP and institutions"
+   ],
+   "pauses": 2,
+   "thumbnail": "assets/videos/ch04.jpg",
+   "status": "ready"
+  },
+  {
+   "chapter": 5,
+   "id": "ch05",
+   "duration": 882.0,
+   "parts": [
+    "The Solow model",
+    "Experiments",
+    "The model meets the data"
+   ],
+   "pauses": 2,
+   "thumbnail": "assets/videos/ch05.jpg",
+   "status": "ready"
+  },
+  {
+   "chapter": 6,
+   "id": "ch06",
+   "duration": 870.2,
+   "parts": [
+    "Why ideas are different",
+    "The Romer model",
+    "Ideas in the data"
+   ],
+   "pauses": 2,
+   "thumbnail": "assets/videos/ch06.jpg",
+   "status": "ready"
+  },
+  {
+   "chapter": 7,
+   "id": "ch07",
+   "duration": 856.6,
+   "parts": [
+    "Who works, and at what wage",
+    "Unemployment",
+    "Wages, skills and inequality"
+   ],
+   "pauses": 2,
+   "thumbnail": "assets/videos/ch07.jpg",
+   "status": "ready"
+  },
+  {
+   "chapter": 8,
+   "id": "ch08",
+   "duration": 881.2,
+   "parts": [
+    "Measuring inflation",
+    "Money and prices",
+    "Interest rates and deficits"
+   ],
+   "pauses": 2,
+   "thumbnail": "assets/videos/ch08.jpg",
+   "status": "ready"
+  },
+  {
+   "chapter": 9,
+   "id": "ch09",
+   "duration": 888.4,
+   "parts": [
+    "Measuring the cycle",
+    "The Phillips curve",
+    "Okun's law and policy"
+   ],
+   "pauses": 2,
+   "thumbnail": "assets/videos/ch09.jpg",
+   "status": "ready"
+  }
+ ]
+}
