@@ -11,19 +11,20 @@
   const root = document.documentElement;
   // The book's palette (BLUE #16528c, TEAL #008070, GREEN #7fb23a, GRAY #8a96a3) and lighter versions for dark mode.
   const PALETTE = {
-    light: { us: '#16528c', ea: '#008070', jp: '#7fb23a', bo: '#008070', bo2: '#b7791f', grid: '#e5e9f0', text: '#334155', muted: '#64748b', paper: '#ffffff', zero: '#94a3b8' },
-    dark: { us: '#5aa0d8', ea: '#2bb3a0', jp: '#a3d65c', bo: '#2bb3a0', bo2: '#f5b942', grid: 'rgba(157,179,219,.16)', text: '#e2e8f0', muted: '#a5b3cb', paper: 'rgba(0,0,0,0)', zero: '#64748b' }
+    light: { us: '#16528c', ea: '#008070', jp: '#7fb23a', bo: '#008070', bo2: '#b7791f', cl: ['#16528c', '#4a86c5', '#c0392b', '#b7791f'], cu: '#b4532a', grid: '#e5e9f0', text: '#334155', muted: '#64748b', paper: '#ffffff', zero: '#94a3b8' },
+    dark: { us: '#5aa0d8', ea: '#2bb3a0', jp: '#a3d65c', bo: '#2bb3a0', bo2: '#f5b942', cl: ['#5aa0d8', '#8dcaff', '#ff8a7a', '#f5b942'], cu: '#e0875a', grid: 'rgba(157,179,219,.16)', text: '#e2e8f0', muted: '#a5b3cb', paper: 'rgba(0,0,0,0)', zero: '#64748b' }
   };
   const isLight = () => root.classList.contains('light');
   const MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
   const xOf = d => d.length > 4 ? `${d}-15` : `${d}-07-01`;   // a month at its middle, a year at mid-year
   const label = d => d.length > 4 ? `${MONTHS[+d.slice(5, 7) - 1]} ${d.slice(0, 4)}` : d;
-  const shown = new Set(['us', 'ea', 'jp', 'bo']);
+  const shown = new Set(['us', 'ea', 'jp', 'bo', 'cl']);
   const plots = [];
 
   function colorOf(s, i, c) {
     const P = PALETTE[isLight() ? 'light' : 'dark'];
     if (s.economy === 'bo') return i === 0 ? P.bo : P.bo2;
+    if (s.economy === 'cl') return c.series.length === 1 ? P.cu : P.cl[i % P.cl.length];   // Chile: one-series charts (peso, copper) in copper
     return P[s.economy];
   }
 

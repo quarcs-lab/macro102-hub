@@ -1,11 +1,13 @@
 /* The Macro Tracker page (tracker.html, scripts/build_tracker.py): static SVG charts drawn from data/tracker/.
    Shared tokens of site.css: --bg, --surface, --surface2, --text, --muted, --line, --blue, --lavender, --coral, --green. */
-.tk-root{--us:#5aa0d8;--ea:#2bb3a0;--jp:#a3d65c;--bo:#2bb3a0;--bo2:#f5b942}
-html.light .tk-root{--us:#16528c;--ea:#008070;--jp:#7fb23a;--bo:#008070;--bo2:#b7791f}
+.tk-root{--us:#5aa0d8;--ea:#2bb3a0;--jp:#a3d65c;--bo:#2bb3a0;--bo2:#f5b942;--cl:#5aa0d8;--cl2:#8dcaff;--cl3:#ff8a7a;--cl4:#f5b942;--cu:#e0875a}
+html.light .tk-root{--us:#16528c;--ea:#008070;--jp:#7fb23a;--bo:#008070;--bo2:#b7791f;--cl:#16528c;--cl2:#4a86c5;--cl3:#c0392b;--cl4:#b7791f;--cu:#b4532a}
 .tk-page{padding-bottom:90px}
 /* series colors: the book's palette (blue, teal, green; amber for Bolivia's hand-entered series), by economy */
 #rates .tk-s1,#inflation .tk-s1{--c:var(--us)}#rates .tk-s2,#inflation .tk-s2{--c:var(--ea)}#rates .tk-s3,#inflation .tk-s3,#inflation .tk-s4,#yen .tk-s1{--c:var(--jp)}
 #bol_res .tk-s1,#bol_inf .tk-s1,#bol_fx .tk-s1{--c:var(--bo)}#bol_inf .tk-s2,#bol_fx .tk-s2{--c:var(--bo2)}
+/* Chile (issue #16): policy rate in blue, inflation in red and amber (hand-entered), the peso and copper in copper */
+#cl_rate .tk-s1{--c:var(--cl)}#cl_rate .tk-s2{--c:var(--cl2)}#cl_rate .tk-s3{--c:var(--cl3)}#cl_rate .tk-s4{--c:var(--cl4)}#cl_fx .tk-s1,#copper .tk-s1{--c:var(--cu)}
 
 /* hero: the apps pages' hero (apps.css) with the tracker illustration and the latest readings */
 .tk-feature{padding-bottom:22px}
@@ -42,6 +44,7 @@ html.light .tk-root{--us:#16528c;--ea:#008070;--jp:#7fb23a;--bo:#008070;--bo2:#b
 .tk-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 24px 18px;min-width:0;scroll-margin-top:150px;box-shadow:var(--shadow);position:relative;overflow:hidden}
 .tk-card::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--blue),var(--lavender))}
 .tk-group-bolivia .tk-card::before{background:linear-gradient(90deg,var(--bo),var(--bo2))}
+.tk-group-chile .tk-card::before{background:linear-gradient(90deg,var(--cu),var(--cl4))}
 .tk-card header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:6px}
 .tk-card h3{font-size:20px;letter-spacing:-.03em;font-weight:600;margin:0}
 .tk-unit{font-size:11px;color:var(--muted);margin:2px 0 0}
