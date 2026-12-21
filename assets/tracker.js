@@ -49,15 +49,15 @@
     const start = Math.max(first, Date.parse(`${c.from}-01-01`));
     const end = new Date(last); end.setMonth(end.getMonth() + 3);
     return {
-      paper_bgcolor: P.paper, plot_bgcolor: P.paper, height: 380,
+      paper_bgcolor: P.paper, plot_bgcolor: P.paper, height: 400,
       font: { family: 'Inter, system-ui, sans-serif', size: 12, color: P.text },
-      margin: { l: 52, r: 16, t: 44, b: 10 }, hovermode: 'closest',
+      margin: { l: 52, r: 16, t: 78, b: 10 }, hovermode: 'closest',
       hoverlabel: { bgcolor: isLight() ? '#ffffff' : '#131e33', bordercolor: P.grid, font: { color: P.text } },
-      legend: { orientation: 'h', x: 0, y: 1.14, xanchor: 'left', bgcolor: 'rgba(0,0,0,0)', font: { size: 12 } },
+      legend: { orientation: 'h', x: 0, y: 1.28, xanchor: 'left', yanchor: 'top', bgcolor: 'rgba(0,0,0,0)', font: { size: 12 } },
       xaxis: {
         type: 'date', range: [new Date(start).toISOString().slice(0, 10), end.toISOString().slice(0, 10)],
         gridcolor: P.grid, linecolor: P.grid, tickfont: { color: P.muted },
-        rangeselector: { x: 1, xanchor: 'right', y: 1.14, bgcolor: isLight() ? '#edf2f9' : '#1e293b', activecolor: isLight() ? '#c7d7ee' : '#334155', font: { size: 11, color: P.text },
+        rangeselector: { x: 1, xanchor: 'right', y: 1.02, yanchor: 'bottom', bgcolor: isLight() ? '#edf2f9' : '#1e293b', activecolor: isLight() ? '#c7d7ee' : '#334155', font: { size: 11, color: P.text },
           buttons: [{ count: 1, label: '1y', step: 'year', stepmode: 'backward' }, { count: 5, label: '5y', step: 'year', stepmode: 'backward' },
                     { count: 10, label: '10y', step: 'year', stepmode: 'backward' }, { step: 'all', label: 'All' }] },
         rangeslider: { visible: true, thickness: .07, bgcolor: isLight() ? '#f1f5f9' : 'rgba(30,41,59,.6)', bordercolor: P.grid }
