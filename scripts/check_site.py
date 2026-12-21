@@ -106,6 +106,19 @@ for g in tools['groups']:
   if f'<code>{t["name"]}</code>' not in forai:errors.append(f'for-ai.html: tool {t["name"]} missing')
 for lang in ('','es/','ja/'):
  if 'for-ai.html"' not in (R/lang/'index.html').read_text():errors.append(f'{lang}index.html: no For AI link')
+# The Macro Digest page lists every digest of data/digests.json, and every page's navigation has the Snapshots and
+# Macro Digest tabs (scripts/build_digest.py)
+dg=(R/'digest.html').read_text()
+for d in json.loads((R/'data/digests.json').read_text())['digests']:
+ for key in ('artifact','colab'):
+  if f'href="{d[key]}"' not in dg:errors.append(f'digest.html: {d["id"]} {key} link missing')
+ if f'id="digest-{d["id"]}"' not in dg:errors.append(f'digest.html: no entry for {d["id"]}')
+sn=(R/'snapshots.html').read_text()
+for s in ('pwt-snapshots.html','weo-snapshots.html','gmd-snapshots.html','bolivia-data.html'):
+ if s not in sn:errors.append(f'snapshots.html: no link to {s}')
+for f in [*R.glob('*.html'),R/'es/index.html',R/'ja/index.html']:
+ nav=re.search(r'<nav id="navigation".*?</nav>',f.read_text(),re.S)
+ if not nav or 'snapshots.html"' not in nav.group(0) or 'digest.html"' not in nav.group(0):errors.append(f'{f.name}: navigation lacks the Snapshots or Macro Digest tab')
 if a.remote:
  urls={r[key] for r in resources for key in ('book','slides','mindmap')}|{app['url'] for r in resources for app in r['apps'].values()}|{ep['audio_sources'][0]['src'] for ep in config['episodes']}
  def check(url):
