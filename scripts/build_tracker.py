@@ -12,11 +12,12 @@ def tk_rows(sid):
         return [(r['date'], float(r['value'])) for r in _csv.DictReader(f) if r['value'] not in ('', None)]
 
 
-def tk_x(date):   # a date as a year with fraction: a month at its middle, a year at mid-year
+def tk_x(date):   # a date as a year with fraction: a month or a quarter (2026-Q3) at its middle, a year at mid-year
+    if date[5:6] == 'Q': return int(date[:4]) + (int(date[6]) - .5) / 4
     return int(date[:4]) + ((int(date[5:7]) - .5) / 12 if len(date) > 4 else .5)
 
 
-def tk_label(date): return f'{MONTHS[int(date[5:7]) - 1]} {date[:4]}' if len(date) > 4 else date
+def tk_label(date): return f'{date[5:]} {date[:4]}' if date[5:6] == 'Q' else f'{MONTHS[int(date[5:7]) - 1]} {date[:4]}' if len(date) > 4 else date
 
 
 def tk_fmt(v, unit):
@@ -65,7 +66,7 @@ def tk_chart(c):
     legend = ''
     for i, sid in enumerate(c['series'], 1):
         s, rows = TSERIES[sid], data[sid]
-        tags = [s['frequency']] + (['typed in from press reports'] if s['method'] == 'manual' else [])
+        tags = [s['frequency']] + (['typed in by hand'] if s['method'] == 'manual' else [])
         legend += (f'<li><span class="tk-swatch tk-s{i}{" tk-dash" if (s["frequency"] == "annual" or s["method"] == "manual") and not bars else ""}" aria-hidden="true"></span><span class="tk-name">{esc(s["short"])}</span>'
                    f'<span class="tk-latest"><strong>{tk_fmt(rows[-1][1], c["unit"])}</strong> {tk_label(rows[-1][0])}</span><span class="tk-freq">{esc(", ".join(tags))}</span></li>')
     sources = ''.join(f'<li><a href="{esc(TSERIES[sid]["source_url"])}" target="_blank" rel="noopener">{esc(TSERIES[sid]["name"])}</a>: {esc(TSERIES[sid]["source"])}'
@@ -95,18 +96,21 @@ GROUPS = {'global': ('Central banks, prices and the yen', 'The Fed, the ECB and 
           'bolivia': ('Bolivia after the float', 'Reserves, inflation and the exchange rate of an economy that gave up its peg in 2026: the trilemma and purchasing power parity of Chapter 20, in data.', 'bolivia',
                       'La Paz at dusk, with cable cars and the Illimani mountain behind'),
           'chile': ('Chile: copper, the peso and an inflation target', 'An open, copper-exporting economy with an inflation-targeting central bank and a floating peso: the policy rule of Chapter 13 and the exchange rates of Chapter 20, in data.', 'chile',
-                    'Santiago at dusk, with its towers lit and the snow-capped Andes behind')}
-GROUP_EYEBROW = {'global': 'The world economy', 'bolivia': 'Bolivia', 'chile': 'Chile'}
+                    'Santiago at dusk, with its towers lit and the snow-capped Andes behind'),
+          'china': ('China: growth, trade and a high saving rate', 'The world’s second-largest economy, which saves more than it invests and sells the difference abroad: the IS curve of Chapter 11 and the saving and investment identity of Chapter 19, in data.', 'china',
+                    'A container ship under tall cranes at dusk, with a city skyline across the water')}
+GROUP_EYEBROW = {'global': 'The world economy', 'bolivia': 'Bolivia', 'chile': 'Chile', 'china': 'China'}
 stats = ''.join(tk_stat(sid, label) for sid, label in [('FEDFUNDS', 'Fed funds, %'), ('ECBDFR', 'ECB deposit, %'), ('JPCALL', 'Japan call rate, %'), ('US_CPI', 'U.S. inflation, %'),
                                                        ('EA_HICP', 'Euro-area inflation, %'), ('JPY_USD', 'Yen per dollar'), ('BOL_INF_M', 'Bolivia inflation, %'), ('BOL_FX_REF', 'Bolivianos per dollar'),
-                                                       ('CL_TPM', 'Chile policy rate, %'), ('CL_INF_M', 'Chile inflation, %')])
+                                                       ('CL_TPM', 'Chile policy rate, %'), ('CL_INF_M', 'Chile inflation, %'),
+                                                       ('CN_GDP_Q', 'China GDP growth, %'), ('CN_INF_M', 'China inflation, %')])
 hero_img = (f'<img class="tk-hero-img" src="assets/art/tracker-hero.jpg" alt="A miniature night city where glowing line charts rise from the rooftops like ribbons of light" width="1600" height="1067" fetchpriority="high">'
             if tk_art('tracker-hero') else '')
-hero = (f'<section class="apps-hero tk-hero shell" aria-labelledby="page-title"><div class="apps-hero-copy"><p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>Updated with each digest · U.S. · Euro area · Japan · Bolivia · Chile</p>'
+hero = (f'<section class="apps-hero tk-hero shell" aria-labelledby="page-title"><div class="apps-hero-copy"><p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>Updated with each digest · U.S. · Euro area · Japan · Bolivia · Chile · China</p>'
         f'<h1 id="page-title">Macro <span>Tracker</span></h1><p class="apps-hook">The longer line<br>behind the news.</p>'
         f'<p class="apps-description">The rates, prices and exchange rates that the weekly macro digests keep coming back to. Each week’s news is one new point on these lines. Hover to read a value, drag to zoom, pick a time range, switch economies on and off, and download any chart as a picture or as data.</p>'
         f'<div class="actions"><a class="button primary" href="#charts">Explore the charts <span aria-hidden="true">↓</span></a><a class="text-link" href="digest.html">Macro Digest <span aria-hidden="true">→</span></a></div>'
-        f'<div class="apps-facts"><span><strong>{len(TRACKER["series"])}</strong> series</span><span><strong>5</strong> economies</span><span><strong>{len(TRACKER["charts"])}</strong> interactive charts</span><span>From FRED, the World Bank and official statistics · Updated {tk_day(TRACKER["refreshed"])}</span></div></div>'
+        f'<div class="apps-facts"><span><strong>{len(TRACKER["series"])}</strong> series</span><span><strong>6</strong> economies</span><span><strong>{len(TRACKER["charts"])}</strong> interactive charts</span><span>From FRED, the World Bank and official statistics · Updated {tk_day(TRACKER["refreshed"])}</span></div></div>'
         f'<figure class="apps-feature tk-feature"><div class="apps-feature-top"><p class="eyebrow">Latest readings</p><span>{tk_day(TRACKER["refreshed"])}</span></div>{hero_img}'
         f'<ul class="tk-stats" aria-label="Latest readings">{stats}</ul></figure></section>')
 picker = ('<div class="tk-picker" role="group" aria-label="Economies to show on the charts" hidden><span>Compare</span>'
@@ -125,6 +129,6 @@ payload = {'charts': [{k: c.get(k) for k in ('id', 'title', 'unit', 'from', 'kin
 data_tag = '<script type="application/json" id="tracker-data">' + json.dumps(payload, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '</script>'
 body = (hero + f'<div class="shell tk-page" id="charts"><div class="tk-controls">{picker}<nav class="tk-toc" aria-label="Charts on this page">{toc}</nav></div>'
         + '<p class="tk-js-note" hidden>The interactive charts could not load, so the page shows static charts.</p>' + sections
-        + f'<p class="resource-note">Data last refreshed {tk_day(TRACKER["refreshed"])}. FRED and World Bank series are downloaded again by <code>scripts/refresh_tracker.py</code>; series marked “typed in from press reports” come from official statistics as reported in the press and are updated by hand when a digest finds new figures. Dashed lines and dots mark annual or hand-entered data. '
+        + f'<p class="resource-note">Data last refreshed {tk_day(TRACKER["refreshed"])}. FRED and World Bank series are downloaded again by <code>scripts/refresh_tracker.py</code>; series marked “typed in by hand” come from official statistics, read at their source or as reported in the press, and are updated by hand when a digest finds new figures. Dashed lines and dots mark annual, quarterly or hand-entered data. '
         + '<a href="digest.html">Back to the Macro Digest</a> · <a href="https://github.com/quarcs-lab/macro102-hub/tree/main/data/tracker">All data files</a></p></div>' + data_tag)
-page('tracker.html', 'Macro Tracker', 'The policy rates, inflation and exchange rates behind the weekly macro digests: the U.S., the euro area, Japan, Bolivia and Chile, in interactive charts with sources and the date of every series.', '<div class="apps-page tk-root">' + body + '</div>')
+page('tracker.html', 'Macro Tracker', 'The policy rates, inflation and exchange rates behind the weekly macro digests: the U.S., the euro area, Japan, Bolivia, Chile and China, in interactive charts with sources and the date of every series.', '<div class="apps-page tk-root">' + body + '</div>')

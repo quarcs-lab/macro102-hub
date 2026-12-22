@@ -20,7 +20,7 @@ TODAY = datetime.date.fromisoformat(a.today) if a.today else datetime.date.today
 GH = os.environ.get('GITHUB_ACTIONS') == 'true'
 errors, warnings = [], []
 COLAB = 'https://colab.research.google.com/github/quarcs-lab/macro102-hub/blob/main/'
-ECONOMIES = ['World', 'U.S.', 'Japan', 'Bolivia', 'Chile']   # Chile from 21 Dec 2026 (issue #15)
+ECONOMIES = ['World', 'U.S.', 'Japan', 'Bolivia', 'Chile', 'China']   # Chile and China from 21 Dec 2026 (issues #15 and #18)
 VERDICTS = {'held', 'partly held', 'did not hold', 'too early to tell'}
 DIGEST_FIELDS = ['id', 'week', 'title', 'summary', 'page', 'notebook', 'colab', 'cases']
 CASE_FIELDS = ['economy', 'headline', 'chapters', 'model', 'model_says', 'takeaway', 'prediction', 'sources_checked', 'i18n']
@@ -127,7 +127,7 @@ if a.remote:
 # 3. the Macro Tracker data
 meta = json.loads((R / 'data/tracker/series.json').read_text())
 series = {s['id']: s for s in meta['series']}
-STALE_DAYS = {'monthly': 75, 'annual': 550}   # how far behind today the last observation may be
+STALE_DAYS = {'monthly': 75, 'quarterly': 140, 'annual': 550}   # how far behind today the last observation may be
 for c in meta['charts']:
     for sid in c['series']:
         if sid not in series: errors.append(f'data/tracker/series.json: chart {c["id"]} uses unknown series {sid}')
@@ -138,7 +138,7 @@ for s in meta['series']:
     if not rows: errors.append(f'data/tracker/{s["id"]}.csv has no data'); continue
     last = rows[-1]['date']
     if last != s.get('last_obs'): errors.append(f'data/tracker/series.json: {s["id"]} last_obs is {s.get("last_obs")} but the file ends {last}')
-    end = datetime.date(int(last[:4]), int(last[5:7]) if len(last) > 4 else 12, 28)
+    end = datetime.date(int(last[:4]), 12 if len(last) == 4 else int(last[6]) * 3 if last[5] == 'Q' else int(last[5:7]), 28)   # 2026, 2026-Q3 or 2026-09
     behind = (TODAY - end).days
     if behind > STALE_DAYS[s['frequency']] and not s.get('ended'):   # 'ended': the source itself stopped (e.g. Chile's OECD CPI)
         warnings.append(f'Macro Tracker: {s["name"]} ends {last} ({behind} days ago)' + ('; it is typed in by hand, so update it from its source' if s['method'] == 'manual' else '; check whether the source has newer data'))
