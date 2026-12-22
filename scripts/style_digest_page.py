@@ -4,7 +4,7 @@
 
 It links assets/digest-page.css and assets/digest-page.js (the site's palette and fonts, and its saved light or dark
 theme), turns the site bar into the site's header with a theme button, puts the illustrated banner at the top of the
-header and each economy's picture at the head of its case (Chile from 21 Dec 2026, issue #15). Works on a page built from the digest template, with or
+header and each economy's picture at the head of its case (Chile and China from 21 Dec 2026, issues #15 and #18). Works on a page built from the digest template, with or
 without the site bar. The page's own text, charts and scripts are untouched.
 Running it again changes nothing. Pictures are used only if their files exist in assets/art/.
 """
@@ -18,8 +18,9 @@ ART = {'digest-hero': 'Illustration: four island cities at night, a port, a cent
        'us': 'Illustration: a petrol station and a shop on a quiet street at dusk',
        'japan': 'Illustration: the Bank of Japan building by a river at dusk',
        'bolivia': 'Illustration: cable cars over La Paz at night, Illimani behind',
-       'chile': 'Illustration: Santiago at dusk, its towers lit and the snow-capped Andes behind'}
-ECONOMIES = [('world', 'World'), ('us', 'U.S.'), ('japan', 'Japan'), ('bolivia', 'Bolivia'), ('chile', 'Chile')]   # section ids and names
+       'chile': 'Illustration: Santiago at dusk, its towers lit and the snow-capped Andes behind',
+       'china': 'Illustration: a container ship under tall cranes at dusk, a city skyline across the water'}
+ECONOMIES = [('world', 'World'), ('us', 'U.S.'), ('japan', 'Japan'), ('bolivia', 'Bolivia'), ('chile', 'Chile'), ('china', 'China')]   # section ids and names
 MARK = '<!-- site style: scripts/style_digest_page.py -->'
 
 
@@ -46,7 +47,7 @@ def style(html):
                           + r'" decoding="async"><span>' + ' · '.join(n for e, n in ECONOMIES if f'id="{e}"' in html) + r'</span></figure>\n\2', html, count=1)
         assert n == 1, 'header not found'
     for eco, _ in ECONOMIES:
-        if not have(eco) or f'id="{eco}"' not in html:   # a page may have fewer cases (before Chile was added)
+        if not have(eco) or f'id="{eco}"' not in html:   # a page may have fewer cases (before Chile and China were added)
             continue
         pat = re.compile(r'(<section class="band[^"]*" id="' + eco + r'">\s*<div class="in">\s*)<div class="case-head">(.*?</h2>)</div>', re.S)
         html, n = pat.subn(lambda m: m.group(1) + f'<div class="case-head has-art"><img class="case-art" src="../../assets/art/{eco}.jpg" alt="{ART[eco]}" loading="lazy" decoding="async"><div>'

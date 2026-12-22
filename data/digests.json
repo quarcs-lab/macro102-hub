@@ -10,11 +10,11 @@
    "notebook": "digests/<id>/notebook.ipynb, the notebook kept in this repository",
    "colab": "https://colab.research.google.com/github/quarcs-lab/macro102-hub/blob/main/<notebook>, Colab opening the notebook from GitHub",
    "colab_drive": "optional: the older copy in Google Drive (kept, not linked from the site)",
-   "cases": "five cases, World, U.S., Japan, Bolivia, Chile in that order (Chile from 21 Dec 2026; see case)",
+   "cases": "six cases, World, U.S., Japan, Bolivia, Chile, China in that order (Chile and China from 21 Dec 2026; see case)",
    "followups": "optional list of 'What happened next' follow-ups (see followup); [] when there is none"
   },
   "case": {
-   "economy": "World | U.S. | Japan | Bolivia | Chile",
+   "economy": "World | U.S. | Japan | Bolivia | Chile | China",
    "headline": "the case's headline",
    "chapters": "book chapter ids, e.g. ['ch13']",
    "model": "the book model used, in a few words",
@@ -39,8 +39,8 @@
   {
    "id": "2026-12-21",
    "week": "Week of 21 December 2026",
-   "title": "Three central banks raise rates into an energy shock, while Bolivia rebuilds after its float",
-   "summary": "The ECB, the Bank of Japan and Chile's central bank all tighten, cheaper gasoline keeps U.S. shoppers spending, and IMF money rebuilds Bolivia's reserves after the boliviano was set free. Five short cases, each read through the book's models.",
+   "title": "Three central banks raise rates into an energy shock, China leans on exports, and Bolivia rebuilds after its float",
+   "summary": "The ECB, the Bank of Japan and Chile's central bank all tighten, cheaper gasoline keeps U.S. shoppers spending, China's exports jump while spending at home stalls, and IMF money rebuilds Bolivia's reserves after the boliviano was set free. Six short cases, each read through the book's models.",
    "page": "digests/2026-12-21/",
    "notebook": "digests/2026-12-21/notebook.ipynb",
    "colab": "https://colab.research.google.com/github/quarcs-lab/macro102-hub/blob/main/digests/2026-12-21/notebook.ipynb",
@@ -153,6 +153,28 @@
        "headline": "チリは生産が落ち込む中で利上げ、インフレ率が5%に向かうため",
        "model_says": "目標3%に対してインフレ率が4.8%なので、生産が減っていても政策ルールはより高い実質金利を求める。燃料高とペソ安は価格ショックであり、インフレを高め生産を減らす。自然な実質金利を1%とすると、ルールが示す名目金利は約5.1%で、新しい4.75%を上回る。",
        "takeaway": "価格ショックの後は、景気後退の中でもルールは利上げを求める。"
+      }
+     }
+    },
+    {
+     "economy": "China",
+     "headline": "China sells more to the world while spending at home stalls",
+     "chapters": ["ch11", "ch19"],
+     "model": "the IS curve and saving minus investment",
+     "model_says": "Weak consumption and a slump in investment pull the IS curve to the left, and an export boom pushes it part of the way back. Because net exports always equal saving minus investment, a country that keeps saving while it invests less at home must run a larger trade surplus.",
+     "takeaway": "A trade surplus is saving that is not invested at home.",
+     "prediction": "If spending at home does not recover, official GDP growth for the fourth quarter of 2026 (out in January 2027) stays near or below 4.5% with net exports again adding about 1 point or more to growth in 2026, twelve-month inflation stays below 1.5%, and the loan prime rate is held at 3.0% or cut, not raised.",
+     "sources_checked": "2026-12-22",
+     "i18n": {
+      "es": {
+       "headline": "China vende más al mundo mientras el gasto interno se estanca",
+       "model_says": "El consumo débil y la caída de la inversión desplazan la curva IS a la izquierda, y el auge de las exportaciones la devuelve en parte. Como las exportaciones netas siempre son iguales al ahorro menos la inversión, un país que sigue ahorrando pero invierte menos en casa debe tener un superávit comercial mayor.",
+       "takeaway": "Un superávit comercial es ahorro que no se invierte en el país."
+      },
+      "ja": {
+       "headline": "中国は世界への輸出を伸ばす一方、国内の支出は停滞",
+       "model_says": "消費の弱さと投資の落ち込みがIS曲線を左に動かし、輸出の急増がその一部を押し戻す。純輸出は常に貯蓄から投資を引いたものに等しいので、貯蓄を続けながら国内投資を減らす国では、貿易黒字が大きくなる。",
+       "takeaway": "貿易黒字とは、国内で投資されなかった貯蓄である。"
       }
      }
     }

@@ -6,7 +6,7 @@
 :root{--bg:light-dark(#f7f9fc,#0b1425);--ink:light-dark(#182a44,#edf2fb);--mut:light-dark(#526580,#9eafc7);--red:light-dark(#b94233,#ffa698);
   --slate:light-dark(#16528c,#5aa0d8);--teal:light-dark(#008070,#2bb3a0);--green:light-dark(#5b8c1f,#a3d65c);--panel:light-dark(#edf2f9,#14233a);
   --panel2:light-dark(#ffffff,#111e33);--rule:light-dark(#d6dfec,#26364d);
-  --blue:light-dark(#2462b9,#8dcaff);--lavender:light-dark(#6b50b3,#bcaaff);--surface:light-dark(#ffffff,#111e33);--shadow:light-dark(0 20px 60px #29456714,0 25px 80px #03091455);--copper:light-dark(#a8541f,#e0875a)}
+  --blue:light-dark(#2462b9,#8dcaff);--lavender:light-dark(#6b50b3,#bcaaff);--surface:light-dark(#ffffff,#111e33);--shadow:light-dark(0 20px 60px #29456714,0 25px 80px #03091455);--copper:light-dark(#a8541f,#e0875a);--plum:light-dark(#a8275f,#f58bb8)}
 body{-webkit-font-smoothing:antialiased;font-size:15.5px}
 h1,h2,h3{font-family:Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-.035em;line-height:1.15}
 h1{font-size:clamp(34px,4.6vw,56px);letter-spacing:-.05em}
@@ -47,7 +47,7 @@ nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--panel);border-col
 .case-head.has-art>div{padding:26px 30px;align-self:center}
 .case-head.has-art h2{margin:0}
 .kicker{color:var(--blue);font-size:11px;font-weight:650;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
-#world .kicker{color:var(--lavender)}#us .kicker{color:var(--blue)}#japan .kicker{color:var(--red)}#bolivia .kicker{color:var(--teal)}#chile .kicker{color:var(--copper)}
+#world .kicker{color:var(--lavender)}#us .kicker{color:var(--blue)}#japan .kicker{color:var(--red)}#bolivia .kicker{color:var(--teal)}#chile .kicker{color:var(--copper)}#china .kicker{color:var(--plum)}
 
 /* panels, equations, labs and buttons: rounded, as on the site */
 .panel,.ex{border-radius:14px;border:1px solid var(--rule)}

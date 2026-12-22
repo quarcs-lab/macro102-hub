@@ -13,7 +13,7 @@ html.light .digest-page{--green:#047857;--gold:#a16207}
 
 /* economy tags: one color per economy, the same everywhere on the page */
 .economy{display:inline-block;flex:0 0 auto;font-size:9px;font-weight:650;letter-spacing:.12em;text-transform:uppercase;padding:3px 9px;border-radius:20px;border:1px solid currentColor;line-height:1.6;white-space:nowrap}
-.economy-world{color:var(--lavender)}.economy-us{color:var(--blue)}.economy-japan{color:var(--coral)}.economy-bolivia{color:var(--green)}.economy-chile{color:var(--gold)}
+.economy-world{color:var(--lavender)}.economy-us{color:var(--blue)}.economy-japan{color:var(--coral)}.economy-bolivia{color:var(--green)}.economy-chile{color:var(--gold)}.economy-china{color:#f58bb8}html.light .economy-china{color:#a8275f}
 
 /* the latest digest */
 .digest-feature{margin:0;min-width:0;background:linear-gradient(155deg,var(--surface),var(--bg));border:1px solid var(--line);border-radius:20px;padding:26px 28px 20px;box-shadow:var(--shadow);position:relative;overflow:hidden}

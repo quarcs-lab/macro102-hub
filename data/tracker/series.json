@@ -1,5 +1,5 @@
 {
- "about": "The Macro Tracker (tracker.html): the series the weekly macro digests keep coming back to. One CSV per series in this folder (columns date,value; monthly dates YYYY-MM, annual dates YYYY). scripts/refresh_tracker.py downloads every series whose method is fred or worldbank again and updates last_obs and last_checked; manual series are typed in from the named source and updated by hand (with last_checked) when a digest finds new figures. scripts/build_tracker.py draws the page from these files (static SVG, replaced in the browser by interactive Plotly charts, assets/tracker.js). economy: us, ea (euro area), jp, bo (Bolivia) or cl (Chile), for the page's economy selector. A series with \"ended\" has stopped at its source and is not flagged as stale.",
+ "about": "The Macro Tracker (tracker.html): the series the weekly macro digests keep coming back to. One CSV per series in this folder (columns date,value; monthly dates YYYY-MM, quarterly dates YYYY-Qn, annual dates YYYY). scripts/refresh_tracker.py downloads every series whose method is fred or worldbank again and updates last_obs and last_checked; manual series are typed in from the named source and updated by hand (with last_checked) when a digest finds new figures. scripts/build_tracker.py draws the page from these files (static SVG, replaced in the browser by interactive Plotly charts, assets/tracker.js). economy: us, ea (euro area), jp, bo (Bolivia), cl (Chile) or cn (China), for the page's economy selector. A series with \"ended\" has stopped at its source and is not flagged as stale.",
  "start": "2000-01-01",
  "refreshed": "2026-12-21",
  "charts": [
@@ -121,6 +121,84 @@
    "digests": "Copper is about half of Chile's exports, so its price moves Chile's income, the peso and the public budget.",
    "note": "Monthly average, London Metal Exchange grade A cathode, as compiled by the IMF.",
    "group": "chile"
+  },
+  {
+   "id": "cn_growth",
+   "title": "China: economic growth",
+   "unit": "% change in real GDP from a year earlier",
+   "from": "2005",
+   "series": [
+    "CN_GDP",
+    "CN_GDP_Q"
+   ],
+   "digests": "Slower growth as a country catches up is what the Solow model (Chapter 5) predicts; the quarters show the short run (Chapter 9).",
+   "note": "Annual growth (World Bank) and, from 2020, official quarterly figures. China's official growth figures are debated: the Bank of Finland (BOFIT) and private analysts estimate slower growth.",
+   "group": "china"
+  },
+  {
+   "id": "cn_rate",
+   "title": "China: lending rate and inflation",
+   "unit": "percent",
+   "from": "2015",
+   "series": [
+    "CN_LPR",
+    "CN_CPI",
+    "CN_INF_M"
+   ],
+   "digests": "The loan rate minus inflation is the real rate that borrowers face (Chapter 12). With inflation near zero, a low loan rate is not so low in real terms.",
+   "note": "The one-year loan prime rate is the benchmark for company loans; the series starts in February 2020. The government's goal for inflation in 2026 is around 2%. FRED's inflation series stops in April 2025, so later months come from China's statistics office (NBS).",
+   "group": "china"
+  },
+  {
+   "id": "cn_trade",
+   "title": "China: exports and imports",
+   "unit": "US$ billion a month",
+   "from": "2015",
+   "series": [
+    "CN_EXP",
+    "CN_IMP"
+   ],
+   "digests": "The gap between the two lines is the trade balance of Chapter 19. A trade boom shifts the IS curve (Chapter 11) to the right.",
+   "note": "Goods only, seasonally adjusted by the OECD. The dates of the Lunar New Year still cause jumps in January and February. Exports can lag imports by a few months in this source.",
+   "group": "china"
+  },
+  {
+   "id": "cn_saving",
+   "title": "China: saving and investment",
+   "unit": "% of GDP",
+   "from": "2000",
+   "series": [
+    "CN_SAV",
+    "CN_INV"
+   ],
+   "digests": "Net exports equal saving minus investment (Chapter 19): the gap between the lines is what China lends to the rest of the world.",
+   "note": "Annual, World Bank. Saving is GDP minus household and government consumption. Investment for 2025 is not out yet.",
+   "group": "china"
+  },
+  {
+   "id": "cn_ca",
+   "title": "China: current account",
+   "unit": "% of GDP",
+   "from": "2000",
+   "kind": "bars",
+   "series": [
+    "CN_CA"
+   ],
+   "digests": "A surplus means that China buys foreign assets (Chapter 19). Another country's deficit is the other side of it.",
+   "note": "Annual, World Bank.",
+   "group": "china"
+  },
+  {
+   "id": "cn_fx",
+   "title": "China: the yuan",
+   "unit": "yuan per U.S. dollar",
+   "from": "2015",
+   "series": [
+    "CN_FX"
+   ],
+   "digests": "China manages its exchange rate and limits capital flows, which is one corner of the trilemma (Chapter 20). Up means a weaker yuan.",
+   "note": "Monthly average of daily rates.",
+   "group": "china"
   }
  ],
  "series": [
@@ -391,6 +469,157 @@
    "source_url": "https://fred.stlouisfed.org/series/PCOPPUSDM",
    "last_obs": "2026-10",
    "last_checked": "2026-12-21"
+  },
+  {
+   "id": "CN_GDP",
+   "name": "China: real GDP growth, annual",
+   "short": "Annual",
+   "economy": "cn",
+   "frequency": "annual",
+   "method": "worldbank",
+   "code": "NY.GDP.MKTP.KD.ZG",
+   "country": "CHN",
+   "source": "World Bank, World Development Indicators",
+   "source_url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=CN",
+   "last_obs": "2025",
+   "last_checked": "2026-12-22"
+  },
+  {
+   "id": "CN_GDP_Q",
+   "name": "China: real GDP growth from a year earlier, by quarter",
+   "short": "Quarterly",
+   "economy": "cn",
+   "frequency": "quarterly",
+   "method": "manual",
+   "source": "National Bureau of Statistics of China, preliminary accounts of GDP for the third quarter of 2026 (21 Oct 2026); 2020 from the accounts for the fourth quarter of 2025",
+   "source_url": "https://www.stats.gov.cn/english/PressRelease/202610/t20261021_1965671.html",
+   "last_obs": "2026-Q3",
+   "last_checked": "2026-12-22"
+  },
+  {
+   "id": "CN_LPR",
+   "name": "China: one-year loan prime rate, end of month",
+   "short": "Loan prime rate, 1 year",
+   "economy": "cn",
+   "frequency": "monthly",
+   "method": "manual",
+   "source": "People's Bank of China: changes as listed by global-rates.com; the 3.0% of December 2026 from Xinhua, 21 Dec 2026",
+   "source_url": "https://www.global-rates.com/en/interest-rates/central-banks/12/chinese-pbc-loan-prime-rate",
+   "last_obs": "2026-12",
+   "last_checked": "2026-12-22"
+  },
+  {
+   "id": "CN_CPI",
+   "name": "China: consumer prices, change from a year earlier (OECD, to April 2025)",
+   "short": "Inflation (OECD)",
+   "economy": "cn",
+   "frequency": "monthly",
+   "method": "fred",
+   "code": "CPALTT01CNM659N",
+   "opts": {},
+   "source": "OECD Main Economic Indicators, via FRED (the series ends in April 2025)",
+   "source_url": "https://fred.stlouisfed.org/series/CPALTT01CNM659N",
+   "last_obs": "2025-04",
+   "last_checked": "2026-12-22",
+   "ended": "The OECD series on FRED stops in April 2025; later months come from CN_INF_M."
+  },
+  {
+   "id": "CN_INF_M",
+   "name": "China: twelve-month CPI inflation from May 2025",
+   "short": "Inflation (NBS)",
+   "economy": "cn",
+   "frequency": "monthly",
+   "method": "manual",
+   "source": "National Bureau of Statistics of China, monthly CPI releases; read at the source for May, June and August to October 2025 and for October and November 2026, the other months as tabulated by inflationtool.com and global-rates.com",
+   "source_url": "https://www.stats.gov.cn/english/PressRelease/202612/t20261210_1966056.html",
+   "last_obs": "2026-11",
+   "last_checked": "2026-12-22"
+  },
+  {
+   "id": "CN_EXP",
+   "name": "China: exports of goods, US$ billion a month, seasonally adjusted",
+   "short": "Exports",
+   "economy": "cn",
+   "frequency": "monthly",
+   "method": "fred",
+   "code": "XTEXVA01CNM667S",
+   "opts": {},
+   "source": "OECD Main Economic Indicators, via FRED",
+   "source_url": "https://fred.stlouisfed.org/series/XTEXVA01CNM667S",
+   "last_obs": "2026-09",
+   "last_checked": "2026-12-22",
+   "scale": 1000000000
+  },
+  {
+   "id": "CN_IMP",
+   "name": "China: imports of goods, US$ billion a month, seasonally adjusted",
+   "short": "Imports",
+   "economy": "cn",
+   "frequency": "monthly",
+   "method": "fred",
+   "code": "XTIMVA01CNM667S",
+   "opts": {},
+   "source": "OECD Main Economic Indicators, via FRED",
+   "source_url": "https://fred.stlouisfed.org/series/XTIMVA01CNM667S",
+   "last_obs": "2026-11",
+   "last_checked": "2026-12-22",
+   "scale": 1000000000
+  },
+  {
+   "id": "CN_SAV",
+   "name": "China: gross domestic saving, % of GDP",
+   "short": "Saving",
+   "economy": "cn",
+   "frequency": "annual",
+   "method": "worldbank",
+   "code": "NY.GDS.TOTL.ZS",
+   "country": "CHN",
+   "source": "World Bank, World Development Indicators",
+   "source_url": "https://data.worldbank.org/indicator/NY.GDS.TOTL.ZS?locations=CN",
+   "last_obs": "2025",
+   "last_checked": "2026-12-22"
+  },
+  {
+   "id": "CN_INV",
+   "name": "China: gross capital formation (investment), % of GDP",
+   "short": "Investment",
+   "economy": "cn",
+   "frequency": "annual",
+   "method": "worldbank",
+   "code": "NE.GDI.TOTL.ZS",
+   "country": "CHN",
+   "source": "World Bank, World Development Indicators",
+   "source_url": "https://data.worldbank.org/indicator/NE.GDI.TOTL.ZS?locations=CN",
+   "last_obs": "2024",
+   "last_checked": "2026-12-22"
+  },
+  {
+   "id": "CN_CA",
+   "name": "China: current account balance, % of GDP",
+   "short": "Current account",
+   "economy": "cn",
+   "frequency": "annual",
+   "method": "worldbank",
+   "code": "BN.CAB.XOKA.GD.ZS",
+   "country": "CHN",
+   "source": "World Bank, World Development Indicators",
+   "source_url": "https://data.worldbank.org/indicator/BN.CAB.XOKA.GD.ZS?locations=CN",
+   "last_obs": "2025",
+   "last_checked": "2026-12-22"
+  },
+  {
+   "id": "CN_FX",
+   "name": "Chinese yuan per U.S. dollar",
+   "short": "Yuan per dollar",
+   "economy": "cn",
+   "frequency": "monthly",
+   "method": "fred",
+   "code": "EXCHUS",
+   "opts": {},
+   "source": "Board of Governors of the Federal Reserve System, via FRED",
+   "source_url": "https://fred.stlouisfed.org/series/EXCHUS",
+   "last_obs": "2026-11",
+   "last_checked": "2026-12-22"
   }
  ]
 }

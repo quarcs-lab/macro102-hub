@@ -1,7 +1,8 @@
 """Download the Macro Tracker series again and rewrite data/tracker/ (tracker.html is built from those files).
 
 The series are listed in data/tracker/series.json. Each one is fetched from its public source with no API key:
-  method "fred"       FRED, monthly; `opts` holds FRED options (fq/fam/transformation). With the environment variable
+  method "fred"       FRED, monthly; `opts` holds FRED options (fq/fam/transformation) and
+                      `scale` divides the values (1e9 turns dollars into billions). With the environment variable
                       FRED_API_KEY set (a free key; in GitHub Actions the repository secret FRED_API_KEY) it uses FRED's
                       official API; without it, the CSV download (fredgraph.csv), which FRED may refuse from cloud machines
   method "worldbank"  the World Bank API (api.worldbank.org/v2), annual
@@ -39,7 +40,8 @@ def fred(s, start):
         q = {'id': s['code'], 'cosd': start, **opts}
         rows = list(csv.reader(io.StringIO(get('https://fred.stlouisfed.org/graph/fredgraph.csv?' + urllib.parse.urlencode(q)))))
         pairs = [(r[0], r[1]) for r in rows[1:] if len(r) >= 2]
-    return [(d[:7], round(float(v), 4)) for d, v in pairs if v.strip() not in ('', '.')]   # monthly: keep YYYY-MM
+    scale = s.get('scale', 1)
+    return [(d[:7], round(float(v) / scale, 4)) for d, v in pairs if v.strip() not in ('', '.')]   # monthly: keep YYYY-MM
 
 
 def worldbank(s, start):
