@@ -99,7 +99,7 @@ footer{font-size:14px;color:var(--mut)}
 
 <header class="band">
 <div class="in">
-<figure class="digest-banner"><img src="../../assets/art/digest-hero.jpg" alt="Illustration: four island cities at night, a port, a central bank, Tokyo and La Paz, joined by arcs of light" decoding="async"><span>World · U.S. · Japan · Bolivia · Chile</span></figure>
+<figure class="digest-banner"><img src="../../assets/art/digest-hero.jpg" alt="Illustration: four island cities at night, a port, a central bank, Tokyo and La Paz, joined by arcs of light" decoding="async"><span>World · U.S. · Japan · Bolivia · Chile · China</span></figure>
 <span class="tab">Macro digest · week of 21 December 2026</span>
 <h1>Three central banks raise rates into an energy shock, China leans on exports, and Bolivia rebuilds after its float</h1>
 <p class="dek">Six news stories, read through the models of <em>Data Science and Macroeconomic Models</em> (Mendez, 2026). For each one: what happened, how the model works, sliders to move the model yourself, the real data, and questions to check your understanding. No prior reading needed.</p>
@@ -483,8 +483,8 @@ footer{font-size:14px;color:var(--mut)}
 <!-- CHINA -->
 <section class="band alt" id="china">
 <div class="in">
-<div class="case-head"><div class="kicker">China · Chapter 11, the IS curve, and Chapter 19, saving, investment and trade</div>
-<h2>China sells more to the world while spending at home stalls</h2></div>
+<div class="case-head has-art"><img class="case-art" src="../../assets/art/china.jpg" alt="Illustration: a container ship under tall cranes at dusk, a city skyline across the water" loading="lazy" decoding="async"><div><div class="kicker">China · Chapter 11, the IS curve, and Chapter 19, saving, investment and trade</div>
+<h2>China sells more to the world while spending at home stalls</h2></div></div>
 <div class="grid2">
 <div>
 <h3 style="margin-top:.6em">The news</h3>
@@ -523,9 +523,9 @@ footer{font-size:14px;color:var(--mut)}
 <h3>Try it: can exports fill the hole left by spending at home?</h3>
 <div class="btns"><button class="p" id="n-pre" type="button">Apply this week's case</button><button id="n-nox" type="button">Without the export boom</button><button id="n-inf" type="button">If inflation were 2%</button></div>
 <div class="ctrls">
-<div class="ctrl"><label for="n-c">Consumption shock, change in <span class="tex" data-t="\bar{a}_c"></span><output id="n-c-v"></output></label><input id="n-c" type="range" min="-4" max="4" step="0.25" value="-1"><div class="h">Weak retail sales: below zero</div></div>
-<div class="ctrl"><label for="n-i">Investment shock, change in <span class="tex" data-t="\bar{a}_i"></span><output id="n-i-v"></output></label><input id="n-i" type="range" min="-5" max="3" step="0.25" value="-2"><div class="h">The property slump: below zero</div></div>
-<div class="ctrl"><label for="n-x">Net export shock, change in <span class="tex" data-t="\bar{a}_{ex} - \bar{a}_{im}"></span><output id="n-x-v"></output></label><input id="n-x" type="range" min="-3" max="4" step="0.25" value="2"><div class="h">The AI and chip boom: above zero</div></div>
+<div class="ctrl"><label for="n-c">Consumption <span class="tex" data-t="\bar{a}_c"></span><output id="n-c-v"></output></label><input id="n-c" type="range" min="-4" max="4" step="0.25" value="-1"><div class="h">Shock, in points. Weak retail sales: below zero</div></div>
+<div class="ctrl"><label for="n-i">Investment <span class="tex" data-t="\bar{a}_i"></span><output id="n-i-v"></output></label><input id="n-i" type="range" min="-5" max="3" step="0.25" value="-2"><div class="h">Shock, in points. Property slump: below zero</div></div>
+<div class="ctrl"><label for="n-x">Net exports <span class="tex" data-t="\bar{a}_{ex} - \bar{a}_{im}"></span><output id="n-x-v"></output></label><input id="n-x" type="range" min="-3" max="4" step="0.25" value="2"><div class="h">Shock, in points. AI and chip boom: above zero</div></div>
 <div class="ctrl"><label for="n-n">Loan rate <span class="tex" data-t="i_t"></span>, %<output id="n-n-v"></output></label><input id="n-n" type="range" min="0" max="5" step="0.1" value="3"><div class="h">One-year loan prime rate: 3.0%</div></div>
 <div class="ctrl"><label for="n-p">Inflation <span class="tex" data-t="\pi_t"></span>, %<output id="n-p-v"></output></label><input id="n-p" type="range" min="-1" max="4" step="0.1" value="0.6"><div class="h">NBS, November 2026: 0.6%</div></div>
 <div class="ctrl"><label for="n-r">Normal real rate <span class="tex" data-t="\bar{r}"></span>, %<output id="n-r-v"></output></label><input id="n-r" type="range" min="0" max="5" step="0.1" value="2"><div class="h">Unobserved: our assumption, try others</div></div>
@@ -537,7 +537,7 @@ footer{font-size:14px;color:var(--mut)}
 
 <div class="lab">
 <h3>Try it: why a surplus is saving minus investment</h3>
-<div class="btns"><button class="p" id="m-24" type="button">China in 2024</button><button id="m-25" type="button">China in 2025: less investment</button><button id="m-re" type="button">If households consumed 3 points more</button></div>
+<div class="btns"><button id="m-24" type="button">China in 2024</button><button class="p" id="m-25" type="button">China in 2025: less investment</button><button id="m-re" type="button">If households consumed 3 points more</button></div>
 <div class="ctrls">
 <div class="ctrl"><label for="m-c">Household consumption, % of GDP<output id="m-c-v"></output></label><input id="m-c" type="range" min="34" max="60" step="0.1" value="40.2"><div class="h">World Bank, 2024: 40.0%</div></div>
 <div class="ctrl"><label for="m-g">Government consumption, % of GDP<output id="m-g-v"></output></label><input id="m-g" type="range" min="12" max="24" step="0.1" value="16.7"><div class="h">World Bank, 2024: 16.7%</div></div>
@@ -557,7 +557,7 @@ footer{font-size:14px;color:var(--mut)}
 <div class="layer d"><h4>What the data say</h4><p>From 2024 to 2025 China's saving barely moved (43.3% to 43.1% of GDP), while net exports rose from 2.9% to 4.2%, so investment fell to about 38.9%. In 2026 the <a href="https://thedocs.worldbank.org/en/doc/6e7eeab953424bb554f67350d048e50f-0070012026/original/CEU-December-2026-EN.pdf">World Bank</a> puts the current account surplus at 5.0% of GDP in the third quarter, reports that households are saving more (32.9% of income, up from 32.0%), and notes that import volumes fell 2% even as higher prices raised the import bill.</p></div>
 <div class="layer r"><h4>Our reasoning</h4><p>Lower <span class="tex" data-t="\bar{a}_c"></span> and <span class="tex" data-t="\bar{a}_i"></span> pull the IS curve left; higher <span class="tex" data-t="\bar{a}_{ex}"></span> pushes part of the way back. Inflation of 0.6%, well under the goal, suggests that output is still below potential. Low inflation also keeps the real loan rate near 2.4%, so a 3% rate is less of a help than it looks. The surplus is therefore not only a story about cheap goods: with less investment at home and the same saving, <span class="tex" data-t="S - I"></span> must rise. The case <strong>extends</strong> the book, because the shock to exports is partly a price boom in chips. One thing <strong>does not fit</strong>: the survey of fixed assets shows investment falling 7.2% in January–September, while the national accounts say investment added 1.3 points to growth. The two are measured differently, and the national accounts also count unsold goods added to inventories.</p></div>
 </div>
-<div class="ex"><strong>How far can we trust the official numbers?</strong> Economists disagree. The Bank of Finland's China team (<a href="https://www.bofit.fi/en/monitoring/weekly/2026/vw202646_1/">BOFIT, 46/2026</a>) expects about 4% real growth in 2026 and says the true pace is slower than the official one. Capital Economics put growth in the third quarter near 2%, against the official 4.5%, and Rhodium Group puts 2026 near zero (<a href="https://view.asiae.co.kr/en/article/2026102915260662703">The Asia Business Daily, 29 Oct 2026</a>). The World Bank and the IMF use the official data and expect about 4.5%. Trade figures can be checked against what other countries report buying from China, so they are easier to verify.</div>
+<div class="ex"><strong>How far can we trust the official numbers?</strong> Economists disagree. The Bank of Finland's China team (<a href="https://www.bofit.fi/en/monitoring/weekly/2026/vw202646_1/">BOFIT, 46/2026</a>) expects about 4% real growth in 2026 and says the true pace is slower than the official one. Capital Economics put growth in the third quarter near 2%, against the official 4.5%, and Rhodium Group puts 2026 near zero (<a href="https://view.asiae.co.kr/en/article/2026102915260662703">The Asia Business Daily, 29 Oct 2026</a>). The World Bank works with the official data and expects 4.5%. Trade figures can be checked against what other countries report buying from China, so they are easier to verify.</div>
 
 <h3>Check your understanding</h3>
 <details><summary>1. In the first lab, with this week's values, what is the output gap? What if the export boom ended?</summary><div>The demand shock is <span class="tex" data-t="\bar{a} = -1 - 2 + 2 = -1"></span> and the real rate is <span class="tex" data-t="R = 3.0 - 0.6 = 2.4"></span>. So <span class="tex" data-t="\tilde{Y} = -1 - 2 \times (2.4 - 2) = -1.8"></span>%. Without the export boom <span class="tex" data-t="\bar{a} = -3"></span> and <span class="tex" data-t="\tilde{Y} = -3.8"></span>%: exports hide more than half of the hole.</div></details>
@@ -753,10 +753,10 @@ const slab=(id,v,d)=>{$(id+'-v').textContent=d};
 function cn(){const c=+$('n-c').value,iv=+$('n-i').value,x=+$('n-x').value,i=+$('n-n').value,p=+$('n-p').value,rb=+$('n-r').value;
 slab('n-c',c,sgn(c,2));slab('n-i',iv,sgn(iv,2));slab('n-x',x,sgn(x,2));slab('n-n',i,i.toFixed(1));slab('n-p',p,f(p,1));slab('n-r',rb,rb.toFixed(1));
 const R=i-p,a=c+iv+x,home=c+iv,rt=-NB.b*(R-rb),Y=a+rt,Yh=home+rt;const X=[-8,5],is=s=>X.map(y=>rb+(s-y)/NB.b);
-P('n-p1',[{x:X,y:is(0),name:'IS, no shocks',line:{color:K.mut,width:2,dash:'dot'}},{x:X,y:is(home),name:'IS, spending at home only',line:{color:K.red,width:2.5,dash:'dash'}},{x:X,y:is(a),name:'IS, with net exports',line:{color:K.slate,width:3}},{x:X,y:[R,R],name:'Real rate R = i − π',line:{color:K.teal,width:2}},{x:[Yh],y:[R],mode:'markers',name:'Output, home only',marker:{size:11,color:K.red,symbol:'circle-open',line:{width:2.5}}},{x:[Y],y:[R],mode:'markers',name:'Output now',marker:{size:12,color:K.ink}}],
-{title:ttl('The IS curve: China this year'),xaxis:{title:{text:'Output gap Ỹ, %'},range:X},yaxis:{title:{text:'Real rate R, %'},range:[-2,7]},annotations:[{x:Y,y:R,text:`Ỹ = ${f(Y,1)}%`,showarrow:true,arrowcolor:K.ink,ax:40,ay:-34,font:{size:12,color:K.ink}}]});
+P('n-p1',[{x:X,y:is(0),name:'No shocks',line:{color:K.mut,width:2,dash:'dot'}},{x:X,y:is(home),name:'Spending at home only',line:{color:K.red,width:2.5,dash:'dash'}},{x:X,y:is(a),name:'With net exports',line:{color:K.slate,width:3}},{x:X,y:[R,R],name:'Real rate R = i − π',line:{color:K.teal,width:2}},{x:[Yh],y:[R],mode:'markers',name:'Output, home only',showlegend:false,marker:{size:11,color:K.red,symbol:'circle-open',line:{width:2.5}}},{x:[Y],y:[R],mode:'markers',name:'Output now',showlegend:false,marker:{size:12,color:K.ink}}],
+{margin:{l:52,r:16,t:44,b:112},legend:{orientation:'h',x:0,y:-0.27,yanchor:'top'},title:ttl('The IS curve: China this year'),xaxis:{title:{text:'Output gap Ỹ, %'},range:X},yaxis:{title:{text:'Real rate R, %'},range:[-2,7]},annotations:[{x:Y,y:R,text:`Output now ${f(Y,1)}%`,showarrow:true,arrowcolor:K.ink,ax:54,ay:-38,font:{size:12,color:K.ink}},...(Math.abs(Yh-Y)>1?[{x:Yh,y:R,text:`Home only ${f(Yh,1)}%`,showarrow:true,arrowcolor:K.red,ax:-30,ay:40,font:{size:12,color:K.red}}]:[])]});
 const nm=['Consumption','Investment','Net exports','Real rate','Output gap'],v=[c,iv,x,rt,Y];
-P('n-p2',[{x:nm,y:v,type:'bar',showlegend:false,marker:{color:[K.slate,K.red,K.green,K.teal,K.ink]},text:v.map(z=>sgn(z,1)),textposition:'outside',cliponaxis:false}],{title:ttl('What adds up to the output gap'),yaxis:{title:{text:'Points of potential output'},range:[Math.min(-6,...v)-1,Math.max(4,...v)+1]},xaxis:{type:'category'}});
+P('n-p2',[{x:nm,y:v,type:'bar',showlegend:false,marker:{color:[K.slate,K.red,K.green,K.teal,K.ink]},text:v.map(z=>sgn(z,1)),textposition:'outside',cliponaxis:false}],{title:ttl('What adds up to the output gap'),yaxis:{title:{text:'Percent of potential'},range:[Math.min(-6,...v)-1,Math.max(4,...v)+1]},xaxis:{type:'category'}});
 $('n-out').innerHTML=[[sgn(a,2),'Demand shock ā: the three shocks added'],[f(R,2)+'%','Real rate R = i − π'],[sgn(rt,2),'Effect of the real rate, −b̄(R − r̄)'],[sgn(Y,2)+'%','Output gap Ỹ (eq. 11.3)'],[sgn(Yh,2)+'%','Output gap without the net export shock']].map(r=>`<div><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')}
 const setR=(o,g)=>{for(const k in o)$(k).value=o[k];g()};
 ['n-c','n-i','n-x','n-n','n-p','n-r'].forEach(x=>$(x).addEventListener('input',cn));
@@ -765,8 +765,8 @@ $('n-nox').addEventListener('click',()=>setR({'n-x':0},cn));
 $('n-inf').addEventListener('click',()=>setR({'n-p':2},cn));
 function cnSI(){const c=+$('m-c').value,g=+$('m-g').value,i=+$('m-i').value,nx=100-c-g-i,S=100-c-g;
 slab('m-c',c,c.toFixed(1));slab('m-g',g,g.toFixed(1));slab('m-i',i,i.toFixed(1));
-const b=(n,y,col)=>({x:['Where output goes','The money side'],y,name:n,type:'bar',marker:{color:col},text:y.map(z=>z==null?'':f(z,1)),textposition:'inside',insidetextanchor:'middle'});
-P('m-p1',[b('Household consumption C',[c,null],K.slate),b('Government consumption G',[g,null],K.teal),b('Investment I',[i,i],K.red),b('Net exports NX = S − I',[nx,nx],K.green)],{barmode:'relative',title:ttl('Net exports are saving left over from investment'),yaxis:{title:{text:'Percent of GDP'},range:[Math.min(0,nx)-3,105]},xaxis:{type:'category'}});
+const b=(n,y,col)=>({x:['Where output goes','The money side'],y,name:n,type:'bar',marker:{color:col},text:y.map(z=>z==null||Math.abs(z)<8?'':f(z,1)),textposition:'inside',insidetextanchor:'middle'});
+P('m-p1',[b('Household consumption C',[c,null],K.slate),b('Government consumption G',[g,null],K.teal),b('Investment I',[i,i],K.red),b('Net exports NX = S − I',[nx,nx],K.green)],{barmode:'relative',annotations:[{x:'Where output goes',y:Math.max(100,100-nx),text:`NX ${sgn(nx,1)}`,showarrow:false,yshift:11,font:{size:12,color:K.ink}},{x:'The money side',y:Math.max(S,i),text:`NX ${sgn(nx,1)}`,showarrow:false,yshift:11,font:{size:12,color:K.ink}}],title:ttl('Net exports are saving left over from investment'),yaxis:{title:{text:'Percent of GDP'},range:[Math.min(0,nx)-3,Math.max(112,112-nx)]},xaxis:{type:'category'}});
 $('m-out').innerHTML=[[f(S,1)+'%','Saving S = 100 − C − G'],[f(i,1)+'%','Investment I'],[sgn(nx,1)+'%','Net exports NX = S − I (eq. 19.4)']].map(r=>`<div><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')}
 ['m-c','m-g','m-i'].forEach(x=>$(x).addEventListener('input',cnSI));
 $('m-24').addEventListener('click',()=>setR({'m-c':40,'m-g':16.7,'m-i':40.5},cnSI));
