@@ -23,6 +23,8 @@ player_assets='<link rel="stylesheet" href="audio-player/podcast-player.css"><sc
 # so does the AI notebook page (tutors.html, es/tutors.html, ja/tutors.html: scripts/build_tutors.py);
 # every other page is English only. data/i18n/<lang>.json holds the home page's strings.
 LANGS=('en','es','ja')
+# Chapters whose video lecture is on YouTube: their home-page cards get a Video Overview button (assets/videos.js)
+lecture_videos={v['id']:v['youtube_id'] for v in json.loads((R/'data/videos.json').read_text())['videos'] if v['status']=='published'} if (R/'data/videos.json').is_file() else {}
 I18N={lang:json.loads((R/f'data/i18n/{lang}.json').read_text()) for lang in LANGS}
 HUB='https://quarcs-lab.github.io/macro102-hub/'
 def relocate(s):
@@ -34,7 +36,7 @@ def page(name,title,description,body,lang='en'):
  urls=['index.html',book,'videos.html','podcasts.html','tutors.html','for-ai.html','data-apps.html','figure-apps.html','snapshots.html','digest.html']   # the PWT, WEO and GMD Snapshots share one tab (snapshots.html)
  if name=='podcasts-ja.html': urls[3]='podcasts-ja.html'
  links=''.join(f'<a href="{url}"'+(' aria-current="page"' if url==name else '')+f'>{label}</a>' for label,url in zip(C['nav'],urls))
- extra=('<link rel="stylesheet" href="'+versioned('assets/home.css')+'">') if home else ''
+ extra=('<link rel="stylesheet" href="'+versioned('assets/home.css')+'"><link rel="stylesheet" href="'+versioned('assets/videos.css')+'"><script src="'+versioned('assets/videos.js')+'" defer></script>') if home else ''   # videos.*: the Video Overview buttons' full-screen player
  if name in ('data-apps.html','figure-apps.html','snapshots.html'): extra='<link rel="stylesheet" href="'+versioned('assets/apps.css')+'">'
  if name=='podcasts.html': extra=player_assets+'<link rel="stylesheet" href="'+versioned('assets/podcasts.css')+'"><script src="'+versioned('assets/podcasts.js')+'" defer></script>'
  if name=='podcasts-ja.html': extra=player_assets+'<link rel="stylesheet" href="'+versioned('assets/podcasts.css')+'">'
@@ -92,10 +94,12 @@ def home(lang):
   actions=[('↗',K['read_chapter'] if chapter else K['read_appendix'],r['book']),('</>',K['open_notebook'],r['colab'])]
   if r.get('slides'): actions.append(('▤',K['slides'],r['slides']))
   if r.get('ahaslides'): actions.append(('◉',K['interactive_slides'],r['ahaslides']))   # the AhaSlides deck (/write-ahaslides)
+  if r['id'] in lecture_videos: actions.append(('▶\ufe0e',K['video'],f'videos.html#{anchor}'))   # plays here in full screen; without JavaScript it opens the lecture's card on AI Videos
   if r.get('quiz'): actions.append(('✓',K['quiz'],r['quiz']))   # the chapter quiz (/write-quiz), next to the slides
   for kind,key,icon in [('data','data_apps','↗'),('model','figure_apps','↗')]:
    if kind in r['apps']: actions.append((icon,K[key],r['apps'][kind]['url']))
-  links=''.join(f'<a class="chapter-action{ " chapter-action-primary" if i==0 else ""}" href="{esc(url)}" target="_blank" rel="noopener"><span aria-hidden="true">{esc(icon)}</span>{text_}</a>' for i,(icon,text_,url) in enumerate(actions))
+  def opens(url): return f'data-video="{esc(lecture_videos[r["id"]])}" data-title="{esc(label+": "+title)}" aria-haspopup="dialog"' if url.startswith('videos.html#') else 'target="_blank" rel="noopener"'
+  links=''.join(f'<a class="chapter-action{ " chapter-action-primary" if i==0 else ""}" href="{esc(url)}" {opens(url)}><span aria-hidden="true">{esc(icon)}</span>{text_}</a>' for i,(icon,text_,url) in enumerate(actions))
   player=players.get(r['id'],'').replace('Listen AI Podcast',S['listen'])
   if player and not en: player=localize_player(player,lang,r,label,title)
   tag=f'<span class="chapter-tag">{K["start_here"]}</span>' if r['id']=='ch01' else ''
