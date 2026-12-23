@@ -1,0 +1,110 @@
+{
+ "about": "The three key points shown beside each lecture on the AI Videos page (scripts/build_videos.py), written from the lecture's closing summary. Edit by hand; plain text, at most 25 words each.",
+ "notes": {
+  "ch01": [
+   "Macroeconomics starts from big facts: huge income gaps, deep recessions, waves of inflation and lasting differences in unemployment.",
+   "A model turns inputs into outcomes. Change one input, and you have run an experiment.",
+   "Growth compounds: about 1.9 percent a year doubles income every 37 years."
+  ],
+  "ch02": [
+   "GDP counts final goods once. Production, spending and income all give the same total.",
+   "Real GDP holds prices fixed, so nominal growth is about inflation plus real growth.",
+   "To compare countries, value what they produce at common prices."
+  ],
+  "ch03": [
+   "Sustained growth is recent, and its uneven spread opened the Great Divergence.",
+   "Small growth rates compound into large gaps. The Rule of 70 gives the doubling time.",
+   "Some countries caught up, others fell behind, and world poverty fell sharply."
+  ],
+  "ch04": [
+   "Each extra machine adds less output than the one before: diminishing returns.",
+   "Capital earns about one-third of output, and labor about two-thirds.",
+   "Machines alone cannot explain income gaps. Productivity explains most of them."
+  ],
+  "ch05": [
+   "Capital grows until investment just covers depreciation. That is the steady state.",
+   "Saving more raises the level of income, but not its long-run growth.",
+   "Productivity explains most of the gap between rich and poor countries."
+  ],
+  "ch06": [
+   "Many people can use the same idea at once. That is why returns are increasing.",
+   "Growth lasts as long as the number of people creating ideas keeps growing.",
+   "Slowdowns in U.S. growth were mostly slowdowns in productivity."
+  ],
+  "ch07": [
+   "When demand for workers falls, wages and jobs fall together. If wages cannot fall, unemployment appears.",
+   "People lose and find jobs all the time. These flows set the natural rate of unemployment.",
+   "The college premium rose because demand for skills grew faster than supply."
+  ],
+  "ch08": [
+   "In the long run, prices rise when money grows faster than output.",
+   "Nominal interest rates carry inflation, and surprise inflation helps borrowers.",
+   "Very high inflation comes from governments that cannot tax or borrow, so they print money."
+  ],
+  "ch09": [
+   "Short-run output is the percent gap between actual and potential output.",
+   "A lasting boom raises inflation year after year, and only a slump brings it down.",
+   "By Okun’s law, each point of output gap is about half a point of unemployment."
+  ],
+  "ch10": [
+   "House prices fell, and high leverage turned modest losses into failing banks.",
+   "Losses forced banks to sell assets, and a run can sink even a solvent bank.",
+   "The pandemic slump was deeper than the Great Recession, but much shorter."
+  ],
+  "ch11": [
+   "A higher real interest rate cuts investment and output, so the IS curve slopes down.",
+   "The interest rate moves the economy along the curve. A demand shock shifts it.",
+   "When consumption follows current income, a multiplier makes every shock bigger."
+  ],
+  "ch12": [
+   "Inflation is sticky, so the central bank’s overnight rate also sets the real rate.",
+   "The real rate moves output, and output moves inflation through the Phillips curve.",
+   "Lowering inflation takes a temporary recession. Under Volcker, it fell from 13.5 to 3.2 percent."
+  ],
+  "ch13": [
+   "A policy rule makes the AD curve slope down. The Phillips curve is the upward AS curve.",
+   "After a shock, the economy returns to potential output and the inflation target, but slowly.",
+   "Credibility makes low inflation cheaper to reach."
+  ],
+  "ch14": [
+   "Firms pay the Fed’s rate plus a risk premium. In 2008, that spread almost tripled.",
+   "At the zero lower bound, the real rate cannot fall far enough, and deflation raises it.",
+   "The Fed answered with money, quantitative easing and forward guidance."
+  ],
+  "ch15": [
+   "DSGE models grew out of the Solow model with productivity shocks.",
+   "Without the effect of idle capacity, U.S. productivity rose in most recessions.",
+   "Sticky prices let money move jobs and wages together."
+  ],
+  "ch16": [
+   "Households spend out of lifetime wealth, not only this year’s income.",
+   "Each extra dollar of spending adds less satisfaction, so people keep spending smooth.",
+   "Those who cannot borrow spend every extra dollar they receive."
+  ],
+  "ch17": [
+   "Firms invest until an extra unit of capital earns just what it costs to use.",
+   "Taxes raise that cost. A 35 percent corporate tax cuts desired capital almost in half.",
+   "Share and house prices rest on expectations, so they can swing hard."
+  ],
+  "ch18": [
+   "U.S. federal debt is back near its 1946 record as a share of GDP.",
+   "When growth exceeds the interest rate, the debt ratio can fall without repayment.",
+   "The fiscal problem of this century is health spending."
+  ],
+  "ch19": [
+   "Trade follows comparative advantage, and it can make every country better off.",
+   "A trade deficit is borrowing: net exports equal saving minus investment.",
+   "The gains from trade exceed the losses, but the losers are concentrated."
+  ],
+  "ch20": [
+   "In the long run, more inflation means a weaker currency. In the short run, interest rates move it.",
+   "A country can have at most two of these: a stable exchange rate, its own monetary policy and free capital flows.",
+   "When a fixed rate breaks, the currency collapses. Inside the euro, the cure is slow."
+  ],
+  "ch21": [
+   "New ideas sustain growth, and productivity explains most of the gap between countries.",
+   "In the long run, money sets inflation. In the short run, policy can move output.",
+   "A central bank that people believe lowers inflation with a smaller slump."
+  ]
+ }
+}

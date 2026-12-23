@@ -1,20 +1,62 @@
-/* AI Videos: the AI Podcasts page's layout (assets/podcasts.css) with a video frame in place of the audio player. */
-.videos-page .video-frame{position:relative;display:block;width:100%;aspect-ratio:16/9;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:#0f172a}
-.videos-page .video-frame img,.videos-page .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;display:block}
-.videos-page .podcast-feature .video-frame{margin-bottom:23px;border-radius:9px}
-.video-play{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:pointer}
-.video-play-icon{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:68px;height:68px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#7c3aed);color:white;padding-left:3px;box-shadow:0 10px 30px rgba(15,23,42,.45);transition:transform .2s,box-shadow .2s}
-.video-play:hover .video-play-icon,.video-play:focus-visible .video-play-icon{transform:translate(-50%,-50%) scale(1.07);box-shadow:0 0 0 7px rgba(99,102,241,.25),0 10px 30px rgba(15,23,42,.45)}
-.video-play:focus-visible{outline:2px solid var(--blue);outline-offset:-4px}
+/* AI Videos: the AI Podcasts page's layout (assets/podcasts.css) with words beside the lecture's picture, and a full-screen player (assets/videos.js). */
+.videos-page .video-frame{position:relative;display:block;width:100%;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:#0f172a;box-shadow:var(--shadow);transition:border-color .2s}
+.videos-page .video-frame:hover{border-color:var(--blue)}
+.videos-page .video-frame img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block}
+.videos-page .podcast-feature .video-frame{margin-bottom:23px;border-radius:9px;box-shadow:none}
+.video-play{display:block;width:100%;padding:0;border:0;background:transparent;color:#fff;font:inherit;text-align:left;cursor:pointer}
+.video-play:focus-visible{outline:3px solid var(--blue);outline-offset:-4px;border-radius:12px}
+/* Under the picture, not on it: the mind map has the chapter's title in its centre */
+.video-play-bar{display:flex;align-items:center;gap:13px;padding:11px 18px 11px 13px;border-top:1px solid rgba(148,163,184,.25);background:#111c33;font-size:14px;font-weight:600}
+.video-play-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#7c3aed);padding-left:2px;transition:box-shadow .2s}
+.video-play:hover .video-play-icon,.video-play:focus-visible .video-play-icon{box-shadow:0 0 0 6px rgba(99,102,241,.3)}
+.video-play-time{margin-left:auto;color:#cbd5e1;font-weight:500;font-variant-numeric:tabular-nums}
+.video-noscript{position:absolute;left:12px;top:12px;padding:8px 14px;border-radius:8px;background:#0b1425;color:#fff}
 .video-soon img{filter:saturate(.85) brightness(.85)}
 .video-soon-tag{position:absolute;top:12px;right:12px;font:600 10px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#fff;padding:5px 11px;border-radius:30px;background:rgba(11,20,37,.82);border:1px solid rgba(255,255,255,.28);white-space:nowrap}
-.video-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow)}
-.video-card .podcast-eyebrow{margin:0 0 14px;font-size:11px;color:var(--muted);letter-spacing:.04em}
-.video-links{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:14px}
-.video-links:empty{display:none}
+.podcast-feature .video-soon-tag{display:none}   /* the hero says "Coming soon to this page" below it */
+/* Words beside the video, changing sides from one shown card to the next (hidden cards of a search do not count) */
+.videos-page .episode-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.42fr);gap:48px;align-items:center}
+.videos-page .episode:nth-child(even of :not([hidden])) .episode-grid{grid-template-columns:minmax(0,1.42fr) minmax(0,1fr)}
+.videos-page .episode:nth-child(even of :not([hidden])) .episode-listening{order:-1}
+.videos-page .episode-header{align-items:flex-start;flex-wrap:nowrap;gap:18px;margin-bottom:18px}
+.videos-page .episode-number{flex-shrink:0}
+.videos-page .episode-description{margin:0;font-size:15px;line-height:1.7}
+.videos-page .listening-notes h3,.video-parts h3{font-size:14px;font-weight:600;letter-spacing:0;margin:0}
+.videos-page .listening-notes li{font-size:14px;line-height:1.55;color:var(--text)}
+.video-parts{margin-top:20px}
+.video-parts ol{list-style:none;margin:8px 0 0;padding:0}
+.video-part{display:flex;align-items:baseline;gap:14px;width:100%;min-height:36px;padding:7px 10px;margin-left:-10px;border:0;border-radius:8px;background:transparent;color:var(--text);font:inherit;font-size:14px;line-height:1.5;text-align:left}
+button.video-part{cursor:pointer}
+button.video-part:hover{background:var(--wash);color:var(--blue)}
+button.video-part:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.part-time{flex:0 0 40px;color:var(--blue);font-variant-numeric:tabular-nums;font-weight:600}
+.video-pauses{margin:6px 0 0;font-size:13px;line-height:1.6;color:var(--muted)}
+.video-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin:18px 0 0;font-size:13px;font-weight:600}
+.video-links a{color:var(--blue);padding:4px 0}
 .episode-header .tiny-tag{align-self:center}
 .episode-directory a.directory-pending{color:var(--muted)}
 .episode-directory a.directory-pending>span:first-child{opacity:.6}
-@media(max-width:520px){.video-card{padding:14px}.video-play-icon{width:56px;height:56px}}
-@media(prefers-reduced-motion:reduce){.video-play-icon{transition:none}}
-.podcast-feature .video-soon-tag{display:none}   /* the hero says "Coming soon to this page" below it */
+/* The full-screen player. Its bar slides in at the start and when the pointer reaches the top edge; on touch screens, and
+   where the browser cannot go full screen, it stays above the video. */
+.theater-open{overflow:hidden}
+.video-theater{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#000;color:#fff}
+.video-theater::backdrop{background:#000}
+.theater-stage{position:relative;display:flex;flex-direction:column-reverse;width:100%;height:100%;background:#000;overflow:hidden}
+.theater-screen{position:relative;flex:1;min-height:0}
+.theater-screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.theater-edge{position:absolute;inset:0 0 auto;height:10px;z-index:1}
+.theater-bar{position:absolute;inset:0 0 auto;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px;padding:4px max(12px,env(safe-area-inset-right)) 4px max(18px,env(safe-area-inset-left));background:#0b1425;transform:translateY(-101%);transition:transform .25s}
+.bar-shown .theater-bar,.theater-bar:focus-within,.bar-fixed .theater-bar{transform:none}
+.bar-fixed .theater-bar{position:static}
+.bar-fixed .theater-edge{display:none}
+.theater-bar p{margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;font-weight:600;color:#fff}
+.theater-close,.theater-fill{flex-shrink:0;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.35);border-radius:30px;background:transparent;color:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.theater-fill{margin-left:auto}
+.theater-fill[hidden]{display:none}
+.theater-close:hover,.theater-fill:hover{background:rgba(255,255,255,.14)}
+.theater-close:focus-visible,.theater-fill:focus-visible{outline:3px solid #93b4ff;outline-offset:2px}
+@media(hover:none){.theater-bar{position:static;transform:none}.theater-edge{display:none}}
+@media(max-width:850px){/* one column: the question, the video, then the words */
+.videos-page .episode-grid{display:flex;flex-direction:column;align-items:stretch;gap:0}.videos-page .episode-context{display:contents}.videos-page .episode-header{order:-2;margin-bottom:20px}.videos-page .episode-grid .episode-listening{order:-1;margin-bottom:22px}}
+@media(max-width:520px){.video-part{min-height:44px;align-items:center}.video-links a{padding:6px 0}}
+@media(prefers-reduced-motion:reduce){.videos-page .video-frame,.video-play-icon,.theater-bar{transition:none}}
