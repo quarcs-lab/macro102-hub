@@ -20,7 +20,7 @@ TODAY = datetime.date.fromisoformat(a.today) if a.today else datetime.date.today
 GH = os.environ.get('GITHUB_ACTIONS') == 'true'
 errors, warnings = [], []
 COLAB = 'https://colab.research.google.com/github/quarcs-lab/macro102-hub/blob/main/'
-ECONOMIES = ['World', 'U.S.', 'Japan', 'Bolivia', 'Chile', 'China']   # Chile and China from 21 Dec 2026 (issues #15 and #18)
+ECONOMIES = ['World', 'U.S.', 'Japan', 'China', 'Bolivia', 'Chile']   # the biggest economies first, then the developing countries; Chile and China from 21 Dec 2026 (issues #15, #18 and #22)
 VERDICTS = {'held', 'partly held', 'did not hold', 'too early to tell'}
 DIGEST_FIELDS = ['id', 'week', 'title', 'summary', 'page', 'notebook', 'colab', 'cases']
 CASE_FIELDS = ['economy', 'headline', 'chapters', 'model', 'model_says', 'takeaway', 'prediction', 'sources_checked', 'i18n']

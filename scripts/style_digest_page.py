@@ -20,7 +20,7 @@ ART = {'digest-hero': 'Illustration: four island cities at night, a port, a cent
        'bolivia': 'Illustration: cable cars over La Paz at night, Illimani behind',
        'chile': 'Illustration: Santiago at dusk, its towers lit and the snow-capped Andes behind',
        'china': 'Illustration: a container ship under tall cranes at dusk, a city skyline across the water'}
-ECONOMIES = [('world', 'World'), ('us', 'U.S.'), ('japan', 'Japan'), ('bolivia', 'Bolivia'), ('chile', 'Chile'), ('china', 'China')]   # section ids and names
+ECONOMIES = [('world', 'World'), ('us', 'U.S.'), ('japan', 'Japan'), ('china', 'China'), ('bolivia', 'Bolivia'), ('chile', 'Chile')]   # section ids and names
 MARK = '<!-- site style: scripts/style_digest_page.py -->'
 
 
