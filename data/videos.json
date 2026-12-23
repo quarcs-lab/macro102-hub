@@ -1,6 +1,6 @@
 {
  "about": "AI video lectures of the book's chapters (create-video-lectures skill in the private macro102 repo, vl_hub.py). status: published (on YouTube, unlisted) or ready (made, not yet uploaded); chapters not listed are in production.",
- "playlist": null,
+ "playlist": "https://www.youtube.com/playlist?list=PLW2WJdX0tUmU",
  "videos": [
   {
    "chapter": 1,
@@ -11,9 +11,16 @@
     "How a model works",
     "Long run, short run and policy"
    ],
+   "starts": [
+    73,
+    321,
+    648
+   ],
    "pauses": 2,
    "thumbnail": "assets/videos/ch01.jpg",
-   "status": "ready"
+   "status": "published",
+   "youtube": "https://youtu.be/IP6Z2Z2mHaA",
+   "youtube_id": "IP6Z2Z2mHaA"
   },
   {
    "chapter": 2,
@@ -24,9 +31,16 @@
     "The accounting framework",
     "Uses and limits"
    ],
+   "starts": [
+    74,
+    355,
+    657
+   ],
    "pauses": 2,
    "thumbnail": "assets/videos/ch02.jpg",
-   "status": "ready"
+   "status": "published",
+   "youtube": "https://youtu.be/pqzV6gPgKiA",
+   "youtube_id": "pqzV6gPgKiA"
   },
   {
    "chapter": 3,
@@ -37,9 +51,16 @@
     "The mathematics of growth",
     "Across countries and people"
    ],
+   "starts": [
+    67,
+    198,
+    520
+   ],
    "pauses": 2,
    "thumbnail": "assets/videos/ch03.jpg",
-   "status": "ready"
+   "status": "published",
+   "youtube": "https://youtu.be/H580lzbwOf8",
+   "youtube_id": "H580lzbwOf8"
   },
   {
    "chapter": 4,
@@ -50,9 +71,16 @@
     "The model meets the data",
     "TFP and institutions"
    ],
+   "starts": [
+    77,
+    383,
+    550
+   ],
    "pauses": 2,
    "thumbnail": "assets/videos/ch04.jpg",
-   "status": "ready"
+   "status": "published",
+   "youtube": "https://youtu.be/xNUJjPYMc2g",
+   "youtube_id": "xNUJjPYMc2g"
   },
   {
    "chapter": 5,
@@ -63,9 +91,16 @@
     "Experiments",
     "The model meets the data"
    ],
+   "starts": [
+    77,
+    335,
+    524
+   ],
    "pauses": 2,
    "thumbnail": "assets/videos/ch05.jpg",
-   "status": "ready"
+   "status": "published",
+   "youtube": "https://youtu.be/4FuBYzIMEX4",
+   "youtube_id": "4FuBYzIMEX4"
   },
   {
    "chapter": 6,
@@ -76,9 +111,16 @@
     "The Romer model",
     "Ideas in the data"
    ],
+   "starts": [
+    73,
+    253,
+    549
+   ],
    "pauses": 2,
    "thumbnail": "assets/videos/ch06.jpg",
-   "status": "ready"
+   "status": "published",
+   "youtube": "https://youtu.be/rLWqDoPhWkc",
+   "youtube_id": "rLWqDoPhWkc"
   },
   {
    "chapter": 7,
@@ -89,9 +131,16 @@
     "Unemployment",
     "Wages, skills and inequality"
    ],
+   "starts": [
+    68,
+    266,
+    492
+   ],
    "pauses": 2,
    "thumbnail": "assets/videos/ch07.jpg",
-   "status": "ready"
+   "status": "published",
+   "youtube": "https://youtu.be/N8SEVQhpqi4",
+   "youtube_id": "N8SEVQhpqi4"
   },
   {
    "chapter": 8,
@@ -102,9 +151,16 @@
     "Money and prices",
     "Interest rates and deficits"
    ],
+   "starts": [
+    56,
+    188,
+    445
+   ],
    "pauses": 2,
    "thumbnail": "assets/videos/ch08.jpg",
-   "status": "ready"
+   "status": "published",
+   "youtube": "https://youtu.be/Nn2pLIK8K60",
+   "youtube_id": "Nn2pLIK8K60"
   },
   {
    "chapter": 9,
@@ -115,9 +171,256 @@
     "The Phillips curve",
     "Okun's law and policy"
    ],
+   "starts": [
+    53,
+    319,
+    616
+   ],
    "pauses": 2,
    "thumbnail": "assets/videos/ch09.jpg",
-   "status": "ready"
+   "status": "published",
+   "youtube": "https://youtu.be/H_YN0oYUaG4",
+   "youtube_id": "H_YN0oYUaG4"
+  },
+  {
+   "chapter": 10,
+   "id": "ch10",
+   "duration": 854.4,
+   "parts": [
+    "The crash of 2007–09",
+    "Why a housing bust broke banks",
+    "Two recessions compared"
+   ],
+   "starts": [
+    86,
+    256,
+    452
+   ],
+   "pauses": 2,
+   "thumbnail": "assets/videos/ch10.jpg",
+   "status": "published",
+   "youtube": "https://youtu.be/RvOjissduSo",
+   "youtube_id": "RvOjissduSo"
+  },
+  {
+   "chapter": 11,
+   "id": "ch11",
+   "duration": 839.0,
+   "parts": [
+    "Building the IS curve",
+    "Moving along or shifting",
+    "Consumption and fiscal policy"
+   ],
+   "starts": [
+    66,
+    277,
+    481
+   ],
+   "pauses": 2,
+   "thumbnail": "assets/videos/ch11.jpg",
+   "status": "published",
+   "youtube": "https://youtu.be/ePNeAnbuzsM",
+   "youtube_id": "ePNeAnbuzsM"
+  },
+  {
+   "chapter": 12,
+   "id": "ch12",
+   "duration": 849.9,
+   "parts": [
+    "The central bank's lever",
+    "IS, MP and the Phillips curve",
+    "Disinflation and the Great Inflation"
+   ],
+   "starts": [
+    64,
+    211,
+    454
+   ],
+   "pauses": 2,
+   "thumbnail": "assets/videos/ch12.jpg",
+   "status": "published",
+   "youtube": "https://youtu.be/VWlPtkJ4KJM",
+   "youtube_id": "VWlPtkJ4KJM"
+  },
+  {
+   "chapter": 13,
+   "id": "ch13",
+   "duration": 876.7,
+   "parts": [
+    "A rule and one diagram",
+    "Three events",
+    "Rules meet the data"
+   ],
+   "starts": [
+    70,
+    238,
+    469
+   ],
+   "pauses": 2,
+   "thumbnail": "assets/videos/ch13.jpg",
+   "status": "published",
+   "youtube": "https://youtu.be/LLWjQLnv3Cg",
+   "youtube_id": "LLWjQLnv3Cg"
+  },
+  {
+   "chapter": 14,
+   "id": "ch14",
+   "duration": 834.6,
+   "parts": [
+    "The crisis in the data",
+    "Friction, deflation and the zero lower bound",
+    "Policy and the aftermath"
+   ],
+   "starts": [
+    64,
+    175,
+    470
+   ],
+   "pauses": 2,
+   "thumbnail": "assets/videos/ch14.jpg",
+   "status": "published",
+   "youtube": "https://youtu.be/LNmOWm9GrtY",
+   "youtube_id": "LNmOWm9GrtY"
+  },
+  {
+   "chapter": 15,
+   "id": "ch15",
+   "duration": 880.8,
+   "parts": [
+    "Real business cycles",
+    "The labor market block",
+    "Frictions, money and numbers"
+   ],
+   "starts": [
+    65,
+    305,
+    470
+   ],
+   "pauses": 2,
+   "thumbnail": "assets/videos/ch15.jpg",
+   "status": "published",
+   "youtube": "https://youtu.be/OuUWiYcNo10",
+   "youtube_id": "OuUWiYcNo10"
+  },
+  {
+   "chapter": 16,
+   "id": "ch16",
+   "duration": 861.6,
+   "parts": [
+    "A lifetime budget",
+    "The Euler equation and its lessons",
+    "Debt, saving and wealth in the data"
+   ],
+   "starts": [
+    72,
+    244,
+    506
+   ],
+   "pauses": 2,
+   "thumbnail": "assets/videos/ch16.jpg",
+   "status": "published",
+   "youtube": "https://youtu.be/JQtvDcBd4mU",
+   "youtube_id": "JQtvDcBd4mU"
+  },
+  {
+   "chapter": 17,
+   "id": "ch17",
+   "duration": 829.7,
+   "parts": [
+    "Investment swings",
+    "The user cost of capital",
+    "Stocks, houses and policy"
+   ],
+   "starts": [
+    63,
+    164,
+    416
+   ],
+   "pauses": 2,
+   "thumbnail": "assets/videos/ch17.jpg",
+   "status": "published",
+   "youtube": "https://youtu.be/5K0n0IdQlU4",
+   "youtube_id": "5K0n0IdQlU4"
+  },
+  {
+   "chapter": 18,
+   "id": "ch18",
+   "duration": 875.1,
+   "parts": [
+    "Spending, taxes and debt",
+    "The budget arithmetic",
+    "The fiscal problem ahead"
+   ],
+   "starts": [
+    55,
+    187,
+    502
+   ],
+   "pauses": 2,
+   "thumbnail": "assets/videos/ch18.jpg",
+   "status": "published",
+   "youtube": "https://youtu.be/-YmwjAMAj68",
+   "youtube_id": "-YmwjAMAj68"
+  },
+  {
+   "chapter": 19,
+   "id": "ch19",
+   "duration": 861.2,
+   "parts": [
+    "The facts of trade",
+    "Why countries trade",
+    "Deficits, debt and policy"
+   ],
+   "starts": [
+    60,
+    186,
+    509
+   ],
+   "pauses": 2,
+   "thumbnail": "assets/videos/ch19.jpg",
+   "status": "published",
+   "youtube": "https://youtu.be/qQ52_a1QmS4",
+   "youtube_id": "qQ52_a1QmS4"
+  },
+  {
+   "chapter": 20,
+   "id": "ch20",
+   "duration": 835.5,
+   "parts": [
+    "The long run, prices set the rate",
+    "The short run, interest rates move the rate",
+    "Regimes, crises and the euro"
+   ],
+   "starts": [
+    50,
+    306,
+    550
+   ],
+   "pauses": 2,
+   "thumbnail": "assets/videos/ch20.jpg",
+   "status": "published",
+   "youtube": "https://youtu.be/OsV5DNlQv3U",
+   "youtube_id": "OsV5DNlQv3U"
+  },
+  {
+   "chapter": 21,
+   "id": "ch21",
+   "duration": 887.5,
+   "parts": [
+    "The long run",
+    "The short run",
+    "The frontier"
+   ],
+   "starts": [
+    71,
+    358,
+    636
+   ],
+   "pauses": 2,
+   "thumbnail": "assets/videos/ch21.jpg",
+   "status": "published",
+   "youtube": "https://youtu.be/kPGJzmMrVzU",
+   "youtube_id": "kPGJzmMrVzU"
   }
  ]
 }

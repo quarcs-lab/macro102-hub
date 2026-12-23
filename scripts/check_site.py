@@ -125,13 +125,17 @@ for f in [*R.glob('*.html'),*(R/l/n for l in ('es','ja') for n in ('index.html',
  nav=re.search(r'<nav id="navigation".*?</nav>',f.read_text(),re.S)
  if not nav or 'snapshots.html"' not in nav.group(0) or 'digest.html"' not in nav.group(0):errors.append(f'{f.name}: navigation lacks the Snapshots or Macro Digest tab')
 # The AI Videos page (scripts/build_videos.py, data/videos.json): a card for each of the 21 chapters, each lecture of
-# data/videos.json with its thumbnail and, once on YouTube, its player; every page's navigation has the tab, before AI Podcasts
+# data/videos.json with its thumbnail, three key points, part times and, once on YouTube, its player on the page (no links to YouTube); every page's navigation has the tab, before AI Podcasts
 vp=(R/'videos.html').read_text() if (R/'videos.html').is_file() else ''
 if not vp:errors.append('videos.html is missing')
 elif vp.count('<article class="episode resource')!=21:errors.append('videos.html: not 21 chapter cards')
+if re.search(r'href="https?://(www\.)?(youtu\.be|youtube\.com)',vp):errors.append('videos.html: links to YouTube (the lectures play on the page)')
+VN=json.loads((R/'data/video-notes.json').read_text())['notes']
 for v in json.loads((R/'data/videos.json').read_text())['videos'] if (R/'data/videos.json').is_file() else []:
  if not (R/v['thumbnail']).is_file():errors.append(f'data/videos.json: {v["id"]} thumbnail {v["thumbnail"]} missing')
  if v['status']=='published' and f'data-video="{v["youtube_id"]}"' not in vp:errors.append(f'videos.html: no player for {v["id"]}')
+ if len(VN.get(v['id'],[]))!=3:errors.append(f'data/video-notes.json: {v["id"]} does not have three key points')
+ if len(v.get('starts',[]))!=len(v['parts']) or v.get('starts')!=sorted(v.get('starts',[])) or v['starts'][-1]>=v['duration']:errors.append(f'data/videos.json: {v["id"]} part times do not fit its parts')
  if v['status'] not in ('published','ready'):errors.append(f'data/videos.json: {v["id"]} has an unknown status')
 for f in [*R.glob('*.html'),*(R/l/n for l in ('es','ja') for n in ('index.html','tutors.html'))]:
  nav=re.search(r'<nav id="navigation".*?</nav>',f.read_text(),re.S)
