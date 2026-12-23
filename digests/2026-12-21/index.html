@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Interactive macro digest, 21 December 2026</title>
-<meta name="description" content="Interactive macro digest for the week of 21 December 2026: six news stories from the world, the U.S., Japan, Bolivia, Chile and China read through the models of Data Science and Macroeconomic Models (Mendez, 2026)."><link rel="canonical" href="https://quarcs-lab.github.io/macro102-hub/digests/2026-12-21/"><link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-<meta name="claude:search" content="An interactive weekly macroeconomics digest that turns six news stories (euro-area rate hike, U.S. gasoline and consumer spending, Japan's rate hike, Bolivia's reserves after floating its currency, Chile's rate hike as inflation nears 5%, China's export boom with weak spending at home) into short lessons. Readers move sliders on AS/AD, IS-MP, interest parity, purchasing power parity, and saving and investment models, read real-data charts, and check their understanding with quiz questions. It looks like a newspaper leader page with charts and equations.">
+<meta name="description" content="Interactive macro digest for the week of 21 December 2026: six news stories from the world, the U.S., Japan, China, Bolivia and Chile read through the models of Data Science and Macroeconomic Models (Mendez, 2026)."><link rel="canonical" href="https://quarcs-lab.github.io/macro102-hub/digests/2026-12-21/"><link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<meta name="claude:search" content="An interactive weekly macroeconomics digest that turns six news stories (euro-area rate hike, U.S. gasoline and consumer spending, Japan's rate hike, China's export boom with weak spending at home, Bolivia's reserves after floating its currency, Chile's rate hike as inflation nears 5%) into short lessons. Readers move sliders on AS/AD, IS-MP, interest parity, purchasing power parity, and saving and investment models, read real-data charts, and check their understanding with quiz questions. It looks like a newspaper leader page with charts and equations.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
@@ -96,20 +96,19 @@ footer{font-size:14px;color:var(--mut)}
 <body>
 <div class="sitebar"><div class="in"><a class="brand" href="../../digest.html"><span class="brand-mark" aria-hidden="true">m</span><span>← All macro digests</span></a><nav aria-label="Book website"><a href="../../tracker.html">Macro Tracker</a><a href="../../index.html">Data Science &amp; Macroeconomics</a><a href="https://quarcs-lab.github.io/macro102-site/">Read the book ↗</a><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch theme" title="Switch theme">☼</button></nav></div></div>
 
-
 <header class="band">
 <div class="in">
-<figure class="digest-banner"><img src="../../assets/art/digest-hero.jpg" alt="Illustration: four island cities at night, a port, a central bank, Tokyo and La Paz, joined by arcs of light" decoding="async"><span>World · U.S. · Japan · Bolivia · Chile · China</span></figure>
+<figure class="digest-banner"><img src="../../assets/art/digest-hero.jpg" alt="Illustration: four island cities at night, a port, a central bank, Tokyo and La Paz, joined by arcs of light" decoding="async"><span>World · U.S. · Japan · China · Bolivia · Chile</span></figure>
 <span class="tab">Macro digest · week of 21 December 2026</span>
 <h1>Three central banks raise rates into an energy shock, China leans on exports, and Bolivia rebuilds after its float</h1>
 <p class="dek">Six news stories, read through the models of <em>Data Science and Macroeconomic Models</em> (Mendez, 2026). For each one: what happened, how the model works, sliders to move the model yourself, the real data, and questions to check your understanding. No prior reading needed.</p>
-<p class="meta">Data retrieved from FRED, the World Bank, Bolivia's INE, Chile's INE, the Banco Central de Chile and China's National Bureau of Statistics between October and December 2026. Each chart names its source and date. Notation follows the book: a bar marks a parameter (fixed outside the model), a star marks a steady state.</p>
+<p class="meta">Data retrieved from FRED, the World Bank, China's National Bureau of Statistics, Bolivia's INE, Chile's INE and the Banco Central de Chile between October and December 2026. Each chart names its source and date. Notation follows the book: a bar marks a parameter (fixed outside the model), a star marks a steady state.</p>
 <div class="tiles" id="tiles"></div>
 </div>
 </header>
 
 <nav class="scroll" aria-label="Sections">
-<a href="#start">How to read the models</a><a href="#world">World: ECB</a><a href="#us">U.S.: gasoline</a><a href="#japan">Japan: BoJ</a><a href="#bolivia">Bolivia: float</a><a href="#chile">Chile: rate hike</a><a href="#china">China: exports</a><a href="#python">Python notebook</a><a href="#sources">Sources</a>
+<a href="#start">How to read the models</a><a href="#world">World: ECB</a><a href="#us">U.S.: gasoline</a><a href="#japan">Japan: BoJ</a><a href="#china">China: exports</a><a href="#bolivia">Bolivia: float</a><a href="#chile">Chile: rate hike</a><a href="#python">Python notebook</a><a href="#sources">Sources</a>
 </nav>
 
 <section class="band alt" id="start">
@@ -117,11 +116,11 @@ footer{font-size:14px;color:var(--mut)}
 <h2>Before you start: the short-run model in one picture</h2>
 <div class="grid2">
 <div>
-<p>Macroeconomists split the economy into a <strong>long run</strong>, where output sits at its potential level, and a <strong>short run</strong>, where shocks push output above or below that level for a while. The short-run cases this week (euro area, U.S., Japan, Chile, China) use one chain of cause and effect:</p>
+<p>Macroeconomists split the economy into a <strong>long run</strong>, where output sits at its potential level, and a <strong>short run</strong>, where shocks push output above or below that level for a while. The short-run cases this week (euro area, U.S., Japan, China, Chile) use one chain of cause and effect:</p>
 <p><strong>The central bank sets the interest rate → the rate changes spending → spending changes output → output changes inflation.</strong> The central bank then watches inflation and adjusts the rate again.</p>
-<p>The fourth case (Bolivia) is about the long run of an open economy: what pins down a currency's value, and why a country cannot fix its exchange rate, run its own monetary policy and allow free capital flows all at once.</p>
-<p>The fifth case (Chile) joins the two: a central bank that follows an inflation-targeting rule, in an open economy where the copper price and the exchange rate bring price shocks in from abroad.</p>
-<p>The sixth case (China) looks at spending itself: consumption and investment at home are weak, and sales to the rest of the world fill part of the hole.</p>
+<p>The fourth case (China) looks at spending itself: consumption and investment at home are weak, and sales to the rest of the world fill part of the hole.</p>
+<p>The fifth case (Bolivia) is about the long run of an open economy: what pins down a currency's value, and why a country cannot fix its exchange rate, run its own monetary policy and allow free capital flows all at once.</p>
+<p>The sixth case (Chile) joins the short run and the open economy: a central bank that follows an inflation-targeting rule, in an open economy where the copper price and the exchange rate bring price shocks in from abroad.</p>
 </div>
 <div class="panel">
 <h4>The five variables you will meet most</h4>
@@ -336,150 +335,6 @@ footer{font-size:14px;color:var(--mut)}
 </div>
 </section>
 
-<!-- BOLIVIA -->
-<section class="band alt" id="bolivia">
-<div class="in">
-<div class="case-head has-art"><img class="case-art" src="../../assets/art/bolivia.jpg" alt="Illustration: cable cars over La Paz at night, Illimani behind" loading="lazy" decoding="async"><div><div class="kicker">Bolivia · Chapter 20, the trilemma and purchasing power parity</div>
-<h2>IMF money rebuilds Bolivia's reserves after the boliviano was set free</h2></div></div>
-<div class="grid2">
-<div>
-<h3 style="margin-top:.6em">The news</h3>
-<ul class="news">
-<li>The IMF staff agreed on the first review of Bolivia's 36-month program; a second disbursement of about US$212 million (outlets report 211–214) was expected in late December.</li>
-<li>The central bank (BCB) said foreign-currency reserves are above US$1 billion and could close 2026 near US$1.5 billion, and that the flexible exchange rate in place since late June 2026 will continue in 2027.</li>
-<li>The official reference rate was Bs 11.96 per dollar on 2 December 2026, against the old fixed 6.96. Twelve-month inflation was 7.83% in November, down from 20.96% a year earlier.</li>
-</ul>
-<p class="src">Sources: <a href="https://correodelsur.com/economia/20261126/fmi-aprueba-aplicacion-de-reformas-en-bolivia-y-analiza-segundo-desembolso-de-us-212-millones.html">Correo del Sur, 26 Nov 2026</a>; <a href="https://correodelsur.com/economia/20261202/vuelve-a-subir-el-dolar-oficial-y-se-acerca-a-los-12-bolivianos.html">Correo del Sur, 2 Dec 2026</a>; <a href="https://correodelsur.com/economia/20261203/bolivia-registro-una-inflacion-de-1-10-en-noviembre-y-el-acumulado-alcanzo-el-7-20.html">Correo del Sur (INE data), 3 Dec 2026</a>; reserve outlook as reported by <a href="https://asuntoscentrales.com/bcb-preve-cerrar-2026-con-reservas-en-divisas-de-hasta-us-1-500-millones/">Asuntos Centrales, 19 Dec 2026</a> (not re-checked).</p>
-</div>
-<div class="panel">
-<h4>The models in brief</h4>
-<p><strong>Purchasing power parity (PPP).</strong> In the long run, a dollar should buy about the same basket of goods everywhere. So if Bolivian prices rise faster than U.S. prices, the boliviano must lose value against the dollar at about the inflation gap each year.</p>
-<p style="margin:0"><strong>The policy trilemma.</strong> A country can have at most two of three things: a fixed exchange rate, its own monetary policy, and free movement of capital. A peg forces the central bank to follow the anchor country. If it prints money to fund deficits instead, people swap bolivianos for dollars, and the central bank must sell its reserves to hold the peg, until they run out.</p>
-</div>
-</div>
-
-<h3>Key variables and parameters</h3>
-<div class="scrollx"><table class="stack"><thead><tr><th>Symbol</th><th>Meaning</th><th>In this case</th></tr></thead><tbody id="tb"></tbody></table></div>
-
-<h3>Key equations</h3>
-<div class="grid2">
-<div class="eq"><div class="tex d" data-t="g_E \approx \pi^w - \pi \tag{20.4}"></div><div class="w">PPP in growth rates. With <span class="tex" data-t="E"></span> measured as dollars per boliviano, Bolivian inflation <span class="tex" data-t="\pi"></span> above U.S. inflation <span class="tex" data-t="\pi^w"></span> makes <span class="tex" data-t="g_E < 0"></span>: the boliviano buys fewer dollars, so the price of a dollar in bolivianos rises.</div></div>
-<div class="eq"><div class="tex d" data-t="i_t = i^w \tag{20.9}"></div><div class="w">A credible peg with open capital markets ties the home interest rate to the world rate: no room for independent monetary policy.</div></div>
-</div>
-
-<div class="lab">
-<h3>Try it: where should the boliviano be?</h3>
-<p>Start from the peg of Bs 6.96 per dollar in November 2011 and let relative PPP move it with the real inflation gap each year (World Bank and INE data). Then choose inflation for 2027–2030 and see where PPP puts the rate.</p>
-<div class="btns"><button class="p" id="b-pre" type="button">Apply this week's case</button></div>
-<div class="ctrls">
-<div class="ctrl"><label for="b-pb">Bolivian inflation 2027–30, % a year<output id="b-pb-v"></output></label><input id="b-pb" type="range" min="0" max="25" step="0.5" value="6"><div class="h">The BCB projects 9.2% for 2026 (eju.tv)</div></div>
-<div class="ctrl"><label for="b-pu">U.S. inflation 2027–30, % a year<output id="b-pu-v"></output></label><input id="b-pu" type="range" min="0" max="6" step="0.25" value="2.5"></div>
-<div class="ctrl"><label for="b-us26">U.S. inflation 2026 (assumed), %<output id="b-us26-v"></output></label><input id="b-us26" type="range" min="2" max="5" step="0.25" value="3"><div class="h">FRED data stop at Sep 2026 (3.7%)</div></div>
-</div>
-<div class="plot" id="b-p1"></div>
-<div class="reads" id="b-out"></div>
-<p class="note">Relative PPP from a 2011 base assumes the 2011 peg was at its PPP value; if the boliviano was already overvalued in 2011, the true PPP rate is higher. Bolivia 2026 uses INE's January–November 7.19%. Our calculation, for teaching.</p>
-
-<h3 style="margin-top:1.6em">The trilemma: pick a regime</h3>
-<div class="tri">
-<svg viewBox="0 0 300 270" role="img" aria-label="Trilemma triangle" id="b-tri"></svg>
-<div>
-<div class="btns" id="b-tri-b"></div>
-<p id="b-tri-t" style="min-height:7em"></p>
-</div>
-</div>
-</div>
-
-<h3>Real data: reserves and inflation</h3>
-<div class="grid2"><div class="plot" id="b-d1"></div><div class="plot" id="b-d2"></div></div>
-<p class="src">Sources: World Bank FI.RES.TOTL.CD (total reserves including gold, current US$, annual, to 2025; the World Bank and BCB measure reserves differently, so levels differ from BCB figures) and FP.CPI.TOTL.ZG (CPI inflation, annual, to 2025), retrieved 5 Nov 2026; INE twelve-month inflation, January–November 2026, via finanzasdigital.com and Correo del Sur, 3 Dec 2026.</p>
-
-<div class="layers">
-<div class="layer"><h4>What the book says</h4><p>Faster inflation means a weaker currency in the long run (PPP). A peg without enough reserves or discipline breaks, and the currency falls fast, as in the crisis episodes of the book's Fig. 8. See <a href="https://quarcs-lab.github.io/macro102-site/notebooks/ch20-exchange-rates-and-international-finance.html">Chapter 20</a>.</p></div>
-<div class="layer d"><h4>What the data say</h4><p>Reserves fell from about US$15.1 billion in 2014 to US$0.6 billion in 2025 (World Bank). Inflation rose to 19.5% in 2025 and peaked near 20% early 2026, then fell to 7.83% in November. The official rate moved from 6.96 to about 11.96 per dollar.</p></div>
-<div class="layer r"><h4>Our reasoning</h4><p>Bolivia tried to keep a fixed rate while financing deficits, so the trilemma showed up as a steady loss of reserves. Relative PPP from 2011 points to roughly Bs 9 per dollar for 2026; the market rate near 12 is above that, either because the 2011 peg was overvalued or because the rate overshoots after a crisis. IMF money does not change the long-run rate; it buys time while subsidy cuts slow money growth. The news <strong>fits</strong> Fig. 8 and <strong>extends</strong> it with the recovery stage.</p></div>
-</div>
-
-<h3>Check your understanding</h3>
-<details><summary>1. Which corner of the trilemma did Bolivia give up in 2026?</summary><div>The fixed exchange rate. By letting the boliviano float, the BCB no longer has to spend reserves to defend 6.96, and can rebuild them.</div></details>
-<details><summary>2. With Bolivian inflation at 8% and U.S. inflation at 2.5%, by how much does PPP say the boliviano should fall each year?</summary><div><span class="tex" data-t="g_E \approx \pi^w - \pi = 2.5 - 8 = -5.5"></span> percent a year: the price of a dollar in bolivianos rises by about 5.5% a year.</div></details>
-<details><summary>3. Does the IMF loan raise the long-run value of the boliviano?</summary><div>Not in the PPP model: the long-run rate depends on price levels, so on money growth. The loan adds reserves that can smooth short-run swings; only lower inflation (from lower deficits and money growth) strengthens the long-run rate.</div></details>
-<div class="ex"><strong>Exercise with the lab.</strong> Find the Bolivian inflation rate for 2027–30 at which the PPP line reaches today's 11.96 by 2030. What does that say about whether the market rate is "too high" or simply early?</div>
-</div>
-</section>
-
-<!-- CHILE -->
-<section class="band" id="chile">
-<div class="in">
-<div class="case-head has-art"><img class="case-art" src="../../assets/art/chile.jpg" alt="Illustration: Santiago at dusk, its towers lit and the snow-capped Andes behind" loading="lazy" decoding="async"><div><div class="kicker">Chile · Chapter 13, the policy rule and AS/AD, and Chapter 20, the peso</div>
-<h2>Chile raises rates while output falls, because inflation is heading for 5%</h2></div></div>
-<div class="grid2">
-<div>
-<h3 style="margin-top:.6em">The news</h3>
-<ul class="news">
-<li>On 15 December 2026 the Banco Central de Chile raised its monetary policy rate (TPM) from 4.50% to 4.75%, its first increase since 2022. Four board members voted for 0.25 points; Vice Governor Naudon voted for 0.50.</li>
-<li>Consumer prices rose 0.6% in November, above the 0.4% expected, and inflation over twelve months reached 4.8%, the highest since March 2025. Fuel and meat led the rise; inflation without volatile prices was about 3.4%. The target is 3%.</li>
-<li>The central bank's December Monetary Policy Report projects that GDP falls 0.5% in 2026 (mining −7.5%) and that inflation stays near 5% around the turn of the year, returning to 3% only by mid-2028. It says the peso weakened as copper prices fell and the dollar strengthened.</li>
-</ul>
-<p class="src">Sources: <a href="https://www.bcentral.cl/contenido/-/detalle/prensa/comunicados-rpm/comunicado-rpm-diciembre-2026">Banco Central de Chile, monetary policy statement, 15 Dec 2026</a>; <a href="https://www.bcentral.cl/resumen-ipom/-/detalle/resumen-ipom-diciembre-2026">Banco Central de Chile, summary of the December 2026 Monetary Policy Report</a>; <a href="https://www.cooperativa.cl/noticias/pais/consumidores/inflacion/ipc-aumento-0-6-en-noviembre-inflacion-anual-alcanzo-4-8-/2026-12-07/082052.html">Cooperativa.cl, 7 Dec 2026</a>, reporting INE data.</p>
-</div>
-<div class="panel">
-<h4>The models in brief</h4>
-<p><strong>The policy rule.</strong> An inflation-targeting central bank raises the real interest rate when inflation is above its target, and lowers it when inflation is below. It reacts to inflation, not to output: <span class="tex" data-t="R_t - \bar{r} = \bar{m}\,(\pi_t - \bar{\pi})"></span>. Put the rule into the IS curve and you get a downward-sloping aggregate demand (AD) curve.</p>
-<p><strong>A price shock.</strong> When fuel or imports get dearer, inflation jumps at every level of output: the aggregate supply (AS) curve shifts up by <span class="tex" data-t="\bar{o}"></span>. The rule then raises the real rate, so the economy slides down the AD curve: more inflation <em>and</em> less output. Hiking while output falls is what the rule asks for after a price shock.</p>
-<p style="margin:0"><strong>Copper and the peso.</strong> Copper is about half of Chile's exports. A lower copper price means fewer dollars coming in and a lower expected value of the peso, so by interest parity the peso weakens today. A weaker peso makes imports dearer in pesos, which feeds back into <span class="tex" data-t="\bar{o}"></span>.</p>
-</div>
-</div>
-
-<h3>Key variables and parameters</h3>
-<div class="scrollx"><table class="stack"><thead><tr><th>Symbol</th><th>Meaning</th><th>Value in our sliders</th></tr></thead><tbody id="tc"></tbody></table></div>
-
-<h3>Key equations</h3>
-<div class="grid2">
-<div>
-<div class="eq"><div class="tex d" data-t="R_t - \bar{r} = \bar{m}\,(\pi_t - \bar{\pi}) \tag{13.1}"></div><div class="w">The policy rule. With inflation at 4.8%, a 3% target and <span class="tex" data-t="\bar{m} = 0.5"></span>, the rule wants the real rate 0.9 points above normal.</div></div>
-<div class="eq"><div class="tex d" data-t="\begin{aligned}\text{AD:}\quad \tilde{Y}_t &= \bar{a} - \bar{b}\bar{m}\,(\pi_t - \bar{\pi}) \\ \text{AS:}\quad \pi_t &= \pi_{t-1} + \bar{\nu}\tilde{Y}_t + \bar{o}\end{aligned} \tag{13.2–3}"></div><div class="w">Weak spending is a negative <span class="tex" data-t="\bar{a}"></span> (AD shifts left); dearer fuel and imports are a positive <span class="tex" data-t="\bar{o}"></span> (AS shifts up).</div></div>
-</div>
-<div>
-<div class="eq"><div class="tex d" data-t="\tilde{Y}_t = \frac{\bar{a} - \bar{b}\bar{m}\,(\pi_{t-1} - \bar{\pi} + \bar{o})}{1 + \bar{b}\bar{m}\bar{\nu}}, \qquad \pi_t - \bar{\pi} = \frac{(\pi_{t-1} - \bar{\pi}) + \bar{o} + \bar{\nu}\bar{a}}{1 + \bar{b}\bar{m}\bar{\nu}} \tag{13.5–6}"></div><div class="w">Output and inflation this year. A larger <span class="tex" data-t="\bar{o}"></span> lowers output and raises inflation at the same time.</div></div>
-<div class="eq"><div class="tex d" data-t="\ln E_t \approx \ln E^e_{t+n} + n\,(i_t - i^w) \tag{20.8}"></div><div class="w">Interest parity, with <span class="tex" data-t="E_t"></span> in dollars per peso. A copper fall lowers the expected value <span class="tex" data-t="E^e"></span>; a smaller gap over the U.S. rate <span class="tex" data-t="i^w"></span> lowers it too. Both weaken the peso today.</div></div>
-</div>
-</div>
-
-<div class="lab">
-<h3>Try it: did the rule call for a hike?</h3>
-<div class="btns"><button class="p" id="c-pre" type="button">Apply this week's case</button><button id="c-nos" type="button">Without the price shock</button></div>
-<div class="ctrls">
-<div class="ctrl"><label for="c-pi">Inflation now <span class="tex" data-t="\pi_t"></span>, %<output id="c-pi-v"></output></label><input id="c-pi" type="range" min="0" max="8" step="0.1" value="4.8"><div class="h">INE, November 2026: 4.8%</div></div>
-<div class="ctrl"><label for="c-pe">Expected inflation <span class="tex" data-t="\pi^e"></span>, %<output id="c-pe-v"></output></label><input id="c-pe" type="range" min="2" max="5" step="0.1" value="3.2"><div class="h">Two-year expectations: 3.0–3.2% (central bank surveys)</div></div>
-<div class="ctrl"><label for="c-r">Normal real rate <span class="tex" data-t="\bar{r}"></span>, %<output id="c-r-v"></output></label><input id="c-r" type="range" min="0" max="2.5" step="0.05" value="1"><div class="h">Unobserved: our assumption, try others</div></div>
-<div class="ctrl"><label for="c-m">Policy response <span class="tex" data-t="\bar{m}"></span><output id="c-m-v"></output></label><input id="c-m" type="range" min="0.1" max="1.5" step="0.1" value="0.5"></div>
-<div class="ctrl"><label for="c-a">Demand shock <span class="tex" data-t="\bar{a}"></span><output id="c-a-v"></output></label><input id="c-a" type="range" min="-3" max="2" step="0.25" value="-0.5"><div class="h">Weak consumption and investment: below zero</div></div>
-<div class="ctrl"><label for="c-o">Price shock <span class="tex" data-t="\bar{o}"></span><output id="c-o-v"></output></label><input id="c-o" type="range" min="0" max="4" step="0.25" value="2"><div class="h">Fuel and a weaker peso</div></div>
-</div>
-<div class="grid2"><div class="plot" id="c-p1"></div><div class="plot" id="c-p2"></div></div>
-<div class="reads" id="c-out"></div>
-<p class="note">Fixed values: target <span class="tex" data-t="\bar{\pi} = 3"></span> (Chile's), last year's inflation <span class="tex" data-t="\pi_{t-1} = 3.5"></span> (December 2025), <span class="tex" data-t="\bar{b} = 2,\ \bar{\nu} = 0.5"></span>. To turn the nominal rate into a real rate we subtract expected inflation <span class="tex" data-t="\pi^e"></span>; the book's MP curve subtracts current inflation, so set <span class="tex" data-t="\pi^e = \pi_t"></span> to see the book's version. Grey lines: AD and AS without the shocks.</p>
-</div>
-
-<h3>Real data: the policy rate, inflation, the peso and copper</h3>
-<div class="grid2"><div class="plot" id="c-d1"></div><div class="plot" id="c-d2"></div></div>
-<p class="src">Sources: FRED series IRSTCI01CLM156N (Chile overnight interbank rate, OECD, monthly, to Aug 2026), CPALTT01CLM659N (Chile CPI inflation, OECD, monthly, to Dec 2023), CCUSMA02CLM618N (pesos per U.S. dollar, OECD, monthly average, to Nov 2026) and PCOPPUSDM (copper, IMF, US$ per metric ton, monthly, to Oct 2026); the policy rate from September 2026 from the Banco Central de Chile's statement of 15 Dec 2026; inflation from 2024 from the INE, as tabulated by calculadoraipc.cl (November 2026 checked against Cooperativa.cl). Retrieved 14 Nov to 21 Dec 2026.</p>
-
-<div class="layers">
-<div class="layer"><h4>What the book says</h4><p>A central bank that follows the rule raises the real rate whenever inflation is above target. After a price shock the economy moves up and to the left along the AD curve: inflation rises and output falls, and the rule brings inflation back over time at a cost in output that depends on how far inflation must come down. See <a href="https://quarcs-lab.github.io/macro102-site/notebooks/ch13-stabilization-policy-and-the-as-ad-framework.html#the-policy-rule-and-the-ad-curve">Chapter 13</a> and, for interest parity, <a href="https://quarcs-lab.github.io/macro102-site/notebooks/ch20-exchange-rates-and-international-finance.html">Chapter 20</a>.</p></div>
-<div class="layer d"><h4>What the data say</h4><p>Inflation is 4.8%, 1.8 points above target, while two-year expectations stay at 3.0–3.2%. With the new rate, the real rate is about 4.75 − 3.2 ≈ 1.6%. The peso weakened from about 863 per dollar in February 2026 to about 1,002 in November (16%), but the IMF copper price kept rising to a record US$14,508 a ton in October; the central bank's statement reports the copper fall after that.</p></div>
-<div class="layer r"><h4>Our reasoning</h4><p>Chile has two shocks at once: weak spending (<span class="tex" data-t="\bar{a} < 0"></span>) and dearer fuel and imports (<span class="tex" data-t="\bar{o} > 0"></span>). The rule reacts only to inflation, so it calls for a higher rate even as output falls. With <span class="tex" data-t="\bar{r} = 1"></span> and <span class="tex" data-t="\bar{m} = 0.5"></span> it points to a nominal rate near 5.1%, above 4.75%: the hike is small by the rule, which fits the one vote for 0.50. Anchored expectations let the bank move slowly. The data partly <strong>contradict</strong> the copper story: most of the peso's 2026 fall came while copper was still rising, so the strong dollar and a narrow rate gap with the U.S. (about 0.6–0.9 points) matter too. The case <strong>extends</strong> the book: in an open economy, the price shock arrives through the exchange rate.</p></div>
-</div>
-
-<h3>Check your understanding</h3>
-<details><summary>1. Chile's output is falling. Why does the rule still call for a higher rate?</summary><div>Because the rule reacts to inflation only: <span class="tex" data-t="R_t - \bar{r} = \bar{m}(\pi_t - \bar{\pi}) = 0.5 \times (4.8 - 3) = 0.9"></span>. The fall in output is the cost the model predicts after a price shock <span class="tex" data-t="\bar{o}"></span>: the economy moves along the AD curve to more inflation and less output.</div></details>
-<details><summary>2. In the lab, with π^e = 3.2, r̄ = 1 and m̄ = 0.5, what nominal rate does the rule call for?</summary><div><span class="tex" data-t="i = \bar{r} + \bar{m}(\pi - \bar{\pi}) + \pi^e = 1 + 0.9 + 3.2 = 5.1"></span> percent, 0.35 points above the new 4.75%. With <span class="tex" data-t="\bar{r} = 0.75"></span> the gap shrinks to 0.1: the verdict depends on a number nobody observes.</div></details>
-<details><summary>3. Why does a fall in the copper price raise Chile's inflation?</summary><div>Copper is about half of Chile's exports, so a lower price lowers the expected future value of the peso <span class="tex" data-t="E^e"></span>, and by equation (20.8) the peso weakens today. Imports, such as fuel, then cost more in pesos: a positive <span class="tex" data-t="\bar{o}"></span> that shifts the AS curve up.</div></details>
-<div class="ex"><strong>Exercise with the data.</strong> In the left chart, find 2022, when inflation passed 14% and the rate rose to 11.25%. Work out the real rate then (use inflation in place of <span class="tex" data-t="\pi^e"></span>) and compare it with today's. Which episode needed the stronger response under the rule, and why?</div>
-</div>
-</section>
-
 <!-- CHINA -->
 <section class="band alt" id="china">
 <div class="in">
@@ -567,6 +422,150 @@ footer{font-size:14px;color:var(--mut)}
 </div>
 </section>
 
+<!-- BOLIVIA -->
+<section class="band" id="bolivia">
+<div class="in">
+<div class="case-head has-art"><img class="case-art" src="../../assets/art/bolivia.jpg" alt="Illustration: cable cars over La Paz at night, Illimani behind" loading="lazy" decoding="async"><div><div class="kicker">Bolivia · Chapter 20, the trilemma and purchasing power parity</div>
+<h2>IMF money rebuilds Bolivia's reserves after the boliviano was set free</h2></div></div>
+<div class="grid2">
+<div>
+<h3 style="margin-top:.6em">The news</h3>
+<ul class="news">
+<li>The IMF staff agreed on the first review of Bolivia's 36-month program; a second disbursement of about US$212 million (outlets report 211–214) was expected in late December.</li>
+<li>The central bank (BCB) said foreign-currency reserves are above US$1 billion and could close 2026 near US$1.5 billion, and that the flexible exchange rate in place since late June 2026 will continue in 2027.</li>
+<li>The official reference rate was Bs 11.96 per dollar on 2 December 2026, against the old fixed 6.96. Twelve-month inflation was 7.83% in November, down from 20.96% a year earlier.</li>
+</ul>
+<p class="src">Sources: <a href="https://correodelsur.com/economia/20261126/fmi-aprueba-aplicacion-de-reformas-en-bolivia-y-analiza-segundo-desembolso-de-us-212-millones.html">Correo del Sur, 26 Nov 2026</a>; <a href="https://correodelsur.com/economia/20261202/vuelve-a-subir-el-dolar-oficial-y-se-acerca-a-los-12-bolivianos.html">Correo del Sur, 2 Dec 2026</a>; <a href="https://correodelsur.com/economia/20261203/bolivia-registro-una-inflacion-de-1-10-en-noviembre-y-el-acumulado-alcanzo-el-7-20.html">Correo del Sur (INE data), 3 Dec 2026</a>; reserve outlook as reported by <a href="https://asuntoscentrales.com/bcb-preve-cerrar-2026-con-reservas-en-divisas-de-hasta-us-1-500-millones/">Asuntos Centrales, 19 Dec 2026</a> (not re-checked).</p>
+</div>
+<div class="panel">
+<h4>The models in brief</h4>
+<p><strong>Purchasing power parity (PPP).</strong> In the long run, a dollar should buy about the same basket of goods everywhere. So if Bolivian prices rise faster than U.S. prices, the boliviano must lose value against the dollar at about the inflation gap each year.</p>
+<p style="margin:0"><strong>The policy trilemma.</strong> A country can have at most two of three things: a fixed exchange rate, its own monetary policy, and free movement of capital. A peg forces the central bank to follow the anchor country. If it prints money to fund deficits instead, people swap bolivianos for dollars, and the central bank must sell its reserves to hold the peg, until they run out.</p>
+</div>
+</div>
+
+<h3>Key variables and parameters</h3>
+<div class="scrollx"><table class="stack"><thead><tr><th>Symbol</th><th>Meaning</th><th>In this case</th></tr></thead><tbody id="tb"></tbody></table></div>
+
+<h3>Key equations</h3>
+<div class="grid2">
+<div class="eq"><div class="tex d" data-t="g_E \approx \pi^w - \pi \tag{20.4}"></div><div class="w">PPP in growth rates. With <span class="tex" data-t="E"></span> measured as dollars per boliviano, Bolivian inflation <span class="tex" data-t="\pi"></span> above U.S. inflation <span class="tex" data-t="\pi^w"></span> makes <span class="tex" data-t="g_E < 0"></span>: the boliviano buys fewer dollars, so the price of a dollar in bolivianos rises.</div></div>
+<div class="eq"><div class="tex d" data-t="i_t = i^w \tag{20.9}"></div><div class="w">A credible peg with open capital markets ties the home interest rate to the world rate: no room for independent monetary policy.</div></div>
+</div>
+
+<div class="lab">
+<h3>Try it: where should the boliviano be?</h3>
+<p>Start from the peg of Bs 6.96 per dollar in November 2011 and let relative PPP move it with the real inflation gap each year (World Bank and INE data). Then choose inflation for 2027–2030 and see where PPP puts the rate.</p>
+<div class="btns"><button class="p" id="b-pre" type="button">Apply this week's case</button></div>
+<div class="ctrls">
+<div class="ctrl"><label for="b-pb">Bolivian inflation 2027–30, % a year<output id="b-pb-v"></output></label><input id="b-pb" type="range" min="0" max="25" step="0.5" value="6"><div class="h">The BCB projects 9.2% for 2026 (eju.tv)</div></div>
+<div class="ctrl"><label for="b-pu">U.S. inflation 2027–30, % a year<output id="b-pu-v"></output></label><input id="b-pu" type="range" min="0" max="6" step="0.25" value="2.5"></div>
+<div class="ctrl"><label for="b-us26">U.S. inflation 2026 (assumed), %<output id="b-us26-v"></output></label><input id="b-us26" type="range" min="2" max="5" step="0.25" value="3"><div class="h">FRED data stop at Sep 2026 (3.7%)</div></div>
+</div>
+<div class="plot" id="b-p1"></div>
+<div class="reads" id="b-out"></div>
+<p class="note">Relative PPP from a 2011 base assumes the 2011 peg was at its PPP value; if the boliviano was already overvalued in 2011, the true PPP rate is higher. Bolivia 2026 uses INE's January–November 7.19%. Our calculation, for teaching.</p>
+
+<h3 style="margin-top:1.6em">The trilemma: pick a regime</h3>
+<div class="tri">
+<svg viewBox="0 0 300 270" role="img" aria-label="Trilemma triangle" id="b-tri"></svg>
+<div>
+<div class="btns" id="b-tri-b"></div>
+<p id="b-tri-t" style="min-height:7em"></p>
+</div>
+</div>
+</div>
+
+<h3>Real data: reserves and inflation</h3>
+<div class="grid2"><div class="plot" id="b-d1"></div><div class="plot" id="b-d2"></div></div>
+<p class="src">Sources: World Bank FI.RES.TOTL.CD (total reserves including gold, current US$, annual, to 2025; the World Bank and BCB measure reserves differently, so levels differ from BCB figures) and FP.CPI.TOTL.ZG (CPI inflation, annual, to 2025), retrieved 5 Nov 2026; INE twelve-month inflation, January–November 2026, via finanzasdigital.com and Correo del Sur, 3 Dec 2026.</p>
+
+<div class="layers">
+<div class="layer"><h4>What the book says</h4><p>Faster inflation means a weaker currency in the long run (PPP). A peg without enough reserves or discipline breaks, and the currency falls fast, as in the crisis episodes of the book's Fig. 8. See <a href="https://quarcs-lab.github.io/macro102-site/notebooks/ch20-exchange-rates-and-international-finance.html">Chapter 20</a>.</p></div>
+<div class="layer d"><h4>What the data say</h4><p>Reserves fell from about US$15.1 billion in 2014 to US$0.6 billion in 2025 (World Bank). Inflation rose to 19.5% in 2025 and peaked near 20% early 2026, then fell to 7.83% in November. The official rate moved from 6.96 to about 11.96 per dollar.</p></div>
+<div class="layer r"><h4>Our reasoning</h4><p>Bolivia tried to keep a fixed rate while financing deficits, so the trilemma showed up as a steady loss of reserves. Relative PPP from 2011 points to roughly Bs 9 per dollar for 2026; the market rate near 12 is above that, either because the 2011 peg was overvalued or because the rate overshoots after a crisis. IMF money does not change the long-run rate; it buys time while subsidy cuts slow money growth. The news <strong>fits</strong> Fig. 8 and <strong>extends</strong> it with the recovery stage.</p></div>
+</div>
+
+<h3>Check your understanding</h3>
+<details><summary>1. Which corner of the trilemma did Bolivia give up in 2026?</summary><div>The fixed exchange rate. By letting the boliviano float, the BCB no longer has to spend reserves to defend 6.96, and can rebuild them.</div></details>
+<details><summary>2. With Bolivian inflation at 8% and U.S. inflation at 2.5%, by how much does PPP say the boliviano should fall each year?</summary><div><span class="tex" data-t="g_E \approx \pi^w - \pi = 2.5 - 8 = -5.5"></span> percent a year: the price of a dollar in bolivianos rises by about 5.5% a year.</div></details>
+<details><summary>3. Does the IMF loan raise the long-run value of the boliviano?</summary><div>Not in the PPP model: the long-run rate depends on price levels, so on money growth. The loan adds reserves that can smooth short-run swings; only lower inflation (from lower deficits and money growth) strengthens the long-run rate.</div></details>
+<div class="ex"><strong>Exercise with the lab.</strong> Find the Bolivian inflation rate for 2027–30 at which the PPP line reaches today's 11.96 by 2030. What does that say about whether the market rate is "too high" or simply early?</div>
+</div>
+</section>
+
+<!-- CHILE -->
+<section class="band alt" id="chile">
+<div class="in">
+<div class="case-head has-art"><img class="case-art" src="../../assets/art/chile.jpg" alt="Illustration: Santiago at dusk, its towers lit and the snow-capped Andes behind" loading="lazy" decoding="async"><div><div class="kicker">Chile · Chapter 13, the policy rule and AS/AD, and Chapter 20, the peso</div>
+<h2>Chile raises rates while output falls, because inflation is heading for 5%</h2></div></div>
+<div class="grid2">
+<div>
+<h3 style="margin-top:.6em">The news</h3>
+<ul class="news">
+<li>On 15 December 2026 the Banco Central de Chile raised its monetary policy rate (TPM) from 4.50% to 4.75%, its first increase since 2022. Four board members voted for 0.25 points; Vice Governor Naudon voted for 0.50.</li>
+<li>Consumer prices rose 0.6% in November, above the 0.4% expected, and inflation over twelve months reached 4.8%, the highest since March 2025. Fuel and meat led the rise; inflation without volatile prices was about 3.4%. The target is 3%.</li>
+<li>The central bank's December Monetary Policy Report projects that GDP falls 0.5% in 2026 (mining −7.5%) and that inflation stays near 5% around the turn of the year, returning to 3% only by mid-2028. It says the peso weakened as copper prices fell and the dollar strengthened.</li>
+</ul>
+<p class="src">Sources: <a href="https://www.bcentral.cl/contenido/-/detalle/prensa/comunicados-rpm/comunicado-rpm-diciembre-2026">Banco Central de Chile, monetary policy statement, 15 Dec 2026</a>; <a href="https://www.bcentral.cl/resumen-ipom/-/detalle/resumen-ipom-diciembre-2026">Banco Central de Chile, summary of the December 2026 Monetary Policy Report</a>; <a href="https://www.cooperativa.cl/noticias/pais/consumidores/inflacion/ipc-aumento-0-6-en-noviembre-inflacion-anual-alcanzo-4-8-/2026-12-07/082052.html">Cooperativa.cl, 7 Dec 2026</a>, reporting INE data.</p>
+</div>
+<div class="panel">
+<h4>The models in brief</h4>
+<p><strong>The policy rule.</strong> An inflation-targeting central bank raises the real interest rate when inflation is above its target, and lowers it when inflation is below. It reacts to inflation, not to output: <span class="tex" data-t="R_t - \bar{r} = \bar{m}\,(\pi_t - \bar{\pi})"></span>. Put the rule into the IS curve and you get a downward-sloping aggregate demand (AD) curve.</p>
+<p><strong>A price shock.</strong> When fuel or imports get dearer, inflation jumps at every level of output: the aggregate supply (AS) curve shifts up by <span class="tex" data-t="\bar{o}"></span>. The rule then raises the real rate, so the economy slides down the AD curve: more inflation <em>and</em> less output. Hiking while output falls is what the rule asks for after a price shock.</p>
+<p style="margin:0"><strong>Copper and the peso.</strong> Copper is about half of Chile's exports. A lower copper price means fewer dollars coming in and a lower expected value of the peso, so by interest parity the peso weakens today. A weaker peso makes imports dearer in pesos, which feeds back into <span class="tex" data-t="\bar{o}"></span>.</p>
+</div>
+</div>
+
+<h3>Key variables and parameters</h3>
+<div class="scrollx"><table class="stack"><thead><tr><th>Symbol</th><th>Meaning</th><th>Value in our sliders</th></tr></thead><tbody id="tc"></tbody></table></div>
+
+<h3>Key equations</h3>
+<div class="grid2">
+<div>
+<div class="eq"><div class="tex d" data-t="R_t - \bar{r} = \bar{m}\,(\pi_t - \bar{\pi}) \tag{13.1}"></div><div class="w">The policy rule. With inflation at 4.8%, a 3% target and <span class="tex" data-t="\bar{m} = 0.5"></span>, the rule wants the real rate 0.9 points above normal.</div></div>
+<div class="eq"><div class="tex d" data-t="\begin{aligned}\text{AD:}\quad \tilde{Y}_t &= \bar{a} - \bar{b}\bar{m}\,(\pi_t - \bar{\pi}) \\ \text{AS:}\quad \pi_t &= \pi_{t-1} + \bar{\nu}\tilde{Y}_t + \bar{o}\end{aligned} \tag{13.2–3}"></div><div class="w">Weak spending is a negative <span class="tex" data-t="\bar{a}"></span> (AD shifts left); dearer fuel and imports are a positive <span class="tex" data-t="\bar{o}"></span> (AS shifts up).</div></div>
+</div>
+<div>
+<div class="eq"><div class="tex d" data-t="\tilde{Y}_t = \frac{\bar{a} - \bar{b}\bar{m}\,(\pi_{t-1} - \bar{\pi} + \bar{o})}{1 + \bar{b}\bar{m}\bar{\nu}}, \qquad \pi_t - \bar{\pi} = \frac{(\pi_{t-1} - \bar{\pi}) + \bar{o} + \bar{\nu}\bar{a}}{1 + \bar{b}\bar{m}\bar{\nu}} \tag{13.5–6}"></div><div class="w">Output and inflation this year. A larger <span class="tex" data-t="\bar{o}"></span> lowers output and raises inflation at the same time.</div></div>
+<div class="eq"><div class="tex d" data-t="\ln E_t \approx \ln E^e_{t+n} + n\,(i_t - i^w) \tag{20.8}"></div><div class="w">Interest parity, with <span class="tex" data-t="E_t"></span> in dollars per peso. A copper fall lowers the expected value <span class="tex" data-t="E^e"></span>; a smaller gap over the U.S. rate <span class="tex" data-t="i^w"></span> lowers it too. Both weaken the peso today.</div></div>
+</div>
+</div>
+
+<div class="lab">
+<h3>Try it: did the rule call for a hike?</h3>
+<div class="btns"><button class="p" id="c-pre" type="button">Apply this week's case</button><button id="c-nos" type="button">Without the price shock</button></div>
+<div class="ctrls">
+<div class="ctrl"><label for="c-pi">Inflation now <span class="tex" data-t="\pi_t"></span>, %<output id="c-pi-v"></output></label><input id="c-pi" type="range" min="0" max="8" step="0.1" value="4.8"><div class="h">INE, November 2026: 4.8%</div></div>
+<div class="ctrl"><label for="c-pe">Expected inflation <span class="tex" data-t="\pi^e"></span>, %<output id="c-pe-v"></output></label><input id="c-pe" type="range" min="2" max="5" step="0.1" value="3.2"><div class="h">Two-year expectations: 3.0–3.2% (central bank surveys)</div></div>
+<div class="ctrl"><label for="c-r">Normal real rate <span class="tex" data-t="\bar{r}"></span>, %<output id="c-r-v"></output></label><input id="c-r" type="range" min="0" max="2.5" step="0.05" value="1"><div class="h">Unobserved: our assumption, try others</div></div>
+<div class="ctrl"><label for="c-m">Policy response <span class="tex" data-t="\bar{m}"></span><output id="c-m-v"></output></label><input id="c-m" type="range" min="0.1" max="1.5" step="0.1" value="0.5"></div>
+<div class="ctrl"><label for="c-a">Demand shock <span class="tex" data-t="\bar{a}"></span><output id="c-a-v"></output></label><input id="c-a" type="range" min="-3" max="2" step="0.25" value="-0.5"><div class="h">Weak consumption and investment: below zero</div></div>
+<div class="ctrl"><label for="c-o">Price shock <span class="tex" data-t="\bar{o}"></span><output id="c-o-v"></output></label><input id="c-o" type="range" min="0" max="4" step="0.25" value="2"><div class="h">Fuel and a weaker peso</div></div>
+</div>
+<div class="grid2"><div class="plot" id="c-p1"></div><div class="plot" id="c-p2"></div></div>
+<div class="reads" id="c-out"></div>
+<p class="note">Fixed values: target <span class="tex" data-t="\bar{\pi} = 3"></span> (Chile's), last year's inflation <span class="tex" data-t="\pi_{t-1} = 3.5"></span> (December 2025), <span class="tex" data-t="\bar{b} = 2,\ \bar{\nu} = 0.5"></span>. To turn the nominal rate into a real rate we subtract expected inflation <span class="tex" data-t="\pi^e"></span>; the book's MP curve subtracts current inflation, so set <span class="tex" data-t="\pi^e = \pi_t"></span> to see the book's version. Grey lines: AD and AS without the shocks.</p>
+</div>
+
+<h3>Real data: the policy rate, inflation, the peso and copper</h3>
+<div class="grid2"><div class="plot" id="c-d1"></div><div class="plot" id="c-d2"></div></div>
+<p class="src">Sources: FRED series IRSTCI01CLM156N (Chile overnight interbank rate, OECD, monthly, to Aug 2026), CPALTT01CLM659N (Chile CPI inflation, OECD, monthly, to Dec 2023), CCUSMA02CLM618N (pesos per U.S. dollar, OECD, monthly average, to Nov 2026) and PCOPPUSDM (copper, IMF, US$ per metric ton, monthly, to Oct 2026); the policy rate from September 2026 from the Banco Central de Chile's statement of 15 Dec 2026; inflation from 2024 from the INE, as tabulated by calculadoraipc.cl (November 2026 checked against Cooperativa.cl). Retrieved 14 Nov to 21 Dec 2026.</p>
+
+<div class="layers">
+<div class="layer"><h4>What the book says</h4><p>A central bank that follows the rule raises the real rate whenever inflation is above target. After a price shock the economy moves up and to the left along the AD curve: inflation rises and output falls, and the rule brings inflation back over time at a cost in output that depends on how far inflation must come down. See <a href="https://quarcs-lab.github.io/macro102-site/notebooks/ch13-stabilization-policy-and-the-as-ad-framework.html#the-policy-rule-and-the-ad-curve">Chapter 13</a> and, for interest parity, <a href="https://quarcs-lab.github.io/macro102-site/notebooks/ch20-exchange-rates-and-international-finance.html">Chapter 20</a>.</p></div>
+<div class="layer d"><h4>What the data say</h4><p>Inflation is 4.8%, 1.8 points above target, while two-year expectations stay at 3.0–3.2%. With the new rate, the real rate is about 4.75 − 3.2 ≈ 1.6%. The peso weakened from about 863 per dollar in February 2026 to about 1,002 in November (16%), but the IMF copper price kept rising to a record US$14,508 a ton in October; the central bank's statement reports the copper fall after that.</p></div>
+<div class="layer r"><h4>Our reasoning</h4><p>Chile has two shocks at once: weak spending (<span class="tex" data-t="\bar{a} < 0"></span>) and dearer fuel and imports (<span class="tex" data-t="\bar{o} > 0"></span>). The rule reacts only to inflation, so it calls for a higher rate even as output falls. With <span class="tex" data-t="\bar{r} = 1"></span> and <span class="tex" data-t="\bar{m} = 0.5"></span> it points to a nominal rate near 5.1%, above 4.75%: the hike is small by the rule, which fits the one vote for 0.50. Anchored expectations let the bank move slowly. The data partly <strong>contradict</strong> the copper story: most of the peso's 2026 fall came while copper was still rising, so the strong dollar and a narrow rate gap with the U.S. (about 0.6–0.9 points) matter too. The case <strong>extends</strong> the book: in an open economy, the price shock arrives through the exchange rate.</p></div>
+</div>
+
+<h3>Check your understanding</h3>
+<details><summary>1. Chile's output is falling. Why does the rule still call for a higher rate?</summary><div>Because the rule reacts to inflation only: <span class="tex" data-t="R_t - \bar{r} = \bar{m}(\pi_t - \bar{\pi}) = 0.5 \times (4.8 - 3) = 0.9"></span>. The fall in output is the cost the model predicts after a price shock <span class="tex" data-t="\bar{o}"></span>: the economy moves along the AD curve to more inflation and less output.</div></details>
+<details><summary>2. In the lab, with π^e = 3.2, r̄ = 1 and m̄ = 0.5, what nominal rate does the rule call for?</summary><div><span class="tex" data-t="i = \bar{r} + \bar{m}(\pi - \bar{\pi}) + \pi^e = 1 + 0.9 + 3.2 = 5.1"></span> percent, 0.35 points above the new 4.75%. With <span class="tex" data-t="\bar{r} = 0.75"></span> the gap shrinks to 0.1: the verdict depends on a number nobody observes.</div></details>
+<details><summary>3. Why does a fall in the copper price raise Chile's inflation?</summary><div>Copper is about half of Chile's exports, so a lower price lowers the expected future value of the peso <span class="tex" data-t="E^e"></span>, and by equation (20.8) the peso weakens today. Imports, such as fuel, then cost more in pesos: a positive <span class="tex" data-t="\bar{o}"></span> that shifts the AS curve up.</div></details>
+<div class="ex"><strong>Exercise with the data.</strong> In the left chart, find 2022, when inflation passed 14% and the rate rose to 11.25%. Work out the real rate then (use inflation in place of <span class="tex" data-t="\pi^e"></span>) and compare it with today's. Which episode needed the stronger response under the rule, and why?</div>
+</div>
+</section>
+
 <section class="band" id="python">
 <div class="in">
 <h2>Run it yourself in Python</h2>
@@ -648,7 +647,7 @@ $('tn').innerHTML=TN.map(r=>`<tr><td>${tex(r[0])}</td><td>${r[1]}</td><td>${r[2]
 
 /* tiles */
 function spark(a,col){const v=a.filter(r=>r[1]!=null),w=240,h=70,mn=Math.min(...v.map(r=>r[1])),mx=Math.max(...v.map(r=>r[1])),sx=i=>i/(v.length-1)*w,sy=y=>h-4-(y-mn)/((mx-mn)||1)*(h-8);return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="${col}" stroke-width="2.5" vector-effect="non-scaling-stroke" points="${v.map((r,i)=>sx(i).toFixed(1)+','+sy(r[1]).toFixed(1)).join(' ')}"/></svg>`}
-function tiles(){const T=[['#world','Euro area · ECB deposit rate','2.75%','Raised 0.25 on 17 Dec; line: 2019–Nov 2026',M('ECBDFR'),K.slate],['#us','U.S. · regular gasoline','$3.82','per gallon in Nov, down from $4.31; line: 2019–2026',M('GAS'),K.red],['#japan','Japan · policy rate','1.5%','Highest since 1995; line: call rate 2019–Oct 2026',M('JPCALL'),K.teal],['#bolivia','Bolivia · inflation, 12 months','7.83%','November, down from 20.96% a year earlier; line: 2026',D.bol_m26,K.green],['#chile','Chile · inflation, 12 months','4.8%','November, target 3%; rate raised to 4.75% on 15 Dec; line: 2019–2026',D.cl.inf,K.cu],['#china','China · exports, November','+30.2%','from a year earlier, in dollars; investment −8.9% in Jan–Nov; line: exports, 2019–Sep 2026',D.cn.exp,K.cn]];$('tiles').innerHTML=T.map(t=>`<a class="tile" href="${t[0]}"><div class="k">${t[1]}</div><div class="n">${t[2]}</div><div class="c">${t[3]}</div>${spark(t[4],t[5])}</a>`).join('')}
+function tiles(){const T=[['#world','Euro area · ECB deposit rate','2.75%','Raised 0.25 on 17 Dec; line: 2019–Nov 2026',M('ECBDFR'),K.slate],['#us','U.S. · regular gasoline','$3.82','per gallon in Nov, down from $4.31; line: 2019–2026',M('GAS'),K.red],['#japan','Japan · policy rate','1.5%','Highest since 1995; line: call rate 2019–Oct 2026',M('JPCALL'),K.teal],['#china','China · exports, November','+30.2%','from a year earlier, in dollars; investment −8.9% in Jan–Nov; line: exports, 2019–Sep 2026',D.cn.exp,K.cn],['#bolivia','Bolivia · inflation, 12 months','7.83%','November, down from 20.96% a year earlier; line: 2026',D.bol_m26,K.green],['#chile','Chile · inflation, 12 months','4.8%','November, target 3%; rate raised to 4.75% on 15 Dec; line: 2019–2026',D.cl.inf,K.cu]];$('tiles').innerHTML=T.map(t=>`<a class="tile" href="${t[0]}"><div class="k">${t[1]}</div><div class="n">${t[2]}</div><div class="c">${t[3]}</div>${spark(t[4],t[5])}</a>`).join('')}
 
 /* ---------- WORLD: AS/AD ---------- */
 const WB={b:2,nu:1,pb:2};

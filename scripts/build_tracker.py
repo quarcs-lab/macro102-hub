@@ -93,20 +93,19 @@ def tk_art(name):   # an illustration from assets/art/ (made with OpenAI image g
 
 GROUPS = {'global': ('Central banks, prices and the yen', 'The Fed, the ECB and the Bank of Japan, the inflation they react to, and the exchange rate that links Japan to the U.S.', 'world',
                      'A European port city at dusk with a gas terminal and a tanker'),
+          'china': ('China: growth, trade and a high saving rate', 'The world’s second-largest economy, which saves more than it invests and sells the difference abroad: the IS curve of Chapter 11 and the saving and investment identity of Chapter 19, in data.', 'china',
+                    'A container ship under tall cranes at dusk, with a city skyline across the water'),
           'bolivia': ('Bolivia after the float', 'Reserves, inflation and the exchange rate of an economy that gave up its peg in 2026: the trilemma and purchasing power parity of Chapter 20, in data.', 'bolivia',
                       'La Paz at dusk, with cable cars and the Illimani mountain behind'),
           'chile': ('Chile: copper, the peso and an inflation target', 'An open, copper-exporting economy with an inflation-targeting central bank and a floating peso: the policy rule of Chapter 13 and the exchange rates of Chapter 20, in data.', 'chile',
-                    'Santiago at dusk, with its towers lit and the snow-capped Andes behind'),
-          'china': ('China: growth, trade and a high saving rate', 'The world’s second-largest economy, which saves more than it invests and sells the difference abroad: the IS curve of Chapter 11 and the saving and investment identity of Chapter 19, in data.', 'china',
-                    'A container ship under tall cranes at dusk, with a city skyline across the water')}
-GROUP_EYEBROW = {'global': 'The world economy', 'bolivia': 'Bolivia', 'chile': 'Chile', 'china': 'China'}
+                    'Santiago at dusk, with its towers lit and the snow-capped Andes behind')}
+GROUP_EYEBROW = {'global': 'The world economy', 'china': 'China', 'bolivia': 'Bolivia', 'chile': 'Chile'}
 stats = ''.join(tk_stat(sid, label) for sid, label in [('FEDFUNDS', 'Fed funds, %'), ('ECBDFR', 'ECB deposit, %'), ('JPCALL', 'Japan call rate, %'), ('US_CPI', 'U.S. inflation, %'),
-                                                       ('EA_HICP', 'Euro-area inflation, %'), ('JPY_USD', 'Yen per dollar'), ('BOL_INF_M', 'Bolivia inflation, %'), ('BOL_FX_REF', 'Bolivianos per dollar'),
-                                                       ('CL_TPM', 'Chile policy rate, %'), ('CL_INF_M', 'Chile inflation, %'),
-                                                       ('CN_GDP_Q', 'China GDP growth, %'), ('CN_INF_M', 'China inflation, %')])
+                                                       ('EA_HICP', 'Euro-area inflation, %'), ('JPY_USD', 'Yen per dollar'), ('CN_GDP_Q', 'China GDP growth, %'), ('CN_INF_M', 'China inflation, %'), ('BOL_INF_M', 'Bolivia inflation, %'), ('BOL_FX_REF', 'Bolivianos per dollar'),
+                                                       ('CL_TPM', 'Chile policy rate, %'), ('CL_INF_M', 'Chile inflation, %')])
 hero_img = (f'<img class="tk-hero-img" src="assets/art/tracker-hero.jpg" alt="A miniature night city where glowing line charts rise from the rooftops like ribbons of light" width="1600" height="1067" fetchpriority="high">'
             if tk_art('tracker-hero') else '')
-hero = (f'<section class="apps-hero tk-hero shell" aria-labelledby="page-title"><div class="apps-hero-copy"><p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>Updated with each digest · U.S. · Euro area · Japan · Bolivia · Chile · China</p>'
+hero = (f'<section class="apps-hero tk-hero shell" aria-labelledby="page-title"><div class="apps-hero-copy"><p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>Updated with each digest · U.S. · Euro area · Japan · China · Bolivia · Chile</p>'
         f'<h1 id="page-title">Macro <span>Tracker</span></h1><p class="apps-hook">The longer line<br>behind the news.</p>'
         f'<p class="apps-description">The rates, prices and exchange rates that the weekly macro digests keep coming back to. Each week’s news is one new point on these lines. Hover to read a value, drag to zoom, pick a time range, switch economies on and off, and download any chart as a picture or as data.</p>'
         f'<div class="actions"><a class="button primary" href="#charts">Explore the charts <span aria-hidden="true">↓</span></a><a class="text-link" href="digest.html">Macro Digest <span aria-hidden="true">→</span></a></div>'
