@@ -3,8 +3,8 @@
 # (vl_hub.py). Run by build_site.py (exec), so it uses its helpers: page, searchbox, duration_label, resources, editorial.
 # The page follows the AI Podcasts page (featured hero, chapter directory, guide, search and topic filter) and reuses its
 # stylesheet. Each chapter's card has its words (the question, its introduction, three key points from
-# data/video-notes.json, the lecture's parts with their times) beside the video's picture, its YouTube thumbnail (the
-# chapter's mind map); the sides alternate down the page, starting with the video on the right. assets/videos.js
+# data/video-notes.json, the lecture's parts with their times) beside the video's picture, the
+# chapter's mind map; the sides alternate down the page, starting with the video on the right. assets/videos.js
 # plays a lecture in full screen on this page when its picture or one of its parts is clicked (youtube-nocookie.com;
 # nothing loads before a click), so the page has no links to YouTube. assets/videos.css styles both.
 # A chapter's status: published (an unlisted YouTube video: the player), ready (made, not yet uploaded: "Coming soon")
