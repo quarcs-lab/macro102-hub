@@ -140,6 +140,17 @@ for v in json.loads((R/'data/videos.json').read_text())['videos'] if (R/'data/vi
 for f in [*R.glob('*.html'),*(R/l/n for l in ('es','ja') for n in ('index.html','tutors.html'))]:
  nav=re.search(r'<nav id="navigation".*?</nav>',f.read_text(),re.S)
  if not nav or not re.search(r'href="(\.\./)?videos\.html"[^<]*>[^<]*</a><a href="(\.\./)?podcasts(-ja)?\.html"',nav.group(0)):errors.append(f'{f.name}: navigation lacks the AI Videos tab before AI Podcasts')
+# The home pages: a Video Overview button on the card of every published lecture's chapter (it plays that lecture on the
+# page, assets/videos.js), and on no other card; no links to YouTube
+lectures={v['id']:v['youtube_id'] for v in json.loads((R/'data/videos.json').read_text())['videos'] if v['status']=='published'} if (R/'data/videos.json').is_file() else {}
+for lang in ('','es/','ja/'):
+ hp=(R/lang/'index.html').read_text()
+ found={m[1]:re.findall(r'href="(?:\.\./)?videos\.html#chapter-(\d+)" data-video="([^"]+)"',m[0]) for m in re.finditer(r'<article id="chapter-(\d+)".*?</article>',hp,re.S)}
+ for n,buttons in found.items():
+  if buttons!=([(n,lectures[f'ch{int(n):02d}'])] if f'ch{int(n):02d}' in lectures else []):errors.append(f'{lang}index.html: the Video Overview button of Chapter {n} is missing or opens another lecture')
+ shown=hp.count('data-video="')
+ if shown!=len(lectures):errors.append(f'{lang}index.html: {shown} Video Overview buttons for {len(lectures)} published lectures')
+ if re.search(r'href="https?://(www\.)?(youtu\.be|youtube\.com)',hp):errors.append(f'{lang}index.html: links to YouTube (the lectures play on the page)')
 # The AI notebook page (scripts/build_tutors.py, data/tutors/*.json) exists in English, Spanish and Japanese: each
 # version's nav tab stays on the notebook pages, every image is there (the hero and screenshots with alt text), and only its buttons
 # and text open the Gemini notebook itself

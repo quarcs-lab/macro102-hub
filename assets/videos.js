@@ -1,12 +1,14 @@
-/* AI Videos: a click on a lecture's picture, or on one of its parts, plays it in full screen on this page. The player is
+/* AI Videos: a click on a lecture's picture, or on one of its parts, plays it in full screen on this page. So does a click
+   on a chapter's Video Overview button on the home pages (a.chapter-action[data-video]). The player is
    YouTube's, from youtube-nocookie.com, and nothing loads from YouTube before the click. Leaving full screen (Esc), the
    Close button or the end of the lecture brings the reader back to the page, and a lecture left midway resumes there.
    Browsers that cannot show a page element in full screen (iPhones) get the player over the whole window instead. */
 (() => {
   const page = document.querySelector('.videos-page');
-  if (!page) return;
-  const search = document.querySelector('#resource-search');
-  const topic = document.querySelector('#topic-filter');
+  const overviews = document.querySelectorAll('a.chapter-action[data-video]');
+  if (!page && !overviews.length) return;
+  // English defaults; the Spanish and Japanese home pages set window.SITE_I18N (data/i18n/*.json, "js")
+  const T = Object.assign({ video_close: 'Close', video_fill: 'Full screen', video_title: '{title}, video lecture' }, window.SITE_I18N || {});
   const ORIGIN = 'https://www.youtube-nocookie.com';
   const canFill = document.fullscreenEnabled || document.webkitFullscreenEnabled;
   const fullElement = () => document.fullscreenElement || document.webkitFullscreenElement;
@@ -17,11 +19,13 @@
     theater = document.createElement('dialog');
     theater.className = 'video-theater';
     theater.setAttribute('aria-labelledby', 'theater-title');
-    theater.innerHTML = '<div class="theater-stage"><div class="theater-screen"></div><div class="theater-edge" aria-hidden="true"></div><div class="theater-bar"><p id="theater-title"></p><button type="button" class="theater-fill" hidden>Full screen</button><button type="button" class="theater-close">Close <span aria-hidden="true">✕</span></button></div></div>';
+    theater.innerHTML = '<div class="theater-stage"><div class="theater-screen"></div><div class="theater-edge" aria-hidden="true"></div><div class="theater-bar"><p id="theater-title"></p><button type="button" class="theater-fill" hidden></button><button type="button" class="theater-close"><span class="theater-close-label"></span> <span aria-hidden="true">✕</span></button></div></div>';
     document.body.append(theater);
     stage = theater.querySelector('.theater-stage');
     screen = theater.querySelector('.theater-screen');
     title = theater.querySelector('#theater-title');
+    theater.querySelector('.theater-fill').textContent = T.video_fill;
+    theater.querySelector('.theater-close-label').textContent = T.video_close;
     theater.querySelector('.theater-close').addEventListener('click', () => theater.close());
     theater.querySelector('.theater-fill').addEventListener('click', fill);
     theater.querySelector('.theater-edge').addEventListener('pointerenter', showBar);
@@ -50,17 +54,18 @@
       window.screen.orientation?.lock?.('landscape').catch(() => {});   // phones: turn the video sideways
     }, () => { if (theater.open) windowed(true); });
   }
-  function play(frame, start) {
+  function play(frame, start) {   // frame: an element with the lecture's data-video and data-title
     if (!frame) return;
     if (!theater) build();
-    opener = document.activeElement?.closest('button') || frame.querySelector('.video-play');
+    document.querySelectorAll('audio').forEach(audio => audio.pause());   // a podcast playing on the page
+    opener = frame.matches('a') ? frame : document.activeElement?.closest('button') || frame.querySelector('.video-play');
     const id = frame.dataset.video;
     const from = Math.floor(start ?? left.get(id) ?? 0);
     const options = new URLSearchParams({ autoplay: 1, rel: 0, cc_load_policy: 1, hl: 'en', enablejsapi: 1,
       origin: location.origin, start: from, fs: canFill ? 0 : 1, playsinline: canFill ? 1 : 0 });
     const iframe = document.createElement('iframe');
     iframe.src = `${ORIGIN}/embed/${encodeURIComponent(id)}?${options}`;
-    iframe.title = `${frame.dataset.title}, video lecture`;
+    iframe.title = T.video_title.replace('{title}', () => frame.dataset.title);
     iframe.allow = 'accelerometer; autoplay; encrypted-media; fullscreen; gyroscope; picture-in-picture';
     iframe.allowFullscreen = true;
     iframe.referrerPolicy = 'strict-origin-when-cross-origin';
@@ -94,6 +99,16 @@
     if (info?.playerState === 0) { now.ended = true; theater.close(); }
   });
 
+  overviews.forEach(link => link.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;   // a new tab: the lecture's card on AI Videos
+    event.preventDefault();
+    play(link);
+  }));
+  if (!page) return;
+
+  // The AI Videos page
+  const search = document.querySelector('#resource-search');
+  const topic = document.querySelector('#topic-filter');
   page.querySelectorAll('.video-frame[data-video] .video-play').forEach(button => {
     button.addEventListener('click', () => play(button.closest('.video-frame')));
   });

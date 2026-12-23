@@ -113,6 +113,7 @@
   "slides": "スライド",
   "quiz": "クイズ",
   "interactive_slides": "インタラクティブスライド",
+  "video": "動画解説（英語）",
   "data_apps": "データアプリ",
   "figure_apps": "図表アプリ",
   "start_here": "ここから始める",
@@ -331,6 +332,9 @@
   "rotation_on": "10秒ごとに切り替わります",
   "start_rotation": "自動切り替えを開始",
   "pause_rotation": "自動切り替えを一時停止",
+  "video_close": "閉じる",
+  "video_fill": "全画面表示",
+  "video_title": "{title}（講義動画）",
   "player": {
    "read_along": "文字を追う",
    "hide_transcript": "トランスクリプトを隠す",
@@ -346,5 +350,5 @@
    "of": "$1 / $2"
   }
  },
- "source_sha256": "8910f29e6c721f1fa143d63910219be59ba8ee699942d2a201db166c70ca1f1e"
+ "source_sha256": "ec09e0837ed882d34a661822e5cc57fe8eae70a1b2853c3a329e1e6d290fca2e"
 }

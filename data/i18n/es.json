@@ -113,6 +113,7 @@
   "slides": "Diapositivas",
   "quiz": "Cuestionario",
   "interactive_slides": "Diapositivas interactivas",
+  "video": "Resumen en video (en inglés)",
   "data_apps": "Apps de datos",
   "figure_apps": "Apps de figuras",
   "start_here": "Empieza aquí",
@@ -330,6 +331,9 @@
   "rotation_on": "Cambia cada 10 segundos",
   "start_rotation": "Iniciar la rotación automática",
   "pause_rotation": "Pausar la rotación automática",
+  "video_close": "Cerrar",
+  "video_fill": "Pantalla completa",
+  "video_title": "{title}, clase en video",
   "player": {
    "read_along": "Leer a la par",
    "hide_transcript": "Ocultar la transcripción",
@@ -345,5 +349,5 @@
    "of": "$1 de $2"
   }
  },
- "source_sha256": "8910f29e6c721f1fa143d63910219be59ba8ee699942d2a201db166c70ca1f1e"
+ "source_sha256": "ec09e0837ed882d34a661822e5cc57fe8eae70a1b2853c3a329e1e6d290fca2e"
 }
