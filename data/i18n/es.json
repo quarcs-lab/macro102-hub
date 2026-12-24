@@ -113,7 +113,8 @@
   "slides": "Diapositivas",
   "quiz": "Cuestionario",
   "interactive_slides": "Diapositivas interactivas",
-  "video": "Resumen en video (en inglés)",
+  "video": "Resumen en video",
+  "minutes": "{n} min · en inglés",
   "data_apps": "Apps de datos",
   "figure_apps": "Apps de figuras",
   "start_here": "Empieza aquí",
@@ -126,7 +127,7 @@
  "appendices_summary_html": "<strong>Nueve apéndices</strong><small>Python, datos, herramientas matemáticas y extensiones de investigación</small>",
  "empty": "Ningún capítulo o apéndice coincide. Prueba otra búsqueda u otro tema.",
  "curriculum_credit": "Cada capítulo y cada apéndice tiene un mapa mental y diapositivas de clase. Los 21 capítulos tienen pódcasts generados con IA. Solo esta página está traducida: los capítulos, las apps y los pódcasts están en inglés.",
- "listen": "Escucha el pódcast (en inglés)",
+ "listen": "Escucha el pódcast",
  "groups": {
   "Foundations": "Fundamentos",
   "Long-run growth": "Crecimiento de largo plazo",
@@ -349,5 +350,5 @@
    "of": "$1 de $2"
   }
  },
- "source_sha256": "ec09e0837ed882d34a661822e5cc57fe8eae70a1b2853c3a329e1e6d290fca2e"
+ "source_sha256": "af20c2ea7543350de1ad23981f936ce62847536370c75cf03ec949cb0313eb93"
 }

@@ -112,8 +112,9 @@
   "open_notebook": "Colabで開く",
   "slides": "スライド",
   "quiz": "クイズ",
-  "interactive_slides": "インタラクティブスライド",
-  "video": "動画解説（英語）",
+  "interactive_slides": "インタラクティブ<wbr>スライド",
+  "video": "動画解説",
+  "minutes": "{n}分・英語",
   "data_apps": "データアプリ",
   "figure_apps": "図表アプリ",
   "start_here": "ここから始める",
@@ -126,7 +127,7 @@
  "appendices_summary_html": "<strong>九つの付録</strong><small>Python、データ、数学の道具、研究への発展</small>",
  "empty": "一致する章や付録はありません。別の検索語やテーマを試してください。",
  "curriculum_credit": "すべての章と付録に、マインドマップと講義スライドがあります。全21章にAIで生成したポッドキャストがあります。日本語に翻訳されているのはこのページだけで、各章、アプリ、ポッドキャストは英語です。",
- "listen": "ポッドキャストを聴く（英語）",
+ "listen": "ポッドキャストを<wbr>聴く",
  "groups": {
   "Foundations": "基礎",
   "Long-run growth": "長期の成長",
@@ -350,5 +351,5 @@
    "of": "$1 / $2"
   }
  },
- "source_sha256": "ec09e0837ed882d34a661822e5cc57fe8eae70a1b2853c3a329e1e6d290fca2e"
+ "source_sha256": "af20c2ea7543350de1ad23981f936ce62847536370c75cf03ec949cb0313eb93"
 }

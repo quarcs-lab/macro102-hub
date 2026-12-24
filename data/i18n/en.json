@@ -114,6 +114,7 @@
   "quiz": "Quiz",
   "interactive_slides": "Interactive Slides",
   "video": "Video Overview",
+  "minutes": "{n} min",
   "data_apps": "Data Apps",
   "figure_apps": "Figure Apps",
   "start_here": "Start here",
