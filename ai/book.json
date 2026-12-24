@@ -15396,7 +15396,7 @@
      "title": "Why this book uses Colab",
      "level": 3,
      "parent": "A.1 What is Google Colab?",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appA-google-colab-and-ai-powered-python.html#why-this-book-uses-colab",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appA-google-colab-and-ai-powered-python.html#a.1.1-why-this-book-uses-colab",
      "kind": "text"
     },
     {
@@ -15404,7 +15404,7 @@
      "title": "What to keep in mind",
      "level": 3,
      "parent": "A.1 What is Google Colab?",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appA-google-colab-and-ai-powered-python.html#what-to-keep-in-mind",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appA-google-colab-and-ai-powered-python.html#a.1.2-what-to-keep-in-mind",
      "kind": "text"
     },
     {
@@ -15428,7 +15428,7 @@
      "title": "The order of cells matters",
      "level": 3,
      "parent": "A.3 Working in a notebook",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appA-google-colab-and-ai-powered-python.html#the-order-of-cells-matters",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appA-google-colab-and-ai-powered-python.html#a.3.1-the-order-of-cells-matters",
      "kind": "text"
     },
     {
@@ -15436,7 +15436,7 @@
      "title": "Useful keyboard shortcuts",
      "level": 3,
      "parent": "A.3 Working in a notebook",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appA-google-colab-and-ai-powered-python.html#useful-keyboard-shortcuts",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appA-google-colab-and-ai-powered-python.html#a.3.2-useful-keyboard-shortcuts",
      "kind": "text"
     },
     {
@@ -15444,7 +15444,7 @@
      "title": "Getting help",
      "level": 3,
      "parent": "A.3 Working in a notebook",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appA-google-colab-and-ai-powered-python.html#getting-help",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appA-google-colab-and-ai-powered-python.html#a.3.3-getting-help",
      "kind": "text"
     },
     {
@@ -15676,7 +15676,7 @@
      "title": "Common errors and how to fix them",
      "level": 3,
      "parent": "A.8 Going further",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appA-google-colab-and-ai-powered-python.html#common-errors-and-how-to-fix-them",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appA-google-colab-and-ai-powered-python.html#a.8.1-common-errors-and-how-to-fix-them",
      "kind": "text"
     },
     {
@@ -15684,7 +15684,7 @@
      "title": "Where to learn more",
      "level": 3,
      "parent": "A.8 Going further",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appA-google-colab-and-ai-powered-python.html#where-to-learn-more",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appA-google-colab-and-ai-powered-python.html#a.8.2-where-to-learn-more",
      "kind": "text"
     },
     {
@@ -15692,7 +15692,7 @@
      "title": "Concluding remarks",
      "level": 2,
      "parent": "",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appA-google-colab-and-ai-powered-python.html#concluding-remarks",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appA-google-colab-and-ai-powered-python.html#a.9-concluding-remarks",
      "kind": "summary"
     }
    ],
@@ -15845,7 +15845,7 @@
      "title": "Four ways to get data into Python",
      "level": 3,
      "parent": "B.1 A map of macroeconomic data sources",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appB-accessing-macroeconomic-data-with-python.html#four-ways-to-get-data-into-python",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appB-accessing-macroeconomic-data-with-python.html#b.1.1-four-ways-to-get-data-into-python",
      "kind": "text"
     },
     {
@@ -15853,7 +15853,7 @@
      "title": "Three ideas to keep in mind",
      "level": 3,
      "parent": "B.1 A map of macroeconomic data sources",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appB-accessing-macroeconomic-data-with-python.html#three-ideas-to-keep-in-mind",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appB-accessing-macroeconomic-data-with-python.html#b.1.2-three-ideas-to-keep-in-mind",
      "kind": "text"
     },
     {
@@ -15909,7 +15909,7 @@
      "title": "A snapshot across all countries",
      "level": 3,
      "parent": "B.4 World Bank: `wbgapi`",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appB-accessing-macroeconomic-data-with-python.html#a-snapshot-across-all-countries",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appB-accessing-macroeconomic-data-with-python.html#b.4.1-a-snapshot-across-all-countries",
      "kind": "text"
     },
     {
@@ -15933,7 +15933,7 @@
      "title": "The same code for another agency",
      "level": 3,
      "parent": "B.6 SDMX: one library for many agencies (`sdmx1`)",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appB-accessing-macroeconomic-data-with-python.html#the-same-code-for-another-agency",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appB-accessing-macroeconomic-data-with-python.html#b.6.1-the-same-code-for-another-agency",
      "kind": "text"
     },
     {
@@ -16013,7 +16013,7 @@
      "title": "Keep a copy and record your sources",
      "level": 3,
      "parent": "B.11 Good habits and going further",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appB-accessing-macroeconomic-data-with-python.html#keep-a-copy-and-record-your-sources",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appB-accessing-macroeconomic-data-with-python.html#b.11.1-keep-a-copy-and-record-your-sources",
      "kind": "text"
     },
     {
@@ -16021,7 +16021,7 @@
      "title": "When a download fails",
      "level": 3,
      "parent": "B.11 Good habits and going further",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appB-accessing-macroeconomic-data-with-python.html#when-a-download-fails",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appB-accessing-macroeconomic-data-with-python.html#b.11.2-when-a-download-fails",
      "kind": "text"
     },
     {
@@ -16029,7 +16029,7 @@
      "title": "Common errors and how to fix them",
      "level": 3,
      "parent": "B.11 Good habits and going further",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appB-accessing-macroeconomic-data-with-python.html#common-errors-and-how-to-fix-them",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appB-accessing-macroeconomic-data-with-python.html#b.11.3-common-errors-and-how-to-fix-them",
      "kind": "text"
     },
     {
@@ -16037,7 +16037,7 @@
      "title": "Where to learn more",
      "level": 3,
      "parent": "B.11 Good habits and going further",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appB-accessing-macroeconomic-data-with-python.html#where-to-learn-more",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appB-accessing-macroeconomic-data-with-python.html#b.11.4-where-to-learn-more",
      "kind": "text"
     },
     {
@@ -16045,7 +16045,7 @@
      "title": "Concluding remarks",
      "level": 2,
      "parent": "",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appB-accessing-macroeconomic-data-with-python.html#concluding-remarks",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appB-accessing-macroeconomic-data-with-python.html#b.12-concluding-remarks",
      "kind": "summary"
     }
    ],
@@ -16068,7 +16068,7 @@
     {
      "figure": "A snapshot across all countries",
      "section": "B.4 World Bank: `wbgapi`",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appB-accessing-macroeconomic-data-with-python.html#a-snapshot-across-all-countries",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appB-accessing-macroeconomic-data-with-python.html#b.4.1-a-snapshot-across-all-countries",
      "note": "Data: World Bank, [World Development Indicators](https://databank.worldbank.org/source/world-development-indicators),",
      "files": []
     },
@@ -16253,7 +16253,7 @@
      "title": "Index numbers and inflation",
      "level": 3,
      "parent": "C.2 Percentages, ratios and index numbers",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#index-numbers-and-inflation",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#c.2.1-index-numbers-and-inflation",
      "kind": "text"
     },
     {
@@ -16261,7 +16261,7 @@
      "title": "Nominal and real values",
      "level": 3,
      "parent": "C.2 Percentages, ratios and index numbers",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#nominal-and-real-values",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#c.2.2-nominal-and-real-values",
      "kind": "text"
     },
     {
@@ -16269,7 +16269,7 @@
      "title": "Annualizing",
      "level": 3,
      "parent": "C.2 Percentages, ratios and index numbers",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#annualizing",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#c.2.3-annualizing",
      "kind": "text"
     },
     {
@@ -16285,7 +16285,7 @@
      "title": "The Rule of 70",
      "level": 3,
      "parent": "C.3 Exponents and exponential growth",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#the-rule-of-70",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#c.3.1-the-rule-of-70",
      "kind": "text"
     },
     {
@@ -16293,7 +16293,7 @@
      "title": "Interactive: two economies, two growth rates",
      "level": 3,
      "parent": "C.3 Exponents and exponential growth",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#interactive-two-economies-two-growth-rates",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#c.3.2-interactive-two-economies-two-growth-rates",
      "kind": "text"
     },
     {
@@ -16309,7 +16309,7 @@
      "title": "The ratio scale",
      "level": 3,
      "parent": "C.4 Logarithms",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#the-ratio-scale",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#c.4.1-the-ratio-scale",
      "kind": "text"
     },
     {
@@ -16325,7 +16325,7 @@
      "title": "The growth rules",
      "level": 3,
      "parent": "C.5 Growth rates and the growth rules",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#the-growth-rules",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#c.5.1-the-growth-rules",
      "kind": "text"
     },
     {
@@ -16333,7 +16333,7 @@
      "title": "The rules in the data",
      "level": 3,
      "parent": "C.5 Growth rates and the growth rules",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#the-rules-in-the-data",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#c.5.2-the-rules-in-the-data",
      "kind": "text"
     },
     {
@@ -16349,7 +16349,7 @@
      "title": "How large is the error?",
      "level": 3,
      "parent": "C.6 Approximations",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#how-large-is-the-error",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#c.6.1-how-large-is-the-error",
      "kind": "text"
     },
     {
@@ -16357,7 +16357,7 @@
      "title": "The Fisher equation when inflation is high",
      "level": 3,
      "parent": "C.6 Approximations",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#the-fisher-equation-when-inflation-is-high",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#c.6.2-the-fisher-equation-when-inflation-is-high",
      "kind": "text"
     },
     {
@@ -16365,7 +16365,7 @@
      "title": "The output gap as a log difference",
      "level": 3,
      "parent": "C.6 Approximations",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#the-output-gap-as-a-log-difference",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#c.6.3-the-output-gap-as-a-log-difference",
      "kind": "text"
     },
     {
@@ -16381,7 +16381,7 @@
      "title": "Elasticities and returns to scale",
      "level": 3,
      "parent": "C.7 Derivatives and marginal thinking",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#elasticities-and-returns-to-scale",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#c.7.1-elasticities-and-returns-to-scale",
      "kind": "text"
     },
     {
@@ -16389,7 +16389,7 @@
      "title": "Numerical derivatives",
      "level": 3,
      "parent": "C.7 Derivatives and marginal thinking",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#numerical-derivatives",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#c.7.2-numerical-derivatives",
      "kind": "text"
     },
     {
@@ -16405,7 +16405,7 @@
      "title": "A firm chooses how many workers to hire",
      "level": 3,
      "parent": "C.8 Optimization",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#a-firm-chooses-how-many-workers-to-hire",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#c.8.1-a-firm-chooses-how-many-workers-to-hire",
      "kind": "text"
     },
     {
@@ -16413,7 +16413,7 @@
      "title": "A household chooses consumption today and tomorrow",
      "level": 3,
      "parent": "C.8 Optimization",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#a-household-chooses-consumption-today-and-tomorrow",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#c.8.2-a-household-chooses-consumption-today-and-tomorrow",
      "kind": "text"
     },
     {
@@ -16429,7 +16429,7 @@
      "title": "A linear system: the short-run model",
      "level": 3,
      "parent": "C.9 Solving equations and systems",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#a-linear-system-the-short-run-model",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#c.9.1-a-linear-system-the-short-run-model",
      "kind": "text"
     },
     {
@@ -16437,7 +16437,7 @@
      "title": "A nonlinear equation: the Solow steady state",
      "level": 3,
      "parent": "C.9 Solving equations and systems",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#a-nonlinear-equation-the-solow-steady-state",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#c.9.2-a-nonlinear-equation-the-solow-steady-state",
      "kind": "text"
     },
     {
@@ -16453,7 +16453,7 @@
      "title": "Interactive: stability and speed",
      "level": 3,
      "parent": "C.10 Difference equations: how macro variables move over time",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#interactive-stability-and-speed",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#c.10.1-interactive-stability-and-speed",
      "kind": "text"
     },
     {
@@ -16461,7 +16461,7 @@
      "title": "Example 1: the bathtub model of unemployment",
      "level": 3,
      "parent": "C.10 Difference equations: how macro variables move over time",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#example-1-the-bathtub-model-of-unemployment",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#c.10.2-example-1-the-bathtub-model-of-unemployment",
      "kind": "text"
     },
     {
@@ -16469,7 +16469,7 @@
      "title": "Example 2: the Solow model, a nonlinear difference equation",
      "level": 3,
      "parent": "C.10 Difference equations: how macro variables move over time",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#example-2-the-solow-model-a-nonlinear-difference-equation",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#c.10.3-example-2-the-solow-model-a-nonlinear-difference-equation",
      "kind": "text"
     },
     {
@@ -16477,7 +16477,7 @@
      "title": "Example 3: disinflation with the Phillips curve",
      "level": 3,
      "parent": "C.10 Difference equations: how macro variables move over time",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#example-3-disinflation-with-the-phillips-curve",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#c.10.4-example-3-disinflation-with-the-phillips-curve",
      "kind": "text"
     },
     {
@@ -16485,7 +16485,7 @@
      "title": "Example 4: the public debt ratio",
      "level": 3,
      "parent": "C.10 Difference equations: how macro variables move over time",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#example-4-the-public-debt-ratio",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#c.10.5-example-4-the-public-debt-ratio",
      "kind": "text"
     },
     {
@@ -16501,7 +16501,7 @@
      "title": "The Solow model in continuous time",
      "level": 3,
      "parent": "C.11 Continuous time and differential equations",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#the-solow-model-in-continuous-time",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#c.11.1-the-solow-model-in-continuous-time",
      "kind": "text"
     },
     {
@@ -16517,7 +16517,7 @@
      "title": "Human capital: the value of a working life",
      "level": 3,
      "parent": "C.12 Present value and discounting",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#human-capital-the-value-of-a-working-life",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#c.12.1-human-capital-the-value-of-a-working-life",
      "kind": "text"
     },
     {
@@ -16525,7 +16525,7 @@
      "title": "Interactive: the present value of a stream",
      "level": 3,
      "parent": "C.12 Present value and discounting",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#interactive-the-present-value-of-a-stream",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#c.12.2-interactive-the-present-value-of-a-stream",
      "kind": "text"
     },
     {
@@ -16533,7 +16533,7 @@
      "title": "Bonds, stocks and investment projects",
      "level": 3,
      "parent": "C.12 Present value and discounting",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#bonds-stocks-and-investment-projects",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#c.12.3-bonds-stocks-and-investment-projects",
      "kind": "text"
     },
     {
@@ -16549,7 +16549,7 @@
      "title": "Averages and volatility",
      "level": 3,
      "parent": "C.13 Describing macro data: averages, volatility, trends and cycles",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#averages-and-volatility",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#c.13.1-averages-and-volatility",
      "kind": "text"
     },
     {
@@ -16557,7 +16557,7 @@
      "title": "Correlation: the Phillips curve in the data",
      "level": 3,
      "parent": "C.13 Describing macro data: averages, volatility, trends and cycles",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#correlation-the-phillips-curve-in-the-data",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#c.13.2-correlation-the-phillips-curve-in-the-data",
      "kind": "text"
     },
     {
@@ -16565,7 +16565,7 @@
      "title": "Trend and cycle",
      "level": 3,
      "parent": "C.13 Describing macro data: averages, volatility, trends and cycles",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#trend-and-cycle",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#c.13.3-trend-and-cycle",
      "kind": "text"
     },
     {
@@ -16581,7 +16581,7 @@
      "title": "Where to learn more",
      "level": 3,
      "parent": "C.14 A formula sheet",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#where-to-learn-more",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#c.14.1-where-to-learn-more",
      "kind": "text"
     },
     {
@@ -16589,7 +16589,7 @@
      "title": "Concluding remarks",
      "level": 2,
      "parent": "",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#concluding-remarks",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#c.15-concluding-remarks",
      "kind": "summary"
     }
    ],
@@ -16598,49 +16598,49 @@
     {
      "figure": "Index numbers and inflation",
      "section": "C.2 Percentages, ratios and index numbers",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#index-numbers-and-inflation",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#c.2.1-index-numbers-and-inflation",
      "note": "Data: [MeasuringWorth, Officer and Williamson, The Annual Consumer Price Index for the United States,",
      "files": []
     },
     {
      "figure": "The ratio scale",
      "section": "C.4 Logarithms",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#the-ratio-scale",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#c.4.1-the-ratio-scale",
      "note": "Data: [U.S. Bureau of Economic Analysis, Real Gross Domestic Product (`GDPCA`), via FRED](https://fred.stlouisfed.org/series/GDPCA);",
      "files": []
     },
     {
      "figure": "The rules in the data",
      "section": "C.5 Growth rates and the growth rules",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#the-rules-in-the-data",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#c.5.2-the-rules-in-the-data",
      "note": "Data: [U.S. Bureau of Economic Analysis, Gross Domestic Product (`GDPA`), via FRED](https://fred.stlouisfed.org/series/GDPA)",
      "files": []
     },
     {
      "figure": "Example 4: the public debt ratio",
      "section": "C.10 Difference equations: how macro variables move over time",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#example-4-the-public-debt-ratio",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#c.10.5-example-4-the-public-debt-ratio",
      "note": "Data: [U.S. Office of Management and Budget, Historical Tables, Table 7.1 (federal debt at the end",
      "files": []
     },
     {
      "figure": "Bonds, stocks and investment projects",
      "section": "C.12 Present value and discounting",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#bonds-stocks-and-investment-projects",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#c.12.3-bonds-stocks-and-investment-projects",
      "note": "Data: [Robert Shiller, Online Data (`ie_data.xls`), cyclically adjusted price-earnings ratio of the",
      "files": []
     },
     {
      "figure": "Correlation: the Phillips curve in the data",
      "section": "C.13 Describing macro data: averages, volatility, trends and cycles",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#correlation-the-phillips-curve-in-the-data",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#c.13.2-correlation-the-phillips-curve-in-the-data",
      "note": "Data: [U.S. Bureau of Economic Analysis, Real Gross Domestic Product (`GDPCA`), via FRED](https://fred.stlouisfed.org/series/GDPCA);",
      "files": []
     },
     {
      "figure": "Trend and cycle",
      "section": "C.13 Describing macro data: averages, volatility, trends and cycles",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#trend-and-cycle",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#c.13.3-trend-and-cycle",
      "note": "Data: [U.S. Bureau of Economic Analysis, Real Gross Domestic Product (`GDPCA`), via FRED](https://fred.stlouisfed.org/series/GDPCA);",
      "files": []
     }
@@ -16789,7 +16789,7 @@
      "title": "Choose your countries",
      "level": 3,
      "parent": "D.2 Setup",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appD-growth-and-development-accounting.html#choose-your-countries",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appD-growth-and-development-accounting.html#d.2.1-choose-your-countries",
      "kind": "text"
     },
     {
@@ -16805,7 +16805,7 @@
      "title": "Download the official file",
      "level": 3,
      "parent": "D.3 The Penn World Table",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appD-growth-and-development-accounting.html#download-the-official-file",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appD-growth-and-development-accounting.html#d.3.1-download-the-official-file",
      "kind": "text"
     },
     {
@@ -16845,7 +16845,7 @@
      "title": "A function for any economy and any labour measure",
      "level": 3,
      "parent": "D.5 Growth accounting for one economy, step by step",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appD-growth-and-development-accounting.html#a-function-for-any-economy-and-any-labour-measure",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appD-growth-and-development-accounting.html#d.5.1-a-function-for-any-economy-and-any-labour-measure",
      "kind": "text"
     },
     {
@@ -16893,7 +16893,7 @@
      "title": "The growth accounting by decade",
      "level": 3,
      "parent": "D.7 Averages over periods and decades",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appD-growth-and-development-accounting.html#the-growth-accounting-by-decade",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appD-growth-and-development-accounting.html#d.7.1-the-growth-accounting-by-decade",
      "kind": "text"
     },
     {
@@ -16949,7 +16949,7 @@
      "title": "The success of factor-only models",
      "level": 3,
      "parent": "D.10 How much do inputs explain?",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appD-growth-and-development-accounting.html#the-success-of-factor-only-models",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appD-growth-and-development-accounting.html#d.10.1-the-success-of-factor-only-models",
      "kind": "text"
     },
     {
@@ -16965,7 +16965,7 @@
      "title": "The four variants side by side",
      "level": 3,
      "parent": "D.11 Robustness: hours, labour shares and natural resources",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appD-growth-and-development-accounting.html#the-four-variants-side-by-side",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appD-growth-and-development-accounting.html#d.11.1-the-four-variants-side-by-side",
      "kind": "text"
     },
     {
@@ -16989,7 +16989,7 @@
      "title": "Common errors and how to fix them",
      "level": 3,
      "parent": "D.12 Go further",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appD-growth-and-development-accounting.html#common-errors-and-how-to-fix-them",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appD-growth-and-development-accounting.html#d.12.1-common-errors-and-how-to-fix-them",
      "kind": "text"
     },
     {
@@ -16997,7 +16997,7 @@
      "title": "Concluding remarks",
      "level": 2,
      "parent": "",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appD-growth-and-development-accounting.html#concluding-remarks",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appD-growth-and-development-accounting.html#d.13-concluding-remarks",
      "kind": "summary"
     },
     {
@@ -17005,7 +17005,7 @@
      "title": "References",
      "level": 3,
      "parent": "Concluding remarks",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appD-growth-and-development-accounting.html#references",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appD-growth-and-development-accounting.html#d.13.1-references",
      "kind": "text"
     }
    ],
@@ -17252,7 +17252,7 @@
      "title": "Assumptions",
      "level": 3,
      "parent": "E.2 From the Solow model to a convergence regression",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appE-growth-and-convergence-across-countries.html#assumptions",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appE-growth-and-convergence-across-countries.html#e.2.1-assumptions",
      "kind": "text"
     },
     {
@@ -17260,7 +17260,7 @@
      "title": "Solving the model",
      "level": 3,
      "parent": "E.2 From the Solow model to a convergence regression",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appE-growth-and-convergence-across-countries.html#solving-the-model",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appE-growth-and-convergence-across-countries.html#e.2.2-solving-the-model",
      "kind": "text"
     },
     {
@@ -17268,7 +17268,7 @@
      "title": "What the model predicts",
      "level": 3,
      "parent": "E.2 From the Solow model to a convergence regression",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appE-growth-and-convergence-across-countries.html#what-the-model-predicts",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appE-growth-and-convergence-across-countries.html#e.2.3-what-the-model-predicts",
      "kind": "text"
     },
     {
@@ -17276,7 +17276,7 @@
      "title": "The model in code",
      "level": 3,
      "parent": "E.2 From the Solow model to a convergence regression",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appE-growth-and-convergence-across-countries.html#the-model-in-code",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appE-growth-and-convergence-across-countries.html#e.2.4-the-model-in-code",
      "kind": "text"
     },
     {
@@ -17284,7 +17284,7 @@
      "title": "Seeing the speed of convergence",
      "level": 3,
      "parent": "E.2 From the Solow model to a convergence regression",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appE-growth-and-convergence-across-countries.html#seeing-the-speed-of-convergence",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appE-growth-and-convergence-across-countries.html#e.2.5-seeing-the-speed-of-convergence",
      "kind": "text"
     },
     {
@@ -17380,7 +17380,7 @@
      "title": "Common errors and how to fix them",
      "level": 3,
      "parent": "E.13 Discussion and summary",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appE-growth-and-convergence-across-countries.html#common-errors-and-how-to-fix-them",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appE-growth-and-convergence-across-countries.html#e.13.1-common-errors-and-how-to-fix-them",
      "kind": "text"
     },
     {
@@ -17388,7 +17388,7 @@
      "title": "Where to learn more",
      "level": 3,
      "parent": "E.13 Discussion and summary",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appE-growth-and-convergence-across-countries.html#where-to-learn-more",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appE-growth-and-convergence-across-countries.html#e.13.2-where-to-learn-more",
      "kind": "text"
     },
     {
@@ -17396,7 +17396,7 @@
      "title": "Concluding remarks",
      "level": 2,
      "parent": "",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appE-growth-and-convergence-across-countries.html#concluding-remarks",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appE-growth-and-convergence-across-countries.html#e.14-concluding-remarks",
      "kind": "summary"
     }
    ],
@@ -17583,7 +17583,7 @@
      "title": "Tools for regressions",
      "level": 3,
      "parent": "F.2 Setup",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appF-augmented-solow-growth-model.html#tools-for-regressions",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appF-augmented-solow-growth-model.html#f.2.1-tools-for-regressions",
      "kind": "text"
     },
     {
@@ -17599,7 +17599,7 @@
      "title": "The variables of the model",
      "level": 3,
      "parent": "F.3 The data of Mankiw, Romer and Weil",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appF-augmented-solow-growth-model.html#the-variables-of-the-model",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appF-augmented-solow-growth-model.html#f.3.1-the-variables-of-the-model",
      "kind": "text"
     },
     {
@@ -17631,7 +17631,7 @@
      "title": "Unrestricted regressions",
      "level": 3,
      "parent": "F.5 Testing the textbook model",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appF-augmented-solow-growth-model.html#unrestricted-regressions",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appF-augmented-solow-growth-model.html#f.5.1-unrestricted-regressions",
      "kind": "text"
     },
     {
@@ -17639,7 +17639,7 @@
      "title": "Testing the restriction",
      "level": 3,
      "parent": "F.5 Testing the textbook model",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appF-augmented-solow-growth-model.html#testing-the-restriction",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appF-augmented-solow-growth-model.html#f.5.2-testing-the-restriction",
      "kind": "text"
     },
     {
@@ -17647,7 +17647,7 @@
      "title": "Restricted regressions and the implied capital share",
      "level": 3,
      "parent": "F.5 Testing the textbook model",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appF-augmented-solow-growth-model.html#restricted-regressions-and-the-implied-capital-share",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appF-augmented-solow-growth-model.html#f.5.3-restricted-regressions-and-the-implied-capital-share",
      "kind": "text"
     },
     {
@@ -17687,7 +17687,7 @@
      "title": "Unrestricted regressions",
      "level": 3,
      "parent": "F.8 Testing the augmented model",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appF-augmented-solow-growth-model.html#unrestricted-regressions",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appF-augmented-solow-growth-model.html#f.5.1-unrestricted-regressions",
      "kind": "text"
     },
     {
@@ -17695,7 +17695,7 @@
      "title": "Testing the restriction and the implied shares",
      "level": 3,
      "parent": "F.8 Testing the augmented model",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appF-augmented-solow-growth-model.html#testing-the-restriction-and-the-implied-shares",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appF-augmented-solow-growth-model.html#f.8.2-testing-the-restriction-and-the-implied-shares",
      "kind": "text"
     },
     {
@@ -17751,7 +17751,7 @@
      "title": "Three growth regressions",
      "level": 3,
      "parent": "F.11 Convergence in MRW's data",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appF-augmented-solow-growth-model.html#three-growth-regressions",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appF-augmented-solow-growth-model.html#f.11.1-three-growth-regressions",
      "kind": "text"
     },
     {
@@ -17759,7 +17759,7 @@
      "title": "From slopes to speeds",
      "level": 3,
      "parent": "F.11 Convergence in MRW's data",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appF-augmented-solow-growth-model.html#from-slopes-to-speeds",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appF-augmented-solow-growth-model.html#f.11.2-from-slopes-to-speeds",
      "kind": "text"
     },
     {
@@ -17767,7 +17767,7 @@
      "title": "The restricted regression",
      "level": 3,
      "parent": "F.11 Convergence in MRW's data",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appF-augmented-solow-growth-model.html#the-restricted-regression",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appF-augmented-solow-growth-model.html#f.11.3-the-restricted-regression",
      "kind": "text"
     },
     {
@@ -17807,7 +17807,7 @@
      "title": "The data",
      "level": 3,
      "parent": "F.13 Do MRW's results hold today?",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appF-augmented-solow-growth-model.html#the-data",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appF-augmented-solow-growth-model.html#f.13.1-the-data",
      "kind": "text"
     },
     {
@@ -17815,7 +17815,7 @@
      "title": "Look at your data first",
      "level": 3,
      "parent": "F.13 Do MRW's results hold today?",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appF-augmented-solow-growth-model.html#look-at-your-data-first",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appF-augmented-solow-growth-model.html#f.13.2-look-at-your-data-first",
      "kind": "text"
     },
     {
@@ -17831,7 +17831,7 @@
      "title": "The regressions again",
      "level": 3,
      "parent": "F.13 Do MRW's results hold today?",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appF-augmented-solow-growth-model.html#the-regressions-again",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appF-augmented-solow-growth-model.html#f.13.3-the-regressions-again",
      "kind": "text"
     },
     {
@@ -17855,7 +17855,7 @@
      "title": "Common errors and how to fix them",
      "level": 3,
      "parent": "F.14 Go further",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appF-augmented-solow-growth-model.html#common-errors-and-how-to-fix-them",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appF-augmented-solow-growth-model.html#f.14.1-common-errors-and-how-to-fix-them",
      "kind": "text"
     },
     {
@@ -17863,7 +17863,7 @@
      "title": "Concluding remarks",
      "level": 2,
      "parent": "",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appF-augmented-solow-growth-model.html#concluding-remarks",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appF-augmented-solow-growth-model.html#f.15-concluding-remarks",
      "kind": "summary"
     },
     {
@@ -17871,7 +17871,7 @@
      "title": "References",
      "level": 3,
      "parent": "Concluding remarks",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appF-augmented-solow-growth-model.html#references",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appF-augmented-solow-growth-model.html#f.15.1-references",
      "kind": "text"
     }
    ],
@@ -18160,7 +18160,7 @@
      "title": "Why institutions?",
      "level": 2,
      "parent": "",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#why-institutions",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#g.1-why-institutions",
      "kind": "text"
     },
     {
@@ -18168,7 +18168,7 @@
      "title": "Setup",
      "level": 2,
      "parent": "",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#setup",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#g.2-setup",
      "kind": "text"
     },
     {
@@ -18176,7 +18176,7 @@
      "title": "Tools for regressions",
      "level": 3,
      "parent": "Setup",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#tools-for-regressions",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#g.2.1-tools-for-regressions",
      "kind": "text"
     },
     {
@@ -18184,7 +18184,7 @@
      "title": "Model overview",
      "level": 2,
      "parent": "",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#model-overview",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#g.3-model-overview",
      "kind": "overview"
     },
     {
@@ -18192,7 +18192,7 @@
      "title": "Institutions in the growth model",
      "level": 3,
      "parent": "Model overview",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#institutions-in-the-growth-model",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#g.3.1-institutions-in-the-growth-model",
      "kind": "overview"
     },
     {
@@ -18200,7 +18200,7 @@
      "title": "Why a simple regression can mislead",
      "level": 3,
      "parent": "Model overview",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#why-a-simple-regression-can-mislead",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#g.3.2-why-a-simple-regression-can-mislead",
      "kind": "overview"
     },
     {
@@ -18208,7 +18208,7 @@
      "title": "An instrument",
      "level": 3,
      "parent": "Model overview",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#an-instrument",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#g.3.3-an-instrument",
      "kind": "overview"
     },
     {
@@ -18216,7 +18216,7 @@
      "title": "The model in code",
      "level": 3,
      "parent": "Model overview",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#the-model-in-code",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#g.3.4-the-model-in-code",
      "kind": "overview"
     },
     {
@@ -18224,7 +18224,7 @@
      "title": "Simulation: when OLS fails and IV works",
      "level": 2,
      "parent": "",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#simulation-when-ols-fails-and-iv-works",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#g.4-simulation-when-ols-fails-and-iv-works",
      "kind": "text"
     },
     {
@@ -18240,7 +18240,7 @@
      "title": "The data of Acemoglu, Johnson and Robinson",
      "level": 2,
      "parent": "",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#the-data-of-acemoglu-johnson-and-robinson",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#g.5-the-data-of-acemoglu-johnson-and-robinson",
      "kind": "text"
     },
     {
@@ -18256,7 +18256,7 @@
      "title": "The naive OLS benchmark",
      "level": 2,
      "parent": "",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#the-naive-ols-benchmark",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#g.6-the-naive-ols-benchmark",
      "kind": "text"
     },
     {
@@ -18264,7 +18264,7 @@
      "title": "The instrument: settler mortality",
      "level": 2,
      "parent": "",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#the-instrument-settler-mortality",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#g.7-the-instrument-settler-mortality",
      "kind": "text"
     },
     {
@@ -18288,7 +18288,7 @@
      "title": "The 2SLS estimate",
      "level": 2,
      "parent": "",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#the-2sls-estimate",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#g.8-the-2sls-estimate",
      "kind": "text"
     },
     {
@@ -18296,7 +18296,7 @@
      "title": "Two stages by hand",
      "level": 3,
      "parent": "The 2SLS estimate",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#two-stages-by-hand",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#g.8.1-two-stages-by-hand",
      "kind": "text"
     },
     {
@@ -18304,7 +18304,7 @@
      "title": "With pyfixest and linearmodels",
      "level": 3,
      "parent": "The 2SLS estimate",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#with-pyfixest-and-linearmodels",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#g.8.2-with-pyfixest-and-linearmodels",
      "kind": "text"
     },
     {
@@ -18312,7 +18312,7 @@
      "title": "Is the instrument strong enough?",
      "level": 3,
      "parent": "The 2SLS estimate",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#is-the-instrument-strong-enough",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#g.8.3-is-the-instrument-strong-enough",
      "kind": "text"
     },
     {
@@ -18320,7 +18320,7 @@
      "title": "Is IV needed? The Wu–Hausman test",
      "level": 3,
      "parent": "The 2SLS estimate",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#is-iv-needed-the-wuhausman-test",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#g.8.4-is-iv-needed-the-wuhausman-test",
      "kind": "text"
     },
     {
@@ -18328,7 +18328,7 @@
      "title": "OLS against IV: what the gap means",
      "level": 2,
      "parent": "",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#ols-against-iv-what-the-gap-means",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#g.9-ols-against-iv-what-the-gap-means",
      "kind": "text"
     },
     {
@@ -18344,7 +18344,7 @@
      "title": "What the coefficient means",
      "level": 3,
      "parent": "OLS against IV: what the gap means",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#what-the-coefficient-means",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#g.9.1-what-the-coefficient-means",
      "kind": "text"
     },
     {
@@ -18352,7 +18352,7 @@
      "title": "Discussion and limits",
      "level": 2,
      "parent": "",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#discussion-and-limits",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#g.10-discussion-and-limits",
      "kind": "text"
     },
     {
@@ -18360,7 +18360,7 @@
      "title": "Go further",
      "level": 2,
      "parent": "",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#go-further",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#g.11-go-further",
      "kind": "text"
     },
     {
@@ -18368,7 +18368,7 @@
      "title": "Common errors and how to fix them",
      "level": 3,
      "parent": "Go further",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#common-errors-and-how-to-fix-them",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#g.11.1-common-errors-and-how-to-fix-them",
      "kind": "text"
     },
     {
@@ -18376,7 +18376,7 @@
      "title": "Concluding remarks",
      "level": 2,
      "parent": "",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#concluding-remarks",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#g.12-concluding-remarks",
      "kind": "summary"
     },
     {
@@ -18384,7 +18384,7 @@
      "title": "References",
      "level": 3,
      "parent": "Concluding remarks",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#references",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#g.12.1-references",
      "kind": "text"
     }
    ],
@@ -18531,7 +18531,7 @@
      "title": "The ingredients",
      "level": 3,
      "parent": "H.1 What a DSGE model is, and what estimating one means",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#the-ingredients",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#h.1.1-the-ingredients",
      "kind": "text"
     },
     {
@@ -18539,7 +18539,7 @@
      "title": "From equations to numbers: the workflow",
      "level": 3,
      "parent": "H.1 What a DSGE model is, and what estimating one means",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#from-equations-to-numbers-the-workflow",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#h.1.2-from-equations-to-numbers-the-workflow",
      "kind": "text"
     },
     {
@@ -18547,7 +18547,7 @@
      "title": "Calibration versus estimation",
      "level": 3,
      "parent": "H.1 What a DSGE model is, and what estimating one means",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#calibration-versus-estimation",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#h.1.3-calibration-versus-estimation",
      "kind": "text"
     },
     {
@@ -18555,7 +18555,7 @@
      "title": "The toolboxes",
      "level": 3,
      "parent": "H.1 What a DSGE model is, and what estimating one means",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#the-toolboxes",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#h.1.4-the-toolboxes",
      "kind": "text"
     },
     {
@@ -18571,7 +18571,7 @@
      "title": "Why Snowdrop exists",
      "level": 3,
      "parent": "H.2 The Snowdrop paper",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#why-snowdrop-exists",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#h.2.1-why-snowdrop-exists",
      "kind": "text"
     },
     {
@@ -18579,7 +18579,7 @@
      "title": "What the package does",
      "level": 3,
      "parent": "H.2 The Snowdrop paper",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#what-the-package-does",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#h.2.2-what-the-package-does",
      "kind": "text"
     },
     {
@@ -18587,7 +18587,7 @@
      "title": "The paper's three examples",
      "level": 3,
      "parent": "H.2 The Snowdrop paper",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#the-papers-three-examples",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#h.2.3-the-papers-three-examples",
      "kind": "text"
     },
     {
@@ -18595,7 +18595,7 @@
      "title": "How the paper runs a model",
      "level": 3,
      "parent": "H.2 The Snowdrop paper",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#how-the-paper-runs-a-model",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#h.2.4-how-the-paper-runs-a-model",
      "kind": "text"
     },
     {
@@ -18603,7 +18603,7 @@
      "title": "Reading research software with care",
      "level": 3,
      "parent": "H.2 The Snowdrop paper",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#reading-research-software-with-care",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#h.2.5-reading-research-software-with-care",
      "kind": "text"
     },
     {
@@ -18619,7 +18619,7 @@
      "title": "Installing Snowdrop",
      "level": 3,
      "parent": "H.3 Setup",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#installing-snowdrop",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#h.3.1-installing-snowdrop",
      "kind": "text"
     },
     {
@@ -18627,7 +18627,7 @@
      "title": "Libraries and the work folder",
      "level": 3,
      "parent": "H.3 Setup",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#libraries-and-the-work-folder",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#h.3.2-libraries-and-the-work-folder",
      "kind": "text"
     },
     {
@@ -18635,7 +18635,7 @@
      "title": "The book's chart style, in light and dark",
      "level": 3,
      "parent": "H.3 Setup",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#the-books-chart-style-in-light-and-dark",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#h.3.3-the-books-chart-style-in-light-and-dark",
      "kind": "text"
     },
     {
@@ -18651,7 +18651,7 @@
      "title": "A model with one equation",
      "level": 3,
      "parent": "H.4 Rational expectations from small pieces",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#a-model-with-one-equation",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#h.4.1-a-model-with-one-equation",
      "kind": "text"
     },
     {
@@ -18659,7 +18659,7 @@
      "title": "Why the solution is unique: stable and unstable paths",
      "level": 3,
      "parent": "H.4 Rational expectations from small pieces",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#why-the-solution-is-unique-stable-and-unstable-paths",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#h.4.2-why-the-solution-is-unique-stable-and-unstable-paths",
      "kind": "text"
     },
     {
@@ -18667,7 +18667,7 @@
      "title": "Perfect foresight: the whole path as one system of equations",
      "level": 3,
      "parent": "H.4 Rational expectations from small pieces",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#perfect-foresight-the-whole-path-as-one-system-of-equations",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#h.4.3-perfect-foresight-the-whole-path-as-one-system-of-equations",
      "kind": "text"
     },
     {
@@ -18683,7 +18683,7 @@
      "title": "YAML in five minutes",
      "level": 3,
      "parent": "H.5 Anatomy of a Snowdrop model file",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#yaml-in-five-minutes",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#h.5.1-yaml-in-five-minutes",
      "kind": "text"
     },
     {
@@ -18691,7 +18691,7 @@
      "title": "The blocks of a model file",
      "level": 3,
      "parent": "H.5 Anatomy of a Snowdrop model file",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#the-blocks-of-a-model-file",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#h.5.2-the-blocks-of-a-model-file",
      "kind": "text"
     },
     {
@@ -18699,7 +18699,7 @@
      "title": "Timing, shocks and exogenous variables",
      "level": 3,
      "parent": "H.5 Anatomy of a Snowdrop model file",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#timing-shocks-and-exogenous-variables",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#h.5.3-timing-shocks-and-exogenous-variables",
      "kind": "text"
     },
     {
@@ -18707,7 +18707,7 @@
      "title": "From file to model object",
      "level": 3,
      "parent": "H.5 Anatomy of a Snowdrop model file",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#from-file-to-model-object",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#h.5.4-from-file-to-model-object",
      "kind": "text"
     },
     {
@@ -18723,7 +18723,7 @@
      "title": "Writing the model file",
      "level": 3,
      "parent": "H.6 Your first model file: the AS/AD model of Chapter 13",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#writing-the-model-file",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#h.6.1-writing-the-model-file",
      "kind": "text"
     },
     {
@@ -18731,7 +18731,7 @@
      "title": "Event 1: an inflation shock",
      "level": 3,
      "parent": "H.6 Your first model file: the AS/AD model of Chapter 13",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#event-1-an-inflation-shock",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#h.6.2-event-1-an-inflation-shock",
      "kind": "text"
     },
     {
@@ -18739,7 +18739,7 @@
      "title": "Snowdrop and Chapter 13 agree",
      "level": 3,
      "parent": "H.6 Your first model file: the AS/AD model of Chapter 13",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#snowdrop-and-chapter-13-agree",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#h.6.3-snowdrop-and-chapter-13-agree",
      "kind": "text"
     },
     {
@@ -18747,7 +18747,7 @@
      "title": "Event 2: disinflation",
      "level": 3,
      "parent": "H.6 Your first model file: the AS/AD model of Chapter 13",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#event-2-disinflation",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#h.6.4-event-2-disinflation",
      "kind": "text"
     },
     {
@@ -18755,7 +18755,7 @@
      "title": "Event 3: a positive demand shock",
      "level": 3,
      "parent": "H.6 Your first model file: the AS/AD model of Chapter 13",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#event-3-a-positive-demand-shock",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#h.6.5-event-3-a-positive-demand-shock",
      "kind": "text"
     },
     {
@@ -18771,7 +18771,7 @@
      "title": "The model, read as economics",
      "level": 3,
      "parent": "H.7 The paper's example: a monetary policy model with expectations",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#the-model-read-as-economics",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#h.7.1-the-model-read-as-economics",
      "kind": "text"
     },
     {
@@ -18779,7 +18779,7 @@
      "title": "The paper's listing and the package's file",
      "level": 3,
      "parent": "H.7 The paper's example: a monetary policy model with expectations",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#the-papers-listing-and-the-packages-file",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#h.7.2-the-papers-listing-and-the-packages-file",
      "kind": "text"
     },
     {
@@ -18787,7 +18787,7 @@
      "title": "Solving with Newton's method",
      "level": 3,
      "parent": "H.7 The paper's example: a monetary policy model with expectations",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#solving-with-newtons-method",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#h.7.3-solving-with-newtons-method",
      "kind": "text"
     },
     {
@@ -18795,7 +18795,7 @@
      "title": "Replicating the paper's Fig. 1",
      "level": 3,
      "parent": "H.7 The paper's example: a monetary policy model with expectations",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#replicating-the-papers-fig.-1",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#h.7.4-replicating-the-papers-fig.-1",
      "kind": "text"
     },
     {
@@ -18803,7 +18803,7 @@
      "title": "Reading a contribution chart",
      "level": 3,
      "parent": "H.7 The paper's example: a monetary policy model with expectations",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#reading-a-contribution-chart",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#h.7.5-reading-a-contribution-chart",
      "kind": "text"
     },
     {
@@ -18819,7 +18819,7 @@
      "title": "The model",
      "level": 3,
      "parent": "H.8 A real business cycle model",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#the-model",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#h.8.1-the-model",
      "kind": "text"
     },
     {
@@ -18827,7 +18827,7 @@
      "title": "The steady state by hand",
      "level": 3,
      "parent": "H.8 A real business cycle model",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#the-steady-state-by-hand",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#h.8.2-the-steady-state-by-hand",
      "kind": "text"
     },
     {
@@ -18835,7 +18835,7 @@
      "title": "A technology shock under perfect foresight",
      "level": 3,
      "parent": "H.8 A real business cycle model",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#a-technology-shock-under-perfect-foresight",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#h.8.3-a-technology-shock-under-perfect-foresight",
      "kind": "text"
     },
     {
@@ -18843,7 +18843,7 @@
      "title": "How nonlinear is the model?",
      "level": 3,
      "parent": "H.8 A real business cycle model",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#how-nonlinear-is-the-model",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#h.8.4-how-nonlinear-is-the-model",
      "kind": "text"
     },
     {
@@ -18851,7 +18851,7 @@
      "title": "Random shocks: one model, many histories",
      "level": 3,
      "parent": "H.8 A real business cycle model",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#random-shocks-one-model-many-histories",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#h.8.5-random-shocks-one-model-many-histories",
      "kind": "text"
     },
     {
@@ -18867,7 +18867,7 @@
      "title": "The solved model is a state-space model",
      "level": 3,
      "parent": "H.9 From model to data: state space and the Kalman filter",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#the-solved-model-is-a-state-space-model",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#h.9.1-the-solved-model-is-a-state-space-model",
      "kind": "text"
     },
     {
@@ -18875,7 +18875,7 @@
      "title": "A Kalman filter for one variable",
      "level": 3,
      "parent": "H.9 From model to data: state space and the Kalman filter",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#a-kalman-filter-for-one-variable",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#h.9.2-a-kalman-filter-for-one-variable",
      "kind": "text"
     },
     {
@@ -18891,7 +18891,7 @@
      "title": "The likelihood of one parameter",
      "level": 3,
      "parent": "H.10 Maximum likelihood from small pieces",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#the-likelihood-of-one-parameter",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#h.10.1-the-likelihood-of-one-parameter",
      "kind": "text"
     },
     {
@@ -18899,7 +18899,7 @@
      "title": "Curvature and the standard error",
      "level": 3,
      "parent": "H.10 Maximum likelihood from small pieces",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#curvature-and-the-standard-error",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#h.10.2-curvature-and-the-standard-error",
      "kind": "text"
     },
     {
@@ -18907,7 +18907,7 @@
      "title": "All parameters at once, with a numerical optimizer",
      "level": 3,
      "parent": "H.10 Maximum likelihood from small pieces",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#all-parameters-at-once-with-a-numerical-optimizer",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#h.10.3-all-parameters-at-once-with-a-numerical-optimizer",
      "kind": "text"
     },
     {
@@ -18923,7 +18923,7 @@
      "title": "The model",
      "level": 3,
      "parent": "H.11 Estimating Ireland (2004) by maximum likelihood",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#the-model",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#h.8.1-the-model",
      "kind": "text"
     },
     {
@@ -18931,7 +18931,7 @@
      "title": "The data",
      "level": 3,
      "parent": "H.11 Estimating Ireland (2004) by maximum likelihood",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#the-data",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#h.11.2-the-data",
      "kind": "text"
     },
     {
@@ -18939,7 +18939,7 @@
      "title": "The model file",
      "level": 3,
      "parent": "H.11 Estimating Ireland (2004) by maximum likelihood",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#the-model-file",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#h.11.3-the-model-file",
      "kind": "text"
     },
     {
@@ -18947,7 +18947,7 @@
      "title": "A first run",
      "level": 3,
      "parent": "H.11 Estimating Ireland (2004) by maximum likelihood",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#a-first-run",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#h.11.4-a-first-run",
      "kind": "text"
     },
     {
@@ -18955,7 +18955,7 @@
      "title": "Starting from Ireland's estimates",
      "level": 3,
      "parent": "H.11 Estimating Ireland (2004) by maximum likelihood",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#starting-from-irelands-estimates",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#h.11.5-starting-from-irelands-estimates",
      "kind": "text"
     },
     {
@@ -18963,7 +18963,7 @@
      "title": "Our estimates next to Ireland's",
      "level": 3,
      "parent": "H.11 Estimating Ireland (2004) by maximum likelihood",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#our-estimates-next-to-irelands",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#h.11.6-our-estimates-next-to-irelands",
      "kind": "text"
     },
     {
@@ -18971,7 +18971,7 @@
      "title": "Why the two runs differ: a flat likelihood",
      "level": 3,
      "parent": "H.11 Estimating Ireland (2004) by maximum likelihood",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#why-the-two-runs-differ-a-flat-likelihood",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#h.11.7-why-the-two-runs-differ-a-flat-likelihood",
      "kind": "text"
     },
     {
@@ -18979,7 +18979,7 @@
      "title": "What the estimated model says",
      "level": 3,
      "parent": "H.11 Estimating Ireland (2004) by maximum likelihood",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#what-the-estimated-model-says",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#h.11.8-what-the-estimated-model-says",
      "kind": "text"
     },
     {
@@ -18995,7 +18995,7 @@
      "title": "Bayes' rule with one parameter",
      "level": 3,
      "parent": "H.12 Bayesian estimation: priors and the posterior mode",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#bayes-rule-with-one-parameter",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#h.12.1-bayes-rule-with-one-parameter",
      "kind": "text"
     },
     {
@@ -19003,7 +19003,7 @@
      "title": "The posterior mode of Ireland's model, with the file's priors",
      "level": 3,
      "parent": "H.12 Bayesian estimation: priors and the posterior mode",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#the-posterior-mode-of-irelands-model-with-the-files-priors",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#h.12.2-the-posterior-mode-of-irelands-model-with-the-files-priors",
      "kind": "text"
     },
     {
@@ -19011,7 +19011,7 @@
      "title": "A conventional set of priors",
      "level": 3,
      "parent": "H.12 Bayesian estimation: priors and the posterior mode",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#a-conventional-set-of-priors",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#h.12.3-a-conventional-set-of-priors",
      "kind": "text"
     },
     {
@@ -19019,7 +19019,7 @@
      "title": "How the posterior mode moves",
      "level": 3,
      "parent": "H.12 Bayesian estimation: priors and the posterior mode",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#how-the-posterior-mode-moves",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#h.12.4-how-the-posterior-mode-moves",
      "kind": "text"
     },
     {
@@ -19035,7 +19035,7 @@
      "title": "Sampling the whole posterior",
      "level": 3,
      "parent": "H.13 Going further",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#sampling-the-whole-posterior",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#h.13.1-sampling-the-whole-posterior",
      "kind": "text"
     },
     {
@@ -19043,7 +19043,7 @@
      "title": "The Kalman smoother and historical decompositions",
      "level": 3,
      "parent": "H.13 Going further",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#the-kalman-smoother-and-historical-decompositions",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#h.13.2-the-kalman-smoother-and-historical-decompositions",
      "kind": "text"
     },
     {
@@ -19051,7 +19051,7 @@
      "title": "The paper's epidemic model, and the Smets–Wouters model",
      "level": 3,
      "parent": "H.13 Going further",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#the-papers-epidemic-model-and-the-smetswouters-model",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#h.13.3-the-papers-epidemic-model-and-the-smetswouters-model",
      "kind": "text"
     },
     {
@@ -19059,7 +19059,7 @@
      "title": "Your own data",
      "level": 3,
      "parent": "H.13 Going further",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#your-own-data",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#h.13.4-your-own-data",
      "kind": "text"
     },
     {
@@ -19067,7 +19067,7 @@
      "title": "Other model files and other tools",
      "level": 3,
      "parent": "H.13 Going further",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#other-model-files-and-other-tools",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#h.13.5-other-model-files-and-other-tools",
      "kind": "text"
     },
     {
@@ -19075,7 +19075,7 @@
      "title": "Common errors and how to fix them",
      "level": 3,
      "parent": "H.13 Going further",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#common-errors-and-how-to-fix-them",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#h.13.6-common-errors-and-how-to-fix-them",
      "kind": "text"
     },
     {
@@ -19083,7 +19083,7 @@
      "title": "Where to learn more",
      "level": 3,
      "parent": "H.13 Going further",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#where-to-learn-more",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#h.13.7-where-to-learn-more",
      "kind": "text"
     },
     {
@@ -19091,7 +19091,7 @@
      "title": "Concluding remarks",
      "level": 2,
      "parent": "",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#concluding-remarks",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#h.14-concluding-remarks",
      "kind": "summary"
     }
    ],
@@ -19205,7 +19205,7 @@
      "title": "Installing Snowdrop",
      "level": 3,
      "parent": "I.2 Setup",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appI-the-dsge-model-of-smets-and-wouters.html#installing-snowdrop",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appI-the-dsge-model-of-smets-and-wouters.html#i.2.1-installing-snowdrop",
      "kind": "text"
     },
     {
@@ -19213,7 +19213,7 @@
      "title": "Libraries and the work folder",
      "level": 3,
      "parent": "I.2 Setup",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appI-the-dsge-model-of-smets-and-wouters.html#libraries-and-the-work-folder",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appI-the-dsge-model-of-smets-and-wouters.html#i.2.2-libraries-and-the-work-folder",
      "kind": "text"
     },
     {
@@ -19221,7 +19221,7 @@
      "title": "The book's chart style, in light and dark",
      "level": 3,
      "parent": "I.2 Setup",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appI-the-dsge-model-of-smets-and-wouters.html#the-books-chart-style-in-light-and-dark",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appI-the-dsge-model-of-smets-and-wouters.html#i.2.3-the-books-chart-style-in-light-and-dark",
      "kind": "text"
     },
     {
@@ -19237,7 +19237,7 @@
      "title": "The parameters",
      "level": 3,
      "parent": "I.3 The model, equation by equation",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appI-the-dsge-model-of-smets-and-wouters.html#the-parameters",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appI-the-dsge-model-of-smets-and-wouters.html#i.3.1-the-parameters",
      "kind": "text"
     },
     {
@@ -19245,7 +19245,7 @@
      "title": "Demand: the resource constraint, consumption and investment",
      "level": 3,
      "parent": "I.3 The model, equation by equation",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appI-the-dsge-model-of-smets-and-wouters.html#demand-the-resource-constraint-consumption-and-investment",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appI-the-dsge-model-of-smets-and-wouters.html#i.3.2-demand-the-resource-constraint-consumption-and-investment",
      "kind": "text"
     },
     {
@@ -19253,7 +19253,7 @@
      "title": "Supply: production and capital",
      "level": 3,
      "parent": "I.3 The model, equation by equation",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appI-the-dsge-model-of-smets-and-wouters.html#supply-production-and-capital",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appI-the-dsge-model-of-smets-and-wouters.html#i.3.3-supply-production-and-capital",
      "kind": "text"
     },
     {
@@ -19261,7 +19261,7 @@
      "title": "Prices: the New Keynesian Phillips curve",
      "level": 3,
      "parent": "I.3 The model, equation by equation",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appI-the-dsge-model-of-smets-and-wouters.html#prices-the-new-keynesian-phillips-curve",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appI-the-dsge-model-of-smets-and-wouters.html#i.3.4-prices-the-new-keynesian-phillips-curve",
      "kind": "text"
     },
     {
@@ -19269,7 +19269,7 @@
      "title": "Wages: the wage Phillips curve",
      "level": 3,
      "parent": "I.3 The model, equation by equation",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appI-the-dsge-model-of-smets-and-wouters.html#wages-the-wage-phillips-curve",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appI-the-dsge-model-of-smets-and-wouters.html#i.3.5-wages-the-wage-phillips-curve",
      "kind": "text"
     },
     {
@@ -19277,7 +19277,7 @@
      "title": "Policy: a Taylor rule with an output gap",
      "level": 3,
      "parent": "I.3 The model, equation by equation",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appI-the-dsge-model-of-smets-and-wouters.html#policy-a-taylor-rule-with-an-output-gap",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appI-the-dsge-model-of-smets-and-wouters.html#i.3.6-policy-a-taylor-rule-with-an-output-gap",
      "kind": "text"
     },
     {
@@ -19285,7 +19285,7 @@
      "title": "Shocks",
      "level": 3,
      "parent": "I.3 The model, equation by equation",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appI-the-dsge-model-of-smets-and-wouters.html#shocks",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appI-the-dsge-model-of-smets-and-wouters.html#i.3.7-shocks",
      "kind": "text"
     },
     {
@@ -19301,7 +19301,7 @@
      "title": "What the file changes, and what it leaves out",
      "level": 3,
      "parent": "I.4 Reading the model file with care",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appI-the-dsge-model-of-smets-and-wouters.html#what-the-file-changes-and-what-it-leaves-out",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appI-the-dsge-model-of-smets-and-wouters.html#i.4.1-what-the-file-changes-and-what-it-leaves-out",
      "kind": "text"
     },
     {
@@ -19309,7 +19309,7 @@
      "title": "Our corrected copy",
      "level": 3,
      "parent": "I.4 Reading the model file with care",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appI-the-dsge-model-of-smets-and-wouters.html#our-corrected-copy",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appI-the-dsge-model-of-smets-and-wouters.html#i.4.2-our-corrected-copy",
      "kind": "text"
     },
     {
@@ -19325,7 +19325,7 @@
      "title": "An impulse response, in the textbook's units",
      "level": 3,
      "parent": "I.5 Solving the model and the impulse response function",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appI-the-dsge-model-of-smets-and-wouters.html#an-impulse-response-in-the-textbooks-units",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appI-the-dsge-model-of-smets-and-wouters.html#i.5.1-an-impulse-response-in-the-textbooks-units",
      "kind": "text"
     },
     {
@@ -19333,7 +19333,7 @@
      "title": "Checking the solution",
      "level": 3,
      "parent": "I.5 Solving the model and the impulse response function",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appI-the-dsge-model-of-smets-and-wouters.html#checking-the-solution",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appI-the-dsge-model-of-smets-and-wouters.html#i.5.2-checking-the-solution",
      "kind": "text"
     },
     {
@@ -19501,7 +19501,7 @@
      "title": "Estimating the model",
      "level": 3,
      "parent": "I.13 Go further",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appI-the-dsge-model-of-smets-and-wouters.html#estimating-the-model",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appI-the-dsge-model-of-smets-and-wouters.html#i.13.1-estimating-the-model",
      "kind": "text"
     },
     {
@@ -19509,7 +19509,7 @@
      "title": "Where the equations come from",
      "level": 3,
      "parent": "I.13 Go further",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appI-the-dsge-model-of-smets-and-wouters.html#where-the-equations-come-from",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appI-the-dsge-model-of-smets-and-wouters.html#i.13.2-where-the-equations-come-from",
      "kind": "text"
     },
     {
@@ -19517,7 +19517,7 @@
      "title": "Common errors and how to fix them",
      "level": 3,
      "parent": "I.13 Go further",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appI-the-dsge-model-of-smets-and-wouters.html#common-errors-and-how-to-fix-them",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appI-the-dsge-model-of-smets-and-wouters.html#i.13.3-common-errors-and-how-to-fix-them",
      "kind": "text"
     },
     {
@@ -19525,7 +19525,7 @@
      "title": "Concluding remarks",
      "level": 2,
      "parent": "",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appI-the-dsge-model-of-smets-and-wouters.html#concluding-remarks",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appI-the-dsge-model-of-smets-and-wouters.html#i.14-concluding-remarks",
      "kind": "summary"
     },
     {
@@ -19533,7 +19533,7 @@
      "title": "References",
      "level": 2,
      "parent": "",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appI-the-dsge-model-of-smets-and-wouters.html#references",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appI-the-dsge-model-of-smets-and-wouters.html#i.15-references",
      "kind": "text"
     }
    ],

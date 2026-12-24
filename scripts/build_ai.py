@@ -61,6 +61,26 @@ def slug(text: str) -> str:
     return t or 'section'
 
 
+NUMBER = re.compile(r'^(?:\d+|[A-Z])(?:\.\d+)+ +')
+
+
+def page_anchors(notebook: Path) -> dict:
+    """{heading title without its number: anchor on the web page}, read from the notebook that the page is made of.
+
+    The build numbers the headings of the notebooks. In a chapter the number leaves no trace in the anchor
+    ('5.1 Model overview' -> model-overview); in an appendix the letter keeps it ('C.4 Logarithms' -> c.4-logarithms)."""
+    out, seen = {}, {}
+    for cell in json.loads(notebook.read_text())['cells']:
+        if cell['cell_type'] != 'markdown':
+            continue
+        text = re.sub(r'^```.*?^```', '', ''.join(cell['source']), flags=re.S | re.M)
+        for title in re.findall(r'^#{2,6} +(.+?) *(?:\{[^}]*\})?$', text, flags=re.M):
+            i = slug(title)
+            n = seen[i] = seen.get(i, -1) + 1
+            out.setdefault(NUMBER.sub('', title), i if n == 0 else f'{i}-{n}')
+    return out
+
+
 def plain(md: str) -> str:
     """A one-line plain version of a Markdown snippet (for titles and lists)."""
     t = re.sub(r'\[([^\]]*)\]\([^)]*\)', r'\1', md)
@@ -255,13 +275,15 @@ def parse_chapter(path: Path, podcasts: dict, curriculum: dict, topics: dict):
     # sections, figures and the data sources
     sections, figures, sources, chunks = [], [], [], []
     h2 = ''
+    anchors = page_anchors(path.parents[1] / 'notebooks' / f'{stem}.ipynb')
     for lv, t, body in secs:
         if lv == 1:
             continue
         sid = slug(t)
+        anchor = anchors.get(NUMBER.sub('', t), sid)
         if lv == 2:
             h2 = t
-        url = f'{page}#{sid}'
+        url = f'{page}#{anchor}'
         kind = ('practice' if h2 == 'Practice problems' else 'code' if h2 == 'Model in code' else
                 'overview' if h2 == 'Model overview' else 'goals' if t == 'Learning goals' else
                 'summary' if t == 'Concluding remarks' else 'figure' if t.startswith('Fig.') else 'text')
@@ -309,7 +331,8 @@ def parse_chapter(path: Path, podcasts: dict, curriculum: dict, topics: dict):
                 continue
             concepts.append(dict(term=t, chapter=cid, section=c['section'], url=c['url']))
     for kr in chapter['key_results']:
-        concepts.append(dict(term=kr['title'], chapter=cid, section='Key result', url=page + '#model-overview'))
+        concepts.append(dict(term=kr['title'], chapter=cid, section='Key result',
+                             url=f"{page}#{anchors.get('Model overview', 'model-overview')}"))
     return chapter, md, chunks, concepts
 
 
@@ -436,9 +459,10 @@ def main():
         if not any(w['chapter'] == c['chapter'] and w['section'] == c['section'] for w in e['where']):
             e['where'].append({k2: c[k2] for k2 in ('chapter', 'section', 'url')})
     for ch in chapters:
+        overview = next((c['url'] for c in ch['sections'] if c['title'] == 'Model overview'), ch['url'])
         for n in ch['notation']:
             merged.setdefault('sym:' + n['symbol'], {'term': n['symbol'], 'meaning': n['meaning'], 'where': []})['where'].append(
-                {'chapter': ch['id'], 'section': 'Notation', 'url': ch['url'] + '#model-overview'})
+                {'chapter': ch['id'], 'section': 'Notation', 'url': overview})
     concepts = sorted(merged.values(), key=lambda e: e['term'].lower())
     book_json = {
         'title': 'Data Science and Macroeconomic Models',
