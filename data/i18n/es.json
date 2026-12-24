@@ -5,15 +5,6 @@
  "brand_title": "Ciencia de Datos y Macroeconomía",
  "slides": [
   {
-   "id": "growth",
-   "topic": "Crecimiento de largo plazo",
-   "question": "¿Por qué algunos países<br>son mucho más ricos?",
-   "description": "Empieza por las diferencias en el nivel de vida. Luego pregúntate qué pueden explicar el capital, las ideas y las instituciones.",
-   "chapter": "ch03",
-   "source": "Datos · Proyecto Maddison · 1950–2022",
-   "alt": "PIB por persona de Estados Unidos, Japón, China e India de 1950 a 2022."
-  },
-  {
    "id": "recessions",
    "topic": "Ciclos económicos",
    "question": "¿Por qué las economías<br>caen en recesión?",
@@ -57,20 +48,42 @@
    "chapter": "ch20",
    "source": "Modelo · Paridad no cubierta de intereses · horizonte de un año",
    "alt": "El tipo de cambio sube con la tasa de interés interna, manteniendo fijas la tasa de interés extranjera y el tipo de cambio esperado."
+  },
+  {
+   "id": "growth",
+   "topic": "Crecimiento de largo plazo",
+   "question": "¿Por qué algunos países<br>son mucho más ricos?",
+   "description": "Empieza por las diferencias en el nivel de vida. Luego pregúntate qué pueden explicar el capital, las ideas y las instituciones.",
+   "chapter": "ch03",
+   "source": "Datos · Proyecto Maddison · 1950–2022",
+   "alt": "PIB por persona de Estados Unidos, Japón, China e India de 1950 a 2022."
   }
  ],
  "slide_aria": "{n} de 6: {topic}",
  "explore_chapter": "Explora el capítulo {n}",
  "topic_labels": [
-  "Crecimiento",
   "Recesiones",
   "Inflación",
   "Empleo",
   "Política",
-  "Global"
+  "Global",
+  "Crecimiento"
  ],
  "show_question": "Mostrar la pregunta {n}: {label}",
- "hero_html": "<section class=\"hero hero-scene\" aria-labelledby=\"page-title\"><img class=\"hero-scene-art\" src=\"assets/heroes/home.webp\" alt=\"\" width=\"1536\" height=\"1024\" fetchpriority=\"high\"><div class=\"hero-orbit\" aria-hidden=\"true\"></div><div class=\"shell hero-grid\"><div class=\"hero-copy\"><p class=\"eyebrow\"><span class=\"status-dot\"></span> UNA GUÍA DE CAMPO DE TODA LA ECONOMÍA</p><h1 id=\"page-title\">Ciencia de Datos<br><span>y Macroeconomía.</span></h1><p class=\"hero-hook\">Encuentra los hechos.<br>Explica la economía.</p><p class=\"hero-description\">¿Por qué sube el nivel de vida? ¿Qué causa las recesiones y la inflación? Explora los datos, pon los modelos a trabajar y hazte mejores preguntas, con Python e IA.</p><div class=\"actions\"><a class=\"button primary\" href=\"{ch1}\">Empieza por el capítulo 1 <span aria-hidden=\"true\">↗</span></a><a class=\"text-link\" href=\"#curriculum\">Explora todos los capítulos <span aria-hidden=\"true\">↓</span></a></div><p class=\"hero-welcome\">Un complemento en Python para la macroeconomía intermedia.</p></div><div class=\"hero-author\"><img src=\"https://github.com/cmg777.png\" alt=\"Carlos Mendez\" width=\"72\" height=\"72\"><div><p>Un proyecto de aprendizaje de <a href=\"https://carlos-mendez.org/\">Carlos Mendez</a></p><p>Un complemento de <a href=\"https://web.stanford.edu/~chadj/macrobook.html\" target=\"_blank\" rel=\"noopener\"><em>Macroeconomics</em></a><br>de <a href=\"https://web.stanford.edu/~chadj/\" target=\"_blank\" rel=\"noopener\">Charles I. Jones</a> · 6.ª edición.</p></div></div></div><div class=\"shell hero-bottom\"><p><strong>21</strong> capítulos <span>/</span> <strong>9</strong> apéndices <span>/</span> Aprende haciendo</p><a href=\"#pathways\">De los datos a la comprensión <span aria-hidden=\"true\">↓</span></a></div></section><div class=\"questions\"><div class=\"shell\"><div class=\"question-deck\" role=\"region\" aria-roledescription=\"carrusel\" aria-label=\"Seis grandes preguntas de la macroeconomía\"><div class=\"deck-header\"><span>SEIS GRANDES PREGUNTAS</span><span id=\"slide-count\">01 / 06</span></div><div class=\"slides\">{slides}</div><div class=\"carousel-controls\"><div class=\"question-selectors\" aria-label=\"Elige un tema\">{selectors}</div><div class=\"transport\"><button id=\"previous-slide\" aria-label=\"Pregunta anterior\">←</button><button id=\"pause-slides\" aria-label=\"Pausar la rotación automática\" aria-pressed=\"false\">Ⅱ Pausa</button><button id=\"next-slide\" aria-label=\"Pregunta siguiente\">→</button><span id=\"rotation-status\">Cambia cada 10 segundos</span></div></div></div></div></div>",
+ "hero_html": "<section class=\"hero hero-data-page\" aria-labelledby=\"page-title\"><div class=\"shell hero-grid\"><div class=\"hero-copy\"><p class=\"eyebrow\"><span class=\"status-dot\"></span> UNA GUÍA DE CAMPO DE TODA LA ECONOMÍA</p><h1 id=\"page-title\">Ciencia de Datos<br><span>y Macroeconomía.</span></h1><p class=\"hero-hook\">Encuentra los hechos.<br>Explica la economía.</p><p class=\"hero-description\">¿Por qué sube el nivel de vida? ¿Qué causa las recesiones y la inflación? Explora los datos, pon los modelos a trabajar y hazte mejores preguntas, con Python e IA.</p><div class=\"actions\"><a class=\"button primary\" href=\"{ch1}\">Empieza por el capítulo 1 <span aria-hidden=\"true\">↗</span></a><a class=\"text-link\" href=\"#curriculum\">Explora todos los capítulos <span aria-hidden=\"true\">↓</span></a></div><p class=\"hero-welcome\">Un complemento en Python para la macroeconomía intermedia.</p></div><div class=\"hero-author\"><img src=\"https://github.com/cmg777.png\" alt=\"Carlos Mendez\" width=\"72\" height=\"72\"><div><p>Un proyecto de aprendizaje de <a href=\"https://carlos-mendez.org/\">Carlos Mendez</a></p><p>Un complemento de <a href=\"https://web.stanford.edu/~chadj/macrobook.html\" target=\"_blank\" rel=\"noopener\"><em>Macroeconomics</em></a><br>de <a href=\"https://web.stanford.edu/~chadj/\" target=\"_blank\" rel=\"noopener\">Charles I. Jones</a> · 6.ª edición.</p></div></div>{chart}</div><div class=\"shell hero-bottom\"><p><strong>21</strong> capítulos <span>/</span> <strong>9</strong> apéndices <span>/</span> Aprende haciendo</p><a href=\"#pathways\">De los datos a la comprensión <span aria-hidden=\"true\">↓</span></a></div></section><div class=\"questions\"><div class=\"shell\"><div class=\"question-deck\" role=\"region\" aria-roledescription=\"carrusel\" aria-label=\"Seis grandes preguntas de la macroeconomía\"><div class=\"deck-header\"><span>SEIS GRANDES PREGUNTAS</span><span id=\"slide-count\">01 / 06</span></div><div class=\"slides\">{slides}</div><div class=\"carousel-controls\"><div class=\"question-selectors\" aria-label=\"Elige un tema\">{selectors}</div><div class=\"transport\"><button id=\"previous-slide\" aria-label=\"Pregunta anterior\">←</button><button id=\"pause-slides\" aria-label=\"Pausar la rotación automática\" aria-pressed=\"false\">Ⅱ Pausa</button><button id=\"next-slide\" aria-label=\"Pregunta siguiente\">→</button><span id=\"rotation-status\">Cambia cada 10 segundos</span></div></div></div></div></div>",
+ "hero_chart": {
+  "title": "¿Por qué algunos países son mucho más ricos?",
+  "unit": "PIB por persona, miles de dólares internacionales de 2022",
+  "alt": "PIB por persona de 1950 a 2022 en cuatro países. En 2022: Estados Unidos {USA}, Japón {JPN}, China {CHN}, India {IND}.",
+  "countries": {
+   "USA": "EE. UU.",
+   "JPN": "Japón",
+   "CHN": "China",
+   "IND": "India"
+  },
+  "value": "${n} 000",
+  "source": "Datos: Maddison Project Database 2023"
+ },
  "pillars_html": "<section class=\"section shell learning-path\" id=\"pathways\" aria-labelledby=\"pillars-title\"><div class=\"section-heading\"><p class=\"eyebrow\">TRES PILARES. UN ENFOQUE CONECTADO.</p><h2 id=\"pillars-title\">De la evidencia<br>a la explicación.</h2><p>Encuentra un patrón. Construye una explicación.<br>Usa la IA para ir más lejos, y comprueba cada paso.</p></div><ol class=\"pillars\"><li><img class=\"pillar-art\" src=\"assets/art/inside/real-data.jpg\" alt=\"\" loading=\"lazy\" decoding=\"async\" width=\"800\" height=\"450\"><span class=\"large-number\">01 / CIENCIA DE DATOS</span><h3>De los datos a los hechos</h3><p>Descarga, grafica y explora datos económicos reales. Compara países y periodos para descubrir qué patrones se mantienen y qué preguntas hacer después.</p><div class=\"pillar-links\"><a href=\"data-apps.html\">Apps de datos <span aria-hidden=\"true\">↗</span></a><a href=\"https://quarcs-lab.github.io/macro102-site/apps/pwt-snapshots.html\">Fichas PWT <span aria-hidden=\"true\">↗</span></a><a href=\"https://quarcs-lab.github.io/macro102-site/apps/weo-snapshots.html\">Fichas WEO <span aria-hidden=\"true\">↗</span></a><a href=\"https://quarcs-lab.github.io/macro102-site/apps/gmd-snapshots.html\">Fichas GMD <span aria-hidden=\"true\">↗</span></a></div></li><li><img class=\"pillar-art\" src=\"assets/art/inside/model-graphs.jpg\" alt=\"\" loading=\"lazy\" decoding=\"async\" width=\"800\" height=\"450\"><span class=\"large-number\">02 / MODELOS MACROECONÓMICOS</span><h3>De los hechos a los modelos</h3><p>Maneja los modelos que explican los hechos. Mueve un deslizador, cambia un parámetro y compara la predicción con lo que muestran los datos.</p><div class=\"pillar-links\"><a href=\"figure-apps.html\">Apps de figuras <span aria-hidden=\"true\">↗</span></a></div></li><li><img class=\"pillar-art\" src=\"assets/art/inside/notebook.jpg\" alt=\"\" loading=\"lazy\" decoding=\"async\" width=\"800\" height=\"450\"><span class=\"large-number\">03 / APRENDIZAJE CON IA</span><h3>Aprendizaje impulsado por IA</h3><p>Trabaja con un asistente de IA en Colab, ve la visión de conjunto en mapas mentales y diapositivas, y aprende cambiando el código. Usa la IA, pero comprueba sus respuestas.</p><div class=\"pillar-links\"><a href=\"https://quarcs-lab.github.io/macro102-site/notebooks/appA-google-colab-and-ai-powered-python.html\">Empieza con Python e IA <span aria-hidden=\"true\">↗</span></a></div></li></ol></section>",
  "viewer_html": "<dialog id=\"mindmap-viewer\" aria-labelledby=\"mindmap-title\"><div class=\"viewer-bar\"><h2 id=\"mindmap-title\">Mapa mental del capítulo</h2><div><a id=\"mindmap-original\" target=\"_blank\" rel=\"noopener\">Abrir original ↗</a><button type=\"button\" id=\"close-mindmap\" aria-label=\"Cerrar el mapa mental\">×</button></div></div><div class=\"viewer-image\"><img id=\"mindmap-image\" alt=\"\"></div><p id=\"mindmap-status\" role=\"status\"></p></dialog>",
  "chrome": {
@@ -365,5 +378,5 @@
    "of": "$1 de $2"
   }
  },
- "source_sha256": "4898d64e284f651dacb13d7fe17e7360fc860476cf81b8d420e9ebd002ea3df3"
+ "source_sha256": "71fe229b85e87a291901aea5dd4132d88dd7f87be8c762872f3d565254ff8deb"
 }

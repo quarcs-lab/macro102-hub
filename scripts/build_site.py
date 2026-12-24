@@ -1,5 +1,5 @@
 """Build static, progressively enhanced pages from the checked-in resource manifest."""
-import json,re,html,hashlib
+import csv,json,re,html,hashlib
 from urllib.parse import quote
 from pathlib import Path
 R=Path(__file__).resolve().parents[1]
@@ -110,6 +110,23 @@ def localize_player(chunk,lang,r,label,title):
  chunk=re.sub(r'<noscript>.*?</noscript>','',chunk,count=1,flags=re.S)
  for english,translated in P['labels'].items(): chunk=chunk.replace(english,translated)
  return chunk
+def hero_chart(lang):
+ """The chart that opens the home page (assets/look/02-opening-chart.css): GDP per person, 1950 to 2022, from data/maddison_panel.csv."""
+ S=I18N[lang]; T=S['hero_chart']; W,H,left,top,right,bottom=900,620,56,40,150,54
+ X=lambda year:left+(year-1950)/72*(W-left-right); Y=lambda v:H-bottom-v/80*(H-top-bottom)
+ panel={iso:[] for iso in ('IND','CHN','JPN','USA')}
+ with open(R/'data/maddison_panel.csv',encoding='utf-8') as f:
+  for r in csv.DictReader(f):
+   if r['iso3'] in panel and 1950<=int(r['year'])<=2022: panel[r['iso3']].append((int(r['year']),float(r['gdppc'])/1000))
+ value={iso:T['value'].replace('{n}',f'{points[-1][1]:.0f}') for iso,points in panel.items()}
+ svg=''.join(f'<line class="grid" x1="{left}" x2="{W-right}" y1="{Y(v):.1f}" y2="{Y(v):.1f}"/><text class="tick" x="{left-12}" y="{Y(v)+4:.1f}" text-anchor="end">{v}</text>' for v in (0,20,40,60,80))
+ svg+=''.join(f'<text class="tick" x="{X(year):.1f}" y="{H-bottom+28}" text-anchor="middle">{year}</text>' for year in (1950,1970,1990,2010,2022))
+ for iso,points in panel.items():
+  assert points[0][0]==1950 and points[-1][0]==2022 and max(v for _,v in points)<80,iso
+  line='M'+'L'.join(f'{X(year):.1f} {Y(v):.1f}' for year,v in points); x,y=X(2022),Y(points[-1][1])
+  area=f'<path class="area" d="{line}L{x:.1f} {Y(0):.1f}L{X(1950):.1f} {Y(0):.1f}Z"/>' if iso=='USA' else ''
+  svg+=f'<g class="country-{iso.lower()}">{area}<path class="glow" d="{line}"/><path class="line" pathLength="1" d="{line}"/><circle cx="{x:.1f}" cy="{y:.1f}" r="6"/><text class="name" x="{x+16:.1f}" y="{y-1:.1f}">{T["countries"][iso]}</text><text class="value" x="{x+16:.1f}" y="{y+18:.1f}">{value[iso]}</text></g>'
+ return f'<figure class="hero-data"><figcaption><strong>{T["title"]}</strong><span>{T["unit"]}</span></figcaption><svg viewBox="0 0 {W} {H}" role="img" aria-label="{esc(T["alt"].format(**value))}">{svg}</svg><p>{T["source"]} · <a href="{byid["ch03"]["book"]}">{S["explore_chapter"].format(n=3)} <span aria-hidden="true">↗</span></a></p></figure>'
 # The book's parts: the color name (assets/look/03-part-colors.css) and the banner picture of each
 PARTS={'Foundations':('foundations','assets/art/digest-hero.jpg'),'Long-run growth':('growth','assets/scenes/growth.jpg'),'Labor & inflation':('labor','assets/scenes/employment.jpg'),
  'Business cycles & policy':('cycles','assets/scenes/policy.jpg'),'Decisions & the global economy':('global','assets/scenes/global.jpg')}
@@ -124,7 +141,7 @@ def home(lang):
   id=sl['id']; chart=f'assets/charts/{id}.svg' if en else f'assets/charts/{id}-{lang}.svg'
   slide_html+=f'<article class="question-slide" data-slide="{i}" aria-label="{S["slide_aria"].format(n=i+1,topic=sl["topic"])}"'+(' hidden' if i else '')+f'><img class="scene-art" src="assets/scenes/{id}.jpg" alt="" aria-hidden="true" width="1200" height="800" loading="lazy" decoding="async"><div class="slide-intro"><p class="eyebrow">{sl["topic"]}</p><h2>{sl["question"]}</h2></div><img class="chart" src="{versioned(chart)}" alt="{sl["alt"]}" width="640" height="360"><div class="slide-caption"><p>{sl["description"]}</p><div class="chart-meta">{sl["source"]}</div><a href="{byid[sl["chapter"]]["book"]}">{S["explore_chapter"].format(n=int(sl["chapter"][2:]))} <span aria-hidden="true">↗</span></a></div></article>'
  selectors=''.join(f'<button class="question-selector" data-go="{i}" aria-label="{S["show_question"].format(n=i+1,label=label)}" aria-pressed="{str(i==0).lower()}">{label}</button>' for i,label in enumerate(S['topic_labels']))
- hero=S['hero_html'].replace('{ch1}',byid['ch01']['book']).replace('{slides}',slide_html).replace('{selectors}',selectors)
+ hero=S['hero_html'].replace('{chart}',hero_chart(lang)).replace('{ch1}',byid['ch01']['book']).replace('{slides}',slide_html).replace('{selectors}',selectors)
  def card(r):
   e=text[r['id']]; chapter=r['id'].startswith('ch'); number=r['id'][2:] if chapter else r['id'][-1]
   anchor=f"chapter-{int(number)}" if chapter else f"appendix-{number.lower()}"

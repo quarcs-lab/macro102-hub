@@ -137,7 +137,7 @@ reader's account language instead).
 The design of issue #32 is ten ideas, each in a file of its own in `assets/look/`. `build_site.py` joins them into `assets/look.css` (generated, do not edit) and loads it last on every page:
 
 - `01-night-sky.css`: the page and card colors, the soft glows and the fixed stars behind the page.
-- `02-opening-picture.css`: the home page's opening picture (`assets/heroes/home.webp`), with the six big questions in a panel below it.
+- `02-opening-chart.css`: the chart that opens the home page, with the six big questions in a panel below it. `hero_chart()` in `build_site.py` draws it from `data/maddison_panel.csv`; its words are `hero_chart` in `data/i18n/*.json`.
 - `03-part-colors.css`: a color and a banner for each part of the book. `PARTS` in `build_site.py` names them; the words are `parts` in `data/i18n/*.json`.
 - `04-pillar-cards.css`: the pictures on the three pillars, from `assets/art/inside/`, and their links as small buttons.
 - `05-page-pictures.css`: the opening pictures of the videos, podcasts, app and Snapshots pages, from `assets/heroes/`.
@@ -149,7 +149,7 @@ The design of issue #32 is ten ideas, each in a file of its own in `assets/look/
 
 To drop an idea, revert its commit, then run `scripts/check_site.py --stamp-i18n` and `scripts/build_site.py`. Ideas 2 and 5 share a few long lines with later ideas, so Git asks for a small merge there; the other eight revert on their own. The digest pages in `digests/` keep their own style (`assets/digest-page.css`).
 
-The five pictures in `assets/heroes/` other than `home.webp` were made with Canva's image generator (December 2026). `home.webp` is a smaller copy of `assets/economic-world.jpg`.
+The pictures in `assets/heroes/` were made with Canva's image generator (December 2026).
 
 ## Home page in English, Spanish and Japanese
 
