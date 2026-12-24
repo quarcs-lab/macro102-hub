@@ -195,7 +195,8 @@ as an oracle.
 Claude (Anthropic) helped me write the code, the text, the lecture slides, the interactive slides, the quizzes, and
 the scripts of the podcasts and the videos. Codex (OpenAI) drew the mind maps. Gemini (Google) is the assistant built
 into Colab, where every notebook runs, and its text-to-speech voices read the podcasts and the videos. I checked every
-result: the code is run and tested, the numbers are computed from the data, and every figure names its sources.
+result in the chapters: the code is run and tested, the numbers are computed from the data, and every figure names its
+sources.
 
 > **Key resources for learning**
 >
