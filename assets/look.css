@@ -102,11 +102,11 @@ footer{background:color-mix(in srgb,var(--bg) 60%,#04070f)}.light footer{backgro
    two rows of a card with four links stand beside two rows of the same height;
    the button height leaves room for a label of two lines, so a long label does not move its row */
 .pillar-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;margin-top:auto}
-.pillars .pillar-links a{display:flex;align-items:center;justify-content:center;gap:7px;min-height:54px;margin:0;padding:8px 10px;border:1px solid color-mix(in srgb,var(--blue) 32%,var(--line));border-radius:11px;background:color-mix(in srgb,var(--blue) 9%,var(--surface));font-size:13.5px;font-weight:600;line-height:1.3;text-align:center;color:var(--blue);transition:background .18s,border-color .18s}
+.pillars .pillar-links a{display:flex;align-items:center;justify-content:center;min-height:54px;margin:0;padding:8px 10px;border:1px solid color-mix(in srgb,var(--blue) 32%,var(--line));border-radius:11px;background:color-mix(in srgb,var(--blue) 9%,var(--surface));font-size:13.5px;font-weight:600;line-height:1.3;text-align:center;color:var(--blue);transition:background .18s,border-color .18s}
 .pillars .pillar-links a:hover{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 18%,var(--surface))}
-.pillar-links a:only-child,.pillar-links a:first-child:nth-last-child(2),.pillar-links a:first-child:nth-last-child(2)~a{grid-column:1/-1}.pillar-links a span{flex:none;margin:0;font-size:12px;color:inherit}
-:lang(ja) .pillars .pillar-links a{padding-inline:6px;font-size:12.5px;gap:4px;letter-spacing:-.02em;word-break:keep-all}
-@media(max-width:430px),(min-width:1001px) and (max-width:1240px){.pillars .pillar-links a{padding-inline:6px;font-size:12.5px}.pillar-links a:nth-last-child(n+3) span,.pillar-links a:nth-last-child(n+3)~a span{display:none}}
+.pillar-links a:only-child,.pillar-links a:first-child:nth-last-child(2),.pillar-links a:first-child:nth-last-child(2)~a{grid-column:1/-1}.pillar-links a span{margin:0;color:inherit}.pillar-links [aria-hidden]{margin-left:3px;font-size:12px}
+:lang(ja) .pillars .pillar-links a{padding-inline:6px;font-size:12.5px;letter-spacing:-.02em;word-break:keep-all}
+@media(max-width:430px),(min-width:1001px) and (max-width:1240px){.pillars .pillar-links a{padding-inline:6px;font-size:12.5px}.pillar-links a:nth-last-child(n+3) [aria-hidden],.pillar-links a:nth-last-child(n+3)~a [aria-hidden]{display:none}}
 @media(max-width:1000px){.pillars{grid-template-columns:1fr;gap:20px}.pillar-art{aspect-ratio:21/9}}
 @media(max-width:700px){.learning-path{padding-block:56px 20px}.learning-path .section-heading{display:block}.learning-path .section-heading>p:last-child{margin-top:14px}.pillar-art{aspect-ratio:16/9}}
 
