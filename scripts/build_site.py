@@ -163,6 +163,7 @@ def home(lang):
  chapters=[r['id'] for r in resources if r['id'].startswith('ch')]
  assert set(lecture_videos)==set(chapters)=={r['id'] for r in english_podcasts}==set(JAPANESE_OF)   # the strip below the opening: one video and one podcast per chapter, in both languages
  for name,n in (('chapters',len(chapters)),('appendices',len(resources)-len(chapters)),('videos',len(lecture_videos)),('podcasts',len(JAPANESE_OF))): hero=hero.replace('{'+name+'}',str(n))
+ hero=hero.replace('{minutes}',str(round(lecture_seconds['ch01']/60))).replace('{ch1_video}',lecture_videos['ch01']).replace('{ch1_title}',esc(label_of(byid['ch01'])+': '+title_of(byid['ch01'])))
  def card(r):
   e=text[r['id']]; chapter=r['id'].startswith('ch'); number=r['id'][2:] if chapter else r['id'][-1]
   anchor=f"chapter-{int(number)}" if chapter else f"appendix-{number.lower()}"

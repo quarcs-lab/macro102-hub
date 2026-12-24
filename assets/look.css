@@ -87,6 +87,13 @@ footer{background:color-mix(in srgb,var(--bg) 60%,#04070f)}.light footer{backgro
 }
 @media(max-width:1000px){.hero-data-page .hero-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "chart" "author";padding-block:44px 26px}.hero-data figcaption,.hero-data p,.hero-add{margin-left:0}.questions{padding-top:34px}.questions .question-deck{margin-inline:auto}}
 @media(max-width:560px){.hero-data .tick{font-size:22px}.hero-data .value{display:none}.hero-data .name{font-size:25px}.hero-reading{position:static;visibility:visible;opacity:1;min-width:0;margin:6px 0 12px;padding:10px 14px 12px}.hero-reading ul{display:flex;flex-wrap:wrap;gap:2px 16px}.hero-reading li:not(.is-off){flex:1 1 40%;gap:6px;font-size:12.5px;line-height:1.7}.hero-reading b{padding-left:3px}.hero-year output{display:none}.hero-year input{max-width:none}.hero-add button{min-height:44px;padding-inline:16px}.hero-data figcaption{font-size:20px}.hero-data-page .hero-author{justify-self:stretch}}
+/* The two first steps, side by side: read Chapter 1, or watch its video overview (it plays in full screen, assets/videos.js) */
+.hero-data-page .actions{gap:12px}.hero-data-page .actions .button{padding-inline:16px}.hero-data-page .actions .primary{gap:18px}
+@media(min-width:1001px) and (max-width:1279px){.hero-data-page .actions{display:grid;width:max-content;max-width:100%}}   /* the two buttons as wide as each other when they stack */
+.hero-video{gap:10px;border:1px solid color-mix(in srgb,var(--blue) 50%,var(--line));background:color-mix(in srgb,var(--blue) 9%,transparent);color:var(--text);transition:background .18s,border-color .18s}
+.hero-video:hover{background:color-mix(in srgb,var(--blue) 18%,transparent);border-color:var(--blue)}
+.hero-video svg{flex:none;width:19px;height:19px;color:var(--gold-label)}.hero-video small{font-size:12.5px;font-weight:500;color:var(--muted);white-space:nowrap}
+.hero-data-page .actions .text-link{flex-basis:100%;padding-block:8px}
 
 /* Idea 3. A color for each book part: --part is the part's color. On the home page each part opens with a wide picture
    banner; on the other pages, the cards of a chapter take the color of its part. */
