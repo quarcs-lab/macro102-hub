@@ -139,19 +139,19 @@
      "headline": "IMF money rebuilds Bolivia's reserves after the boliviano was set free",
      "chapters": ["ch20"],
      "model": "the trilemma and purchasing power parity",
-     "model_says": "Bolivia gave up its fixed exchange rate once reserves ran out. Purchasing power parity says the boliviano's long-run value follows the inflation gap with the U.S.; IMF money adds reserves but does not change that long-run rate.",
+     "model_says": "Bolivia gave up its fixed exchange rate once its dollars had almost run out (most of the reserves left are gold). Purchasing power parity says the boliviano's long-run value follows the inflation gap with the U.S.; IMF money adds reserves but does not change that long-run rate.",
      "takeaway": "Only lower inflation, not the IMF loan, strengthens the boliviano in the long run.",
-     "prediction": "Under the float, reserves rebuild (the central bank expects about US$1.5 billion at the end of 2026) and the boliviano keeps weakening roughly with the inflation gap instead of returning to 6.96.",
-     "sources_checked": "2026-12-21",
+     "prediction": "Under the float, foreign-currency reserves rebuild (the central bank expects about US$1.5 billion at the end of 2026) and the boliviano keeps weakening roughly with the inflation gap instead of returning to 6.96.",
+     "sources_checked": "2026-12-24",
      "i18n": {
       "es": {
        "headline": "El dinero del FMI reconstruye las reservas de Bolivia tras la liberación del boliviano",
-       "model_says": "Bolivia renunció al tipo de cambio fijo cuando se agotaron sus reservas. La paridad del poder adquisitivo (PPA) dice que el valor de largo plazo del boliviano sigue la brecha de inflación con EE. UU.; el dinero del FMI suma reservas, pero no cambia ese tipo de cambio de largo plazo.",
+       "model_says": "Bolivia renunció al tipo de cambio fijo cuando casi se agotaron sus dólares (la mayor parte de las reservas que quedan es oro). La paridad del poder adquisitivo (PPA) dice que el valor de largo plazo del boliviano sigue la brecha de inflación con EE. UU.; el dinero del FMI suma reservas, pero no cambia ese tipo de cambio de largo plazo.",
        "takeaway": "Solo una inflación más baja, no el préstamo del FMI, fortalece al boliviano en el largo plazo."
       },
       "ja": {
        "headline": "ボリビアーノの変動相場制移行後、IMF資金でボリビアの外貨準備が回復",
-       "model_says": "ボリビアは外貨準備が尽きた時点で固定為替相場を放棄した。購買力平価（PPP）によれば、ボリビアーノの長期的な価値は米国とのインフレ格差に従う。IMFの資金は外貨準備を増やすが、その長期的な為替レートは変えない。",
+       "model_says": "ボリビアは手持ちのドルがほぼ尽きた時点で固定為替相場を放棄した（残る準備の大半は金である）。購買力平価（PPP）によれば、ボリビアーノの長期的な価値は米国とのインフレ格差に従う。IMFの資金は外貨準備を増やすが、その長期的な為替レートは変えない。",
        "takeaway": "長期的にボリビアーノを強くするのは、IMFの融資ではなくインフレの低下だけである。"
       }
      }
@@ -161,19 +161,19 @@
      "headline": "Chile raises rates while output falls, because inflation is heading for 5%",
      "chapters": ["ch13", "ch20"],
      "model": "the policy rule, AS/AD and interest parity",
-     "model_says": "Inflation of 4.8% against a 3% target makes the policy rule ask for a higher real rate even as output falls: dearer fuel and a weaker peso are a price shock that moves the economy to more inflation and less output. With a normal real rate of 1% the rule points to a nominal rate near 5.1%, above the new 4.75%.",
+     "model_says": "Inflation of 4.8% against a 3% target makes the policy rule ask for a higher real rate even as output falls: dearer fuel and a weaker peso are a price shock that moves the economy to more inflation and less output. With a normal real rate of 1% and the 3.2% inflation expected over two years, the rule points to a nominal rate near 5.1%, above the new 4.75%. (With current inflation instead, as in the book's equation 10, it points to 6.7%.)",
      "takeaway": "After a price shock, the rule raises rates even in a slump.",
      "prediction": "Inflation peaks near 5% around the turn of the year and then falls slowly, the central bank holds or raises its 4.75% rate rather than cutting while inflation stays above 4%, and output stays below potential in early 2027.",
      "sources_checked": "2026-12-21",
      "i18n": {
       "es": {
        "headline": "Chile sube su tasa mientras la producción cae, porque la inflación va camino al 5%",
-       "model_says": "Con una inflación de 4,8% frente a una meta de 3%, la regla de política pide una tasa real más alta aunque la producción caiga: el combustible más caro y un peso más débil son un shock de precios que lleva a más inflación y menos producción. Con una tasa real normal de 1%, la regla apunta a una tasa nominal cercana a 5,1%, por encima del nuevo 4,75%.",
+       "model_says": "Con una inflación de 4,8% frente a una meta de 3%, la regla de política pide una tasa real más alta aunque la producción caiga: el combustible más caro y un peso más débil son un shock de precios que lleva a más inflación y menos producción. Con una tasa real normal de 1% y la inflación de 3,2% esperada a dos años, la regla apunta a una tasa nominal cercana a 5,1%, por encima del nuevo 4,75%. (Con la inflación actual, como en la ecuación 10 del libro, apunta a 6,7%.)",
        "takeaway": "Tras un shock de precios, la regla sube la tasa incluso en una recesión."
       },
       "ja": {
        "headline": "チリは生産が落ち込む中で利上げ、インフレ率が5%に向かうため",
-       "model_says": "目標3%に対してインフレ率が4.8%なので、生産が減っていても政策ルールはより高い実質金利を求める。燃料高とペソ安は価格ショックであり、インフレを高め生産を減らす。自然な実質金利を1%とすると、ルールが示す名目金利は約5.1%で、新しい4.75%を上回る。",
+       "model_says": "目標3%に対してインフレ率が4.8%なので、生産が減っていても政策ルールはより高い実質金利を求める。燃料高とペソ安は価格ショックであり、インフレを高め生産を減らす。通常の実質金利を1%、今後2年の予想インフレ率を3.2%とすると、ルールが示す名目金利は約5.1%で、新しい4.75%を上回る（本書の式(10)のように現在のインフレ率を使うと6.7%になる）。",
        "takeaway": "価格ショックの後は、景気後退の中でもルールは利上げを求める。"
       }
      }

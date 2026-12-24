@@ -4,8 +4,8 @@
 html.light .tk-root{--us:#16528c;--ea:#008070;--jp:#7fb23a;--bo:#008070;--bo2:#b7791f;--cl:#16528c;--cl2:#4a86c5;--cl3:#c0392b;--cl4:#b7791f;--cu:#b4532a;--cn1:#16528c;--cn2:#b7791f;--cn3:#c0392b;--cn4:#a8275f}
 .tk-page{padding-bottom:90px}
 /* series colors: the book's palette (blue, teal, green; amber for Bolivia's hand-entered series), by economy */
-#rates .tk-s1,#inflation .tk-s1{--c:var(--us)}#rates .tk-s2,#inflation .tk-s2{--c:var(--ea)}#rates .tk-s3,#inflation .tk-s3,#inflation .tk-s4,#yen .tk-s1{--c:var(--jp)}
-#bol_res .tk-s1,#bol_inf .tk-s1,#bol_fx .tk-s1{--c:var(--bo)}#bol_inf .tk-s2,#bol_fx .tk-s2{--c:var(--bo2)}
+#rates .tk-s1,#inflation .tk-s1{--c:var(--us)}#rates .tk-s2,#rates .tk-s4,#inflation .tk-s2{--c:var(--ea)}#rates .tk-s3,#rates .tk-s5,#inflation .tk-s3,#inflation .tk-s4,#yen .tk-s1{--c:var(--jp)}
+#bol_res .tk-s1,#bol_inf .tk-s1,#bol_fx .tk-s1{--c:var(--bo)}#bol_res .tk-s2,#bol_inf .tk-s2,#bol_fx .tk-s2{--c:var(--bo2)}
 /* Chile (issue #16): policy rate in blue, inflation in red and amber (hand-entered), the peso and copper in copper */
 #cl_rate .tk-s1{--c:var(--cl)}#cl_rate .tk-s2{--c:var(--cl2)}#cl_rate .tk-s3{--c:var(--cl3)}#cl_rate .tk-s4{--c:var(--cl4)}#cl_fx .tk-s1,#copper .tk-s1{--c:var(--cu)}
 /* China (issue #19): blue, then red, then amber (hand-entered); one-series charts in plum */

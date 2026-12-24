@@ -1,7 +1,7 @@
 {
- "about": "The Macro Tracker (tracker.html): the series the weekly macro digests keep coming back to. One CSV per series in this folder (columns date,value; monthly dates YYYY-MM, quarterly dates YYYY-Qn, annual dates YYYY). scripts/refresh_tracker.py downloads every series whose method is fred or worldbank again and updates last_obs and last_checked; manual series are typed in from the named source and updated by hand (with last_checked) when a digest finds new figures. scripts/build_tracker.py draws the page from these files (static SVG, replaced in the browser by interactive Plotly charts, assets/tracker.js). economy: us, ea (euro area), jp, cn (China), bo (Bolivia) or cl (Chile), for the page's economy selector. A series with \"ended\" has stopped at its source and is not flagged as stale.",
+ "about": "The Macro Tracker (tracker.html): the series the weekly macro digests keep coming back to. One CSV per series in this folder (columns date,value; monthly dates YYYY-MM, quarterly dates YYYY-Qn, annual dates YYYY). scripts/refresh_tracker.py downloads every series whose method is fred or worldbank again and updates last_obs and last_checked; manual series are typed in from the named source and updated by hand (with last_checked) when a digest finds new figures. scripts/build_tracker.py draws the page from these files (static SVG, replaced in the browser by interactive Plotly charts, assets/tracker.js). economy: us, ea (euro area), jp, cn (China), bo (Bolivia) or cl (Chile), for the page's economy selector. A series with \"ended\" has stopped at its source and is not flagged as stale. A series with \"extends\" adds the newest points of another series in the same color, so the chart's own legend leaves it out. A series with \"corrections\" has single values its source has wrong, replaced from a better source.",
  "start": "2000-01-01",
- "refreshed": "2026-12-21",
+ "refreshed": "2026-12-24",
  "charts": [
   {
    "id": "rates",
@@ -11,10 +11,12 @@
    "series": [
     "FEDFUNDS",
     "ECBDFR",
-    "JPCALL"
+    "JPCALL",
+    "ECB_DEC",
+    "BOJ_DEC"
    ],
    "digests": "Every short-run case reads the central bank’s rate through the MP curve (Chapter 12).",
-   "note": "Monthly averages. Japan’s call rate is the market overnight rate the Bank of Japan targets.",
+   "note": "Monthly averages; the newest month can cover only the days so far. Japan’s call rate is the market overnight rate the Bank of Japan targets. The dots add the latest ECB and Bank of Japan decisions: the rate in force at the end of each month, typed in from their statements.",
    "group": "global"
   },
   {
@@ -94,7 +96,7 @@
     "CN_INV"
    ],
    "digests": "Net exports equal saving minus investment (Chapter 19): the gap between the lines is what China lends to the rest of the world.",
-   "note": "Annual, World Bank. Saving is GDP minus household and government consumption. Investment for 2025 is not out yet.",
+   "note": "Annual, World Bank. Saving is GDP minus household and government consumption.",
    "group": "china"
   },
   {
@@ -129,10 +131,11 @@
    "from": "2005",
    "kind": "bars",
    "series": [
-    "BOL_RES"
+    "BOL_RES",
+    "BOL_RES_NG"
    ],
-   "digests": "Reserves are what a central bank spends to hold a peg: the trilemma of Chapter 20.",
-   "note": "Annual, end of year, including gold. The World Bank and Bolivia’s central bank (BCB) measure reserves differently, so levels differ from BCB figures.",
+   "digests": "A peg is defended with dollars, not gold: the trilemma of Chapter 20. By 2024 almost nothing but gold was left.",
+   "note": "End of year. The full bar is total reserves with gold; the inner bar, from 2013, is what is not gold (foreign currency and IMF special drawing rights). The 2025 total is the central bank’s, because the World Bank’s 2025 figure (0.58) leaves out gold.",
    "group": "bolivia"
   },
   {
@@ -145,7 +148,7 @@
     "BOL_INF_M"
    ],
    "digests": "Relative purchasing power parity (Chapter 20) ties the boliviano’s long-run value to the inflation gap with the U.S.",
-   "note": "Annual average inflation (World Bank) and, for 2026, monthly twelve-month inflation from Bolivia’s statistics office (INE) as reported in the press.",
+   "note": "Annual average inflation (World Bank) and, from May 2025, monthly twelve-month inflation from Bolivia’s statistics office (INE). It peaked at 24.86% in July 2025.",
    "group": "bolivia"
   },
   {
@@ -214,7 +217,7 @@
    "source": "Board of Governors of the Federal Reserve System, via FRED",
    "source_url": "https://fred.stlouisfed.org/series/FEDFUNDS",
    "last_obs": "2026-11",
-   "last_checked": "2026-12-17"
+   "last_checked": "2026-12-24"
   },
   {
    "id": "ECBDFR",
@@ -230,8 +233,21 @@
    },
    "source": "European Central Bank, via FRED",
    "source_url": "https://fred.stlouisfed.org/series/ECBDFR",
-   "last_obs": "2026-11",
-   "last_checked": "2026-12-17"
+   "last_obs": "2026-12",
+   "last_checked": "2026-12-24"
+  },
+  {
+   "id": "ECB_DEC",
+   "name": "Euro area: ECB deposit facility rate in force at the end of the month",
+   "short": "ECB, latest decisions",
+   "economy": "ea",
+   "frequency": "monthly",
+   "method": "manual",
+   "source": "European Central Bank, monetary policy decisions of 17 December 2026 (raised from 2.50% to 2.75%, in force from 23 December)",
+   "source_url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
+   "last_obs": "2026-12",
+   "last_checked": "2026-12-24",
+   "extends": "ECBDFR"
   },
   {
    "id": "JPCALL",
@@ -244,8 +260,21 @@
    "opts": {},
    "source": "OECD Main Economic Indicators, via FRED",
    "source_url": "https://fred.stlouisfed.org/series/IRSTCI01JPM156N",
-   "last_obs": "2026-10",
-   "last_checked": "2026-12-20"
+   "last_obs": "2026-11",
+   "last_checked": "2026-12-24"
+  },
+  {
+   "id": "BOJ_DEC",
+   "name": "Japan: Bank of Japan policy rate in force at the end of the month",
+   "short": "Bank of Japan, latest decisions",
+   "economy": "jp",
+   "frequency": "monthly",
+   "method": "manual",
+   "source": "Bank of Japan, statement of 18 December 2026 (raised from around 1.25% to around 1.5%, in force from 21 December)",
+   "source_url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf",
+   "last_obs": "2026-12",
+   "last_checked": "2026-12-24",
+   "extends": "JPCALL"
   },
   {
    "id": "US_CPI",
@@ -260,8 +289,8 @@
    },
    "source": "U.S. Bureau of Labor Statistics, via FRED",
    "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
-   "last_obs": "2026-09",
-   "last_checked": "2026-12-09"
+   "last_obs": "2026-11",
+   "last_checked": "2026-12-24"
   },
   {
    "id": "EA_HICP",
@@ -276,8 +305,8 @@
    },
    "source": "Eurostat, via FRED",
    "source_url": "https://fred.stlouisfed.org/series/CP0000EZ19M086NEST",
-   "last_obs": "2026-10",
-   "last_checked": "2026-12-17"
+   "last_obs": "2026-11",
+   "last_checked": "2026-12-24"
   },
   {
    "id": "JP_CPI",
@@ -291,7 +320,7 @@
    "source": "World Bank, World Development Indicators",
    "source_url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=JP",
    "last_obs": "2025",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-24"
   },
   {
    "id": "JP_CORE",
@@ -319,8 +348,8 @@
    },
    "source": "Board of Governors of the Federal Reserve System, via FRED",
    "source_url": "https://fred.stlouisfed.org/series/DEXJPUS",
-   "last_obs": "2026-09",
-   "last_checked": "2026-12-20"
+   "last_obs": "2026-11",
+   "last_checked": "2026-12-24"
   },
   {
    "id": "CN_GDP",
@@ -334,7 +363,7 @@
    "source": "World Bank, World Development Indicators",
    "source_url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=CN",
    "last_obs": "2025",
-   "last_checked": "2026-12-22"
+   "last_checked": "2026-12-24"
   },
   {
    "id": "CN_GDP_Q",
@@ -372,7 +401,7 @@
    "source": "OECD Main Economic Indicators, via FRED (the series ends in April 2025)",
    "source_url": "https://fred.stlouisfed.org/series/CPALTT01CNM659N",
    "last_obs": "2025-04",
-   "last_checked": "2026-12-22",
+   "last_checked": "2026-12-24",
    "ended": "The OECD series on FRED stops in April 2025; later months come from CN_INF_M."
   },
   {
@@ -399,7 +428,7 @@
    "source": "OECD Main Economic Indicators, via FRED",
    "source_url": "https://fred.stlouisfed.org/series/XTEXVA01CNM667S",
    "last_obs": "2026-09",
-   "last_checked": "2026-12-22",
+   "last_checked": "2026-12-24",
    "scale": 1000000000
   },
   {
@@ -414,7 +443,7 @@
    "source": "OECD Main Economic Indicators, via FRED",
    "source_url": "https://fred.stlouisfed.org/series/XTIMVA01CNM667S",
    "last_obs": "2026-11",
-   "last_checked": "2026-12-22",
+   "last_checked": "2026-12-24",
    "scale": 1000000000
   },
   {
@@ -429,7 +458,7 @@
    "source": "World Bank, World Development Indicators",
    "source_url": "https://data.worldbank.org/indicator/NY.GDS.TOTL.ZS?locations=CN",
    "last_obs": "2025",
-   "last_checked": "2026-12-22"
+   "last_checked": "2026-12-24"
   },
   {
    "id": "CN_INV",
@@ -442,8 +471,8 @@
    "country": "CHN",
    "source": "World Bank, World Development Indicators",
    "source_url": "https://data.worldbank.org/indicator/NE.GDI.TOTL.ZS?locations=CN",
-   "last_obs": "2024",
-   "last_checked": "2026-12-22"
+   "last_obs": "2025",
+   "last_checked": "2026-12-24"
   },
   {
    "id": "CN_CA",
@@ -457,7 +486,7 @@
    "source": "World Bank, World Development Indicators",
    "source_url": "https://data.worldbank.org/indicator/BN.CAB.XOKA.GD.ZS?locations=CN",
    "last_obs": "2025",
-   "last_checked": "2026-12-22"
+   "last_checked": "2026-12-24"
   },
   {
    "id": "CN_FX",
@@ -471,7 +500,7 @@
    "source": "Board of Governors of the Federal Reserve System, via FRED",
    "source_url": "https://fred.stlouisfed.org/series/EXCHUS",
    "last_obs": "2026-11",
-   "last_checked": "2026-12-22"
+   "last_checked": "2026-12-24"
   },
   {
    "id": "BOL_RES",
@@ -483,10 +512,33 @@
    "code": "FI.RES.TOTL.CD",
    "country": "BOL",
    "scale": 1000000000,
-   "source": "World Bank, World Development Indicators",
+   "source": "World Bank, World Development Indicators; 2025 from the Banco Central de Bolivia, reserves report for September–December 2025",
    "source_url": "https://data.worldbank.org/indicator/FI.RES.TOTL.CD?locations=BO",
    "last_obs": "2025",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-24",
+   "corrections": [
+    {
+     "date": "2025",
+     "wrong": 0.5799,
+     "value": 3.7132,
+     "why": "The World Bank value for 2025 leaves out gold: it matches the central bank’s reserves without gold. The central bank reports US$3,713.2 million in all, of which US$3,102.4 million is gold.",
+     "source": "Banco Central de Bolivia, reserves report for September–December 2025",
+     "source_url": "https://www.bcb.gob.bo/webdocs/publicacionesbcb/2026/02/12/INFORME%20CUAT%20RIN%203-2025%20%282%29.pdf",
+     "checked": "2026-12-24"
+    }
+   ]
+  },
+  {
+   "id": "BOL_RES_NG",
+   "name": "Bolivia: reserves other than gold",
+   "short": "Of which not gold",
+   "economy": "bo",
+   "frequency": "annual",
+   "method": "manual",
+   "source": "Banco Central de Bolivia, yearly reserves reports, 2013 to 2025 (foreign currency and IMF special drawing rights; 2016 is the total less the gold in its financial statements)",
+   "source_url": "https://www.bcb.gob.bo/webdocs/publicacionesbcb/2026/02/12/INFORME%20CUAT%20RIN%203-2025%20%282%29.pdf",
+   "last_obs": "2025",
+   "last_checked": "2026-12-24"
   },
   {
    "id": "BOL_INF",
@@ -500,19 +552,19 @@
    "source": "World Bank, World Development Indicators",
    "source_url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=BO",
    "last_obs": "2025",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-24"
   },
   {
    "id": "BOL_INF_M",
-   "name": "Bolivia: twelve-month inflation, 2026",
-   "short": "Monthly, 2026",
+   "name": "Bolivia: twelve-month inflation",
+   "short": "Monthly",
    "economy": "bo",
    "frequency": "monthly",
    "method": "manual",
-   "source": "Instituto Nacional de Estadística (INE), as reported by Correo del Sur and finanzasdigital.com",
-   "source_url": "https://www.ine.gob.bo/",
+   "source": "Instituto Nacional de Estadística (INE): from the Banco Central de Bolivia’s inflation table (November 2025 to October 2026) and as reported in the press (May to October 2025, November 2026)",
+   "source_url": "https://www.bcb.gob.bo/?q=indicadores_inflacion",
    "last_obs": "2026-11",
-   "last_checked": "2026-12-03"
+   "last_checked": "2026-12-24"
   },
   {
    "id": "BOL_FX",
@@ -526,7 +578,7 @@
    "source": "World Bank, World Development Indicators",
    "source_url": "https://data.worldbank.org/indicator/PA.NUS.FCRF?locations=BO",
    "last_obs": "2025",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-24"
   },
   {
    "id": "BOL_FX_REF",
@@ -551,8 +603,8 @@
    "opts": {},
    "source": "OECD Main Economic Indicators, via FRED",
    "source_url": "https://fred.stlouisfed.org/series/IRSTCI01CLM156N",
-   "last_obs": "2026-08",
-   "last_checked": "2026-12-21"
+   "last_obs": "2026-10",
+   "last_checked": "2026-12-24"
   },
   {
    "id": "CL_TPM",
@@ -578,7 +630,7 @@
    "source": "OECD Main Economic Indicators, via FRED (the series ends in December 2023)",
    "source_url": "https://fred.stlouisfed.org/series/CPALTT01CLM659N",
    "last_obs": "2023-12",
-   "last_checked": "2026-12-21",
+   "last_checked": "2026-12-24",
    "ended": "The OECD stopped this series in December 2023; later months come from CL_INF_M."
   },
   {
@@ -605,7 +657,7 @@
    "source": "OECD Main Economic Indicators, via FRED",
    "source_url": "https://fred.stlouisfed.org/series/CCUSMA02CLM618N",
    "last_obs": "2026-11",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-24"
   },
   {
    "id": "COPPER",
@@ -618,8 +670,8 @@
    "opts": {},
    "source": "International Monetary Fund, Global Price of Copper, via FRED",
    "source_url": "https://fred.stlouisfed.org/series/PCOPPUSDM",
-   "last_obs": "2026-10",
-   "last_checked": "2026-12-21"
+   "last_obs": "2026-11",
+   "last_checked": "2026-12-24"
   }
  ]
 }
