@@ -1,5 +1,6 @@
 """Build static, progressively enhanced pages from the checked-in resource manifest."""
 import json,re,html,hashlib
+from urllib.parse import quote
 from pathlib import Path
 R=Path(__file__).resolve().parents[1]
 # The look of the site (issue #32): one file per design idea in assets/look/, joined into assets/look.css and loaded last
@@ -44,8 +45,13 @@ ICONS={
  'full':'<path d="M4.5 9V4.5H9M15 4.5h4.5V9M19.5 15v4.5H15M9 19.5H4.5V15"/>',
  'open':'<path d="m6 9.5 6 6 6-6"/>'}
 SPRITE='<svg class="act-sprite" width="0" height="0" aria-hidden="true">'+''.join(f'<symbol id="act-{n}" viewBox="0 0 24 24">{d}</symbol>' for n,d in ICONS.items())+'</svg>'
-FONTS='family=Inter:wght@400;450;500;550;600;650;700;750;800&family=JetBrains+Mono:wght@400;500'   # Google Fonts, every page
-def page_fonts(name,lang,body): return ''   # extra fonts for one page
+FONTS='family=Inter:wght@400;450;500;550;600;650;700;750;800&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600'   # Google Fonts, every page
+def page_fonts(name,lang,body):
+ """Extra fonts for one page: on Japanese pages, Noto Serif JP with only the characters of the page's titles (a small file)."""
+ if lang!='ja': return ''
+ titles=''.join(re.sub(r'<[^>]+>','',html.unescape(t)) for t in re.findall(r'<(?:h1|h2|h3|strong)\b[^>]*>(.*?)</(?:h1|h2|h3|strong)>|<p class="(?:hero|podcast)-hook">(.*?)</p>',body,re.S) for t in t)
+ chars=''.join(sorted({c for c in titles if ord(c)>0x2000}))
+ return f'<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@600&text={quote(chars)}&display=swap" rel="stylesheet">'
 I18N={lang:json.loads((R/f'data/i18n/{lang}.json').read_text()) for lang in LANGS}
 HUB='https://quarcs-lab.github.io/macro102-hub/'
 def relocate(s):

@@ -6,13 +6,13 @@
 .video-play{display:block;width:100%;padding:0;border:0;background:transparent;color:#fff;font:inherit;text-align:left;cursor:pointer}
 .video-play:focus-visible{outline:3px solid var(--blue);outline-offset:-4px;border-radius:12px}
 /* Under the picture, not on it: the mind map has the chapter's title in its centre */
-.video-play-bar{display:flex;align-items:center;gap:13px;padding:11px 18px 11px 13px;border-top:1px solid rgba(148,163,184,.25);background:#111c33;font-size:14px;font-weight:600}
+.video-play-bar{display:flex;align-items:center;gap:13px;padding:11px 18px 11px 13px;border-top:1px solid rgba(148,163,184,.25);background:#111c33;font-size:15.5px;font-weight:600}
 .video-play-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#7c3aed);padding-left:2px;transition:box-shadow .2s}
 .video-play:hover .video-play-icon,.video-play:focus-visible .video-play-icon{box-shadow:0 0 0 6px rgba(99,102,241,.3)}
 .video-play-time{margin-left:auto;color:#cbd5e1;font-weight:500;font-variant-numeric:tabular-nums}
 .video-noscript{position:absolute;left:12px;top:12px;padding:8px 14px;border-radius:8px;background:#0b1425;color:#fff}
 .video-soon img{filter:saturate(.85) brightness(.85)}
-.video-soon-tag{position:absolute;top:12px;right:12px;font:600 10px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#fff;padding:5px 11px;border-radius:30px;background:rgba(11,20,37,.82);border:1px solid rgba(255,255,255,.28);white-space:nowrap}
+.video-soon-tag{position:absolute;top:12px;right:12px;font:600 13px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#fff;padding:5px 11px;border-radius:30px;background:rgba(11,20,37,.82);border:1px solid rgba(255,255,255,.28);white-space:nowrap}
 .podcast-feature .video-soon-tag{display:none}   /* the hero says "Coming soon to this page" below it */
 /* Words beside the video, changing sides from one shown card to the next (hidden cards of a search do not count) */
 .videos-page .episode-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.42fr);gap:48px;align-items:center}
@@ -21,17 +21,17 @@
 .videos-page .episode-header{align-items:flex-start;flex-wrap:nowrap;gap:18px;margin-bottom:18px}
 .videos-page .episode-number{flex-shrink:0}
 .videos-page .episode-description{margin:0;font-size:15px;line-height:1.7}
-.videos-page .listening-notes h3,.video-parts h3{font-size:14px;font-weight:600;letter-spacing:0;margin:0}
-.videos-page .listening-notes li{font-size:14px;line-height:1.55;color:var(--text)}
+.videos-page .listening-notes h3,.video-parts h3{font-size:15.5px;font-weight:600;letter-spacing:0;margin:0}
+.videos-page .listening-notes li{font-size:15.5px;line-height:1.55;color:var(--text)}
 .video-parts{margin-top:20px}
 .video-parts ol{list-style:none;margin:8px 0 0;padding:0}
-.video-part{display:flex;align-items:baseline;gap:14px;width:100%;min-height:36px;padding:7px 10px;margin-left:-10px;border:0;border-radius:8px;background:transparent;color:var(--text);font:inherit;font-size:14px;line-height:1.5;text-align:left}
+.video-part{display:flex;align-items:baseline;gap:14px;width:100%;min-height:36px;padding:7px 10px;margin-left:-10px;border:0;border-radius:8px;background:transparent;color:var(--text);font:inherit;font-size:15.5px;line-height:1.5;text-align:left}
 button.video-part{cursor:pointer}
 button.video-part:hover{background:var(--wash);color:var(--blue)}
 button.video-part:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
 .part-time{flex:0 0 40px;color:var(--blue);font-variant-numeric:tabular-nums;font-weight:600}
-.video-pauses{margin:6px 0 0;font-size:13px;line-height:1.6;color:var(--muted)}
-.video-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin:18px 0 0;font-size:13px;font-weight:600}
+.video-pauses{margin:6px 0 0;font-size:15px;line-height:1.6;color:var(--muted)}
+.video-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin:18px 0 0;font-size:15px;font-weight:600}
 .video-links a{color:var(--blue);padding:4px 0}
 .episode-header .tiny-tag{align-self:center}
 .episode-directory a.directory-pending{color:var(--muted)}
