@@ -1,0 +1,17 @@
+/* Idea 1. Night-sky background: a deeper page, lighter cards, and soft blue and violet glows that stay in place while
+   the page scrolls. Light mode gets a pale dawn version. */
+:root{--bg:#0a1020;--surface:#18243d;--surface2:#22314f;--text:#e8edf8;--muted:#b1bed7;--line:rgba(164,186,230,.2);--shadow:0 24px 70px rgba(2,6,18,.45)}
+html.light{--bg:#f5f8fd;--surface:#fff;--surface2:#eaf0fa;--text:#1b2740;--muted:#4d5c75;--line:rgba(51,71,110,.18);--shadow:0 20px 60px rgba(41,69,120,.1)}
+html{background:var(--bg)}
+body{position:relative;background:transparent}
+body::before,body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none}
+body::before{background:radial-gradient(60% 55% at 88% 4%,rgba(92,84,214,.3),transparent 70%),radial-gradient(52% 50% at 4% 30%,rgba(28,108,190,.22),transparent 70%),radial-gradient(60% 50% at 70% 104%,rgba(34,102,180,.2),transparent 70%)}
+body::after{background-image:radial-gradient(1.2px 1.2px at 8% 14%,#dfe9ff,transparent),radial-gradient(1px 1px at 21% 38%,#b9ccf5,transparent),radial-gradient(1.4px 1.4px at 34% 9%,#eef3ff,transparent),radial-gradient(1px 1px at 47% 27%,#c8d6f8,transparent),radial-gradient(1px 1px at 58% 12%,#dfe9ff,transparent),radial-gradient(1.4px 1.4px at 69% 33%,#c9c0ff,transparent),radial-gradient(1px 1px at 78% 18%,#eef3ff,transparent),radial-gradient(1.2px 1.2px at 91% 41%,#c8d6f8,transparent),radial-gradient(1px 1px at 96% 11%,#dfe9ff,transparent);opacity:.55}
+.light body::before{background:radial-gradient(60% 55% at 90% 0,rgba(142,124,240,.17),transparent 70%),radial-gradient(50% 50% at 2% 26%,rgba(76,160,240,.16),transparent 70%),radial-gradient(60% 45% at 65% 104%,rgba(246,185,76,.1),transparent 70%)}
+.light body::after{display:none}
+.header{background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(16px)}
+footer{background:color-mix(in srgb,var(--bg) 60%,#04070f)}.light footer{background:#e9eff9}
+.chapter-card,.apps-chapter-card,.snap-card,.inside-grid li,.digest-cases li,.followup,.tk-card,.ai-card,.ai-route,.pillars li{box-shadow:0 14px 40px rgba(2,6,18,.28)}
+.light :is(.chapter-card,.apps-chapter-card,.snap-card,.inside-grid li,.digest-cases li,.followup,.tk-card,.ai-card,.ai-route,.pillars li){box-shadow:0 10px 32px rgba(41,69,120,.08)}
+.digest-layers{background:color-mix(in srgb,var(--surface) 55%,transparent)}
+.home-curriculum{background:none}

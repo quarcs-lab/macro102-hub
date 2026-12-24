@@ -1,0 +1,26 @@
+/* Idea 3. A color for each book part: --part is the part's color. On the home page each part opens with a wide picture
+   banner; on the other pages, the cards of a chapter take the color of its part. */
+.part-foundations,[data-topic="Foundations"]{--part:#38bdf8;--part-deep:#0369a1}
+.part-growth,[data-topic="Long-run growth"]{--part:#34d399;--part-deep:#047857}
+.part-labor,[data-topic="Labor & inflation"]{--part:#ff9a76;--part-deep:#c2410c}
+.part-cycles,[data-topic="Business cycles & policy"]{--part:#b39dff;--part-deep:#6d28d9}
+.part-global,[data-topic="Decisions & the global economy"]{--part:#f58ac0;--part-deep:#be185d}
+.part-appendices{--part:#9fb4d6;--part-deep:#475a7c}
+.light :is(.part-foundations,.part-growth,.part-labor,.part-cycles,.part-global,.part-appendices,[data-topic]){--part:var(--part-deep)}
+.curriculum-group{margin-block:56px 72px}
+.part-banner{position:relative;isolation:isolate;display:flex;align-items:end;min-height:240px;margin-bottom:28px;border-radius:20px;overflow:hidden;background:#0a1122;color:#f3f6fd;border:1px solid color-mix(in srgb,var(--part) 45%,transparent)}
+.part-banner img{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%}
+.part-banner::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(7,12,26,.94),rgba(7,12,26,.7) 42%,rgba(7,12,26,.06) 78%),linear-gradient(0deg,rgba(7,12,26,.55),transparent 60%)}
+.part-banner::after{content:"";position:absolute;inset:0 auto 0 0;width:6px;background:var(--banner)}
+.part-banner>div{padding:30px 38px;max-width:640px}
+.part-banner .part-chapters{margin:0 0 6px;font-size:13px;font-weight:650;letter-spacing:.06em;color:var(--banner)}
+.part-banner .group-title{margin:0 0 8px;padding:0;border:0;font:600 clamp(28px,3.2vw,42px)/1.15 Inter,system-ui,sans-serif;letter-spacing:-.035em;text-transform:none;color:#fff}
+.part-banner .part-text{margin:0;font-size:16px;line-height:1.6;color:#d3dcee}
+/* the banners are dark in both modes, so their label keeps the bright version of the part's color */
+.part-foundations{--banner:#38bdf8}.part-growth{--banner:#34d399}.part-labor{--banner:#ff9a76}.part-cycles{--banner:#b39dff}.part-global{--banner:#f58ac0}
+:is(.curriculum-group,.appendices) .chapter-card{border-top:3px solid var(--part)}
+:is(.curriculum-group,.appendices) .chapter-card:hover{border-color:color-mix(in srgb,var(--part) 60%,var(--line));border-top-color:var(--part)}
+:is(.curriculum-group,.appendices) .chapter-card .chapter-number{color:var(--part)}
+.apps-chapter-card[data-topic]{--card-accent:var(--part,var(--blue));border-top:3px solid var(--card-accent)}
+.podcasts-page .episode[data-topic]{--episode-accent:var(--part,var(--blue))}
+@media(max-width:560px){.part-banner{min-height:200px;border-radius:16px}.part-banner>div{padding:22px 24px}.part-banner::before{background:linear-gradient(0deg,rgba(7,12,26,.95) 20%,rgba(7,12,26,.35))}.curriculum-group{margin-block:40px 52px}}
