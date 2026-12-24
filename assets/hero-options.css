@@ -4,10 +4,10 @@
 .hero-peaks .hero-scene-art{width:100%;object-position:100% 42%;-webkit-mask-image:none;mask-image:none}
 .hero-peaks::before{background:linear-gradient(90deg,rgba(2,9,29,.75),rgba(2,9,29,.3) 42%,transparent 56%),linear-gradient(0deg,rgba(2,9,29,.95),transparent 20%)}
 /* 2. The book that becomes an economy */
-.hero-book .hero-scene-art{width:100%;object-position:100% 46%;-webkit-mask-image:none;mask-image:none}
+.hero-book .hero-scene-art{width:92%;object-position:100% 46%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%);mask-image:linear-gradient(90deg,transparent,#000 14%)}
 .hero-book::before{background:radial-gradient(40% 46% at 74% 42%,rgba(98,88,220,.2),transparent 75%),linear-gradient(0deg,rgba(2,9,29,.9),transparent 14%)}
 /* 3. Six economies */
-.hero-panels{position:absolute;z-index:-2;inset:0 -70px 0 auto;width:62%;display:flex;gap:7px}
+.hero-panels{position:absolute;z-index:-2;inset:0 -46px 0 auto;width:58%;display:flex;gap:7px}
 .hero-panel{position:relative;flex:1;overflow:hidden;transform:skewX(-7deg);transition:flex .5s}
 .hero-panel img{position:absolute;top:0;left:-22%;width:144%;max-width:none;height:100%;object-fit:cover;transform:skewX(7deg)}
 .hero-panel::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,12,26,.88),rgba(7,12,26,.1) 34%,rgba(7,12,26,.12))}
@@ -30,4 +30,4 @@
 .s-USA{--c:var(--c1)}.s-JPN{--c:var(--c3)}.s-CHN{--c:var(--c2)}.s-IND{--c:var(--c4)}
 @media(prefers-reduced-motion:no-preference){.hero-data .line{stroke-dasharray:1;stroke-dashoffset:1;animation:hero-draw 2.2s .2s ease-out forwards}@keyframes hero-draw{to{stroke-dashoffset:0}}}
 @media(max-width:1000px){.hero-panels{width:auto;inset:0 -30px 0 -30px;opacity:.55}.hero-six::before{background:linear-gradient(90deg,rgba(8,14,28,.86),rgba(8,14,28,.42)),linear-gradient(0deg,rgba(8,14,28,.95),transparent 40%)}.hero-panel span{display:none}.hero-scene.hero-live .hero-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "data" "author"}.hero-data figcaption,.hero-data p{margin-left:0}}
-@media(max-width:560px){:is(.hero-peaks,.hero-book).hero-scene .hero-grid{padding-top:270px}:is(.hero-peaks,.hero-book) .hero-scene-art{height:300px;object-position:96% 50%;opacity:1}:is(.hero-peaks,.hero-book)::before{background:linear-gradient(180deg,transparent 200px,#02091d 298px)}.hero-panels{height:300px;bottom:auto;opacity:1;gap:4px}.hero-panel:nth-child(n+5){display:none}.hero-six::before{background:linear-gradient(180deg,transparent 90px,rgba(8,14,28,.8) 230px,#080e1c 300px)}.hero-scene.hero-live .hero-grid{padding-top:40px}.hero-data .tick,.hero-data .val{font-size:22px}.hero-data .name{font-size:25px}.hero-data figcaption{font-size:20px}}
+@media(max-width:560px){:is(.hero-peaks,.hero-book).hero-scene .hero-grid{padding-top:270px}:is(.hero-peaks,.hero-book) .hero-scene-art{width:100%;height:300px;-webkit-mask-image:none;mask-image:none;object-position:96% 50%;opacity:1}:is(.hero-peaks,.hero-book)::before{background:linear-gradient(180deg,transparent 200px,#02091d 298px)}.hero-panels{height:300px;bottom:auto;opacity:1;gap:4px}.hero-panel:nth-child(n+5){display:none}.hero-six::before{background:linear-gradient(180deg,transparent 90px,rgba(8,14,28,.8) 230px,#080e1c 300px)}.hero-scene.hero-live .hero-grid{padding-top:40px}.hero-data .tick,.hero-data .val{font-size:22px}.hero-data .name{font-size:25px}.hero-data figcaption{font-size:20px}}
