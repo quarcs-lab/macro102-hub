@@ -139,7 +139,7 @@ The design of issue #32 is ten ideas, each in a file of its own in `assets/look/
 - `01-night-sky.css`: the page and card colors, the soft glows and the fixed stars behind the page.
 - `02-opening-picture.css`: the home page's opening picture (`assets/heroes/home.webp`), with the six big questions in a panel below it.
 - `03-part-colors.css`: a color and a banner for each part of the book. `PARTS` in `build_site.py` names them; the words are `parts` in `data/i18n/*.json`.
-- `04-pillar-cards.css`: the pictures on the three pillars, from `assets/art/inside/`.
+- `04-pillar-cards.css`: the pictures on the three pillars, from `assets/art/inside/`, and their links as small buttons.
 - `05-page-pictures.css`: the opening pictures of the videos, podcasts, app and Snapshots pages, from `assets/heroes/`.
 - `06-titles.css`: Source Serif 4 for titles. Japanese pages load Noto Serif JP with only the characters of their own titles (`page_fonts()`), so it stays small. The smallest label is 13 px, except on the chapter buttons and the language switch.
 - `07-gold.css`: gold for small labels.
