@@ -109,7 +109,7 @@
  "card": {
   "read_chapter": "Leer el capítulo",
   "read_appendix": "Leer el apéndice",
-  "open_notebook": "Abrir en Colab",
+  "open_notebook": "Abrir cuaderno de IA",
   "slides": "Diapositivas",
   "quiz": "Cuestionario",
   "interactive_slides": "Diapositivas interactivas",
@@ -350,5 +350,5 @@
    "of": "$1 de $2"
   }
  },
- "source_sha256": "af20c2ea7543350de1ad23981f936ce62847536370c75cf03ec949cb0313eb93"
+ "source_sha256": "42a6602a04daf30ec937d8b3fff97a1968dec078fd9deba46cf488615d3a75be"
 }

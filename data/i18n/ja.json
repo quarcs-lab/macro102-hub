@@ -109,7 +109,7 @@
  "card": {
   "read_chapter": "章を読む",
   "read_appendix": "付録を読む",
-  "open_notebook": "Colabで開く",
+  "open_notebook": "AIノートブックを開く",
   "slides": "スライド",
   "quiz": "クイズ",
   "interactive_slides": "インタラクティブ<wbr>スライド",
@@ -351,5 +351,5 @@
    "of": "$1 / $2"
   }
  },
- "source_sha256": "af20c2ea7543350de1ad23981f936ce62847536370c75cf03ec949cb0313eb93"
+ "source_sha256": "42a6602a04daf30ec937d8b3fff97a1968dec078fd9deba46cf488615d3a75be"
 }
