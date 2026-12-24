@@ -132,6 +132,25 @@ reader's account language instead).
   English interface (December 2026), cropped to the notebook's own panels. Retake them if Google's interface changes.
 - `check_site.py` checks that each version's nav tab stays on the page, its hreflang links, images and alt text.
 
+## The look of the site
+
+The design of issue #32 is ten ideas, each in a file of its own in `assets/look/`. `build_site.py` joins them into `assets/look.css` (generated, do not edit) and loads it last on every page:
+
+- `01-night-sky.css`: the page and card colors, the soft glows and the fixed stars behind the page.
+- `02-opening-picture.css`: the home page's opening picture (`assets/heroes/home.webp`), with the six big questions in a panel below it.
+- `03-part-colors.css`: a color and a banner for each part of the book. `PARTS` in `build_site.py` names them; the words are `parts` in `data/i18n/*.json`.
+- `04-pillar-cards.css`: the pictures on the three pillars, from `assets/art/inside/`.
+- `05-page-pictures.css`: the opening pictures of the videos, podcasts, app and Snapshots pages, from `assets/heroes/`.
+- `06-titles.css`: Source Serif 4 for titles. Japanese pages load Noto Serif JP with only the characters of their own titles (`page_fonts()`), so it stays small. The smallest label is 13 px, except on the chapter buttons and the language switch.
+- `07-gold.css`: gold for small labels.
+- `08-mind-map-frames.css`: the frames of the mind maps.
+- `09-motion.css` and `assets/motion.js`: cards fade in and the opening chart draws itself. Nothing moves for visitors who turn motion off.
+- `10-menu.css`: the menu's three groups. Their names are `chrome.nav_groups` in `data/i18n/*.json`; `assets/site.js` opens and closes them.
+
+To drop an idea, revert its commit, then run `scripts/check_site.py --stamp-i18n` and `scripts/build_site.py`. Ideas 2 and 5 share a few long lines with later ideas, so Git asks for a small merge there; the other eight revert on their own. The digest pages in `digests/` keep their own style (`assets/digest-page.css`).
+
+The five pictures in `assets/heroes/` other than `home.webp` were made with Canva's image generator (December 2026). `home.webp` is a smaller copy of `assets/economic-world.jpg`.
+
 ## Home page in English, Spanish and Japanese
 
 The home page is available in English, Spanish and Japanese: `index.html`, `es/index.html` and `ja/index.html` come from one template in `scripts/build_site.py`, with their strings in `data/i18n/en.json`, `es.json` and `ja.json` (the chapter questions and introductions of the English page stay in `data/curriculum.json`). `assets/i18n.js` sends Spanish (`es*`) and Japanese (`ja*`) browsers from the English home page to `es/` or `ja/`, remembers the language picked in the switcher under the hero (shared with the book's home pages, which use the same key), and translates the English podcast player's runtime labels. The standalone `podcasts-ja.html` page presents the Japanese podcast collection. `scripts/build_charts.py` draws each carousel chart in all three languages (`name.svg`, `name-es.svg`, `name-ja.svg`).
