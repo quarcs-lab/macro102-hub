@@ -1,67 +1,106 @@
-/* The weekly digest pages (digests/<date>/index.html) in the look of the book website: the site's navy and white
-   palette, Inter headings, rounded panels, an illustrated banner and a picture for each case. Linked after the page's
-   own <style>, so it only re-skins it: every page keeps its own layout and scripts. The page's charts read the colours
-   below (--red is the page's highlight colour, here the site's coral) and redraw when data-theme changes, which
-   assets/digest-page.js sets from the site's saved theme (dark unless the reader chose light). */
-:root{--bg:light-dark(#f7f9fc,#0b1425);--ink:light-dark(#182a44,#edf2fb);--mut:light-dark(#526580,#9eafc7);--red:light-dark(#b94233,#ffa698);
-  --slate:light-dark(#16528c,#5aa0d8);--teal:light-dark(#008070,#2bb3a0);--green:light-dark(#5b8c1f,#a3d65c);--panel:light-dark(#edf2f9,#14233a);
-  --panel2:light-dark(#ffffff,#111e33);--rule:light-dark(#d6dfec,#26364d);
-  --blue:light-dark(#2462b9,#8dcaff);--lavender:light-dark(#6b50b3,#bcaaff);--surface:light-dark(#ffffff,#111e33);--shadow:light-dark(0 20px 60px #29456714,0 25px 80px #03091455);--copper:light-dark(#a8541f,#e0875a);--plum:light-dark(#a8275f,#f58bb8)}
-body{-webkit-font-smoothing:antialiased;font-size:15.5px}
-h1,h2,h3{font-family:Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-.035em;line-height:1.15}
-h1{font-size:clamp(34px,4.6vw,56px);letter-spacing:-.05em}
-h2{font-size:clamp(26px,3vw,36px);letter-spacing:-.045em}
-h3{font-size:19px;letter-spacing:-.02em}
+/* The weekly digest pages (digests/<date>/index.html) in the look of the book website (issue #46; the site's own look is in
+   assets/look/): the night-sky background, serif titles, gold labels, an opening picture behind the headline and a picture
+   banner for each case. Linked after the page's own <style>, so it only re-skins it: every page keeps its own layout, text
+   and scripts. The page's charts read the colours below (--red is the page's highlight colour, here the site's coral) and
+   redraw when data-theme changes, which assets/digest-page.js sets from the site's saved theme (dark unless the reader
+   chose light). scripts/style_digest_page.py adds the bar, the pictures and the links to these two files. */
+:root{--bg:light-dark(#f5f8fd,#0a1020);--ink:light-dark(#1b2740,#e8edf8);--mut:light-dark(#4d5c75,#b1bed7);--red:light-dark(#b94233,#ffa698);
+  --slate:light-dark(#16528c,#5aa0d8);--teal:light-dark(#007565,#2bb3a0);--green:light-dark(#4f7c18,#a3d65c);--panel:light-dark(#eaf0fa,#22314f);
+  --panel2:light-dark(#ffffff,#18243d);--rule:light-dark(rgba(51,71,110,.18),rgba(164,186,230,.2));
+  --blue:light-dark(#2563eb,#6cc6fb);--lavender:light-dark(#7c3aed,#b9a5ff);--surface:light-dark(#ffffff,#18243d);--shadow:light-dark(0 10px 32px rgba(41,69,120,.08),0 14px 40px rgba(2,6,18,.28));
+  --copper:light-dark(#a8541f,#f0956c);--plum:light-dark(#a8275f,#f58bb8);--gold-label:light-dark(#96530a,#f6b94c);--serif:"Source Serif 4",Georgia,"Times New Roman",serif}
+html{background:var(--bg)}
+body{position:relative;background:transparent;-webkit-font-smoothing:antialiased;font-size:16px;line-height:1.65}
+/* the night sky of the site, and its pale dawn version in light mode; it stays in place while the page scrolls */
+body::before,body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none}
+body::before{background:radial-gradient(60% 55% at 88% 4%,rgba(92,84,214,.3),transparent 70%),radial-gradient(52% 50% at 4% 30%,rgba(28,108,190,.22),transparent 70%),radial-gradient(60% 50% at 70% 104%,rgba(34,102,180,.2),transparent 70%)}
+body::after{opacity:.6;background-image:radial-gradient(1.2px 1.2px at 8% 14%,#dfe9ff,transparent),radial-gradient(1px 1px at 21% 38%,#b9ccf5,transparent),radial-gradient(1.4px 1.4px at 34% 9%,#eef3ff,transparent),radial-gradient(1px 1px at 47% 27%,#c8d6f8,transparent),radial-gradient(1px 1px at 58% 12%,#dfe9ff,transparent),radial-gradient(1.4px 1.4px at 69% 33%,#c9c0ff,transparent),radial-gradient(1px 1px at 81% 18%,#eef3ff,transparent),radial-gradient(1.2px 1.2px at 93% 41%,#c8d6f8,transparent)}
+:root[data-theme=light] body::before{background:radial-gradient(60% 55% at 90% 0,rgba(142,124,240,.17),transparent 70%),radial-gradient(50% 50% at 2% 26%,rgba(76,160,240,.16),transparent 70%),radial-gradient(60% 45% at 65% 104%,rgba(246,185,76,.1),transparent 70%)}
+:root[data-theme=light] body::after{display:none}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.018em;line-height:1.15}
+h1{font-size:clamp(31px,3.9vw,52px);letter-spacing:-.024em;line-height:1.1;text-wrap:balance}
+h2{font-size:clamp(27px,3vw,38px)}
+h3{font-size:22px;letter-spacing:-.012em}
+h4{font-family:Inter,system-ui,sans-serif}
 a{color:var(--blue)}
-.alt{background:var(--panel2);border-block:1px solid var(--rule)}
+.alt{background:color-mix(in srgb,var(--surface) 42%,transparent);border-block:1px solid var(--rule)}
 
-/* the site bar, in the style of the site's header */
-.sitebar{position:relative;z-index:6;padding-inline:max(5vw,16px);background:color-mix(in srgb,var(--bg) 94%,transparent);border-bottom:1px solid var(--rule)}
-.sitebar .in{max-width:1240px;padding-block:12px}
-.sitebar .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:13px;letter-spacing:-.02em;color:var(--ink)}
-.sitebar .brand-mark{font:24px/30px Georgia,serif;color:var(--blue);border:1px solid var(--rule);border-radius:9px;width:34px;height:34px;text-align:center}
-.sitebar nav a{font-size:12.5px;font-weight:500;color:var(--mut)}
-.sitebar nav a:hover{color:var(--blue)}
-.sitebar .theme-toggle{min-height:36px;min-width:40px;padding:2px 10px;border:1px solid var(--rule);border-radius:9px;background:none;color:var(--ink);font-size:18px;line-height:1}
+/* the bar: the site's logo, a Home link at every width, the digests, the tracker, the book and the theme button */
+.sitebar{position:relative;z-index:6;padding-inline:max(2.4vw,16px);background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--rule)}
+.sitebar .in{max-width:1376px;min-height:72px;flex-wrap:nowrap;gap:16px;padding-block:10px}
+.sitebar .brand{display:flex;align-items:center;gap:12px;flex:none;font-weight:700;font-size:13px;line-height:1.4;letter-spacing:-.02em;color:var(--ink)}
+.sitebar .brand-second{display:block}
+.sitebar .brand-mark{position:relative;font:27px/34px Georgia,serif;color:var(--blue);border:1px solid var(--rule);border-radius:10px;width:38px;height:38px;flex:none;text-align:center;padding-right:4px}
+.sitebar .brand-mark span{position:absolute;right:3px;top:-3px;font:12px/16px Inter,sans-serif;color:var(--lavender)}
+.sitebar nav{flex-wrap:nowrap;align-items:center;gap:4px}
+.sitebar nav a{padding:9px 13px;border-radius:10px;font-size:14.5px;font-weight:550;line-height:1.5;white-space:nowrap;color:var(--mut)}
+.sitebar nav a:hover{color:var(--ink);background:color-mix(in srgb,var(--blue) 12%,transparent)}
+.sitebar .theme-toggle{flex:none;min-height:44px;min-width:44px;margin-left:8px;padding:2px 10px;border:1px solid var(--rule);border-radius:9px;background:none;color:var(--ink);font-size:18px;line-height:1}
+@media(max-width:860px){.sitebar .nav-book{display:none}}
+@media(max-width:700px){.sitebar .brand-name{display:none}.sitebar .in{min-height:62px;gap:8px;padding-block:8px}.sitebar nav{flex:1;gap:0}.sitebar nav a{padding:10px 9px;font-size:14px;color:var(--ink)}.sitebar .theme-toggle{margin-left:auto}}
+@media(max-width:430px){.sitebar nav a{padding-inline:6px;font-size:13px}}
+@media(max-width:350px){.sitebar nav a:last-of-type{display:none}}   /* the tracker's link gives way first; Home always stays */
 
-/* the header: the illustrated banner, a gradient tab and rounded tiles */
-header.band{background:radial-gradient(ellipse at 85% 10%,light-dark(#5166a70d,#5166a71c),transparent 60%)}
-.digest-banner{position:relative;margin:0 0 26px;border-radius:20px;overflow:hidden;border:1px solid var(--rule);box-shadow:var(--shadow);background:#0b1425}
-.digest-banner img{display:block;width:100%;height:clamp(180px,30vw,360px);object-fit:cover}
-.digest-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b142599,transparent 55%)}
-.digest-banner span{position:absolute;z-index:1;left:22px;bottom:18px;font-size:10px;font-weight:650;letter-spacing:.16em;text-transform:uppercase;color:#d2e0f7}
-.tab{background:linear-gradient(110deg,#366de4,#6856c8);border-radius:20px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:6px 14px}
-.dek{font-size:18px}
-.tiles{gap:12px;background:none;border:0}
-.tile{background:var(--surface);border:1px solid var(--rule);border-radius:14px;box-shadow:var(--shadow)}
-.tile:hover{border-color:var(--blue);background:var(--surface)}
-.tile .n,.reads b{font-family:Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-.04em}
-nav.scroll{background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px)}
-nav.scroll a{font-size:13px;font-weight:550;border:1px solid var(--rule);border-radius:20px;padding:6px 13px}
-nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--panel);border-color:var(--blue)}
+/* the header: its picture lies behind the headline, dark in both modes, and the tiles overlap its lower edge */
+header.band{padding-top:0}
+header.band .in{position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-items:start}
+header.band .in>*{grid-column:1}
+.digest-banner{position:absolute;z-index:0;grid-row:1/5;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;margin:0;overflow:hidden;background:#070c1a}
+.digest-banner img{position:absolute;top:0;right:0;width:76%;height:100%;object-fit:cover;object-position:60% 45%;-webkit-mask-image:linear-gradient(90deg,transparent 3%,#000 46%);mask-image:linear-gradient(90deg,transparent 3%,#000 46%)}
+.digest-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,12,26,.7),rgba(7,12,26,.5) 48%,rgba(7,12,26,.1) 76%),linear-gradient(0deg,rgba(7,12,26,.85),transparent 40%)}
+.digest-banner span{display:none}   /* the economies: the tiles just below name them */
+header.band .in>:is(.tab,h1,.dek,.meta){position:relative;z-index:1;color-scheme:dark}
+.tab{margin:72px 0 18px;padding:0;background:none;color:var(--gold-label);font-size:13px;font-weight:650;letter-spacing:.06em;text-transform:uppercase}
+.tab::before{content:"";display:inline-block;width:8px;height:8px;margin:0 12px 1px 4px;border-radius:50%;background:var(--gold-label);box-shadow:0 0 0 4px color-mix(in srgb,var(--gold-label) 22%,transparent)}
+header.band h1{max-width:19em;margin-bottom:20px;color:#f3f6fd}
+.dek{max-width:42em;font-size:17.5px;color:#dbe4f4}
+header.band .meta{max-width:52em;margin:0;padding-bottom:92px;color:#b9c6de}
+header.band .tiles{position:relative;z-index:1;width:100%;margin-top:-56px}
+.tiles{gap:14px;background:none;border:0}
+@media(min-width:1000px){.tiles{grid-template-columns:repeat(3,1fr)}}
+.tile{background:var(--surface);border:1px solid var(--rule);border-radius:16px;box-shadow:var(--shadow);transition:border-color .2s,transform .2s}
+.tile:hover{border-color:var(--blue);background:var(--surface);transform:translateY(-3px)}
+.tile .n,.reads b{font-family:var(--serif);font-weight:600;letter-spacing:-.02em}
+nav.scroll{gap:8px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(16px)}
+nav.scroll a{font-size:14px;font-weight:550;border:1px solid var(--rule);border-radius:20px;padding:6px 14px}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:color-mix(in srgb,var(--blue) 14%,transparent);border-color:var(--blue)}
 
-/* each case opens with its economy's picture */
+/* each case opens with a wide picture banner in its economy's colour, like the parts of the book on the home page */
+#world{--eco:light-dark(#6d28d9,#b9a5ff);--eco-bright:#b9a5ff}#us{--eco:light-dark(#0369a1,#6cc6fb);--eco-bright:#6cc6fb}#japan{--eco:light-dark(#b94233,#ffa698);--eco-bright:#ffa698}
+#china{--eco:light-dark(#a8275f,#f58bb8);--eco-bright:#f58bb8}#bolivia{--eco:light-dark(#007565,#45d0b8);--eco-bright:#45d0b8}#chile{--eco:light-dark(#a8541f,#f6a77f);--eco-bright:#f6a77f}
 .case-head{border-top:0;padding-top:0;margin-bottom:8px}
-.case-head.has-art{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:0;align-items:stretch;border:1px solid var(--rule);border-radius:20px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow);margin-bottom:26px}
-.case-art{display:block;width:100%;height:100%;min-height:200px;max-height:300px;object-fit:cover}
-.case-head.has-art>div{padding:26px 30px;align-self:center}
-.case-head.has-art h2{margin:0}
-.kicker{color:var(--blue);font-size:11px;font-weight:650;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
-#world .kicker{color:var(--lavender)}#us .kicker{color:var(--blue)}#japan .kicker{color:var(--red)}#bolivia .kicker{color:var(--teal)}#chile .kicker{color:var(--copper)}#china .kicker{color:var(--plum)}
+.case-head.has-art{position:relative;isolation:isolate;display:flex;align-items:end;min-height:290px;margin-bottom:30px;border:1px solid color-mix(in srgb,var(--eco,var(--blue)) 45%,transparent);border-radius:20px;overflow:hidden;background:#0a1122;box-shadow:var(--shadow)}
+.case-art{position:absolute;z-index:-2;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center 48%}
+.case-head.has-art::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(7,12,26,.94),rgba(7,12,26,.74) 44%,rgba(7,12,26,.08) 82%),linear-gradient(0deg,rgba(7,12,26,.6),transparent 60%)}
+.case-head.has-art::after{content:"";position:absolute;inset:0 auto 0 0;width:6px;background:var(--eco-bright,var(--blue))}
+.case-head.has-art>div{max-width:780px;padding:32px 40px}
+.case-head.has-art h2{margin:0;color:#fff;font-size:clamp(27px,3.1vw,41px)}
+.kicker{margin-bottom:10px;color:var(--gold-label);font-size:13.5px;font-weight:650;letter-spacing:.02em}
+.case-head.has-art .kicker{color:var(--eco-bright,#f6b94c)}
 
 /* panels, equations, labs and buttons: rounded, as on the site */
-.panel,.ex{border-radius:14px;border:1px solid var(--rule)}
-.eq{border-radius:0 12px 12px 0;border-left-color:var(--blue)}
-.lab{border:1px solid var(--rule);border-radius:18px;background:var(--surface);box-shadow:var(--shadow)}
-.reads{gap:8px;background:none}.reads div{border:1px solid var(--rule);border-radius:10px;background:var(--panel2)}
-button{border-radius:8px;border:1px solid var(--rule);font-size:13.5px}
-button.p{background:linear-gradient(110deg,#366de4,#6856c8);color:#fff;border-color:transparent}
-input[type=range]{accent-color:var(--blue)}
-.ctrl output{color:var(--blue);margin-left:auto;padding-left:10px}
-.ctrl label{gap:4px;align-items:baseline;font-size:14px}
+.panel,.ex{border-radius:16px;border:1px solid var(--rule);background:var(--surface);box-shadow:var(--shadow)}
+.eq{border-radius:0 14px 14px 0;border-left-color:var(--eco,var(--blue))}
+.lab{border:1px solid color-mix(in srgb,var(--eco,var(--blue)) 40%,var(--rule));border-radius:20px;padding:24px;background:var(--surface);box-shadow:var(--shadow)}
+.reads{gap:10px;background:none;margin-bottom:14px}.reads div{border:1px solid var(--rule);border-radius:12px;background:color-mix(in srgb,var(--panel) 60%,transparent)}
+button{border-radius:10px;border:1px solid var(--rule);background:color-mix(in srgb,var(--blue) 9%,var(--surface));font-size:14px}
+button:hover{border-color:var(--blue)}
+button.p{background:linear-gradient(115deg,#2563eb,#6741cf);color:#fff;border-color:transparent}
+input[type=range]{accent-color:var(--eco,var(--blue))}
+.ctrl output{color:var(--eco,var(--blue));margin-left:auto;padding-left:10px}
+.ctrl label{gap:4px;align-items:baseline;font-size:14.5px}
 .plot{height:400px}
-pre{border-radius:12px}
-.layer{border-top-width:2px}
+pre{border-radius:14px}
+.layer{border-top-width:3px}
 button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline-color:var(--blue)}
 
-@media(max-width:760px){.case-head.has-art{grid-template-columns:1fr}.case-art{max-height:200px}.case-head.has-art>div{padding:20px}.sitebar nav a:not(:first-child){display:none}}
+@media(max-width:760px){
+  .digest-banner{bottom:0}.digest-banner img{width:100%;-webkit-mask-image:none;mask-image:none}
+  .digest-banner::after{background:linear-gradient(90deg,rgba(7,12,26,.86),rgba(7,12,26,.62)),linear-gradient(0deg,rgba(7,12,26,.92),transparent 50%)}
+  .tab{margin-top:44px}.dek{font-size:16px}header.band .meta{padding-bottom:78px}
+  .case-head.has-art{min-height:240px;border-radius:16px}.case-head.has-art>div{padding:24px 24px 22px 28px}
+  .case-head.has-art::before{background:linear-gradient(0deg,rgba(7,12,26,.95) 22%,rgba(7,12,26,.4))}
+  .lab{padding:18px 16px}
+}
+@media(prefers-reduced-motion:reduce){.tile:hover{transform:none}}
+@media print{body::before,body::after,.sitebar,nav.scroll{display:none}}

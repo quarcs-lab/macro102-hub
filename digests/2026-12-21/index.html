@@ -94,7 +94,7 @@ footer{font-size:14px;color:var(--mut)}
 <script src="../../assets/digest-page.js"></script>
 </head>
 <body>
-<div class="sitebar"><div class="in"><a class="brand" href="../../digest.html"><span class="brand-mark" aria-hidden="true">m</span><span>← All macro digests</span></a><nav aria-label="Book website"><a href="../../tracker.html">Macro Tracker</a><a href="../../index.html">Data Science &amp; Macroeconomics</a><a href="https://quarcs-lab.github.io/macro102-site/">Read the book ↗</a><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch theme" title="Switch theme">☼</button></nav></div></div>
+<div class="sitebar"><div class="in"><a class="brand" href="../../index.html" aria-label="Data Science &amp; Macroeconomics, home page"><span class="brand-mark" aria-hidden="true">m<span>↗</span></span><span class="brand-name">Data Science <span class="brand-second">&amp; Macroeconomics</span></span></a><nav aria-label="Book website"><a href="../../index.html">Home</a><a class="nav-book" href="https://quarcs-lab.github.io/macro102-site/">Book</a><a href="../../digest.html">All digests</a><a href="../../tracker.html">Macro Tracker</a><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch theme" title="Switch theme">☼</button></nav></div></div>
 
 <header class="band">
 <div class="in">
@@ -468,7 +468,7 @@ footer{font-size:14px;color:var(--mut)}
 
 <h3 style="margin-top:1.6em">The trilemma: pick a regime</h3>
 <div class="tri">
-<svg viewBox="0 0 300 270" role="img" aria-label="Trilemma triangle" id="b-tri"></svg>
+<svg viewBox="0 -24 300 320" role="img" aria-label="Trilemma triangle" id="b-tri"></svg>
 <div>
 <div class="btns" id="b-tri-b"></div>
 <p id="b-tri-t" style="min-height:7em"></p>
@@ -720,7 +720,7 @@ $('b-pre').addEventListener('click',()=>{$('b-pb').value=8;$('b-pu').value=2.5;$
 const TRI=[['Bolivia 2011–2025',[1,1,1],'Bolivia tried to hold all three: a fixed rate of 6.96, room to finance large public deficits through the central bank, and a mostly open financial system. The trilemma says that cannot last. The gap showed up as reserves other than gold falling from US$13.5 billion (2014) to US$0.05 billion (2024), dollar shortages and a parallel market.'],['Bolivia since June 2026',[0,1,1],'The boliviano floats. Bolivia keeps its own monetary policy and open capital flows, and gives up the fixed rate. The exchange rate now absorbs pressure, so reserves can be rebuilt, helped by IMF disbursements.'],['Hong Kong (currency board)',[1,0,1],'A fixed rate to the U.S. dollar with free capital flows. Hong Kong gives up independent monetary policy: its interest rates follow U.S. rates, as equation (20.9) says.'],['Euro area as a whole',[0,1,1],'The euro floats against the dollar, the ECB sets its own rates, and capital moves freely. This is why the ECB can raise rates this week without asking what the Fed does.']];
 function triDraw(k){const s=TRI[k][1];const P3=[[150,22],[22,240],[278,240]];const L=['Fixed exchange rate','Own monetary policy','Free capital flows'];const on=s.map(v=>!!v);const all=on.every(x=>x);
 const edges=[[0,1],[1,2],[0,2]].map(([a,b])=>{const keep=on[a]&&on[b];return `<line x1="${P3[a][0]}" y1="${P3[a][1]}" x2="${P3[b][0]}" y2="${P3[b][1]}" stroke="${keep?(all?K.red:K.teal):K.rule}" stroke-width="${keep?6:3}" ${all&&keep?'stroke-dasharray="8 6"':''}/>`}).join('');
-const nodes=P3.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="11" fill="${on[i]?K.ink:'none'}" stroke="${K.ink}" stroke-width="2"/><text x="${p[0]}" y="${i===0?p[1]+34:p[1]+30}" text-anchor="${i===1?'start':i===2?'end':'middle'}" font-size="14" font-weight="600" fill="${on[i]?K.ink:K.mut}">${L[i]}</text>`).join('');
+const nodes=P3.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="11" fill="${on[i]?K.ink:'none'}" stroke="${K.ink}" stroke-width="2"/><text x="${p[0]}" y="${i===0?p[1]-22:p[1]+30}" text-anchor="${i===1?'start':i===2?'end':'middle'}" font-size="14" font-weight="600" fill="${on[i]?K.ink:K.mut}">${i?L[i].replace(/^(.*) (\S+)$/,(m,a,b)=>`<tspan x="${p[0]}">${a}</tspan> <tspan x="${p[0]}" dy="18">${b}</tspan>`):L[i]}</text>`).join('');
 $('b-tri').innerHTML=edges+nodes;$('b-tri-t').textContent=TRI[k][2];document.querySelectorAll('#b-tri-b button').forEach((b,i)=>{b.classList.toggle('p',i===k);b.setAttribute('aria-pressed',i===k)})}
 let triK=0;$('b-tri-b').innerHTML=TRI.map((t,i)=>`<button type="button" data-k="${i}">${t[0]}</button>`).join('');
 $('b-tri-b').addEventListener('click',e=>{const b=e.target.closest('button');if(b){triK=+b.dataset.k;triDraw(triK)}});

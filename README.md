@@ -5,7 +5,7 @@ A public resource hub for Carlos Mendez’s *Data Science and Macroeconomic Mode
 - Website: https://quarcs-lab.github.io/macro102-hub/
 - Book: https://quarcs-lab.github.io/macro102-site/
 
-Ten static pages: Home, AI Videos, AI Podcasts, AI Notebook, For AI, Data Apps, Figure Apps, Snapshots, Macro Digest, and a separate Japanese AI Podcasts page. The English podcast page links to the Japanese collection beside its episode directory button. The Japanese page lists published Japanese audio and marks chapters still in production. The Book navigation item opens the existing book. The homepage presents all 21 chapters as question-led cards with expandable mind maps, resource buttons, and inline podcast players; nine appendix cards sit in a disclosure below them. Its three pillars follow the preface: From data to facts, From facts to models, and AI-powered learning.
+Ten static pages: Home, AI Videos, AI Podcasts, AI Gemini Notebook, For AI, Data Apps, Model Apps, Snapshots, Macro Digest, and a separate Japanese AI Podcasts page. The English podcast page links to the Japanese collection beside its episode directory button. The Japanese page lists published Japanese audio and marks chapters still in production. The Book navigation item opens the existing book. The homepage presents all 21 chapters as question-led cards with expandable mind maps, resource buttons, and inline podcast players; nine appendix cards sit in a disclosure below them. Its three pillars follow the preface: From data to facts, From facts to models, and AI-powered learning.
 
 The hub catalogs 21 chapter data-app collections, 17 model-app collections, 21 English podcasts, and each publicly verified Japanese podcast episode. Audio remains hosted by the book website; timed transcripts and reading pages are local. Japanese episodes use the same generated player as the English collection, with Japanese timed read-along text and an English Japanese study-transcript link.
 
@@ -41,7 +41,9 @@ cd ../macro102 && .venv/bin/python -I .claude/skills/create-video-lectures/scrip
 cd ../macro102-hub && python3 scripts/build_site.py && python3 scripts/check_site.py
 ```
 
-The buttons on each home-page card come in three rows: read the chapter or open its notebook in Colab ("Open AI Notebook"); watch the video or listen to the podcast (the two largest, with their length); and the study tools (Data Apps, Figure Apps, Slides, Interactive Slides, Quiz) as small tiles. `card()` in `scripts/build_site.py` writes them, `ICONS` there holds their icons (one SVG sprite per page), and the `act-*` classes in `assets/home.css` give each its color and lay the rows out by the width of the card. The podcast button must stay inside the card's `.podcast-widget`, where `podcast-player.js` looks for it.
+Two names to keep apart, the same as in the book: "Open AI Notebook" opens a chapter's notebook in Colab, and "AI Gemini Notebook" (`tutors.html`) is the Gemini notebook that has read the book. The model figures are "Model Apps", as in the book; their page keeps its old address, `figure-apps.html`, so that links to it still work.
+
+The buttons on each home-page card come in three rows: read the chapter or open its notebook in Colab ("Open AI Notebook"); watch the video or listen to the podcast (the two largest, with their length); and the study tools (Data Apps, Model Apps, Slides, Interactive Slides, Quiz) as small tiles. `card()` in `scripts/build_site.py` writes them, `ICONS` there holds their icons (one SVG sprite per page), and the `act-*` classes in `assets/home.css` give each its color and lay the rows out by the width of the card. The podcast button must stay inside the card's `.podcast-widget`, where `podcast-player.js` looks for it. On the Japanese home page the button plays the chapter's Japanese episode (`data/podcasts-ja.json`), and the player links to its study page (Japanese and English side by side) and to the English episode; a chapter without a Japanese episode on the website keeps the English one.
 
 The home pages reuse this player for the Video Overview button on each chapter card:
 
@@ -50,7 +52,7 @@ The home pages reuse this player for the Video Overview button on each chapter c
 - Without JavaScript, or in a new tab, the button opens the lecture's card on the AI Videos page.
 - The button's label is `card.video` in `data/i18n/*.json`; the player's labels in Spanish and Japanese are `js.video_*`.
 
-Data Apps and Figure Apps use featured chapter mind-map heroes and two-column chapter grids, styled by `assets/apps.css`. Cards reuse the curriculum questions and introductions, link to full-resolution mind maps, and open each chapter’s existing app collection. Only chapters with available collections appear: 21 for data and 17 for figures. Shared search includes chapter titles, questions, and app topics; topic filters remain available. The grid stacks on phones.
+Data Apps and Model Apps use featured chapter mind-map heroes and two-column chapter grids, styled by `assets/apps.css`. Cards reuse the curriculum questions and introductions, link to full-resolution mind maps, and open each chapter’s existing app collection. Only chapters with available collections appear: 21 for data and 17 for figures. Shared search includes chapter titles, questions, and app topics; topic filters remain available. The grid stacks on phones.
 
 The navy/coral audio player is generated by the user’s standard `created-audio-player` skill. Do not hand-edit generator-owned files in `audio-player/`; edit `player-config.json` or the skill and regenerate. Transcripts preserve the source timing and complete text.
 
@@ -60,7 +62,7 @@ The Macro Digest tab (`digest.html`) introduces and collects the weekly interact
 
 Each week lives in its own folder:
 
-- `digests/<date>/index.html`: the interactive page built with Claude, in the site's style: `scripts/style_digest_page.py` adds the site bar (links back to the Macro Digest and the Macro Tracker, and a light and dark theme button), links `assets/digest-page.css` and `assets/digest-page.js`, and adds the illustrations from `assets/art/`.
+- `digests/<date>/index.html`: the interactive page built with Claude, in the site's look: `scripts/style_digest_page.py` adds the bar (the logo and Home at every width, All digests, Macro Tracker, the book, and a light and dark theme button), links `assets/digest-page.css` and `assets/digest-page.js`, and adds the illustrations from `assets/art/` (one behind the headline, one as the banner of each case). The look lives in those two shared files, so a change there reaches every digest.
 - `digests/<date>/notebook.ipynb`: its Python notebook. The site opens it in Colab straight from GitHub (`https://colab.research.google.com/github/quarcs-lab/macro102-hub/blob/main/digests/<date>/notebook.ipynb`), so the link keeps working and every week is versioned. The 21 December 2026 notebook also has an older copy in Google Drive (`colab_drive`), which the site no longer links.
 
 To add a week:
@@ -117,9 +119,9 @@ information (web search, news, new data) under those models, labelled as outside
 
 After the book changes: `python3 scripts/build_ai.py`, then rebuild the site (and the wheel only if the server changed).
 
-## AI Notebook: the Gemini notebook
+## AI Gemini Notebook
 
-The AI Notebook page (`tutors.html`, `es/tutors.html`, `ja/tutors.html`) explains how to study with the book's shared
+The AI Gemini Notebook page (`tutors.html`, `es/tutors.html`, `ja/tutors.html`) explains how to study with the book's shared
 Gemini Notebook (`TUTORS` in `scripts/build_site.py`; its sources are the 21 chapters): getting started, prompts with
 Copy buttons, Studio and copies, the rest of the site, ideas for instructors, and its limits. The navigation's AI
 Notebook tab opens this page; the page's buttons open the notebook with `?hl=` set to the page's language (Google may keep the

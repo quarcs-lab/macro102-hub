@@ -8,7 +8,7 @@ R=Path(__file__).resolve().parents[1]
 (R/'assets/look.css').write_text(''.join(f.read_text().rstrip()+'\n\n' for f in sorted((R/'assets/look').glob('*.css'))))
 resources=json.loads((R/'data/resources.json').read_text()); esc=html.escape
 BOOK='https://quarcs-lab.github.io/macro102-site/'
-TUTORS='https://notebook.google.com/notebook/837887f1-e221-4181-b42f-ef2ae52378fa'   # the Gemini notebook explained on the AI notebook page (tutors.html)
+TUTORS='https://notebook.google.com/notebook/837887f1-e221-4181-b42f-ef2ae52378fa'   # the Gemini notebook explained on the AI Gemini Notebook page (tutors.html)
 PWT=BOOK+'apps/pwt-snapshots.html'   # the book's interactive PWT Snapshots page: the long run (English only)
 WEO=BOOK+'apps/weo-snapshots.html'   # its WEO Snapshots page: the short run and policy (English only)
 GMD=BOOK+'apps/gmd-snapshots.html'   # its GMD Snapshots page: each economy's whole recorded history (English only)
@@ -25,7 +25,7 @@ players={r['id']:widget_chunks[r['podcast']['id']] for r in english_podcasts}
 players[english_podcasts[-1]['id']]=players[english_podcasts[-1]['id']][:-1]
 player_assets='<link rel="stylesheet" href="audio-player/podcast-player.css"><script src="audio-player/podcast-player.js" defer></script>'
 # The home page exists in English (index.html), Spanish (es/index.html) and Japanese (ja/index.html);
-# so does the AI notebook page (tutors.html, es/tutors.html, ja/tutors.html: scripts/build_tutors.py);
+# so does the AI Gemini Notebook page (tutors.html, es/tutors.html, ja/tutors.html: scripts/build_tutors.py);
 # every other page is English only. data/i18n/<lang>.json holds the home page's strings.
 LANGS=('en','es','ja')
 # Chapters whose video lecture is on YouTube: their home-page cards get a Video Overview button (assets/videos.js)
@@ -90,8 +90,8 @@ def page(name,title,description,body,lang='en'):
   extra='<script src="'+versioned('assets/i18n.js')+'"></script>'+extra
   if lang!='en': extra='<script>window.SITE_I18N='+json.dumps(S['js'],ensure_ascii=False)+';</script>'+extra   # before i18n.js
  bt=S['brand_title']
- # English · Español · 日本語 in the header, after the theme button (home and AI notebook pages). On the home
- # pages the hrefs are relative to the site root and relocate() adjusts them on es/ja; on the AI notebook pages
+ # English · Español · 日本語 in the header, after the theme button (home and AI Gemini Notebook pages). On the home
+ # pages the hrefs are relative to the site root and relocate() adjusts them on es/ja; on the AI Gemini Notebook pages
  # they are written relative to the page's own folder. Narrow screens show EN · ES · JA (assets/site.css).
  up='' if lang=='en' else '../'
  targets=[('en','English','./'),('es','Español','es/'),('ja','日本語','ja/')] if home else [(l,n,(up if l=='en' else up+l+'/')+'tutors.html' if l!=lang else 'tutors.html') for l,n in [('en','English'),('es','Español'),('ja','日本語')]]
@@ -102,9 +102,19 @@ def page(name,title,description,body,lang='en'):
 def scene(name): return f'<img class="page-scene-art" src="assets/heroes/{name}.webp" alt="" width="1280" height="720" fetchpriority="high">'   # the opening picture of a page (assets/look/05-page-pictures.css)
 def intro(kicker,title,desc,picture=''): return f'<section class="page-intro{" page-scene" if picture else ""} shell">{scene(picture) if picture else ""}<p class="eyebrow">{kicker}</p><h1>{title}</h1><p class="lead">{desc}</p></section>'
 def searchbox(label): return f'<div class="filter-bar"><label>Search {label}<input type="search" id="resource-search" placeholder="Try growth, inflation, or Chapter 7…"></label><label>Topic<select id="topic-filter"><option value="">All topics</option>'+''.join(f'<option>{esc(g)}</option>' for g in dict.fromkeys(r['group'] for r in resources))+'</select></label><p id="result-count" role="status"></p></div>'
-def localize_player(chunk,lang,r,label,title):
- """Translate the visible labels of an English podcast widget (its audio and transcript stay English)."""
+# The Japanese home page's cards play the Japanese episodes: {chapter id: episode of data/podcasts-ja.json that is on the website}
+JAPANESE_CATALOG=json.loads((R/'data/podcasts-ja.json').read_text())
+JAPANESE_EPISODES=[item for item in JAPANESE_CATALOG['episodes'] if item.get('status') in ('publicly_verified','website_ready_spotify_pending')]
+JAPANESE_OF={f"ch{item['chapter']:02d}":item for item in JAPANESE_EPISODES}
+def localize_player(chunk,lang,r,label,title,item=None):
+ """Translate the visible labels of a podcast widget. item: the Japanese episode on a Japanese card, whose buttons then also
+ open the study page (Japanese and English side by side) and the chapter's English episode; without it the audio stays English."""
  P=I18N[lang]['player']; short=r['label'].replace(' 0',' ')   # "Chapter 1", as the widget writes it
+ if item:
+  link=lambda url,text,out: f'<a class="podcast-action-link" href="{esc(url)}"'+(f' target="_blank" rel="noopener" aria-label="{text} (opens in a new tab)"' if out else '')+f'>{text}</a>'
+  more='\n    '+link(item['transcript_page'],P['own_study'],True)+'\n    '+link(f"podcasts.html#chapter-{item['chapter']}",P['own_english'],False)+'\n  '
+  chunk,placed=re.subn(r'\s*(</div>\s*<div id="[^"]+-transcript")',lambda m:more+m.group(1),chunk,count=1); assert placed==1,item['id']
+  chunk=chunk.replace(' AI podcast · ',P['own_eyebrow'])
  chunk=chunk.replace(f"{short} · {r['title']}",P['episode'].format(label=label,title=title))
  chunk=chunk.replace(f"{short} mind map",P['mind_map_of'].format(label=label))
  chunk=re.sub(r'<noscript>.*?</noscript>','',chunk,count=1,flags=re.S)
@@ -158,10 +168,12 @@ def home(lang):
   media=''
   if r['id'] in lecture_videos:   # plays here in full screen; without JavaScript it opens the lecture's card on AI Videos
    media+=action('video','video',f'{K["video"]}<small>{minutes(lecture_seconds[r["id"]])}</small>',f'videos.html#{anchor}',f'data-video="{esc(lecture_videos[r["id"]])}" data-title="{esc(label+": "+title)}" aria-haspopup="dialog"',f'<span class="act-mark">{icon("full")}</span>','media')
-  player=players.get(r['id'],'')
+  item=JAPANESE_OF.get(r['id']) if lang=='ja' else None   # the Japanese episode, where there is one
+  player=players.get(r['id'],'') if not item else widget_chunks[item['id']]
+  length=K['minutes'].format(n=round(r['podcast']['duration']/60)) if player and not item else K['minutes_own'].format(n=round(item['duration']/60)) if item else ''
   if player:   # opens the player below the buttons: podcast-player.js looks for this button inside the .podcast-widget
    controls=re.search(r'data-podcast-toggle aria-expanded="false" aria-controls="[^"]+"',player).group(0)
-   media+=f'<button type="button" class="chapter-action act-media act-podcast" {controls}><span class="act-chip">{icon("podcast")}</span><span class="act-text">{S["listen"]}<small>{minutes(r["podcast"]["duration"])}</small></span><span class="act-mark">{icon("open")}</span></button>'
+   media+=f'<button type="button" class="chapter-action act-media act-podcast" {controls}><span class="act-chip">{icon("podcast")}</span><span class="act-text">{S["listen"]}<small>{length}</small></span><span class="act-mark">{icon("open")}</span></button>'
   tools=[action(kind,kind,K[key],r['apps'][app]['url']) for app,kind,key in [('data','data','data_apps'),('model','figure','figure_apps')] if app in r['apps']]
   if r.get('slides'): tools.append(action('slides','slides',K['slides'],r['slides']))
   if r.get('ahaslides'): tools.append(action('live','live',K['interactive_slides'],r['ahaslides']))   # the AhaSlides deck (/write-ahaslides)
@@ -170,7 +182,7 @@ def home(lang):
   if player:
    player,placed=re.subn(r'<div class="podcast-launch-row">.*?</div>',lambda m:links,player,count=1,flags=re.S); assert placed==1,r['id']
    links=''
-   if not en: player=localize_player(player,lang,r,label,title)
+   if not en: player=localize_player(player,lang,r,label,title,item)
   tag=f'<span class="chapter-tag">{K["start_here"]}</span>' if r['id']=='ch01' else ''
   search=label+' '+title+' '+e['question']+' '+group_of(r)
   if not en: search=r['label']+' '+search+' '+r['title']   # English chapter numbers and titles match too
@@ -188,7 +200,7 @@ for lang in LANGS: home(lang)
 # App collections share chapter questions and mind maps with the listening page.
 for kind,name,label,hook,desc,featured_id in [
  ('data','data-apps.html','Data Apps','Find the facts.<br>Ask better questions.','Explore the evidence behind the book. Compare economies, trace changes over time, and discover the patterns that macroeconomic models aim to explain.','ch03'),
- ('model','figure-apps.html','Figure Apps','Change an assumption.<br>See the economy respond.','Put the book’s models to work. Explore interactive figures, change parameters, and follow the mechanisms connecting growth, employment, inflation, and policy.','ch05')]:
+ ('model','figure-apps.html','Model Apps','Change an assumption.<br>See the economy respond.','Put the book’s models to work. Explore interactive figures, change parameters, and follow the mechanisms connecting growth, employment, inflation, and policy.','ch05')]:
  available=[r for r in resources if kind in r['apps']]
  featured=byid[featured_id]; fe=editorial[featured_id]
  noun='data' if kind=='data' else 'model'
@@ -205,7 +217,6 @@ for kind,name,label,hook,desc,featured_id in [
   searchable=' '.join([r['label'],r['title'],e['question'],r['group'],*[html.unescape(t) for t in app['topics']]])
   body+=f'''<article id="chapter-{int(r['id'][2:])}" class="apps-chapter-card resource" data-topic="{esc(r['group'])}" data-search="{esc(searchable)}" aria-labelledby="question-{r['id']}"><div class="apps-chapter-header"><span class="apps-chapter-number" aria-hidden="true">{r['id'][2:]}</span><div><p class="eyebrow">{esc(r['label'])} · {esc(r['group'])}</p><p class="apps-chapter-title">{esc(r['title'])}</p></div></div><h3 id="question-{r['id']}">{esc(e['question'])}</h3><p class="apps-chapter-description">{esc(e['introduction'])}</p><a class="apps-chapter-map" href="{esc(r['mindmap'])}" target="_blank" rel="noopener" aria-label="Enlarge {esc(r['label'])} mind map"><img src="{r['preview']}" alt="{esc(r['title'])} mind map" loading="lazy" width="900" height="506"><span>Explore the chapter map <span aria-hidden="true">↗</span></span></a><div class="apps-chapter-actions"><a class="button primary" href="{esc(app['url'])}">Open {label} <span aria-hidden="true">↗</span></a><a class="text-link" href="{esc(r['book'])}">Read chapter <span aria-hidden="true">↗</span></a></div></article>'''
  body+='</div><p class="empty" hidden>No matching chapter collections. Try another search or topic.</p>'
- if kind=='model': body+='<p class="apps-book-note">Figure Apps are called Model Apps in the book.</p>'
  body+='</div></section></div>'
  page(name,label,desc,body)
 # The listening page adapts generated widgets; managed player files stay untouched.
@@ -216,8 +227,6 @@ for ep in config['episodes']:
  if ep['id'] not in episode_config:
   episode_config[ep['id']]=ep
   players[ep['id']]=widget_chunks[ep['id']]
-JAPANESE_CATALOG=json.loads((R/'data/podcasts-ja.json').read_text())
-JAPANESE_EPISODES=[item for item in JAPANESE_CATALOG['episodes'] if item.get('status') in ('publicly_verified','website_ready_spotify_pending')]
 JAPANESE_IN_PRODUCTION=[item for item in JAPANESE_CATALOG['episodes'] if item.get('status')=='audio_review_in_progress']
 JAPANESE_LISTING=sorted(JAPANESE_EPISODES+JAPANESE_IN_PRODUCTION,key=lambda item:item['chapter'])
 def duration_label(seconds):
@@ -309,12 +318,12 @@ for item in JAPANESE_LISTING:
  release_badge='' if item.get('status')=='publicly_verified' else '<span class="tiny-tag">Spotify公開準備中</span>'
  ja_cards.append(f'''<article class="episode resource" id="chapter-{item["chapter"]}" aria-labelledby="episode-{item["chapter"]}-title" data-topic="基礎" data-search="{search}"><header class="episode-header"><span class="episode-number" aria-hidden="true">{item["chapter"]:02}</span><div><p class="eyebrow">{r["title"]}</p><h2 id="episode-{item["chapter"]}-title">{esc(item["question"])}</h2></div><span class="episode-duration" aria-label="再生時間 {duration_label(item["duration"])}">◷ {duration_label(item["duration"])}</span>{release_badge}</header><div class="episode-grid"><div class="episode-context"><a class="episode-art" href="{esc(item["artwork"])}" target="_blank" rel="noopener" aria-label="第{item["chapter"]}章のマインドマップを拡大表示"><img src="{esc(item["artwork"])}" alt="第{item["chapter"]}章のマインドマップ" loading="lazy" width="320" height="320"><span>マインドマップを見る <span aria-hidden="true">↗</span></span></a><p class="episode-description">{esc(item["description"])}</p><div class="listening-notes"><h3>このエピソードで扱う内容</h3><ul>{topics}</ul></div><a class="episode-book" href="{esc(item["book_url"])}" target="_blank" rel="noopener">本書の第{item["chapter"]}章を読む <span aria-hidden="true">↗</span></a></div><div class="episode-listening">{player}</div></div></article>''')
 first_duration=duration_label(first_ja['duration'])
-production_fact=(f'第{JAPANESE_IN_PRODUCTION[0]["chapter"]}章は音声を確認中' if JAPANESE_IN_PRODUCTION else f'第{ja_episodes[-1]["chapter"]+1}章以降は制作中')
+production_fact=(f'第{JAPANESE_IN_PRODUCTION[0]["chapter"]}章は音声を確認中' if JAPANESE_IN_PRODUCTION else f'第{ja_episodes[-1]["chapter"]+1}章以降は制作中' if ja_episodes[-1]['chapter']<len(english_podcasts) else '本書の全章に対応')
 # Mention per-chapter status labels only while some chapter is not yet public.
 pending_note='公開準備中の章は、状況を表示しています。' if any(e.get('status')!='publicly_verified' for e in ja_episodes) else ''
 ja_body=f'''<div class="podcasts-page"><section class="podcast-hero page-scene shell" aria-labelledby="page-title">{scene("podcasts")}<div class="podcast-hero-copy"><p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>日本語版 · {len(ja_episodes)}章の音声を公開中</p><h1 id="page-title">AI <span>ポッドキャスト</span></h1><p class="podcast-hook">問いを聞き、<br>考え方をたどる。</p><p class="podcast-description">マクロ経済学の問いや、経済学者が答えを考えるために使うモデルを、日本語の会話で紹介します。音声を聞きながら、英語との対訳、ふりがな、用語集も利用できます。</p><div class="podcast-hero-actions"><a class="button primary" href="#episodes">日本語版のエピソードを聴く <span aria-hidden="true">↓</span></a><a class="button secondary" href="{esc(show_url)}" target="_blank" rel="noopener">Spotifyで番組を開く <span aria-hidden="true">↗</span></a></div><div class="collection-facts"><span><strong>{len(ja_episodes)}</strong> 章の音声を再生可能</span><span>{esc(production_fact)}</span><span>対訳・ふりがな付き</span></div></div><figure class="podcast-feature" aria-labelledby="featured-title"><div class="feature-top"><span class="eyebrow">最初に聴くエピソード</span><span class="tiny-tag">第{first_ja["chapter"]}章 · {first_duration}</span></div><a class="featured-art" href="#chapter-{first_ja["chapter"]}" aria-label="第{first_ja["chapter"]}章 {esc(first_ja["title"])}"><img src="{esc(first_ja["artwork"])}" width="320" height="320" alt="第{first_ja["chapter"]}章のマインドマップ" fetchpriority="high"></a><h2 id="featured-title">{esc(first_ja["question"])}</h2><p>{esc(first_ja["description"])}</p><figcaption><a class="feature-listen" href="#chapter-{first_ja["chapter"]}"><span class="listen-circle" aria-hidden="true">↓</span><span>第{first_ja["chapter"]}章を聴く<small>{esc(first_ja["title"])}</small></span><span class="listen-arrow" aria-hidden="true">↘</span></a></figcaption></figure></section><section class="shell episode-collection" id="episodes" aria-labelledby="episodes-title"><div class="collection-heading"><div><p class="eyebrow">日本語版のエピソード</p><h2 id="episodes-title">エピソード一覧</h2></div><p>音声を聞き、対訳で内容を確認し、用語集で専門用語を復習できます。{pending_note}</p></div><nav class="episode-directory" aria-label="日本語ポッドキャストの章">{ja_directory}</nav><div class="listening-guide"><span class="guide-icon" aria-hidden="true">♫</span><p><strong>聞きながら学ぶ。</strong>プレーヤーの「English Japanese transcript」から英日対訳を確認できます。Spotifyへのリンクは番組で配信中の章に表示されます。</p><span class="guide-label">聴く · 止める · 振り返る</span></div><div class="episodes">{"".join(ja_cards)}</div><p class="resource-note">日本語版の音声はAIによるナレーションです。教科書 Charles I. Jones, <i>Macroeconomics</i>, 第6版（2024年）に基づく独立した学習用コンテンツであり、著者・出版社による承認や提携を示すものではありません。</p><div class="listening-close"><p class="eyebrow">次の問いへ</p><h2>聞いた内容を、本書で確かめる。</h2><p>データを見て、モデルを動かし、経済の考え方を自分で試してみましょう。</p><a class="button primary" href="https://quarcs-lab.github.io/macro102-site/ja/">日本語版の本を開く <span aria-hidden="true">↗</span></a></div></section></div>'''
 page('podcasts-ja.html','日本語版 AIポッドキャスト','マクロ経済学の日本語AIポッドキャスト。音声、英日対訳、ふりがな、用語集を利用できます。',ja_body,'ja')
-exec((R/'scripts/build_tutors.py').read_text())   # the AI notebook page (tutors.html, es/tutors.html, ja/tutors.html)
+exec((R/'scripts/build_tutors.py').read_text())   # the AI Gemini Notebook page (tutors.html, es/tutors.html, ja/tutors.html)
 exec((R/'scripts/build_for_ai.py').read_text())   # the For AI page (for-ai.html)
 exec((R/'scripts/build_digest.py').read_text())   # the Macro Digest (digest.html) and Snapshots (snapshots.html) pages
 exec((R/'scripts/build_tracker.py').read_text())   # the Macro Tracker (tracker.html), linked from the Macro Digest page

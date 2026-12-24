@@ -4,8 +4,8 @@
  "files": [
   {
    "path": "ai/book.json",
-   "bytes": 1140442,
-   "sha256": "c8160a372c88ec39703d1c777b8da1436378208185259a0e1473b037d9aa4b21"
+   "bytes": 1140428,
+   "sha256": "cbcce917e70bb3fef684180ecd0ea75438c5ae04a3a808213eba479ad21b07ec"
   },
   {
    "path": "ai/chunks.json",
@@ -3204,8 +3204,8 @@
   },
   {
    "path": "llms.txt",
-   "bytes": 34752,
-   "sha256": "2920ef08643bddd5b6fcd69dae7a9c1cd3e23a7cd05f520ade040bfccfc29f4c"
+   "bytes": 34738,
+   "sha256": "4101fa6a3be56129b30a8fa92567c6f029b2422e8d45215de9df9695285ed2cb"
   },
   {
    "path": "llms-full.txt",

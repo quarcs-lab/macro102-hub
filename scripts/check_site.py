@@ -154,17 +154,24 @@ for lang in ('','es/','ja/'):
   if m[0].count('<div class="chapter-actions">')!=1 or m[0].count('data-podcast-toggle')!=m[1].startswith('chapter') or 'act-read' not in m[0] or 'act-code' not in m[0]:errors.append(f'{lang}index.html: the buttons of {m[1]} are incomplete')
  for icon in set(re.findall(r'<use href="#(act-\w+)"',hp)):
   if hp.count(f'<symbol id="{icon}"')!=1:errors.append(f'{lang}index.html: button icon {icon} is missing')
+ # the podcast button plays the Japanese episode on the Japanese page (with a link to the English one) and the English episode elsewhere
+ for m in re.finditer(r'<article id="chapter-(\d+)".*?</article>',hp,re.S):
+  ja_item=next((e for e in ja_episodes if e['chapter']==int(m[1])),None) if lang=='ja/' else None
+  want=f'transcripts/{ja_item["id"]}.json' if ja_item else f'transcripts/podcast-ch{int(m[1]):02d}-'
+  if want not in m[0]:errors.append(f'{lang}index.html: the podcast button of Chapter {m[1]} opens another episode')
+  if ja_item and (ja_item['audio'] not in m[0] or f'href="../podcasts.html#chapter-{m[1]}"' not in m[0] or ja_item['transcript_page'] not in m[0]):errors.append(f'{lang}index.html: Chapter {m[1]} lacks its Japanese audio, study page or English episode')
+ if re.search(r'Figure Apps|Apps de figuras|図表アプリ',hp):errors.append(f'{lang}index.html: an old name (the book says Model Apps)')
  shown=hp.count('data-video="')
  if shown!=len(lectures):errors.append(f'{lang}index.html: {shown} Video Overview buttons for {len(lectures)} published lectures')
  if re.search(r'href="https?://(www\.)?(youtu\.be|youtube\.com)',hp):errors.append(f'{lang}index.html: links to YouTube (the lectures play on the page)')
-# The AI notebook page (scripts/build_tutors.py, data/tutors/*.json) exists in English, Spanish and Japanese: each
+# The AI Gemini Notebook page (scripts/build_tutors.py, data/tutors/*.json) exists in English, Spanish and Japanese: each
 # version's nav tab stays on the notebook pages, every image is there (the hero and screenshots with alt text), and only its buttons
 # and text open the Gemini notebook itself
 for lang in ('','es/','ja/'):
  f=R/lang/'tutors.html'
  if not f.is_file():errors.append(f'{lang}tutors.html is missing');continue
  t=f.read_text(); nav=re.search(r'<nav id="navigation".*?</nav>',t,re.S)
- if not nav or 'href="tutors.html"' not in nav.group(0) or 'notebook.google.com' in nav.group(0):errors.append(f'{lang}tutors.html: the nav tab does not open the AI notebook page')
+ if not nav or 'href="tutors.html"' not in nav.group(0) or 'notebook.google.com' in nav.group(0):errors.append(f'{lang}tutors.html: the nav tab does not open the AI Gemini Notebook page')
  if t.count('hreflang=')<4:errors.append(f'{lang}tutors.html: hreflang alternates missing')
  for m in re.finditer(r'<img [^>]*src="([^"]+)"[^>]*>',t):
   if not (f.parent/m.group(1)).resolve().is_file():errors.append(f'{lang}tutors.html: missing image {m.group(1)}')

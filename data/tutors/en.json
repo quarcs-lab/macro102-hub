@@ -1,5 +1,5 @@
 {
-  "page_title": "AI Notebook",
+  "page_title": "AI Gemini Notebook",
   "page_description": "Study Data Science and Macroeconomic Models with its Gemini notebook: an AI that answers from the book's 21 chapters, with citations, quizzes, flashcards and videos. How to open it, study with it and use it in class.",
   "copy": "Copy",
   "copied": "Copied",
@@ -7,10 +7,10 @@
   "read_book": "Read the book",
   "routes_label": "Choose where to start",
   "hero": {
-    "eyebrow": "AI notebook · Gemini Notebook",
+    "eyebrow": "AI Gemini Notebook · by Google",
     "title": "Study with an AI that has <span>read the book.</span>",
     "lead": "The <em>Data science and macroeconomics</em> notebook holds the book’s 21 chapters. Ask it a question and it answers from those chapters, with numbered citations you can open to read the passage it used.",
-    "open": "Open the AI notebook",
+    "open": "Open the AI Gemini Notebook",
     "start": "How to use it",
     "facts": ["<b>21</b> chapters as sources", "<b>Free</b> with a Google account", "Answers <b>with citations</b>"],
     "alt": "An open book on a desk at night sends threads of light up into a floating notebook and blank cards, with a harbour city behind the window."
@@ -88,7 +88,7 @@
     "lead": "The notebook explains; the site lets you listen, move the models and look at the data. Use them together.",
     "cards": [
       {"href": "podcasts.html", "title": "AI Podcasts", "text": "Listen to a chapter, then ask the notebook about the part you did not follow."},
-      {"href": "figure-apps.html", "title": "Figure Apps", "text": "Move a model’s parameters in a figure, then ask the notebook why the curve shifted."},
+      {"href": "figure-apps.html", "title": "Model Apps", "text": "Move a model’s parameters in a figure, then ask the notebook why the curve shifted."},
       {"href": "data-apps.html", "title": "Data Apps", "text": "Look at the real data a chapter uses, then ask which model explains the pattern."},
       {"href": "index.html#curriculum", "title": "Chapter quizzes and slides", "text": "Each chapter card on the home page links to its quiz, slides and notebook."},
       {"href": "digest.html", "title": "Macro Digest", "text": "This week’s news read through the book’s models. The notebook knows the chapters, not the news: the digest connects the two."},
