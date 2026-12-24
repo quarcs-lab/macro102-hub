@@ -164,7 +164,7 @@ def data_catalog(book: Path, raw: str) -> list[dict]:
 
 
 def build(book: Path, macro102: Path, out: Path, hub: str, raw: str, chapters: list, chunks: list, MAX_CHUNK: int,
-          md_writer, sections_of, clean_chapter, slug):
+          md_writer, sections_of, clean_chapter, slug, split_long):
     md = out / 'md'
     by = {c['id']: c for c in chapters}
     # the Preface
@@ -173,8 +173,11 @@ def build(book: Path, macro102: Path, out: Path, hub: str, raw: str, chapters: l
     (md / 'preface.md').write_text(pref)
     for lv, t, body in sections_of(pref):
         if body.strip():
-            chunks.append(dict(id=f'preface/{slug(t or "preface")}', chapter='preface', chapter_title='Preface', section=t or 'Preface',
-                               parent='', kind='preface', url='https://quarcs-lab.github.io/macro102-site/', text=(f'## {t}\n\n' if t else '') + body[:MAX_CHUNK]))
+            pieces = split_long((f'## {t}\n\n' if t else '') + body)
+            for k, p in enumerate(pieces):
+                chunks.append(dict(id=f'preface/{slug(t or "preface")}' + (f'/{k + 1}' if len(pieces) > 1 else ''), chapter='preface',
+                                   chapter_title='Preface', section=t or 'Preface', parent='', kind='preface',
+                                   url='https://quarcs-lab.github.io/macro102-site/', text=p))
     for c in chapters:
         cid, mats = c['id'], c.setdefault('materials', {})
         src = book / 'src' / f'{c["stem"]}.qmd'

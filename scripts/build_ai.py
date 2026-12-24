@@ -80,6 +80,7 @@ def links_absolute(md: str, page: str = '') -> str:
         url = url.lstrip('./')
         if url.startswith('data/') or url.startswith('images/'):
             return f'{m.group(1)}({RAW}{url})'
+        url = re.sub(r'^(notebooks/[^#]+)\.ipynb(?=#|$)', r'\1.html', url)      # the website serves the rendered page
         return f'{m.group(1)}({BOOK}{url})'
     return re.sub(r'(\[[^\]]*\])\(([^)\s]+)\)', fix, md)
 
@@ -148,6 +149,19 @@ def clean_chapter(text: str, page_url: str) -> str:
     md = '\n'.join(out)
     md = re.sub(r'\n{3,}', '\n\n', md).strip() + '\n'
     return links_absolute(md, page_url)
+
+
+def split_long(text: str) -> list[str]:
+    """A section's text in pieces of at most MAX_CHUNK characters, split at paragraph breaks."""
+    pieces, buf = [], ''
+    for para in re.split(r'\n\n(?=[^\s])', text):
+        if len(buf) + len(para) > MAX_CHUNK and buf:
+            pieces.append(buf)
+            buf = ''
+        buf += ('\n\n' if buf else '') + para
+    if buf:
+        pieces.append(buf)
+    return pieces
 
 
 def sections_of(md: str):
@@ -259,14 +273,7 @@ def parse_chapter(path: Path, podcasts: dict, curriculum: dict, topics: dict):
             sources.append(dict(figure=t, section=h2, url=url, note=s.strip(),
                                 files=sorted(set(re.findall(r'\((https://github\.com/quarcs-lab/macro102-site/blob/main/(data/[^)]+))\)', s)))))
         text = f'## {t}\n\n{body}' if body else f'## {t}'
-        pieces, buf = [], ''
-        for para in re.split(r'\n\n(?=[^\s])', text):
-            if len(buf) + len(para) > MAX_CHUNK and buf:
-                pieces.append(buf)
-                buf = ''
-            buf += ('\n\n' if buf else '') + para
-        if buf:
-            pieces.append(buf)
+        pieces = split_long(text)
         for k, p in enumerate(pieces):
             chunks.append(dict(id=f'{cid}/{sid}' + (f'/{k + 1}' if len(pieces) > 1 else ''), chapter=cid,
                                chapter_title=title_line, section=t, parent=h2 if lv == 3 else '', kind=kind,
@@ -416,7 +423,7 @@ def main():
     sys.path.insert(0, str(R / 'scripts'))
     import build_ai_extra
     apps, n_data = build_ai_extra.build(book, Path(a.macro102), out, HUB, RAW, chapters, all_chunks, MAX_CHUNK, None,
-                                        sections_of, clean_chapter, slug)
+                                        sections_of, clean_chapter, slug, split_long)
     for ch in chapters:
         intro = curriculum.get(ch['id'], {}).get('introduction')
         if intro:
@@ -492,6 +499,8 @@ def llms_map(b: dict, intro: str) -> str:
            f'- [Knowledge pack (zip)]({HUB}ai/macro102-knowledge-pack.zip): all Markdown files, for NotebookLM, ChatGPT, Claude or Gemini projects',
            f'- [Preface]({HUB}ai/md/preface.md): why the book exists, how it works, the resources for learning',
            f'- [Data catalogue (JSON)]({HUB}ai/data.json): every data file of the book with its columns, rows and raw URL',
+           '- Learning materials on the companion site: '
+           + ', '.join(f'[{k}]({v})' for k, v in b['tools'].get('learning_materials', {}).items()),
            '- Snapshot and data pages: ' + ', '.join(f'[{k}]({v["markdown"]})' for k, v in b.get('apps', {}).items()),
            '- Not included: the text, scans, transcriptions, audio and translations of Jones (2024), which are not ours to share.',
            '']
@@ -508,7 +517,9 @@ def llms_map(b: dict, intro: str) -> str:
             if ch.get('slides'):
                 extra.append(f'[slides]({ch["slides"]["markdown"]})')
             mats = ', '.join(f'[{k}]({v})' for k, v in ch.get('materials', {}).items() if v != ch['markdown'])
-            out.append(f'- [{ch["title"]}]({ch["markdown"]}):{q} Web page: {ch["url"]}' + (f'. Also: {mats}' if mats else ''))
+            video = ch['resources'].get('Video Overview')
+            out.append(f'- [{ch["title"]}]({ch["markdown"]}):{q} Web page: {ch["url"]}' + (f'. Video overview: {video}' if video else '')
+                       + (f'. Also: {mats}' if mats else ''))
         out.append('')
     return '\n'.join(out)
 

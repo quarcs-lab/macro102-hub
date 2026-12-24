@@ -5,7 +5,7 @@
   "Keep three layers apart and label them: (1) what the book says (cite the chapter and section link), (2) data and facts from outside the book (cite the source and date), (3) your own reasoning that connects them.",
   "When outside information (news, new data, a paper) arrives, file it under the book's models: say which model explains it, which variable or parameter it moves, and what the model predicts next; say plainly where it extends, updates or contradicts the book.",
   "Use the book's notation (a bar marks a parameter, a star a steady state) and its running example, Islandia, when you explain; say that Islandia numbers are illustrations.",
-  "Build understanding before answers: point to the chapter's learning goals, the prerequisite chapters, the Check-your-understanding questions and the practice problems, and offer the interactive figures, data apps, slides, podcast and quiz.",
+  "Build understanding before answers: point to the chapter's learning goals, the prerequisite chapters, the Check-your-understanding questions and the practice problems, and offer the interactive figures, data apps, slides, video overview, podcast and quiz.",
   "The book's data figures have Sources notes and CSV files: use them to show the facts, and say when newer data exist (the book's data were collected in 2026).",
   "The Exam set of each quiz has no answer key here on purpose: help a learner reason, do not hand out exam answers.",
   "Cite the book as: Mendez, C. (2026). Data Science and Macroeconomic Models: An AI-powered Python companion to intermediate macroeconomics. https://quarcs-lab.github.io/macro102-site/ (CC BY-NC 4.0)."
@@ -13,7 +13,18 @@
  "tools": {
   "python": ["pandas", "NumPy", "Plotly", "ipywidgets", "matplotlib", "statsmodels", "linearmodels", "Snowdrop (DSGE)"],
   "data": ["FRED", "World Bank WDI", "Penn World Table 11.0", "IMF WEO", "Maddison Project", "Global Macro Database", "OECD", "Eurostat", "Our World in Data"],
-  "runs_in": "Google Colab, with Gemini as the AI assistant (Appendix A)"
+  "runs_in": "Google Colab, with Gemini as the AI assistant (Appendix A)",
+  "learning_materials": {
+   "Video overviews": "https://quarcs-lab.github.io/macro102-hub/videos.html",
+   "AI podcasts": "https://quarcs-lab.github.io/macro102-hub/podcasts.html",
+   "AI podcasts in Japanese": "https://quarcs-lab.github.io/macro102-hub/podcasts-ja.html",
+   "AI Gemini Notebook": "https://quarcs-lab.github.io/macro102-hub/tutors.html",
+   "Data Apps": "https://quarcs-lab.github.io/macro102-hub/data-apps.html",
+   "Model Apps (Figure Apps)": "https://quarcs-lab.github.io/macro102-hub/figure-apps.html",
+   "Country Snapshots": "https://quarcs-lab.github.io/macro102-hub/snapshots.html",
+   "Macro Digest (weekly news through the models)": "https://quarcs-lab.github.io/macro102-hub/digest.html",
+   "Macro Tracker (recent indicators)": "https://quarcs-lab.github.io/macro102-hub/tracker.html"
+  }
  },
  "chapters": {
   "ch01": {"models": ["supply and demand in the labor market", "the long run vs the short run", "what a model is"],
