@@ -161,7 +161,9 @@ for lang in ('','es/','ja/'):
   if want not in m[0]:errors.append(f'{lang}index.html: the podcast button of Chapter {m[1]} opens another episode')
   if ja_item and (ja_item['audio'] not in m[0] or f'href="../podcasts.html#chapter-{m[1]}"' not in m[0] or ja_item['transcript_page'] not in m[0]):errors.append(f'{lang}index.html: Chapter {m[1]} lacks its Japanese audio, study page or English episode')
  if re.search(r'Figure Apps|Apps de figuras|図表アプリ',hp):errors.append(f'{lang}index.html: an old name (the book says Model Apps)')
- shown=hp.count('data-video="')
+ shown=len(re.findall(r'<a class="chapter-action[^>]* data-video="',hp))
+ opening=re.findall(r'<a class="button hero-video"[^>]* data-video="([^"]+)"',hp)   # the button beside "Start with Chapter 1"
+ if opening!=[lectures['ch01']] or hp.count('data-video="')!=shown+1:errors.append(f'{lang}index.html: the opening must have one video button, for the Chapter 1 lecture')
  if shown!=len(lectures):errors.append(f'{lang}index.html: {shown} Video Overview buttons for {len(lectures)} published lectures')
  if re.search(r'href="https?://(www\.)?(youtu\.be|youtube\.com)',hp):errors.append(f'{lang}index.html: links to YouTube (the lectures play on the page)')
 # The AI Gemini Notebook page (scripts/build_tutors.py, data/tutors/*.json) exists in English, Spanish and Japanese: each

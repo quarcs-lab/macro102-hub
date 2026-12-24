@@ -70,7 +70,7 @@ def page(name,title,description,body,lang='en'):
   return f'<div class="nav-group{current}"><button type="button" class="nav-group-button" aria-expanded="false" aria-controls="menu-{key}">{label}<span class="nav-chevron" aria-hidden="true"></span></button><div class="nav-panel" id="menu-{key}" role="group" aria-label="{label}"><span class="nav-panel-label" aria-hidden="true">{label}</span>{"".join(link[i] for i in items)}</div></div>'
  watch,explore,learn=C['nav_groups']
  links=link[0]+link[1]+group('watch',watch,(2,3))+group('data',explore,(6,7,8))+group('ai',learn,(4,5))+link[9]
- extra=('<link rel="stylesheet" href="'+versioned('assets/home.css')+'"><link rel="stylesheet" href="'+versioned('assets/videos.css')+'"><script src="'+versioned('assets/videos.js')+'" defer></script>') if home else ''   # videos.*: the Video Overview buttons' full-screen player
+ extra=('<link rel="stylesheet" href="'+versioned('assets/home.css')+'"><link rel="stylesheet" href="'+versioned('assets/videos.css')+'"><script src="'+versioned('assets/videos.js')+'" defer></script><script src="'+versioned('assets/hero-chart.js')+'" defer></script>') if home else ''   # videos.*: the Video Overview buttons' full-screen player
  if name in ('data-apps.html','figure-apps.html','snapshots.html'): extra='<link rel="stylesheet" href="'+versioned('assets/apps.css')+'">'
  if name=='podcasts.html': extra=player_assets+'<link rel="stylesheet" href="'+versioned('assets/podcasts.css')+'"><script src="'+versioned('assets/podcasts.js')+'" defer></script>'
  if name=='podcasts-ja.html': extra=player_assets+'<link rel="stylesheet" href="'+versioned('assets/podcasts.css')+'">'
@@ -120,23 +120,31 @@ def localize_player(chunk,lang,r,label,title,item=None):
  chunk=re.sub(r'<noscript>.*?</noscript>','',chunk,count=1,flags=re.S)
  for english,translated in P['labels'].items(): chunk=chunk.replace(english,translated)
  return chunk
+HERO_COUNTRIES=('USA','JPN','CHL','CHN','IND','BOL'); HERO_ADDED=('CHL','BOL')   # in the order of 2022 incomes; the visitor adds Chile and Bolivia
 def hero_chart(lang):
- """The chart that opens the home page (assets/look/02-opening-chart.css): GDP per person, 1950 to 2022, from data/maddison_panel.csv."""
+ """The chart that opens the home page (assets/look/02-opening-chart.css): GDP per person, 1950 to 2022, from data/hero-income.csv.
+ The page holds the finished chart; assets/hero-chart.js then reads any year (pointer, touch, year slider) and adds Bolivia and Chile."""
  S=I18N[lang]; T=S['hero_chart']; W,H,left,top,right,bottom=900,620,56,40,150,54
- X=lambda year:left+(year-1950)/72*(W-left-right); Y=lambda v:H-bottom-v/80*(H-top-bottom)
- panel={iso:[] for iso in ('IND','CHN','JPN','USA')}
- with open(R/'data/maddison_panel.csv',encoding='utf-8') as f:
-  for r in csv.DictReader(f):
-   if r['iso3'] in panel and 1950<=int(r['year'])<=2022: panel[r['iso3']].append((int(r['year']),float(r['gdppc'])/1000))
- value={iso:T['value'].replace('{n}',f'{points[-1][1]:.0f}') for iso,points in panel.items()}
- svg=''.join(f'<line class="grid" x1="{left}" x2="{W-right}" y1="{Y(v):.1f}" y2="{Y(v):.1f}"/><text class="tick" x="{left-12}" y="{Y(v)+4:.1f}" text-anchor="end">{v}</text>' for v in (0,20,40,60,80))
+ X=lambda year:left+(year-1950)/72*(W-left-right); Y=lambda v:H-bottom-v/80000*(H-top-bottom)
+ panel={iso:[] for iso in HERO_COUNTRIES}
+ with open(R/'data/hero-income.csv',encoding='utf-8') as f:
+  for r in csv.DictReader(f): panel[r['iso3']].append(int(r['gdppc']))
+ assert all(len(v)==73 and max(v)<80000 for v in panel.values())   # every year from 1950 to 2022, inside the axis
+ value={iso:T['value'].replace('{n}',f'{v[-1]/1000:.0f}') for iso,v in panel.items()}
+ money=lambda v:T['money'].replace('{v}',f'{round(v,-2):,}'.replace(',',T['thousands']))
+ svg=''.join(f'<line class="grid" x1="{left}" x2="{W-right}" y1="{Y(v*1000):.1f}" y2="{Y(v*1000):.1f}"/><text class="tick" x="{left-12}" y="{Y(v*1000)+4:.1f}" text-anchor="end">{v}</text>' for v in (0,20,40,60,80))
  svg+=''.join(f'<text class="tick" x="{X(year):.1f}" y="{H-bottom+28}" text-anchor="middle">{year}</text>' for year in (1950,1970,1990,2010,2022))
- for iso,points in panel.items():
-  assert points[0][0]==1950 and points[-1][0]==2022 and max(v for _,v in points)<80,iso
-  line='M'+'L'.join(f'{X(year):.1f} {Y(v):.1f}' for year,v in points); x,y=X(2022),Y(points[-1][1])
+ for iso in reversed(HERO_COUNTRIES):
+  line='M'+'L'.join(f'{X(1950+i):.1f} {Y(v):.1f}' for i,v in enumerate(panel[iso])); x,y=X(2022),Y(panel[iso][-1])
   area=f'<path class="area" d="{line}L{x:.1f} {Y(0):.1f}L{X(1950):.1f} {Y(0):.1f}Z"/>' if iso=='USA' else ''
-  svg+=f'<g class="country-{iso.lower()}">{area}<path class="glow" d="{line}"/><path class="line" pathLength="1" d="{line}"/><circle cx="{x:.1f}" cy="{y:.1f}" r="6"/><text class="name" x="{x+16:.1f}" y="{y-1:.1f}">{T["countries"][iso]}</text><text class="value" x="{x+16:.1f}" y="{y+18:.1f}">{value[iso]}</text></g>'
- return f'<figure class="hero-data"><figcaption><strong>{T["title"]}</strong><span>{T["unit"]}</span></figcaption><svg viewBox="0 0 {W} {H}" role="img" aria-label="{esc(T["alt"].format(**value))}">{svg}</svg><p>{T["source"]} · <a href="{byid["ch03"]["book"]}">{S["explore_chapter"].format(n=3)} <span aria-hidden="true">↗</span></a></p></figure>'
+  svg+=f'<g class="country-{iso.lower()}{" is-off" if iso in HERO_ADDED else ""}" data-country="{iso}">{area}<path class="glow" d="{line}"/><path class="line" pathLength="1" d="{line}"/><circle class="end" cx="{x:.1f}" cy="{y:.1f}" r="6"/><g class="label"><text class="name" x="{x+16:.1f}" y="{y-1:.1f}">{T["countries"][iso]}</text><text class="value" x="{x+16:.1f}" y="{y+18:.1f}">{value[iso]}</text></g></g>'
+ svg+=f'<line class="cursor" x1="0" x2="0" y1="{top}" y2="{H-bottom}"/>'
+ alt=esc(T['alt'].format(**value))
+ times=f"{panel['USA'][-1]/panel['IND'][-1]:.1f}".replace('.',T['decimal'])   # how many times the income of India, in 2022
+ rows=''.join(f'<li class="country-{iso.lower()}{" is-off" if iso in HERO_ADDED else ""}" data-country="{iso}"><span>{T["countries"][iso]}</span><b>{money(panel[iso][-1])}</b></li>' for iso in HERO_COUNTRIES)
+ add=''.join(f'<button type="button" class="country-{iso.lower()}" data-add="{iso}" aria-pressed="false">{T["countries"][iso]}</button>' for iso in reversed(HERO_ADDED))
+ data=json.dumps({'x':[left,W-right],'y':[H-bottom,top],'top':80000,'incomes':panel,'money':T['money'],'thousands':T['thousands']},ensure_ascii=False,separators=(',',':'))
+ return f'''<figure class="hero-data"><figcaption><strong>{T["title"]}</strong><em>{T["takeaway"].replace("{x}",f"<b>{times}</b>")}</em><span>{T["unit"]}</span></figcaption><div class="hero-plot"><svg viewBox="0 0 {W} {H}" role="img" aria-label="{alt}">{svg}</svg><div class="hero-year"><input type="range" min="1950" max="2022" value="2022" step="1" aria-label="{T["year"]}"><output aria-hidden="true">2022</output></div><div class="hero-reading" aria-hidden="true"><strong>2022</strong><ul>{rows}</ul></div></div><div class="hero-add" role="group" aria-label="{T["add"]}"><span aria-hidden="true">{T["add"]}</span>{add}</div><p>{T["source"]} · <a href="{byid["ch03"]["book"]}">{S["explore_chapter"].format(n=3)} <span aria-hidden="true">↗</span></a></p><script type="application/json">{data}</script></figure>'''
 # The book's parts: the color name (assets/look/03-part-colors.css) and the banner picture of each
 PARTS={'Foundations':('foundations','assets/art/digest-hero.jpg'),'Long-run growth':('growth','assets/scenes/growth.jpg'),'Labor & inflation':('labor','assets/scenes/employment.jpg'),
  'Business cycles & policy':('cycles','assets/scenes/policy.jpg'),'Decisions & the global economy':('global','assets/scenes/global.jpg')}
@@ -152,6 +160,10 @@ def home(lang):
   slide_html+=f'<article class="question-slide" data-slide="{i}" aria-label="{S["slide_aria"].format(n=i+1,topic=sl["topic"])}"'+(' hidden' if i else '')+f'><img class="scene-art" src="assets/scenes/{id}.jpg" alt="" aria-hidden="true" width="1200" height="800" loading="lazy" decoding="async"><div class="slide-intro"><p class="eyebrow">{sl["topic"]}</p><h2>{sl["question"]}</h2></div><img class="chart" src="{versioned(chart)}" alt="{sl["alt"]}" width="640" height="360"><div class="slide-caption"><p>{sl["description"]}</p><div class="chart-meta">{sl["source"]}</div><a href="{byid[sl["chapter"]]["book"]}">{S["explore_chapter"].format(n=int(sl["chapter"][2:]))} <span aria-hidden="true">↗</span></a></div></article>'
  selectors=''.join(f'<button class="question-selector" data-go="{i}" aria-label="{S["show_question"].format(n=i+1,label=label)}" aria-pressed="{str(i==0).lower()}">{label}</button>' for i,label in enumerate(S['topic_labels']))
  hero=S['hero_html'].replace('{chart}',hero_chart(lang)).replace('{ch1}',byid['ch01']['book']).replace('{slides}',slide_html).replace('{selectors}',selectors)
+ chapters=[r['id'] for r in resources if r['id'].startswith('ch')]
+ assert set(lecture_videos)==set(chapters)=={r['id'] for r in english_podcasts}==set(JAPANESE_OF)   # the strip below the opening: one video and one podcast per chapter, in both languages
+ for name,n in (('chapters',len(chapters)),('appendices',len(resources)-len(chapters)),('videos',len(lecture_videos)),('podcasts',len(JAPANESE_OF))): hero=hero.replace('{'+name+'}',str(n))
+ hero=hero.replace('{minutes}',str(round(lecture_seconds['ch01']/60))).replace('{ch1_video}',lecture_videos['ch01']).replace('{ch1_title}',esc(label_of(byid['ch01'])+': '+title_of(byid['ch01'])))
  def card(r):
   e=text[r['id']]; chapter=r['id'].startswith('ch'); number=r['id'][2:] if chapter else r['id'][-1]
   anchor=f"chapter-{int(number)}" if chapter else f"appendix-{number.lower()}"

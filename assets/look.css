@@ -17,9 +17,10 @@ footer{background:color-mix(in srgb,var(--bg) 60%,#04070f)}.light footer{backgro
 .home-curriculum{background:none}
 
 /* Idea 2. The home page opens with a real chart (issue #36): GDP per person in four countries, which draws itself. The six
-   big questions sit just below, as one wide panel. The chart is hero_chart() in scripts/build_site.py. */
-.hero-data-page{--c-usa:#7cc8ff;--c-jpn:#ff9d8a;--c-chn:#f6b94c;--c-ind:#c4b1ff;overflow:hidden;border-bottom:0;background:radial-gradient(55% 75% at 78% 38%,rgba(70,72,190,.32),transparent 72%),radial-gradient(45% 60% at 30% 100%,rgba(28,108,190,.24),transparent 70%),#080e1c}
-.light .hero-data-page{--c-usa:#1f66e0;--c-jpn:#cf4527;--c-chn:#b06a00;--c-ind:#6b3fd0;background:radial-gradient(55% 75% at 78% 38%,rgba(142,124,240,.18),transparent 72%),radial-gradient(45% 60% at 20% 100%,rgba(76,160,240,.16),transparent 70%),#f7f9fe}
+   big questions sit just below, as one wide panel. The chart is hero_chart() in scripts/build_site.py; assets/hero-chart.js
+   reads any year and adds Bolivia and Chile (issue #48). */
+.hero-data-page{--c-usa:#7cc8ff;--c-jpn:#ff9d8a;--c-chn:#f6b94c;--c-ind:#c4b1ff;--c-bol:#5fdca0;--c-chl:#ff9fd8;overflow:hidden;border-bottom:0;background:radial-gradient(55% 75% at 78% 38%,rgba(70,72,190,.32),transparent 72%),radial-gradient(45% 60% at 30% 100%,rgba(28,108,190,.24),transparent 70%),#080e1c}
+.light .hero-data-page{--c-usa:#1f66e0;--c-jpn:#cf4527;--c-chn:#b06a00;--c-ind:#6b3fd0;--c-bol:#0b7a4b;--c-chl:#b8207f;background:radial-gradient(55% 75% at 78% 38%,rgba(142,124,240,.18),transparent 72%),radial-gradient(45% 60% at 20% 100%,rgba(76,160,240,.16),transparent 70%),#f7f9fe}
 .hero-data-page .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);grid-template-areas:"copy chart" "author chart";grid-template-rows:auto;gap:28px 40px;padding-block:64px 30px}
 .hero-data-page .hero-description{max-width:520px}
 .hero-data-page .hero-author{justify-self:start;padding:14px 22px 14px 14px;border:1px solid var(--line);border-radius:18px;background:rgba(10,18,38,.55)}
@@ -27,6 +28,7 @@ footer{background:color-mix(in srgb,var(--bg) 60%,#04070f)}.light footer{backgro
 .hero-data{grid-area:chart;align-self:center;min-width:0;margin:0}
 .hero-data figcaption{display:flex;flex-direction:column;gap:4px;margin:0 0 6px 34px;color:var(--text);font-size:22px;line-height:1.3}
 .hero-data figcaption strong{font-family:var(--serif,serif);font-weight:600}.hero-data figcaption strong:lang(ja){word-break:keep-all}   /* Japanese breaks at the <wbr> marks of ja.json */
+.hero-data figcaption em{color:var(--text);font-size:16.5px;font-style:normal;line-height:1.5}.hero-data figcaption em:lang(ja){word-break:keep-all}.hero-data figcaption em b{color:var(--gold-label);font-weight:700}   /* the takeaway */
 .hero-data figcaption span{color:var(--muted);font-size:14px;line-height:1.5}
 .hero-data p{margin:4px 0 0 34px;color:var(--muted);font-size:13px;line-height:1.6}.hero-data p a{color:var(--text);font-weight:600;white-space:nowrap}
 .hero-data svg{display:block;width:100%;height:auto;overflow:visible}
@@ -36,7 +38,33 @@ footer{background:color-mix(in srgb,var(--bg) 60%,#04070f)}.light footer{backgro
 .hero-data .glow{fill:none;stroke:var(--c);stroke-width:14;stroke-linejoin:round;opacity:.16}
 .hero-data .area{fill:var(--c);opacity:.07}.hero-data circle{fill:var(--c)}
 .hero-data .name{fill:var(--c);font-size:17px;font-weight:600}
-.country-usa{--c:var(--c-usa)}.country-jpn{--c:var(--c-jpn)}.country-chn{--c:var(--c-chn)}.country-ind{--c:var(--c-ind)}
+.country-usa{--c:var(--c-usa)}.country-jpn{--c:var(--c-jpn)}.country-chn{--c:var(--c-chn)}.country-ind{--c:var(--c-ind)}.country-bol{--c:var(--c-bol)}.country-chl{--c:var(--c-chl)}
+.hero-data .is-off{display:none}
+/* Reading a year: the line and the dots on the chart, the slider under it (as wide as the plot), and the list of incomes in
+   the empty corner of the chart; on phones the list has its own place under the slider and always shows. */
+.hero-plot{position:relative}.hero-plot svg{touch-action:pan-y}
+.is-live .hero-plot svg{cursor:crosshair}
+.hero-data .cursor{stroke:var(--text);stroke-width:1.5;stroke-dasharray:4 5;opacity:0}.hero-data .at{stroke:var(--bg);stroke-width:3;opacity:0}
+.is-reading .cursor{opacity:.65}.is-reading .at{opacity:1}
+.hero-reading{position:absolute;top:5%;left:8%;padding:7px 11px;border:1px solid var(--line);border-radius:11px;background:color-mix(in srgb,var(--surface) 88%,transparent);font-size:12.5px;line-height:1.45;white-space:nowrap;pointer-events:none;visibility:hidden;opacity:0;transition:opacity .15s,visibility .15s}
+.is-reading .hero-reading{visibility:visible;opacity:1}
+.hero-reading strong{color:var(--text);font-size:14px}.hero-reading ul{list-style:none;margin:0;padding:0}
+.hero-reading li:not(.is-off){display:flex;align-items:center;gap:8px;margin:0;color:var(--muted)}
+.hero-reading li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--c)}
+.hero-reading b{margin-left:auto;padding-left:14px;color:var(--text);font-weight:600;font-variant-numeric:tabular-nums}
+.hero-year{display:flex;align-items:center;gap:12px;margin:-4px 0 0 calc(6.22% - 10px)}
+.hero-year input{flex:none;width:calc(77.1%/.9378 + 12px);max-width:calc(100% - 60px);height:36px;margin:0;background:none;cursor:pointer;-webkit-appearance:none;appearance:none}
+.hero-year input::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--blue) calc(var(--done,1)*100%),var(--line) 0)}
+.hero-year input::-moz-range-track{height:4px;border-radius:2px;background:var(--line)}.hero-year input::-moz-range-progress{height:4px;border-radius:2px;background:var(--blue)}
+.hero-year input::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-8px;border:4px solid var(--bg);border-radius:50%;background:var(--blue);box-shadow:0 0 0 1.5px var(--blue)}
+.hero-year input::-moz-range-thumb{box-sizing:border-box;width:20px;height:20px;border:4px solid var(--bg);border-radius:50%;background:var(--blue);box-shadow:0 0 0 1.5px var(--blue)}
+.hero-year output{color:var(--text);font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.hero-add{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0 10px 34px;color:var(--muted);font-size:13.5px}
+.hero-add>span{margin-right:4px}
+.hero-add button{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:6px 14px;border:1px solid color-mix(in srgb,var(--c) 45%,var(--line));border-radius:999px;background:none;color:var(--c);font:inherit;font-weight:600;cursor:pointer;transition:background .18s}
+.hero-add button::before{content:"+";font-size:16px;line-height:1}.hero-add button:hover{background:color-mix(in srgb,var(--c) 12%,transparent)}
+.hero-add button[aria-pressed=true]{background:color-mix(in srgb,var(--c) 20%,transparent);border-color:var(--c)}.hero-add button[aria-pressed=true]::before{content:"✓";font-size:13px}
+.hero-data:not(.is-live) :is(.hero-year,.hero-add){visibility:hidden}html:not(.js) .hero-data :is(.hero-year,.hero-add){display:none}
 @media(prefers-reduced-motion:no-preference){.hero-data .line{stroke-dasharray:1;stroke-dashoffset:1;animation:hero-draw 2.2s .2s ease-out forwards}}
 @keyframes hero-draw{to{stroke-dashoffset:0}}
 @media print{.hero-data .line{animation:none;stroke-dasharray:none}}
@@ -57,8 +85,15 @@ footer{background:color-mix(in srgb,var(--bg) 60%,#04070f)}.light footer{backgro
   .questions .question-selectors{flex:1;gap:8px}.questions .question-selector{font-size:13px;min-height:44px}
   .questions .transport{width:auto;margin:0;flex-wrap:nowrap}.questions #rotation-status{margin-left:8px;max-width:130px}
 }
-@media(max-width:1000px){.hero-data-page .hero-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "chart" "author";padding-block:44px 26px}.hero-data figcaption,.hero-data p{margin-left:0}.questions{padding-top:34px}.questions .question-deck{margin-inline:auto}}
-@media(max-width:560px){.hero-data .tick{font-size:22px}.hero-data .value{display:none}.hero-data .name{font-size:25px}.hero-data figcaption{font-size:20px}.hero-data-page .hero-author{justify-self:stretch}}
+@media(max-width:1000px){.hero-data-page .hero-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "chart" "author";padding-block:44px 26px}.hero-data figcaption,.hero-data p,.hero-add{margin-left:0}.questions{padding-top:34px}.questions .question-deck{margin-inline:auto}}
+@media(max-width:560px){.hero-data .tick{font-size:22px}.hero-data .value{display:none}.hero-data .name{font-size:25px}.hero-reading{position:static;visibility:visible;opacity:1;min-width:0;margin:6px 0 12px;padding:10px 14px 12px}.hero-reading ul{display:flex;flex-wrap:wrap;gap:2px 16px}.hero-reading li:not(.is-off){flex:1 1 40%;gap:6px;font-size:12.5px;line-height:1.7}.hero-reading b{padding-left:3px}.hero-year output{display:none}.hero-year input{max-width:none}.hero-add button{min-height:44px;padding-inline:16px}.hero-data figcaption{font-size:20px}.hero-data-page .hero-author{justify-self:stretch}}
+/* The two first steps, side by side: read Chapter 1, or watch its video overview (it plays in full screen, assets/videos.js) */
+.hero-data-page .actions{gap:12px}.hero-data-page .actions .button{padding-inline:16px}.hero-data-page .actions .primary{gap:18px}
+@media(min-width:1001px) and (max-width:1279px){.hero-data-page .actions{display:grid;width:max-content;max-width:100%}}   /* the two buttons as wide as each other when they stack */
+.hero-video{gap:10px;border:1px solid color-mix(in srgb,var(--blue) 50%,var(--line));background:color-mix(in srgb,var(--blue) 9%,transparent);color:var(--text);transition:background .18s,border-color .18s}
+.hero-video:hover{background:color-mix(in srgb,var(--blue) 18%,transparent);border-color:var(--blue)}
+.hero-video svg{flex:none;width:19px;height:19px;color:var(--gold-label)}.hero-video small{font-size:12.5px;font-weight:500;color:var(--muted);white-space:nowrap}
+.hero-data-page .actions .text-link{flex-basis:100%;padding-block:8px}
 
 /* Idea 3. A color for each book part: --part is the part's color. On the home page each part opens with a wide picture
    banner; on the other pages, the cards of a chapter take the color of its part. */

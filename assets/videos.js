@@ -1,11 +1,11 @@
 /* AI Videos: a click on a lecture's picture, or on one of its parts, plays it in full screen on this page. So does a click
-   on a chapter's Video Overview button on the home pages (a.chapter-action[data-video]). The player is
+   on a chapter's Video Overview button on the home pages (a.chapter-action[data-video]) and on the one that opens them (a.hero-video). The player is
    YouTube's, from youtube-nocookie.com, and nothing loads from YouTube before the click. Leaving full screen (Esc), the
    Close button or the end of the lecture brings the reader back to the page, and a lecture left midway resumes there.
    Browsers that cannot show a page element in full screen (iPhones) get the player over the whole window instead. */
 (() => {
   const page = document.querySelector('.videos-page');
-  const overviews = document.querySelectorAll('a.chapter-action[data-video]');
+  const overviews = document.querySelectorAll('a.chapter-action[data-video], a.hero-video');
   if (!page && !overviews.length) return;
   // English defaults; the Spanish and Japanese home pages set window.SITE_I18N (data/i18n/*.json, "js")
   const T = Object.assign({ video_close: 'Close', video_fill: 'Full screen', video_title: '{title}, video lecture' }, window.SITE_I18N || {});
