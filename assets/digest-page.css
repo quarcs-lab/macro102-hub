@@ -47,7 +47,7 @@ header.band .in>*{grid-column:1}
 .digest-banner{position:absolute;z-index:0;grid-row:1/5;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;margin:0;overflow:hidden;background:#070c1a}
 .digest-banner img{position:absolute;top:0;right:0;width:76%;height:100%;object-fit:cover;object-position:60% 45%;-webkit-mask-image:linear-gradient(90deg,transparent 3%,#000 46%);mask-image:linear-gradient(90deg,transparent 3%,#000 46%)}
 .digest-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,12,26,.7),rgba(7,12,26,.5) 48%,rgba(7,12,26,.1) 76%),linear-gradient(0deg,rgba(7,12,26,.85),transparent 40%)}
-.digest-banner span{position:absolute;z-index:1;right:max(5vw,16px);top:26px;font-size:13px;font-weight:600;color:#dbe6fa;text-shadow:0 1px 8px #061020}
+.digest-banner span{display:none}   /* the economies: the tiles just below name them */
 header.band .in>:is(.tab,h1,.dek,.meta){position:relative;z-index:1;color-scheme:dark}
 .tab{margin:72px 0 18px;padding:0;background:none;color:var(--gold-label);font-size:13px;font-weight:650;letter-spacing:.06em;text-transform:uppercase}
 .tab::before{content:"";display:inline-block;width:8px;height:8px;margin:0 12px 1px 4px;border-radius:50%;background:var(--gold-label);box-shadow:0 0 0 4px color-mix(in srgb,var(--gold-label) 22%,transparent)}
@@ -56,6 +56,7 @@ header.band h1{max-width:19em;margin-bottom:20px;color:#f3f6fd}
 header.band .meta{max-width:52em;margin:0;padding-bottom:92px;color:#b9c6de}
 header.band .tiles{position:relative;z-index:1;width:100%;margin-top:-56px}
 .tiles{gap:14px;background:none;border:0}
+@media(min-width:1000px){.tiles{grid-template-columns:repeat(3,1fr)}}
 .tile{background:var(--surface);border:1px solid var(--rule);border-radius:16px;box-shadow:var(--shadow);transition:border-color .2s,transform .2s}
 .tile:hover{border-color:var(--blue);background:var(--surface);transform:translateY(-3px)}
 .tile .n,.reads b{font-family:var(--serif);font-weight:600;letter-spacing:-.02em}
@@ -80,7 +81,7 @@ nav.scroll a:hover,nav.scroll a:focus-visible{background:color-mix(in srgb,var(-
 .panel,.ex{border-radius:16px;border:1px solid var(--rule);background:var(--surface);box-shadow:var(--shadow)}
 .eq{border-radius:0 14px 14px 0;border-left-color:var(--eco,var(--blue))}
 .lab{border:1px solid color-mix(in srgb,var(--eco,var(--blue)) 40%,var(--rule));border-radius:20px;padding:24px;background:var(--surface);box-shadow:var(--shadow)}
-.reads{gap:10px;background:none}.reads div{border:1px solid var(--rule);border-radius:12px;background:color-mix(in srgb,var(--panel) 60%,transparent)}
+.reads{gap:10px;background:none;margin-bottom:14px}.reads div{border:1px solid var(--rule);border-radius:12px;background:color-mix(in srgb,var(--panel) 60%,transparent)}
 button{border-radius:10px;border:1px solid var(--rule);background:color-mix(in srgb,var(--blue) 9%,var(--surface));font-size:14px}
 button:hover{border-color:var(--blue)}
 button.p{background:linear-gradient(115deg,#2563eb,#6741cf);color:#fff;border-color:transparent}
@@ -93,7 +94,7 @@ pre{border-radius:14px}
 button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline-color:var(--blue)}
 
 @media(max-width:760px){
-  .digest-banner{bottom:0}.digest-banner img{width:100%;-webkit-mask-image:none;mask-image:none}.digest-banner span{display:none}
+  .digest-banner{bottom:0}.digest-banner img{width:100%;-webkit-mask-image:none;mask-image:none}
   .digest-banner::after{background:linear-gradient(90deg,rgba(7,12,26,.86),rgba(7,12,26,.62)),linear-gradient(0deg,rgba(7,12,26,.92),transparent 50%)}
   .tab{margin-top:44px}.dek{font-size:16px}header.band .meta{padding-bottom:78px}
   .case-head.has-art{min-height:240px;border-radius:16px}.case-head.has-art>div{padding:24px 24px 22px 28px}
