@@ -1,5 +1,5 @@
 {
-  "page_title": "AIノートブック",
+  "page_title": "AI Geminiノートブック",
   "page_description": "Data Science and Macroeconomic ModelsのGeminiノートブックで学びましょう。本の21章をもとに、引用つきで答え、クイズ、フラッシュカード、動画も作れるAIです。開き方、学び方、授業での使い方を紹介します。",
   "copy": "コピー",
   "copied": "コピーしました",
@@ -7,10 +7,10 @@
   "read_book": "本を読む",
   "routes_label": "どこから始めるか選ぶ",
   "hero": {
-    "eyebrow": "AIノートブック · Gemini Notebook",
+    "eyebrow": "AI Geminiノートブック · Google提供",
     "title": "本を読んだAIと<br><span>一緒に学ぶ。</span>",
     "lead": "ノートブック<em>Data science and macroeconomics</em>には、本の21章が入っています。質問すると、その章をもとに答え、番号つきの引用を開けば、使われた箇所をそのまま読めます。",
-    "open": "AIノートブックを開く",
+    "open": "AI Geminiノートブックを開く",
     "start": "使い方",
     "facts": ["ソースは<b>21</b>章", "Googleアカウントで<b>無料</b>", "<b>引用つき</b>の回答"],
     "alt": "夜の机の上で開いた本から光の糸が伸び、宙に浮かぶノートと白紙のカードへつながっている。窓の外には港町の夜景。"
@@ -88,7 +88,7 @@
     "lead": "ノートブックは説明し、サイトでは聞いて、モデルを動かして、データを見ることができます。一緒に使いましょう。",
     "cards": [
       {"href": "podcasts-ja.html", "title": "AIポッドキャスト", "text": "章のポッドキャストを日本語で聞き、わからなかったところをノートブックに質問します。"},
-      {"href": "figure-apps.html", "title": "図表アプリ", "text": "図の中でモデルのパラメータを動かし、なぜ曲線が動いたかをノートブックに質問します。"},
+      {"href": "figure-apps.html", "title": "モデルアプリ", "text": "図の中でモデルのパラメータを動かし、なぜ曲線が動いたかをノートブックに質問します。"},
       {"href": "data-apps.html", "title": "データアプリ", "text": "章が使う実際のデータを見て、どのモデルがそのパターンを説明するかを質問します。"},
       {"href": "index.html#curriculum", "title": "章のクイズとスライド", "text": "ホームページの各章カードから、クイズ、スライド、Colabノートブックに進めます。"},
       {"href": "digest.html", "title": "マクロダイジェスト", "text": "今週のニュースを本のモデルで読み解きます。ノートブックは章を知っていますが、ニュースは知りません。ダイジェストが両者をつなぎます。"},

@@ -1,5 +1,5 @@
 {
-  "page_title": "Cuaderno de IA",
+  "page_title": "Cuaderno de IA Gemini",
   "page_description": "Estudia Data Science and Macroeconomic Models con su cuaderno de Gemini: una IA que responde a partir de los 21 capítulos del libro, con citas, cuestionarios, tarjetas y vídeos. Cómo abrirlo, estudiar con él y usarlo en clase.",
   "copy": "Copiar",
   "copied": "Copiado",
@@ -7,10 +7,10 @@
   "read_book": "Leer el libro",
   "routes_label": "Elige por dónde empezar",
   "hero": {
-    "eyebrow": "Cuaderno de IA · Gemini Notebook",
+    "eyebrow": "Cuaderno de IA Gemini · de Google",
     "title": "Estudia con una IA que <span>ha leído el libro.</span>",
     "lead": "El cuaderno <em>Data science and macroeconomics</em> contiene los 21 capítulos del libro. Hazle una pregunta y responde a partir de esos capítulos, con citas numeradas que puedes abrir para leer el pasaje que usó.",
-    "open": "Abrir el cuaderno de IA",
+    "open": "Abrir el cuaderno de IA Gemini",
     "start": "Cómo usarlo",
     "facts": ["<b>21</b> capítulos como fuentes", "<b>Gratis</b> con una cuenta de Google", "Respuestas <b>con citas</b>"],
     "alt": "Un libro abierto sobre un escritorio de noche lanza hilos de luz hacia un cuaderno flotante y tarjetas en blanco, con una ciudad portuaria tras la ventana."
@@ -88,7 +88,7 @@
     "lead": "El cuaderno explica; el sitio te deja escuchar, mover los modelos y mirar los datos. Úsalos juntos.",
     "cards": [
       {"href": "podcasts.html", "title": "Pódcasts de IA", "text": "Escucha un capítulo (en inglés) y luego pregunta al cuaderno por la parte que no seguiste."},
-      {"href": "figure-apps.html", "title": "Apps de figuras", "text": "Mueve los parámetros de un modelo en una figura y luego pregunta al cuaderno por qué se desplazó la curva."},
+      {"href": "figure-apps.html", "title": "Apps de modelos", "text": "Mueve los parámetros de un modelo en una figura y luego pregunta al cuaderno por qué se desplazó la curva."},
       {"href": "data-apps.html", "title": "Apps de datos", "text": "Mira los datos reales que usa un capítulo y luego pregunta qué modelo explica el patrón."},
       {"href": "index.html#curriculum", "title": "Cuestionarios y diapositivas", "text": "Cada tarjeta de capítulo de la página de inicio enlaza a su cuestionario, sus diapositivas y su cuaderno de Colab."},
       {"href": "digest.html", "title": "Resumen macro", "text": "Las noticias de la semana leídas con los modelos del libro. El cuaderno conoce los capítulos, no las noticias: el resumen une ambos."},

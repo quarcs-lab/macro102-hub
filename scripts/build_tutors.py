@@ -1,4 +1,4 @@
-# The AI notebook page (tutors.html, es/tutors.html, ja/tutors.html): how to study with the book's Gemini notebook.
+# The AI Gemini Notebook page (tutors.html, es/tutors.html, ja/tutors.html): how to study with the book's Gemini notebook.
 # Run by build_site.py (exec, in its namespace: page, esc, BOOK, HUB, R, TUTORS, LANGS, json). Every visible string is
 # in data/tutors/<lang>.json, so the three pages share this one template. The page reuses the For AI page's
 # components (assets/ai.css, assets/ai.js for the Copy buttons) plus assets/tutors.css. Images: assets/tutors/hero.webp
