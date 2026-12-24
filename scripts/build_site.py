@@ -24,7 +24,22 @@ player_assets='<link rel="stylesheet" href="audio-player/podcast-player.css"><sc
 # every other page is English only. data/i18n/<lang>.json holds the home page's strings.
 LANGS=('en','es','ja')
 # Chapters whose video lecture is on YouTube: their home-page cards get a Video Overview button (assets/videos.js)
-lecture_videos={v['id']:v['youtube_id'] for v in json.loads((R/'data/videos.json').read_text())['videos'] if v['status']=='published'} if (R/'data/videos.json').is_file() else {}
+lectures=[v for v in json.loads((R/'data/videos.json').read_text())['videos'] if v['status']=='published'] if (R/'data/videos.json').is_file() else []
+lecture_videos={v['id']:v['youtube_id'] for v in lectures}; lecture_seconds={v['id']:v['duration'] for v in lectures}
+# The icons of the chapter buttons, drawn once per home page and reused by every card (<use href="#act-...">)
+ICONS={
+ 'read':'<path d="M12 6.5C10.2 5 7.6 4.5 3.5 4.5v13.5c4.1 0 6.7.5 8.5 2 1.8-1.5 4.4-2 8.5-2V4.5c-4.1 0-6.7.5-8.5 2zM12 6.5V20"/>',
+ 'code':'<path d="m8 7.5-4.5 4.5L8 16.5M16 7.5l4.5 4.5-4.5 4.5M13.7 5l-3.4 14"/>',
+ 'video':'<path fill="currentColor" d="M8.5 5.8v12.4a.6.6 0 0 0 .9.5l9.8-6.2a.6.6 0 0 0 0-1L9.4 5.3a.6.6 0 0 0-.9.5z"/>',
+ 'podcast':'<path d="M4 15.5V12a8 8 0 0 1 16 0v3.5"/><rect x="3.5" y="13.5" width="4" height="6.5" rx="1.8" fill="currentColor"/><rect x="16.5" y="13.5" width="4" height="6.5" rx="1.8" fill="currentColor"/>',
+ 'data':'<path d="M3.5 20.5h17"/><g fill="currentColor"><rect x="5" y="12.5" width="3" height="5" rx=".6"/><rect x="10.5" y="8.5" width="3" height="9" rx=".6"/><rect x="16" y="4" width="3" height="13.5" rx=".6"/></g>',
+ 'figure':'<path d="M3.5 3.5v17h17"/><path d="M7 5.5c1.5 6 5 9.5 12 10.5M7 16c7-1 10.5-4.5 12-10.5"/>',
+ 'slides':'<path d="M3 4.5h18M4.5 4.5V15a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1V4.5M12 16v2M8.5 20.5 12 18l3.5 2.5M8.5 12V9.5M12 12V8M15.5 12v-1.5"/>',
+ 'live':'<path d="M9.5 12.5V5.7a1.7 1.7 0 0 1 3.4 0v5l4.3.9a2 2 0 0 1 1.6 2.2l-.6 4.2a2.8 2.8 0 0 1-2.8 2.5h-2.7a3.5 3.5 0 0 1-2.7-1.3l-3.7-4.7a1.5 1.5 0 0 1 2.2-2z"/><path d="M6.8 7.5a4.5 4.5 0 0 1 8.8-1.8"/>',
+ 'quiz':'<circle cx="12" cy="12" r="8.5"/><path d="m8.3 12.3 2.5 2.5 5-5.3"/>',
+ 'full':'<path d="M4.5 9V4.5H9M15 4.5h4.5V9M19.5 15v4.5H15M9 19.5H4.5V15"/>',
+ 'open':'<path d="m6 9.5 6 6 6-6"/>'}
+SPRITE='<svg class="act-sprite" width="0" height="0" aria-hidden="true">'+''.join(f'<symbol id="act-{n}" viewBox="0 0 24 24">{d}</symbol>' for n,d in ICONS.items())+'</svg>'
 I18N={lang:json.loads((R/f'data/i18n/{lang}.json').read_text()) for lang in LANGS}
 HUB='https://quarcs-lab.github.io/macro102-hub/'
 def relocate(s):
@@ -91,23 +106,37 @@ def home(lang):
   e=text[r['id']]; chapter=r['id'].startswith('ch'); number=r['id'][2:] if chapter else r['id'][-1]
   anchor=f"chapter-{int(number)}" if chapter else f"appendix-{number.lower()}"
   label=label_of(r); title=title_of(r)
-  actions=[('↗',K['read_chapter'] if chapter else K['read_appendix'],r['book']),('</>',K['open_notebook'],r['colab'])]
-  if r.get('slides'): actions.append(('▤',K['slides'],r['slides']))
-  if r.get('ahaslides'): actions.append(('◉',K['interactive_slides'],r['ahaslides']))   # the AhaSlides deck (/write-ahaslides)
-  if r['id'] in lecture_videos: actions.append(('▶\ufe0e',K['video'],f'videos.html#{anchor}'))   # plays here in full screen; without JavaScript it opens the lecture's card on AI Videos
-  if r.get('quiz'): actions.append(('✓',K['quiz'],r['quiz']))   # the chapter quiz (/write-quiz), next to the slides
-  for kind,key,icon in [('data','data_apps','↗'),('model','figure_apps','↗')]:
-   if kind in r['apps']: actions.append((icon,K[key],r['apps'][kind]['url']))
-  def opens(url): return f'data-video="{esc(lecture_videos[r["id"]])}" data-title="{esc(label+": "+title)}" aria-haspopup="dialog"' if url.startswith('videos.html#') else 'target="_blank" rel="noopener"'
-  links=''.join(f'<a class="chapter-action{ " chapter-action-primary" if i==0 else ""}" href="{esc(url)}" {opens(url)}><span aria-hidden="true">{esc(icon)}</span>{text_}</a>' for i,(icon,text_,url) in enumerate(actions))
-  player=players.get(r['id'],'').replace('Listen AI Podcast',S['listen'])
-  if player and not en: player=localize_player(player,lang,r,label,title)
+  # The card's buttons, in three rows (assets/home.css): read or run the chapter; watch or listen; the study tools.
+  # Every button has its own icon (ICONS) and color (its act-* class).
+  icon=lambda n:f'<svg class="act-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#act-{n}"/></svg>'
+  minutes=lambda seconds:K['minutes'].format(n=round(seconds/60))
+  def action(kind,name,text_,url,extra='',mark='',row='tool'):
+   opens=extra or 'target="_blank" rel="noopener"'
+   return f'<a class="chapter-action act-{row} act-{kind}" href="{esc(url)}" {opens}><span class="act-chip">{icon(name)}</span><span class="act-text">{text_}</span>{mark}</a>'
+  arrow='<span class="act-mark" aria-hidden="true">↗</span>'
+  main=action('read','read',K['read_chapter'] if chapter else K['read_appendix'],r['book'],mark=arrow,row='main')+action('code','code',K['open_notebook'],r['colab'],mark=arrow,row='main')
+  media=''
+  if r['id'] in lecture_videos:   # plays here in full screen; without JavaScript it opens the lecture's card on AI Videos
+   media+=action('video','video',f'{K["video"]}<small>{minutes(lecture_seconds[r["id"]])}</small>',f'videos.html#{anchor}',f'data-video="{esc(lecture_videos[r["id"]])}" data-title="{esc(label+": "+title)}" aria-haspopup="dialog"',f'<span class="act-mark">{icon("full")}</span>','media')
+  player=players.get(r['id'],'')
+  if player:   # opens the player below the buttons: podcast-player.js looks for this button inside the .podcast-widget
+   controls=re.search(r'data-podcast-toggle aria-expanded="false" aria-controls="[^"]+"',player).group(0)
+   media+=f'<button type="button" class="chapter-action act-media act-podcast" {controls}><span class="act-chip">{icon("podcast")}</span><span class="act-text">{S["listen"]}<small>{minutes(r["podcast"]["duration"])}</small></span><span class="act-mark">{icon("open")}</span></button>'
+  tools=[action(kind,kind,K[key],r['apps'][app]['url']) for app,kind,key in [('data','data','data_apps'),('model','figure','figure_apps')] if app in r['apps']]
+  if r.get('slides'): tools.append(action('slides','slides',K['slides'],r['slides']))
+  if r.get('ahaslides'): tools.append(action('live','live',K['interactive_slides'],r['ahaslides']))   # the AhaSlides deck (/write-ahaslides)
+  if r.get('quiz'): tools.append(action('quiz','quiz',K['quiz'],r['quiz']))   # the chapter quiz (/write-quiz)
+  links=f'<div class="chapter-actions"><div class="act-row">{main}</div>'+(f'<div class="act-row">{media}</div>' if media else '')+f'<div class="act-tools act-tools-{len(tools)}">{"".join(tools)}</div></div>'
+  if player:
+   player,placed=re.subn(r'<div class="podcast-launch-row">.*?</div>',lambda m:links,player,count=1,flags=re.S); assert placed==1,r['id']
+   links=''
+   if not en: player=localize_player(player,lang,r,label,title)
   tag=f'<span class="chapter-tag">{K["start_here"]}</span>' if r['id']=='ch01' else ''
   search=label+' '+title+' '+e['question']+' '+group_of(r)
   if not en: search=r['label']+' '+search+' '+r['title']   # English chapter numbers and titles match too
-  return f'''<article id="{anchor}" class="chapter-card resource" data-topic="{esc(group_of(r))}" data-search="{esc(search)}" aria-labelledby="title-{r['id']}"><div class="chapter-top"><span class="chapter-number">{number}</span><span class="chapter-method">{esc(title)}</span>{tag}</div><div class="chapter-story"><h3 id="title-{r['id']}">{esc(e['question'])}</h3><p>{esc(e['introduction'])}</p></div><a class="chapter-thumb" href="{esc(r['mindmap'])}" data-map-title="{esc(label+': '+title)}" aria-label="{esc(K['enlarge'].format(label=label))}" target="_blank" rel="noopener"><img src="{r['preview']}" alt="{esc(K['map_alt'].format(label=label,title=title))}" loading="lazy" width="900" height="600"><span class="art-caption">{K['map_caption']} <span aria-hidden="true">↗</span></span></a><div class="chapter-actions">{links}</div>{player}</article>'''
+  return f'''<article id="{anchor}" class="chapter-card resource" data-topic="{esc(group_of(r))}" data-search="{esc(search)}" aria-labelledby="title-{r['id']}"><div class="chapter-top"><span class="chapter-number">{number}</span><span class="chapter-method">{esc(title)}</span>{tag}</div><div class="chapter-story"><h3 id="title-{r['id']}">{esc(e['question'])}</h3><p>{esc(e['introduction'])}</p></div><a class="chapter-thumb" href="{esc(r['mindmap'])}" data-map-title="{esc(label+': '+title)}" aria-label="{esc(K['enlarge'].format(label=label))}" target="_blank" rel="noopener"><img src="{r['preview']}" alt="{esc(K['map_alt'].format(label=label,title=title))}" loading="lazy" width="900" height="600"><span class="art-caption">{K['map_caption']} <span aria-hidden="true">↗</span></span></a>{links}{player}</article>'''
  search=f'<div class="filter-bar"><label>{S["search_label"].format(label=S["search_target"])}<input type="search" id="resource-search" placeholder="{S["search_placeholder"]}"></label><label>{S["topic_label"]}<select id="topic-filter"><option value="">{S["all_topics"]}</option>'+''.join(f'<option>{esc(g)}</option>' for g in dict.fromkeys(group_of(r) for r in resources))+'</select></label><p id="result-count" role="status"></p></div>'
- directory='<section class="home-curriculum" id="curriculum" aria-labelledby="curriculum-title"><div class="shell"><span id="chapters" class="anchor-alias"></span><div class="section-heading curriculum-heading"><div>'+S['curriculum_heading_html']+'</div>'+search+player_assets
+ directory='<section class="home-curriculum" id="curriculum" aria-labelledby="curriculum-title"><div class="shell"><span id="chapters" class="anchor-alias"></span><div class="section-heading curriculum-heading"><div>'+S['curriculum_heading_html']+'</div>'+search+player_assets+SPRITE
  for group in dict.fromkeys(r['group'] for r in resources if r['id'].startswith('ch')):
   name=group if en else groups[group]
   directory+=f'<section class="curriculum-group" aria-label="{esc(name)}"><h3 class="group-title">{esc(name)}</h3><div class="chapter-grid">'+''.join(card(r) for r in resources if r['group']==group)+'</div></section>'

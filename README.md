@@ -41,6 +41,8 @@ cd ../macro102 && .venv/bin/python -I .claude/skills/create-video-lectures/scrip
 cd ../macro102-hub && python3 scripts/build_site.py && python3 scripts/check_site.py
 ```
 
+The buttons on each home-page card come in three rows: read the chapter or open its Colab notebook; watch the video or listen to the podcast (the two largest, with their length); and the study tools (Data Apps, Figure Apps, Slides, Interactive Slides, Quiz) as small tiles. `card()` in `scripts/build_site.py` writes them, `ICONS` there holds their icons (one SVG sprite per page), and the `act-*` classes in `assets/home.css` give each its color and lay the rows out by the width of the card. The podcast button must stay inside the card's `.podcast-widget`, where `podcast-player.js` looks for it.
+
 The home pages reuse this player for the Video Overview button on each chapter card:
 
 - `build_site.py` adds the button to the chapters that `data/videos.json` marks `published`, so a new lecture gets its button at the next build. The appendices have no lectures and no button.

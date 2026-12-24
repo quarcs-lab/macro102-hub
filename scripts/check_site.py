@@ -148,6 +148,10 @@ for lang in ('','es/','ja/'):
  found={m[1]:re.findall(r'href="(?:\.\./)?videos\.html#chapter-(\d+)" data-video="([^"]+)"',m[0]) for m in re.finditer(r'<article id="chapter-(\d+)".*?</article>',hp,re.S)}
  for n,buttons in found.items():
   if buttons!=([(n,lectures[f'ch{int(n):02d}'])] if f'ch{int(n):02d}' in lectures else []):errors.append(f'{lang}index.html: the Video Overview button of Chapter {n} is missing or opens another lecture')
+ for m in re.finditer(r'<article id="((?:chapter|appendix)-\w+)".*?</article>',hp,re.S):   # every card has its button rows, with the podcast button on the chapters
+  if m[0].count('<div class="chapter-actions">')!=1 or m[0].count('data-podcast-toggle')!=m[1].startswith('chapter') or 'act-read' not in m[0] or 'act-code' not in m[0]:errors.append(f'{lang}index.html: the buttons of {m[1]} are incomplete')
+ for icon in set(re.findall(r'<use href="#(act-\w+)"',hp)):
+  if hp.count(f'<symbol id="{icon}"')!=1:errors.append(f'{lang}index.html: button icon {icon} is missing')
  shown=hp.count('data-video="')
  if shown!=len(lectures):errors.append(f'{lang}index.html: {shown} Video Overview buttons for {len(lectures)} published lectures')
  if re.search(r'href="https?://(www\.)?(youtu\.be|youtube\.com)',hp):errors.append(f'{lang}index.html: links to YouTube (the lectures play on the page)')
