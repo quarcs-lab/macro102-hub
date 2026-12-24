@@ -4,7 +4,7 @@ setTimeout(async()=>{const q=new URLSearchParams(location.search);const out=[];
 for(const spec of q.get('v').split(';')){const[lang,w,theme,acts='']=spec.split(',');localStorage.setItem('macro102-theme',theme);localStorage.setItem('theme',theme);
 const f=document.createElement('iframe');f.width=w;f.height=q.get('h')||620;if(acts.includes('n'))f.sandbox='allow-same-origin';f.src=L[lang];document.body.append(f);await new Promise(r=>f.onload=r);await new Promise(r=>setTimeout(r,400));
 const d=f.contentDocument;d.documentElement.classList.toggle('light',theme=='light');const fig=d.querySelector('.hero-data');const h0=fig.getBoundingClientRect().height;
-if(!acts.includes('n')){const s=fig.querySelector('input');
+if(!acts.includes('n')&&fig.querySelector('.hero-scale')){const s=fig.querySelector('input');
 if(acts.includes('b'))fig.querySelector('[data-add=BOL]').click();if(acts.includes('c'))fig.querySelector('[data-add=CHL]').click();if(acts.includes('r'))fig.querySelector('.hero-scale').click();
 const y=acts.match(/y(\d+)/);if(y){s.value=y[1];s.dispatchEvent(new f.contentWindow.Event('input'))}}
 await new Promise(r=>setTimeout(r,3000));fig.scrollIntoView({block:'start',behavior:'instant'});
