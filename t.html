@@ -9,5 +9,5 @@ if(acts.includes('b'))fig.querySelector('[data-add=BOL]').click();if(acts.includ
 const y=acts.match(/y(\d+)/);if(y){s.value=y[1];s.dispatchEvent(new f.contentWindow.Event('input'))}}
 await new Promise(r=>setTimeout(r,3000));fig.scrollIntoView({block:'start',behavior:'instant'});
 const e=d.documentElement;const ls=[...fig.querySelectorAll('g[data-country]:not(.is-off) .label')].map(g=>g.getBoundingClientRect()).sort((a,b)=>a.top-b.top);let ov=0;for(let i=1;i<ls.length;i++)if(ls[i].top<ls[i-1].bottom-3)ov++;
-out.push([spec,'h '+h0.toFixed(0)+'>'+fig.getBoundingClientRect().height.toFixed(0),'side '+(e.scrollWidth-e.clientWidth),'overlap '+ov,'page '+e.scrollHeight,fig.querySelector('em').textContent].join(' | '))}
+out.push([spec,'h '+h0.toFixed(0)+'>'+fig.getBoundingClientRect().height.toFixed(0),'side '+(e.scrollWidth-e.clientWidth),'overlap '+ov,'page '+e.scrollHeight,[...fig.children,...fig.querySelector('figcaption').children].map(c=>(c.className||c.tagName)+Math.round(c.getBoundingClientRect().height)).join(' ')].join(' | '))}
 document.getElementById('s').remove();const p=document.createElement('pre');p.textContent='RESULT\n'+out.join('\n');document.body.append(p)},3000)</script>
