@@ -1,5 +1,5 @@
 <!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0;background:#888;display:flex;gap:10px;flex-wrap:wrap}iframe{border:0;background:#fff}</style><p id=s>Loading</p><script>
-const L={en:'index.html',es:'es/index.html',ja:'ja/index.html'};
+const L={en:'index.html',es:'es/index.html',ja:'ja/index.html',oen:'old.html',oes:'es/old.html',oja:'ja/old.html'};
 setTimeout(async()=>{const q=new URLSearchParams(location.search);const out=[];
 for(const spec of q.get('v').split(';')){const[lang,w,theme,acts='']=spec.split(',');localStorage.setItem('macro102-theme',theme);localStorage.setItem('theme',theme);
 const f=document.createElement('iframe');f.width=w;f.height=q.get('h')||620;if(acts.includes('n'))f.sandbox='allow-same-origin';f.src=L[lang];document.body.append(f);await new Promise(r=>f.onload=r);await new Promise(r=>setTimeout(r,400));

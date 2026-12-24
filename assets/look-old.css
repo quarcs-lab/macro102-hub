@@ -1,0 +1,252 @@
+/* Idea 1. Night-sky background: a deeper page, lighter cards, and soft blue and violet glows that stay in place while
+   the page scrolls. Light mode gets a pale dawn version. */
+:root{--bg:#0a1020;--surface:#18243d;--surface2:#22314f;--text:#e8edf8;--muted:#b1bed7;--line:rgba(164,186,230,.2);--shadow:0 24px 70px rgba(2,6,18,.45)}
+html.light{--bg:#f5f8fd;--surface:#fff;--surface2:#eaf0fa;--text:#1b2740;--muted:#4d5c75;--line:rgba(51,71,110,.18);--shadow:0 20px 60px rgba(41,69,120,.1)}
+html{background:var(--bg)}
+body{position:relative;background:transparent}
+body::before,body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none}
+body::before{background:radial-gradient(60% 55% at 88% 4%,rgba(92,84,214,.3),transparent 70%),radial-gradient(52% 50% at 4% 30%,rgba(28,108,190,.22),transparent 70%),radial-gradient(60% 50% at 70% 104%,rgba(34,102,180,.2),transparent 70%)}
+body::after{background-image:radial-gradient(1.2px 1.2px at 8% 14%,#dfe9ff,transparent),radial-gradient(1px 1px at 21% 38%,#b9ccf5,transparent),radial-gradient(1.4px 1.4px at 34% 9%,#eef3ff,transparent),radial-gradient(1px 1px at 47% 27%,#c8d6f8,transparent),radial-gradient(1px 1px at 58% 12%,#dfe9ff,transparent),radial-gradient(1.4px 1.4px at 69% 33%,#c9c0ff,transparent),radial-gradient(1px 1px at 78% 18%,#eef3ff,transparent),radial-gradient(1.2px 1.2px at 91% 41%,#c8d6f8,transparent),radial-gradient(1px 1px at 96% 11%,#dfe9ff,transparent);opacity:.55}
+.light body::before{background:radial-gradient(60% 55% at 90% 0,rgba(142,124,240,.17),transparent 70%),radial-gradient(50% 50% at 2% 26%,rgba(76,160,240,.16),transparent 70%),radial-gradient(60% 45% at 65% 104%,rgba(246,185,76,.1),transparent 70%)}
+.light body::after{display:none}
+.header{background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(16px)}
+footer{background:color-mix(in srgb,var(--bg) 60%,#04070f)}.light footer{background:#e9eff9}
+.chapter-card,.apps-chapter-card,.snap-card,.inside-grid li,.digest-cases li,.followup,.tk-card,.ai-card,.ai-route,.pillars li{box-shadow:0 14px 40px rgba(2,6,18,.28)}
+.light :is(.chapter-card,.apps-chapter-card,.snap-card,.inside-grid li,.digest-cases li,.followup,.tk-card,.ai-card,.ai-route,.pillars li){box-shadow:0 10px 32px rgba(41,69,120,.08)}
+.digest-layers{background:color-mix(in srgb,var(--surface) 55%,transparent)}
+.home-curriculum{background:none}
+
+/* Idea 2. The home page opens with a real chart (issue #36): GDP per person in four countries, which draws itself. The six
+   big questions sit just below, as one wide panel. The chart is hero_chart() in scripts/build_site.py; assets/hero-chart.js
+   reads any year and adds Bolivia and Chile (issue #48). */
+.hero-data-page{--c-usa:#7cc8ff;--c-jpn:#ff9d8a;--c-chn:#f6b94c;--c-ind:#c4b1ff;--c-bol:#5fdca0;--c-chl:#ff9fd8;overflow:hidden;border-bottom:0;background:radial-gradient(55% 75% at 78% 38%,rgba(70,72,190,.32),transparent 72%),radial-gradient(45% 60% at 30% 100%,rgba(28,108,190,.24),transparent 70%),#080e1c}
+.light .hero-data-page{--c-usa:#1f66e0;--c-jpn:#cf4527;--c-chn:#b06a00;--c-ind:#6b3fd0;--c-bol:#0b7a4b;--c-chl:#b8207f;background:radial-gradient(55% 75% at 78% 38%,rgba(142,124,240,.18),transparent 72%),radial-gradient(45% 60% at 20% 100%,rgba(76,160,240,.16),transparent 70%),#f7f9fe}
+.hero-data-page .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);grid-template-areas:"copy chart" "author chart";grid-template-rows:auto;gap:28px 40px;padding-block:64px 30px}
+.hero-data-page .hero-description{max-width:520px}
+.hero-data-page .hero-author{justify-self:start;padding:14px 22px 14px 14px;border:1px solid var(--line);border-radius:18px;background:rgba(10,18,38,.55)}
+.light .hero-data-page .hero-author{background:rgba(255,255,255,.66)}
+.hero-data{grid-area:chart;align-self:center;min-width:0;margin:0}
+.hero-data figcaption{display:flex;flex-direction:column;gap:4px;margin:0 0 6px 34px;color:var(--text);font-size:22px;line-height:1.3}
+.hero-data figcaption strong{font-family:var(--serif,serif);font-weight:600}.hero-data figcaption strong:lang(ja){word-break:keep-all}   /* Japanese breaks at the <wbr> marks of ja.json */
+.hero-data figcaption em{color:var(--text);font-size:16.5px;font-style:normal;line-height:1.5}.hero-data figcaption em:lang(ja){word-break:keep-all}.hero-data figcaption em b{color:var(--gold-label);font-weight:700}   /* the takeaway */
+.hero-data figcaption span{color:var(--muted);font-size:14px;line-height:1.5}
+.hero-data p{margin:4px 0 0 34px;color:var(--muted);font-size:13px;line-height:1.6}.hero-data p a{color:var(--text);font-weight:600;white-space:nowrap}
+.hero-data svg{display:block;width:100%;height:auto;overflow:visible}
+.hero-data .grid{stroke:var(--line);stroke-width:1}
+.hero-data .tick,.hero-data .value{fill:var(--muted);font-size:14px}
+.hero-data .line{fill:none;stroke:var(--c);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.hero-data .glow{fill:none;stroke:var(--c);stroke-width:14;stroke-linejoin:round;opacity:.16}
+.hero-data .area{fill:var(--c);opacity:.07}.hero-data circle{fill:var(--c)}
+.hero-data .name{fill:var(--c);font-size:17px;font-weight:600}
+.country-usa{--c:var(--c-usa)}.country-jpn{--c:var(--c-jpn)}.country-chn{--c:var(--c-chn)}.country-ind{--c:var(--c-ind)}.country-bol{--c:var(--c-bol)}.country-chl{--c:var(--c-chl)}
+.hero-data .is-off{display:none}
+/* Reading a year: the line and the dots on the chart, the slider under it (as wide as the plot), and the list of incomes in
+   the empty corner of the chart; on phones the list has its own place under the slider and always shows. */
+.hero-plot{position:relative}.hero-plot svg{touch-action:pan-y}
+.is-live .hero-plot svg{cursor:crosshair}
+.hero-data .cursor{stroke:var(--text);stroke-width:1.5;stroke-dasharray:4 5;opacity:0}.hero-data .at{stroke:var(--bg);stroke-width:3;opacity:0}
+.is-reading .cursor{opacity:.65}.is-reading .at{opacity:1}
+.hero-reading{position:absolute;top:5%;left:8%;padding:7px 11px;border:1px solid var(--line);border-radius:11px;background:color-mix(in srgb,var(--surface) 88%,transparent);font-size:12.5px;line-height:1.45;white-space:nowrap;pointer-events:none;visibility:hidden;opacity:0;transition:opacity .15s,visibility .15s}
+.is-reading .hero-reading{visibility:visible;opacity:1}
+.hero-reading strong{color:var(--text);font-size:14px}.hero-reading ul{list-style:none;margin:0;padding:0}
+.hero-reading li:not(.is-off){display:flex;align-items:center;gap:8px;margin:0;color:var(--muted)}
+.hero-reading li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--c)}
+.hero-reading b{margin-left:auto;padding-left:14px;color:var(--text);font-weight:600;font-variant-numeric:tabular-nums}
+.hero-year{display:flex;align-items:center;gap:12px;margin:-4px 0 0 calc(6.22% - 10px)}
+.hero-year input{flex:none;width:calc(77.1%/.9378 + 12px);max-width:calc(100% - 60px);height:36px;margin:0;background:none;cursor:pointer;-webkit-appearance:none;appearance:none}
+.hero-year input::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--blue) calc(var(--done,1)*100%),var(--line) 0)}
+.hero-year input::-moz-range-track{height:4px;border-radius:2px;background:var(--line)}.hero-year input::-moz-range-progress{height:4px;border-radius:2px;background:var(--blue)}
+.hero-year input::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-8px;border:4px solid var(--bg);border-radius:50%;background:var(--blue);box-shadow:0 0 0 1.5px var(--blue)}
+.hero-year input::-moz-range-thumb{box-sizing:border-box;width:20px;height:20px;border:4px solid var(--bg);border-radius:50%;background:var(--blue);box-shadow:0 0 0 1.5px var(--blue)}
+.hero-year output{color:var(--text);font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.hero-add{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0 10px 34px;color:var(--muted);font-size:13.5px}
+.hero-add>span{margin-right:4px}
+.hero-add button{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:6px 14px;border:1px solid color-mix(in srgb,var(--c) 45%,var(--line));border-radius:999px;background:none;color:var(--c);font:inherit;font-weight:600;cursor:pointer;transition:background .18s}
+.hero-add button::before{content:"+";font-size:16px;line-height:1}.hero-add button:hover{background:color-mix(in srgb,var(--c) 12%,transparent)}
+.hero-add button[aria-pressed=true]{background:color-mix(in srgb,var(--c) 20%,transparent);border-color:var(--c)}.hero-add button[aria-pressed=true]::before{content:"✓";font-size:13px}
+.hero-data:not(.is-live) :is(.hero-year,.hero-add){visibility:hidden}html:not(.js) .hero-data :is(.hero-year,.hero-add){display:none}
+@media(prefers-reduced-motion:no-preference){.hero-data .line{stroke-dasharray:1;stroke-dashoffset:1;animation:hero-draw 2.2s .2s ease-out forwards}}
+@keyframes hero-draw{to{stroke-dashoffset:0}}
+@media print{.hero-data .line{animation:none;stroke-dasharray:none}}
+.questions{padding-block:56px 10px}
+.questions .question-deck{max-width:none}
+@media(min-width:1001px){
+  .hero-data-page .hero-copy .eyebrow{margin-bottom:18px}
+  .hero-data-page h1{font-size:clamp(40px,4.9vw,72px);margin-bottom:20px}
+  .questions .question-slide:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-rows:auto auto;column-gap:24px;align-content:center;min-height:430px}
+  .questions .slide-intro{grid-area:1/1;align-self:end;padding:30px 0 10px 40px}
+  .questions .slide-intro h2{font-size:clamp(28px,2.7vw,38px)}
+  .questions .slide-caption{grid-area:2/1;align-self:start;padding:8px 0 28px 40px}
+  .questions .question-slide .chart{grid-area:1/2/3/3;align-self:center;height:auto;max-height:400px;padding:22px 34px 22px 0}
+  .questions .question-slide .scene-art{height:100%;object-position:center 40%}
+  .questions .question-slide::before{height:100%;background:linear-gradient(90deg,rgba(11,20,38,.94),rgba(11,20,38,.84) 45%,rgba(11,20,38,.74)),linear-gradient(0deg,rgba(11,20,38,.6),transparent 50%)}
+  .questions .deck-header{padding:14px 40px}
+  .questions .carousel-controls{display:flex;gap:24px;align-items:center;padding:14px 40px}
+  .questions .question-selectors{flex:1;gap:8px}.questions .question-selector{font-size:13px;min-height:44px}
+  .questions .transport{width:auto;margin:0;flex-wrap:nowrap}.questions #rotation-status{margin-left:8px;max-width:130px}
+}
+@media(max-width:1000px){.hero-data-page .hero-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "chart" "author";padding-block:44px 26px}.hero-data figcaption,.hero-data p,.hero-add{margin-left:0}.questions{padding-top:34px}.questions .question-deck{margin-inline:auto}}
+@media(max-width:560px){.hero-data .tick{font-size:22px}.hero-data .value{display:none}.hero-data .name{font-size:25px}.hero-reading{position:static;visibility:visible;opacity:1;min-width:0;margin:6px 0 12px;padding:10px 14px 12px}.hero-reading ul{display:flex;flex-wrap:wrap;gap:2px 16px}.hero-reading li:not(.is-off){flex:1 1 40%;gap:6px;font-size:12.5px;line-height:1.7}.hero-reading b{padding-left:3px}.hero-year output{display:none}.hero-year input{max-width:none}.hero-add button{min-height:44px;padding-inline:16px}.hero-data figcaption{font-size:20px}.hero-data-page .hero-author{justify-self:stretch}}
+/* The two first steps, side by side: read Chapter 1, or watch its video overview (it plays in full screen, assets/videos.js) */
+.hero-data-page .actions{gap:12px}.hero-data-page .actions .button{padding-inline:16px}.hero-data-page .actions .primary{gap:18px}
+@media(min-width:1001px) and (max-width:1279px){.hero-data-page .actions{display:grid;width:max-content;max-width:100%}}   /* the two buttons as wide as each other when they stack */
+.hero-video{gap:10px;border:1px solid color-mix(in srgb,var(--blue) 50%,var(--line));background:color-mix(in srgb,var(--blue) 9%,transparent);color:var(--text);transition:background .18s,border-color .18s}
+.hero-video:hover{background:color-mix(in srgb,var(--blue) 18%,transparent);border-color:var(--blue)}
+.hero-video svg{flex:none;width:19px;height:19px;color:var(--gold-label)}.hero-video small{font-size:12.5px;font-weight:500;color:var(--muted);white-space:nowrap}
+.hero-data-page .actions .text-link{flex-basis:100%;padding-block:8px}
+
+/* Idea 3. A color for each book part: --part is the part's color. On the home page each part opens with a wide picture
+   banner; on the other pages, the cards of a chapter take the color of its part. */
+.part-foundations,[data-topic="Foundations"]{--part:#38bdf8;--part-deep:#0369a1}
+.part-growth,[data-topic="Long-run growth"]{--part:#34d399;--part-deep:#047857}
+.part-labor,[data-topic="Labor & inflation"]{--part:#ff9a76;--part-deep:#c2410c}
+.part-cycles,[data-topic="Business cycles & policy"]{--part:#b39dff;--part-deep:#6d28d9}
+.part-global,[data-topic="Decisions & the global economy"]{--part:#f58ac0;--part-deep:#be185d}
+.part-appendices{--part:#9fb4d6;--part-deep:#475a7c}
+.light :is(.part-foundations,.part-growth,.part-labor,.part-cycles,.part-global,.part-appendices,[data-topic]){--part:var(--part-deep)}
+.curriculum-group{margin-block:56px 72px}
+.part-banner{position:relative;isolation:isolate;display:flex;align-items:end;min-height:240px;margin-bottom:28px;border-radius:20px;overflow:hidden;background:#0a1122;color:#f3f6fd;border:1px solid color-mix(in srgb,var(--part) 45%,transparent)}
+.part-banner img{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%}
+.part-banner::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(7,12,26,.94),rgba(7,12,26,.7) 42%,rgba(7,12,26,.06) 78%),linear-gradient(0deg,rgba(7,12,26,.55),transparent 60%)}
+.part-banner::after{content:"";position:absolute;inset:0 auto 0 0;width:6px;background:var(--banner)}
+.part-banner>div{padding:30px 38px;max-width:640px}
+.part-banner .part-chapters{margin:0 0 6px;font-size:13px;font-weight:650;letter-spacing:.06em;color:var(--banner)}
+.part-banner .group-title{margin:0 0 8px;padding:0;border:0;font:600 clamp(28px,3.2vw,42px)/1.15 Inter,system-ui,sans-serif;letter-spacing:-.035em;text-transform:none;color:#fff}
+.part-banner .part-text{margin:0;font-size:16px;line-height:1.6;color:#d3dcee}
+/* the banners are dark in both modes, so their label keeps the bright version of the part's color */
+.part-foundations{--banner:#38bdf8}.part-growth{--banner:#34d399}.part-labor{--banner:#ff9a76}.part-cycles{--banner:#b39dff}.part-global{--banner:#f58ac0}
+:is(.curriculum-group,.appendices) .chapter-card{border-top:3px solid var(--part)}
+:is(.curriculum-group,.appendices) .chapter-card:hover{border-color:color-mix(in srgb,var(--part) 60%,var(--line));border-top-color:var(--part)}
+:is(.curriculum-group,.appendices) .chapter-card .chapter-number{color:var(--part)}
+.apps-chapter-card[data-topic]{--card-accent:var(--part,var(--blue));border-top:3px solid var(--card-accent)}
+.podcasts-page .episode[data-topic]{--episode-accent:var(--part,var(--blue))}
+@media(max-width:560px){.part-banner{min-height:200px;border-radius:16px}.part-banner>div{padding:22px 24px}.part-banner::before{background:linear-gradient(0deg,rgba(7,12,26,.95) 20%,rgba(7,12,26,.35))}.curriculum-group{margin-block:40px 52px}}
+
+/* Idea 4. The three pillars as picture cards, with pictures from the Macro Digest page. */
+.learning-path{grid-template-columns:1fr;gap:34px;padding-block:88px 40px}
+.learning-path .section-heading{display:grid;grid-template-columns:1fr auto;align-items:end;gap:0 40px;margin:0}
+.learning-path .section-heading .eyebrow{grid-column:1/-1}.learning-path .section-heading h2{margin:0}.learning-path .section-heading>p:last-child{margin:0;font-size:15px}
+.pillars{gap:24px;padding:0}
+.pillars li{position:relative;overflow:hidden;padding:0 26px 22px;border:1px solid var(--line);border-radius:18px;background:var(--surface);transition:border-color .25s,transform .25s}
+.pillars li:hover{border-color:color-mix(in srgb,var(--blue) 50%,var(--line));transform:translateY(-3px)}
+.pillar-art{display:block;width:calc(100% + 52px);max-width:none;height:auto;aspect-ratio:16/9;object-fit:cover;margin:0 -26px 24px;border-bottom:1px solid var(--line)}
+.large-number{margin-bottom:12px;font-size:13px}
+.pillars h3{font-size:24px;line-height:1.25;letter-spacing:-.03em;margin-bottom:10px}
+.pillars p{font-size:15px;line-height:1.7;margin-bottom:18px}
+/* the links are small buttons, two to a row. A card with one or two links gives each the whole row, so the
+   two rows of a card with four links stand beside two rows of the same height;
+   the button height leaves room for a label of two lines, so a long label does not move its row */
+.pillar-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;margin-top:auto}
+.pillars .pillar-links a{display:flex;align-items:center;justify-content:center;min-height:54px;margin:0;padding:8px 10px;border:1px solid color-mix(in srgb,var(--blue) 32%,var(--line));border-radius:11px;background:color-mix(in srgb,var(--blue) 9%,var(--surface));font-size:13.5px;font-weight:600;line-height:1.3;text-align:center;color:var(--blue);transition:background .18s,border-color .18s}
+.pillars .pillar-links a:hover{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 18%,var(--surface))}
+.pillar-label{text-wrap:balance}
+.pillar-links a:only-child,.pillar-links a:first-child:nth-last-child(2),.pillar-links a:first-child:nth-last-child(2)~a{grid-column:1/-1}.pillar-links a span{margin:0;color:inherit}.pillar-links [aria-hidden]{margin-left:3px;font-size:12px}
+:lang(ja) .pillars .pillar-links a{padding-inline:6px;font-size:12.5px;letter-spacing:-.02em;word-break:keep-all}
+@media(max-width:430px),(min-width:1001px) and (max-width:1240px){.pillars .pillar-links a{padding-inline:6px;font-size:12.5px}.pillar-links a:nth-last-child(n+3) [aria-hidden],.pillar-links a:nth-last-child(n+3)~a [aria-hidden]{display:none}}
+@media(max-width:1000px){.pillars{grid-template-columns:1fr;gap:20px}.pillar-art{aspect-ratio:21/9}}
+@media(max-width:700px){.learning-path{padding-block:56px 20px}.learning-path .section-heading{display:block}.learning-path .section-heading>p:last-child{margin-top:14px}.pillar-art{aspect-ratio:16/9}}
+
+/* Idea 5. A picture for each page: AI Videos, AI Podcasts, Data Apps, Figure Apps and Snapshots open on their own scene
+   (assets/heroes/). The featured chapter follows as a wide card that overlaps the picture's lower edge. */
+.page-scene{position:relative;isolation:isolate;overflow:hidden}
+/* the picture, its dark base and its shade all fill the first grid row, so they are always as tall as the words on them */
+.page-scene::after{content:"";position:absolute;z-index:-3;grid-row:1/2;top:0;left:0;right:0;height:100%;background:#070c1a}
+.page-scene-art{position:absolute;z-index:-2;grid-row:1/2;top:0;right:0;width:76%;max-width:1500px;height:100%;object-fit:cover;object-position:60% 50%;-webkit-mask-image:linear-gradient(90deg,transparent 3%,#000 46%);mask-image:linear-gradient(90deg,transparent 3%,#000 46%)}
+.page-scene::before{content:"";position:absolute;z-index:-1;grid-row:1/2;top:0;left:0;right:0;height:100%;background:linear-gradient(90deg,rgba(7,12,26,.7),rgba(7,12,26,.45) 45%,transparent 66%),linear-gradient(0deg,rgba(7,12,26,.8),transparent 34%)}
+.page-scene :is(.podcast-hero-copy,.apps-hero-copy),.page-scene.page-intro{--text:#f3f6fd;--muted:#cbd6ea;--blue:#7cc8ff;--lavender:#c4b1ff;--line:rgba(190,208,245,.3);color:var(--text)}
+.page-scene.shell{width:100%;max-width:none;padding-inline:max(48px,calc(50% - 628px))}
+:is(.podcast-hero,.apps-hero).page-scene{grid-template-columns:minmax(0,1fr);gap:0;padding-block:0 56px}
+.page-scene :is(.podcast-hero-copy,.apps-hero-copy){display:flex;flex-direction:column;justify-content:center;align-items:flex-start;max-width:620px;min-height:600px;padding-block:44px 110px}
+.page-scene :is(.podcast-description,.apps-description){max-width:520px}
+.page-scene .button.secondary{background:rgba(10,18,38,.6);border-color:var(--line);color:var(--text)}
+/* the featured chapter: its picture on the left, words and button on the right */
+.page-scene :is(.podcast-feature,.apps-feature){display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto auto auto auto 1fr;column-gap:36px;align-items:start;padding:28px;margin-top:-66px;background:var(--surface);color:var(--text)}
+.page-scene :is(.podcast-feature,.apps-feature)>*{grid-column:2}
+.page-scene :is(.featured-art,.apps-feature-map,.podcast-feature>.video-frame){grid-column:1;grid-row:1/7;margin:0;align-self:center}
+.page-scene :is(.podcast-feature,.apps-feature) h2{font-size:clamp(25px,2.6vw,36px)}
+.page-scene.page-intro{padding-block:96px 104px;margin-bottom:44px}
+.page-scene.page-intro .lead{max-width:620px;color:var(--muted)}
+@media(max-width:1150px){.page-scene.shell{padding-inline:32px}}
+@media(max-width:1000px){.page-scene-art{width:100%;-webkit-mask-image:none;mask-image:none}.page-scene::before{background:linear-gradient(90deg,rgba(7,12,26,.88),rgba(7,12,26,.5)),linear-gradient(0deg,rgba(7,12,26,.9),transparent 30%)}}
+@media(max-width:850px){.page-scene :is(.podcast-hero-copy,.apps-hero-copy){min-height:0;padding-block:70px 90px}:is(.podcast-hero,.apps-hero).page-scene{padding-top:0}.page-scene :is(.podcast-feature,.apps-feature){display:block;padding:20px}.page-scene :is(.featured-art,.apps-feature-map,.podcast-feature>.video-frame){margin-bottom:20px}}
+@media(max-width:560px){.page-scene.shell{padding-inline:20px}}
+
+/* Idea 6. A book-style font for the big titles, matching the "m" of the logo. Japanese titles use Noto Serif JP, which has
+   Japanese characters (scripts/build_site.py loads it with only the characters of the page's titles). The larger text
+   sizes of this idea are in the page styles themselves (13 px is the smallest label). */
+:root{--serif:"Source Serif 4",Georgia,"Times New Roman",serif}
+:lang(ja){--serif:"Source Serif 4","Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif}
+:is(.hero,.podcast-hero,.apps-hero,.digest-hero,.page-intro,.ai-hero) h1,
+:is(.section-heading,.apps-collection-heading,.collection-heading,.digest-heading,.layers-grid,.ai-section,.tk-banner,.listening-close,.digest-close,.podcast-feature,.apps-feature,.digest-feature,.episode-header,.slide-intro,.snap-card,.snap-country) h2,
+:is(.chapter-story,.apps-chapter-card,.pillars,.digest-entry-body,.use-grid,.inside-grid,.layer-list) h3,
+.part-banner .group-title,.appendices summary strong{font-family:var(--serif);font-weight:600;letter-spacing:-.018em}
+:is(.hero-hook,.podcast-hook,.apps-hook,.digest-hook){font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
+:is(.hero,.podcast-hero,.apps-hero,.digest-hero,.page-intro) h1{letter-spacing:-.028em;line-height:1.08}
+.hero h1>span,:is(.podcast-hero,.apps-hero,.digest-hero) h1 span{padding-bottom:.08em}
+:lang(ja) :is(h1,h2,h3),:lang(ja) :is(.hero-hook,.podcast-hook){letter-spacing:0!important}
+:lang(ja) :is(.hero,.podcast-hero) h1{line-height:1.3}
+:lang(ja) :is(h1,h2,h3){word-break:auto-phrase} /* breaks lines between phrases, where the browser can */
+/* the larger text keeps two cards side by side in line, and the search boxes level */
+.chapter-top{min-height:36px}.chapter-story>p{min-height:88px}
+.filter-bar :is(input,select){height:48px}
+@media(max-width:850px){.chapter-top,.chapter-story>p{min-height:0}}
+/* the title of Macro Digest and Macro Tracker starts near the top, beside a panel that is taller than the words */
+@media(min-width:851px){.digest-hero{align-items:start}.digest-hero-copy{padding-top:56px}}
+
+/* Idea 7. Gold as the second color, on the small labels only. Blue and violet stay the main colors. */
+:root{--gold-label:#f6b94c}html.light{--gold-label:#96530a}
+.eyebrow,.large-number,.apps-feature-title,.inside-number,#slide-count{color:var(--gold-label)!important}
+/* on the dark pictures and panels, the label stays bright in light mode too */
+:is(.question-deck,.page-scene .podcast-hero-copy,.page-scene .apps-hero-copy,.page-scene.page-intro){--gold-label:#f6b94c}
+/* the labels that carry a chapter's or an economy's own color keep it */
+.podcasts-page .episode-header .eyebrow{color:var(--episode-accent)!important}.apps-chapter-header .eyebrow{color:var(--card-accent)!important}
+.pillars li:nth-child(n) .large-number{color:var(--gold-label)}
+.status-dot{margin-inline:4px 12px;background:var(--gold-label);box-shadow:0 0 0 4px color-mix(in srgb,var(--gold-label) 22%,transparent)}
+.chapter-tag{color:var(--gold-label);border-color:color-mix(in srgb,var(--gold-label) 45%,transparent)}
+.lang-switch a[aria-current]{text-decoration-color:var(--gold-label)}
+.header nav a[aria-current=page]{color:var(--gold-label)}
+
+/* Idea 8. Better frames for the mind maps: the frame has the picture's own 16:9 shape, so there are no empty dark bands,
+   and in light mode the map sits like a framed print on white, with its caption below. */
+.chapter-thumb{aspect-ratio:auto;padding:0;border-radius:12px;background:var(--surface2);border-color:color-mix(in srgb,var(--part,var(--blue)) 30%,var(--line))}
+.chapter-thumb img,.apps-feature-map img,.apps-chapter-map img,.featured-art img[width="900"],.episode-art img[width="900"]{height:auto;aspect-ratio:16/9;object-fit:cover}
+.art-caption{position:static;padding:10px 14px;color:var(--muted);background:none;font-weight:550}
+.chapter-thumb:hover{border-color:var(--part,var(--blue))}.chapter-thumb:hover .art-caption{color:var(--part,var(--blue))}
+.chapter-thumb{overflow:hidden}.chapter-thumb:hover img{transform:none;filter:brightness(1.12)}
+.apps-feature-map,.apps-chapter-map,.episode-art,.featured-art{border-radius:12px}
+.light :is(.chapter-thumb,.apps-feature-map,.apps-chapter-map,.featured-art,.episode-art){padding:8px 8px 0;background:#fff;border-color:rgba(51,71,110,.16);box-shadow:0 8px 24px rgba(41,69,120,.12)}
+.light .featured-art{padding-bottom:8px}
+.light :is(.chapter-thumb,.apps-feature-map,.apps-chapter-map,.featured-art,.episode-art) img{border-radius:7px}
+.light .viewer-image{background:#eef3fb;padding:12px}.light .viewer-image img{border-radius:8px}
+
+/* Idea 9. Gentle movement: cards fade in as the reader scrolls (assets/motion.js) and the chart of the big questions draws
+   itself from left to right. Nothing here runs for visitors who turn motion off, on paper, or without JavaScript. */
+@media(prefers-reduced-motion:no-preference){
+  .fade-wait{opacity:0;translate:0 18px}
+  .fade-in{opacity:1;translate:0 0;transition:opacity .6s ease-out,translate .6s ease-out}
+  .draw-wait .chart{clip-path:inset(0 100% 0 0)}
+  .draw-on .question-slide:not([hidden]) .chart{animation:chart-draw 1.8s cubic-bezier(.35,.1,.3,1) both}
+}
+@keyframes chart-draw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@media print{.fade-wait{opacity:1!important;translate:none!important}.draw-wait .chart{clip-path:none!important}}
+
+/* Idea 10. A shorter menu: Home, Book and Macro Digest, and three groups that open a small panel (assets/site.js). In the
+   phone menu every link shows at once, under its group's name. */
+.header nav{align-items:center;gap:6px}
+.header nav>a,.nav-group-button{padding:9px 13px;border-radius:10px;font-size:14.5px;font-weight:550;line-height:1.5;color:var(--muted);white-space:nowrap}
+.nav-group-button{display:flex;align-items:center;gap:7px;border:0;background:none;font-family:inherit}
+.header nav>a:hover,.nav-group-button:hover,.nav-group-button[aria-expanded=true]{color:var(--text);background:color-mix(in srgb,var(--blue) 12%,transparent)}
+.nav-group.is-current .nav-group-button,.header nav>a[aria-current=page]{color:var(--text)}
+.nav-chevron{width:7px;height:7px;margin-top:-3px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg);transition:transform .2s}
+.nav-group-button[aria-expanded=true] .nav-chevron{transform:translateY(3px) rotate(225deg)}
+.nav-group{position:relative}.nav-panel-label{display:none}
+.nav-panel{display:none;position:absolute;top:calc(100% + 12px);left:0;min-width:210px;padding:8px;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:0 22px 60px rgba(2,6,18,.45);z-index:30}
+.light .nav-panel{box-shadow:0 18px 50px rgba(41,69,120,.18)}
+.nav-group-button[aria-expanded=true]+.nav-panel,html:not(.js) .nav-group:is(:focus-within,:hover) .nav-panel{display:block}
+.header .nav-panel a{display:block;padding:10px 14px;border-radius:9px;font-size:14.5px;font-weight:550;color:var(--text)}
+.header .nav-panel a:hover{background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--text)}
+/* the phone menu, at any width when the row does not fit (.nav-compact) */
+@media(max-width:850px){.header nav{align-items:stretch;gap:0;max-height:calc(100dvh - 72px);overflow-y:auto}.header nav>a{font-size:16px;padding:11px 0;color:var(--text)}.nav-group-button{display:none}.nav-group{padding:10px 0;border-block:1px solid var(--line)}.nav-group+.nav-group{border-top:0}.nav-panel-label{display:block;padding:2px 0;font-size:13px;font-weight:650;color:var(--gold-label,var(--blue))}.header .nav-panel{display:block;position:static;min-width:0;padding:0;border:0;background:none;box-shadow:none}.header .nav-panel a{padding:9px 0;font-size:16px}}
+.header.nav-compact nav{align-items:stretch;gap:0;max-height:calc(100dvh - 72px);overflow-y:auto}.header.nav-compact nav>a{font-size:16px;padding:11px 0;color:var(--text)}.nav-compact .nav-group-button{display:none}.nav-compact .nav-group{padding:10px 0;border-block:1px solid var(--line)}.nav-compact .nav-group+.nav-group{border-top:0}.nav-compact .nav-panel-label{display:block;padding:2px 0;font-size:13px;font-weight:650;color:var(--gold-label,var(--blue))}.header.nav-compact .nav-panel{display:block;position:static;min-width:0;padding:0;border:0;background:none;box-shadow:none}.header.nav-compact .nav-panel a{padding:9px 0;font-size:16px}
+@media(prefers-reduced-motion:reduce){.nav-chevron{transition:none}}
+
