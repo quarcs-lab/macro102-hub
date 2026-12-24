@@ -1,16 +1,16 @@
 {
- "version": "2026-12-10",
+ "version": "2026-12-24",
  "base": "https://quarcs-lab.github.io/macro102-hub/",
  "files": [
   {
    "path": "ai/book.json",
-   "bytes": 1132622,
-   "sha256": "9b0314f0d303af46d179cff73c368fe57bcb79a8ec8610169cdc75fe77396189"
+   "bytes": 1139266,
+   "sha256": "4f9ce3a1bf5459135c74b7e8c991ba9de6de9c0a7db81858d9e4308ce00c47fa"
   },
   {
    "path": "ai/chunks.json",
-   "bytes": 4922982,
-   "sha256": "b8d9982a6c2d38baff27e2336e64954927ead714a59fb9644947e7c16e48e101"
+   "bytes": 4927940,
+   "sha256": "1f191229e4fa4ce3f46cb58c0d42ead89ceabb1a06f8e2da70029cd6e7dcddbe"
   },
   {
    "path": "ai/concepts.json",
@@ -1839,8 +1839,8 @@
   },
   {
    "path": "ai/macro102-knowledge-pack.zip",
-   "bytes": 5120411,
-   "sha256": "0f55ea1885fe9503032ce4efc4486c06a23cfdf130da8282785ea71f6f3b8317"
+   "bytes": 5121319,
+   "sha256": "1002c578bdf7bb946cebc8547318ffd700195e9d3cb2d71288832f7b8e040818"
   },
   {
    "path": "ai/md/appA-code.md",
@@ -3094,8 +3094,8 @@
   },
   {
    "path": "ai/md/preface.md",
-   "bytes": 38528,
-   "sha256": "633f78f2fae7aa35823534ce02be8e9a3cd7c4cff796f63459a6aebe0287deee"
+   "bytes": 41089,
+   "sha256": "4278ebf6f1bd86c62f7cdc3cf3f8b02fc8fb3125140ba2283a21de5de86d62cc"
   },
   {
    "path": "ai/quiz/ch01.json",
@@ -3204,13 +3204,13 @@
   },
   {
    "path": "llms.txt",
-   "bytes": 32235,
-   "sha256": "5edf57d784f384a8b013c79ccd550def08b88d2ad0223055d8e1fd0cb54c089d"
+   "bytes": 34752,
+   "sha256": "2920ef08643bddd5b6fcd69dae7a9c1cd3e23a7cd05f520ade040bfccfc29f4c"
   },
   {
    "path": "llms-full.txt",
-   "bytes": 3856509,
-   "sha256": "d6369a0a4ee7e6454d082189921cd1386a19ee8db35fdced97d01107db0b53a2"
+   "bytes": 3856525,
+   "sha256": "d0d4ce87dfc7bb3934b105407655a7255c00740a6a52017bfe8d8372c304cf56"
   }
  ]
 }
