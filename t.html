@@ -1,0 +1,7 @@
+<!doctype html><meta charset=utf-8><body style="margin:0;background:#888;font:14px sans-serif"><div id=o></div><script>
+const q=new URLSearchParams(location.search),light=q.get('m')==='light',ws=(q.get('w')||'1440').split(','),h=+(q.get('h')||760),z=+(q.get('z')||1);
+try{localStorage.setItem('theme',light?'light':'dark')}catch(e){}
+for(const w of ws)for(const l of ['','es/','ja/']){const d=document.createElement('div');d.style.cssText=`display:inline-block;vertical-align:top;margin:4px;width:${w*z}px;height:${h*z}px;overflow:hidden`;const f=document.createElement('iframe');f.width=w;f.height=h;f.title=(l||'en')+w;f.style.cssText=`border:0;transform:scale(${z});transform-origin:0 0`;f.src=l+'index.html';
+f.onload=()=>{const c=f.contentDocument;c.documentElement.classList.toggle('light',light);c.documentElement.style.scrollBehavior='auto';setTimeout(()=>{c.querySelectorAll('.pillars img').forEach(i=>i.loading='eager');c.querySelector('.pillars').scrollIntoView();
+const li=[...c.querySelectorAll('.pillars li')].map(x=>[...x.querySelectorAll('.pillar-links a')].map(a=>{const r=a.getBoundingClientRect();return Math.round(r.top)+'-'+Math.round(r.bottom)+(a.scrollWidth>a.clientWidth?' OVER':'')}).join(' '));const p=document.createElement('p');p.textContent=f.title+' sidescroll '+(c.documentElement.scrollWidth>c.documentElement.clientWidth)+' | '+li.join(' | ');document.body.append(p)},1500)};d.append(f);o.append(d)}
+</script>
