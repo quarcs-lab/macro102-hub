@@ -1,5 +1,5 @@
 """Build static, progressively enhanced pages from the checked-in resource manifest."""
-import csv,json,re,html,hashlib
+import csv,json,math,re,html,hashlib
 from urllib.parse import quote
 from pathlib import Path
 R=Path(__file__).resolve().parents[1]
@@ -123,7 +123,8 @@ def localize_player(chunk,lang,r,label,title,item=None):
 HERO_COUNTRIES=('USA','JPN','CHL','CHN','IND','BOL'); HERO_ADDED=('CHL','BOL')   # in the order of 2022 incomes; the visitor adds Chile and Bolivia
 def hero_chart(lang):
  """The chart that opens the home page (assets/look/02-opening-chart.css): GDP per person, 1950 to 2022, from data/hero-income.csv.
- The page holds the finished chart; assets/hero-chart.js then reads any year (pointer, touch, year slider), in the takeaway line too, and adds Bolivia and Chile."""
+ The page holds the finished chart; assets/hero-chart.js then reads any year (pointer, touch, year slider), in the takeaway line too, adds Bolivia and Chile,
+ and switches to the ratio scale of Chapter 3, whose grid is already here, hidden."""
  S=I18N[lang]; T=S['hero_chart']; W,H,left,top,right,bottom=900,620,56,40,150,54
  X=lambda year:left+(year-1950)/72*(W-left-right); Y=lambda v:H-bottom-v/80000*(H-top-bottom)
  panel={iso:[] for iso in HERO_COUNTRIES}
@@ -132,7 +133,9 @@ def hero_chart(lang):
  assert all(len(v)==73 and max(v)<80000 for v in panel.values())   # every year from 1950 to 2022, inside the axis
  value={iso:T['value'].replace('{n}',f'{v[-1]/1000:.0f}') for iso,v in panel.items()}
  money=lambda v:T['money'].replace('{v}',f'{round(v,-2):,}'.replace(',',T['thousands']))
- svg=''.join(f'<line class="grid" x1="{left}" x2="{W-right}" y1="{Y(v*1000):.1f}" y2="{Y(v*1000):.1f}"/><text class="tick" x="{left-12}" y="{Y(v*1000)+4:.1f}" text-anchor="end">{v}</text>' for v in (0,20,40,60,80))
+ grid=lambda y,label:f'<line class="grid" x1="{left}" x2="{W-right}" y1="{y:.1f}" y2="{y:.1f}"/><text class="tick" x="{left-12}" y="{y+4:.1f}" text-anchor="end">{label}</text>'
+ ratio=lambda v:H-bottom-math.log(v)/math.log(80)*(H-top-bottom)   # the ratio scale runs from 1 to 80 thousand dollars; hero-chart.js uses the same rule
+ svg='<g class="scale-level">'+''.join(grid(Y(v*1000),v) for v in (0,20,40,60,80))+'</g><g class="scale-ratio">'+''.join(grid(ratio(v),v) for v in (1,2,4,8,16,32,64))+'</g>'
  svg+=''.join(f'<text class="tick" x="{X(year):.1f}" y="{H-bottom+28}" text-anchor="middle">{year}</text>' for year in (1950,1970,1990,2010,2022))
  for iso in reversed(HERO_COUNTRIES):
   line='M'+'L'.join(f'{X(1950+i):.1f} {Y(v):.1f}' for i,v in enumerate(panel[iso])); x,y=X(2022),Y(panel[iso][-1])
@@ -144,7 +147,7 @@ def hero_chart(lang):
  rows=''.join(f'<li class="country-{iso.lower()}{" is-off" if iso in HERO_ADDED else ""}" data-country="{iso}"><span>{T["countries"][iso]}</span><b>{money(panel[iso][-1])}</b></li>' for iso in HERO_COUNTRIES)
  add=''.join(f'<button type="button" class="country-{iso.lower()}" data-add="{iso}" aria-pressed="false">{T["countries"][iso]}</button>' for iso in reversed(HERO_ADDED))
  data=json.dumps({'x':[left,W-right],'y':[H-bottom,top],'top':80000,'incomes':panel,'money':T['money'],'thousands':T['thousands'],'decimal':T['decimal']},ensure_ascii=False,separators=(',',':'))
- return f'''<figure class="hero-data"><figcaption><strong>{T["title"]}</strong><em>{T["takeaway"].replace("{year}","<time>2022</time>").replace("{x}",f"<b>{times}</b>")}</em><span>{T["unit"]}</span></figcaption><div class="hero-plot"><svg viewBox="0 0 {W} {H}" role="img" aria-label="{alt}">{svg}</svg><div class="hero-year"><input type="range" min="1950" max="2022" value="2022" step="1" aria-label="{T["year"]}"><output aria-hidden="true">2022</output></div><div class="hero-reading" aria-hidden="true"><strong>2022</strong><ul>{rows}</ul></div></div><div class="hero-add" role="group" aria-label="{T["add"]}"><span aria-hidden="true">{T["add"]}</span>{add}</div><p>{T["source"]} · <a href="{byid["ch03"]["book"]}">{S["explore_chapter"].format(n=3)} <span aria-hidden="true">↗</span></a></p><script type="application/json">{data}</script></figure>'''
+ return f'''<figure class="hero-data"><figcaption><strong>{T["title"]}</strong><em>{T["takeaway"].replace("{year}","<time>2022</time>").replace("{x}",f"<b>{times}</b>")}</em><span class="hero-unit"><span class="scale-level">{T["unit"]}</span><span class="scale-ratio">{T["scale_unit"]}</span></span></figcaption><div class="hero-plot"><svg viewBox="0 0 {W} {H}" role="img" aria-label="{alt}">{svg}</svg><div class="hero-year"><input type="range" min="1950" max="2022" value="2022" step="1" aria-label="{T["year"]}"><output aria-hidden="true">2022</output></div><div class="hero-straight scale-ratio" aria-hidden="true">{T["scale_note"]}</div><div class="hero-reading" aria-hidden="true"><strong>2022</strong><ul>{rows}</ul></div></div><div class="hero-controls"><div class="hero-add" role="group" aria-label="{T["add"]}"><span aria-hidden="true">{T["add"]}</span>{add}</div><button type="button" class="hero-scale" role="switch" aria-checked="false" aria-label="{T["scale"]}"><span>{T["scale_button"]}</span></button></div><p>{T["source"]} · <a href="{byid["ch03"]["book"]}">{S["explore_chapter"].format(n=3)} <span aria-hidden="true">↗</span></a></p><script type="application/json">{data}</script></figure>'''
 # The book's parts: the color name (assets/look/03-part-colors.css) and the banner picture of each
 PARTS={'Foundations':('foundations','assets/art/digest-hero.jpg'),'Long-run growth':('growth','assets/scenes/growth.jpg'),'Labor & inflation':('labor','assets/scenes/employment.jpg'),
  'Business cycles & policy':('cycles','assets/scenes/policy.jpg'),'Decisions & the global economy':('global','assets/scenes/global.jpg')}
