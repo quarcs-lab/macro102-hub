@@ -87,6 +87,11 @@
    "Fichas de países",
    "Resumen macro"
   ],
+  "nav_groups": [
+   "Ver y escuchar",
+   "Explorar datos",
+   "Aprender con IA"
+  ],
   "nav_aria": "Navegación principal",
   "brand_html": "Ciencia de Datos <span class=\"brand-second\">y Macroeconomía</span>",
   "theme_aria": "Cambiar al tema claro",

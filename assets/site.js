@@ -16,6 +16,15 @@
   const menu = document.querySelector('.menu-button'), nav = document.querySelector('#navigation');
   menu.addEventListener('click', () => { const open = nav.classList.toggle('is-open'); menu.setAttribute('aria-expanded', String(open)); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('is-open')) { nav.classList.remove('is-open'); menu.setAttribute('aria-expanded','false'); menu.focus(); }});
+  // The menu's groups (issue #32): one panel open at a time; Escape, a click elsewhere or leaving with Tab closes it.
+  const groups = [...nav.querySelectorAll('.nav-group-button')];
+  const closeGroups = except => groups.forEach(b => { if (b !== except) b.setAttribute('aria-expanded', 'false'); });
+  groups.forEach(button => {
+    button.addEventListener('click', () => { closeGroups(button); button.setAttribute('aria-expanded', String(button.getAttribute('aria-expanded') !== 'true')); });
+    button.parentElement.addEventListener('focusout', e => { if (e.relatedTarget && !button.parentElement.contains(e.relatedTarget)) closeGroups(); });
+  });
+  document.addEventListener('click', e => { if (!e.target.closest('.nav-group')) closeGroups(); });
+  document.addEventListener('keydown', e => { const open = e.key === 'Escape' && groups.find(b => b.getAttribute('aria-expanded') === 'true'); if (open) { closeGroups(); open.focus(); } });
   // Nine navigation items (with the PWT, WEO and GMD Snapshots) do not fit on one row at every width and in every
   // language: when they overflow, the header uses the phone menu (.nav-compact in site.css) at any width.
   const header = document.querySelector('.header'), shell = header.querySelector('.nav-shell');

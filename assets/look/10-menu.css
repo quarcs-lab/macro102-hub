@@ -1,0 +1,19 @@
+/* Idea 10. A shorter menu: Home, Book and Macro Digest, and three groups that open a small panel (assets/site.js). In the
+   phone menu every link shows at once, under its group's name. */
+.header nav{align-items:center;gap:6px}
+.header nav>a,.nav-group-button{padding:9px 13px;border-radius:10px;font-size:14.5px;font-weight:550;line-height:1.5;color:var(--muted);white-space:nowrap}
+.nav-group-button{display:flex;align-items:center;gap:7px;border:0;background:none;font-family:inherit}
+.header nav>a:hover,.nav-group-button:hover,.nav-group-button[aria-expanded=true]{color:var(--text);background:color-mix(in srgb,var(--blue) 12%,transparent)}
+.nav-group.is-current .nav-group-button,.header nav>a[aria-current=page]{color:var(--text)}
+.nav-chevron{width:7px;height:7px;margin-top:-3px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg);transition:transform .2s}
+.nav-group-button[aria-expanded=true] .nav-chevron{transform:translateY(3px) rotate(225deg)}
+.nav-group{position:relative}.nav-panel-label{display:none}
+.nav-panel{display:none;position:absolute;top:calc(100% + 12px);left:0;min-width:210px;padding:8px;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:0 22px 60px rgba(2,6,18,.45);z-index:30}
+.light .nav-panel{box-shadow:0 18px 50px rgba(41,69,120,.18)}
+.nav-group-button[aria-expanded=true]+.nav-panel,html:not(.js) .nav-group:is(:focus-within,:hover) .nav-panel{display:block}
+.header .nav-panel a{display:block;padding:10px 14px;border-radius:9px;font-size:14.5px;font-weight:550;color:var(--text)}
+.header .nav-panel a:hover{background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--text)}
+/* the phone menu, at any width when the row does not fit (.nav-compact) */
+@media(max-width:850px){.header nav{align-items:stretch;gap:0;max-height:calc(100dvh - 72px);overflow-y:auto}.header nav>a{font-size:16px;padding:11px 0;color:var(--text)}.nav-group-button{display:none}.nav-group{padding:10px 0;border-block:1px solid var(--line)}.nav-group+.nav-group{border-top:0}.nav-panel-label{display:block;padding:2px 0;font-size:13px;font-weight:650;color:var(--gold-label,var(--blue))}.header .nav-panel{display:block;position:static;min-width:0;padding:0;border:0;background:none;box-shadow:none}.header .nav-panel a{padding:9px 0;font-size:16px}}
+.header.nav-compact nav{align-items:stretch;gap:0;max-height:calc(100dvh - 72px);overflow-y:auto}.header.nav-compact nav>a{font-size:16px;padding:11px 0;color:var(--text)}.nav-compact .nav-group-button{display:none}.nav-compact .nav-group{padding:10px 0;border-block:1px solid var(--line)}.nav-compact .nav-group+.nav-group{border-top:0}.nav-compact .nav-panel-label{display:block;padding:2px 0;font-size:13px;font-weight:650;color:var(--gold-label,var(--blue))}.header.nav-compact .nav-panel{display:block;position:static;min-width:0;padding:0;border:0;background:none;box-shadow:none}.header.nav-compact .nav-panel a{padding:9px 0;font-size:16px}
+@media(prefers-reduced-motion:reduce){.nav-chevron{transition:none}}

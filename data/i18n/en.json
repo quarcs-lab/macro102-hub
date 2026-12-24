@@ -87,6 +87,7 @@
    "Snapshots",
    "Macro Digest"
   ],
+  "nav_groups": ["Watch and listen", "Explore data", "Learn with AI"],
   "nav_aria": "Main navigation",
   "brand_html": "Data Science <span class=\"brand-second\">&amp; Macroeconomics</span>",
   "theme_aria": "Switch to light theme",

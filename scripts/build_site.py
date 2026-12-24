@@ -62,7 +62,14 @@ def page(name,title,description,body,lang='en'):
  S=I18N[lang]; C=S['chrome']; home=name=='index.html'; book=BOOK if lang=='en' else BOOK+lang+'/'
  urls=['index.html',book,'videos.html','podcasts.html','tutors.html','for-ai.html','data-apps.html','figure-apps.html','snapshots.html','digest.html']   # the PWT, WEO and GMD Snapshots share one tab (snapshots.html)
  if name=='podcasts-ja.html': urls[3]='podcasts-ja.html'
- links=''.join(f'<a href="{url}"'+(' aria-current="page"' if url==name else '')+f'>{label}</a>' for label,url in zip(C['nav'],urls))
+ # The menu (assets/look/10-menu.css): Home, Book, three groups and Macro Digest. Each group is a button that opens a small
+ # panel on wide screens; in the phone menu its name is a heading and its links always show.
+ link=[f'<a href="{url}"'+(' aria-current="page"' if url==name else '')+f'>{label}</a>' for label,url in zip(C['nav'],urls)]
+ def group(key,label,items):
+  current=' is-current' if any(urls[i]==name for i in items) else ''
+  return f'<div class="nav-group{current}"><button type="button" class="nav-group-button" aria-expanded="false" aria-controls="menu-{key}">{label}<span class="nav-chevron" aria-hidden="true"></span></button><div class="nav-panel" id="menu-{key}" role="group" aria-label="{label}"><span class="nav-panel-label" aria-hidden="true">{label}</span>{"".join(link[i] for i in items)}</div></div>'
+ watch,explore,learn=C['nav_groups']
+ links=link[0]+link[1]+group('watch',watch,(2,3))+group('data',explore,(6,7,8))+group('ai',learn,(4,5))+link[9]
  extra=('<link rel="stylesheet" href="'+versioned('assets/home.css')+'"><link rel="stylesheet" href="'+versioned('assets/videos.css')+'"><script src="'+versioned('assets/videos.js')+'" defer></script>') if home else ''   # videos.*: the Video Overview buttons' full-screen player
  if name in ('data-apps.html','figure-apps.html','snapshots.html'): extra='<link rel="stylesheet" href="'+versioned('assets/apps.css')+'">'
  if name=='podcasts.html': extra=player_assets+'<link rel="stylesheet" href="'+versioned('assets/podcasts.css')+'"><script src="'+versioned('assets/podcasts.js')+'" defer></script>'
