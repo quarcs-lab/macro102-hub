@@ -100,6 +100,7 @@
   "credit_html": "Companion to <a href=\"https://web.stanford.edu/~chadj/\" target=\"_blank\" rel=\"noopener\">Charles I. Jones</a>, <a href=\"https://web.stanford.edu/~chadj/macrobook.html\" target=\"_blank\" rel=\"noopener\"><em>Macroeconomics</em></a> (6th ed., 2024). Independent educational project; not affiliated with the author or publisher. Original website illustrations generated with AI.",
   "license": "https://creativecommons.org/licenses/by-nc/4.0/"
  },
+ "parts": {"range": "Chapters {a} to {b}", "text": {"Foundations": "What macroeconomics asks, and how it measures the whole economy.", "Long-run growth": "Why some countries become rich, and what keeps living standards rising.", "Labor & inflation": "Who finds work, what they earn, and why money loses its value.", "Business cycles & policy": "Why economies boom and slump, and what policy can do about it.", "Decisions & the global economy": "How households, firms, governments and countries choose."}},
  "curriculum_heading_html": "<p class=\"eyebrow\">THE FULL CURRICULUM</p><h2 id=\"curriculum-title\">Understand the economy.<br><span>One question at a time.</span></h2></div><p>Follow the chapters in order, or start with the question on your mind. Read, code, explore, or listen—each chapter gives you a way in.</p>",
  "search_label": "Search {label}",
  "search_target": "the curriculum",

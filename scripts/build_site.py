@@ -96,6 +96,9 @@ def localize_player(chunk,lang,r,label,title):
  chunk=re.sub(r'<noscript>.*?</noscript>','',chunk,count=1,flags=re.S)
  for english,translated in P['labels'].items(): chunk=chunk.replace(english,translated)
  return chunk
+# The book's parts: the color name (assets/look/03-part-colors.css) and the banner picture of each
+PARTS={'Foundations':('foundations','assets/art/digest-hero.jpg'),'Long-run growth':('growth','assets/scenes/growth.jpg'),'Labor & inflation':('labor','assets/scenes/employment.jpg'),
+ 'Business cycles & policy':('cycles','assets/scenes/policy.jpg'),'Decisions & the global economy':('global','assets/scenes/global.jpg')}
 def home(lang):
  S=I18N[lang]; K=S['card']; en=lang=='en'
  titles=S.get('titles',{}); groups=S.get('groups',{}); text=S.get('curriculum',editorial)
@@ -145,8 +148,10 @@ def home(lang):
  directory='<section class="home-curriculum" id="curriculum" aria-labelledby="curriculum-title"><div class="shell"><span id="chapters" class="anchor-alias"></span><div class="section-heading curriculum-heading"><div>'+S['curriculum_heading_html']+'</div>'+search+player_assets+SPRITE
  for group in dict.fromkeys(r['group'] for r in resources if r['id'].startswith('ch')):
   name=group if en else groups[group]
-  directory+=f'<section class="curriculum-group" aria-label="{esc(name)}"><h3 class="group-title">{esc(name)}</h3><div class="chapter-grid">'+''.join(card(r) for r in resources if r['group']==group)+'</div></section>'
- directory+='<details class="appendices" id="appendices"><summary><span>'+S['appendices_summary_html']+'</span><span class="overview-toggle" aria-hidden="true">+</span></summary><div class="chapter-grid">'+''.join(card(r) for r in resources if r['id'].startswith('app'))+f'</div></details><p class="empty" hidden>{S["empty"]}</p><p class="curriculum-credit">{S["curriculum_credit"]}</p></div></section>'
+  members=[r for r in resources if r['group']==group]; part,scene=PARTS[group]
+  span=S['parts']['range'].format(a=int(members[0]['id'][2:]),b=int(members[-1]['id'][2:]))
+  directory+=f'<section class="curriculum-group part-{part}" aria-label="{esc(name)}"><div class="part-banner"><img src="{scene}" alt="" loading="lazy" decoding="async" width="1200" height="800"><div><p class="part-chapters">{span}</p><h3 class="group-title">{esc(name)}</h3><p class="part-text">{esc(S["parts"]["text"][group])}</p></div></div><div class="chapter-grid">'+''.join(card(r) for r in resources if r['group']==group)+'</div></section>'
+ directory+='<details class="appendices part-appendices" id="appendices"><summary><span>'+S['appendices_summary_html']+'</span><span class="overview-toggle" aria-hidden="true">+</span></summary><div class="chapter-grid">'+''.join(card(r) for r in resources if r['id'].startswith('app'))+f'</div></details><p class="empty" hidden>{S["empty"]}</p><p class="curriculum-credit">{S["curriculum_credit"]}</p></div></section>'
  page('index.html',S['page_title'],S['page_description'],hero+S['pillars_html']+directory+S['viewer_html'],lang)
 for lang in LANGS: home(lang)
 # App collections share chapter questions and mind maps with the listening page.

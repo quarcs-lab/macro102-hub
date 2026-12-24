@@ -100,6 +100,16 @@
   "credit_html": "Complemento de <a href=\"https://web.stanford.edu/~chadj/\" target=\"_blank\" rel=\"noopener\">Charles I. Jones</a>, <a href=\"https://web.stanford.edu/~chadj/macrobook.html\" target=\"_blank\" rel=\"noopener\"><em>Macroeconomics</em></a> (6.ª ed., 2024). Proyecto educativo independiente; no está afiliado al autor ni a la editorial. Ilustraciones originales del sitio generadas con IA.",
   "license": "https://creativecommons.org/licenses/by-nc/4.0/deed.es"
  },
+ "parts": {
+  "range": "Capítulos {a} a {b}",
+  "text": {
+   "Foundations": "Qué se pregunta la macroeconomía y cómo mide toda la economía.",
+   "Long-run growth": "Por qué algunos países se hacen ricos y qué mantiene la mejora del nivel de vida.",
+   "Labor & inflation": "Quién encuentra trabajo, cuánto gana y por qué el dinero pierde valor.",
+   "Business cycles & policy": "Por qué las economías crecen y caen, y qué puede hacer la política económica.",
+   "Decisions & the global economy": "Cómo deciden los hogares, las empresas, los gobiernos y los países."
+  }
+ },
  "curriculum_heading_html": "<p class=\"eyebrow\">EL CURRÍCULO COMPLETO</p><h2 id=\"curriculum-title\">Entiende la economía.<br><span>Una pregunta a la vez.</span></h2></div><p>Sigue los capítulos en orden o empieza por la pregunta que tengas en mente. Lee, programa, explora o escucha: cada capítulo te ofrece una manera de entrar.</p>",
  "search_label": "Buscar en {label}",
  "search_target": "el currículo",
