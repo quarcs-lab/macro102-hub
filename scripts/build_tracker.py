@@ -100,7 +100,7 @@ GROUPS = {'global': ('Central banks, prices and the yen', 'The Fed, the ECB and 
           'chile': ('Chile: copper, the peso and an inflation target', 'An open, copper-exporting economy with an inflation-targeting central bank and a floating peso: the policy rule of Chapter 13 and the exchange rates of Chapter 20, in data.', 'chile',
                     'Santiago at dusk, with its towers lit and the snow-capped Andes behind')}
 GROUP_EYEBROW = {'global': 'The world economy', 'china': 'China', 'bolivia': 'Bolivia', 'chile': 'Chile'}
-stats = ''.join(tk_stat(sid, label) for sid, label in [('FEDFUNDS', 'Fed funds, %'), ('ECBDFR', 'ECB deposit, %'), ('JPCALL', 'Japan call rate, %'), ('US_CPI', 'U.S. inflation, %'),
+stats = ''.join(tk_stat(sid, label) for sid, label in [('FEDFUNDS', 'Fed funds, %'), ('ECB_DEC', 'ECB deposit, %'), ('BOJ_DEC', 'Bank of Japan, %'), ('US_CPI', 'U.S. inflation, %'),
                                                        ('EA_HICP', 'Euro-area inflation, %'), ('JPY_USD', 'Yen per dollar'), ('CN_GDP_Q', 'China GDP growth, %'), ('CN_INF_M', 'China inflation, %'), ('BOL_INF_M', 'Bolivia inflation, %'), ('BOL_FX_REF', 'Bolivianos per dollar'),
                                                        ('CL_TPM', 'Chile policy rate, %'), ('CL_INF_M', 'Chile inflation, %')])
 hero_img = (f'<img class="tk-hero-img" src="assets/art/tracker-hero.jpg" alt="A miniature night city where glowing line charts rise from the rooftops like ribbons of light" width="1600" height="1067" fetchpriority="high">'

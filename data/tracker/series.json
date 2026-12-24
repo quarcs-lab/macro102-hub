@@ -11,10 +11,12 @@
    "series": [
     "FEDFUNDS",
     "ECBDFR",
-    "JPCALL"
+    "JPCALL",
+    "ECB_DEC",
+    "BOJ_DEC"
    ],
    "digests": "Every short-run case reads the central bank’s rate through the MP curve (Chapter 12).",
-   "note": "Monthly averages. Japan’s call rate is the market overnight rate the Bank of Japan targets.",
+   "note": "Monthly averages. Japan’s call rate is the market overnight rate the Bank of Japan targets. The dots add the latest ECB and Bank of Japan decisions: the rate in force at the end of each month, typed in from their statements.",
    "group": "global"
   },
   {
@@ -129,10 +131,11 @@
    "from": "2005",
    "kind": "bars",
    "series": [
-    "BOL_RES"
+    "BOL_RES",
+    "BOL_RES_NG"
    ],
-   "digests": "Reserves are what a central bank spends to hold a peg: the trilemma of Chapter 20.",
-   "note": "Annual, end of year, including gold. The World Bank and Bolivia’s central bank (BCB) measure reserves differently, so levels differ from BCB figures.",
+   "digests": "A peg is defended with dollars, not gold: the trilemma of Chapter 20. By 2024 almost nothing but gold was left.",
+   "note": "End of year. The full bar is total reserves with gold; the inner bar, from 2013, is what is not gold (foreign currency and IMF special drawing rights). The 2025 total is the central bank’s, because the World Bank’s 2025 figure (0.58) leaves out gold.",
    "group": "bolivia"
   },
   {
@@ -145,7 +148,7 @@
     "BOL_INF_M"
    ],
    "digests": "Relative purchasing power parity (Chapter 20) ties the boliviano’s long-run value to the inflation gap with the U.S.",
-   "note": "Annual average inflation (World Bank) and, for 2026, monthly twelve-month inflation from Bolivia’s statistics office (INE) as reported in the press.",
+   "note": "Annual average inflation (World Bank) and, from May 2025, monthly twelve-month inflation from Bolivia’s statistics office (INE). It peaked at 24.86% in July 2025.",
    "group": "bolivia"
   },
   {
@@ -234,6 +237,18 @@
    "last_checked": "2026-12-17"
   },
   {
+   "id": "ECB_DEC",
+   "name": "Euro area: ECB deposit facility rate in force at the end of the month",
+   "short": "ECB, latest decisions",
+   "economy": "ea",
+   "frequency": "monthly",
+   "method": "manual",
+   "source": "European Central Bank, monetary policy decisions of 17 December 2026 (raised from 2.50% to 2.75%, in force from 23 December)",
+   "source_url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
+   "last_obs": "2026-12",
+   "last_checked": "2026-12-24"
+  },
+  {
    "id": "JPCALL",
    "name": "Japan: overnight call rate",
    "short": "Bank of Japan",
@@ -246,6 +261,18 @@
    "source_url": "https://fred.stlouisfed.org/series/IRSTCI01JPM156N",
    "last_obs": "2026-10",
    "last_checked": "2026-12-20"
+  },
+  {
+   "id": "BOJ_DEC",
+   "name": "Japan: Bank of Japan policy rate in force at the end of the month",
+   "short": "Bank of Japan, latest decisions",
+   "economy": "jp",
+   "frequency": "monthly",
+   "method": "manual",
+   "source": "Bank of Japan, statement of 18 December 2026 (raised from around 1.25% to around 1.5%, in force from 21 December)",
+   "source_url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf",
+   "last_obs": "2026-12",
+   "last_checked": "2026-12-24"
   },
   {
    "id": "US_CPI",
@@ -483,10 +510,33 @@
    "code": "FI.RES.TOTL.CD",
    "country": "BOL",
    "scale": 1000000000,
-   "source": "World Bank, World Development Indicators",
+   "source": "World Bank, World Development Indicators; 2025 from the Banco Central de Bolivia, reserves report for September–December 2025",
    "source_url": "https://data.worldbank.org/indicator/FI.RES.TOTL.CD?locations=BO",
    "last_obs": "2025",
-   "last_checked": "2026-12-21"
+   "last_checked": "2026-12-24",
+   "corrections": [
+    {
+     "date": "2025",
+     "wrong": 0.5799,
+     "value": 3.7132,
+     "why": "The World Bank value for 2025 leaves out gold: it matches the central bank’s reserves without gold. The central bank reports US$3,713.2 million in all, of which US$3,102.4 million is gold.",
+     "source": "Banco Central de Bolivia, reserves report for September–December 2025",
+     "source_url": "https://www.bcb.gob.bo/webdocs/publicacionesbcb/2026/02/12/INFORME%20CUAT%20RIN%203-2025%20%282%29.pdf",
+     "checked": "2026-12-24"
+    }
+   ]
+  },
+  {
+   "id": "BOL_RES_NG",
+   "name": "Bolivia: reserves other than gold",
+   "short": "Of which not gold",
+   "economy": "bo",
+   "frequency": "annual",
+   "method": "manual",
+   "source": "Banco Central de Bolivia, yearly reserves reports, 2013 to 2025 (foreign currency and IMF special drawing rights; 2016 is the total less the gold in its financial statements)",
+   "source_url": "https://www.bcb.gob.bo/webdocs/publicacionesbcb/2026/02/12/INFORME%20CUAT%20RIN%203-2025%20%282%29.pdf",
+   "last_obs": "2025",
+   "last_checked": "2026-12-24"
   },
   {
    "id": "BOL_INF",
@@ -504,15 +554,15 @@
   },
   {
    "id": "BOL_INF_M",
-   "name": "Bolivia: twelve-month inflation, 2026",
-   "short": "Monthly, 2026",
+   "name": "Bolivia: twelve-month inflation",
+   "short": "Monthly",
    "economy": "bo",
    "frequency": "monthly",
    "method": "manual",
-   "source": "Instituto Nacional de Estadística (INE), as reported by Correo del Sur and finanzasdigital.com",
-   "source_url": "https://www.ine.gob.bo/",
+   "source": "Instituto Nacional de Estadística (INE): from the Banco Central de Bolivia’s inflation table (November 2025 to October 2026) and as reported in the press (May to October 2025, November 2026)",
+   "source_url": "https://www.bcb.gob.bo/?q=indicadores_inflacion",
    "last_obs": "2026-11",
-   "last_checked": "2026-12-03"
+   "last_checked": "2026-12-24"
   },
   {
    "id": "BOL_FX",

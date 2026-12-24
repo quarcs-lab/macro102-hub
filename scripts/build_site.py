@@ -61,7 +61,7 @@ def relocate(s):
 def page(name,title,description,body,lang='en'):
  S=I18N[lang]; C=S['chrome']; home=name=='index.html'; book=BOOK if lang=='en' else BOOK+lang+'/'
  urls=['index.html',book,'videos.html','podcasts.html','tutors.html','for-ai.html','data-apps.html','figure-apps.html','snapshots.html','digest.html']   # the PWT, WEO and GMD Snapshots share one tab (snapshots.html)
- if name=='podcasts-ja.html': urls[3]='podcasts-ja.html'
+ if lang=='ja': urls[3]='podcasts-ja.html'   # Japanese pages open the Japanese podcasts
  # The menu (assets/look/10-menu.css): Home, Book, three groups and Macro Digest. Each group is a button that opens a small
  # panel on wide screens; in the phone menu its name is a heading and its links always show.
  link=[f'<a href="{url}"'+(' aria-current="page"' if url==name else '')+f'>{label}</a>' for label,url in zip(C['nav'],urls)]
