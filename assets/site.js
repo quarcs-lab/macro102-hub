@@ -85,6 +85,11 @@
     function revealAnchor() { const id = decodeURIComponent(location.hash.slice(1)); const target = id && document.getElementById(id); if (target && appendixSection.contains(target) && target !== appendixSection) appendixSection.open = true; }
     revealAnchor(); window.addEventListener('hashchange', revealAnchor);
   }
+  // A chapter's podcast button opens the player at the foot of its card: bring the player into view if it is off screen.
+  document.addEventListener('click', e => {
+    const launch = e.target.closest('.chapter-card [data-podcast-toggle]');
+    if (launch?.getAttribute('aria-expanded') === 'true') document.getElementById(launch.getAttribute('aria-controls')).scrollIntoView({ block: 'nearest' });
+  });
   const deck = document.querySelector('.question-deck');
   if (deck) {
     const slides = [...deck.querySelectorAll('[data-slide]')], dots = [...deck.querySelectorAll('[data-go]')], pause = document.querySelector('#pause-slides'), media = matchMedia('(prefers-reduced-motion: reduce)');

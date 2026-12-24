@@ -140,6 +140,8 @@ for v in json.loads((R/'data/videos.json').read_text())['videos'] if (R/'data/vi
 for f in [*R.glob('*.html'),*(R/l/n for l in ('es','ja') for n in ('index.html','tutors.html'))]:
  nav=re.search(r'<nav id="navigation".*?</nav>',f.read_text(),re.S)
  if not nav or not re.search(r'href="(\.\./)?videos\.html"[^<]*>[^<]*</a><a href="(\.\./)?podcasts(-ja)?\.html"',nav.group(0)):errors.append(f'{f.name}: navigation lacks the AI Videos tab before AI Podcasts')
+# A chapter card must not change column or width when its podcast opens: a right-hand card would jump to the next row
+if re.search(r'\.chapter-card:has\([^{]*podcast-player[^{]*\{[^}]*grid-column',(R/'assets/home.css').read_text()):errors.append('assets/home.css: an open podcast moves its chapter card')
 # The home pages: a Video Overview button on the card of every published lecture's chapter (it plays that lecture on the
 # page, assets/videos.js), and on no other card; no links to YouTube
 lectures={v['id']:v['youtube_id'] for v in json.loads((R/'data/videos.json').read_text())['videos'] if v['status']=='published'} if (R/'data/videos.json').is_file() else {}
