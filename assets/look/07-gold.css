@@ -2,7 +2,7 @@
 :root{--gold-label:#f6b94c}html.light{--gold-label:#96530a}
 .eyebrow,.large-number,.apps-feature-title,.inside-number,#slide-count{color:var(--gold-label)!important}
 /* on the dark pictures and panels, the label stays bright in light mode too */
-:is(.hero-scene,.question-deck,.page-scene .podcast-hero-copy,.page-scene .apps-hero-copy,.page-scene.page-intro){--gold-label:#f6b94c}
+:is(.question-deck,.page-scene .podcast-hero-copy,.page-scene .apps-hero-copy,.page-scene.page-intro){--gold-label:#f6b94c}
 /* the labels that carry a chapter's or an economy's own color keep it */
 .podcasts-page .episode-header .eyebrow{color:var(--episode-accent)!important}.apps-chapter-header .eyebrow{color:var(--card-accent)!important}
 .pillars li:nth-child(n) .large-number{color:var(--gold-label)}
