@@ -1,0 +1,13 @@
+<!doctype html><meta charset=utf-8><title>t</title><style>body{margin:0;background:#888;display:flex;gap:10px;flex-wrap:wrap}iframe{border:0;background:#fff}</style><p id=s>Loading</p><script>
+const L={en:'index.html',es:'es/index.html',ja:'ja/index.html'};
+setTimeout(async()=>{const q=new URLSearchParams(location.search);const out=[];
+for(const spec of q.get('v').split(';')){const[lang,w,theme,acts='']=spec.split(',');localStorage.setItem('macro102-theme',theme);localStorage.setItem('theme',theme);
+const f=document.createElement('iframe');f.width=w;f.height=q.get('h')||620;if(acts.includes('n'))f.sandbox='allow-same-origin';f.src=L[lang];document.body.append(f);await new Promise(r=>f.onload=r);await new Promise(r=>setTimeout(r,400));
+const d=f.contentDocument;d.documentElement.classList.toggle('light',theme=='light');const fig=d.querySelector('.hero-data');const h0=fig.getBoundingClientRect().height;
+if(!acts.includes('n')){const s=fig.querySelector('input');
+if(acts.includes('b'))fig.querySelector('[data-add=BOL]').click();if(acts.includes('c'))fig.querySelector('[data-add=CHL]').click();if(acts.includes('r'))fig.querySelector('.hero-scale').click();
+const y=acts.match(/y(\d+)/);if(y){s.value=y[1];s.dispatchEvent(new f.contentWindow.Event('input'))}}
+await new Promise(r=>setTimeout(r,3000));fig.scrollIntoView({block:'start',behavior:'instant'});
+const e=d.documentElement;const ls=[...fig.querySelectorAll('g[data-country]:not(.is-off) .label')].map(g=>g.getBoundingClientRect()).sort((a,b)=>a.top-b.top);let ov=0;for(let i=1;i<ls.length;i++)if(ls[i].top<ls[i-1].bottom-3)ov++;
+out.push([spec,'h '+h0.toFixed(0)+'>'+fig.getBoundingClientRect().height.toFixed(0),'side '+(e.scrollWidth-e.clientWidth),'overlap '+ov,'page '+e.scrollHeight,fig.querySelector('em').textContent].join(' | '))}
+document.getElementById('s').remove();const p=document.createElement('pre');p.textContent='RESULT\n'+out.join('\n');document.body.append(p)},3000)</script>
