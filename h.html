@@ -1,0 +1,17 @@
+<!doctype html><meta charset=utf-8><body style="margin:0;background:#888;font:13px sans-serif"><h1>Loading</h1><div id=o></div><script>
+const q=new URLSearchParams(location.search),light=q.get('m')==='light',ws=(q.get('w')||'1440').split(','),ls=(q.get('l')||'en,es,ja').split(','),h=+(q.get('h')||860),z=+(q.get('z')||1),y=q.get('y'),add=q.get('add'),off=q.get('off'),at=q.get('at');
+try{localStorage.setItem('theme',light?'light':'dark')}catch(e){}
+setTimeout(()=>{document.querySelector('h1').remove();for(const w of ws)for(const l of ls){const d=document.createElement('div');d.style.cssText=`display:inline-block;vertical-align:top;margin:4px;width:${w*z}px;height:${h*z}px;overflow:hidden`;const f=document.createElement('iframe');f.width=w;f.height=h;f.title=l+w;if(off)f.sandbox='allow-same-origin';f.style.cssText=`border:0;transform:scale(${z});transform-origin:0 0`;f.src=(l==='en'?'':l+'/')+'index.html';
+f.onload=()=>{const c=f.contentDocument,W=f.contentWindow;c.documentElement.classList.toggle('light',light);c.documentElement.style.scrollBehavior='auto';setTimeout(()=>{
+const $=s=>c.querySelector(s),b=e=>e.getBoundingClientRect(),r=Math.round;
+if(add)c.querySelectorAll('[data-add]').forEach(e=>e.click());
+if(y){const s=$('.hero-year input');s.focus();s.value=y;s.dispatchEvent(new W.Event('input',{bubbles:true}))}
+if(at)$(at).scrollIntoView();c.querySelectorAll('img').forEach(i=>i.loading='eager');
+setTimeout(()=>{if(y)$('.hero-data').classList.add('is-reading');const out=[f.title,'side '+(c.documentElement.scrollWidth>c.documentElement.clientWidth),'hero '+r(b($('.hero')).height),'buttons '+[...c.querySelectorAll('.hero .actions a')].map(a=>r(b(a).left)+','+r(b(a).top)+' '+r(b(a).width)+'x'+r(b(a).height)).join(' / ')];
+const L=[...c.querySelectorAll('.hero-data svg .label')].filter(g=>b(g).height).map(g=>[...g.children].map(b)).sort((p,q)=>p[0].top-q[0].top);
+out.push('labelgap '+L.slice(1).map((g,i)=>r(g[0].top-L[i][1].bottom)).join(','),'labelright '+r(Math.max(...L.flat().map(e=>e.right))-b($('.hero-data svg')).right));
+const s=$('.hero-year input'),v=b($('.hero-data svg')),sb=b(s);if(sb.width)out.push('track '+r(sb.left+10-v.left-v.width*56/900)+','+r(sb.right-10-v.left-v.width*750/900),s.getAttribute('aria-valuetext'),$('.hero-data svg').getAttribute('aria-label'));
+const R=$('.hero-reading');out.push('reading '+W.getComputedStyle(R).visibility+' '+[r(b(R).left-v.left),r(b(R).top-v.top),r(b(R).width),r(b(R).height)]);
+out.push('controls '+['.hero-year','.hero-add'].map(e=>W.getComputedStyle($(e)).display).join());
+const p=document.createElement('p');p.textContent=out.join(' | ');document.body.append(p)},500)},1800)};d.append(f);o.append(d)}},4000)
+</script>

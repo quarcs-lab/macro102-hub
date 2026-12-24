@@ -1,0 +1,11 @@
+<!doctype html><meta charset=utf-8><body style="margin:0;font:14px sans-serif"><h1>Loading</h1><div id=o></div><script>
+const q=new URLSearchParams(location.search);try{localStorage.setItem('theme','dark')}catch(e){}
+const say=t=>{const p=document.createElement('p');p.textContent=t;document.body.append(p)};const wait=ms=>new Promise(r=>setTimeout(r,ms));
+setTimeout(async()=>{document.querySelector('h1').remove();for(const l of ['en','es','ja']){const f=document.createElement('iframe');f.width=1300;f.height=300;f.src=(l==='en'?'':l+'/')+'index.html';o.append(f);await new Promise(r=>f.onload=r);await wait(1500);const c=f.contentDocument,W=f.contentWindow,$=s=>c.querySelector(s);const fig=$('.hero-data'),svg=$('.hero-data svg'),b=()=>svg.getBoundingClientRect();
+const ev=(t,frac,type,target=svg)=>target.dispatchEvent(new W.PointerEvent(t,{bubbles:true,pointerType:type,clientX:b().left+b().width*frac,clientY:b().top+80}));
+const st=()=>(fig.classList.contains('is-reading')?'reading ':'closed ')+$('.hero-reading strong').textContent+' '+[...c.querySelectorAll('.hero-reading li')].filter(x=>W.getComputedStyle(x).display!='none').map(x=>x.textContent).join(' ');
+const r=[l];r.push('start: '+st());ev('pointermove',.45,'mouse');r.push('mouse: '+st());ev('pointerleave',.45,'mouse');r.push('leave: '+st());ev('pointerdown',.2,'touch');ev('pointerleave',.2,'touch');r.push('tap: '+st());ev('pointerdown',0,'touch',$('h1'));r.push('tap outside: '+st());
+$('[data-add=BOL]').click();r.push('Bolivia on: '+st()+' pressed '+$('[data-add=BOL]').getAttribute('aria-pressed'));$('[data-add=BOL]').click();r.push('off: '+st());
+$('.hero-video').click();await wait(600);const d=c.querySelector('dialog.video-theater');r.push('video: open '+(d&&d.open)+' '+(d&&d.querySelector('#theater-title').textContent)+' '+(d&&d.querySelector('iframe')?d.querySelector('iframe').src.slice(0,60):'no frame')+' page '+f.contentWindow.location.pathname.split('/').slice(-2).join('/'));if(d)d.close();await wait(300);r.push('closed '+!(d&&d.open)+' focus '+c.activeElement.className);
+say(r.join(' | '))}say('done')},4000)
+</script>
