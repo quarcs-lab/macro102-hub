@@ -1,0 +1,6 @@
+<!doctype html><meta charset=utf-8><title>j</title><p id=s>Loading</p><script>
+setTimeout(async()=>{const out=[];for(const l of ['index.html','es/index.html','ja/index.html']){const f=document.createElement('iframe');f.width=1440;f.height=300;f.src=l;document.body.append(f);await new Promise(r=>f.onload=r);await new Promise(r=>setTimeout(r,800));const d=f.contentDocument,fig=d.querySelector('.hero-data'),s=fig.querySelector('input');
+for(const w of [320,345,360,375,390,412,430,600,768,1024,1100,1200,1280,1440,1900]){f.width=w;await new Promise(r=>setTimeout(r,150));const hs={};for(let y=1950;y<2023;y++){s.value=y;s.dispatchEvent(new f.contentWindow.Event('input'));const h=Math.round(fig.getBoundingClientRect().height);(hs[h]??=[]).push(y)}
+fig.querySelector('.hero-scale').click();await new Promise(r=>setTimeout(r,750));const r=Math.round(fig.getBoundingClientRect().height);fig.querySelector('.hero-scale').click();
+out.push(l.slice(0,2)+w+': '+Object.entries(hs).map(([h,y])=>h+'x'+y.length).join(' ')+' r'+r+' side'+(d.documentElement.scrollWidth-d.documentElement.clientWidth))}f.remove()}
+document.body.innerHTML='';const p=document.createElement('pre');p.textContent='RESULT '+out.join(' | ');document.body.append(p)},3000)</script>
