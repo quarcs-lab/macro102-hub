@@ -10,7 +10,8 @@
 .hero-data{grid-area:chart;align-self:center;min-width:0;margin:0}
 .hero-data figcaption{display:flex;flex-direction:column;gap:4px;margin:0 0 6px 34px;color:var(--text);font-size:22px;line-height:1.3}
 .hero-data figcaption strong{font-family:var(--serif,serif);font-weight:600}.hero-data figcaption strong:lang(ja){word-break:keep-all}   /* Japanese breaks at the <wbr> marks of ja.json */
-.hero-data figcaption em{color:var(--text);font-size:16.5px;font-style:normal;line-height:1.5}.hero-data figcaption em:lang(ja){word-break:keep-all}.hero-data figcaption em b{color:var(--gold-label);font-weight:700}   /* the takeaway */
+.hero-data figcaption em{color:var(--text);font-size:16.5px;font-style:normal;line-height:1.5}.hero-data figcaption em:lang(ja){word-break:keep-all}.hero-data figcaption em b{color:var(--gold-label);font-weight:700}.hero-data figcaption em :is(b,time){font-variant-numeric:tabular-nums}   /* the takeaway, which follows the year */
+@media(max-width:1320px){.hero-data figcaption em{font-size:16px}.hero-data figcaption em:lang(es){font-size:15.5px}}   /* 19.3 times takes as many lines as 7.5 times, so the chart stays in place */
 .hero-data figcaption span{color:var(--muted);font-size:14px;line-height:1.5}
 .hero-data p{margin:4px 0 0 34px;color:var(--muted);font-size:13px;line-height:1.6}.hero-data p a{color:var(--text);font-weight:600;white-space:nowrap}
 .hero-data svg{display:block;width:100%;height:auto;overflow:visible}
@@ -41,12 +42,25 @@
 .hero-year input::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-8px;border:4px solid var(--bg);border-radius:50%;background:var(--blue);box-shadow:0 0 0 1.5px var(--blue)}
 .hero-year input::-moz-range-thumb{box-sizing:border-box;width:20px;height:20px;border:4px solid var(--bg);border-radius:50%;background:var(--blue);box-shadow:0 0 0 1.5px var(--blue)}
 .hero-year output{color:var(--text);font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
-.hero-add{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0 10px 34px;color:var(--muted);font-size:13.5px}
+.hero-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:6px 0 10px 34px;font-size:13.5px}
+.hero-add{display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:var(--muted)}
 .hero-add>span{margin-right:4px}
 .hero-add button{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:6px 14px;border:1px solid color-mix(in srgb,var(--c) 45%,var(--line));border-radius:999px;background:none;color:var(--c);font:inherit;font-weight:600;cursor:pointer;transition:background .18s}
 .hero-add button::before{content:"+";font-size:16px;line-height:1}.hero-add button:hover{background:color-mix(in srgb,var(--c) 12%,transparent)}
 .hero-add button[aria-pressed=true]{background:color-mix(in srgb,var(--c) 20%,transparent);border-color:var(--c)}.hero-add button[aria-pressed=true]::before{content:"✓";font-size:13px}
-.hero-data:not(.is-live) :is(.hero-year,.hero-add){visibility:hidden}html:not(.js) .hero-data :is(.hero-year,.hero-add){display:none}
+/* The ratio scale of Chapter 3: a switch, its own grid (each step doubles), its own words. Both texts of the unit line share one
+   place, so nothing moves when the scale changes. The shaded area goes, since a ratio scale has no zero. */
+.hero-scale{display:inline-flex;align-items:center;gap:9px;min-height:36px;padding:6px 4px 6px 8px;border:0;border-radius:999px;background:none;color:var(--text);font:inherit;font-weight:600;cursor:pointer}
+.hero-scale::before{content:"";flex:none;width:34px;height:20px;border:1px solid var(--line);border-radius:999px;background:radial-gradient(circle at 10px 50%,var(--muted) 6px,transparent 6.8px) no-repeat color-mix(in srgb,var(--muted) 16%,transparent)}
+.hero-scale:hover::before{border-color:var(--blue)}.hero-scale[aria-checked=true]::before{border-color:var(--blue);background:radial-gradient(circle at 22px 50%,var(--bg) 6px,transparent 6.8px) no-repeat var(--blue)}
+.hero-scale i{font-style:normal}
+.hero-unit{display:grid}.hero-data .hero-unit>span{grid-area:1/1}
+.hero-data .scale-ratio,.is-ratio .scale-level{visibility:hidden;opacity:0}.is-ratio .scale-ratio{visibility:visible;opacity:1}
+.hero-data :is(.scale-level,.scale-ratio){transition:opacity .4s}.is-ratio .area{display:none}
+.hero-straight{position:absolute;top:1.5%;left:7%;color:var(--text);font-size:13px;line-height:1.4;white-space:nowrap;pointer-events:none}
+@media(min-width:561px){.is-ratio .hero-reading{inset:auto 0 calc(36px + 8.6%) auto}.is-ratio .hero-reading ul{display:grid;grid-template-columns:auto auto;gap:0 16px}.is-ratio .hero-reading b{padding-left:8px}}   /* the empty corner is now below the lines, at the right */
+@media(min-width:1001px) and (max-width:1279px){.is-ratio .hero-reading{padding:4px 9px;font-size:11.5px;line-height:1.35}.is-ratio .hero-reading ul{column-gap:10px}.is-ratio .hero-reading li:not(.is-off){gap:5px}}
+.hero-data:not(.is-live) :is(.hero-year,.hero-controls){visibility:hidden}html:not(.js) .hero-data :is(.hero-year,.hero-controls){display:none}
 @media(prefers-reduced-motion:no-preference){.hero-data .line{stroke-dasharray:1;stroke-dashoffset:1;animation:hero-draw 2.2s .2s ease-out forwards}}
 @keyframes hero-draw{to{stroke-dashoffset:0}}
 @media print{.hero-data .line{animation:none;stroke-dasharray:none}}
@@ -67,8 +81,8 @@
   .questions .question-selectors{flex:1;gap:8px}.questions .question-selector{font-size:13px;min-height:44px}
   .questions .transport{width:auto;margin:0;flex-wrap:nowrap}.questions #rotation-status{margin-left:8px;max-width:130px}
 }
-@media(max-width:1000px){.hero-data-page .hero-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "chart" "author";padding-block:44px 26px}.hero-data figcaption,.hero-data p,.hero-add{margin-left:0}.questions{padding-top:34px}.questions .question-deck{margin-inline:auto}}
-@media(max-width:560px){.hero-data .tick{font-size:22px}.hero-data .value{display:none}.hero-data .name{font-size:25px}.hero-reading{position:static;visibility:visible;opacity:1;min-width:0;margin:6px 0 12px;padding:10px 14px 12px}.hero-reading ul{display:flex;flex-wrap:wrap;gap:2px 16px}.hero-reading li:not(.is-off){flex:1 1 40%;gap:6px;font-size:12.5px;line-height:1.7}.hero-reading b{padding-left:3px}.hero-year output{display:none}.hero-year input{max-width:none}.hero-add button{min-height:44px;padding-inline:16px}.hero-data figcaption{font-size:20px}.hero-data-page .hero-author{justify-self:stretch}}
+@media(max-width:1000px){.hero-data-page .hero-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "chart" "author";padding-block:44px 26px}.hero-data figcaption,.hero-data p,.hero-controls{margin-left:0}.questions{padding-top:34px}.questions .question-deck{margin-inline:auto}}
+@media(max-width:560px){.hero-data .tick{font-size:22px}.hero-data .value{display:none}.hero-data .name{font-size:25px}.hero-reading{position:static;visibility:visible;opacity:1;min-width:0;margin:6px 0 12px;padding:10px 14px 12px}.hero-reading ul{display:flex;flex-wrap:wrap;gap:2px 16px}.hero-reading li:not(.is-off){flex:1 1 40%;gap:6px;font-size:12.5px;line-height:1.7}.hero-reading b{padding-left:3px}.hero-year output{display:none}.hero-year input{max-width:none}.hero-add>span,.hero-scale i{display:none}.hero-add button{min-height:44px;padding-inline:12px}.hero-scale{min-height:44px;padding-inline:4px 0}.hero-straight{font-size:12px;top:0}.hero-data .hero-unit .scale-ratio{font-size:13px;line-height:21px}.hero-data figcaption{font-size:20px}.hero-data-page .hero-author{justify-self:stretch}}
 /* The two first steps, side by side: read Chapter 1, or watch its video overview (it plays in full screen, assets/videos.js) */
 .hero-data-page .actions{gap:12px}.hero-data-page .actions .button{padding-inline:16px}.hero-data-page .actions .primary{gap:18px}
 @media(min-width:1001px) and (max-width:1279px){.hero-data-page .actions{display:grid;width:max-content;max-width:100%}}   /* the two buttons as wide as each other when they stack */
