@@ -160,6 +160,9 @@ def home(lang):
   slide_html+=f'<article class="question-slide" data-slide="{i}" aria-label="{S["slide_aria"].format(n=i+1,topic=sl["topic"])}"'+(' hidden' if i else '')+f'><img class="scene-art" src="assets/scenes/{id}.jpg" alt="" aria-hidden="true" width="1200" height="800" loading="lazy" decoding="async"><div class="slide-intro"><p class="eyebrow">{sl["topic"]}</p><h2>{sl["question"]}</h2></div><img class="chart" src="{versioned(chart)}" alt="{sl["alt"]}" width="640" height="360"><div class="slide-caption"><p>{sl["description"]}</p><div class="chart-meta">{sl["source"]}</div><a href="{byid[sl["chapter"]]["book"]}">{S["explore_chapter"].format(n=int(sl["chapter"][2:]))} <span aria-hidden="true">↗</span></a></div></article>'
  selectors=''.join(f'<button class="question-selector" data-go="{i}" aria-label="{S["show_question"].format(n=i+1,label=label)}" aria-pressed="{str(i==0).lower()}">{label}</button>' for i,label in enumerate(S['topic_labels']))
  hero=S['hero_html'].replace('{chart}',hero_chart(lang)).replace('{ch1}',byid['ch01']['book']).replace('{slides}',slide_html).replace('{selectors}',selectors)
+ chapters=[r['id'] for r in resources if r['id'].startswith('ch')]
+ assert set(lecture_videos)==set(chapters)=={r['id'] for r in english_podcasts}==set(JAPANESE_OF)   # the strip below the opening: one video and one podcast per chapter, in both languages
+ for name,n in (('chapters',len(chapters)),('appendices',len(resources)-len(chapters)),('videos',len(lecture_videos)),('podcasts',len(JAPANESE_OF))): hero=hero.replace('{'+name+'}',str(n))
  def card(r):
   e=text[r['id']]; chapter=r['id'].startswith('ch'); number=r['id'][2:] if chapter else r['id'][-1]
   anchor=f"chapter-{int(number)}" if chapter else f"appendix-{number.lower()}"
