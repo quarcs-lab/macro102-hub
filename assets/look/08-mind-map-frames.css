@@ -1,0 +1,12 @@
+/* Idea 8. Better frames for the mind maps: the frame has the picture's own 16:9 shape, so there are no empty dark bands,
+   and in light mode the map sits like a framed print on white, with its caption below. */
+.chapter-thumb{aspect-ratio:auto;padding:0;border-radius:12px;background:var(--surface2);border-color:color-mix(in srgb,var(--part,var(--blue)) 30%,var(--line))}
+.chapter-thumb img,.apps-feature-map img,.apps-chapter-map img,.featured-art img[width="900"],.episode-art img[width="900"]{height:auto;aspect-ratio:16/9;object-fit:cover}
+.art-caption{position:static;padding:10px 14px;color:var(--muted);background:none;font-weight:550}
+.chapter-thumb:hover{border-color:var(--part,var(--blue))}.chapter-thumb:hover .art-caption{color:var(--part,var(--blue))}
+.chapter-thumb{overflow:hidden}.chapter-thumb:hover img{transform:none;filter:brightness(1.12)}
+.apps-feature-map,.apps-chapter-map,.episode-art,.featured-art{border-radius:12px}
+.light :is(.chapter-thumb,.apps-feature-map,.apps-chapter-map,.featured-art,.episode-art){padding:8px 8px 0;background:#fff;border-color:rgba(51,71,110,.16);box-shadow:0 8px 24px rgba(41,69,120,.12)}
+.light .featured-art{padding-bottom:8px}
+.light :is(.chapter-thumb,.apps-feature-map,.apps-chapter-map,.featured-art,.episode-art) img{border-radius:7px}
+.light .viewer-image{background:#eef3fb;padding:12px}.light .viewer-image img{border-radius:8px}
