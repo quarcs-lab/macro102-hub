@@ -73,6 +73,7 @@
  "hero_html": "<section class=\"hero hero-data-page\" aria-labelledby=\"page-title\"><div class=\"shell hero-grid\"><div class=\"hero-copy\"><p class=\"eyebrow\"><span class=\"status-dot\"></span> A FIELD GUIDE TO THE WHOLE ECONOMY</p><h1 id=\"page-title\">Data Science<br><span>&amp; Macroeconomics.</span></h1><p class=\"hero-hook\">Find the facts.<br>Explain the economy.</p><p class=\"hero-description\">Why do living standards rise? What causes recessions and inflation? Explore the data, put models to work, and ask better questions—with Python and AI.</p><div class=\"actions\"><a class=\"button primary\" href=\"{ch1}\">Start with Chapter 1 <span aria-hidden=\"true\">↗</span></a><a class=\"text-link\" href=\"#curriculum\">Explore all chapters <span aria-hidden=\"true\">↓</span></a></div><p class=\"hero-welcome\">A Python Companion to Intermediate Macroeconomics.</p></div><div class=\"hero-author\"><img src=\"https://github.com/cmg777.png\" alt=\"Carlos Mendez\" width=\"72\" height=\"72\"><div><p>A learning project by <a href=\"https://carlos-mendez.org/\">Carlos Mendez</a></p><p>A companion to <a href=\"https://web.stanford.edu/~chadj/macrobook.html\" target=\"_blank\" rel=\"noopener\"><em>Macroeconomics</em></a><br>by <a href=\"https://web.stanford.edu/~chadj/\" target=\"_blank\" rel=\"noopener\">Charles I. Jones</a> · 6th edition.</p></div></div>{chart}</div><div class=\"shell hero-bottom\"><p><strong>21</strong> chapters <span>/</span> <strong>9</strong> appendices <span>/</span> Learn by doing</p><a href=\"#pathways\">From data to understanding <span aria-hidden=\"true\">↓</span></a></div></section><div class=\"questions\"><div class=\"shell\"><div class=\"question-deck\" role=\"region\" aria-roledescription=\"carousel\" aria-label=\"Six big questions in macroeconomics\"><div class=\"deck-header\"><span>SIX BIG QUESTIONS</span><span id=\"slide-count\">01 / 06</span></div><div class=\"slides\">{slides}</div><div class=\"carousel-controls\"><div class=\"question-selectors\" aria-label=\"Choose a topic\">{selectors}</div><div class=\"transport\"><button id=\"previous-slide\" aria-label=\"Previous question\">←</button><button id=\"pause-slides\" aria-label=\"Pause automatic rotation\" aria-pressed=\"false\">Ⅱ Pause</button><button id=\"next-slide\" aria-label=\"Next question\">→</button><span id=\"rotation-status\">Changes every 10 seconds</span></div></div></div></div></div>",
  "hero_chart": {
   "title": "Why are some countries so much richer?",
+  "takeaway": "In 2022, income per person in the U.S. was about {x} times that of India.",
   "unit": "GDP per person, thousands of 2022 international dollars",
   "alt": "GDP per person from 1950 to 2022 in four countries. In 2022: United States {USA}, Japan {JPN}, China {CHN}, India {IND}.",
   "countries": {
@@ -87,6 +88,7 @@
   "source": "Data: Maddison Project Database 2023",
   "money": "${v}",
   "thousands": ",",
+  "decimal": ".",
   "year": "Year",
   "add": "Add a country"
  },
