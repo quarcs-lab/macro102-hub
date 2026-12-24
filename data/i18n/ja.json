@@ -73,7 +73,7 @@
  "hero_html": "<section class=\"hero hero-data-page\" aria-labelledby=\"page-title\"><div class=\"shell hero-grid\"><div class=\"hero-copy\"><p class=\"eyebrow\"><span class=\"status-dot\"></span> 経済全体を歩くためのフィールドガイド</p><h1 id=\"page-title\">データサイエンス<br><span>とマクロ経済学。</span></h1><p class=\"hero-hook\">事実を見つける。<br>経済を説明する。</p><p class=\"hero-description\">なぜ生活水準は上がるのでしょうか。不況やインフレの原因は何でしょうか。データを探索し、モデルを動かし、よりよい問いを立てましょう。PythonとAIと一緒に。</p><div class=\"actions\"><a class=\"button primary\" href=\"{ch1}\">第1章から始める <span aria-hidden=\"true\">↗</span></a><a class=\"button hero-video\" href=\"videos.html#chapter-1\" data-video=\"{ch1_video}\" data-title=\"{ch1_title}\" aria-haspopup=\"dialog\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"#act-video\"/></svg><span>{minutes}分の解説動画を見る<small>（英語）</small></span></a><a class=\"text-link\" href=\"#curriculum\">すべての章を見る <span aria-hidden=\"true\">↓</span></a></div></div><div class=\"hero-author\"><img src=\"https://github.com/cmg777.png\" alt=\"Carlos Mendez\" width=\"72\" height=\"72\"><div><p><a href=\"https://carlos-mendez.org/\">Carlos Mendez</a>による学習プロジェクト</p><p><a href=\"https://web.stanford.edu/~chadj/\" target=\"_blank\" rel=\"noopener\">Charles I. Jones</a>著<br><a href=\"https://web.stanford.edu/~chadj/macrobook.html\" target=\"_blank\" rel=\"noopener\"><em>Macroeconomics</em></a>（第6版）のコンパニオン。</p></div></div>{chart}</div><div class=\"shell hero-bottom\"><ul><li><strong>{chapters}</strong>の章</li><li><strong>{appendices}</strong>の付録</li><li>動画<strong>{videos}</strong>本（英語）</li><li>ポッドキャスト<strong>{podcasts}</strong>本（日本語・英語）</li><li>無料で公開</li></ul><a href=\"#pathways\">データから理解へ <span aria-hidden=\"true\">↓</span></a></div></section><div class=\"questions\"><div class=\"shell\"><div class=\"question-deck\" role=\"region\" aria-roledescription=\"カルーセル\" aria-label=\"マクロ経済学の六つの大きな問い\"><div class=\"deck-header\"><span>六つの大きな問い</span><span id=\"slide-count\">01 / 06</span></div><div class=\"slides\">{slides}</div><div class=\"carousel-controls\"><div class=\"question-selectors\" aria-label=\"テーマを選ぶ\">{selectors}</div><div class=\"transport\"><button id=\"previous-slide\" aria-label=\"前の問い\">←</button><button id=\"pause-slides\" aria-label=\"自動切り替えを一時停止\" aria-pressed=\"false\">Ⅱ 一時停止</button><button id=\"next-slide\" aria-label=\"次の問い\">→</button><span id=\"rotation-status\">10秒ごとに切り替わります</span></div></div></div></div></div>",
  "hero_chart": {
   "title": "なぜ<wbr>一部の国は<wbr>はるかに<wbr>豊かなのでしょうか？",
-  "takeaway": "2022年、アメリカの一人あたり所得は<wbr>インドの約{x}倍でした。",
+  "takeaway": "{year}年、アメリカの一人あたり所得は<wbr>インドの約{x}倍でした。",
   "unit": "一人あたりGDP（2022年国際ドル、千ドル）",
   "alt": "1950年から2022年までの4か国の一人あたりGDP。2022年は、アメリカ{USA}、日本{JPN}、中国{CHN}、インド{IND}。",
   "countries": {
@@ -391,5 +391,5 @@
    "of": "$1 / $2"
   }
  },
- "source_sha256": "980d4fc54eed572864ef293d719cdeecbce48e5d60d3c107ec234ae9aa7fc857"
+ "source_sha256": "5bf40655e7aacf3bb3c994802a45abbdf8f17e43f4e2e76c19c7a8f07a00c2fd"
 }

@@ -123,7 +123,7 @@ def localize_player(chunk,lang,r,label,title,item=None):
 HERO_COUNTRIES=('USA','JPN','CHL','CHN','IND','BOL'); HERO_ADDED=('CHL','BOL')   # in the order of 2022 incomes; the visitor adds Chile and Bolivia
 def hero_chart(lang):
  """The chart that opens the home page (assets/look/02-opening-chart.css): GDP per person, 1950 to 2022, from data/hero-income.csv.
- The page holds the finished chart; assets/hero-chart.js then reads any year (pointer, touch, year slider) and adds Bolivia and Chile."""
+ The page holds the finished chart; assets/hero-chart.js then reads any year (pointer, touch, year slider), in the takeaway line too, and adds Bolivia and Chile."""
  S=I18N[lang]; T=S['hero_chart']; W,H,left,top,right,bottom=900,620,56,40,150,54
  X=lambda year:left+(year-1950)/72*(W-left-right); Y=lambda v:H-bottom-v/80000*(H-top-bottom)
  panel={iso:[] for iso in HERO_COUNTRIES}
@@ -143,8 +143,8 @@ def hero_chart(lang):
  times=f"{panel['USA'][-1]/panel['IND'][-1]:.1f}".replace('.',T['decimal'])   # how many times the income of India, in 2022
  rows=''.join(f'<li class="country-{iso.lower()}{" is-off" if iso in HERO_ADDED else ""}" data-country="{iso}"><span>{T["countries"][iso]}</span><b>{money(panel[iso][-1])}</b></li>' for iso in HERO_COUNTRIES)
  add=''.join(f'<button type="button" class="country-{iso.lower()}" data-add="{iso}" aria-pressed="false">{T["countries"][iso]}</button>' for iso in reversed(HERO_ADDED))
- data=json.dumps({'x':[left,W-right],'y':[H-bottom,top],'top':80000,'incomes':panel,'money':T['money'],'thousands':T['thousands']},ensure_ascii=False,separators=(',',':'))
- return f'''<figure class="hero-data"><figcaption><strong>{T["title"]}</strong><em>{T["takeaway"].replace("{x}",f"<b>{times}</b>")}</em><span>{T["unit"]}</span></figcaption><div class="hero-plot"><svg viewBox="0 0 {W} {H}" role="img" aria-label="{alt}">{svg}</svg><div class="hero-year"><input type="range" min="1950" max="2022" value="2022" step="1" aria-label="{T["year"]}"><output aria-hidden="true">2022</output></div><div class="hero-reading" aria-hidden="true"><strong>2022</strong><ul>{rows}</ul></div></div><div class="hero-add" role="group" aria-label="{T["add"]}"><span aria-hidden="true">{T["add"]}</span>{add}</div><p>{T["source"]} · <a href="{byid["ch03"]["book"]}">{S["explore_chapter"].format(n=3)} <span aria-hidden="true">↗</span></a></p><script type="application/json">{data}</script></figure>'''
+ data=json.dumps({'x':[left,W-right],'y':[H-bottom,top],'top':80000,'incomes':panel,'money':T['money'],'thousands':T['thousands'],'decimal':T['decimal']},ensure_ascii=False,separators=(',',':'))
+ return f'''<figure class="hero-data"><figcaption><strong>{T["title"]}</strong><em>{T["takeaway"].replace("{year}","<time>2022</time>").replace("{x}",f"<b>{times}</b>")}</em><span>{T["unit"]}</span></figcaption><div class="hero-plot"><svg viewBox="0 0 {W} {H}" role="img" aria-label="{alt}">{svg}</svg><div class="hero-year"><input type="range" min="1950" max="2022" value="2022" step="1" aria-label="{T["year"]}"><output aria-hidden="true">2022</output></div><div class="hero-reading" aria-hidden="true"><strong>2022</strong><ul>{rows}</ul></div></div><div class="hero-add" role="group" aria-label="{T["add"]}"><span aria-hidden="true">{T["add"]}</span>{add}</div><p>{T["source"]} · <a href="{byid["ch03"]["book"]}">{S["explore_chapter"].format(n=3)} <span aria-hidden="true">↗</span></a></p><script type="application/json">{data}</script></figure>'''
 # The book's parts: the color name (assets/look/03-part-colors.css) and the banner picture of each
 PARTS={'Foundations':('foundations','assets/art/digest-hero.jpg'),'Long-run growth':('growth','assets/scenes/growth.jpg'),'Labor & inflation':('labor','assets/scenes/employment.jpg'),
  'Business cycles & policy':('cycles','assets/scenes/policy.jpg'),'Decisions & the global economy':('global','assets/scenes/global.jpg')}

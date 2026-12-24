@@ -1,12 +1,14 @@
 // The chart that opens the home page (hero_chart() in scripts/build_site.py). A pointer or a finger on the chart, or the year
-// slider below it, shows every country's income in that year; two buttons add Bolivia and Chile. The page already holds the
-// finished chart with its 2022 values, so nothing is lost if this script does not run.
+// slider below it, shows every country's income in that year, and the takeaway line compares the U.S. with India in the same
+// year; two buttons add Bolivia and Chile. The page already holds the finished chart with its 2022 values, so nothing is lost if
+// this script does not run.
 (() => {
   const figure = document.querySelector('.hero-data');
   if (!figure) return;
-  const { x: [x0, x1], y: [y0, y1], top, incomes, money, thousands } = JSON.parse(figure.querySelector('script').textContent);
+  const { x: [x0, x1], y: [y0, y1], top, incomes, money, thousands, decimal } = JSON.parse(figure.querySelector('script').textContent);
   const svg = figure.querySelector('svg'), plot = figure.querySelector('.hero-plot'), cursor = svg.querySelector('.cursor');
   const slider = figure.querySelector('input'), output = figure.querySelector('output'), heading = figure.querySelector('.hero-reading strong');
+  const takeaway = figure.querySelector('figcaption em');
   const rows = [...figure.querySelectorAll('.hero-reading li')];
   const lines = Object.fromEntries([...svg.querySelectorAll('g[data-country]')].map(g => [g.dataset.country, g]));
   const phone = matchMedia('(max-width: 560px)');
@@ -26,7 +28,8 @@
 
   function read(year) {
     slider.value = year;
-    output.textContent = heading.textContent = year;
+    output.textContent = heading.textContent = takeaway.querySelector('time').textContent = year;
+    takeaway.querySelector('b').textContent = (incomes.USA[year - 1950] / incomes.IND[year - 1950]).toFixed(1).replace('.', decimal);
     cursor.setAttribute('transform', `translate(${X(year).toFixed(1)} 0)`);
     for (const row of rows) {
       const iso = row.dataset.country, value = incomes[iso][year - 1950];
