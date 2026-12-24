@@ -123,7 +123,7 @@ for g, (title, text, art, alt) in GROUPS.items():
                  f'<h2 id="group-{g}">{esc(title)}</h2><p>{esc(text)}</p></div></div><div class="tk-grid">' + ''.join(tk_chart(c) for c in charts) + '</div></section>')
 # the page's data for assets/tracker.js: every observation of every series, with what the charts need to know
 payload = {'charts': [{k: c.get(k) for k in ('id', 'title', 'unit', 'from', 'kind', 'series')} for c in TRACKER['charts']],
-           'series': [{k: s.get(k) for k in ('id', 'name', 'short', 'economy', 'frequency', 'method', 'source')} for s in TRACKER['series']],
+           'series': [{k: s.get(k) for k in ('id', 'name', 'short', 'economy', 'frequency', 'method', 'source', 'extends')} for s in TRACKER['series']],
            'data': {s['id']: [[d, v] for d, v in tk_rows(s['id'])] for s in TRACKER['series']}}
 data_tag = '<script type="application/json" id="tracker-data">' + json.dumps(payload, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '</script>'
 body = (hero + f'<div class="shell tk-page" id="charts"><div class="tk-controls">{picker}<nav class="tk-toc" aria-label="Charts on this page">{toc}</nav></div>'

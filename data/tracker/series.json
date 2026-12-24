@@ -1,5 +1,5 @@
 {
- "about": "The Macro Tracker (tracker.html): the series the weekly macro digests keep coming back to. One CSV per series in this folder (columns date,value; monthly dates YYYY-MM, quarterly dates YYYY-Qn, annual dates YYYY). scripts/refresh_tracker.py downloads every series whose method is fred or worldbank again and updates last_obs and last_checked; manual series are typed in from the named source and updated by hand (with last_checked) when a digest finds new figures. scripts/build_tracker.py draws the page from these files (static SVG, replaced in the browser by interactive Plotly charts, assets/tracker.js). economy: us, ea (euro area), jp, cn (China), bo (Bolivia) or cl (Chile), for the page's economy selector. A series with \"ended\" has stopped at its source and is not flagged as stale.",
+ "about": "The Macro Tracker (tracker.html): the series the weekly macro digests keep coming back to. One CSV per series in this folder (columns date,value; monthly dates YYYY-MM, quarterly dates YYYY-Qn, annual dates YYYY). scripts/refresh_tracker.py downloads every series whose method is fred or worldbank again and updates last_obs and last_checked; manual series are typed in from the named source and updated by hand (with last_checked) when a digest finds new figures. scripts/build_tracker.py draws the page from these files (static SVG, replaced in the browser by interactive Plotly charts, assets/tracker.js). economy: us, ea (euro area), jp, cn (China), bo (Bolivia) or cl (Chile), for the page's economy selector. A series with \"ended\" has stopped at its source and is not flagged as stale. A series with \"extends\" adds the newest points of another series in the same color, so the chart's own legend leaves it out. A series with \"corrections\" has single values its source has wrong, replaced from a better source.",
  "start": "2000-01-01",
  "refreshed": "2026-12-21",
  "charts": [
@@ -246,7 +246,8 @@
    "source": "European Central Bank, monetary policy decisions of 17 December 2026 (raised from 2.50% to 2.75%, in force from 23 December)",
    "source_url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
    "last_obs": "2026-12",
-   "last_checked": "2026-12-24"
+   "last_checked": "2026-12-24",
+   "extends": "ECBDFR"
   },
   {
    "id": "JPCALL",
@@ -272,7 +273,8 @@
    "source": "Bank of Japan, statement of 18 December 2026 (raised from around 1.25% to around 1.5%, in force from 21 December)",
    "source_url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf",
    "last_obs": "2026-12",
-   "last_checked": "2026-12-24"
+   "last_checked": "2026-12-24",
+   "extends": "JPCALL"
   },
   {
    "id": "US_CPI",

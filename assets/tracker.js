@@ -37,7 +37,7 @@
       const base = {
         name: s.short, x: rows.map(r => xOf(r[0])), y: rows.map(r => r[1]), customdata: rows.map(r => label(r[0])),
         hovertemplate: `<b>${s.name}</b><br>%{customdata}: %{y:.2f}<extra></extra>`,
-        visible: shown.has(s.economy) ? true : 'legendonly', meta: s.economy
+        visible: shown.has(s.economy) ? true : 'legendonly', meta: s.economy, showlegend: !s.extends   // the page's own list names every series
       };
       if (c.kind === 'bars') return { ...base, type: 'bar', marker: { color, opacity: .85 } };
       return { ...base, type: 'scatter', mode: sparse ? 'lines+markers' : 'lines',
