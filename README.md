@@ -134,12 +134,20 @@ reader's account language instead).
   English interface (December 2026), cropped to the notebook's own panels. Retake them if Google's interface changes.
 - `check_site.py` checks that each version's nav tab stays on the page, its hreflang links, images and alt text.
 
+## The notebook of the opening chart
+
+`notebooks/why-are-some-countries-richer.ipynb` is a beginner's notebook, in English only, and a very short version of the book's Appendix A. Part 1 rebuilds the home page chart in eight steps with pandas and Plotly Express. Part 2 extends it with 15 example prompts for Gemini in Colab, or any AI assistant, in any language: explore the data, change the dataset, and interpret with the Solow and Romer models. Each prompt with a number to find has it in "Check the answer", so if the data change, check those answers again.
+
+- The home pages open it in Colab from `main`. It is kept without outputs.
+- `data/income/` holds its data: Maddison Project, Penn World Table and World Development Indicators, with the same columns and country names, so one line changes the dataset (see `data/income/README.md`). `scripts/refresh_income_data.py` writes them again. The Global Macro Database is read from its own source, because its terms ask not to re-host it.
+- `check_site.py` checks the buttons, the data files and their columns.
+
 ## The look of the site
 
 The design of issue #32 is ten ideas, each in a file of its own in `assets/look/`. `build_site.py` joins them into `assets/look.css` (generated, do not edit) and loads it last on every page:
 
 - `01-night-sky.css`: the page and card colors, the soft glows and the fixed stars behind the page.
-- `02-opening-chart.css`: the chart that opens the home page, with the six big questions in a panel below it. `hero_chart()` in `build_site.py` draws it from `data/hero-income.csv` (six countries, 1950 to 2022, taken from the book's `data/ch03/maddison_world.csv`); its words are `hero_chart` in `data/i18n/*.json`. `assets/hero-chart.js` shows the incomes of any year (pointer, touch, or the year slider with the keyboard), keeps the takeaway line on that year, adds Bolivia and Chile, and switches to the ratio scale of Chapter 3 (each step up doubles income, so constant growth is a straight line). Without the script the chart stays complete, with its 2022 values.
+- `02-opening-chart.css`: the chart that opens the home page, with the six big questions in a panel below it. `hero_chart()` in `build_site.py` draws it from `data/hero-income.csv` (six countries, 1950 to 2022, taken from the book's `data/ch03/maddison_world.csv`); its words are `hero_chart` in `data/i18n/*.json`. `assets/hero-chart.js` shows the incomes of any year (pointer, touch, or the year slider with the keyboard), keeps the takeaway line on that year, adds Bolivia and Chile, and switches to the ratio scale of Chapter 3 (each step up doubles income, so constant growth is a straight line). Without the script the chart stays complete, with its 2022 values. The "Open AI Notebook" button below it (`HERO_NOTEBOOK`) opens the notebook of the next section.
 - `03-part-colors.css`: a color and a banner for each part of the book. `PARTS` in `build_site.py` names them; the words are `parts` in `data/i18n/*.json`.
 - `04-pillar-cards.css`: the pictures on the three pillars, from `assets/art/inside/`, and their links as small buttons.
 - `05-page-pictures.css`: the opening pictures of the videos, podcasts, app and Snapshots pages, from `assets/heroes/`.
