@@ -1,0 +1,17 @@
+# Temporary, never merge: runs scripts/refresh_income_data.py where the World Bank can be reached and prints the file.
+name: Download the World Bank income data
+on:
+  push:
+    branches: [income-data-download]
+permissions:
+  contents: read
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: python3 scripts/refresh_income_data.py --out /tmp/income --only wdi
+      - name: Print the file
+        run: |
+          sha256sum /tmp/income/wdi.csv
+          echo BEGIN; gzip -9c /tmp/income/wdi.csv | base64 -w 120; echo END
