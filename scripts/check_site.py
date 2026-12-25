@@ -166,6 +166,16 @@ for lang in ('','es/','ja/'):
  if opening!=[lectures['ch01']] or hp.count('data-video="')!=shown+1:errors.append(f'{lang}index.html: the opening must have one video button, for the Chapter 1 lecture')
  if shown!=len(lectures):errors.append(f'{lang}index.html: {shown} Video Overview buttons for {len(lectures)} published lectures')
  if re.search(r'href="https?://(www\.)?(youtu\.be|youtube\.com)',hp):errors.append(f'{lang}index.html: links to YouTube (the lectures play on the page)')
+# The notebook of the opening chart: one button on each home page opens it in Colab, and every data file it loads from this
+# repository is here, with the columns its code uses (data/income/README.md)
+NOTEBOOK='notebooks/why-are-some-countries-richer.ipynb'; nb=(R/NOTEBOOK).read_text()
+if any(c.get('outputs') for c in json.loads(nb)['cells']):errors.append(f'{NOTEBOOK}: clear its outputs')
+for ref,path in sorted(set(re.findall(r'https://raw\.githubusercontent\.com/quarcs-lab/macro102-hub/([^/]+)/([^"\\)\s]+)',nb))):
+ if ref!='main':errors.append(f'{NOTEBOOK}: loads {path} from {ref}, not from main')
+ if not (R/path).is_file() or not (R/path).read_text().startswith('iso3,country,region,year,gdppc\n'):errors.append(f'{NOTEBOOK}: {path} is missing or has other columns')
+for lang in ('','es/','ja/'):
+ hp=(R/lang/'index.html').read_text()
+ if hp.count(f'href="https://colab.research.google.com/github/quarcs-lab/macro102-hub/blob/main/{NOTEBOOK}"')!=1:errors.append(f'{lang}index.html: the opening chart must have one button for its notebook')
 # The AI Gemini Notebook page (scripts/build_tutors.py, data/tutors/*.json) exists in English, Spanish and Japanese: each
 # version's nav tab stays on the notebook pages, every image is there (the hero and screenshots with alt text), and only its buttons
 # and text open the Gemini notebook itself
