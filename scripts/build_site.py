@@ -120,7 +120,7 @@ def localize_player(chunk,lang,r,label,title,item=None):
  chunk=re.sub(r'<noscript>.*?</noscript>','',chunk,count=1,flags=re.S)
  for english,translated in P['labels'].items(): chunk=chunk.replace(english,translated)
  return chunk
-HERO_NOTEBOOK='https://colab.research.google.com/github/quarcs-lab/macro102-hub/blob/main/notebooks/why-are-some-countries-richer.ipynb'   # rebuilds the chart step by step (English only)
+HERO_NOTEBOOK='https://colab.research.google.com/github/quarcs-lab/macro102-hub/blob/hero-notebook-preview/notebooks/why-are-some-countries-richer.ipynb'   # rebuilds the chart step by step (English only)
 HERO_COUNTRIES=('USA','JPN','CHL','CHN','IND','BOL'); HERO_ADDED=('CHL','BOL')   # in the order of 2022 incomes; the visitor adds Chile and Bolivia
 def hero_chart(lang):
  """The chart that opens the home page (assets/look/02-opening-chart.css): GDP per person, 1950 to 2022, from data/hero-income.csv.
