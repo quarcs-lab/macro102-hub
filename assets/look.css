@@ -83,7 +83,7 @@ footer{background:color-mix(in srgb,var(--bg) 60%,#04070f)}.light footer{backgro
 .hero-notebook{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:2px 0 12px 34px;color:var(--muted);font-size:13.5px;line-height:1.45}
 .hero-notebook .button{flex:none;gap:9px;min-height:42px;padding:8px 16px;border:1px solid color-mix(in srgb,var(--gold-label) 55%,var(--line));background:color-mix(in srgb,var(--gold-label) 10%,transparent);color:var(--text);font-size:14px;transition:background .18s,border-color .18s}
 .hero-notebook .button:hover{background:color-mix(in srgb,var(--gold-label) 20%,transparent);border-color:var(--gold-label)}
-.hero-notebook svg{flex:none;width:19px;height:19px;color:var(--gold-label)}.hero-notebook small{font-size:12.5px;white-space:nowrap}
+.hero-notebook svg{flex:none;width:19px;height:19px;color:var(--gold-label);fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.hero-notebook small{font-size:12.5px;white-space:nowrap}
 .hero-notebook>span{flex:1 1 200px}.hero-notebook:lang(ja)>span{word-break:keep-all}
 @media(prefers-reduced-motion:no-preference){.hero-data .line{stroke-dasharray:1;stroke-dashoffset:1;animation:hero-draw 2.2s .2s ease-out forwards}}
 @keyframes hero-draw{to{stroke-dashoffset:0}}
