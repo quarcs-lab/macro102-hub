@@ -1,7 +1,8 @@
 """The international economy in the Macro Tracker and in the weekly digest: two small tables made from data/tracker/.
 
   fx_table(root)   the latest day of each exchange rate, and how much value the currency gained or lost against the dollar in
-                   a week, a month and a year (fx_daily.json; the Chilean peso from its monthly average)
+                   a week, a month and a year (fx_daily.json; the Chilean peso from its monthly average and
+                   the boliviano from the central bank's reference rate)
   bop_table(root)  the latest current account of each economy, the quarter before and the same quarter a year earlier
   table_html(t)    either one as an HTML table
 
@@ -63,6 +64,8 @@ def fx_table(root=R):
     for sid, name, digits in MONTHLY:
         s = dict(rows(root, sid)); m = max(s); now = s[m]
         body.append([name, f'{now:,.{digits}f}', f'{label(m)} average', '–', signed(gain(now, s.get(month_shift(m, -1)))), signed(gain(now, s.get(month_shift(m, -12))))])
+    ref = rows(root, 'BOL_FX_REF'); m, now = ref[-1]; seen = dict(ref); peg = dict(rows(root, 'BOL_FX'))   # the reference rate is typed in; a year ago it was the peg
+    body.append(['Boliviano (official)', f'{now:,.2f}', label(m), '–', signed(gain(now, seen.get(month_shift(m, -1)))), signed(gain(now, seen.get(month_shift(m, -12), peg.get(str(int(m[:4]) - 1)))))])
     return {'head': ['Currency', 'Per dollar', 'Date', '1 week', '1 month', '1 year'], 'body': body, 'signs': (3, 4, 5)}
 
 

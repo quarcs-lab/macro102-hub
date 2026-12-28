@@ -140,7 +140,7 @@ for s in meta['series']:
     if last != s.get('last_obs'): errors.append(f'data/tracker/series.json: {s["id"]} last_obs is {s.get("last_obs")} but the file ends {last}')
     end = datetime.date(int(last[:4]), 12 if len(last) == 4 else int(last[6]) * 3 if last[5] == 'Q' else int(last[5:7]), 28)   # 2026, 2026-Q3 or 2026-09
     behind = (TODAY - end).days
-    if behind > STALE_DAYS[s['frequency']] and not s.get('ended'):   # 'ended': the source itself stopped (e.g. Chile's OECD CPI)
+    if behind > s.get('stale_days', STALE_DAYS[s['frequency']]) and not s.get('ended'):   # 'ended': the source itself stopped (e.g. Chile's OECD CPI)
         warnings.append(f'Macro Tracker: {s["name"]} ends {last} ({behind} days ago)' + ('; it is typed in by hand, so update it from its source' if s['method'] == 'manual' else '; check whether the source has newer data'))
     checked = date_ok(s.get('last_checked'))
     if not checked: errors.append(f'data/tracker/series.json: {s["id"]} needs last_checked (YYYY-MM-DD)')

@@ -14,6 +14,7 @@ The series are listed in data/tracker/series.json. Each one is fetched from its 
                       (the dollar value of a currency quoted per dollar, its average in the base year = 100)
   method "manual"     typed in by hand from a named source (press reports of official data); never downloaded here.
                       Update its CSV and its `last_checked` date in series.json when the weekly digest finds new figures.
+A FRED series with "percent_of": "GDP" is a quarterly flow shown as a percentage of the GDP of the same quarter.
 A FRED series with "inverse": true is turned upside down (dollars per euro become euros per dollar).
 The latest daily exchange rates (`daily` in series.json) go to data/tracker/fx_daily.json, about 13 months of them, so the
 page and the weekly digest can say what moved in the last week.
@@ -59,7 +60,12 @@ def fred(s, start):
         pairs = [(r[0], r[1]) for r in rows[1:] if len(r) >= 2]
     scale = s.get('scale', 1)
     turn = (lambda v: 1 / v) if s.get('inverse') else (lambda v: v)
-    return [(d if s.get('keep_day') else d[:7], round(turn(float(v)) / scale, 4)) for d, v in pairs if v.strip() not in ('', '.')]   # monthly: keep YYYY-MM
+    when = lambda d: d if s.get('keep_day') else f'{d[:4]}-Q{(int(d[5:7]) + 2) // 3}' if s.get('frequency') == 'quarterly' else d[:7]   # monthly: keep YYYY-MM
+    rows = [(when(d), round(turn(float(v)) / scale, 4)) for d, v in pairs if v.strip() not in ('', '.')]
+    if s.get('percent_of'):   # a quarterly flow in US$ billion as a percentage of GDP, which FRED gives at an annual rate
+        gdp = dict(fred({'code': s['percent_of'], 'frequency': 'quarterly'}, start))
+        rows = [(d, round(400 * v / gdp[d], 4)) for d, v in rows if d in gdp]
+    return rows
 
 
 def worldbank(s, start):
