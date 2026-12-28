@@ -5,7 +5,7 @@ A public resource hub for Carlos Mendez’s *Data Science and Macroeconomic Mode
 - Website: https://quarcs-lab.github.io/macro102-hub/
 - Book: https://quarcs-lab.github.io/macro102-site/
 
-Ten static pages: Home, AI Videos, AI Podcasts, AI Gemini Notebook, For AI, Data Apps, Model Apps, Snapshots, Macro Digest, and a separate Japanese AI Podcasts page. The English podcast page links to the Japanese collection beside its episode directory button. The Japanese page lists published Japanese audio and marks chapters still in production. The Book navigation item opens the existing book. The homepage presents all 21 chapters as question-led cards with expandable mind maps, resource buttons, and inline podcast players; nine appendix cards sit in a disclosure below them. Its three pillars follow the preface: From data to facts, From facts to models, and AI-powered learning.
+Eleven static pages: Home, AI Videos, AI Podcasts, AI Gemini Notebook, For AI, Data Apps, Model Apps, Python Library, Snapshots, Macro Digest, and a separate Japanese AI Podcasts page. The English podcast page links to the Japanese collection beside its episode directory button. The Japanese page lists published Japanese audio and marks chapters still in production. The Book navigation item opens the existing book. The homepage presents all 21 chapters as question-led cards with expandable mind maps, resource buttons, and inline podcast players; nine appendix cards sit in a disclosure below them. Its three pillars follow the preface: From data to facts, From facts to models, and AI-powered learning.
 
 The hub catalogs 21 chapter data-app collections, 17 model-app collections, 21 English podcasts, and each publicly verified Japanese podcast episode. Audio remains hosted by the book website; timed transcripts and reading pages are local. Japanese episodes use the same generated player as the English collection, with Japanese timed read-along text and an English Japanese study-transcript link.
 
@@ -141,6 +141,25 @@ reader's account language instead).
 - The home pages open it in Colab from `main`. It is kept without outputs.
 - `data/income/` holds its data: Maddison Project, Penn World Table and World Development Indicators, with the same columns and country names, so one line changes the dataset (see `data/income/README.md`). `scripts/refresh_income_data.py` writes them again. The Global Macro Database is read from its own source, because its terms ask not to re-host it.
 - `check_site.py` checks the buttons, the data files and their columns.
+
+## Python Library: pymacro102
+
+The Python Library page (`pymacro102.html`, in the menu group "Explore data") introduces [pymacro102](https://github.com/quarcs-lab/pymacro102), the Python library of the book: open it in Colab, draw the first graph, use the two forms of a model, trace a change, and see what the library holds. It is in English only, like the library; the menu label is translated.
+
+- `data/pymacro102/page.json` holds the words and the code examples, written by hand. A word in braces, such as `{investment}`, is a number of the library.
+- `scripts/refresh_pymacro102.py` runs every example with a clone of the library. It writes the numbers to `data/pymacro102/library.json` and the live graphs to `assets/pymacro102/`, exactly as `pm.save()` writes them. It stops when an example does not run, when the two forms disagree, or when a model or a graph of the library has no description in `page.json`.
+- `scripts/build_pymacro102.py` (run by `build_site.py`) writes the page. `assets/pymacro102.css` and `assets/pymacro102.js` add the live graphs, their height, and their dark version to the styles of the For AI page.
+- `check_site.py` checks that the page shows the version in `library.json`, that every graph is there, and that every `pm.` name on the page exists in the library.
+
+When a new version of the library comes out:
+
+```sh
+git -C ../pymacro102 pull      # or: git clone https://github.com/quarcs-lab/pymacro102 ../pymacro102
+python3 scripts/refresh_pymacro102.py --library ../pymacro102
+python3 scripts/build_site.py && python3 scripts/check_site.py
+```
+
+A new model needs one entry in `models` of `page.json`: its chapter, notebook, reference notebooks, page on the website of the library, one or two sentences, and a line for each graph. The script names what is missing. The facts at the top of the page and the list of models follow by themselves.
 
 ## The look of the site
 

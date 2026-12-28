@@ -1,0 +1,53 @@
+{
+ "about": "The words and the code examples of pymacro102.html (scripts/build_pymacro102.py). scripts/refresh_pymacro102.py runs every example with the library and writes library.json and assets/pymacro102/*.html. A word in {braces} is a number that the library calculated: {now.k*} is k* after the change, and {start.k*} is k* before it.",
+ "first": {"id": "first-graph", "code": "import pymacro102 as pm\n\npm.solow(k0=2.7).plot()"},
+ "simulate": {"code": "islandia = pm.solow(k0=2.7)\n\nislandia.plot()     # the graph with sliders\nislandia.table()    # every number, with its meaning"},
+ "learn": {"code": "mine = pm.learn.solow(\"\"\"\n    s = 0.4               # investment rate\n    d = 0.1               # depreciation rate\n    A = 1                 # productivity\n    k0 = 2.7              # capital per person in year 0\n    y = A k^(1/3)         # output per person\n    Δk = s y - d k        # net investment\n    k* = (s A / d)^(3/2)  # capital per person in the steady state\n\"\"\")\n\nmine.steps()    # each equation with its numbers\nmine.check()    # does the library agree with each line?\nmine.plot()     # the graph of your own equations"},
+ "changes": [
+  {"id": "investment-rate", "tab": "Investment rate", "change": "s=0.6",
+   "title": "The investment rate rises from 40 to 60 percent",
+   "ask": "Output per person rises. Does consumption per person rise too?",
+   "answer": "The investment curve shifts up. At the old capital per person, investment is now {investment} and depreciation is still {depreciation}, so capital grows year after year until the two are equal again. Output per person is higher in the new steady state, but consumption per person is lower, because an investment rate of 60 percent is far above the golden rule of one third."},
+  {"id": "depreciation-rate", "tab": "Depreciation rate", "change": "d=0.15",
+   "title": "The depreciation rate rises from 10 to 15 percent",
+   "ask": "Which line turns, and in which direction does capital per person move?",
+   "answer": "The depreciation line becomes steeper. At the old capital per person, depreciation takes away {depreciation} and investment adds only {investment}, so capital per person falls. The economy settles at a steady state with less capital and less output per person."},
+  {"id": "earthquake", "tab": "Earthquake", "change": "k0=4",
+   "title": "An earthquake destroys half of the capital",
+   "ask": "Does the economy return to its old steady state?",
+   "answer": "No curve shifts, because no parameter changed. The economy only starts from less capital. Investment is {investment} and depreciation is {depreciation}, so capital per person grows, fast at first and then more slowly, back to the same steady state."},
+  {"id": "population-growth", "tab": "Population growth", "change": "n=0.02",
+   "title": "The population begins to grow by 2 percent a year",
+   "ask": "New workers need capital too. What happens to output per person?",
+   "answer": "Investment now has to replace the capital that wears out and to equip the new workers, so the line becomes steeper. Capital and output per person fall to a lower steady state. In that steady state, total GDP still grows by 2 percent a year, as fast as the population."}
+ ],
+ "predict": {"code": "pm.solow().predict(s=0.6, y=3, after=\"steady state\")"},
+ "models": {
+  "solow": {"chapter": "ch05", "notebook": "ch05-the-solow-growth-model", "page": "models/solow.html",
+   "reference": ["solow", "learn-solow"],
+   "idea": "Capital per person grows while investment is larger than depreciation, and it stops growing in the steady state. A higher investment rate raises the level of output per person, but not its growth in the long run.",
+   "graphs": {
+    "diagram": "The Solow diagram beside output per person over the years",
+    "output": "Output, investment, and consumption in one diagram",
+    "transition": "Output per person on its way to the steady state",
+    "growth": "Transition dynamics: growth is fastest far below the steady state",
+    "golden rule": "The investment rate with the highest consumption in the steady state",
+    "capital output": "The model against the capital-output ratios of 110 countries",
+    "convergence": "Do poor countries catch up? Growth in 110 countries",
+    "investment": "Investment rates since 1950 in South Korea, the Philippines, and the United States"
+   }}
+ },
+ "commands": [
+  ["islandia.plot(\"golden rule\")", "Draws another graph of the same model. Without a name, it draws the main one."],
+  ["islandia.table(years=5)", "Shows the exact numbers, here for five years."],
+  ["islandia.change(s=0.6).plot()", "Changes a parameter and keeps the old economy in the graph."],
+  ["islandia.predict(s=0.6, y=3, after=\"steady state\")", "Puts your prediction beside the answer of the model."],
+  ["islandia.simulate(years=60).plot(\"k\")", "Follows one variable over many years."],
+  ["islandia.compare(pm.solow(A=2, name=\"Mainland\")).table()", "Puts two economies side by side."],
+  ["islandia.equations()", "Writes the equations as in the book, with bars over the parameters."],
+  ["islandia.steps()", "Writes each equation with its numbers."],
+  ["islandia.python()", "Shows the same calculation in plain Python."],
+  ["pm.data(\"growth\")", "Opens the data behind the graphs, such as GDP per person across countries."],
+  ["pm.save(islandia.plot(), \"solow.html\")", "Saves a graph as a web page that keeps its sliders."]
+ ]
+}

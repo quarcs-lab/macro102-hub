@@ -1,0 +1,220 @@
+{
+ "about": "Written by scripts/refresh_pymacro102.py. Do not edit.",
+ "version": "0.1.0",
+ "commit": "f0a0276ddb016dd9127dbdf9e6e923dbcb92417d",
+ "names": [
+  "data",
+  "learn",
+  "save",
+  "solow",
+  "table"
+ ],
+ "learn": [
+  "model",
+  "solow"
+ ],
+ "first": {
+  "file": "assets/pymacro102/first-graph.html",
+  "title": "The Solow diagram of Islandia",
+  "height": 915
+ },
+ "start": {
+  "s": "0.4",
+  "d": "0.1",
+  "A": "1",
+  "k": "2.7",
+  "y": "1.39",
+  "c": "0.835",
+  "Δk": "0.287",
+  "g_k": "0.106",
+  "k*": "8",
+  "y*": "2",
+  "c*": "1.2",
+  "KY*": "4",
+  "r*": "0.0833"
+ },
+ "typed": {
+  "s": "0.4",
+  "d": "0.1",
+  "A": "1",
+  "k": "2.7",
+  "y": "1.39",
+  "Δk": "0.287",
+  "k*": "8"
+ },
+ "steps": "$\\displaystyle \\begin{aligned}y_t &= \\bar{A}\\, k_t^{1/3} = 1 \\times 2.7^{1/3} = 1.39 && \\text{output per person} \\\\[4pt] \\Delta k_{t+1} &= \\bar{s}\\, y_t - \\bar{d}\\, k_t = 0.4 \\times 1.39 - 0.1 \\times 2.7 = 0.287 && \\text{net investment} \\\\[4pt] k^* &= \\left(\\frac{\\bar{s}\\, \\bar{A}}{\\bar{d}}\\right)^{3/2} = \\left(\\frac{0.4 \\times 1}{0.1}\\right)^{3/2} = 8 && \\text{capital per person in the steady state}\\end{aligned}$",
+ "check": [
+  "✓ y = 1.39. Your equation is right, also with other numbers.",
+  "✓ Δk = 0.287. Your equation is right, also with other numbers.",
+  "✓ k* = 8. Your equation is right, also with other numbers."
+ ],
+ "changes": {
+  "investment-rate": {
+   "file": "assets/pymacro102/investment-rate.html",
+   "title": "The Solow diagram of Islandia",
+   "height": 915,
+   "before": {
+    "s": "0.4",
+    "d": "0.1",
+    "A": "1",
+    "k": "8",
+    "y": "2",
+    "c": "1.2",
+    "Δk": "0",
+    "g_k": "0",
+    "k*": "8",
+    "y*": "2",
+    "c*": "1.2",
+    "KY*": "4",
+    "r*": "0.0833"
+   },
+   "now": {
+    "s": "0.6",
+    "d": "0.1",
+    "A": "1",
+    "k": "8",
+    "y": "2",
+    "c": "0.8",
+    "Δk": "0.4",
+    "g_k": "0.05",
+    "k*": "14.7",
+    "y*": "2.45",
+    "c*": "0.98",
+    "KY*": "6",
+    "r*": "0.0556"
+   },
+   "investment": "1.2",
+   "depreciation": "0.8",
+   "text": "Year 0: investment adds 1.2 to capital per person, and depreciation takes away 0.8. Net investment is 0.4, so capital per person grows. With s = 0.6 instead of 0.4, capital per person in the steady state rises from 8 to 14.7, and output per person rises from 2 to 2.45."
+  },
+  "depreciation-rate": {
+   "file": "assets/pymacro102/depreciation-rate.html",
+   "title": "The Solow diagram of Islandia",
+   "height": 915,
+   "before": {
+    "s": "0.4",
+    "d": "0.1",
+    "A": "1",
+    "k": "8",
+    "y": "2",
+    "c": "1.2",
+    "Δk": "0",
+    "g_k": "0",
+    "k*": "8",
+    "y*": "2",
+    "c*": "1.2",
+    "KY*": "4",
+    "r*": "0.0833"
+   },
+   "now": {
+    "s": "0.4",
+    "d": "0.15",
+    "A": "1",
+    "k": "8",
+    "y": "2",
+    "c": "1.2",
+    "Δk": "-0.4",
+    "g_k": "-0.05",
+    "k*": "4.35",
+    "y*": "1.63",
+    "c*": "0.98",
+    "KY*": "2.67",
+    "r*": "0.125"
+   },
+   "investment": "0.8",
+   "depreciation": "1.2",
+   "text": "Year 0: investment adds 0.8 to capital per person, and depreciation takes away 1.2. Net investment is −0.4, so capital per person falls. With d = 0.15 instead of 0.1, capital per person in the steady state falls from 8 to 4.35, and output per person falls from 2 to 1.63."
+  },
+  "earthquake": {
+   "file": "assets/pymacro102/earthquake.html",
+   "title": "The Solow diagram of Islandia",
+   "height": 915,
+   "before": {
+    "s": "0.4",
+    "d": "0.1",
+    "A": "1",
+    "k": "8",
+    "y": "2",
+    "c": "1.2",
+    "Δk": "0",
+    "g_k": "0",
+    "k*": "8",
+    "y*": "2",
+    "c*": "1.2",
+    "KY*": "4",
+    "r*": "0.0833"
+   },
+   "now": {
+    "s": "0.4",
+    "d": "0.1",
+    "A": "1",
+    "k": "4",
+    "y": "1.59",
+    "c": "0.952",
+    "Δk": "0.235",
+    "g_k": "0.0587",
+    "k*": "8",
+    "y*": "2",
+    "c*": "1.2",
+    "KY*": "4",
+    "r*": "0.0833"
+   },
+   "investment": "0.635",
+   "depreciation": "0.4",
+   "text": "Year 0: investment adds 0.635 to capital per person, and depreciation takes away 0.4. Net investment is 0.235, so capital per person grows. With k0 = 4 instead of 8, capital per person in the steady state stays at 8, and output per person stays at 2."
+  },
+  "population-growth": {
+   "file": "assets/pymacro102/population-growth.html",
+   "title": "The Solow diagram of Islandia",
+   "height": 951,
+   "before": {
+    "s": "0.4",
+    "d": "0.1",
+    "A": "1",
+    "k": "8",
+    "y": "2",
+    "c": "1.2",
+    "Δk": "0",
+    "g_k": "0",
+    "k*": "8",
+    "y*": "2",
+    "c*": "1.2",
+    "KY*": "4",
+    "r*": "0.0833"
+   },
+   "now": {
+    "s": "0.4",
+    "d": "0.1",
+    "A": "1",
+    "n": "0.02",
+    "k": "8",
+    "y": "2",
+    "c": "1.2",
+    "Δk": "-0.16",
+    "g_k": "-0.02",
+    "k*": "6.09",
+    "y*": "1.83",
+    "c*": "1.1",
+    "KY*": "3.33",
+    "r*": "0.1",
+    "g_Y*": "0.02"
+   },
+   "investment": "0.8",
+   "depreciation": "0.96",
+   "text": "Year 0: investment adds 0.8 to capital per person, and depreciation and population growth take away 0.96. Net investment is −0.16, so capital per person falls. With n = 0.02 instead of 0, capital per person in the steady state falls from 8 to 6.09, and output per person falls from 2 to 1.83."
+  }
+ },
+ "predict": "You predicted y = 3 in the steady state. The model finds y = 2.45 in the steady state. This year, y is 2.",
+ "models": {
+  "solow": [
+   "diagram",
+   "output",
+   "transition",
+   "growth",
+   "golden rule",
+   "capital output",
+   "convergence",
+   "investment"
+  ]
+ }
+}
