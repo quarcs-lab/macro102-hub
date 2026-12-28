@@ -110,7 +110,7 @@ frac = '<span class="pm-frac"><span>{}</span><span>{}</span></span>'
 steps_ = [(f'y<sub>t</sub> = {bar("A")} k<sub>t</sub><sup>1/3</sup>', f'{one["A"]} × {one["k"]}<sup>1/3</sup>', one['y'], 'output per person'),
           (f'Δk<sub>t+1</sub> = {bar("s")} y<sub>t</sub> − {bar("d")} k<sub>t</sub>', f'{one["s"]} × {one["y"]} − {one["d"]} × {one["k"]}', one['Δk'], 'net investment'),
           (f'k* = ({frac.format(bar("s") + " " + bar("A"), bar("d"))})<sup>3/2</sup>', f'({frac.format(one["s"] + " × " + one["A"], one["d"])})<sup>3/2</sup>', one['k*'], 'capital per person in the steady state')]
-forms = ('<div class="pm-two">'
+forms = ('<div class="pm-two pm-forms">'
          '<div class="ai-card"><p class="eyebrow">Simulate</p><h3>One line</h3><p class="ai-note">Use it when you want the result: for a class, an exercise, or a quick question. Each argument is a parameter of the book.</p>'
          + pm_code('One line', PM['simulate']['code'])
          + '<dl class="pm-args"><div><dt>s</dt><dd>investment rate</dd></div><div><dt>d</dt><dd>depreciation rate</dd></div><div><dt>A</dt><dd>productivity</dd></div><div><dt>k0</dt><dd>capital per person in year 0</dd></div><div><dt>n</dt><dd>population growth rate</dd></div></dl></div>'

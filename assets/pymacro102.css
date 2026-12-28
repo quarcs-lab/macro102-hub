@@ -2,7 +2,6 @@
    rules add only what that page does not have. */
 .pm-page .ai-hero h1{font-size:clamp(36px,4.3vw,60px)}
 .pm-page a:not(.button):not(.ai-card){color:var(--blue);text-decoration:underline;text-underline-offset:2px}
-.pm-page :is(.ai-section,.ai-tabpanel,.pm-model){scroll-margin-top:95px}
 
 /* the opening window: code above, its graph below; dark in both themes */
 .pm-window{border-radius:20px;overflow:hidden;background:#0d1830;border:1px solid #2b4167;box-shadow:0 30px 90px #38bdf826;color:#e8edf8}
@@ -29,7 +28,8 @@ html.light .pm-page{--pm-s:#a8420e;--pm-n:#1d5fb4;--pm-k:#6b32c9;--pm-c:#5a6880}
 .pm-page code .s{color:var(--pm-s)}.pm-page code .n{color:var(--pm-n)}.pm-page code .k{color:var(--pm-k)}.pm-page code .c{color:var(--pm-c)}
 
 /* two cards side by side */
-.pm-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:30px;align-items:start}
+.pm-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:30px;align-items:start}
+.pm-two.pm-forms{grid-template-columns:minmax(0,1fr) minmax(0,1.16fr)}
 .pm-page .ai-card{padding:26px;background:var(--surface);min-width:0}
 .pm-page .ai-card h3{font-family:var(--serif);font-size:25px;font-weight:600;letter-spacing:-.018em;line-height:1.25;margin:0 0 10px}
 .pm-pick{border-color:color-mix(in srgb,var(--blue) 55%,var(--line))}
@@ -87,7 +87,7 @@ html.light .pm-sheet{background:#fff}html.light .pm-graph{filter:none;mix-blend-
 .pm-next .ai-card:hover{transform:translateY(-3px);border-color:var(--blue);color:inherit}
 .pm-next strong{font-size:16.5px}.pm-next strong span{color:var(--blue)}.pm-next .ai-card>span{color:var(--muted);font-size:15px;line-height:1.55}
 
-@media(max-width:1000px){.pm-two{grid-template-columns:minmax(0,1fr)}.pm-next,.pm-tips{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:1000px){.pm-two,.pm-two.pm-forms{grid-template-columns:minmax(0,1fr)}.pm-next,.pm-tips{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){
  .pm-page .ai-card{padding:20px 18px}
  .pm-next,.pm-tips,.pm-graphs,.pm-steps li{grid-template-columns:minmax(0,1fr)}
