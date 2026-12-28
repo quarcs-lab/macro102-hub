@@ -1,7 +1,22 @@
 {
- "about": "The Macro Tracker (tracker.html): the series the weekly macro digests keep coming back to. One CSV per series in this folder (columns date,value; monthly dates YYYY-MM, quarterly dates YYYY-Qn, annual dates YYYY). scripts/refresh_tracker.py downloads every series whose method is fred or worldbank again and updates last_obs and last_checked; manual series are typed in from the named source and updated by hand (with last_checked) when a digest finds new figures. scripts/build_tracker.py draws the page from these files (static SVG, replaced in the browser by interactive Plotly charts, assets/tracker.js). economy: us, ea (euro area), jp, cn (China), bo (Bolivia) or cl (Chile), for the page's economy selector. A series with \"ended\" has stopped at its source and is not flagged as stale. A series with \"extends\" adds the newest points of another series in the same color, so the chart's own legend leaves it out. A series with \"corrections\" has single values its source has wrong, replaced from a better source.",
+ "about": "The Macro Tracker (tracker.html): the series the weekly macro digests keep coming back to, and the international series for classes on Chapters 19 and 20. One CSV per series in this folder (columns date,value; monthly dates YYYY-MM, quarterly dates YYYY-Qn, annual dates YYYY). scripts/refresh_tracker.py downloads or computes every series whose method is not manual again (fred, worldbank, oecd, eurostat, derived) and updates last_obs and last_checked; manual series are typed in from the named source and updated by hand (with last_checked) when a digest finds new figures. daily lists the exchange rates kept day by day in fx_daily.json. scripts/build_tracker.py draws the page from these files (static SVG, replaced in the browser by interactive Plotly charts, assets/tracker.js). economy: us, ea (euro area), jp, cn (China), bo (Bolivia) or cl (Chile), for the page's economy selector. A chart's group is global, fx, bop, china, bolivia or chile; palette \"parts\" colors its lines by their order (parts of one total) instead of by economy; labels true names each line at its end; book lists the sections of the book it belongs to. A series with \"ended\" has stopped at its source and is not flagged as stale; stale_days says how far behind a slow source may be. A series with \"extends\" adds the newest points of another series in the same color, so the chart's own legend leaves it out. A series with \"corrections\" has single values its source has wrong, replaced from a better source.",
  "start": "2000-01-01",
  "refreshed": "2026-12-28",
+ "daily": [
+  {
+   "id": "EUR_USD",
+   "code": "DEXUSEU",
+   "inverse": true
+  },
+  {
+   "id": "JPY_USD",
+   "code": "DEXJPUS"
+  },
+  {
+   "id": "CN_FX",
+   "code": "DEXCHUS"
+  }
+ ],
  "charts": [
   {
    "id": "rates",
@@ -35,6 +50,73 @@
    "group": "global"
   },
   {
+   "id": "fx_value",
+   "title": "Four currencies against the dollar",
+   "unit": "dollar value of each currency, 2020 average = 100",
+   "from": "2015",
+   "labels": true,
+   "series": [
+    "FXV_EA",
+    "FXV_JP",
+    "FXV_CN",
+    "FXV_CL"
+   ],
+   "digests": "Up means a stronger currency, down a weaker one. At 80, a currency buys 20% fewer dollars than it did in 2020.",
+   "note": "Computed from the monthly average exchange rates of this page. Dollar values turn the usual quotes upside down: yen per dollar rises when the yen falls. The boliviano was fixed until June 2026, so it has its own chart.",
+   "book": [
+    {
+     "label": "Currency crises, Chapter 20, Fig. 8",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch20-exchange-rates-and-international-finance.html#fig.-8-depreciations-during-several-currency-crises"
+    }
+   ],
+   "group": "fx"
+  },
+  {
+   "id": "reer",
+   "title": "Real effective exchange rates",
+   "unit": "index, 2020 = 100",
+   "from": "2000",
+   "labels": true,
+   "series": [
+    "REER_US",
+    "REER_EA",
+    "REER_JP",
+    "REER_CN",
+    "REER_CL"
+   ],
+   "digests": "The price of the goods of a country relative to the goods of its trading partners. Up means a real appreciation: its goods become more expensive abroad.",
+   "note": "Broad index of the Bank for International Settlements: 64 economies, weighted by trade in manufactured goods and adjusted with consumer prices. The index shows changes since 2020, not whether a currency is cheap or expensive. The bank does not cover Bolivia.",
+   "book": [
+    {
+     "label": "Real exchange rates, Chapter 20, Fig. 3",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch20-exchange-rates-and-international-finance.html#fig.-3-the-real-exchange-rate-for-japan"
+    },
+    {
+     "label": "Purchasing power parity",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch20-exchange-rates-and-international-finance.html#exchange-rates-in-the-long-run-the-law-of-one-price-and-ppp"
+    }
+   ],
+   "group": "fx"
+  },
+  {
+   "id": "euro",
+   "title": "The euro",
+   "unit": "euros per U.S. dollar",
+   "from": "2015",
+   "series": [
+    "EUR_USD"
+   ],
+   "digests": "This is the exchange rate E of Chapter 20: the price of a dollar in euros. Up means a stronger dollar and a weaker euro.",
+   "note": "Monthly average of daily rates. The newest month can cover only the days so far.",
+   "book": [
+    {
+     "label": "The dollar, the yen and the euro, Chapter 20, Fig. 1",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch20-exchange-rates-and-international-finance.html#fig.-1-the-u.s.-exchange-rate-versus-the-yen-and-the-euro"
+    }
+   ],
+   "group": "fx"
+  },
+  {
    "id": "yen",
    "title": "The yen",
    "unit": "yen per U.S. dollar",
@@ -43,8 +125,195 @@
     "JPY_USD"
    ],
    "digests": "Interest parity (Chapter 20) links the yen to the gap between U.S. and Japanese rates. Up means a weaker yen.",
-   "note": "Monthly average of daily rates.",
-   "group": "global"
+   "note": "Monthly average of daily rates. The newest month can cover only the days so far.",
+   "group": "fx",
+   "book": [
+    {
+     "label": "The dollar, the yen and the euro, Chapter 20, Fig. 1",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch20-exchange-rates-and-international-finance.html#fig.-1-the-u.s.-exchange-rate-versus-the-yen-and-the-euro"
+    }
+   ]
+  },
+  {
+   "id": "rate_gap",
+   "title": "Interest rate gaps with the U.S.",
+   "unit": "percentage points, U.S. policy rate minus the other",
+   "from": "2015",
+   "labels": true,
+   "series": [
+    "GAP_EA",
+    "GAP_JP",
+    "GAP_CL"
+   ],
+   "digests": "Uncovered interest parity: a wider gap attracts money to dollar bonds and strengthens the dollar today. Compare each line with the currency in the charts above.",
+   "note": "Gaps between nominal overnight policy rates, computed from the series of this page. Parity also depends on the exchange rate that investors expect, so the gap alone does not predict the currency.",
+   "book": [
+    {
+     "label": "Uncovered interest parity, Chapter 20",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch20-exchange-rates-and-international-finance.html#exchange-rates-in-the-short-run-uncovered-interest-parity"
+    }
+   ],
+   "group": "fx"
+  },
+  {
+   "id": "ca",
+   "title": "Current account balances",
+   "unit": "% of GDP",
+   "from": "2015",
+   "labels": true,
+   "series": [
+    "CA_US",
+    "CA_EA",
+    "CA_JP",
+    "CA_CN",
+    "CA_CL",
+    "CA_BO"
+   ],
+   "digests": "Above zero, a country lends to the rest of the world. Below zero, it borrows. The current account is net exports plus the net income on foreign assets.",
+   "note": "Quarterly and seasonally adjusted, as a share of the GDP of the same quarter; Bolivia has annual data only (dots). Bolivia’s central bank now counts the gold that it sells from its reserves as exports, so older reports show larger deficits. China also has a longer annual chart below, next to its saving and investment.",
+   "book": [
+    {
+     "label": "Net foreign assets and the current account, Chapter 19",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch19-international-trade.html#net-foreign-assets-and-the-intertemporal-budget-constraint"
+    },
+    {
+     "label": "Current accounts in Europe, Chapter 20, Fig. 11",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch20-exchange-rates-and-international-finance.html#fig.-11-current-account-balances-in-europe"
+    }
+   ],
+   "group": "bop"
+  },
+  {
+   "id": "trade_goods",
+   "title": "Goods trade, month by month",
+   "unit": "exports minus imports, US$ billion a month",
+   "from": "2015",
+   "labels": true,
+   "series": [
+    "TB_US",
+    "TB_JP",
+    "TB_CN",
+    "TB_CL"
+   ],
+   "digests": "The most recent signal of the balance of payments: net exports of goods, NX. The surplus of one country is the deficit of others.",
+   "note": "Goods only, seasonally adjusted. Services are not included, and they matter for the United States, which sells more services than it buys. The source has no current series for the euro area.",
+   "book": [
+    {
+     "label": "The trade balance, Chapter 19",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch19-international-trade.html#the-trade-balance-and-the-national-income-identity"
+    }
+   ],
+   "group": "bop"
+  },
+  {
+   "id": "us_parts",
+   "title": "United States: the parts of the current account",
+   "unit": "US$ billion a quarter",
+   "from": "2015",
+   "palette": "parts",
+   "series": [
+    "US_G",
+    "US_S",
+    "US_IN1",
+    "US_IN2"
+   ],
+   "digests": "The deficit comes from goods. Services bring in part of it back. The four lines add up to the current account.",
+   "note": "Seasonally adjusted. Primary income is mostly interest and dividends; secondary income is transfers, such as remittances and aid. The jump in early 2025 comes from imports brought forward before the new U.S. tariffs.",
+   "book": [
+    {
+     "label": "The U.S. trade balance, Chapter 19, Fig. 2",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch19-international-trade.html#fig.-2-the-u.s.-trade-balance-as-a-share-of-gdp"
+    }
+   ],
+   "group": "bop"
+  },
+  {
+   "id": "jp_parts",
+   "title": "Japan: the parts of the current account",
+   "unit": "US$ billion a quarter",
+   "from": "2015",
+   "palette": "parts",
+   "series": [
+    "JP_G",
+    "JP_S",
+    "JP_IN1",
+    "JP_IN2"
+   ],
+   "digests": "Japan has a surplus because of the income on its foreign assets, not because of trade. This is the term rF in the current account equation.",
+   "note": "Seasonally adjusted, converted to dollars by the source at the exchange rate of the quarter. A weaker yen lowers the dollar value of amounts earned in yen.",
+   "book": [
+    {
+     "label": "Net foreign assets and the current account, Chapter 19",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch19-international-trade.html#net-foreign-assets-and-the-intertemporal-budget-constraint"
+    },
+    {
+     "label": "Practice problem on Japan",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch19-international-trade.html#conceptual-problems"
+    }
+   ],
+   "group": "bop"
+  },
+  {
+   "id": "us_bop",
+   "title": "United States: the two sides of the balance of payments",
+   "unit": "US$ billion a quarter",
+   "from": "2015",
+   "palette": "parts",
+   "series": [
+    "US_CAUSD",
+    "US_FAUSD"
+   ],
+   "digests": "A current account deficit has to be financed. The financial account shows the borrowing, so in principle the two lines are equal.",
+   "note": "Not seasonally adjusted. A negative financial account means net borrowing from abroad, the sign of the current manual of the IMF; older books use the opposite sign. The gap between the lines is the small capital account plus errors and omissions, which can be large in a single quarter.",
+   "book": [
+    {
+     "label": "Saving, investment and the trade balance, Chapter 19",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch19-international-trade.html#saving-investment-and-the-trade-balance"
+    }
+   ],
+   "group": "bop"
+  },
+  {
+   "id": "fin_acc",
+   "title": "Financial accounts: who lends and who borrows",
+   "unit": "net lending, US$ billion a quarter",
+   "from": "2015",
+   "labels": true,
+   "series": [
+    "US_FAUSD",
+    "JP_FAUSD",
+    "CN_FAUSD"
+   ],
+   "digests": "China and Japan buy more foreign assets than foreigners buy from them. The United States does the opposite and borrows.",
+   "note": "Not seasonally adjusted. Positive means net lending to the rest of the world. It includes changes in official reserves, as well as direct and portfolio investment and bank loans.",
+   "book": [
+    {
+     "label": "Saving, investment and the trade balance, Chapter 19",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch19-international-trade.html#saving-investment-and-the-trade-balance"
+    }
+   ],
+   "group": "bop"
+  },
+  {
+   "id": "niip",
+   "title": "Net foreign assets",
+   "unit": "US$ trillion, end of quarter",
+   "from": "2010",
+   "labels": true,
+   "series": [
+    "NIIP_US",
+    "NIIP_JP",
+    "NIIP_CN"
+   ],
+   "digests": "The stock F that past current accounts built up. Japan and China are creditors. The United States is the largest debtor.",
+   "note": "The net international investment position: foreign assets minus foreign liabilities. It also moves when stock prices and exchange rates change, not only with new lending. Amounts are in dollars; the book shows the U.S. position as a share of GDP.",
+   "book": [
+    {
+     "label": "The U.S. position, Chapter 19, Fig. 6",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch19-international-trade.html#fig.-6-net-international-investment-position-of-the-united-states"
+    }
+   ],
+   "group": "bop"
   },
   {
    "id": "cn_growth",
@@ -348,7 +617,7 @@
    },
    "source": "Board of Governors of the Federal Reserve System, via FRED",
    "source_url": "https://fred.stlouisfed.org/series/DEXJPUS",
-   "last_obs": "2026-11",
+   "last_obs": "2026-12",
    "last_checked": "2026-12-28"
   },
   {
@@ -688,8 +957,8 @@
    "inverse": true,
    "source": "Board of Governors of the Federal Reserve System, via FRED (published as dollars per euro, turned upside down here)",
    "source_url": "https://fred.stlouisfed.org/series/DEXUSEU",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-12",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "FXV_EA",
@@ -705,8 +974,8 @@
    },
    "source": "Computed here from the series \"Euros per U.S. dollar\" (Board of Governors of the Federal Reserve System, via FRED)",
    "source_url": "https://fred.stlouisfed.org/series/DEXUSEU",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-12",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "FXV_JP",
@@ -722,8 +991,8 @@
    },
    "source": "Computed here from the series \"Yen per U.S. dollar\" (Board of Governors of the Federal Reserve System, via FRED)",
    "source_url": "https://fred.stlouisfed.org/series/DEXJPUS",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-12",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "FXV_CN",
@@ -739,8 +1008,8 @@
    },
    "source": "Computed here from the series \"Chinese yuan per U.S. dollar\" (Board of Governors of the Federal Reserve System, via FRED)",
    "source_url": "https://fred.stlouisfed.org/series/EXCHUS",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-11",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "FXV_CL",
@@ -756,8 +1025,8 @@
    },
    "source": "Computed here from the series \"Chilean pesos per U.S. dollar\" (OECD Main Economic Indicators, via FRED)",
    "source_url": "https://fred.stlouisfed.org/series/CCUSMA02CLM618N",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-11",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "REER_US",
@@ -770,8 +1039,8 @@
    "opts": {},
    "source": "Bank for International Settlements, effective exchange rate indices, via FRED",
    "source_url": "https://fred.stlouisfed.org/series/RBUSBIS",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-11",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "REER_EA",
@@ -784,8 +1053,8 @@
    "opts": {},
    "source": "Bank for International Settlements, effective exchange rate indices, via FRED",
    "source_url": "https://fred.stlouisfed.org/series/RBXMBIS",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-11",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "REER_JP",
@@ -798,8 +1067,8 @@
    "opts": {},
    "source": "Bank for International Settlements, effective exchange rate indices, via FRED",
    "source_url": "https://fred.stlouisfed.org/series/RBJPBIS",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-11",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "REER_CN",
@@ -812,8 +1081,8 @@
    "opts": {},
    "source": "Bank for International Settlements, effective exchange rate indices, via FRED",
    "source_url": "https://fred.stlouisfed.org/series/RBCNBIS",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-11",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "REER_CL",
@@ -826,8 +1095,8 @@
    "opts": {},
    "source": "Bank for International Settlements, effective exchange rate indices, via FRED",
    "source_url": "https://fred.stlouisfed.org/series/RBCLBIS",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-11",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "GAP_EA",
@@ -843,8 +1112,8 @@
    },
    "source": "Computed here from the policy rates of this page",
    "source_url": "https://fred.stlouisfed.org/series/ECBDFR",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-11",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "GAP_JP",
@@ -860,8 +1129,8 @@
    },
    "source": "Computed here from the policy rates of this page",
    "source_url": "https://fred.stlouisfed.org/series/IRSTCI01JPM156N",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-11",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "GAP_CL",
@@ -877,8 +1146,8 @@
    },
    "source": "Computed here from the policy rates of this page",
    "source_url": "https://fred.stlouisfed.org/series/IRSTCI01CLM156N",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-10",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "CA_US",
@@ -892,8 +1161,8 @@
    "stale_days": 230,
    "source": "OECD, Balance of payments (BPM6)",
    "source_url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_BOP%40DF_BOP&df[ag]=OECD.SDD.TPS",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-Q2",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "CA_JP",
@@ -907,8 +1176,8 @@
    "stale_days": 230,
    "source": "OECD, Balance of payments (BPM6)",
    "source_url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_BOP%40DF_BOP&df[ag]=OECD.SDD.TPS",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-Q2",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "CA_CN",
@@ -922,8 +1191,8 @@
    "stale_days": 230,
    "source": "OECD, Balance of payments (BPM6)",
    "source_url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_BOP%40DF_BOP&df[ag]=OECD.SDD.TPS",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-Q2",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "CA_CL",
@@ -937,8 +1206,8 @@
    "stale_days": 230,
    "source": "OECD, Balance of payments (BPM6)",
    "source_url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_BOP%40DF_BOP&df[ag]=OECD.SDD.TPS",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-Q2",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "CA_EA",
@@ -960,8 +1229,8 @@
    },
    "source": "Eurostat, main balance of payments items as share of GDP (BPM6), 21 countries",
    "source_url": "https://ec.europa.eu/eurostat/databrowser/view/bop_gdp6_q/default/table?lang=en",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-Q2",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "CA_BO",
@@ -974,8 +1243,8 @@
    "country": "BOL",
    "source": "World Bank, World Development Indicators",
    "source_url": "https://data.worldbank.org/indicator/BN.CAB.XOKA.GD.ZS?locations=BO",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2025",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "US_G",
@@ -990,23 +1259,8 @@
    "stale_days": 230,
    "source": "OECD, Balance of payments (BPM6)",
    "source_url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_BOP%40DF_BOP&df[ag]=OECD.SDD.TPS",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
-  },
-  {
-   "id": "US_G_N",
-   "name": "test",
-   "short": "t",
-   "economy": "us",
-   "frequency": "quarterly",
-   "method": "oecd",
-   "flow": "OECD.SDD.TPS,DSD_BOP@DF_BOP,1.0",
-   "key": "USA.WXD.G.B.T.Q.USD_EXC.N",
-   "scale": 1000,
-   "source": "t",
-   "source_url": "t",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-Q2",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "US_S",
@@ -1021,23 +1275,8 @@
    "stale_days": 230,
    "source": "OECD, Balance of payments (BPM6)",
    "source_url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_BOP%40DF_BOP&df[ag]=OECD.SDD.TPS",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
-  },
-  {
-   "id": "US_S_N",
-   "name": "test",
-   "short": "t",
-   "economy": "us",
-   "frequency": "quarterly",
-   "method": "oecd",
-   "flow": "OECD.SDD.TPS,DSD_BOP@DF_BOP,1.0",
-   "key": "USA.WXD.S.B.T.Q.USD_EXC.N",
-   "scale": 1000,
-   "source": "t",
-   "source_url": "t",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-Q2",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "US_IN1",
@@ -1052,23 +1291,8 @@
    "stale_days": 230,
    "source": "OECD, Balance of payments (BPM6)",
    "source_url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_BOP%40DF_BOP&df[ag]=OECD.SDD.TPS",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
-  },
-  {
-   "id": "US_IN1_N",
-   "name": "test",
-   "short": "t",
-   "economy": "us",
-   "frequency": "quarterly",
-   "method": "oecd",
-   "flow": "OECD.SDD.TPS,DSD_BOP@DF_BOP,1.0",
-   "key": "USA.WXD.IN1.B.T.Q.USD_EXC.N",
-   "scale": 1000,
-   "source": "t",
-   "source_url": "t",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-Q2",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "US_IN2",
@@ -1083,23 +1307,8 @@
    "stale_days": 230,
    "source": "OECD, Balance of payments (BPM6)",
    "source_url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_BOP%40DF_BOP&df[ag]=OECD.SDD.TPS",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
-  },
-  {
-   "id": "US_IN2_N",
-   "name": "test",
-   "short": "t",
-   "economy": "us",
-   "frequency": "quarterly",
-   "method": "oecd",
-   "flow": "OECD.SDD.TPS,DSD_BOP@DF_BOP,1.0",
-   "key": "USA.WXD.IN2.B.T.Q.USD_EXC.N",
-   "scale": 1000,
-   "source": "t",
-   "source_url": "t",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-Q2",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "JP_G",
@@ -1114,23 +1323,8 @@
    "stale_days": 230,
    "source": "OECD, Balance of payments (BPM6)",
    "source_url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_BOP%40DF_BOP&df[ag]=OECD.SDD.TPS",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
-  },
-  {
-   "id": "JP_G_N",
-   "name": "test",
-   "short": "t",
-   "economy": "jp",
-   "frequency": "quarterly",
-   "method": "oecd",
-   "flow": "OECD.SDD.TPS,DSD_BOP@DF_BOP,1.0",
-   "key": "JPN.WXD.G.B.T.Q.USD_EXC.N",
-   "scale": 1000,
-   "source": "t",
-   "source_url": "t",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-Q2",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "JP_S",
@@ -1145,23 +1339,8 @@
    "stale_days": 230,
    "source": "OECD, Balance of payments (BPM6)",
    "source_url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_BOP%40DF_BOP&df[ag]=OECD.SDD.TPS",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
-  },
-  {
-   "id": "JP_S_N",
-   "name": "test",
-   "short": "t",
-   "economy": "jp",
-   "frequency": "quarterly",
-   "method": "oecd",
-   "flow": "OECD.SDD.TPS,DSD_BOP@DF_BOP,1.0",
-   "key": "JPN.WXD.S.B.T.Q.USD_EXC.N",
-   "scale": 1000,
-   "source": "t",
-   "source_url": "t",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-Q2",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "JP_IN1",
@@ -1176,23 +1355,8 @@
    "stale_days": 230,
    "source": "OECD, Balance of payments (BPM6)",
    "source_url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_BOP%40DF_BOP&df[ag]=OECD.SDD.TPS",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
-  },
-  {
-   "id": "JP_IN1_N",
-   "name": "test",
-   "short": "t",
-   "economy": "jp",
-   "frequency": "quarterly",
-   "method": "oecd",
-   "flow": "OECD.SDD.TPS,DSD_BOP@DF_BOP,1.0",
-   "key": "JPN.WXD.IN1.B.T.Q.USD_EXC.N",
-   "scale": 1000,
-   "source": "t",
-   "source_url": "t",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-Q2",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "JP_IN2",
@@ -1207,23 +1371,8 @@
    "stale_days": 230,
    "source": "OECD, Balance of payments (BPM6)",
    "source_url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_BOP%40DF_BOP&df[ag]=OECD.SDD.TPS",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
-  },
-  {
-   "id": "JP_IN2_N",
-   "name": "test",
-   "short": "t",
-   "economy": "jp",
-   "frequency": "quarterly",
-   "method": "oecd",
-   "flow": "OECD.SDD.TPS,DSD_BOP@DF_BOP,1.0",
-   "key": "JPN.WXD.IN2.B.T.Q.USD_EXC.N",
-   "scale": 1000,
-   "source": "t",
-   "source_url": "t",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-Q2",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "US_CAUSD",
@@ -1238,8 +1387,8 @@
    "stale_days": 230,
    "source": "OECD, Balance of payments (BPM6)",
    "source_url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_BOP%40DF_BOP&df[ag]=OECD.SDD.TPS",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-Q2",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "US_FAUSD",
@@ -1254,8 +1403,8 @@
    "stale_days": 230,
    "source": "OECD, Balance of payments (BPM6)",
    "source_url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_BOP%40DF_BOP&df[ag]=OECD.SDD.TPS",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-Q2",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "NIIP_US",
@@ -1270,29 +1419,13 @@
    "stale_days": 230,
    "source": "OECD, International investment position (BPM6)",
    "source_url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_BOP%40DF_IIP&df[ag]=OECD.SDD.TPS",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
-  },
-  {
-   "id": "JP_CAUSD",
-   "name": "Japan: current account balance, US$ billion a quarter, not seasonally adjusted",
-   "short": "Current account",
-   "economy": "jp",
-   "frequency": "quarterly",
-   "method": "oecd",
-   "flow": "OECD.SDD.TPS,DSD_BOP@DF_BOP,1.0",
-   "key": "JPN.WXD.CA.B.T.Q.USD_EXC.N",
-   "scale": 1000,
-   "stale_days": 230,
-   "source": "OECD, Balance of payments (BPM6)",
-   "source_url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_BOP%40DF_BOP&df[ag]=OECD.SDD.TPS",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-Q2",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "JP_FAUSD",
    "name": "Japan: financial account, net lending (+) or borrowing (−), US$ billion a quarter, not seasonally adjusted",
-   "short": "Financial account",
+   "short": "Japan",
    "economy": "jp",
    "frequency": "quarterly",
    "method": "oecd",
@@ -1302,8 +1435,8 @@
    "stale_days": 230,
    "source": "OECD, Balance of payments (BPM6)",
    "source_url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_BOP%40DF_BOP&df[ag]=OECD.SDD.TPS",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-Q2",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "NIIP_JP",
@@ -1318,29 +1451,13 @@
    "stale_days": 230,
    "source": "OECD, International investment position (BPM6)",
    "source_url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_BOP%40DF_IIP&df[ag]=OECD.SDD.TPS",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
-  },
-  {
-   "id": "CN_CAUSD",
-   "name": "China: current account balance, US$ billion a quarter, not seasonally adjusted",
-   "short": "Current account",
-   "economy": "cn",
-   "frequency": "quarterly",
-   "method": "oecd",
-   "flow": "OECD.SDD.TPS,DSD_BOP@DF_BOP,1.0",
-   "key": "CHN.WXD.CA.B.T.Q.USD_EXC.N",
-   "scale": 1000,
-   "stale_days": 230,
-   "source": "OECD, Balance of payments (BPM6)",
-   "source_url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_BOP%40DF_BOP&df[ag]=OECD.SDD.TPS",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-Q3",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "CN_FAUSD",
    "name": "China: financial account, net lending (+) or borrowing (−), US$ billion a quarter, not seasonally adjusted",
-   "short": "Financial account",
+   "short": "China",
    "economy": "cn",
    "frequency": "quarterly",
    "method": "oecd",
@@ -1350,8 +1467,8 @@
    "stale_days": 230,
    "source": "OECD, Balance of payments (BPM6)",
    "source_url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_BOP%40DF_BOP&df[ag]=OECD.SDD.TPS",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-Q2",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "NIIP_CN",
@@ -1366,42 +1483,12 @@
    "stale_days": 230,
    "source": "OECD, International investment position (BPM6)",
    "source_url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_BOP%40DF_IIP&df[ag]=OECD.SDD.TPS",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
-  },
-  {
-   "id": "US_EXP",
-   "name": "U.S.: exports of goods and services, US$ billion a month, seasonally adjusted",
-   "short": "Exports",
-   "economy": "us",
-   "frequency": "monthly",
-   "method": "fred",
-   "code": "BOPTEXP",
-   "opts": {},
-   "scale": 1000,
-   "source": "U.S. Census Bureau and Bureau of Economic Analysis, via FRED",
-   "source_url": "https://fred.stlouisfed.org/series/BOPTEXP",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
-  },
-  {
-   "id": "US_IMP",
-   "name": "U.S.: imports of goods and services, US$ billion a month, seasonally adjusted",
-   "short": "Imports",
-   "economy": "us",
-   "frequency": "monthly",
-   "method": "fred",
-   "code": "BOPTIMP",
-   "opts": {},
-   "scale": 1000,
-   "source": "U.S. Census Bureau and Bureau of Economic Analysis, via FRED",
-   "source_url": "https://fred.stlouisfed.org/series/BOPTIMP",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-Q2",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "TB_US",
-   "name": "U.S.: goods trade balance",
+   "name": "U.S.: goods trade balance, US$ billion a month, seasonally adjusted",
    "short": "U.S.",
    "economy": "us",
    "frequency": "monthly",
@@ -1411,12 +1498,12 @@
    "scale": 1000000000.0,
    "source": "OECD Main Economic Indicators, via FRED",
    "source_url": "https://fred.stlouisfed.org/series/XTNTVA01USM667S",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-10",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "TB_JP",
-   "name": "Japan: goods trade balance",
+   "name": "Japan: goods trade balance, US$ billion a month, seasonally adjusted",
    "short": "Japan",
    "economy": "jp",
    "frequency": "monthly",
@@ -1426,12 +1513,12 @@
    "scale": 1000000000.0,
    "source": "OECD Main Economic Indicators, via FRED",
    "source_url": "https://fred.stlouisfed.org/series/XTNTVA01JPM667S",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-10",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "TB_CN",
-   "name": "China: goods trade balance",
+   "name": "China: goods trade balance, US$ billion a month, seasonally adjusted",
    "short": "China",
    "economy": "cn",
    "frequency": "monthly",
@@ -1441,12 +1528,12 @@
    "scale": 1000000000.0,
    "source": "OECD Main Economic Indicators, via FRED",
    "source_url": "https://fred.stlouisfed.org/series/XTNTVA01CNM667S",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-11",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "TB_CL",
-   "name": "Chile: goods trade balance",
+   "name": "Chile: goods trade balance, US$ billion a month, seasonally adjusted",
    "short": "Chile",
    "economy": "cl",
    "frequency": "monthly",
@@ -1456,38 +1543,8 @@
    "scale": 1000000000.0,
    "source": "OECD Main Economic Indicators, via FRED",
    "source_url": "https://fred.stlouisfed.org/series/XTNTVA01CLM667S",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
-  },
-  {
-   "id": "TB_EZ",
-   "name": "Euro area: goods trade balance",
-   "short": "Euro area",
-   "economy": "ea",
-   "frequency": "monthly",
-   "method": "fred",
-   "code": "XTNTVA01EZM667S",
-   "opts": {},
-   "scale": 1000000000.0,
-   "source": "OECD Main Economic Indicators, via FRED",
-   "source_url": "https://fred.stlouisfed.org/series/XTNTVA01EZM667S",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
-  }
- ],
- "daily": [
-  {
-   "id": "EUR_USD",
-   "code": "DEXUSEU",
-   "inverse": true
-  },
-  {
-   "id": "JPY_USD",
-   "code": "DEXJPUS"
-  },
-  {
-   "id": "CN_FX",
-   "code": "DEXCHUS"
+   "last_obs": "2026-11",
+   "last_checked": "2026-12-28"
   }
  ]
 }
