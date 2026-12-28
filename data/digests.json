@@ -11,6 +11,7 @@
    "colab": "https://colab.research.google.com/github/quarcs-lab/macro102-hub/blob/main/<notebook>, Colab opening the notebook from GitHub",
    "colab_drive": "optional: the older copy in Google Drive (kept, not linked from the site)",
    "cases": "six cases, World, U.S., Japan, China, Bolivia, Chile in that order (Chile and China from 21 Dec 2026; see case)",
+   "international": "the international economy section: exchange rates and the balance of payments (see international); required from 4 January 2027",
    "followups": "optional list of 'What happened next' follow-ups (see followup); [] when there is none"
   },
   "case": {
@@ -23,6 +24,17 @@
    "prediction": "one line: what the model predicts will happen next, so a later digest can check it",
    "sources_checked": "YYYY-MM-DD: the day the case's sources and links were last checked",
    "i18n": "{'es': {headline, model_says, takeaway}, 'ja': {headline, model_says, takeaway}}: the same three fields in Spanish and Japanese"
+  },
+  "international": {
+   "headline": "one line: the main move of the week or the main release",
+   "exchange_rates": "one or two sentences: which currencies moved this week and why, with the news behind it",
+   "balance_of_payments": "one or two sentences: the newest release of a current account, trade balance or financial account, with its date; when nothing new came out, say so and name the latest one",
+   "model_says": "two or three sentences: what Chapters 19 and 20 say about it (interest parity, purchasing power parity, NX = S - I, net foreign assets, the trilemma)",
+   "watch": "one or two sentences: the next release or decision, with its date, and what the model predicts",
+   "chapters": "['ch19','ch20'], or one of them",
+   "sources": "list of {title, url}: at least one for the exchange rates and one for the balance of payments",
+   "sources_checked": "YYYY-MM-DD",
+   "i18n": "{'es': {headline, exchange_rates, balance_of_payments, model_says}, 'ja': {the same four}}"
   },
   "followup": {
    "of": "id of the earlier digest",

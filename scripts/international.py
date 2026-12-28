@@ -9,7 +9,8 @@
 scripts/build_tracker.py shows both on tracker.html. For a digest, write the week's reading in data/digests.json (the field
 `international`, described in its schema) and put the section into the digest's page, after the Chile case:
 
-    python3 scripts/international.py digests/2027-01-04/index.html
+    python3 scripts/international.py --tables                        # print this week's numbers, to write from
+    python3 scripts/international.py digests/2027-01-04/index.html   # write the section into the page
 
 The numbers of the tables are written into the page and stay as they were that week. Running it again replaces the section.
 Needs only Python's standard library.
@@ -83,3 +84,57 @@ def table_html(t):
         return f'<th scope="row">{esc(v)}</th>' if i == 0 else f'<td class="{cls}" data-l="{esc(t["head"][i])}">{esc(v)}</td>'
     return ('<table class="intl-table"><thead><tr>' + ''.join(f'<th scope="col">{esc(h)}</th>' for h in t['head']) + '</tr></thead><tbody>'
             + ''.join('<tr>' + ''.join(cell(i, v) for i, v in enumerate(r)) + '</tr>' for r in t['body']) + '</tbody></table>')
+
+
+def section_html(d, root=R):
+    """The international section of one digest: its entry in data/digests.json, with the two tables as they stand today."""
+    x = d['international']; book = 'https://quarcs-lab.github.io/macro102-site/notebooks/'
+    c19, c20 = book + 'ch19-international-trade.html', book + 'ch20-exchange-rates-and-international-finance.html'
+    src = '; '.join(f'<a href="{esc(s["url"])}">{esc(s["title"])}</a>' for s in x['sources'])
+    D = datetime.date.fromisoformat(x['sources_checked'])
+    return f'''{MARK[0]}
+<section class="band intl" id="international">
+<div class="in">
+<div class="case-head"><div class="kicker">International economy · Chapters 19 and 20 · every week</div>
+<h2>{esc(x["headline"])}</h2></div>
+<div class="grid2">
+<div><h3>Exchange rates: what moved</h3><p>{esc(x["exchange_rates"])}</p>
+{table_html(fx_table(root))}
+<p class="note">Units of each currency per U.S. dollar, so a higher number is a weaker currency. The changes show how much value the currency gained (+) or lost (−) against the dollar.</p></div>
+<div><h3>Balance of payments: latest releases</h3><p>{esc(x["balance_of_payments"])}</p>
+{table_html(bop_table(root))}
+<p class="note">Current account, percent of GDP, seasonally adjusted. Above zero, the country lends to the rest of the world; below zero, it borrows.</p></div>
+</div>
+<div class="layers">
+<div class="layer"><h4>What the book says</h4><p>In the short run a currency follows interest rates and expectations: see <a href="{c20}#exchange-rates-in-the-short-run-uncovered-interest-parity">uncovered interest parity</a>. The current account is net exports plus the income on foreign assets, and it equals net lending: see <a href="{c19}#net-foreign-assets-and-the-intertemporal-budget-constraint">net foreign assets</a>.</p></div>
+<div class="layer r"><h4>Our reading</h4><p>{esc(x["model_says"])}</p></div>
+<div class="layer d"><h4>What to watch</h4><p>{esc(x["watch"])}</p></div>
+</div>
+<p class="src">Charts of every series: <a href="../../tracker.html#international">Macro Tracker, international economy</a>. Tables: Federal Reserve, BEA, OECD, Eurostat, World Bank and Banco Central de Bolivia, from the tracker. News: {src}. Sources checked on {D.day} {MONTHS[D.month - 1]} {D.year}.</p>
+</div>
+</section>
+{MARK[1]}
+'''
+
+
+def put(page, d, root=R):
+    """The digest's page with the section after the Chile case (or where the section already stands), and its menu link."""
+    new = section_html(d, root)
+    if MARK[0] in page: page = page[:page.index(MARK[0])] + new.rstrip('\n') + page[page.index(MARK[1]) + len(MARK[1]):]
+    else:
+        i = page.find('<section', page.find('id="chile"')); assert i > 0, 'no section after the Chile case'
+        cut = page.rfind('</section>', 0, i) + len('</section>'); page = page[:cut] + '\n\n' + new + page[cut:]
+    if 'href="#international"' not in page:
+        page, n = re.subn(r'(<a href="#chile">.*?</a>)', r'\1<a href="#international">International economy</a>', page, count=1); assert n, 'no menu link to the Chile case'
+    return page
+
+
+if __name__ == '__main__':
+    if '--tables' in sys.argv:   # the two tables as text, to write from
+        for t in (fx_table(), bop_table()): print('\n'.join(' | '.join(r) for r in [t['head']] + t['body']) + '\n')
+        sys.exit()
+    entries = {d['id']: d for d in json.loads((R / 'data/digests.json').read_text())['digests']}
+    for f in map(Path, sys.argv[1:]):
+        d = entries.get(f.resolve().parent.name)
+        if not d or not d.get('international'): sys.exit(f'{f}: write the field international of this digest in data/digests.json first')
+        f.write_text(put(f.read_text(), d)); print('international section written in', f)

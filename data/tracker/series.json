@@ -957,8 +957,8 @@
    "inverse": true,
    "source": "Board of Governors of the Federal Reserve System, via FRED (published as dollars per euro, turned upside down here)",
    "source_url": "https://fred.stlouisfed.org/series/DEXUSEU",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-12",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "FXV_EA",
@@ -974,8 +974,8 @@
    },
    "source": "Computed here from the series \"Euros per U.S. dollar\" (Board of Governors of the Federal Reserve System, via FRED)",
    "source_url": "https://fred.stlouisfed.org/series/DEXUSEU",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-12",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "FXV_JP",
@@ -991,8 +991,8 @@
    },
    "source": "Computed here from the series \"Yen per U.S. dollar\" (Board of Governors of the Federal Reserve System, via FRED)",
    "source_url": "https://fred.stlouisfed.org/series/DEXJPUS",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-12",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "FXV_CN",
@@ -1008,8 +1008,8 @@
    },
    "source": "Computed here from the series \"Chinese yuan per U.S. dollar\" (Board of Governors of the Federal Reserve System, via FRED)",
    "source_url": "https://fred.stlouisfed.org/series/EXCHUS",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-11",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "FXV_CL",
@@ -1025,8 +1025,8 @@
    },
    "source": "Computed here from the series \"Chilean pesos per U.S. dollar\" (OECD Main Economic Indicators, via FRED)",
    "source_url": "https://fred.stlouisfed.org/series/CCUSMA02CLM618N",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-11",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "REER_US",
@@ -1039,8 +1039,8 @@
    "opts": {},
    "source": "Bank for International Settlements, effective exchange rate indices, via FRED",
    "source_url": "https://fred.stlouisfed.org/series/RBUSBIS",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-11",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "REER_EA",
@@ -1053,8 +1053,8 @@
    "opts": {},
    "source": "Bank for International Settlements, effective exchange rate indices, via FRED",
    "source_url": "https://fred.stlouisfed.org/series/RBXMBIS",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-11",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "REER_JP",
@@ -1067,8 +1067,8 @@
    "opts": {},
    "source": "Bank for International Settlements, effective exchange rate indices, via FRED",
    "source_url": "https://fred.stlouisfed.org/series/RBJPBIS",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-11",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "REER_CN",
@@ -1081,8 +1081,8 @@
    "opts": {},
    "source": "Bank for International Settlements, effective exchange rate indices, via FRED",
    "source_url": "https://fred.stlouisfed.org/series/RBCNBIS",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-11",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "REER_CL",
@@ -1095,8 +1095,8 @@
    "opts": {},
    "source": "Bank for International Settlements, effective exchange rate indices, via FRED",
    "source_url": "https://fred.stlouisfed.org/series/RBCLBIS",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-11",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "GAP_EA",
@@ -1112,8 +1112,8 @@
    },
    "source": "Computed here from the policy rates of this page",
    "source_url": "https://fred.stlouisfed.org/series/ECBDFR",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-11",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "GAP_JP",
@@ -1129,8 +1129,8 @@
    },
    "source": "Computed here from the policy rates of this page",
    "source_url": "https://fred.stlouisfed.org/series/IRSTCI01JPM156N",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-11",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "GAP_CL",
@@ -1146,8 +1146,8 @@
    },
    "source": "Computed here from the policy rates of this page",
    "source_url": "https://fred.stlouisfed.org/series/IRSTCI01CLM156N",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-10",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "CA_US",
@@ -1162,8 +1162,8 @@
    "percent_of": "GDP",
    "source": "U.S. Bureau of Economic Analysis, U.S. International Transactions, via FRED",
    "source_url": "https://fred.stlouisfed.org/series/IEABC",
-   "last_obs": "",
-   "last_checked": "2026-12-29",
+   "last_obs": "2026-Q3",
+   "last_checked": "2026-12-28",
    "stale_days": 200
   },
   {
@@ -1186,8 +1186,8 @@
    },
    "source": "Eurostat, main balance of payments items as share of GDP (BPM6), 21 countries",
    "source_url": "https://ec.europa.eu/eurostat/databrowser/view/bop_gdp6_q/default/table?lang=en",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-Q2",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "CA_JP",
@@ -1201,8 +1201,8 @@
    "stale_days": 230,
    "source": "OECD, Balance of payments (BPM6)",
    "source_url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_BOP%40DF_BOP&df[ag]=OECD.SDD.TPS",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-Q2",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "CA_CN",
@@ -1216,8 +1216,8 @@
    "stale_days": 230,
    "source": "OECD, Balance of payments (BPM6)",
    "source_url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_BOP%40DF_BOP&df[ag]=OECD.SDD.TPS",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-Q2",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "CA_CL",
@@ -1231,8 +1231,8 @@
    "stale_days": 230,
    "source": "OECD, Balance of payments (BPM6)",
    "source_url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_BOP%40DF_BOP&df[ag]=OECD.SDD.TPS",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-Q2",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "CA_BO",
@@ -1245,8 +1245,8 @@
    "country": "BOL",
    "source": "World Bank, World Development Indicators",
    "source_url": "https://data.worldbank.org/indicator/BN.CAB.XOKA.GD.ZS?locations=BO",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2025",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "TB_US",
@@ -1260,8 +1260,8 @@
    "scale": 1000000000.0,
    "source": "OECD Main Economic Indicators, via FRED",
    "source_url": "https://fred.stlouisfed.org/series/XTNTVA01USM667S",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-10",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "TB_JP",
@@ -1275,8 +1275,8 @@
    "scale": 1000000000.0,
    "source": "OECD Main Economic Indicators, via FRED",
    "source_url": "https://fred.stlouisfed.org/series/XTNTVA01JPM667S",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-10",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "TB_CN",
@@ -1290,8 +1290,8 @@
    "scale": 1000000000.0,
    "source": "OECD Main Economic Indicators, via FRED",
    "source_url": "https://fred.stlouisfed.org/series/XTNTVA01CNM667S",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-11",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "TB_CL",
@@ -1305,8 +1305,8 @@
    "scale": 1000000000.0,
    "source": "OECD Main Economic Indicators, via FRED",
    "source_url": "https://fred.stlouisfed.org/series/XTNTVA01CLM667S",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-11",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "US_G",
@@ -1320,8 +1320,8 @@
    "scale": 1000,
    "source": "U.S. Bureau of Economic Analysis, U.S. International Transactions, via FRED",
    "source_url": "https://fred.stlouisfed.org/series/IEABCG",
-   "last_obs": "",
-   "last_checked": "2026-12-29",
+   "last_obs": "2026-Q3",
+   "last_checked": "2026-12-28",
    "stale_days": 200
   },
   {
@@ -1336,8 +1336,8 @@
    "scale": 1000,
    "source": "U.S. Bureau of Economic Analysis, U.S. International Transactions, via FRED",
    "source_url": "https://fred.stlouisfed.org/series/IEABCS",
-   "last_obs": "",
-   "last_checked": "2026-12-29",
+   "last_obs": "2026-Q3",
+   "last_checked": "2026-12-28",
    "stale_days": 200
   },
   {
@@ -1352,8 +1352,8 @@
    "scale": 1000,
    "source": "U.S. Bureau of Economic Analysis, U.S. International Transactions, via FRED",
    "source_url": "https://fred.stlouisfed.org/series/IEABCPI",
-   "last_obs": "",
-   "last_checked": "2026-12-29",
+   "last_obs": "2026-Q3",
+   "last_checked": "2026-12-28",
    "stale_days": 200
   },
   {
@@ -1368,8 +1368,8 @@
    "scale": 1000,
    "source": "U.S. Bureau of Economic Analysis, U.S. International Transactions, via FRED",
    "source_url": "https://fred.stlouisfed.org/series/IEABCSI",
-   "last_obs": "",
-   "last_checked": "2026-12-29",
+   "last_obs": "2026-Q3",
+   "last_checked": "2026-12-28",
    "stale_days": 200
   },
   {
@@ -1384,8 +1384,8 @@
    "scale": 1000,
    "source": "U.S. Bureau of Economic Analysis, U.S. International Transactions, via FRED",
    "source_url": "https://fred.stlouisfed.org/series/IEANLC",
-   "last_obs": "",
-   "last_checked": "2026-12-29",
+   "last_obs": "2026-Q3",
+   "last_checked": "2026-12-28",
    "stale_days": 200
   },
   {
@@ -1400,8 +1400,8 @@
    "scale": 1000,
    "source": "U.S. Bureau of Economic Analysis, U.S. International Transactions, via FRED",
    "source_url": "https://fred.stlouisfed.org/series/IEANLF",
-   "last_obs": "",
-   "last_checked": "2026-12-29",
+   "last_obs": "2026-Q3",
+   "last_checked": "2026-12-28",
    "stale_days": 200
   },
   {
@@ -1417,8 +1417,8 @@
    "stale_days": 230,
    "source": "OECD, Balance of payments (BPM6)",
    "source_url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_BOP%40DF_BOP&df[ag]=OECD.SDD.TPS",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-Q2",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "JP_S",
@@ -1433,8 +1433,8 @@
    "stale_days": 230,
    "source": "OECD, Balance of payments (BPM6)",
    "source_url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_BOP%40DF_BOP&df[ag]=OECD.SDD.TPS",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-Q2",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "JP_IN1",
@@ -1449,8 +1449,8 @@
    "stale_days": 230,
    "source": "OECD, Balance of payments (BPM6)",
    "source_url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_BOP%40DF_BOP&df[ag]=OECD.SDD.TPS",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-Q2",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "JP_IN2",
@@ -1465,8 +1465,8 @@
    "stale_days": 230,
    "source": "OECD, Balance of payments (BPM6)",
    "source_url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_BOP%40DF_BOP&df[ag]=OECD.SDD.TPS",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-Q2",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "US_FAUSD",
@@ -1480,8 +1480,8 @@
    "scale": 1000,
    "source": "U.S. Bureau of Economic Analysis, U.S. International Transactions, via FRED",
    "source_url": "https://fred.stlouisfed.org/series/IEANLFN",
-   "last_obs": "",
-   "last_checked": "2026-12-29",
+   "last_obs": "2026-Q3",
+   "last_checked": "2026-12-28",
    "stale_days": 200
   },
   {
@@ -1497,8 +1497,8 @@
    "stale_days": 230,
    "source": "OECD, Balance of payments (BPM6)",
    "source_url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_BOP%40DF_BOP&df[ag]=OECD.SDD.TPS",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-Q2",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "CN_FAUSD",
@@ -1513,8 +1513,8 @@
    "stale_days": 230,
    "source": "OECD, Balance of payments (BPM6)",
    "source_url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_BOP%40DF_BOP&df[ag]=OECD.SDD.TPS",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-Q2",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "NIIP_US",
@@ -1528,8 +1528,8 @@
    "scale": 1000000,
    "source": "U.S. Bureau of Economic Analysis, U.S. International Transactions, via FRED",
    "source_url": "https://fred.stlouisfed.org/series/IIPUSNETIQ",
-   "last_obs": "",
-   "last_checked": "2026-12-29",
+   "last_obs": "2026-Q3",
+   "last_checked": "2026-12-28",
    "stale_days": 200
   },
   {
@@ -1545,8 +1545,8 @@
    "stale_days": 230,
    "source": "OECD, International investment position (BPM6)",
    "source_url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_BOP%40DF_IIP&df[ag]=OECD.SDD.TPS",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-Q3",
+   "last_checked": "2026-12-28"
   },
   {
    "id": "NIIP_CN",
@@ -1561,8 +1561,8 @@
    "stale_days": 230,
    "source": "OECD, International investment position (BPM6)",
    "source_url": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_BOP%40DF_IIP&df[ag]=OECD.SDD.TPS",
-   "last_obs": "",
-   "last_checked": "2026-12-29"
+   "last_obs": "2026-Q2",
+   "last_checked": "2026-12-28"
   }
  ]
 }
