@@ -29,7 +29,8 @@
   }
   // On a phone, a graph is taller than the place kept for it. An address with a # still opens at its part of the page.
   let moved = false;
-  ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((e) => addEventListener(e, () => { moved = true; }, { once: true, passive: true }));
+  const listen = (where) => ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((e) => where.addEventListener(e, () => { moved = true; }, { once: true, passive: true }));
+  listen(window);
   function stay() {
     const goal = !moved && location.hash && document.getElementById(location.hash.slice(1));
     if (goal) goal.scrollIntoView({ behavior: 'instant' });
@@ -40,6 +41,7 @@
     if (!d || d.pmReady) return;
     d.pmReady = true;
     const view = frame.contentWindow;
+    listen(view);
     fit(frame); words(frame);
     new view.ResizeObserver(() => fit(frame)).observe(d.body);
     const watch = new view.MutationObserver(() => words(frame));
