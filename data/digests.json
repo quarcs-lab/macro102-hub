@@ -37,6 +37,150 @@
  },
  "digests": [
   {
+   "id": "2026-12-28",
+   "week": "Week of 28 December 2026",
+   "title": "A chip boom lifts South Korea, the U.S. runs hot, and Japan and Bolivia rewrite their budgets",
+   "summary": "AI chips push up prices and output in South Korea, U.S. output above potential feeds core inflation, Japan pays more interest on its debt, factory profits in China rise while investment falls, Bolivia plans a budget without printed money, and one in ten workers in Chile is looking for a job. Six short cases, each read through the models of the book.",
+   "page": "digests/2026-12-28/",
+   "notebook": "digests/2026-12-28/notebook.ipynb",
+   "colab": "https://colab.research.google.com/github/quarcs-lab/macro102-hub/blob/main/digests/2026-12-28/notebook.ipynb",
+   "cases": [
+    {
+     "economy": "World",
+     "headline": "South Korea rides the AI chip boom: is it better ideas or higher prices?",
+     "chapters": ["ch02", "ch06"],
+     "model": "the Romer model and nominal and real GDP",
+     "model_says": "Nominal GDP is forecast to grow 23.8% in 2026 but real GDP only 3.8%, so most of the boom is higher chip prices. If AI makes research more productive, the Romer model gives faster growth for some years and a permanently higher level of income, not faster growth for ever.",
+     "takeaway": "A better technology lifts the level of income; only a growing number of researchers keeps growth going.",
+     "prediction": "Growth of nominal GDP in South Korea slows sharply in 2027, to less than half of the 23.8% of 2026, while real growth stays between 3% and 4.5%.",
+     "sources_checked": "2026-12-28",
+     "i18n": {
+      "es": {
+       "headline": "Corea del Sur aprovecha el auge de los chips de IA: ¿mejores ideas o precios más altos?",
+       "model_says": "Se prevé que el PIB nominal crezca 23.8% en 2026, pero el PIB real solo 3.8%: la mayor parte del auge son precios más altos de los chips. Si la IA hace más productiva la investigación, el modelo de Romer predice un crecimiento más rápido durante algunos años y un nivel de ingreso más alto para siempre, no un crecimiento más rápido para siempre.",
+       "takeaway": "Una mejor tecnología eleva el nivel de ingreso; solo un número creciente de investigadores mantiene el crecimiento."
+      },
+      "ja": {
+       "headline": "AI半導体ブームに乗る韓国：アイデアの向上か、価格の上昇か",
+       "model_says": "2026年の名目GDPは23.8%増と予測されるが、実質GDPは3.8%増にとどまり、ブームの大部分は半導体価格の上昇である。AIが研究の生産性を高める場合、ローマー・モデルでは成長率が数年間高まり、所得水準は恒久的に上がるが、成長率が永久に高まるわけではない。",
+       "takeaway": "優れた技術は所得の水準を引き上げる。成長を続けさせるのは、増え続ける研究者の数である。"
+      }
+     }
+    },
+    {
+     "economy": "U.S.",
+     "headline": "The U.S. economy runs hot, and core inflation climbs with it",
+     "chapters": ["ch12", "ch13"],
+     "model": "the IS, MP and Phillips curves",
+     "model_says": "Output is about 1.9% above potential, and a Phillips curve with a slope of 1/3 turns that into about 0.6 points more inflation in a year, close to the 0.7 points in the data. With current core inflation of 3.4%, the policy rule of the book (equation 13.10, which also uses current inflation) asks for a rate of about 5.1%, one point above the actual rate.",
+     "takeaway": "A higher nominal rate cools the economy only if it rises more than inflation.",
+     "prediction": "Core PCE inflation stays at or above 3.2% in the data up to March 2027, and the Federal Reserve holds or raises its rate on 27 January 2027 but does not cut it.",
+     "sources_checked": "2026-12-28",
+     "i18n": {
+      "es": {
+       "headline": "La economía de EE. UU. se recalienta y la inflación subyacente sube con ella",
+       "model_says": "La producción está cerca de 1.9% por encima de su potencial, y una curva de Phillips con pendiente de 1/3 lo convierte en unos 0.6 puntos más de inflación en un año, cerca de los 0.7 puntos observados. Con la inflación subyacente actual de 3.4%, la regla de política del libro (ecuación 13.10, que también usa la inflación actual) pide una tasa de alrededor de 5.1%, un punto más que la tasa vigente.",
+       "takeaway": "Una tasa nominal más alta enfría la economía solo si sube más que la inflación."
+      },
+      "ja": {
+       "headline": "過熱する米国経済、コアインフレ率も上昇",
+       "model_says": "産出は潜在水準を約1.9%上回っており、傾き1/3のフィリップス曲線によれば、1年でインフレ率は約0.6ポイント上がる。これは実際の0.7ポイントに近い。現在のコアインフレ率3.4%を使うと、本書の政策ルール（式13.10、同じく現在のインフレ率を使用）が求める金利は約5.1%で、実際の金利より約1ポイント高い。",
+       "takeaway": "名目金利の引き上げが経済を冷やすのは、インフレ率の上昇を上回って上がる場合だけである。"
+      }
+     }
+    },
+    {
+     "economy": "Japan",
+     "headline": "Japan plans a record budget while its interest bill grows",
+     "chapters": ["ch18"],
+     "model": "the dynamics of debt and GDP",
+     "model_says": "Debt as a share of GDP falls when GDP grows faster than the debt earns interest. The average rate on the debt is still about 1.1% because old bonds are cheap, against nominal growth of 3.9%. As old bonds are replaced by new ones at higher rates, this help fades and the primary deficit pushes the ratio up again.",
+     "takeaway": "Inflation helps an indebted government at once; higher interest rates hurt it slowly.",
+     "prediction": "The debt ratio of Japan falls again in fiscal 2027, but the interest bill in the budget for fiscal 2028 is larger than the 15.9 trillion yen of this one.",
+     "sources_checked": "2026-12-28",
+     "i18n": {
+      "es": {
+       "headline": "Japón prepara un presupuesto récord mientras crece su pago de intereses",
+       "model_says": "La deuda como proporción del PIB baja cuando el PIB crece más rápido que los intereses de la deuda. La tasa media de la deuda es todavía de alrededor de 1.1%, porque los bonos antiguos son baratos, frente a un crecimiento nominal de 3.9%. A medida que los bonos antiguos se reemplazan por otros con tasas más altas, esta ayuda se agota y el déficit primario vuelve a elevar la proporción.",
+       "takeaway": "La inflación ayuda de inmediato a un gobierno endeudado; las tasas de interés más altas lo perjudican lentamente."
+      },
+      "ja": {
+       "headline": "過去最大の予算を組む日本、膨らむ利払い費",
+       "model_says": "GDPの成長率が債務の金利を上回れば、債務残高の対GDP比は下がる。過去に発行された国債の金利が低いため、債務の平均金利はまだ約1.1%で、名目成長率3.9%を下回る。古い国債が高い金利の新しい国債に置き換わるにつれてこの効果は薄れ、基礎的財政収支の赤字が比率を再び押し上げる。",
+       "takeaway": "インフレは債務を抱える政府をすぐに助け、金利の上昇はゆっくりと負担を増やす。"
+      }
+     }
+    },
+    {
+     "economy": "China",
+     "headline": "Factory profits rise in China, but investment keeps falling",
+     "chapters": ["ch17"],
+     "model": "investment and the user cost of capital",
+     "model_says": "Firms add capital until the last unit earns its user cost: the real interest rate plus wear and tear minus the gain in the price of the capital. Home prices are falling, so in our example the user cost of a building is 8.2% instead of 5.4%, although loans cost only 3.0%. Machines for electronics do not have this problem, so spending on equipment still grows. The official totals are disputed: BOFIT expects true growth of about 4% in 2026.",
+     "takeaway": "Cheap loans do not bring investment back while the price of what firms buy is falling.",
+     "prediction": "Investment in fixed assets for the whole of 2026 (out in January 2027) falls by 8% or more, equipment does better than construction again, and the loan prime rate stays at 3.0% or is cut in the first quarter of 2027.",
+     "sources_checked": "2026-12-28",
+     "i18n": {
+      "es": {
+       "headline": "Las ganancias industriales suben en China, pero la inversión sigue cayendo",
+       "model_says": "Las empresas añaden capital hasta que la última unidad rinde su costo de uso: la tasa de interés real más el desgaste menos la ganancia en el precio del capital. Como los precios de las viviendas caen, en nuestro ejemplo el costo de uso de un edificio es de 8.2% en lugar de 5.4%, aunque los préstamos cuestan solo 3.0%. Las máquinas para la electrónica no tienen este problema, y por eso el gasto en equipo aún crece. Los totales oficiales son discutidos: BOFIT espera un crecimiento verdadero de alrededor de 4% en 2026.",
+       "takeaway": "El crédito barato no recupera la inversión mientras cae el precio de lo que compran las empresas."
+      },
+      "ja": {
+       "headline": "中国の工業利益は増加、それでも投資は減り続ける",
+       "model_says": "企業は、最後の1単位の収益が資本の使用者費用に等しくなるまで資本を増やす。使用者費用とは、実質金利に減耗分を加え、資本価格の値上がり分を引いたものである。住宅価格が下がっているため、貸出金利が3.0%でも、本稿の例では建物の使用者費用は5.4%ではなく8.2%になる。電子産業の機械にはこの問題がなく、設備への支出は伸びている。公式統計の総額には異論があり、BOFITは2026年の実際の成長率を約4%とみている。",
+       "takeaway": "企業が買う資産の価格が下がっている間は、安い融資だけでは投資は戻らない。"
+      }
+     }
+    },
+    {
+     "economy": "Bolivia",
+     "headline": "Bolivia starts 2027 with a budget that prints no money",
+     "chapters": ["ch08"],
+     "model": "the quantity theory and seigniorage",
+     "model_says": "A deficit paid with new money becomes inflation. In 2025 the central bank paid for 6.8% of GDP, which in the model needs money growth of about 30%; the monetary base grew 25.7% and prices rose 20.4%. From 2026 the plan is zero, so the deficit has to be covered by loans. Foreign-currency reserves, which leave out gold, are US$1.2 billion; total reserves with gold are US$4.1 billion.",
+     "takeaway": "What matters for inflation is not the size of the deficit but how much of it is paid with new money.",
+     "prediction": "If the central bank keeps its financing at zero, inflation over twelve months stays below 12% in the first half of 2027, but above the 1.5% or so that the long-run model gives.",
+     "sources_checked": "2026-12-28",
+     "i18n": {
+      "es": {
+       "headline": "Bolivia empieza 2027 con un presupuesto que no imprime dinero",
+       "model_says": "Un déficit que se paga con dinero nuevo se convierte en inflación. En 2025 el banco central financió 6.8% del PIB, lo que en el modelo exige un crecimiento del dinero de alrededor de 30%; la base monetaria creció 25.7% y los precios subieron 20.4%. Desde 2026 el plan es cero, así que el déficit debe cubrirse con préstamos. Las reservas en divisas, que no incluyen el oro, son de US$1.2 mil millones; las reservas totales, con oro, son de US$4.1 mil millones.",
+       "takeaway": "Lo que importa para la inflación no es el tamaño del déficit, sino cuánto de él se paga con dinero nuevo."
+      },
+      "ja": {
+       "headline": "紙幣増刷に頼らない予算で2027年を迎えるボリビア",
+       "model_says": "新たに発行した貨幣で賄われる財政赤字は、インフレになる。2025年に中央銀行が賄った赤字はGDPの6.8%で、モデルでは約30%の貨幣成長が必要になる。実際にはマネタリーベースが25.7%増え、物価は20.4%上がった。2026年以降の計画ではこの資金供給はゼロで、赤字は借り入れで賄う必要がある。金を含まない外貨準備は12億ドル、金を含む準備総額は41億ドルである。",
+       "takeaway": "インフレを左右するのは赤字の大きさではなく、そのうちどれだけを新しい貨幣で賄うかである。"
+      }
+     }
+    },
+    {
+     "economy": "Chile",
+     "headline": "One in ten workers in Chile is looking for a job",
+     "chapters": ["ch07"],
+     "model": "labor supply and demand, and the bathtub model",
+     "model_says": "This is an item of last month: unemployment was 10.0% in August to October 2026. Weak sales and higher labor costs both reduce the demand for workers. When wages cannot fall, the change hits jobs. In the bathtub model, a slower pace of hiring alone, from about 22% to 18% of job seekers a month, is enough to raise unemployment from 8.4% to 10.0% (illustrative rates).",
+     "takeaway": "Unemployment can rise without mass layoffs: it is enough that firms stop hiring.",
+     "prediction": "Unemployment for September to November 2026 (out at the end of December) is between 9.4% and 10.2%, and the rate stays above 9% in the first half of 2027.",
+     "sources_checked": "2026-12-28",
+     "i18n": {
+      "es": {
+       "headline": "Uno de cada diez trabajadores en Chile busca empleo",
+       "model_says": "Esta es una noticia del mes pasado: el desempleo fue de 10.0% entre agosto y octubre de 2026. Las ventas débiles y los mayores costos laborales reducen la demanda de trabajadores. Cuando los salarios no pueden bajar, el ajuste recae sobre el empleo. En el modelo de la bañera basta con que se contrate más despacio, de cerca de 22% a 18% de quienes buscan trabajo cada mes, para que el desempleo suba de 8.4% a 10.0% (tasas ilustrativas).",
+       "takeaway": "El desempleo puede subir sin despidos masivos: basta con que las empresas dejen de contratar."
+      },
+      "ja": {
+       "headline": "チリでは働き手の10人に1人が職探し",
+       "model_says": "これは先月の話題である。2026年8〜10月の失業率は10.0%だった。売上の低迷と労働コストの上昇は、どちらも労働需要を減らす。賃金が下がらなければ、調整は雇用に及ぶ。バスタブ・モデルでは、毎月職を見つける失業者の割合が約22%から18%に下がるだけで、失業率は8.4%から10.0%に上がる（数値は例示）。",
+       "takeaway": "大量解雇がなくても、企業が採用を控えるだけで失業率は上がる。"
+      }
+     }
+    }
+   ],
+   "followups": []
+  },
+  {
    "id": "2026-12-21",
    "week": "Week of 21 December 2026",
    "title": "Three central banks raise rates into an energy shock, China leans on exports, and Bolivia rebuilds after its float",
