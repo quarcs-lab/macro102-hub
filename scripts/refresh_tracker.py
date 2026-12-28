@@ -24,16 +24,23 @@ download failed. Run it where those hosts can be reached, e.g. GitHub Actions (.
     python3 scripts/refresh_tracker.py            # rewrite data/tracker/
     python3 scripts/refresh_tracker.py --out DIR  # write to DIR instead (a dry run)
 """
-import argparse, csv, datetime, io, json, os, shutil, sys, urllib.parse, urllib.request
+import argparse, csv, datetime, io, json, os, shutil, sys, time, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 
 R = Path(__file__).resolve().parents[1]
 UA = {'User-Agent': 'macro102-hub-tracker/1.0 (+https://quarcs-lab.github.io/macro102-hub/tracker.html)'}
 
 
-def get(url):
-    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
-        return r.read().decode('utf-8')
+def get(url, tries=3):
+    for i in range(tries):   # a source that is slow or busy gets another chance; a refusal (HTTP 4xx) does not
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=45) as r:
+                return r.read().decode('utf-8')
+        except urllib.error.HTTPError as e:
+            if e.code < 500 or i == tries - 1: raise
+        except OSError:
+            if i == tries - 1: raise
+        time.sleep(3 * (i + 1))
 
 
 def fred(s, start):
