@@ -71,7 +71,7 @@ def summaries(d, open_):
                       f'<p><strong>{says}:</strong> {esc(t["model_says"])}</p><p><strong>{take}:</strong> {esc(t["takeaway"])}</p></div></li>')
         if d.get('international'):
             t = d['international'] if l == 'en' else d['international']['i18n'][l]; name, fx, bop, model = INTL_LABELS[l]
-            items += (f'<li><span class="economy economy-intl">{name}</span><div><p class="summary-headline">{esc(t["headline"])}</p><p><strong>{fx}:</strong> {esc(t["exchange_rates"])}</p>'
+            items += (f'<li class="summary-intl"><span class="economy economy-intl">{name}</span><div><p class="summary-headline">{esc(t["headline"])}</p><p><strong>{fx}:</strong> {esc(t["exchange_rates"])}</p>'
                       f'<p><strong>{bop}:</strong> {esc(t["balance_of_payments"])}</p><p><strong>{model}:</strong> {esc(t["model_says"])}</p></div></li>')
         panels += f'<div class="summary-panel" data-lang="{l}" lang="{l}"><ul>{items}</ul></div>'
     return (f'<details class="digest-summaries"{" open" if open_ else ""}><summary><span>Case summaries</span><span class="summary-langs" lang="en">English · Español · 日本語</span></summary>'
