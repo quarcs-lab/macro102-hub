@@ -8,7 +8,7 @@
   function fit(frame) {
     const d = page(frame);
     if (!d) return;
-    const high = Math.ceil(d.body.getBoundingClientRect().height) + 4;
+    const high = Math.ceil(d.body.getBoundingClientRect().height + parseFloat(frame.contentWindow.getComputedStyle(d.body).marginBottom) * 2) + 4;
     if (high <= 120 || Math.abs(high - frame.clientHeight) <= 3) return;
     frame.style.height = high + 'px';
     stay();
@@ -41,6 +41,7 @@
     if (!d || d.pmReady) return;
     d.pmReady = true;
     const view = frame.contentWindow;
+    d.documentElement.style.overflowY = 'hidden';   // the frame shows the whole graph; a scroll bar would change its width, and so its height, again and again
     listen(view);
     fit(frame); words(frame);
     new view.ResizeObserver(() => fit(frame)).observe(d.body);
