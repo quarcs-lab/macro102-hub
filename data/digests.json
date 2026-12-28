@@ -60,7 +60,10 @@
     {
      "economy": "World",
      "headline": "South Korea rides the AI chip boom: is it better ideas or higher prices?",
-     "chapters": ["ch02", "ch06"],
+     "chapters": [
+      "ch02",
+      "ch06"
+     ],
      "model": "the Romer model and nominal and real GDP",
      "model_says": "Nominal GDP is forecast to grow 23.8% in 2026 but real GDP only 3.8%, so most of the boom is higher chip prices. If AI makes research more productive, the Romer model gives faster growth for some years and a permanently higher level of income, not faster growth for ever.",
      "takeaway": "A better technology lifts the level of income; only a growing number of researchers keeps growth going.",
@@ -82,7 +85,10 @@
     {
      "economy": "U.S.",
      "headline": "The U.S. economy runs hot, and core inflation climbs with it",
-     "chapters": ["ch12", "ch13"],
+     "chapters": [
+      "ch12",
+      "ch13"
+     ],
      "model": "the IS, MP and Phillips curves",
      "model_says": "Output is about 1.9% above potential, and a Phillips curve with a slope of 1/3 turns that into about 0.6 points more inflation in a year, close to the 0.7 points in the data. With current core inflation of 3.4%, the policy rule of the book (equation 13.10, which also uses current inflation) asks for a rate of about 5.1%, one point above the actual rate.",
      "takeaway": "A higher nominal rate cools the economy only if it rises more than inflation.",
@@ -104,7 +110,9 @@
     {
      "economy": "Japan",
      "headline": "Japan plans a record budget while its interest bill grows",
-     "chapters": ["ch18"],
+     "chapters": [
+      "ch18"
+     ],
      "model": "the dynamics of debt and GDP",
      "model_says": "Debt as a share of GDP falls when GDP grows faster than the debt earns interest. The average rate on the debt is still about 1.1% because old bonds are cheap, against nominal growth of 3.9%. As old bonds are replaced by new ones at higher rates, this help fades and the primary deficit pushes the ratio up again.",
      "takeaway": "Inflation helps an indebted government at once; higher interest rates hurt it slowly.",
@@ -126,7 +134,9 @@
     {
      "economy": "China",
      "headline": "Factory profits rise in China, but investment keeps falling",
-     "chapters": ["ch17"],
+     "chapters": [
+      "ch17"
+     ],
      "model": "investment and the user cost of capital",
      "model_says": "Firms add capital until the last unit earns its user cost: the real interest rate plus wear and tear minus the gain in the price of the capital. Home prices are falling, so in our example the user cost of a building is 8.2% instead of 5.4%, although loans cost only 3.0%. Machines for electronics do not have this problem, so spending on equipment still grows. The official totals are disputed: BOFIT expects true growth of about 4% in 2026.",
      "takeaway": "Cheap loans do not bring investment back while the price of what firms buy is falling.",
@@ -148,7 +158,9 @@
     {
      "economy": "Bolivia",
      "headline": "Bolivia starts 2027 with a budget that prints no money",
-     "chapters": ["ch08"],
+     "chapters": [
+      "ch08"
+     ],
      "model": "the quantity theory and seigniorage",
      "model_says": "A deficit paid with new money becomes inflation. In 2025 the central bank paid for 6.8% of GDP, which in the model needs money growth of about 30%; the monetary base grew 25.7% and prices rose 20.4%. From 2026 the plan is zero, so the deficit has to be covered by loans. Foreign-currency reserves, which leave out gold, are US$1.2 billion; total reserves with gold are US$4.1 billion.",
      "takeaway": "What matters for inflation is not the size of the deficit but how much of it is paid with new money.",
@@ -170,7 +182,9 @@
     {
      "economy": "Chile",
      "headline": "One in ten workers in Chile is looking for a job",
-     "chapters": ["ch07"],
+     "chapters": [
+      "ch07"
+     ],
      "model": "labor supply and demand, and the bathtub model",
      "model_says": "This is an item of last month: unemployment was 10.0% in August to October 2026. Weak sales and higher labor costs both reduce the demand for workers. When wages cannot fall, the change hits jobs. In the bathtub model, a slower pace of hiring alone, from about 22% to 18% of job seekers a month, is enough to raise unemployment from 8.4% to 10.0% (illustrative rates).",
      "takeaway": "Unemployment can rise without mass layoffs: it is enough that firms stop hiring.",
@@ -190,7 +204,51 @@
      }
     }
    ],
-   "followups": []
+   "followups": [],
+   "international": {
+    "headline": "The yen stays weak after a rate rise, and the U.S. borrows more from abroad",
+    "exchange_rates": "The dollar keeps rising: the euro has lost 9% against it in a year. The yen weakened to 161.8 per dollar on 24 December, although the Bank of Japan raised its rate to 1.5% on 18 December, and markets watch for an intervention by Japan. Investors expect another rate rise by the Fed in January.",
+    "balance_of_payments": "The U.S. current account deficit grew by 39% in the third quarter, to $361.4 billion or 4.4% of GDP, mostly because goods imports rose (BEA, 18 December). In November, exports of goods from China were $117.5 billion larger than its imports.",
+    "model_says": "Interest parity says that a higher rate in Japan strengthens the yen, if nothing else changes. Here something else changed: investors now expect higher U.S. rates too, so the expected gap did not close. A current account deficit means that the U.S. invests more than it saves, and the difference is borrowed from abroad.",
+    "watch": "The Bank of Japan meets again on 21 and 22 January. If the Fed raises its rate in January and Japan does not, interest parity predicts a weaker yen.",
+    "chapters": [
+     "ch19",
+     "ch20"
+    ],
+    "sources": [
+     {
+      "title": "Reuters on Kitco, 28 Dec 2026 (dollar, euro and yen)",
+      "url": "https://www.kitco.com/news/off-the-wire/2026-12-28/dollar-strengthens-amid-shaky-sentiment-yen-intervention-watch"
+     },
+     {
+      "title": "BEA, 18 Dec 2026 (U.S. international transactions, third quarter)",
+      "url": "https://www.bea.gov/sites/default/files/2026-12/ita-iip326.pdf"
+     },
+     {
+      "title": "The Economy, 8 Dec 2026 (China's customs data for November)",
+      "url": "https://economy.com.pk/china-november-2026-goods-trade-surplus-exports-imports-customs/"
+     },
+     {
+      "title": "Japan Market Report, 26 Dec 2026 (Bank of Japan decision and next meeting)",
+      "url": "https://note.com/hirokimiyano/n/nb02294ddce6e?hl=en"
+     }
+    ],
+    "sources_checked": "2026-12-28",
+    "i18n": {
+     "es": {
+      "headline": "El yen sigue débil tras un alza de tasas y EE. UU. pide más prestado al exterior",
+      "exchange_rates": "El dólar sigue subiendo: el euro perdió 9% frente a él en un año. El yen se debilitó hasta 161,8 por dólar el 24 de diciembre, aunque el Banco de Japón subió su tasa a 1,5% el 18 de diciembre, y los mercados están atentos a una intervención de Japón. Los inversionistas esperan otra subida de tasas de la Fed en enero.",
+      "balance_of_payments": "El déficit en cuenta corriente de EE. UU. creció 39% en el tercer trimestre, hasta 361.400 millones de dólares o 4,4% del PIB, sobre todo por más importaciones de bienes (BEA, 18 de diciembre). En noviembre, las exportaciones de bienes de China superaron a sus importaciones en 117.500 millones de dólares.",
+      "model_says": "La paridad de intereses dice que una tasa más alta en Japón fortalece el yen, si nada más cambia. Aquí cambió algo más: los inversionistas ahora esperan también tasas más altas en EE. UU., así que la brecha esperada no se cerró. Un déficit en cuenta corriente significa que EE. UU. invierte más de lo que ahorra, y la diferencia viene prestada del exterior."
+     },
+     "ja": {
+      "headline": "利上げ後も円安が続き、米国は海外からの借り入れを増やした",
+      "exchange_rates": "ドル高が続いています。ユーロはこの1年でドルに対して約9%下落しました。日本銀行は12月18日に政策金利を1.5%に引き上げましたが、円は12月24日に1ドル=161.8円まで下がり、市場は日本の為替介入を警戒しています。投資家は1月にFRBが再び利上げすると予想しています。",
+      "balance_of_payments": "米国の経常収支の赤字は第3四半期に39%増え、3,614億ドル(GDP比4.4%)になりました。主な原因は財の輸入の増加です(BEA、12月18日)。11月の中国の財の輸出は、輸入を1,175億ドル上回りました。",
+      "model_says": "金利平価によれば、ほかの条件が変わらなければ、日本の金利上昇は円高につながります。しかし今回は、米国の金利もさらに上がると予想されるようになり、予想される金利差は縮まりませんでした。経常収支の赤字は、米国の投資が貯蓄を上回り、その差を海外から借りていることを意味します。"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-21",
@@ -205,7 +263,9 @@
     {
      "economy": "World",
      "headline": "The ECB raises rates because the energy shock keeps coming back",
-     "chapters": ["ch13"],
+     "chapters": [
+      "ch13"
+     ],
      "model": "the AS/AD model",
      "model_says": "A shock that keeps adding to inflation lifts the AS curve period after period. The ECB's hikes move the economy along the AD curve: a deeper but shorter slump in exchange for a faster return to 2% inflation.",
      "takeaway": "The ECB cannot undo the energy shock; it only chooses how to spread its output cost over time.",
@@ -227,7 +287,9 @@
     {
      "economy": "U.S.",
      "headline": "Cheaper gasoline kept U.S. shoppers spending, even after the Fed raised rates",
-     "chapters": ["ch11"],
+     "chapters": [
+      "ch11"
+     ],
      "model": "the IS curve and permanent income",
      "model_says": "Cheaper gasoline is a real income gain that shifts the IS curve right if households expect it to last, while the Fed's hike lowers spending along the curve. Strong sales outside gasoline suggest the two roughly offset, for now.",
      "takeaway": "Whether a fuel windfall gets spent depends on whether people expect it to last.",
@@ -249,7 +311,10 @@
     {
      "economy": "Japan",
      "headline": "The BoJ raised rates to a 31-year high, yet its real rate is still below zero",
-     "chapters": ["ch12", "ch20"],
+     "chapters": [
+      "ch12",
+      "ch20"
+     ],
      "model": "the MP curve and interest parity",
      "model_says": "With core inflation at 2.6%, a 1.5% policy rate still means a real rate of about −1.1%, below any plausible natural rate, so policy still supports output. The wide gap with U.S. rates keeps the yen weak.",
      "takeaway": "The BoJ's hike makes policy less loose, not tight.",
@@ -271,7 +336,10 @@
     {
      "economy": "China",
      "headline": "China sells more to the world while spending at home stalls",
-     "chapters": ["ch11", "ch19"],
+     "chapters": [
+      "ch11",
+      "ch19"
+     ],
      "model": "the IS curve and saving minus investment",
      "model_says": "Weak consumption and a slump in investment pull the IS curve to the left, and an export boom pushes it part of the way back. Because net exports always equal saving minus investment, a country that keeps saving while it invests less at home must run a larger trade surplus.",
      "takeaway": "A trade surplus is saving that is not invested at home.",
@@ -293,7 +361,9 @@
     {
      "economy": "Bolivia",
      "headline": "IMF money rebuilds Bolivia's reserves after the boliviano was set free",
-     "chapters": ["ch20"],
+     "chapters": [
+      "ch20"
+     ],
      "model": "the trilemma and purchasing power parity",
      "model_says": "Bolivia gave up its fixed exchange rate once its dollars had almost run out (most of the reserves left are gold). Purchasing power parity says the boliviano's long-run value follows the inflation gap with the U.S.; IMF money adds reserves but does not change that long-run rate.",
      "takeaway": "Only lower inflation, not the IMF loan, strengthens the boliviano in the long run.",
@@ -315,7 +385,10 @@
     {
      "economy": "Chile",
      "headline": "Chile raises rates while output falls, because inflation is heading for 5%",
-     "chapters": ["ch13", "ch20"],
+     "chapters": [
+      "ch13",
+      "ch20"
+     ],
      "model": "the policy rule, AS/AD and interest parity",
      "model_says": "Inflation of 4.8% against a 3% target makes the policy rule ask for a higher real rate even as output falls: dearer fuel and a weaker peso are a price shock that moves the economy to more inflation and less output. With a normal real rate of 1% and the 3.2% inflation expected over two years, the rule points to a nominal rate near 5.1%, above the new 4.75%. (With current inflation instead, as in the book's equation 10, it points to 6.7%.)",
      "takeaway": "After a price shock, the rule raises rates even in a slump.",
