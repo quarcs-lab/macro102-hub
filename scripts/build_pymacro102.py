@@ -47,12 +47,12 @@ def pm_diagram():
     """The Solow diagram of the opening code, drawn from the numbers of the library."""
     v = {k: float(x) for k, x in PMLIB['start'].items()}
     W, H, x0, y0, top, wide = 560, 330, 44, 286, 1.3, 13
-    X = lambda k: x0 + k / wide * (W - x0 - 96); Y = lambda i: y0 - i / top * (y0 - 24)
+    X = lambda k: x0 + k / wide * (W - x0 - 116); Y = lambda i: y0 - i / top * (y0 - 24)
     invest = lambda k: v['s'] * v['A'] * k ** (1 / 3); wear = lambda k: v['d'] * k
     curve = 'M' + 'L'.join(f'{X(i / 10):.1f} {Y(invest(i / 10)):.1f}' for i in range(0, wide * 10 + 1, 2))
     k, rest = v['k'], v['k*']
     return (f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="The Solow diagram of Islandia: investment is a curve, depreciation is a straight line, and they cross in the steady state, where capital per person is {PMLIB["start"]["k*"]}.">'
-            f'<path class="axis" d="M{x0} 18V{y0}H{W - 84}"/><path class="line wear" pathLength="1" d="M{X(0):.1f} {Y(0):.1f}L{X(wide):.1f} {Y(wear(wide)):.1f}"/><path class="line invest" pathLength="1" d="{curve}"/>'
+            f'<path class="axis" d="M{x0} 18V{y0}H{W - 104}"/><path class="line wear" pathLength="1" d="M{X(0):.1f} {Y(0):.1f}L{X(wide):.1f} {Y(wear(wide)):.1f}"/><path class="line invest" pathLength="1" d="{curve}"/>'
             f'<path class="rest" d="M{X(rest):.1f} {Y(wear(rest)):.1f}V{y0}"/><path class="gap" d="M{X(k):.1f} {Y(wear(k)):.1f}V{Y(invest(k)):.1f}"/>'
             f'<circle class="now" cx="{X(k):.1f}" cy="{Y(invest(k)):.1f}" r="6"/><circle class="goal" cx="{X(rest):.1f}" cy="{Y(wear(rest)):.1f}" r="6"/>'
             f'<text class="invest" x="{X(wide) + 8:.1f}" y="{Y(invest(wide)) + 5:.1f}">investment</text><text class="wear" x="{X(wide) + 8:.1f}" y="{Y(wear(wide)) + 5:.1f}">depreciation</text>'
@@ -84,7 +84,7 @@ start = ('<div class="pm-two">'
          '<div class="ai-card pm-pick"><p class="eyebrow">Recommended · nothing to install</p><h3>In Google Colab</h3><ol class="ai-howto">'
          f'<li><strong>Open the notebook</strong> of <a {pm_out(pm_notebook)}>Chapter {pm_chapters[0]}</a>. You need a Google account to run it.</li>'
          '<li><strong>Run the first cell.</strong> It loads a fixed version of the library, so your graphs keep their numbers.</li>'
-         '<li><strong>Go down cell by cell.</strong> Each one asks for a prediction before you run it.</li></ol>'
+         '<li><strong>Go down cell by cell.</strong> Read each question and make a prediction before you run the code.</li></ol>'
          + pm_code('In a notebook of your own', f'%pip install -q {PMINSTALL}\n\nimport pymacro102 as pm', 'first cell')
          + '</div><div class="ai-card"><p class="eyebrow">Jupyter, VS Code, or a script</p><h3>On your own computer</h3><ol class="ai-howto">'
          '<li><strong>Check Python.</strong> You need version 3.11 or newer, and Git.</li>'

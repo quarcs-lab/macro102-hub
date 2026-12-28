@@ -20,7 +20,8 @@
 .pm-window text{font:600 15px Inter,system-ui,sans-serif;fill:#e8edf8}.pm-window text.invest{fill:#38bdf8}.pm-window text.tick{font-weight:500;fill:#c5d1ea}
 
 /* code */
-.pm-code pre{white-space:pre;word-break:normal;max-height:none}
+.pm-code pre{white-space:pre;word-break:normal;max-height:none;font-size:14.5px}
+.ai-page .pm-code pre code{font-size:1em}
 .pm-page code i{font-style:normal}
 .pm-page{--pm-s:#ffb38a;--pm-n:#7dd3fc;--pm-k:#c4b5fd;--pm-c:#9fb0cc}
 html.light .pm-page{--pm-s:#a8420e;--pm-n:#1d5fb4;--pm-k:#6b32c9;--pm-c:#5a6880}
@@ -92,7 +93,7 @@ html.light .pm-sheet{background:#fff}html.light .pm-graph{filter:none;mix-blend-
  .pm-next,.pm-tips,.pm-graphs,.pm-steps li{grid-template-columns:minmax(0,1fr)}
  .pm-num{display:block}
  .pm-window pre{font-size:14.5px;padding-inline:16px}.pm-window text{font-size:18px}
- .pm-code pre{font-size:13.5px}
+ .pm-code pre{font-size:14px}
  .pm-sheet{margin-inline:-10px}
  .pm-links .button{width:100%}
  .pm-page .pm-commands :is(table,tbody,tr,td){display:block}.pm-commands thead{display:none}.pm-page .pm-commands td{border:0;padding:4px 14px}.pm-commands tr{padding:8px 0;border-bottom:1px solid var(--line)}
