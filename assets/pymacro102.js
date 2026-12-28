@@ -9,7 +9,9 @@
     const d = page(frame);
     if (!d) return;
     const high = Math.ceil(d.body.getBoundingClientRect().height) + 4;
-    if (high > 120 && Math.abs(high - frame.clientHeight) > 3) frame.style.height = high + 'px';
+    if (high <= 120 || Math.abs(high - frame.clientHeight) <= 3) return;
+    frame.style.height = high + 'px';
+    stay();
   }
   // The dark theme shows the black lines of a graph in white, so its words say "white" there.
   function words(frame) {
@@ -24,6 +26,13 @@
         if (text !== now) walk.currentNode.nodeValue = text;
       }
     });
+  }
+  // On a phone, a graph is taller than the place kept for it. An address with a # still opens at its part of the page.
+  let moved = false;
+  ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((e) => addEventListener(e, () => { moved = true; }, { once: true, passive: true }));
+  function stay() {
+    const goal = !moved && location.hash && document.getElementById(location.hash.slice(1));
+    if (goal) goal.scrollIntoView({ behavior: 'instant' });
   }
   const frames = [...document.querySelectorAll('iframe.pm-graph')];
   function ready(frame) {
