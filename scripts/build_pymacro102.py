@@ -60,9 +60,9 @@ def pm_diagram():
 
 
 pm_models = PM['models']; pm_n = len(pm_models)
-pm_chapters = [int(m['chapter'][2:]) for m in pm_models.values()]
-pm_listed = ', '.join(f'{byid[m["chapter"]]["title"]} (Chapter {int(m["chapter"][2:])})' for m in pm_models.values())
-pm_first = next(iter(pm_models.values())); pm_notebook = PMCOLAB + pm_first['notebook'] + '.ipynb'
+pm_place = lambda ch: f'Chapter {int(ch[2:])}' if ch.startswith('ch') else f'Appendix {ch[3:]}'
+pm_first = pm_models['solow']; pm_notebook = PMCOLAB + pm_first['notebook'] + '.ipynb'   # the page teaches with the Solow model
+pm_notebooks = len({m['notebook'] for m in pm_models.values()})
 pm_graphs = sum(len(g) for g in PMLIB['models'].values())
 one = PMLIB['start']
 
@@ -73,16 +73,16 @@ body = ('<section class="ai-hero"><div class="shell ai-hero-grid"><div class="ai
         '<p class="ai-hero-lead"><em>pymacro102</em> is the Python library of this book. It turns the models of the book into '
         'interactive graphs with a slider for each parameter. You can call a model in one line, or type its equations yourself.</p>'
         f'<div class="ai-hero-actions"><a class="button primary" {pm_out(pm_notebook)}>Open in Colab {PM_ARROW}</a>'
-        '<a class="button ai-ghost" href="#first">See the first graph <span aria-hidden="true">↓</span></a></div>'
-        f'<ul class="ai-hero-facts"><li>Version <b>{PMLIB["version"]}</b></li><li><b>{pm_n}</b> model{"s" if pm_n > 1 else ""} so far</li>'
-        f'<li><b>{pm_graphs}</b> interactive graphs</li><li>Free and open source</li></ul></div>'
+        '<a class="button ai-ghost" href="#models">Find your model <span aria-hidden="true">↓</span></a></div>'
+        f'<ul class="ai-hero-facts"><li>Version <b>{PMLIB["version"]}</b></li><li><b>{pm_n}</b> models</li>'
+        f'<li><b>{pm_graphs}</b> interactive graphs</li><li><b>{pm_notebooks}</b> chapter notebooks</li><li>Free and open source</li></ul></div>'
         f'<div class="pm-window"><div class="pm-window-bar"><i></i><i></i><i></i><span>Islandia in one line</span></div><pre><code>{pm_color(PM["first"]["code"])}</code></pre>{pm_diagram()}</div>'
         '</div></section>')
 
 # ---------------------------------------------------------------- 01 start
 start = ('<div class="pm-two">'
          '<div class="ai-card pm-pick"><p class="eyebrow">Recommended · nothing to install</p><h3>In Google Colab</h3><ol class="ai-howto">'
-         f'<li><strong>Open the notebook</strong> of <a {pm_out(pm_notebook)}>Chapter {pm_chapters[0]}</a>. You need a Google account to run it.</li>'
+         f'<li><strong>Open the notebook</strong> of <a {pm_out(pm_notebook)}>{pm_place(pm_first["chapter"])}</a>, or <a href="#models">find another model</a>. You need a Google account to run it.</li>'
          '<li><strong>Run the first cell.</strong> It loads a fixed version of the library, so your graphs keep their numbers.</li>'
          '<li><strong>Go down cell by cell.</strong> Read each question and make a prediction before you run the code.</li></ol>'
          + pm_code('In a notebook of your own', f'%pip install -q {PMINSTALL}\n\nimport pymacro102 as pm', 'first cell')
@@ -122,47 +122,77 @@ forms = ('<div class="pm-two pm-forms">'
 body += pm_section('forms', '03', 'TWO FORMS', 'Call the model, or build it yourself.', 'Every model comes in both forms. In the code, a parameter has a short name such as <code>s</code>. In a displayed equation, it has the bar of the book.', forms)
 
 # ---------------------------------------------------------------- 04 change a parameter
+minus = lambda x: x.replace('-', '−')
 def pm_fill(text, c):
-    return re.sub(r'\{(investment|depreciation)\}', lambda m: f'<b>{c[m[1]]}</b>', esc(text))
+    """Put the numbers of the library in the place of {investment}, {now.R}, {before.R}, {2.π} (year 2), and {now.R|abs}."""
+    def number(m):
+        word, _, how = m[1].partition('|'); when, _, letter = word.partition('.')
+        value = c[word] if not letter else (c['years'][when] if when.isdigit() else c[when])[letter]
+        return f'<b>{minus(value.lstrip("-") if how == "abs" else value)}</b>'
+    return re.sub(r'\{([^{}]+)\}', number, esc(text))
+pm_letter = lambda x: f'<i>{"Ỹ" if x == "Y_tilde" else x}</i>'
 tabs = '<div class="ai-tabs" role="tablist" aria-label="Choose a change">'
 panels = ''
 for i, c in enumerate(PM['changes']):
     r = PMLIB['changes'][c['id']]
     tabs += f'<button type="button" role="tab" class="ai-tab" id="tab-{c["id"]}" aria-controls="{c["id"]}" aria-selected="{str(i == 0).lower()}">{c["tab"]}</button>'
-    rows = ''.join(f'<tr><th scope="row"><i>{letter}</i> {word}</th><td>{r["before"][letter]}</td><td><b>{r["now"][letter]}</b></td></tr>'
-                   for letter, word in (('k*', 'capital per person'), ('y*', 'output per person'), ('c*', 'consumption per person')))
+    called = c.get('model', 'solow'); place = pm_place(pm_models[called]['chapter'])
+    letters = c.get('rows') or [('k*', 'capital per person'), ('y*', 'output per person'), ('c*', 'consumption per person')]
+    if 'years' in c:
+        about, heads = 'Year by year', ['Year', *(f'{w[0].upper()}{w[1:]}' for _, w in letters)]
+        rows = ''.join(f'<tr><th scope="row">{y}</th>' + ''.join(f'<td>{minus(r["years"][str(y)][x])}</td>' for x, _ in letters) + '</tr>' for y in c['years'])
+    else:
+        about, heads = ('Before and after', ['In this year', 'Before', 'After']) if 'model' in c else ('The steady state before and after', ['In the steady state', 'Before', 'After'])
+        rows = ''.join(f'<tr><th scope="row">{pm_letter(x)} {w}</th><td>{minus(r["before"][x])}</td><td><b>{minus(r["now"][x])}</b></td></tr>' for x, w in letters)
     panels += (f'<div class="ai-tabpanel" role="tabpanel" id="{c["id"]}" aria-labelledby="tab-{c["id"]}"{"" if i == 0 else " hidden"}>'
-               f'<h3 class="pm-change">{esc(c["title"])}</h3>' + pm_code('Before and after', f'pm.solow().change({c["change"]}).plot(steps=True)')
+               f'<h3 class="pm-change">{esc(c["title"])}</h3>' + pm_code('Before and after', f'pm.{called}().change({c["change"]}).plot(steps=True)', place)
                + f'<p class="pm-ask"><strong>Predict first.</strong> {esc(c["ask"])} Then press <b>Next</b> below the graph.</p>'
                + pm_graph(r, f'Live graph: {c["title"]}')
-               + '<details class="ai-details"><summary><span><strong>What happened?</strong><small>The steady state before and after</small></span><span class="ai-chev" aria-hidden="true"></span></summary><div class="ai-details-body">'
-               f'<p class="ai-note">{pm_fill(c["answer"], r)}</p><div class="ai-table pm-table"><table><thead><tr><th scope="col">In the steady state</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody>{rows}</tbody></table></div></div></details></div>')
+               + f'<details class="ai-details"><summary><span><strong>What happened?</strong><small>{about}</small></span><span class="ai-chev" aria-hidden="true"></span></summary><div class="ai-details-body">'
+               f'<p class="ai-note">{pm_fill(c["answer"], r)}</p><div class="ai-table pm-table"><table><thead><tr>{"".join(f'<th scope="col">{h}</th>' for h in heads)}</tr></thead><tbody>{rows}</tbody></table></div></div></details></div>')
 predict = ('<div class="ai-card pm-predict"><h3>Put your prediction beside the model</h3><p class="ai-note"><code>.predict()</code> asks you to commit to an answer first. Here, the investment rate rises to 60 percent, and a student expects an output per person of 3.</p>'
            + pm_code('Your prediction', PM['predict']['code']) + f'<p class="pm-said">{esc(PMLIB["predict"])}</p></div>')
 body += pm_section('change', '04', 'CHANGE ONE THING', 'Trace a change from before to after.',
-                   '<code>.change()</code> makes a copy of the economy with one new parameter and keeps the old one in the graph. Choose a change, predict, and follow the steps.', tabs + '</div>' + panels + predict)
+                   '<code>.change()</code> makes a copy of the economy with one new parameter and keeps the old one in the graph. The first four changes move the Solow model, and the last two move the short run. Choose one, predict, and follow the steps.', tabs + '</div>' + panels + predict)
 
-# ---------------------------------------------------------------- 05 what is in the library
-cards = ''
-for name, m in pm_models.items():
-    ch = byid[m['chapter']]; n = int(m['chapter'][2:])
+# ---------------------------------------------------------------- 05 what is in the library: one closed row for each model, by part of the book
+def pm_row(name, m):
+    ch, place = byid[m['chapter']], pm_place(m['chapter'])
     items = ''.join(f'<li><code>{esc(".plot()" if i == 0 else f".plot({chr(34)}{g}{chr(34)})")}</code><span>{esc(m["graphs"][g])}</span></li>' for i, g in enumerate(PMLIB['models'][name]))
-    cards += (f'<article class="ai-card pm-model" id="model-{name}"><p class="eyebrow">Chapter {n}</p><h3>{esc(ch["title"])}</h3><p class="pm-question">{esc(editorial[m["chapter"]]["question"])}</p><p class="ai-note">{esc(m["idea"])}</p>'
-              f'<p class="pm-calls"><code>pm.{name}()</code> <code>pm.learn.{name}()</code></p><ul class="pm-graphs">{items}</ul>'
-              f'<div class="pm-links"><a class="button primary" {pm_out(PMCOLAB + m["notebook"] + ".ipynb")}>Open in Colab {PM_ARROW}</a><a class="button ai-ghost" {pm_out(ch["book"])}>Read Chapter {n} {PM_ARROW}</a><a class="button ai-ghost" {pm_out(PMSITE + m["page"])}>All live graphs {PM_ARROW}</a></div></article>')
+    code = f'pm.{name}({m.get("start", "")}).change({m["change"]}).plot(steps=True)'
+    words = ' '.join([name, name.replace('_', ' '), m['title'], m['question'], m['idea'], place, ch['title'], m['words'], *m['graphs'].values()]).lower()
+    return (f'<details class="ai-details pm-model" id="model-{name}" data-part="{esc(ch["group"])}" data-words="{esc(words)}"><summary><span class="pm-place">{place}</span>'
+            f'<span class="pm-name"><strong>{esc(m["title"])}</strong><small>{esc(m["question"])}</small></span><code>pm.{name}()</code><span class="ai-chev" aria-hidden="true"></span></summary>'
+            f'<div class="ai-details-body"><p class="ai-note">{esc(m["idea"])}</p><p class="pm-ask"><strong>Predict first.</strong> {esc(m["ask"])}</p>' + pm_code('Then run this', code, 'one change, step by step')
+            + f'<h4>Its graphs</h4><ul class="pm-graphs">{items}</ul>'
+            f'<div class="pm-links"><a class="button primary" {pm_out(PMCOLAB + m["notebook"] + ".ipynb")}>{place} in Colab {PM_ARROW}</a><a class="button ai-ghost" {pm_out(PMCOLAB + "reference/" + name + ".ipynb")}>Only this function {PM_ARROW}</a>'
+            f'<a class="button ai-ghost" {pm_out(PMSITE + "models/" + name + ".html")}>Live graphs {PM_ARROW}</a><a class="button ai-ghost" {pm_out(ch["book"])}>Read {place} {PM_ARROW}</a></div></div></details>')
+parts = list(dict.fromkeys(byid[m['chapter']]['group'] for m in pm_models.values()))
+finder = ('<div class="pm-finder" hidden><label>Search the models<input type="search" id="pm-search" placeholder="Try inflation, saving, or Chapter 13" autocomplete="off"></label>'
+          '<label>Part of the book<select id="pm-part"><option value="">All parts</option>' + ''.join(f'<option>{esc(g)}</option>' for g in parts) + '</select></label>'
+          f'<p id="pm-count" role="status">{pm_n} of {pm_n} models</p></div>')
+cards = ''
+for g in parts:
+    here = [(n, m) for n, m in pm_models.items() if byid[m['chapter']]['group'] == g]
+    places = list(dict.fromkeys(m['chapter'] for _, m in here))
+    first, last = (pm_place(p).split()[1] for p in (places[0], places[-1]))
+    span = f'{first} {"to" if len(places) > 2 else "and"} {last}'
+    if places[0].startswith('ch'): span = 'Chapters ' + span
+    cards += (f'<section class="pm-part" data-part="{esc(g)}" aria-label="{esc(g)}"><h3>{esc(g)} <small>{span}</small></h3>' + ''.join(pm_row(n, m) for n, m in here) + '</section>')
+cards += '<p class="pm-none" hidden>No model has these words. Try a shorter word, such as <b>tax</b> or <b>debt</b>.</p>'
 commands = ''.join(f'<tr><td><code>{pm_color(c)}</code></td><td>{esc(w)}</td></tr>' for c, w in PM['commands'])
-library_ = (f'<div class="pm-models">{cards}</div><p class="ai-note pm-status"><strong>The library is growing.</strong> Version {PMLIB["version"]} holds {pm_n} model{"s" if pm_n > 1 else ""}: {pm_listed}. Models of other chapters will follow, and names can still change. '
+library_ = (f'{finder}<div class="pm-models">{cards}</div><p class="ai-note pm-status"><strong>Version {PMLIB["version"]}</strong> covers every chapter of the book that has a model. Chapters 1, 2, 10, and 21 have none. Names can still change. '
             f'The <a {pm_out(PMSITE + "changelog.html")}>changelog</a> lists what is new.</p>'
             '<details class="ai-details" id="commands"><summary><span><strong>The commands of every model</strong><small>Tables, simulations, comparisons, and files</small></span><span class="ai-chev" aria-hidden="true"></span></summary><div class="ai-details-body">'
             f'<p class="ai-note">These lines use <code>islandia = pm.solow(k0=2.7)</code> from above.</p><div class="ai-table pm-commands"><table><thead><tr><th scope="col">Code</th><th scope="col">What it does</th></tr></thead><tbody>{commands}</tbody></table></div></div></details>')
-body += pm_section('models', '05', 'WHAT IT HOLDS', 'The models of the book, one by one.', 'Each model carries the name that it has in the book, and its graphs follow the figures of the chapter.', library_)
+body += pm_section('models', '05', 'WHAT IT HOLDS', 'Find the model for your question.', f'The library has {pm_n} models, in the order of the book. Search for a word or a chapter, and open a model to see what it can show you.', library_)
 
 # ---------------------------------------------------------------- 06 where next
 ref = PMCOLAB + 'reference/'
 apps_url = byid[pm_first['chapter']]['apps']['model']['url']
-nexts = [('Read the chapter', byid[pm_first['chapter']]['book'], 'The story, the equations, and the figures behind the first model.'),
-         ('Practice with one function', ref + pm_first['reference'][0] + '.ipynb', 'A short Colab notebook on pm.solow() alone.'),
-         ('Type a model in Colab', ref + pm_first['reference'][1] + '.ipynb', 'A short Colab notebook on pm.learn.solow().'),
+nexts = [('Read the chapter', byid[pm_first['chapter']]['book'], 'The story, the equations, and the figures behind the Solow model.'),
+         ('Practice with one function', ref + 'solow.ipynb', 'A short Colab notebook on pm.solow() alone.'),
+         ('Type a model in Colab', ref + 'learn-solow.ipynb', 'A short Colab notebook on pm.learn.solow().'),
          ('Learn to write equations', PMSITE + 'equations.html', 'The few rules for typing mathematics, also for a model of your own.'),
          ('Look up graphs and tables', PMSITE + 'graphs-and-tables.html', 'Every argument of .plot() and .table(), with examples.'),
          ('Explore without code', apps_url, 'The Model Apps of the same chapter, in your browser.')]

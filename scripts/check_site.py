@@ -196,7 +196,10 @@ pm_lib=json.loads((R/'data/pymacro102/library.json').read_text())
 if f'Version <b>{pm_lib["version"]}</b>' not in pm_page:errors.append('pymacro102.html: does not show the version of data/pymacro102/library.json')
 pm_frames=re.findall(r'<iframe class="pm-graph" src="([^"?]+)',pm_page)
 if sorted(pm_frames)!=sorted([pm_lib['first']['file'],*(c['file'] for c in pm_lib['changes'].values())]):errors.append('pymacro102.html: its live graphs are not those of data/pymacro102/library.json; run scripts/refresh_pymacro102.py')
+pm_rows=re.findall(r'<details class="ai-details pm-model" id="model-(\w+)"',pm_page)
+if sorted(pm_rows)!=sorted(pm_lib['models']):errors.append('pymacro102.html: its list of models is not the one of data/pymacro102/library.json')
 pm_text=re.sub(r'<[^>]+>','',pm_page)
+for x in re.findall(r'\{[^{}]*\}',pm_text):errors.append(f'pymacro102.html: {x} has no number')
 for n in set(re.findall(r'\bpm\.(?!learn\b)(\w+)',pm_text)):
  if n not in pm_lib['names']:errors.append(f'pymacro102.html: the library has no pm.{n}')
 for n in set(re.findall(r'\bpm\.learn\.(\w+)',pm_text)):

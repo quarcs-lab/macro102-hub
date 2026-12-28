@@ -1,5 +1,5 @@
 {
- "about": "The words and the code examples of pymacro102.html (scripts/build_pymacro102.py). scripts/refresh_pymacro102.py runs every example with the library and writes library.json and assets/pymacro102/*.html. A word in {braces} is a number that the library calculated: {now.k*} is k* after the change, and {start.k*} is k* before it.",
+ "about": "The words and the code examples of pymacro102.html (scripts/build_pymacro102.py). scripts/refresh_pymacro102.py runs every example with the library and writes library.json and assets/pymacro102/*.html. A word in {braces} is a number that the library calculated: {now.R} is R after a change, {before.R} is R before it, {2.π} is inflation in year 2, and |abs leaves out the minus sign. Each entry of \"models\" is the card of one function: its chapter, its chapter notebook, a change to try, words for the search, and a line for each graph.",
  "first": {"id": "first-graph", "code": "import pymacro102 as pm\n\npm.solow(k0=2.7).plot()"},
  "simulate": {"code": "islandia = pm.solow(k0=2.7)\n\nislandia.plot()     # the graph with sliders\nislandia.table()    # every number, with its meaning"},
  "learn": {"code": "mine = pm.learn.solow(\"\"\"\n    s = 0.4               # investment rate\n    d = 0.1               # depreciation rate\n    A = 1                 # productivity\n    k0 = 2.7              # capital per person in year 0\n    y = A k^(1/3)         # output per person\n    Δk = s y - d k        # net investment\n    k* = (s A / d)^(3/2)  # capital per person in the steady state\n\"\"\")\n\nmine.steps()    # each equation with its numbers\nmine.check()    # does the library agree with each line?\nmine.plot()     # the graph of your own equations"},
@@ -19,13 +19,49 @@
   {"id": "population-growth", "tab": "Population growth", "change": "n=0.02",
    "title": "The population begins to grow by 2 percent a year",
    "ask": "New workers need capital too. What happens to output per person?",
-   "answer": "Investment now has to replace the capital that wears out and to equip the new workers, so the line becomes steeper. Capital and output per person fall to a lower steady state. In that steady state, total GDP still grows by 2 percent a year, as fast as the population."}
+   "answer": "Investment now has to replace the capital that wears out and to equip the new workers, so the line becomes steeper. Capital and output per person fall to a lower steady state. In that steady state, total GDP still grows by 2 percent a year, as fast as the population."},
+  {"id": "policy-rate", "tab": "Policy rate", "model": "is_mp", "change": "i=8",
+   "title": "The central bank raises its interest rate from 7 to 8 percent",
+   "ask": "Inflation does not move in the short run. Which curve shifts, and what happens to output?",
+   "answer": "The MP curve shifts up, because the real interest rate rises from {before.R} to {now.R} percent. The IS curve stays. Firms invest less, so output falls to {now.Y_tilde|abs} percent below potential. Lower output then brings inflation down over the years, as in the Phillips curve.",
+   "rows": [["i", "nominal interest rate (percent)"], ["R", "real interest rate (percent)"], ["Y_tilde", "short-run output (percent)"]]},
+  {"id": "oil-shock", "tab": "Oil shock", "model": "as_ad", "change": "o=2",
+   "title": "The price of oil adds 2 points to inflation, for one year",
+   "ask": "Is inflation 4 percent in this year? And is it back at 2 percent in the next one?",
+   "answer": "Two times no. In year 1, inflation is {1.π} percent, because the central bank raises its interest rate and the recession takes a part of the inflation away. In year 2, the shock is over, but people still expect the inflation of last year. So inflation is {2.π} percent, and the way back to the target takes several years.",
+   "years": [0, 1, 2, 3, 4], "rows": [["π", "inflation (percent)"], ["Y_tilde", "short-run output (percent)"]]}
  ],
  "predict": {"code": "pm.solow().predict(s=0.6, y=3, after=\"steady state\")"},
  "models": {
-  "solow": {"chapter": "ch05", "notebook": "ch05-the-solow-growth-model", "page": "models/solow.html",
-   "reference": ["solow", "learn-solow"],
+  "growth": {"chapter": "ch03", "notebook": "ch03-an-overview-of-long-run-economic-growth", "title": "Constant growth",
+   "question": "How does a small growth rate turn into a large difference in income?",
+   "idea": "Each year, growth comes on top of all the growth before. On a ratio scale, constant growth is a straight line, and the Rule of 70 gives the doubling time.",
+   "change": "g=0.03", "ask": "Income grows by 3 percent a year, and not by 2 percent. How much richer is the economy after 100 years?",
+   "words": "compounding ratio scale rule of 70 living standards",
+   "graphs": {
+    "path": "Income over 100 years, with and without compounding",
+    "doubling time": "The doubling time and the Rule of 70"
+   }},
+  "production": {"chapter": "ch04", "notebook": "ch04-a-model-of-production", "title": "The production model",
+   "question": "Why does a worker in a rich country produce so much more than a worker in a poor one?",
+   "idea": "Firms combine capital and labor, and capital has diminishing returns. Most of the income gap between countries comes from total factor productivity.",
+   "change": "K=8", "ask": "An economy gets eight times its capital, and labor stays the same. Does output become eight times as large?",
+   "words": "Cobb-Douglas total factor productivity TFP wage rental price marginal product real data",
+   "graphs": {
+    "output": "The production function: output for every amount of capital",
+    "per person": "Output per person and capital per person",
+    "capital market": "The market for capital and its rental price",
+    "labor market": "The market for labor and the wage",
+    "shares": "Who earns the output: workers and owners of capital",
+    "predicted income": "Can capital alone explain incomes? 110 countries",
+    "capital and income": "The production functions of the United States and another country",
+    "productivity": "Productivity and income in 110 countries since 1980"
+   }},
+  "solow": {"chapter": "ch05", "notebook": "ch05-the-solow-growth-model", "title": "The Solow growth model",
+   "question": "Can more and more capital make a country rich forever?",
    "idea": "Capital per person grows while investment is larger than depreciation, and it stops growing in the steady state. A higher investment rate raises the level of output per person, but not its growth in the long run.",
+   "change": "s=0.6", "ask": "The investment rate rises from 40 to 60 percent. Does the economy grow faster forever?",
+   "words": "steady state saving capital accumulation depreciation golden rule transition dynamics catch up real data",
    "graphs": {
     "diagram": "The Solow diagram beside output per person over the years",
     "output": "Output, investment, and consumption in one diagram",
@@ -35,6 +71,277 @@
     "capital output": "The model against the capital-output ratios of 110 countries",
     "convergence": "Do poor countries catch up? Growth in 110 countries",
     "investment": "Investment rates since 1950 in South Korea, the Philippines, and the United States"
+   }},
+  "romer": {"chapter": "ch06", "notebook": "ch06-growth-and-ideas", "title": "The Romer model",
+   "question": "What can keep income per person rising, decade after decade?",
+   "idea": "Many people can use the same idea at once, so each new idea raises the output of every worker. More research raises the level of the balanced growth path, and not its slope.",
+   "change": "z=2", "ask": "Each researcher finds twice as many ideas. Does output per person jump at once? Does it grow faster forever?",
+   "words": "ideas nonrival research innovation technology balanced growth path",
+   "graphs": {
+    "path": "Output per person on a balanced growth path",
+    "growth": "The growth rate over the years",
+    "research share": "The research share that gives the highest path"
+   }},
+  "solow_romer": {"chapter": "ch06", "notebook": "ch06-growth-and-ideas", "title": "The Solow and Romer model",
+   "question": "What do capital and ideas do together?",
+   "idea": "Ideas give growth in the long run, and capital gives transition dynamics. An economy below its balanced growth path grows faster until it reaches the path.",
+   "change": "s=0.1", "ask": "The investment rate doubles from 5 to 10 percent. Does the economy grow faster forever?",
+   "words": "ideas capital combined transition dynamics balanced growth path",
+   "graphs": {
+    "path": "Output per person and its balanced growth path",
+    "growth": "Growth during the transition",
+    "capital output": "The capital-output ratio over the years"
+   }},
+  "labor_market": {"chapter": "ch07", "notebook": "ch07-the-labor-market-wages-and-unemployment", "title": "The labor market",
+   "question": "What decides how many people work, and what they earn?",
+   "idea": "The wage brings labor demand and labor supply together. A tax puts a wedge between the two, and a rigid wage leaves some people without a job.",
+   "change": "a_d=80", "ask": "Labor demand falls by 20 at every wage. Do the wage and employment both fall? By 20 each?",
+   "words": "wage employment tax rigid wage minimum wage jobs supply demand",
+   "graphs": {
+    "diagram": "Labor demand, labor supply, and the equilibrium",
+    "tax": "Employment for every tax rate"
+   }},
+  "bathtub": {"chapter": "ch07", "notebook": "ch07-the-labor-market-wages-and-unemployment", "title": "The bathtub model of unemployment",
+   "question": "Why is there always some unemployment?",
+   "idea": "Each month, some workers lose a job and others find one. When the two flows are equal, unemployment is at its natural rate.",
+   "change": "s=0.02", "ask": "Each month, 2 percent of the workers lose their job, and not 1 percent. Does the natural rate double?",
+   "words": "natural rate job finding separation jobs",
+   "graphs": {
+    "flows": "Inflow, outflow, and the unemployment rate",
+    "path": "The unemployment rate, month by month",
+    "natural rate": "The natural rate for every job finding rate"
+   }},
+  "quantity_theory": {"chapter": "ch08", "notebook": "ch08-inflation", "title": "The quantity theory of money",
+   "question": "What makes prices rise year after year?",
+   "idea": "In the long run, inflation is money growth minus the growth of real GDP, as long as the velocity of money is constant.",
+   "change": "g_Y=1", "ask": "Real GDP grows by 1 percent a year, and not by 3 percent. Money grows as before. Does inflation rise or fall?",
+   "words": "inflation money supply velocity price level real data",
+   "graphs": {
+    "inflation": "Money growth and inflation",
+    "price level": "The price level over the years",
+    "countries": "Money growth and inflation in 128 countries"
+   }},
+  "seigniorage": {"chapter": "ch08", "notebook": "ch08-inflation", "title": "Seigniorage",
+   "question": "How much inflation does a government need to pay for a deficit with new money?",
+   "idea": "The people who hold money pay for this revenue, because their money buys less every year. The revenue has a ceiling, and a deficit close to it needs extremely fast money growth.",
+   "change": "sigma=6", "ask": "The deficit that new money has to pay doubles from 3 to 6 percent of GDP. Does inflation double too?",
+   "words": "inflation tax hyperinflation printing money deficit government",
+   "graphs": {
+    "diagram": "Money growth, its revenue, and the deficit",
+    "inflation": "Inflation for every deficit"
+   }},
+  "fisher": {"chapter": "ch08", "notebook": "ch08-inflation", "title": "The Fisher equation",
+   "question": "Who gains and who loses when inflation rises?",
+   "idea": "The real interest rate is the nominal rate minus inflation. When inflation is higher than expected, the borrower gains and the lender loses.",
+   "change": "pi=8", "ask": "A bank pays 4 percent, and inflation rises from 2 to 8 percent. Can the real interest rate be below zero?",
+   "words": "real interest rate nominal inflation borrower lender tax",
+   "graphs": {
+    "real rate": "The real interest rate for every inflation rate",
+    "after tax": "The real return after a tax on interest"
+   }},
+  "okun_law": {"chapter": "ch09", "notebook": "ch09-an-introduction-to-the-short-run", "title": "The law of Okun",
+   "question": "How many jobs does a recession cost?",
+   "idea": "When output is below potential, firms need fewer workers. For each percent of output below potential, unemployment is half a point higher.",
+   "change": "Y_tilde=-4", "ask": "Output falls to 4 percent below potential, and the natural rate is 5 percent. What is the unemployment rate?",
+   "words": "recession unemployment output gap short-run output potential real data",
+   "graphs": {
+    "diagram": "Short-run output and unemployment",
+    "growth": "Growth and the change of unemployment",
+    "cycle": "Output and unemployment over a business cycle",
+    "united states": "The law of Okun in the United States, 1960 to 2025",
+    "actual and potential": "Actual and potential GDP of the United States since 1929"
+   }},
+  "phillips_curve": {"chapter": "ch09", "notebook": "ch09-an-introduction-to-the-short-run", "title": "The Phillips curve",
+   "question": "What does a boom do to inflation?",
+   "idea": "In a boom, firms raise their prices by more than usual, so inflation rises. To bring inflation down, an economy has to accept some years with output below potential.",
+   "change": "Y_tilde=2", "ask": "Output is 2 percent above potential for five years. Is inflation higher once, or does it rise every year?",
+   "words": "inflation boom disinflation expectations oil shock real data Chapter 12",
+   "graphs": {
+    "diagram": "The Phillips curve of this year",
+    "path": "Inflation and output, year by year",
+    "united states": "The Phillips curve in the United States, 1961 to 2025"
+   }},
+  "is_curve": {"chapter": "ch11", "notebook": "ch11-the-is-curve", "title": "The IS curve",
+   "question": "When the real interest rate rises, how far does output fall?",
+   "idea": "Firms invest less when the bank pays more than a new machine earns. A change of the interest rate is a movement along the curve, and a demand shock shifts the curve.",
+   "change": "R=6", "ask": "The real interest rate rises from 5 to 6 percent. Does the curve shift? What happens to short-run output?",
+   "words": "interest rate investment demand shock multiplier short-run output",
+   "graphs": {
+    "diagram": "The IS curve and short-run output",
+    "multiplier": "The multiplier: how one change in spending becomes larger"
+   }},
+  "is_mp": {"chapter": "ch12", "notebook": "ch12-monetary-policy-and-the-phillips-curve", "title": "Monetary policy in the IS/MP diagram",
+   "question": "How can one overnight interest rate move the output of a country?",
+   "idea": "Inflation is sticky, so in the short run the central bank moves the real interest rate when it sets the nominal one. The nominal rate cannot go below zero, which limits what the bank can do.",
+   "change": "i=8", "ask": "The central bank raises its rate from 7 to 8 percent. Which curve shifts, and what happens to output?",
+   "words": "central bank policy rate zero lower bound financial crisis risk premium IS MP",
+   "graphs": {
+    "diagram": "The IS curve, the MP curve, and short-run output"
+   }},
+  "as_ad": {"chapter": "ch13", "notebook": "ch13-stabilization-policy-and-the-as-ad-framework", "title": "The AS/AD framework",
+   "question": "How does an economy find its way back after a shock?",
+   "idea": "The central bank answers inflation with its interest rate, and people expect the inflation of last year. So an economy needs several years to return to its steady state after a shock.",
+   "change": "o=2", "ask": "An oil shock adds 2 points to inflation for one year. Is inflation back at 2 percent in the year after?",
+   "words": "aggregate supply demand oil shock disinflation policy rule central bank stabilization recession",
+   "graphs": {
+    "diagram": "Aggregate supply and aggregate demand, year by year",
+    "path": "Inflation and output over the years",
+    "loop": "The loop of output and inflation",
+    "interest rate": "The interest rate of the central bank"
+   }},
+  "deflationary_spiral": {"chapter": "ch14", "notebook": "ch14-financial-crises-and-the-short-run-model", "title": "The deflationary spiral",
+   "question": "Why can falling prices make a crisis worse and worse?",
+   "idea": "When the nominal interest rate is stuck, falling inflation raises the real rate. A higher real rate lowers output and inflation again, so the economy does not recover by itself.",
+   "change": "a=-2", "ask": "Demand falls by 2 percent, and the nominal rate does not move. Does the recession become smaller or larger over the years?",
+   "words": "Great Depression deflation zero lower bound financial crisis",
+   "graphs": {
+    "path": "Inflation, output, and the real interest rate with a stuck nominal rate"
+   }},
+  "dsge": {"chapter": "ch15", "notebook": "ch15-dsge-models-the-frontier-of-business-cycle-research", "title": "A simple DSGE model",
+   "question": "What moves employment and wages from one quarter to the next?",
+   "idea": "A shock to productivity shifts labor demand, and then it fades quarter by quarter. With a sticky wage, employment moves by more. The model takes consumption as given.",
+   "change": "A=0.9", "ask": "Productivity falls by 10 percent. Does output fall by 10 percent, by less, or by more?",
+   "words": "business cycle productivity shock sticky wage impulse response real business cycle",
+   "graphs": {
+    "diagram": "The labor market after a shock",
+    "impulse response": "The impulse response, quarter by quarter"
+   }},
+  "consumption": {"chapter": "ch16", "notebook": "ch16-consumption", "title": "The model of consumption",
+   "question": "Why does a household not simply spend what it earns today?",
+   "idea": "Consumption depends on total wealth, which includes income in the future. A household that cannot borrow has to live with the income of today.",
+   "change": "y_future=3", "ask": "The household learns that its future income will be 3, and not 5. Does it consume less today?",
+   "words": "saving borrowing Euler equation permanent income smoothing household wealth",
+   "graphs": {
+    "budget": "The budget line and the choice of the household",
+    "consumption function": "Consumption today for every income today"
+   }},
+  "investment": {"chapter": "ch17", "notebook": "ch17-investment", "title": "The model of investment",
+   "question": "How much capital does a firm want to own?",
+   "idea": "A firm adds capital until its marginal product is equal to its user cost. A higher interest rate or a tax on profits raises the user cost, so firms want less capital.",
+   "change": "R=0.04", "ask": "The real interest rate rises from 2 to 4 percent. Does desired capital fall by a little or by a lot?",
+   "words": "user cost arbitrage corporate tax Tobin q firm capital",
+   "graphs": {
+    "diagram": "The marginal product of capital and the user cost",
+    "investment rate": "The investment rate for every corporate tax",
+    "tobin q": "The q of Tobin: the value of a firm and of its capital"
+   }},
+  "stock_price": {"chapter": "ch17", "notebook": "ch17-investment", "title": "The price of a share",
+   "question": "What is a share of a firm worth?",
+   "idea": "The price of a share is the present value of all its dividends. A higher interest rate lowers the price, and faster growth of dividends raises it.",
+   "change": "R=0.06", "ask": "The interest rate rises from 5 to 6 percent, and the dividend stays at 3. What happens to the price of the share?",
+   "words": "stock market dividend present value finance asset",
+   "graphs": {
+    "price": "The price of a share for every interest rate",
+    "price earnings": "The price-earnings ratio"
+   }},
+  "government_debt": {"chapter": "ch18", "notebook": "ch18-the-government-and-the-macroeconomy", "title": "Government debt",
+   "question": "When can a government carry its debt forever?",
+   "idea": "When GDP grows faster than the interest rate, the debt-GDP ratio settles at a steady state, even with a deficit each year. When the interest rate is higher, it does not.",
+   "change": "d=1", "ask": "The primary deficit falls from 2 to 1 percent of GDP. Does the debt-GDP ratio still rise?",
+   "words": "deficit surplus fiscal policy interest debt-GDP ratio",
+   "graphs": {
+    "path": "The debt-GDP ratio over the years",
+    "dynamics": "The change of the ratio for every level of debt"
+   }},
+  "trade": {"chapter": "ch19", "notebook": "ch19-international-trade", "title": "The model of trade",
+   "question": "Why do countries trade, even when one of them is better at everything?",
+   "idea": "Each country makes the good in which it has the comparative advantage. With trade, people in both countries can consume more than before.",
+   "change": "L_s=600", "ask": "The South has 600 workers, and not 400. Who gains from trade now, the North or the South?",
+   "words": "comparative advantage globalization exports imports North South wages",
+   "graphs": {
+    "consumption": "Consumption with and without trade",
+    "price": "The price of a computer with free trade",
+    "gains": "Who gains more from trade?"
+   }},
+  "foreign_debt": {"chapter": "ch19", "notebook": "ch19-international-trade", "title": "Trade deficits and foreign debt",
+   "question": "What does it mean when a country buys more than it sells?",
+   "idea": "A country pays for a trade deficit with loans or with its assets, so each deficit lowers its net foreign assets. Growth decides whether this debt can stay a constant share of GDP.",
+   "change": "nx=-0.01", "ask": "The trade deficit falls from 3 to 1 percent of GDP. Where does foreign debt go in the long run?",
+   "words": "trade deficit net foreign assets current account borrowing abroad",
+   "graphs": {
+    "path": "Net foreign assets over the years",
+    "dynamics": "The change of net foreign assets"
+   }},
+  "exchange_rate": {"chapter": "ch20", "notebook": "ch20-exchange-rates-and-international-finance", "title": "The exchange rate",
+   "question": "What sets the price of one currency in terms of another one?",
+   "idea": "In the long run, the exchange rate follows the price levels of the two countries. In the short run, a higher interest rate at home makes the currency stronger at once.",
+   "change": "i=0.06", "ask": "The central bank raises its rate from 5 to 6 percent for one year. Does the currency become stronger or weaker?",
+   "words": "currency appreciation depreciation law of one price purchasing power parity",
+   "graphs": {
+    "interest rate": "The exchange rate for every interest rate",
+    "path": "The exchange rate over the years",
+    "long run": "The exchange rate and inflation in the long run"
+   }},
+  "currency_peg": {"chapter": "ch20", "notebook": "ch20-exchange-rates-and-international-finance", "title": "A fixed exchange rate",
+   "question": "What does a central bank give up when it fixes the exchange rate?",
+   "idea": "If investors trust the peg and money moves freely, the interest rate has to be equal to the one abroad. So the central bank has no monetary policy of its own.",
+   "change": "fall=0.05", "ask": "Investors begin to expect that the currency falls by 5 percent. Which interest rate keeps them?",
+   "words": "peg currency crisis fixed reserves trilemma",
+   "graphs": {
+    "interest rate": "The interest rate that defends the peg",
+    "price level": "The price level with a fixed exchange rate"
+   }},
+  "open_economy": {"chapter": "ch20", "notebook": "ch20-exchange-rates-and-international-finance", "title": "The open economy in the short run",
+   "question": "What does a higher interest rate abroad do to output at home?",
+   "idea": "A higher interest rate abroad makes the currency at home weaker, so net exports and demand rise. Then inflation rises, and the economy adjusts year by year.",
+   "change": "R_w=7", "ask": "The real interest rate abroad rises from 5 to 7 percent for nine years. Does output at home rise forever?",
+   "words": "net exports currency AS/AD interest rate abroad foreign",
+   "graphs": {
+    "diagram": "Aggregate supply and aggregate demand of an open economy",
+    "path": "Inflation and output over the years",
+    "loop": "The loop of output and inflation",
+    "interest rate": "The interest rates at home and abroad",
+    "is curve": "The IS curve with and without trade",
+    "net exports": "Net exports over the years"
+   }},
+  "growth_accounting": {"chapter": "appD", "notebook": "appD-growth-and-development-accounting", "title": "Growth accounting",
+   "question": "How much growth comes from inputs, and how much from productivity?",
+   "idea": "Growth of output has three parts: capital, labor, and total factor productivity. Productivity is what is left, so we calculate it and do not measure it.",
+   "change": "g_K=6", "ask": "Capital grows by 6 percent a year, and not by 3 percent, with the same growth of output. What does this mean for productivity?",
+   "words": "total factor productivity TFP residual China real data",
+   "graphs": {
+    "contributions": "The three contributions to growth",
+    "countries": "Growth accounting for a country of your choice"
+   }},
+  "development_accounting": {"chapter": "appD", "notebook": "appD-growth-and-development-accounting", "title": "Development accounting",
+   "question": "Why are some countries so much poorer than the United States?",
+   "idea": "Output per worker, relative to the United States, is the product of three parts: capital, human capital, and productivity. In the poorest countries, productivity explains the largest part of the gap.",
+   "change": "h=1", "ask": "Human capital rises to the level of the United States. How much of the income gap closes?",
+   "words": "income gap human capital TFP productivity real data",
+   "graphs": {
+    "parts": "Capital, human capital, and productivity of one economy",
+    "countries": "The same three parts in 142 countries"
+   }},
+  "convergence": {"chapter": "appE", "notebook": "appE-growth-and-convergence-across-countries", "title": "The speed of convergence",
+   "question": "How fast does an economy close the gap to its steady state?",
+   "idea": "Near the steady state, the same share of the gap closes every year. With a share of capital of one third, this is about 5 percent a year, and the data show a speed near 2 percent.",
+   "change": "d=0.1", "ask": "Capital wears out twice as fast. Does the economy converge faster or more slowly?",
+   "words": "catch up half-life beta sigma convergence real data",
+   "graphs": {
+    "path": "The gap to the steady state over the years",
+    "speed": "The speed for every share of capital",
+    "countries": "Do poor countries grow faster? 84 countries",
+    "dispersion": "Are incomes becoming more equal? 84 countries"
+   }},
+  "augmented_solow": {"chapter": "appF", "notebook": "appF-augmented-solow-growth-model", "title": "The Solow model with human capital",
+   "question": "Does human capital explain the income gap between countries?",
+   "idea": "The economy invests in machines and in people. The investment rate then matters more, and convergence is slower, which brings the model closer to the data.",
+   "change": "s_K=0.3", "ask": "The investment rate in physical capital rises from 20 to 30 percent. How much higher is output in the new steady state?",
+   "words": "Mankiw Romer Weil education schooling",
+   "graphs": {
+    "path": "The transition to the new steady state",
+    "investment rate": "Income for every investment rate",
+    "speed": "The speed of convergence with human capital"
+   }},
+  "institutions": {"chapter": "appG", "notebook": "appG-growth-and-institutions", "title": "Institutions and income",
+   "question": "Do better institutions make a country richer, and by how much?",
+   "idea": "A simple regression can be wrong, because another factor may help both institutions and income. The model uses 64 imaginary islands with a known true effect, so you can see which method finds it.",
+   "change": "confound=0", "ask": "The omitted factor no longer changes institutions, which are still measured with an error. Is the simple regression right now?",
+   "words": "causal inference instrumental variable regression bias econometrics endogeneity",
+   "graphs": {
+    "islands": "Institutions and income on 64 islands: the regression and the truth",
+    "instrument": "What an instrument does",
+    "bias": "The size of the mistake of the simple regression"
    }}
  },
  "commands": [

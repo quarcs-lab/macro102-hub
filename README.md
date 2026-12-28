@@ -144,7 +144,7 @@ reader's account language instead).
 
 ## Python Library: pymacro102
 
-The Python Library page (`pymacro102.html`, in the menu group "Explore data") introduces [pymacro102](https://github.com/quarcs-lab/pymacro102), the Python library of the book: open it in Colab, draw the first graph, use the two forms of a model, trace a change, and see what the library holds. It is in English only, like the library; the menu label is translated.
+The Python Library page (`pymacro102.html`, in the menu group "Explore data") introduces [pymacro102](https://github.com/quarcs-lab/pymacro102), the Python library of the book: open it in Colab, draw the first graph, use the two forms of a model, trace a change (four in the Solow model, one in the IS/MP diagram, and one in the AS/AD framework), and find the model for a question. It is in English only, like the library; the menu label is translated.
 
 - `data/pymacro102/page.json` holds the words and the code examples, written by hand. A word in braces, such as `{investment}`, is a number of the library.
 - `scripts/refresh_pymacro102.py` runs every example with a clone of the library. It writes the numbers to `data/pymacro102/library.json` and the live graphs to `assets/pymacro102/`, exactly as `pm.save()` writes them. It stops when an example does not run, when the two forms disagree, or when a model or a graph of the library has no description in `page.json`.
@@ -159,7 +159,15 @@ python3 scripts/refresh_pymacro102.py --library ../pymacro102
 python3 scripts/build_site.py && python3 scripts/check_site.py
 ```
 
-A new model needs one entry in `models` of `page.json`: its chapter, notebook, reference notebooks, page on the website of the library, one or two sentences, and a line for each graph. The script names what is missing. The facts at the top of the page and the list of models follow by themselves.
+A new model needs one entry in `models` of `page.json`, in the order of the book. The script names what is missing. An entry holds:
+
+- `chapter`, `notebook`, and `title`: its chapter (such as `ch13` or `appD`), its chapter notebook, and its name.
+- `question` and `idea`: the question that it answers, and one or two sentences.
+- `change` and `ask`: a change to try, and a question to predict first. The script runs the change.
+- `words`: more words for the search of the page.
+- `graphs`: a line for each graph.
+
+The facts at the top of the page, the search, and the links to the notebooks, the live graphs, and the chapter follow by themselves.
 
 ## The look of the site
 
