@@ -387,7 +387,7 @@
    "source": "People's Bank of China: changes as listed by global-rates.com; the 3.0% of December 2026 from Xinhua, 21 Dec 2026",
    "source_url": "https://www.global-rates.com/en/interest-rates/central-banks/12/chinese-pbc-loan-prime-rate",
    "last_obs": "2026-12",
-   "last_checked": "2026-12-22"
+   "last_checked": "2026-12-28"
   },
   {
    "id": "CN_CPI",
@@ -587,10 +587,10 @@
    "economy": "bo",
    "frequency": "monthly",
    "method": "manual",
-   "source": "Banco Central de Bolivia, as reported by Correo del Sur (rate of 2 December 2026)",
-   "source_url": "https://correodelsur.com/economia/20261202/vuelve-a-subir-el-dolar-oficial-y-se-acerca-a-los-12-bolivianos.html",
+   "source": "Banco Central de Bolivia, as reported by El Deber (rate of 28 December 2026)",
+   "source_url": "https://eldeber.com.bo/economia/maximos-septiembre-caida-diciembre-asi-movio-dolar-2026_1798412183",
    "last_obs": "2026-12",
-   "last_checked": "2026-12-02"
+   "last_checked": "2026-12-28"
   },
   {
    "id": "CL_RATE",
