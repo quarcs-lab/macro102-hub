@@ -64,7 +64,7 @@ def fx_table(root=R):
         body.append([name, f'{now:,.{digits}f}', label(day)] + [signed(gain(now, x)) for x in then])
     for sid, name, digits in MONTHLY:
         s = dict(rows(root, sid)); m = max(s); now = s[m]
-        body.append([name, f'{now:,.{digits}f}', f'{label(m)} average', '–', signed(gain(now, s.get(month_shift(m, -1)))), signed(gain(now, s.get(month_shift(m, -12))))])
+        body.append([name, f'{now:,.{digits}f}', f'{label(m)} avg.', '–', signed(gain(now, s.get(month_shift(m, -1)))), signed(gain(now, s.get(month_shift(m, -12))))])
     ref = rows(root, 'BOL_FX_REF'); m, now = ref[-1]; seen = dict(ref); peg = dict(rows(root, 'BOL_FX'))   # the reference rate is typed in; a year ago it was the peg
     body.append(['Boliviano (official)', f'{now:,.2f}', label(m), '–', signed(gain(now, seen.get(month_shift(m, -1)))), signed(gain(now, seen.get(month_shift(m, -12), peg.get(str(int(m[:4]) - 1)))))])
     return {'head': ['Currency', 'Per dollar', 'Date', '1 week', '1 month', '1 year'], 'body': body, 'signs': (3, 4, 5)}
@@ -82,7 +82,7 @@ def table_html(t):
     def cell(i, v):
         cls = 'num' + (' up' if i in t['signs'] and v[0] == '+' else ' down' if i in t['signs'] and v[0] == '−' else '')
         return f'<th scope="row">{esc(v)}</th>' if i == 0 else f'<td class="{cls}" data-l="{esc(t["head"][i])}">{esc(v)}</td>'
-    return ('<table class="intl-table"><thead><tr>' + ''.join(f'<th scope="col">{esc(h)}</th>' for h in t['head']) + '</tr></thead><tbody>'
+    return ('<table class="intl-table intl-' + str(len(t['head']) - 1) + '"><thead><tr>' + ''.join(f'<th scope="col">{esc(h)}</th>' for h in t['head']) + '</tr></thead><tbody>'
             + ''.join('<tr>' + ''.join(cell(i, v) for i, v in enumerate(r)) + '</tr>' for r in t['body']) + '</tbody></table>')
 
 

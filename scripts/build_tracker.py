@@ -97,7 +97,7 @@ def tk_chart(c):
     sources = ''.join(f'<li><a href="{esc(TSERIES[sid]["source_url"])}" target="_blank" rel="noopener">{esc(TSERIES[sid]["name"])}</a>: {esc(TSERIES[sid]["source"])}'
                       + (f' ({esc(TSERIES[sid]["code"])})' if TSERIES[sid].get('code') else '') + f'. Latest observation {tk_label(TSERIES[sid]["last_obs"])}, checked {tk_day(TSERIES[sid]["last_checked"])}. '
                       f'<a href="data/tracker/{sid}.csv" download>CSV</a></li>' for sid in c['series'])
-    return (f'<article class="tk-card" id="{c["id"]}" aria-labelledby="{c["id"]}-title"><header><div><h3 id="{c["id"]}-title">{esc(c["title"])}</h3><p class="tk-unit">{esc(c["unit"])}{" · " + TSERIES[c["series"][0]]["frequency"] if c["group"] in ("fx", "bop") else ""}</p></div>'
+    return (f'<article class="tk-card" id="{c["id"]}" aria-labelledby="{c["id"]}-title"><header><div><h3 id="{c["id"]}-title">{esc(c["title"])}</h3><p class="tk-unit">{esc(c["unit"])}{" · " + TSERIES[c["series"][0]]["frequency"] if c["group"] in ("fx", "bop") and not any(w in c["unit"] for w in ("month", "quarter")) else ""}</p></div>'
             f'<button type="button" class="tk-csv" data-csv="{c["id"]}" hidden>Download CSV</button></header>'
             f'<figure><div class="tk-plot" id="plot-{c["id"]}">{svg}</div><figcaption><ul class="tk-legend">{legend}</ul></figcaption></figure><p class="tk-why">{esc(c["digests"])}</p><p class="tk-note">{esc(c["note"])}</p>{tk_book(c)}'
             f'<details class="tk-sources"><summary>Sources and data</summary><ul>{sources}</ul></details></article>')

@@ -62,6 +62,7 @@
   }
   const hiddenIn = (c, div) => c.series.filter((sid, i) => div.data[i].visible !== true && div.data[i].visible !== undefined);
 
+  const phone = () => window.innerWidth <= 560;
   function layout(c, hidden = []) {
     const P = PALETTE[isLight() ? 'light' : 'dark'];
     const last = Math.max(...c.series.flatMap(sid => D.data[sid].map(r => Date.parse(xOf(r[0])))));
@@ -69,9 +70,10 @@
     const start = Math.max(first, Date.parse(`${c.from}-01-01`));
     const end = new Date(last); end.setMonth(end.getMonth() + 3);
     return {
-      paper_bgcolor: P.paper, plot_bgcolor: P.paper, height: 400,
+      paper_bgcolor: P.paper, plot_bgcolor: P.paper, height: phone() ? 340 : 400,   // the heights of .tk-plotly in tracker.css
+      showlegend: !(phone() && (c.group === 'fx' || c.group === 'bop')),   // on a phone the list under the chart is its legend
       font: { family: 'Inter, system-ui, sans-serif', size: 12, color: P.text },
-      annotations: endLabels(c, hidden), margin: { l: 52, r: c.labels ? 58 : 16, t: 78, b: 10 }, hovermode: 'closest',
+      annotations: endLabels(c, hidden), margin: { l: 52, r: c.labels ? 58 : 16, t: phone() && (c.group === 'fx' || c.group === 'bop') ? 34 : 78, b: 10 }, hovermode: 'closest',
       hoverlabel: { bgcolor: isLight() ? '#ffffff' : '#131e33', bordercolor: P.grid, font: { color: P.text } },
       legend: { orientation: 'h', x: 0, y: 1.28, xanchor: 'left', yanchor: 'top', bgcolor: 'rgba(0,0,0,0)', font: { size: 12 } },
       xaxis: {
