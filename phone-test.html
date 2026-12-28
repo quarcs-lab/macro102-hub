@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><title>Phone test</title><style>body{margin:0;background:#888}iframe{width:390px;height:940px;border:0;margin:8px;background:#fff}</style><p id="m" style="position:fixed;right:4px;top:0;margin:0;font:12px sans-serif;background:#ff0"></p>
+<script>
+const q=new URLSearchParams(location.search);const p=q.get('p')||'pymacro102.html';
+const log=[];
+(q.get('h')||'first').split(',').forEach(h=>{const f=document.createElement('iframe');const [id,off]=h.split('~');f.src=p+(id?'#'+id:'');f.title=h;document.body.append(f);
+f.onload=()=>setTimeout(()=>{const d=f.contentDocument;if(q.get('t'))d.documentElement.classList.toggle('light',q.get('t')=='light');if(q.get('open'))d.querySelectorAll('details').forEach(x=>x.open=true);if(q.get('menu')){const b=d.querySelector('.menu-button,[aria-controls=nav],header button[aria-expanded]');b&&b.click()}
+if(off){f.contentWindow.dispatchEvent(new Event('wheel'));setTimeout(()=>f.contentWindow.scrollBy({top:+off,behavior:'instant'}),1500)}
+log.push(h+' '+d.documentElement.scrollWidth+'/'+d.documentElement.clientWidth);document.getElementById('m').textContent=log.join(' | ')},3500)});
+setTimeout(()=>{const seen={};let n=0;const t=setInterval(()=>{document.querySelectorAll('iframe').forEach(f=>{const d=f.contentDocument;d.querySelectorAll('iframe.pm-graph').forEach((g,i)=>{if(g.clientHeight){const k=f.title+'#'+i;const b=g.contentDocument.body.getBoundingClientRect().height;(seen[k]=seen[k]||new Set()).add(g.clientHeight+'('+Math.round(b)+')')}});(seen[f.title+' y']=seen[f.title+' y']||new Set()).add(Math.round(f.contentWindow.scrollY))});if(++n>40){clearInterval(t);const o=document.createElement('pre');o.id='r';o.textContent='RESULT '+Object.entries(seen).map(([k,v])=>k+': '+[...v].join(' ')).join(' ; ');document.body.append(o)}},100)},7500);
+</script>
