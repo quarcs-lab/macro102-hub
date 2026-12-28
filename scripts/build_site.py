@@ -60,7 +60,7 @@ def relocate(s):
  return re.sub(r'(href|src|data-podcast)="(?!https?:|#|mailto:|data:|//|index\.html|tutors\.html|\.\./)([^"]*)"',r'\1="../\2"',s)
 def page(name,title,description,body,lang='en'):
  S=I18N[lang]; C=S['chrome']; home=name=='index.html'; book=BOOK if lang=='en' else BOOK+lang+'/'
- urls=['index.html',book,'videos.html','podcasts.html','tutors.html','for-ai.html','data-apps.html','figure-apps.html','snapshots.html','digest.html']   # the PWT, WEO and GMD Snapshots share one tab (snapshots.html)
+ urls=['index.html',book,'videos.html','podcasts.html','tutors.html','for-ai.html','data-apps.html','figure-apps.html','snapshots.html','digest.html','pymacro102.html']   # the PWT, WEO and GMD Snapshots share one tab (snapshots.html)
  if lang=='ja': urls[3]='podcasts-ja.html'   # Japanese pages open the Japanese podcasts
  # The menu (assets/look/10-menu.css): Home, Book, three groups and Macro Digest. Each group is a button that opens a small
  # panel on wide screens; in the phone menu its name is a heading and its links always show.
@@ -69,7 +69,7 @@ def page(name,title,description,body,lang='en'):
   current=' is-current' if any(urls[i]==name for i in items) else ''
   return f'<div class="nav-group{current}"><button type="button" class="nav-group-button" aria-expanded="false" aria-controls="menu-{key}">{label}<span class="nav-chevron" aria-hidden="true"></span></button><div class="nav-panel" id="menu-{key}" role="group" aria-label="{label}"><span class="nav-panel-label" aria-hidden="true">{label}</span>{"".join(link[i] for i in items)}</div></div>'
  watch,explore,learn=C['nav_groups']
- links=link[0]+link[1]+group('watch',watch,(2,3))+group('data',explore,(6,7,8))+group('ai',learn,(4,5))+link[9]
+ links=link[0]+link[1]+group('watch',watch,(2,3))+group('data',explore,(6,7,10,8))+group('ai',learn,(4,5))+link[9]
  extra=('<link rel="stylesheet" href="'+versioned('assets/home.css')+'"><link rel="stylesheet" href="'+versioned('assets/videos.css')+'"><script src="'+versioned('assets/videos.js')+'" defer></script><script src="'+versioned('assets/hero-chart.js')+'" defer></script>') if home else ''   # videos.*: the Video Overview buttons' full-screen player
  if name in ('data-apps.html','figure-apps.html','snapshots.html'): extra='<link rel="stylesheet" href="'+versioned('assets/apps.css')+'">'
  if name=='podcasts.html': extra=player_assets+'<link rel="stylesheet" href="'+versioned('assets/podcasts.css')+'"><script src="'+versioned('assets/podcasts.js')+'" defer></script>'
@@ -79,6 +79,7 @@ def page(name,title,description,body,lang='en'):
  if name=='digest.html': extra='<link rel="stylesheet" href="'+versioned('assets/digest.css')+'"><script src="'+versioned('assets/digest.js')+'" defer></script>'
  if name=='tutors.html': extra='<link rel="stylesheet" href="'+versioned('assets/ai.css')+'"><link rel="stylesheet" href="'+versioned('assets/tutors.css')+'"><script src="'+versioned('assets/ai.js')+'" defer></script>'
  if name=='for-ai.html': extra='<link rel="stylesheet" href="'+versioned('assets/ai.css')+'"><script src="'+versioned('assets/ai.js')+'" defer></script><link rel="alternate" type="text/plain" title="llms.txt" href="llms.txt">'
+ if name=='pymacro102.html': extra='<link rel="stylesheet" href="'+versioned('assets/ai.css')+'"><link rel="stylesheet" href="'+versioned('assets/pymacro102.css')+'"><script src="'+versioned('assets/ai.js')+'" defer></script><script src="'+versioned('assets/pymacro102.js')+'" defer></script>'
  multi=home or name=='tutors.html'   # pages that exist in English, Spanish and Japanese
  folder=lambda l:'' if l=='en' else l+'/'
  canonical=HUB+folder(lang)+('' if home else name) if multi else HUB+name
@@ -341,7 +342,8 @@ ja_body=f'''<div class="podcasts-page"><section class="podcast-hero page-scene s
 page('podcasts-ja.html','日本語版 AIポッドキャスト','マクロ経済学の日本語AIポッドキャスト。音声、英日対訳、ふりがな、用語集を利用できます。',ja_body,'ja')
 exec((R/'scripts/build_tutors.py').read_text())   # the AI Gemini Notebook page (tutors.html, es/tutors.html, ja/tutors.html)
 exec((R/'scripts/build_for_ai.py').read_text())   # the For AI page (for-ai.html)
+exec((R/'scripts/build_pymacro102.py').read_text())   # the Python Library page (pymacro102.html), from data/pymacro102/
 exec((R/'scripts/build_digest.py').read_text())   # the Macro Digest (digest.html) and Snapshots (snapshots.html) pages
 exec((R/'scripts/build_tracker.py').read_text())   # the Macro Tracker (tracker.html), linked from the Macro Digest page
 exec((R/'scripts/build_videos.py').read_text())   # the AI Videos page (videos.html), from data/videos.json
-print('Built ten static pages.')
+print('Built eleven static pages.')
