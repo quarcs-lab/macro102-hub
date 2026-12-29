@@ -61,7 +61,10 @@
       const words = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
       let shown = 0;
       rows.forEach((r) => { r.hidden = !words.every((w) => has(r.dataset.words, w)); shown += !r.hidden; });
-      topics.forEach((t) => { t.hidden = !t.querySelector('.pm-fact:not([hidden])'); t.open = words.length > 0 && !t.hidden; });
+      topics.forEach((t) => { t.hidden = !t.querySelector('.pm-fact:not([hidden])'); t.open = words.length > 0 && !t.hidden;
+        const all = t.querySelector('em'), here = t.querySelectorAll('.pm-fact:not([hidden])').length;
+        all.textContent = `${here < +all.dataset.all ? `${here} of ` : ''}${all.dataset.all} functions`;
+      });
       none.hidden = shown > 0;
       count.textContent = `${shown} of ${rows.length} functions`;
     };

@@ -204,7 +204,7 @@ def pm_fact(f, topic):
     words = ' '.join([f['name'], f['name'].replace('_', ' '), f['title'], f['question'], topic, *(f'chapter {p}' if p.isdigit() else f'appendix {p}' for p in f['places'])]).lower()
     return (f'<li class="pm-fact" data-words="{esc(words)}"><div><a {pm_out(PMFACTS + f["name"] + ".html")}>{esc(f["title"])}</a><span>{esc(f["question"])}</span></div>'
             f'<div><code>pm.facts.{f["name"].replace("_", "_<wbr>")}()</code><small>{pm_where(f["places"])}</small></div></li>')
-topics = ''.join(f'<details class="ai-details pm-topic"><summary><span><strong>{esc(t)} <em>{len(fs)} functions</em></strong></span><span class="ai-chev" aria-hidden="true"></span></summary>'
+topics = ''.join(f'<details class="ai-details pm-topic"><summary><span><strong>{esc(t)} <em data-all="{len(fs)}">{len(fs)} functions</em></strong></span><span class="ai-chev" aria-hidden="true"></span></summary>'
                  f'<div class="ai-details-body"><ul class="pm-facts">{"".join(pm_fact(f, t) for f in fs)}</ul></div></details>' for t, fs in pm_figures['topics'].items())
 ways = ''.join(f'<tr><td><code>{pm_color(c)}</code></td><td>{esc(w)}</td></tr>' for c, w in PM['figures']['ways'])
 figures_ = (pm_code('Two lines, two figures', PM['figures']['code'], 'after import pymacro102 as pm')

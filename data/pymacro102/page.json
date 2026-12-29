@@ -70,7 +70,7 @@
   "relationship": {"title": "Two variables and a line", "code": "pm.relationship(\"investment_rate\", \"gdp_per_person\", log=\"y\")", "words": "Do two variables go together, and how sure can we be about the slope?"}
  },
  "figures": {
-  "code": "pm.facts.inflation().plot()                                          # the figure of the book\npm.facts.inflation([\"Bolivia\", \"Peru\", \"Japan\"], start=1992).plot()  # your countries and your years",
+  "code": "# the figure of the book\npm.facts.inflation().plot()\n\n# your countries and your years\npm.facts.inflation([\"Bolivia\", \"Peru\", \"Japan\"], start=1992).plot()",
   "graphs": [
    {"id": "figure-inflation",
     "tab": "Inflation in three countries",
