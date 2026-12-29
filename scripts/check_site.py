@@ -204,6 +204,7 @@ for n in set(re.findall(r'\bpm\.learn\.(\w+)',pm_text)):
 for f in [*R.glob('*.html'),*(R/l/n for l in ('es','ja') for n in ('index.html','tutors.html'))]:
  nav=re.search(r'<nav id="navigation".*?</nav>',f.read_text(),re.S)
  if not nav or not re.search(r'href="(\.\./)?figure-apps\.html"[^<]*>[^<]*</a><a href="(\.\./)?pymacro102\.html"',nav.group(0)):errors.append(f'{f.name}: the menu lacks the Python Library page after Model Apps')
+ if not nav or not re.search(r'href="https://quarcs-lab\.github\.io/macro102-site/[^"]*"[^<]*>[^<]*</a><a href="https://quarcs-lab\.github\.io/pymacro102/"',nav.group(0)):errors.append(f'{f.name}: the menu lacks the Python library website after Book')
 if a.remote:
  urls={r[key] for r in resources for key in ('book','slides','mindmap')}|{app['url'] for r in resources for app in r['apps'].values()}|{ep['audio_sources'][0]['src'] for ep in config['episodes']}
  def check(url):
