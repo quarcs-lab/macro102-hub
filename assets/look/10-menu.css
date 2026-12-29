@@ -13,6 +13,10 @@
 .nav-group-button[aria-expanded=true]+.nav-panel,html:not(.js) .nav-group:is(:focus-within,:hover) .nav-panel{display:block}
 .header .nav-panel a{display:block;padding:10px 14px;border-radius:9px;font-size:14.5px;font-weight:550;color:var(--text)}
 .header .nav-panel a:hover{background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--text)}
+/* a full row on laptops: narrower gaps, and EN · ES · JA in place of the languages' names (assets/site.js adds .nav-tight) */
+.nav-tight .nav-shell{gap:12px;width:calc(100% - 40px)}.nav-tight .brand{gap:9px;font-size:12px}.header.nav-tight nav{gap:0}
+.header.nav-tight nav>a,.nav-tight .nav-group-button{padding-inline:8px;font-size:14px}.nav-tight .nav-group-button{gap:5px}
+.nav-tight .lang-long{display:none}.nav-tight .lang-short{display:inline}
 /* the phone menu, at any width when the row does not fit (.nav-compact) */
 @media(max-width:850px){.header nav{align-items:stretch;gap:0;max-height:calc(100dvh - 72px);overflow-y:auto}.header nav>a{font-size:16px;padding:11px 0;color:var(--text)}.nav-group-button{display:none}.nav-group{padding:10px 0;border-block:1px solid var(--line)}.nav-group+.nav-group{border-top:0}.nav-panel-label{display:block;padding:2px 0;font-size:13px;font-weight:650;color:var(--gold-label,var(--blue))}.header .nav-panel{display:block;position:static;min-width:0;padding:0;border:0;background:none;box-shadow:none}.header .nav-panel a{padding:9px 0;font-size:16px}}
 .header.nav-compact nav{align-items:stretch;gap:0;max-height:calc(100dvh - 72px);overflow-y:auto}.header.nav-compact nav>a{font-size:16px;padding:11px 0;color:var(--text)}.nav-compact .nav-group-button{display:none}.nav-compact .nav-group{padding:10px 0;border-block:1px solid var(--line)}.nav-compact .nav-group+.nav-group{border-top:0}.nav-compact .nav-panel-label{display:block;padding:2px 0;font-size:13px;font-weight:650;color:var(--gold-label,var(--blue))}.header.nav-compact .nav-panel{display:block;position:static;min-width:0;padding:0;border:0;background:none;box-shadow:none}.header.nav-compact .nav-panel a{padding:9px 0;font-size:16px}

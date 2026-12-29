@@ -153,7 +153,7 @@ reader's account language instead).
 
 ## Python Library: pymacro102
 
-The Python Library page (`pymacro102.html`, in the menu group "Explore data") introduces [pymacro102](https://github.com/quarcs-lab/pymacro102), the Python library of the book: open it in Colab, draw the first graph, use the two forms of a model, trace a change, and see what the library holds. It is in English only, like the library; the menu label is translated.
+In the menu, "Python Library" (next to Book) opens the website of the library, https://quarcs-lab.github.io/pymacro102/. The hub's own Python Library page (`pymacro102.html`, "Python Library Guide" in the menu group "Explore data") introduces [pymacro102](https://github.com/quarcs-lab/pymacro102), the Python library of the book: open it in Colab, draw the first graph, use the two forms of a model, trace a change, and see what the library holds. It is in English only, like the library; the menu label is translated.
 
 - `data/pymacro102/page.json` holds the words and the code examples, written by hand. A word in braces, such as `{investment}`, is a number of the library.
 - `scripts/refresh_pymacro102.py` runs every example with a clone of the library. It writes the numbers to `data/pymacro102/library.json` and the live graphs to `assets/pymacro102/`, exactly as `pm.save()` writes them. It stops when an example does not run, when the two forms disagree, or when a model or a graph of the library has no description in `page.json`.
@@ -183,7 +183,7 @@ The design of issue #32 is ten ideas, each in a file of its own in `assets/look/
 - `07-gold.css`: gold for small labels.
 - `08-mind-map-frames.css`: the frames of the mind maps.
 - `09-motion.css` and `assets/motion.js`: cards fade in and the opening chart draws itself. Nothing moves for visitors who turn motion off.
-- `10-menu.css`: the menu's three groups. Their names are `chrome.nav_groups` in `data/i18n/*.json`; `assets/site.js` opens and closes them.
+- `10-menu.css`: the menu's three groups. Their names are `chrome.nav_groups` in `data/i18n/*.json`; `assets/site.js` opens and closes them. When the menu does not fit on one row, `site.js` first closes the gaps (`.nav-tight`), then uses the phone menu (`.nav-compact`).
 
 To drop an idea, revert its commit, then run `scripts/check_site.py --stamp-i18n` and `scripts/build_site.py`. Ideas 2 and 5 share a few long lines with later ideas, so Git asks for a small merge there; the other eight revert on their own. The digest pages in `digests/` keep their own style (`assets/digest-page.css`).
 

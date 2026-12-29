@@ -25,13 +25,15 @@
   });
   document.addEventListener('click', e => { if (!e.target.closest('.nav-group')) closeGroups(); });
   document.addEventListener('keydown', e => { const open = e.key === 'Escape' && groups.find(b => b.getAttribute('aria-expanded') === 'true'); if (open) { closeGroups(); open.focus(); } });
-  // Nine navigation items (with the PWT, WEO and GMD Snapshots) do not fit on one row at every width and in every
-  // language: when they overflow, the header uses the phone menu (.nav-compact in site.css) at any width.
+  // The menu does not fit on one row at every width and in every language. When it overflows, the row first closes its
+  // gaps (.nav-tight in look/10-menu.css); when that is not enough, the header uses the phone menu (.nav-compact in
+  // site.css) at any width.
   const header = document.querySelector('.header'), shell = header.querySelector('.nav-shell');
   function fitNav() {
-    header.classList.remove('nav-compact');
-    const edge = shell.getBoundingClientRect().right + 1;
-    const over = [...shell.children].some(k => k.getBoundingClientRect().right > edge);
+    header.classList.remove('nav-compact', 'nav-tight');
+    const overflows = () => { const edge = shell.getBoundingClientRect().right + 1; return [...shell.children].some(k => k.getBoundingClientRect().right > edge); };
+    let over = overflows();
+    if (over && innerWidth > 850) { header.classList.add('nav-tight'); over = overflows(); if (over) header.classList.remove('nav-tight'); }
     header.classList.toggle('nav-compact', over);
     if (!over && innerWidth > 850 && nav.classList.contains('is-open')) { nav.classList.remove('is-open'); menu.setAttribute('aria-expanded','false'); }
   }
