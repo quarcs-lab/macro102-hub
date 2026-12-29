@@ -35,7 +35,7 @@ jobs:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: python3 scripts/refresh_tracker.py --out /tmp/tracker
       - name: Show the downloaded data
-        run: tail -n +1 /tmp/tracker/*.csv /tmp/tracker/series.json
+        run: tail -n +1 /tmp/tracker/*.csv /tmp/tracker/*.json
       - uses: actions/upload-artifact@v4
         with:
           name: tracker-refreshed
