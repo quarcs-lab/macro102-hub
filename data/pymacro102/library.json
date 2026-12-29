@@ -1,13 +1,15 @@
 {
  "about": "Written by scripts/refresh_pymacro102.py. Do not edit.",
- "version": "0.6.0",
- "commit": "f6324d10365199b6641b93302b01ad87c893b3e7",
+ "version": "0.7.0",
+ "commit": "7ea5403d2241599cf619c8b67964fe40ae5c24e3",
  "names": [
   "as_ad",
   "augmented_solow",
   "bathtub",
+  "business_cycle",
   "consumption",
   "convergence",
+  "country_profile",
   "currency_peg",
   "data",
   "deflationary_spiral",
@@ -16,6 +18,7 @@
   "exchange_rate",
   "fisher",
   "foreign_debt",
+  "gdp_expenditure",
   "government_debt",
   "growth",
   "growth_accounting",
@@ -29,14 +32,18 @@
   "open_economy",
   "phillips_curve",
   "production",
+  "purchasing_power",
   "quantity_theory",
+  "relationship",
   "romer",
   "save",
+  "saving_and_investment",
   "seigniorage",
   "solow",
   "solow_romer",
   "stock_price",
   "table",
+  "taylor_rule",
   "trade"
  ],
  "learn": [
@@ -52,6 +59,7 @@
   "exchange_rate",
   "fisher",
   "foreign_debt",
+  "gdp_expenditure",
   "government_debt",
   "growth",
   "growth_accounting",
@@ -65,12 +73,15 @@
   "open_economy",
   "phillips_curve",
   "production",
+  "purchasing_power",
   "quantity_theory",
   "romer",
+  "saving_and_investment",
   "seigniorage",
   "solow",
   "solow_romer",
   "stock_price",
+  "taylor_rule",
   "trade"
  ],
  "first": {
@@ -355,72 +366,319 @@
   }
  },
  "predict": "You predicted y = 3 in the steady state. The model finds y = 2.45 in the steady state. This year, y is 2.",
+ "real": {
+  "countries": 217,
+  "variables": 43,
+  "graphs": {
+   "data-bolivia": {
+    "file": "assets/pymacro102/data-bolivia.html",
+    "title": "Is the Solow model right about income? 149 countries",
+    "height": 737,
+    "values": {
+     "model": "72",
+     "data": "13"
+    }
+   },
+   "data-japan": {
+    "file": "assets/pymacro102/data-japan.html",
+    "title": "The government debt of Japan, 2000 to 2024",
+    "height": 763,
+    "values": {
+     "start": "118.5",
+     "end": "213.6",
+     "d": "4.5"
+    }
+   },
+   "data-united-states": {
+    "file": "assets/pymacro102/data-united-states.html",
+    "title": "The interest rate of the United States and the policy rule",
+    "height": 839,
+    "values": {
+     "rule": "9.5",
+     "bank": "1.7",
+     "rule_next": "8.0",
+     "bank_next": "5.0"
+    }
+   }
+  },
+  "sources": [
+   [
+    "s",
+    "investment rate",
+    "0.141",
+    "The average investment rate, 1990 to 2023"
+   ],
+   [
+    "d",
+    "depreciation rate",
+    "0.05",
+    "The value of the book"
+   ],
+   [
+    "A",
+    "productivity",
+    "1",
+    "The value of the book"
+   ],
+   [
+    "n",
+    "population growth rate",
+    "0.0165",
+    "The average (compound) growth rate of the population, 1990 to 2023"
+   ],
+   [
+    "k0",
+    "capital per person",
+    "3.08",
+    "The steady state with the first numbers of this economy"
+   ]
+  ]
+ },
+ "studies": {
+  "country_profile": [
+   "income",
+   "growth",
+   "inflation",
+   "unemployment",
+   "spending",
+   "debt",
+   "current account"
+  ],
+  "business_cycle": [
+   "output",
+   "short run",
+   "growth",
+   "smoothness",
+   "last years"
+  ],
+  "relationship": [
+   "points",
+   "misses"
+  ]
+ },
+ "glance": {
+  "gdp_expenditure": [
+   "`C`, `I`, `G`, and `NX`: the four parts of GDP, for one year",
+   "the four shares of GDP over the years"
+  ],
+  "growth": [
+   "`y0`, GDP per person in the first year, and `g`, its constant growth rate",
+   "GDP per person beside the line of constant growth"
+  ],
+  "production": [
+   "`K`, capital per person, and `A`, productivity, compared with the United States, for one year",
+   "the income that the model predicts from capital alone, beside the income in the data"
+  ],
+  "solow": [
+   "`s`, the investment rate, and `n`, the growth of the population",
+   "the steady state of each country beside its income"
+  ],
+  "romer": [
+   "none, because no data measure the ideas of one country",
+   "GDP per person on a ratio scale, beside a trend with one growth rate"
+  ],
+  "solow_romer": [
+   "`s`, the investment rate, and `n`, the growth of the population",
+   "GDP per person beside the path of the model"
+  ],
+  "labor_market": [
+   "none, because no data measure the two curves",
+   "the share of the people who work, over the years"
+  ],
+  "bathtub": [
+   "`u0`, the unemployment rate at the start",
+   "the unemployment rate beside the natural rate of the model"
+  ],
+  "quantity_theory": [
+   "`g_M`, the growth of money, and `g_Y`, the growth of real GDP",
+   "money growth, predicted inflation, and actual inflation"
+  ],
+  "seigniorage": [
+   "`g_Y`, the growth of real GDP, and `sigma`, the budget deficit, when there is one. For Bolivia and the United States also `V`, from the money that people and banks hold",
+   "budget deficits and inflation in many countries"
+  ],
+  "fisher": [
+   "`i`, the nominal interest rate, and `pi`, the inflation rate",
+   "the interest rate, inflation, and the real rate over the years"
+  ],
+  "okun_law": [
+   "`Y_tilde`, short-run output, `u_bar`, the natural rate, `g` and `g_bar`, two growth rates, and `slope`, from a regression",
+   "short-run output and unemployment compared with its natural rate, one point for each year"
+  ],
+  "phillips_curve": [
+   "`Y_tilde`, short-run output, and `pi_start`, the inflation of the last year",
+   "short-run output and the change of inflation, one point for each year"
+  ],
+  "is_curve": [
+   "none, because the curve needs numbers that no data measure",
+   "the real interest rate and short-run output, one point for each year"
+  ],
+  "is_mp": [
+   "`i`, the nominal interest rate, and `pi`, the inflation rate, for one year",
+   "short-run output in the data and in the model"
+  ],
+  "as_ad": [
+   "`pi_start`, the inflation of the year before the first one",
+   "inflation and short-run output beside the path of the model"
+  ],
+  "taylor_rule": [
+   "`pi`, the inflation rate, and `Y_tilde`, short-run output, for one year",
+   "the interest rate of the central bank beside the rule"
+  ],
+  "deflationary_spiral": [
+   "`i_bar`, the interest rate that is stuck, and `pi_start`, the inflation of the year before",
+   "inflation and short-run output beside the spiral of the model"
+  ],
+  "dsge": [
+   "`A`, the productivity shock, and `rho`, how long it lasts, for one year",
+   "productivity and real GDP, as distances from their trends"
+  ],
+  "consumption": [
+   "`y_future`, income after ten years, and `R`, the real interest rate over ten years",
+   "the growth of income and the saving rate of households in many countries"
+  ],
+  "investment": [
+   "`R`, the real interest rate, `tau`, the corporate tax rate, and `g_K`, the growth of capital",
+   "the user cost of capital and the investment rate over the years"
+  ],
+  "stock_price": [
+   "`g`, the growth of real GDP, in the place of dividends",
+   "real share prices beside real GDP"
+  ],
+  "government_debt": [
+   "`b0`, the debt at the start, `i`, the interest rate on it, `g`, the growth of nominal GDP, and `d`, the primary deficit",
+   "the debt of the data beside the debt of the budget constraint"
+  ],
+  "trade": [
+   "none, because the model has two imaginary countries",
+   "exports and imports in percent of GDP, over the years"
+  ],
+  "saving_and_investment": [
+   "`S_private`, private saving, `S_government`, the budget balance, and `I`, investment, for one year",
+   "national saving, investment, and the current account over the years"
+  ],
+  "foreign_debt": [
+   "`nx`, net exports, and `g`, the growth of nominal GDP. For the United States also `f0`, the net foreign assets",
+   "the net foreign assets beside the sum of the current accounts"
+  ],
+  "exchange_rate": [
+   "`P`, the price of the basket, `pi` and `pi_w`, inflation here and in the United States, and `i` and `i_w`, the two interest rates",
+   "the value of the currency beside the prediction from inflation"
+  ],
+  "purchasing_power": [
+   "`P`, the price of a basket of 100 dollars, and `E`, the exchange rate, for one year",
+   "price levels and income in all countries"
+  ],
+  "currency_peg": [
+   "`E_fix`, the fixed exchange rate, `i_w`, the interest rate of the United States, and `fall`, the loss of value that would explain a higher interest rate",
+   "the exchange rate and the two interest rates over the years"
+  ],
+  "open_economy": [
+   "`R_w`, the real interest rate abroad, made from its change in the data, `years`, how long it lasts, and `pi_start`, the inflation of the year before",
+   "interest rates in two countries, and net exports"
+  ],
+  "growth_accounting": [
+   "`g_Y`, `g_K`, and `g_L`: the growth of output, capital, and labor",
+   "the parts of growth, decade by decade"
+  ],
+  "development_accounting": [
+   "`y`, output per worker, `KY`, the capital-output ratio, and `h`, human capital, compared with the United States, for one year",
+   "the gap of each country, and the part that productivity explains"
+  ],
+  "convergence": [
+   "`n`, the growth of the population, with the years in `period=`",
+   "income in the first year and growth since then, in many countries"
+  ],
+  "augmented_solow": [
+   "`s_K`, the investment rate, `n`, the growth of the population, and `s_H`, the share of the people of working age in secondary school",
+   "the prediction with and without human capital, beside the income in the data"
+  ]
+ },
  "models": {
   "as_ad": [
    "diagram",
    "path",
    "loop",
-   "interest rate"
+   "interest rate",
+   "data"
   ],
   "augmented_solow": [
    "path",
    "investment rate",
-   "speed"
+   "speed",
+   "data"
   ],
   "bathtub": [
    "flows",
    "path",
-   "natural rate"
+   "natural rate",
+   "data"
   ],
   "consumption": [
    "budget",
-   "consumption function"
+   "consumption function",
+   "data"
   ],
   "convergence": [
    "path",
    "speed",
    "countries",
-   "dispersion"
+   "dispersion",
+   "data"
   ],
   "currency_peg": [
    "interest rate",
-   "price level"
+   "price level",
+   "data"
   ],
   "deflationary_spiral": [
-   "path"
+   "path",
+   "data"
   ],
   "development_accounting": [
    "parts",
-   "countries"
+   "countries",
+   "data"
   ],
   "dsge": [
    "diagram",
-   "impulse response"
+   "impulse response",
+   "data"
   ],
   "exchange_rate": [
    "interest rate",
    "path",
-   "long run"
+   "long run",
+   "data"
   ],
   "fisher": [
    "real rate",
-   "after tax"
+   "after tax",
+   "data"
   ],
   "foreign_debt": [
    "path",
-   "dynamics"
+   "dynamics",
+   "data"
+  ],
+  "gdp_expenditure": [
+   "parts",
+   "data"
   ],
   "government_debt": [
    "path",
-   "dynamics"
+   "dynamics",
+   "data"
   ],
   "growth": [
    "path",
-   "doubling time"
+   "doubling time",
+   "data"
   ],
   "growth_accounting": [
    "contributions",
-   "countries"
+   "countries",
+   "data"
   ],
   "institutions": [
    "islands",
@@ -430,26 +688,31 @@
   "investment": [
    "diagram",
    "investment rate",
-   "tobin q"
+   "tobin q",
+   "data"
   ],
   "is_curve": [
    "diagram",
-   "multiplier"
+   "multiplier",
+   "data"
   ],
   "is_mp": [
-   "diagram"
+   "diagram",
+   "data"
   ],
   "labor_market": [
    "diagram",
    "tax",
-   "tax revenue"
+   "tax revenue",
+   "data"
   ],
   "okun_law": [
    "diagram",
    "growth",
    "cycle",
    "united states",
-   "actual and potential"
+   "actual and potential",
+   "data"
   ],
   "open_economy": [
    "diagram",
@@ -457,12 +720,14 @@
    "loop",
    "interest rate",
    "is curve",
-   "net exports"
+   "net exports",
+   "data"
   ],
   "phillips_curve": [
    "diagram",
    "path",
-   "united states"
+   "united states",
+   "data"
   ],
   "production": [
    "output",
@@ -472,21 +737,34 @@
    "shares",
    "predicted income",
    "capital and income",
-   "productivity"
+   "productivity",
+   "data"
+  ],
+  "purchasing_power": [
+   "prices",
+   "services",
+   "data"
   ],
   "quantity_theory": [
    "inflation",
    "price level",
-   "countries"
+   "countries",
+   "data"
   ],
   "romer": [
    "path",
    "growth",
-   "research share"
+   "research share",
+   "data"
+  ],
+  "saving_and_investment": [
+   "parts",
+   "data"
   ],
   "seigniorage": [
    "diagram",
-   "inflation"
+   "inflation",
+   "data"
   ],
   "solow": [
    "diagram",
@@ -496,21 +774,30 @@
    "golden rule",
    "capital output",
    "convergence",
-   "investment"
+   "investment",
+   "data"
   ],
   "solow_romer": [
    "path",
    "growth",
-   "capital output"
+   "capital output",
+   "data"
   ],
   "stock_price": [
    "price",
-   "price earnings"
+   "price earnings",
+   "data"
+  ],
+  "taylor_rule": [
+   "rule",
+   "parts",
+   "data"
   ],
   "trade": [
    "consumption",
    "price",
-   "gains"
+   "gains",
+   "data"
   ]
  },
  "lessons": [
@@ -627,7 +914,8 @@
       "is_curve",
       "is_mp",
       "phillips_curve",
-      "as_ad"
+      "as_ad",
+      "taylor_rule"
      ]
     },
     {
@@ -671,7 +959,8 @@
      "card": "The government sends money to everybody. Some people spend all of it, others spend nothing, and both are right.",
      "models": [
       "consumption",
-      "is_curve"
+      "is_curve",
+      "gdp_expenditure"
      ]
     },
     {
@@ -700,7 +989,8 @@
      "models": [
       "trade",
       "foreign_debt",
-      "labor_market"
+      "labor_market",
+      "saving_and_investment"
      ]
     },
     {
@@ -711,7 +1001,8 @@
       "exchange_rate",
       "currency_peg",
       "open_economy",
-      "is_mp"
+      "is_mp",
+      "purchasing_power"
      ]
     }
    ]

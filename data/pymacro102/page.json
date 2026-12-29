@@ -1,5 +1,5 @@
 {
- "about": "The words and the code examples of pymacro102.html (scripts/build_pymacro102.py). scripts/refresh_pymacro102.py runs every example with the library and writes library.json and assets/pymacro102/*.html. A word in {braces} is a number that the library calculated: {now.R} is R after a change, {before.R} is R before it, {2.π} is inflation in year 2, and |abs leaves out the minus sign. Each entry of \"models\" is the card of one function: its chapter, its chapter notebook, a change to try, words for the search, and a line for each graph.",
+ "about": "The words and the code examples of pymacro102.html (scripts/build_pymacro102.py). scripts/refresh_pymacro102.py runs every example with the library and writes library.json and assets/pymacro102/*.html. A word in {braces} is a number that the library calculated: {now.R} is R after a change, {before.R} is R before it, {2.π} is inflation in year 2, and |abs leaves out the minus sign. Each entry of \"models\" is the card of one function: its chapter, its chapter notebook, a change to try, words for the search, a line for each graph, and \"real\", an example with a real country. What the graph \"data\" of a model shows comes from the library. \"real\" at the top is the section on real data: its \"values\" are calculations of the library, and said(\"...\") takes a number from the words below the graph. \"studies\" are the functions for data analysis.",
  "first": {"id": "first-graph", "code": "import pymacro102 as pm\n\npm.solow(k0=2.7).plot()"},
  "simulate": {"code": "islandia = pm.solow(k0=2.7)\n\nislandia.plot()     # the graph with sliders\nislandia.table()    # every number, with its meaning"},
  "learn": {"code": "mine = pm.learn.solow(\"\"\"\n    s = 0.4               # investment rate\n    d = 0.1               # depreciation rate\n    A = 1                 # productivity\n    k0 = 2.7              # capital per person in year 0\n    y = A k^(1/3)         # output per person\n    Δk = s y - d k        # net investment\n    k* = (s A / d)^(3/2)  # capital per person in the steady state\n\"\"\")\n\nmine.steps()    # each equation with its numbers\nmine.check()    # does the library agree with each line?\nmine.plot()     # the graph of your own equations"},
@@ -32,12 +32,58 @@
    "years": [0, 1, 2, 3, 4], "rows": [["π", "inflation (percent)"], ["Y_tilde", "short-run output (percent)"]]}
  ],
  "predict": {"code": "pm.solow().predict(s=0.6, y=3, after=\"steady state\")"},
+ "real": {
+  "code": "bolivia = pm.solow(country=\"Bolivia\")\n\nbolivia.plot(\"data\")    # the model beside the data\nbolivia.sources()       # where each number comes from",
+  "graphs": [
+   {"id": "data-bolivia", "tab": "Bolivia: income", "model": "solow", "code": "pm.solow(country=\"Bolivia\").plot(\"data\")",
+    "title": "Does investment explain the income of Bolivia?",
+    "ask": "The model knows how much Bolivia invests and how fast its population grows. Does it predict an income close to the one in the data?",
+    "values": {"model": "100 * float(said(\"model predicts ([0-9.]+) times\"))", "data": "100 * float(said(\"In the data, it is ([0-9.]+) times\"))"}, "digits": 0,
+    "answer": "No. From these two numbers alone, the model predicts about {model} percent of the output per person of the United States. In the data, it is about {data} percent. The model uses the same productivity in every country, so the distance is what it leaves unexplained. Choose Japan in the list, and compare."},
+   {"id": "data-japan", "tab": "Japan: debt", "model": "government_debt", "code": "pm.government_debt(country=\"Japan\").plot(\"data\")",
+    "title": "Why did the government debt of Japan grow?",
+    "ask": "Since 2000, the interest rate on this debt was very low, even a little lower than the growth of GDP in money. Did the debt-GDP ratio fall?",
+    "values": {"start": "float(said(\"went from ([0-9.]+) to\"))", "end": "float(said(\"went from [0-9.]+ to ([0-9.]+)\"))", "d": "pm.government_debt(country=\"Japan\")[\"d\"]"}, "digits": 1,
+    "check": "pm.government_debt(country=\"Japan\")[\"i\"] < pm.government_debt(country=\"Japan\")[\"g\"]",
+    "answer": "No. It rose from {start} to {end} percent of GDP in 2024. The government had a primary deficit in every year, {d} percent of GDP on average, and each deficit came on top of the old debt. Move d to zero, and look at the line of the model."},
+   {"id": "data-united-states", "tab": "United States: interest rate", "model": "taylor_rule", "code": "pm.taylor_rule(country=\"United States\").plot(\"data\")",
+    "title": "Did the central bank follow the rule?",
+    "ask": "Prices in the United States rose quickly in 2022. Was the interest rate of the central bank above the policy rule, on it, or below it?",
+    "values": {"rule": "pm.taylor_rule(country=\"United States\", year=2022)[\"i\"]", "bank": "float(pm.taylor_rule(country=\"United States\", year=2022).actual)", "rule_next": "pm.taylor_rule(country=\"United States\", year=2023)[\"i\"]", "bank_next": "float(pm.taylor_rule(country=\"United States\", year=2023).actual)"}, "digits": 1,
+    "answer": "Far below. For 2022, the rule gives {rule} percent, and the average interest rate was {bank} percent. In 2023, the two were closer: {rule_next} and {bank_next} percent. This does not show a mistake. The central bank did not know the corrected numbers of today, and it looks at more than inflation and output."}
+  ],
+  "sources": "pm.solow(country=\"Bolivia\").sources()",
+  "csv": {"my_region.csv": "year,investment_rate,population\n2015,21.0,1.50\n2016,22.5,1.52\n2017,22.0,1.55\n2018,23.1,1.57\n2019,24.0,1.60\n2020,19.5,1.62\n"},
+  "ways": [
+   ["pm.solow(country=\"Japan\", start=1960, end=1990)", "Other years. A model of one moment takes year=, such as pm.taylor_rule(country=\"United States\", year=2022)."],
+   ["bolivia.compare(pm.solow(country=\"Japan\"))", "Two countries side by side."],
+   ["bolivia.change(s=0.29).plot(steps=True)", "What if? Bolivia with the investment rate of Japan."],
+   ["pm.solow(country=\"My region\", data=\"my_region.csv\")", "Your own table: a CSV file, a table of pandas, or a dictionary."],
+   ["pm.data(\"country list\")", "The names of all countries, and the years with data."],
+   ["pm.data(\"variables\")", "The variables, with the unit and the source of each one."]
+  ]
+ },
+ "studies": {
+  "country_profile": {"title": "A country in numbers", "code": "pm.country_profile(\"Bolivia\")", "words": "Income, growth, inflation, unemployment, debt, and trade of one country beside another one."},
+  "business_cycle": {"title": "The business cycle of a country", "code": "pm.business_cycle(\"Bolivia\")", "words": "Real GDP, its trend, and short-run output, also for countries without an official estimate."},
+  "relationship": {"title": "Two variables and a line", "code": "pm.relationship(\"investment_rate\", \"gdp_per_person\", log=\"y\")", "words": "Do two variables go together, and how sure can we be about the slope?"}
+ },
  "models": {
+  "gdp_expenditure": {"chapter": "ch02", "notebook": "ch02-measuring-the-macroeconomy", "title": "The expenditure on GDP",
+   "question": "Who buys what a country produces?",
+   "idea": "GDP is the sum of consumption, investment, government purchases, and net exports. This is true in every country and every year. It does not say what one part does when another part changes.",
+   "change": "I=25, NX=-10", "ask": "Firms buy new machines for 5, and all of them come from abroad. What happens to GDP?",
+   "words": "consumption investment government purchases net exports trade deficit national accounts identity real data shares",
+   "real": "pm.gdp_expenditure(country=\"Bolivia\").plot(\"data\")",
+   "graphs": {
+    "parts": "The four parts and their sum"
+   }},
   "growth": {"chapter": "ch03", "notebook": "ch03-an-overview-of-long-run-economic-growth", "title": "Constant growth",
    "question": "How does a small growth rate turn into a large difference in income?",
    "idea": "Each year, growth comes on top of all the growth before. On a ratio scale, constant growth is a straight line, and the Rule of 70 gives the doubling time.",
    "change": "g=0.03", "ask": "Income grows by 3 percent a year, and not by 2 percent. How much richer is the economy after 100 years?",
    "words": "compounding ratio scale rule of 70 living standards",
+   "real": "pm.growth(country=\"Bolivia\").plot(\"data\")",
    "graphs": {
     "path": "Income over 100 years, with and without compounding",
     "doubling time": "The doubling time and the Rule of 70"
@@ -47,6 +93,7 @@
    "idea": "Firms combine capital and labor, and capital has diminishing returns. Most of the income gap between countries comes from total factor productivity.",
    "change": "K=8", "ask": "An economy gets eight times its capital, and labor stays the same. Does output become eight times as large?",
    "words": "Cobb-Douglas total factor productivity TFP wage rental price marginal product real data",
+   "real": "pm.production(country=\"Bolivia\").plot(\"data\")",
    "graphs": {
     "output": "The production function: output for every amount of capital",
     "per person": "Output per person and capital per person",
@@ -62,6 +109,7 @@
    "idea": "Capital per person grows while investment is larger than depreciation, and it stops growing in the steady state. A higher investment rate raises the level of output per person, but not its growth in the long run.",
    "change": "s=0.6", "ask": "The investment rate rises from 40 to 60 percent. Does the economy grow faster forever?",
    "words": "steady state saving capital accumulation depreciation golden rule transition dynamics catch up real data",
+   "real": "pm.solow(country=\"Bolivia\").plot(\"data\")",
    "graphs": {
     "diagram": "The Solow diagram beside output per person over the years",
     "output": "Output, investment, and consumption in one diagram",
@@ -77,6 +125,7 @@
    "idea": "Many people can use the same idea at once, so each new idea raises the output of every worker. More research raises the level of the balanced growth path, and not its slope.",
    "change": "z=2", "ask": "Each researcher finds twice as many ideas. Does output per person jump at once? Does it grow faster forever?",
    "words": "ideas nonrival research innovation technology balanced growth path",
+   "real": "pm.romer().plot(\"data\", country=\"United States\")",
    "graphs": {
     "path": "Output per person on a balanced growth path",
     "growth": "The growth rate over the years",
@@ -87,6 +136,7 @@
    "idea": "Ideas give growth in the long run, and capital gives transition dynamics. An economy below its balanced growth path grows faster until it reaches the path.",
    "change": "s=0.1", "ask": "The investment rate doubles from 5 to 10 percent. Does the economy grow faster forever?",
    "words": "ideas capital combined transition dynamics balanced growth path",
+   "real": "pm.solow_romer(country=\"Bolivia\").plot(\"data\")",
    "graphs": {
     "path": "Output per person and its balanced growth path",
     "growth": "Growth during the transition",
@@ -97,6 +147,7 @@
    "idea": "The wage brings labor demand and labor supply together. A tax puts a wedge between the two, and firms and workers share it. A rigid wage leaves some people without a job.",
    "change": "a_d=80", "ask": "Labor demand falls by 20 at every wage. Do the wage and employment both fall? By 20 each?",
    "words": "wage employment tax rigid wage minimum wage jobs supply demand",
+   "real": "pm.labor_market().plot(\"data\", country=\"Bolivia\")",
    "graphs": {
     "diagram": "Labor demand, labor supply, and the equilibrium",
     "tax": "Employment for every tax rate", "tax revenue": "The tax revenue for every tax rate"
@@ -106,6 +157,7 @@
    "idea": "Each month, some workers lose a job and others find one. When the two flows are equal, unemployment is at its natural rate.",
    "change": "s=0.02", "ask": "Each month, 2 percent of the workers lose their job, and not 1 percent. Does the natural rate double?",
    "words": "natural rate job finding separation jobs",
+   "real": "pm.bathtub(country=\"Japan\").plot(\"data\")",
    "graphs": {
     "flows": "Inflow, outflow, and the unemployment rate",
     "path": "The unemployment rate, month by month",
@@ -116,6 +168,7 @@
    "idea": "In the long run, inflation is money growth minus the growth of real GDP, as long as the velocity of money is constant.",
    "change": "g_Y=1", "ask": "Real GDP grows by 1 percent a year, and not by 3 percent. Money grows as before. Does inflation rise or fall?",
    "words": "inflation money supply velocity price level real data",
+   "real": "pm.quantity_theory(country=\"Bolivia\").plot(\"data\")",
    "graphs": {
     "inflation": "Money growth and inflation",
     "price level": "The price level over the years",
@@ -126,6 +179,7 @@
    "idea": "The people who hold money pay for this revenue, because their money buys less every year. The revenue has a ceiling, and a deficit close to it needs extremely fast money growth.",
    "change": "sigma=6", "ask": "The deficit that new money has to pay doubles from 3 to 6 percent of GDP. Does inflation double too?",
    "words": "inflation tax hyperinflation printing money deficit government",
+   "real": "pm.seigniorage(country=\"Bolivia\").plot(\"data\")",
    "graphs": {
     "diagram": "Money growth, its revenue, and the deficit",
     "inflation": "Inflation for every deficit"
@@ -135,6 +189,7 @@
    "idea": "The real interest rate is the nominal rate minus inflation. When inflation is higher than expected, the borrower gains and the lender loses.",
    "change": "pi=8", "ask": "A bank pays 4 percent, and inflation rises from 2 to 8 percent. Can the real interest rate be below zero?",
    "words": "real interest rate nominal inflation borrower lender tax",
+   "real": "pm.fisher(country=\"Bolivia\").plot(\"data\")",
    "graphs": {
     "real rate": "The real interest rate for every inflation rate",
     "after tax": "The real return after a tax on interest"
@@ -144,6 +199,7 @@
    "idea": "When output is below potential, firms need fewer workers. For each percent of output below potential, unemployment is half a point higher.",
    "change": "Y_tilde=-4", "ask": "Output falls to 4 percent below potential, and the natural rate is 5 percent. What is the unemployment rate?",
    "words": "recession unemployment output gap short-run output potential real data",
+   "real": "pm.okun_law(country=\"Japan\").plot(\"data\")",
    "graphs": {
     "diagram": "Short-run output and unemployment",
     "growth": "Growth and the change of unemployment",
@@ -156,6 +212,7 @@
    "idea": "In a boom, firms raise their prices by more than usual, so inflation rises. To bring inflation down, an economy has to accept some years with output below potential.",
    "change": "Y_tilde=2", "ask": "Output is 2 percent above potential for five years. Is inflation higher once, or does it rise every year?",
    "words": "inflation boom disinflation expectations oil shock real data Chapter 12",
+   "real": "pm.phillips_curve(country=\"United States\").plot(\"data\")",
    "graphs": {
     "diagram": "The Phillips curve of this year",
     "path": "Inflation and output, year by year",
@@ -166,6 +223,7 @@
    "idea": "Firms invest less when the bank pays more than a new machine earns. A change of the interest rate is a movement along the curve, and a demand shock shifts the curve.",
    "change": "R=6", "ask": "The real interest rate rises from 5 to 6 percent. Does the curve shift? What happens to short-run output?",
    "words": "interest rate investment demand shock multiplier short-run output",
+   "real": "pm.is_curve().plot(\"data\", country=\"United States\")",
    "graphs": {
     "diagram": "The IS curve and short-run output",
     "multiplier": "The multiplier: how one change in spending becomes larger"
@@ -175,6 +233,7 @@
    "idea": "Inflation is sticky, so in the short run the central bank moves the real interest rate when it sets the nominal one. The nominal rate cannot go below zero, which limits what the bank can do.",
    "change": "i=8", "ask": "The central bank raises its rate from 7 to 8 percent. Which curve shifts, and what happens to output?",
    "words": "central bank policy rate zero lower bound financial crisis risk premium IS MP",
+   "real": "pm.is_mp(country=\"United States\", year=2007).plot(\"data\")",
    "graphs": {
     "diagram": "The IS curve, the MP curve, and short-run output"
    }},
@@ -183,17 +242,29 @@
    "idea": "The central bank answers inflation with its interest rate, and people expect the inflation of last year. So an economy needs several years to return to its steady state after a shock.",
    "change": "o=2", "ask": "An oil shock adds 2 points to inflation for one year. Is inflation back at 2 percent in the year after?",
    "words": "aggregate supply demand oil shock disinflation policy rule central bank stabilization recession",
+   "real": "pm.as_ad(country=\"United States\", start=1979, end=1986).plot(\"data\")",
    "graphs": {
     "diagram": "Aggregate supply and aggregate demand, year by year",
     "path": "Inflation and output over the years",
     "loop": "The loop of output and inflation",
     "interest rate": "The interest rate of the central bank, and the rate that firms pay when there is a risk premium"
    }},
+  "taylor_rule": {"chapter": "ch13", "notebook": "ch13-stabilization-policy-and-the-as-ad-framework", "title": "The policy rule",
+   "question": "Which interest rate should a central bank set?",
+   "idea": "The rule looks at inflation and short-run output. When inflation rises by one point, the nominal interest rate has to rise by more than one point. Otherwise, the real rate falls.",
+   "change": "pi=6", "ask": "Inflation rises from 4 to 6 percent. By how many points does the rule raise the nominal interest rate?",
+   "words": "Taylor rule central bank policy rate inflation target interest rate real data",
+   "real": "pm.taylor_rule(country=\"United States\").plot(\"data\")",
+   "graphs": {
+    "rule": "The interest rate for every inflation rate",
+    "parts": "The parts of the interest rate: inflation, its target, and output"
+   }},
   "deflationary_spiral": {"chapter": "ch14", "notebook": "ch14-financial-crises-and-the-short-run-model", "title": "The deflationary spiral",
    "question": "Why can falling prices make a crisis worse and worse?",
    "idea": "When the nominal interest rate is stuck, falling inflation raises the real rate. A higher real rate lowers output and inflation again, so the economy does not recover by itself.",
    "change": "a=-2", "ask": "Demand falls by 2 percent, and the nominal rate does not move. Does the recession become smaller or larger over the years?",
    "words": "Great Depression deflation zero lower bound financial crisis",
+   "real": "pm.deflationary_spiral(country=\"Japan\", start=1998, end=2003).plot(\"data\")",
    "graphs": {
     "path": "Inflation, output, and the real interest rate with a stuck nominal rate"
    }},
@@ -202,6 +273,7 @@
    "idea": "A shock to productivity shifts labor demand, and then it fades quarter by quarter. With a sticky wage, employment moves by more until the wage catches up. The model takes consumption as given.",
    "change": "A=0.9", "ask": "Productivity falls by 10 percent. Does output fall by 10 percent, by less, or by more?",
    "words": "business cycle productivity shock sticky wage impulse response real business cycle",
+   "real": "pm.dsge(country=\"United States\", year=2009).plot(\"data\")",
    "graphs": {
     "diagram": "The labor market after a shock",
     "impulse response": "The impulse response, quarter by quarter"
@@ -211,6 +283,7 @@
    "idea": "Consumption depends on total wealth, which includes income in the future. A household that cannot borrow has to live with the income of today.",
    "change": "y_future=3", "ask": "The household learns that its future income will be 3, and not 5. Does it consume less today?",
    "words": "saving borrowing Euler equation permanent income smoothing household wealth",
+   "real": "pm.consumption(country=\"United States\").plot(\"data\")",
    "graphs": {
     "budget": "The budget line and the choice of the household",
     "consumption function": "Consumption today for every income today"
@@ -220,6 +293,7 @@
    "idea": "A firm adds capital until its marginal product is equal to its user cost. A higher interest rate or a tax on profits raises the user cost, so firms want less capital.",
    "change": "R=0.04", "ask": "The real interest rate rises from 2 to 4 percent. Does desired capital fall by a little or by a lot?",
    "words": "user cost arbitrage corporate tax Tobin q firm capital",
+   "real": "pm.investment(country=\"Japan\").plot(\"data\")",
    "graphs": {
     "diagram": "The marginal product of capital and the user cost",
     "investment rate": "The investment rate for every corporate tax",
@@ -230,6 +304,7 @@
    "idea": "The price of a share is the present value of all its dividends. A higher interest rate lowers the price, and faster growth of dividends raises it.",
    "change": "R=0.06", "ask": "The interest rate rises from 5 to 6 percent, and the dividend stays at 3. What happens to the price of the share?",
    "words": "stock market dividend present value finance asset",
+   "real": "pm.stock_price(country=\"Japan\").plot(\"data\")",
    "graphs": {
     "price": "The price of a share for every interest rate",
     "price earnings": "The price-earnings ratio"
@@ -239,6 +314,7 @@
    "idea": "When GDP grows faster than the interest rate, the debt-GDP ratio settles at a steady state, even with a deficit each year. When the interest rate is higher, it does not.",
    "change": "d=1", "ask": "The primary deficit falls from 2 to 1 percent of GDP. Does the debt-GDP ratio still rise?",
    "words": "deficit surplus fiscal policy interest debt-GDP ratio",
+   "real": "pm.government_debt(country=\"Japan\").plot(\"data\")",
    "graphs": {
     "path": "The debt-GDP ratio over the years",
     "dynamics": "The change of the ratio for every level of debt"
@@ -248,16 +324,27 @@
    "idea": "Each country makes the good in which it has the comparative advantage. With trade, people in both countries can consume more than before.",
    "change": "L_s=600", "ask": "The South has 600 workers, and not 400. Who gains from trade now, the North or the South?",
    "words": "comparative advantage globalization exports imports North South wages",
+   "real": "pm.trade().plot(\"data\", country=\"Bolivia\")",
    "graphs": {
     "consumption": "Consumption with and without trade",
     "price": "The price of a computer with free trade",
     "gains": "Who gains more from trade?"
+   }},
+  "saving_and_investment": {"chapter": "ch19", "notebook": "ch19-international-trade", "title": "Saving, investment, and the trade balance",
+   "question": "Where does the money for a trade deficit come from?",
+   "idea": "A country that invests more than it saves gets the difference from abroad, and it has a trade deficit. So a trade deficit is a fact about saving and investment, and not only about trade.",
+   "change": "I=25", "ask": "Firms invest 5 more, and nobody saves more. What happens to net exports?",
+   "words": "national saving private saving government budget twin deficits current account net exports real data Chapter 18",
+   "real": "pm.saving_and_investment(country=\"United States\").plot(\"data\")",
+   "graphs": {
+    "parts": "From private saving to net exports"
    }},
   "foreign_debt": {"chapter": "ch19", "notebook": "ch19-international-trade", "title": "Trade deficits and foreign debt",
    "question": "What does it mean when a country buys more than it sells?",
    "idea": "A country pays for a trade deficit with loans or with its assets, so each deficit lowers its net foreign assets. Growth decides whether this debt can stay a constant share of GDP.",
    "change": "nx=-0.01", "ask": "The trade deficit falls from 3 to 1 percent of GDP. Where does foreign debt go in the long run?",
    "words": "trade deficit net foreign assets current account borrowing abroad",
+   "real": "pm.foreign_debt(country=\"United States\").plot(\"data\")",
    "graphs": {
     "path": "Net foreign assets over the years",
     "dynamics": "The change of net foreign assets"
@@ -267,16 +354,28 @@
    "idea": "In the long run, the exchange rate follows the price levels of the two countries. In the short run, a higher interest rate at home makes the currency stronger at once.",
    "change": "i=0.06", "ask": "The central bank raises its rate from 5 to 6 percent for one year. Does the currency become stronger or weaker?",
    "words": "currency appreciation depreciation law of one price purchasing power parity",
+   "real": "pm.exchange_rate(country=\"Japan\").plot(\"data\")",
    "graphs": {
     "interest rate": "The exchange rate for every interest rate",
     "path": "The exchange rate over the years",
     "long run": "The exchange rate and inflation in the long run"
+   }},
+  "purchasing_power": {"chapter": "ch20", "notebook": "ch20-exchange-rates-and-international-finance", "title": "Prices in two countries",
+   "question": "Why does the same basket cost less in some countries?",
+   "idea": "The real exchange rate compares the price of one basket in two countries. Services such as haircuts cross no border, so the basket can stay cheaper in a poorer country for a long time.",
+   "change": "P=110, E=0.9", "ask": "Prices at home rise by 10 percent, and the currency loses 10 percent of its value. Is the basket cheaper or more expensive for a foreigner?",
+   "words": "purchasing power parity PPP real exchange rate price level law of one price haircut basket real data",
+   "real": "pm.purchasing_power(country=\"Bolivia\").plot(\"data\")",
+   "graphs": {
+    "prices": "The price of the basket for every exchange rate",
+    "services": "Productivity, services, and the price level"
    }},
   "currency_peg": {"chapter": "ch20", "notebook": "ch20-exchange-rates-and-international-finance", "title": "A fixed exchange rate",
    "question": "What does a central bank give up when it fixes the exchange rate?",
    "idea": "If investors trust the peg and money moves freely, the interest rate has to be equal to the one abroad. So the central bank has no monetary policy of its own.",
    "change": "fall=0.05", "ask": "Investors begin to expect that the currency falls by 5 percent. Which interest rate keeps them?",
    "words": "peg currency crisis fixed reserves trilemma",
+   "real": "pm.currency_peg(country=\"Bolivia\", start=2012).plot(\"data\")",
    "graphs": {
     "interest rate": "The interest rate that defends the peg",
     "price level": "The price level with a fixed exchange rate"
@@ -286,6 +385,7 @@
    "idea": "A higher interest rate abroad makes the currency at home weaker, so net exports and demand rise. Then inflation rises, and the economy adjusts year by year.",
    "change": "R_w=7", "ask": "The real interest rate abroad rises from 5 to 7 percent for nine years. Does output at home rise forever?",
    "words": "net exports currency AS/AD interest rate abroad foreign",
+   "real": "pm.open_economy(country=\"Japan\", start=1981, end=1986).plot(\"data\")",
    "graphs": {
     "diagram": "Aggregate supply and aggregate demand of an open economy",
     "path": "Inflation and output over the years",
@@ -299,6 +399,7 @@
    "idea": "Growth of output has three parts: capital, labor, and total factor productivity. Productivity is what is left, so we calculate it and do not measure it.",
    "change": "g_K=6", "ask": "Capital grows by 6 percent a year, and not by 3 percent, with the same growth of output. What does this mean for productivity?",
    "words": "total factor productivity TFP residual China real data",
+   "real": "pm.growth_accounting(country=\"Japan\").plot(\"data\")",
    "graphs": {
     "contributions": "The three contributions to growth",
     "countries": "Growth accounting for a country of your choice"
@@ -308,6 +409,7 @@
    "idea": "Output per worker, relative to the United States, is the product of three parts: capital, human capital, and productivity. In the poorest countries, productivity is the largest part of the gap.",
    "change": "h=1", "ask": "Human capital rises to the level of the United States. How much of the income gap closes?",
    "words": "income gap human capital TFP productivity real data",
+   "real": "pm.development_accounting(country=\"Bolivia\").plot(\"data\")",
    "graphs": {
     "parts": "Capital, human capital, and productivity of one economy",
     "countries": "The same three parts in 142 countries"
@@ -317,6 +419,7 @@
    "idea": "Near the steady state, the same share of the gap closes every year. With a share of capital of one third, this is about 5 percent a year, and many estimates from data are near 2 percent.",
    "change": "d=0.1", "ask": "Capital wears out twice as fast. Does the economy converge faster or more slowly?",
    "words": "catch up half-life beta sigma convergence real data",
+   "real": "pm.convergence(country=\"Bolivia\").plot(\"data\")",
    "graphs": {
     "path": "The gap to the steady state over the years",
     "speed": "The speed for every share of capital",
@@ -328,6 +431,7 @@
    "idea": "The economy invests in machines and in people. The investment rate then matters more, and convergence is slower, which brings the model closer to the data.",
    "change": "s_K=0.3", "ask": "The investment rate in physical capital rises from 20 to 30 percent. How much higher is output in the new steady state?",
    "words": "Mankiw Romer Weil education schooling",
+   "real": "pm.augmented_solow(country=\"Bolivia\").plot(\"data\")",
    "graphs": {
     "path": "The transition to the new steady state",
     "investment rate": "Income for every investment rate",
@@ -354,7 +458,8 @@
   ["islandia.equations()", "Writes the equations as in the book, with bars over the parameters."],
   ["islandia.steps()", "Writes each equation with its numbers."],
   ["islandia.python()", "Shows the same calculation in plain Python."],
-  ["pm.data(\"growth\")", "Opens the data behind the graphs, such as GDP per person across countries."],
+  ["pm.solow(country=\"Bolivia\").sources()", "Says which numbers come from the data, and which ones from the book."],
+  ["pm.data(\"countries\")", "Opens the table of countries behind the models, one row for each country and year."],
   ["pm.save(islandia.plot(), \"solow.html\")", "Saves a graph as a web page that keeps its sliders."]
  ]
 }

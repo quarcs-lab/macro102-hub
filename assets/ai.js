@@ -9,9 +9,8 @@ document.querySelectorAll('.ai-copy').forEach((b) => b.addEventListener('click',
   }
   setTimeout(() => { b.textContent = label; }, 1500);
 }));
-const tabs = [...document.querySelectorAll('.ai-tab')];
-tabs.forEach((t) => t.addEventListener('click', () => {
-  tabs.forEach((u) => {
+document.querySelectorAll('.ai-tab').forEach((t) => t.addEventListener('click', () => {
+  t.closest('.ai-tabs').querySelectorAll('.ai-tab').forEach((u) => {   // a page can have more than one row of tabs
     const on = u === t;
     u.setAttribute('aria-selected', on);
     document.getElementById(u.getAttribute('aria-controls')).hidden = !on;

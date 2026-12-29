@@ -694,7 +694,7 @@
       const rows = [];
       series.forEach(({ t, n }, k) => {
         if (this.select.value && String(n) !== this.select.value) return;
-        const axis = (a, fallback) => plain((layout[a[0] + "axis" + a.slice(1)] || {}).title?.text || fallback);
+        const axis = (a, fallback) => plain(String((layout[a[0] + "axis" + a.slice(1)] || {}).title?.text || fallback).replace(/<br\s*\/?\s*>/gi, " "));
         const label = (what, i) => Array.isArray(what) ? what[i] : what;
         for (let i = 0; i < Math.min(t.x.length, t.y.length); i++) {
           const x = t.x[i], y = t.y[i];
@@ -812,7 +812,7 @@
       narrow = small;
       if (step !== 0) P.react(chart, data, layout, { responsive: true, displayModeBar: false, scrollZoom: false });
       const axes = [...new Set(data.filter((t) => t.visible !== false && t.visible !== "legendonly").map((t) => {
-        const name = (a, fallback) => plain((layout[a[0] + "axis" + a.slice(1)] || {}).title?.text || fallback);
+        const name = (a, fallback) => plain(String((layout[a[0] + "axis" + a.slice(1)] || {}).title?.text || fallback).replace(/<br\s*\/?\s*>/gi, " "));
         return name(t.xaxis || "x", "horizontal value") + " on the horizontal axis and " + name(t.yaxis || "y", "vertical value") + " on the vertical axis";
       }))];
       byId("chart-description").textContent = axes.join("; ") + ". Open View values to read the points with a keyboard.";
