@@ -54,22 +54,24 @@ def page_fonts(name,lang,body):
  return f'<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@600&text={quote(chars)}&display=swap" rel="stylesheet">'
 I18N={lang:json.loads((R/f'data/i18n/{lang}.json').read_text()) for lang in LANGS}
 HUB='https://quarcs-lab.github.io/macro102-hub/'
+LIBRARY='https://quarcs-lab.github.io/pymacro102/'   # the website of the book's Python library
 def relocate(s):
  """Make the relative links of a page written for the site root work one folder down (es/, ja/).
  index.html and tutors.html exist in every language, so links to them stay in the same folder; ../ is already relative."""
  return re.sub(r'(href|src|data-podcast)="(?!https?:|#|mailto:|data:|//|index\.html|tutors\.html|\.\./)([^"]*)"',r'\1="../\2"',s)
 def page(name,title,description,body,lang='en'):
  S=I18N[lang]; C=S['chrome']; home=name=='index.html'; book=BOOK if lang=='en' else BOOK+lang+'/'
- urls=['index.html',book,'videos.html','podcasts.html','tutors.html','for-ai.html','data-apps.html','figure-apps.html','snapshots.html','digest.html','pymacro102.html']   # the PWT, WEO and GMD Snapshots share one tab (snapshots.html)
+ urls=['index.html',book,'videos.html','podcasts.html','tutors.html','for-ai.html','data-apps.html','figure-apps.html','snapshots.html','digest.html','pymacro102.html',LIBRARY]   # the PWT, WEO and GMD Snapshots share one tab (snapshots.html)
  if lang=='ja': urls[3]='podcasts-ja.html'   # Japanese pages open the Japanese podcasts
- # The menu (assets/look/10-menu.css): Home, Book, three groups and Macro Digest. Each group is a button that opens a small
+ # The menu (assets/look/10-menu.css): Home, Book, Python Library (the website of pymacro102; the hub's own page about it is
+ # in the second group), three groups and Macro Digest. Each group is a button that opens a small
  # panel on wide screens; in the phone menu its name is a heading and its links always show.
  link=[f'<a href="{url}"'+(' aria-current="page"' if url==name else '')+f'>{label}</a>' for label,url in zip(C['nav'],urls)]
  def group(key,label,items):
   current=' is-current' if any(urls[i]==name for i in items) else ''
   return f'<div class="nav-group{current}"><button type="button" class="nav-group-button" aria-expanded="false" aria-controls="menu-{key}">{label}<span class="nav-chevron" aria-hidden="true"></span></button><div class="nav-panel" id="menu-{key}" role="group" aria-label="{label}"><span class="nav-panel-label" aria-hidden="true">{label}</span>{"".join(link[i] for i in items)}</div></div>'
  watch,explore,learn=C['nav_groups']
- links=link[0]+link[1]+group('watch',watch,(2,3))+group('data',explore,(6,7,10,8))+group('ai',learn,(4,5))+link[9]
+ links=link[0]+link[1]+link[11]+group('watch',watch,(2,3))+group('data',explore,(6,7,10,8))+group('ai',learn,(4,5))+link[9]
  extra=('<link rel="stylesheet" href="'+versioned('assets/home.css')+'"><link rel="stylesheet" href="'+versioned('assets/videos.css')+'"><script src="'+versioned('assets/videos.js')+'" defer></script><script src="'+versioned('assets/hero-chart.js')+'" defer></script>') if home else ''   # videos.*: the Video Overview buttons' full-screen player
  if name in ('data-apps.html','figure-apps.html','snapshots.html'): extra='<link rel="stylesheet" href="'+versioned('assets/apps.css')+'">'
  if name=='podcasts.html': extra=player_assets+'<link rel="stylesheet" href="'+versioned('assets/podcasts.css')+'"><script src="'+versioned('assets/podcasts.js')+'" defer></script>'

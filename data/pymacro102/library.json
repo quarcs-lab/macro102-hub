@@ -1,7 +1,7 @@
 {
  "about": "Written by scripts/refresh_pymacro102.py. Do not edit.",
- "version": "0.4.0",
- "commit": "4d736774b8f5806d7c1aac75cda57fc879f1f8ed",
+ "version": "0.6.0",
+ "commit": "f6324d10365199b6641b93302b01ad87c893b3e7",
  "names": [
   "as_ad",
   "augmented_solow",
@@ -259,7 +259,7 @@
     "r*": "0.1",
     "g_Y*": "0.02"
    },
-   "text": "Year 0: investment adds 0.8 to capital per person, and depreciation and population growth take away 0.96. Net investment is −0.16, so capital per person falls. With n = 0.02 instead of 0, capital per person in the steady state falls from 8 to 6.09, and output per person falls from 2 to 1.83.",
+   "text": "Year 0: investment adds 0.8 to capital per person, and depreciation and population growth take away 0.96. The difference is −0.16, so capital per person falls. With n = 0.02 instead of 0, capital per person in the steady state falls from 8 to 6.09, and output per person falls from 2 to 1.83.",
    "investment": "0.8",
    "depreciation": "0.96"
   },
@@ -441,7 +441,8 @@
   ],
   "labor_market": [
    "diagram",
-   "tax"
+   "tax",
+   "tax revenue"
   ],
   "okun_law": [
    "diagram",
@@ -511,5 +512,237 @@
    "price",
    "gains"
   ]
- }
+ },
+ "lessons": [
+  {
+   "group": "Start here",
+   "words": "The first steps with the library. No Python needed.",
+   "lessons": [
+    {
+     "name": "start-here",
+     "title": "Start here: four questions about an economy",
+     "card": "The first lesson, for students who have not used Python before: growth, recessions, prices, and five commands.",
+     "models": [
+      "growth",
+      "solow",
+      "okun_law",
+      "quantity_theory"
+     ]
+    }
+   ]
+  },
+  {
+   "group": "The long run",
+   "words": "Why are some countries rich, and what can a poor one do?",
+   "lessons": [
+    {
+     "name": "capital-or-productivity",
+     "title": "Capital or productivity: what would make a poor country rich?",
+     "card": "A gift of machines, a gift of productivity, and the question why investors do not send all their capital to poor countries.",
+     "models": [
+      "production",
+      "development_accounting",
+      "growth_accounting"
+     ]
+    },
+    {
+     "name": "can-investment-keep-growth-going",
+     "title": "Can a country invest its way to lasting growth?",
+     "card": "Raise the investment rate again and again, and see what happens. Then let some people look for ideas.",
+     "models": [
+      "solow",
+      "romer",
+      "solow_romer"
+     ]
+    },
+    {
+     "name": "which-disaster-leaves-a-scar",
+     "title": "Which disaster leaves a scar?",
+     "card": "An earthquake, a civil war, and an epidemic hit the same island. One of them makes it poorer forever, and one makes the survivors richer for some time.",
+     "models": [
+      "solow",
+      "convergence",
+      "solow_romer"
+     ]
+    },
+    {
+     "name": "do-poor-countries-catch-up",
+     "title": "Two poor countries: why does only one of them catch up?",
+     "card": "Two economies start with the same capital, and one of them hardly grows. Then ask the same question to 110 real countries.",
+     "models": [
+      "solow",
+      "convergence"
+     ]
+    },
+    {
+     "name": "machines-or-schools",
+     "title": "Machines or schools: where should a country invest?",
+     "card": "The same five points of output for machines or for education. Which one pays more, and how long does it take?",
+     "models": [
+      "augmented_solow",
+      "development_accounting"
+     ]
+    },
+    {
+     "name": "why-is-anybody-unemployed",
+     "title": "Why is anybody unemployed in good times?",
+     "card": "Start with a job for everybody, and watch unemployment come back. Then find out which kind of unemployment a policy can reach.",
+     "models": [
+      "bathtub",
+      "labor_market",
+      "okun_law"
+     ]
+    },
+    {
+     "name": "who-pays-when-money-is-printed",
+     "title": "Who pays when a government prints money?",
+     "card": "A deficit without taxes and without loans. Follow the bill until you find the people who pay it.",
+     "models": [
+      "seigniorage",
+      "quantity_theory",
+      "fisher"
+     ]
+    }
+   ]
+  },
+  {
+   "group": "The short run",
+   "words": "What is a recession, and what can a central bank do about it?",
+   "lessons": [
+    {
+     "name": "what-does-a-recession-buy",
+     "title": "What does a recession cost, and what does it buy?",
+     "card": "Lost jobs on one side, lower inflation on the other. Calculate the price of a disinflation, and compare it with the United States of 1980.",
+     "models": [
+      "okun_law",
+      "phillips_curve",
+      "as_ad"
+     ]
+    },
+    {
+     "name": "you-set-the-interest-rate",
+     "title": "You set the interest rate",
+     "card": "You are the central bank of Islandia. Bad news arrives, inflation moves, and your information is wrong.",
+     "models": [
+      "is_curve",
+      "is_mp",
+      "phillips_curve",
+      "as_ad"
+     ]
+    },
+    {
+     "name": "one-oil-shock-three-central-banks",
+     "title": "One oil shock, three central banks",
+     "card": "The same bad news and three answers: patient, normal, and strict. Which one is the best?",
+     "models": [
+      "as_ad",
+      "phillips_curve"
+     ]
+    },
+    {
+     "name": "what-can-a-bank-do-at-zero",
+     "title": "What can a central bank do at a rate of zero?",
+     "card": "The interest rate is at its limit, and output is still too low. Look for other ways out before prices begin to fall.",
+     "models": [
+      "is_mp",
+      "deflationary_spiral",
+      "as_ad"
+     ]
+    },
+    {
+     "name": "which-shock-was-it",
+     "title": "Which shock was it?",
+     "card": "Three recessions and three different reasons. Be the detective, and then open the files of 1974, 1982, and 2009.",
+     "models": [
+      "as_ad",
+      "dsge",
+      "phillips_curve"
+     ]
+    }
+   ]
+  },
+  {
+   "group": "Decisions and policy",
+   "words": "What do families, firms, and governments do, and who pays for it?",
+   "lessons": [
+    {
+     "name": "would-you-spend-a-tax-rebate",
+     "title": "Would you spend a tax rebate?",
+     "card": "The government sends money to everybody. Some people spend all of it, others spend nothing, and both are right.",
+     "models": [
+      "consumption",
+      "is_curve"
+     ]
+    },
+    {
+     "name": "how-far-does-an-interest-rate-reach",
+     "title": "How far does an interest rate reach?",
+     "card": "One decision of the central bank travels to a factory, to the stock market, and to a family. Who feels it most?",
+     "models": [
+      "investment",
+      "stock_price",
+      "consumption",
+      "is_curve"
+     ]
+    },
+    {
+     "name": "can-a-government-borrow-forever",
+     "title": "Can a government borrow forever?",
+     "card": "One government has deficits every year and is safe. Another one owes less and is in danger. Find the difference.",
+     "models": [
+      "government_debt"
+     ]
+    },
+    {
+     "name": "who-gains-from-trade",
+     "title": "Who gains when a country opens its borders?",
+     "card": "The North is better at everything and still trades. Both countries gain, and some people in them lose.",
+     "models": [
+      "trade",
+      "foreign_debt",
+      "labor_market"
+     ]
+    },
+    {
+     "name": "should-a-country-fix-its-exchange-rate",
+     "title": "Should a country fix its exchange rate?",
+     "card": "Three wishes and only two of them come true: a stable currency, open capital markets, and an interest rate of your own.",
+     "models": [
+      "exchange_rate",
+      "currency_peg",
+      "open_economy",
+      "is_mp"
+     ]
+    }
+   ]
+  },
+  {
+   "group": "Evidence, and the whole economy",
+   "words": "How do we know what we know? And how do all parts fit together?",
+   "lessons": [
+    {
+     "name": "do-good-laws-make-a-country-rich",
+     "title": "Do good laws make a country rich?",
+     "card": "Everybody can see that the two go together. Learn how to find out whether one causes the other, on islands where you know the truth.",
+     "models": [
+      "institutions",
+      "production"
+     ]
+    },
+    {
+     "name": "one-crisis-from-start-to-end",
+     "title": "One crisis, from the first day to the last decade",
+     "card": "A bank fails in Islandia. Follow it through six models, and finish with a project of your own.",
+     "models": [
+      "is_mp",
+      "as_ad",
+      "okun_law",
+      "bathtub",
+      "government_debt",
+      "solow"
+     ]
+    }
+   ]
+  }
+ ]
 }

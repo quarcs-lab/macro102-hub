@@ -65,6 +65,8 @@ pm_first = pm_models['solow']; pm_notebook = PMCOLAB + pm_first['notebook'] + '.
 pm_notebooks = len({m['notebook'] for m in pm_models.values()})
 pm_graphs = sum(len(g) for g in PMLIB['models'].values())
 one = PMLIB['start']
+pm_lessons = [l for g in PMLIB['lessons'] for l in g['lessons']]; pm_easy = pm_lessons[0]   # the first one is for students who are new to Python
+pm_lesson = lambda l: PMSITE + 'lessons/' + l['name'] + '.html'
 
 # ---------------------------------------------------------------- hero
 body = ('<section class="ai-hero"><div class="shell ai-hero-grid"><div class="ai-hero-copy">'
@@ -75,7 +77,7 @@ body = ('<section class="ai-hero"><div class="shell ai-hero-grid"><div class="ai
         f'<div class="ai-hero-actions"><a class="button primary" {pm_out(pm_notebook)}>Open in Colab {PM_ARROW}</a>'
         '<a class="button ai-ghost" href="#models">Find your model <span aria-hidden="true">↓</span></a></div>'
         f'<ul class="ai-hero-facts"><li>Version <b>{PMLIB["version"]}</b></li><li><b>{pm_n}</b> models</li>'
-        f'<li><b>{pm_graphs}</b> interactive graphs</li><li><b>{pm_notebooks}</b> chapter notebooks</li><li>Free and open source</li></ul></div>'
+        f'<li><b>{pm_graphs}</b> interactive graphs</li><li><b>{len(pm_lessons)}</b> lessons</li><li><b>{pm_notebooks}</b> chapter notebooks</li><li>Free and open source</li></ul></div>'
         f'<div class="pm-window"><div class="pm-window-bar"><i></i><i></i><i></i><span>Islandia in one line</span></div><pre><code>{pm_color(PM["first"]["code"])}</code></pre>{pm_diagram()}</div>'
         '</div></section>')
 
@@ -90,7 +92,8 @@ start = ('<div class="pm-two">'
          '<li><strong>Check Python.</strong> You need version 3.11 or newer, and Git.</li>'
          '<li><strong>Install the library</strong> with the command below.</li>'
          '<li><strong>Work in Jupyter or VS Code</strong>, where graphs appear below the cell. In a script, <code>.show()</code> opens a graph in your browser.</li></ol>'
-         + pm_code('Terminal', f'pip install {PMINSTALL}') + '</div></div>')
+         + pm_code('Terminal', f'pip install {PMINSTALL}') + '</div></div>'
+         f'<p class="ai-note pm-new"><strong>New to Python?</strong> Begin with the lesson <a {pm_out(pm_lesson(pm_easy))}>{esc(pm_easy["title"])}</a>. It teaches the five commands that you need. You find <a href="#lessons">all lessons</a> below.</p>')
 body += pm_section('start', '01', 'GET STARTED', 'Ready in one minute.', 'Colab is the easiest way, also on a school computer. Everything runs in your browser.', start)
 
 # ---------------------------------------------------------------- 02 first graph
@@ -159,12 +162,13 @@ body += pm_section('change', '04', 'CHANGE ONE THING', 'Trace a change from befo
 def pm_row(name, m):
     ch, place = byid[m['chapter']], pm_place(m['chapter'])
     items = ''.join(f'<li><code>{esc(".plot()" if i == 0 else f".plot({chr(34)}{g}{chr(34)})")}</code><span>{esc(m["graphs"][g])}</span></li>' for i, g in enumerate(PMLIB['models'][name]))
+    lessons = ''.join(f'<li><a {pm_out(pm_lesson(l))}>{esc(l["title"])}</a></li>' for l in pm_lessons if name in l['models'])
     code = f'pm.{name}({m.get("start", "")}).change({m["change"]}).plot(steps=True)'
     words = ' '.join([name, name.replace('_', ' '), m['title'], m['question'], m['idea'], place, ch['title'], m['words'], *m['graphs'].values()]).lower()
     return (f'<details class="ai-details pm-model" id="model-{name}" data-part="{esc(ch["group"])}" data-words="{esc(words)}"><summary><span class="pm-place">{place}</span>'
             f'<span class="pm-name"><strong>{esc(m["title"])}</strong><small>{esc(m["question"])}</small></span><code>pm.{name}()</code><span class="ai-chev" aria-hidden="true"></span></summary>'
             f'<div class="ai-details-body"><p class="ai-note">{esc(m["idea"])}</p><p class="pm-ask"><strong>Predict first.</strong> {esc(m["ask"])}</p>' + pm_code('Then run this', code, 'one change, step by step')
-            + f'<h4>Its graphs</h4><ul class="pm-graphs">{items}</ul>'
+            + f'<h4>Its graphs</h4><ul class="pm-graphs">{items}</ul>' + (f'<h4>Lessons that use it</h4><ul class="pm-uses">{lessons}</ul>' if lessons else '') +
             f'<div class="pm-links"><a class="button primary" {pm_out(PMCOLAB + m["notebook"] + ".ipynb")}>{place} in Colab {PM_ARROW}</a><a class="button ai-ghost" {pm_out(PMCOLAB + "reference/" + name + ".ipynb")}>Only this function {PM_ARROW}</a>'
             f'<a class="button ai-ghost" {pm_out(PMSITE + "models/" + name + ".html")}>Live graphs {PM_ARROW}</a><a class="button ai-ghost" {pm_out(ch["book"])}>Read {place} {PM_ARROW}</a></div></div></details>')
 parts = list(dict.fromkeys(byid[m['chapter']]['group'] for m in pm_models.values()))
@@ -182,12 +186,26 @@ for g in parts:
 cards += '<p class="pm-none" hidden>No model has these words. Try a shorter word, such as <b>tax</b> or <b>debt</b>.</p>'
 commands = ''.join(f'<tr><td><code>{pm_color(c)}</code></td><td>{esc(w)}</td></tr>' for c, w in PM['commands'])
 library_ = (f'{finder}<div class="pm-models">{cards}</div><p class="ai-note pm-status"><strong>Version {PMLIB["version"]}</strong> covers every chapter of the book that has a model. Chapters 1, 2, 10, and 21 have none. Names can still change. '
+            'In a few places, the library goes further than the book or uses newer data, and its graphs and pages say so. '
             f'The <a {pm_out(PMSITE + "changelog.html")}>changelog</a> lists what is new.</p>'
             '<details class="ai-details" id="commands"><summary><span><strong>The commands of every model</strong><small>Tables, simulations, comparisons, and files</small></span><span class="ai-chev" aria-hidden="true"></span></summary><div class="ai-details-body">'
             f'<p class="ai-note">These lines use <code>islandia = pm.solow(k0=2.7)</code> from above.</p><div class="ai-table pm-commands"><table><thead><tr><th scope="col">Code</th><th scope="col">What it does</th></tr></thead><tbody>{commands}</tbody></table></div></div></details>')
 body += pm_section('models', '05', 'WHAT IT HOLDS', 'Find the model for your question.', f'The library has {pm_n} models, in the order of the book. Search for a word or a chapter, and open a model to see what it can show you.', library_)
 
-# ---------------------------------------------------------------- 06 where next
+# ---------------------------------------------------------------- 06 the lessons of the library's website, by group
+def pm_story(l, main=False):
+    colab = PMCOLAB + 'lessons/' + l['name'] + '.ipynb'
+    return (f'<li><div><strong>{esc(l["title"])}</strong><span>{esc(l["card"])}</span></div><p class="pm-links"><a class="button {"primary" if main else "ai-ghost"}" {pm_out(pm_lesson(l))}>Read the lesson {PM_ARROW}</a>'
+            f'<a class="button ai-ghost" {pm_out(colab)}>Open in Colab {PM_ARROW}</a></p></li>')
+stories = f'<ul class="pm-stories pm-stories-first">{pm_story(pm_easy, True)}</ul>'
+for g in PMLIB['lessons']:
+    rest = [l for l in g['lessons'] if l is not pm_easy]
+    if rest:
+        stories += (f'<details class="ai-details pm-lessons"><summary><span><strong>{esc(g["group"])} <em>{len(rest)} lessons</em></strong><small>{esc(g["words"])}</small></span><span class="ai-chev" aria-hidden="true"></span></summary>'
+                    f'<div class="ai-details-body"><ul class="pm-stories">{"".join(pm_story(l) for l in rest)}</ul></div></details>')
+body += pm_section('lessons', '06', 'LESSONS', 'Begin with a question.', 'A chapter notebook follows one chapter of the book. A lesson follows one question through the models of several chapters: you predict, you move a graph, and then you explain. Each lesson has its own notebook.', stories)
+
+# ---------------------------------------------------------------- 07 where next
 ref = PMCOLAB + 'reference/'
 apps_url = byid[pm_first['chapter']]['apps']['model']['url']
 nexts = [('Read the chapter', byid[pm_first['chapter']]['book'], 'The story, the equations, and the figures behind the Solow model.'),
@@ -199,7 +217,7 @@ nexts = [('Read the chapter', byid[pm_first['chapter']]['book'], 'The story, the
 next_ = ('<div class="pm-next">' + ''.join(f'<a class="ai-card" {pm_out(u)}><strong>{esc(t)} {PM_ARROW}</strong><span>{esc(d)}</span></a>' for t, u, d in nexts) + '</div>'
          f'<p class="ai-note">The library has <a {pm_out(PMSITE)}>its own website</a> with all functions, and its <a {pm_out(PMREPO)}>source code</a> is on GitHub under the MIT license. '
          f'If you use it in your work, please <a {pm_out(PMREPO + "/blob/main/CITATION.cff")}>cite it</a>. Something does not work? <a {pm_out(PMREPO + "/issues")}>Tell us on GitHub</a>.</p>')
-body += pm_section('next', '06', 'WHERE NEXT', 'Keep going.', 'Take the model to the book, to a notebook, or to an economy of your own.', next_)
+body += pm_section('next', '07', 'WHERE NEXT', 'Keep going.', 'Take the model to the book, to a notebook, or to an economy of your own.', next_)
 
-page('pymacro102.html', 'Python Library', 'pymacro102, the Python library of the book: open it in Colab, draw the first interactive graph, type the equations of a model, and trace a change from before to after.',
+page('pymacro102.html', 'Python Library Guide', 'pymacro102, the Python library of the book: open it in Colab, draw the first interactive graph, type the equations of a model, and trace a change from before to after.',
      '<div class="ai-page pm-page">' + body + '</div>')

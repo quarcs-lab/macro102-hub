@@ -11,6 +11,13 @@ html.light .tk-root{--us:#16528c;--ea:#008070;--jp:#7fb23a;--bo:#008070;--bo2:#b
 /* China (issue #19): blue, then red, then amber (hand-entered); one-series charts in plum */
 #cn_growth .tk-s1,#cn_rate .tk-s1,#cn_trade .tk-s1,#cn_saving .tk-s1{--c:var(--cn1)}#cn_rate .tk-s2,#cn_trade .tk-s2,#cn_saving .tk-s2,#cn_growth .tk-s2{--c:var(--cn3)}#cn_rate .tk-s3{--c:var(--cn2)}#cn_ca .tk-s1,#cn_fx .tk-s1{--c:var(--cn4)}
 
+/* the two international groups: one color per economy, or by order for the parts of one total. Checked with a color-vision
+   test; six lines cannot all be told apart by color, so these charts also name each line at its end (tk-end) */
+.tk-root{--i-us:#5aa0d8;--i-ea:#2bb3a0;--i-jp:#a3d65c;--i-cn:#ff6b6b;--i-cl:#b79cf0;--i-bo:#f5b942;--p1:#5aa0d8;--p2:#9fdcf7;--p3:#f5b942;--p4:#b79cf0}
+html.light .tk-root{--i-us:#16528c;--i-ea:#008070;--i-jp:#7fb23a;--i-cn:#b3202c;--i-cl:#7a5cc4;--i-bo:#8a5a00;--p1:#16528c;--p2:#3f9bd1;--p3:#d08a10;--p4:#7a5cc4}
+.tk-c-us{--c:var(--i-us)}.tk-c-ea{--c:var(--i-ea)}.tk-c-jp{--c:var(--i-jp)}.tk-c-cn{--c:var(--i-cn)}.tk-c-cl{--c:var(--i-cl)}.tk-c-bo{--c:var(--i-bo)}
+.tk-p1{--c:var(--p1)}.tk-p2{--c:var(--p2)}.tk-p3{--c:var(--p3)}.tk-p4{--c:var(--p4)}
+
 /* hero: the apps pages' hero (apps.css) with the tracker illustration and the latest readings */
 .tk-feature{padding-bottom:22px}
 .tk-hero-img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:12px;border:1px solid var(--line);margin-bottom:16px}
@@ -27,7 +34,7 @@ html.light .tk-root{--us:#16528c;--ea:#008070;--jp:#7fb23a;--bo:#008070;--bo2:#b
 .tk-picker button{display:inline-flex;align-items:center;gap:7px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:6px 13px;font-size:14px;color:var(--muted)}
 .tk-picker button[aria-pressed=true]{color:var(--text);border-color:var(--blue)}
 .tk-picker button[aria-pressed=false] .tk-dot{opacity:.3}
-.tk-dot{width:9px;height:9px;border-radius:50%;display:inline-block}.tk-us{background:var(--us)}.tk-ea{background:var(--ea)}.tk-jp{background:var(--jp)}
+.tk-dot{width:9px;height:9px;border-radius:50%;display:inline-block}.tk-us{background:var(--i-us)}.tk-ea{background:var(--i-ea)}.tk-jp{background:var(--i-jp)}.tk-cn{background:var(--i-cn)}.tk-cl{background:var(--i-cl)}.tk-bo{background:var(--i-bo)}
 .tk-toc{display:flex;flex-wrap:wrap;gap:6px}
 .tk-toc a{font-size:13px;padding:5px 11px;border:1px solid var(--line);border-radius:20px;color:var(--muted)}
 .tk-toc a:hover{color:var(--text);border-color:var(--blue)}
@@ -42,11 +49,26 @@ html.light .tk-root{--us:#16528c;--ea:#008070;--jp:#7fb23a;--bo:#008070;--bo2:#b
 .tk-banner .eyebrow{margin-bottom:10px}
 .tk-banner h2{font-size:30px;letter-spacing:-.045em;font-weight:550;line-height:1.2;margin-bottom:10px}
 .tk-banner p:last-child{font-size:15px;color:var(--muted);line-height:1.8;margin:0;max-width:520px}
+.tk-inside{display:flex;flex-wrap:wrap;gap:6px;margin:-6px 0 20px}
+.tk-inside a{font-size:13px;padding:5px 11px;border:1px solid var(--line);border-radius:20px;color:var(--muted)}
+.tk-inside a:hover{color:var(--text);border-color:var(--blue)}
+/* what moved: the two tables of the international groups (scripts/international.py) */
+.tk-moved{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 24px;margin-bottom:22px;box-shadow:var(--shadow)}
+.tk-moved h3{font-size:20px;letter-spacing:-.03em;font-weight:600;margin:0 0 4px}
+.tk-moved>p{font-size:14px;line-height:1.7;color:var(--muted);margin:0 0 10px;max-width:760px}
+.tk-scroll{overflow-x:auto}
+.intl-table{border-collapse:collapse;width:100%;font-size:15px}
+.intl-table th,.intl-table td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.intl-table tr>:first-child{text-align:left;padding-left:0}
+.intl-table thead th{font-size:13px;font-weight:600;color:var(--muted)}
+.intl-table tbody th{font-weight:600}
+.intl-table tbody tr:last-child>*{border-bottom:0}
 .tk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 .tk-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 24px 18px;min-width:0;scroll-margin-top:150px;box-shadow:var(--shadow);position:relative;overflow:hidden}
 .tk-card::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--blue),var(--lavender))}
 .tk-group-bolivia .tk-card::before{background:linear-gradient(90deg,var(--bo),var(--bo2))}
 .tk-group-chile .tk-card::before{background:linear-gradient(90deg,var(--cu),var(--cl4))}
+.tk-group-fx .tk-card::before,.tk-group-bop .tk-card::before{background:linear-gradient(90deg,var(--i-us),var(--i-ea))}
 .tk-group-china .tk-card::before{background:linear-gradient(90deg,var(--cn4),var(--cn1))}
 .tk-card header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:6px}
 .tk-card h3{font-size:20px;letter-spacing:-.03em;font-weight:600;margin:0}
@@ -64,6 +86,7 @@ html.light .tk-root{--us:#16528c;--ea:#008070;--jp:#7fb23a;--bo:#008070;--bo2:#b
 .tk-svg .tk-axis,.tk-svg .tk-tick{stroke:var(--muted);stroke-opacity:.6}
 .tk-svg text{font:11px Inter,system-ui,sans-serif;fill:var(--muted)}
 .tk-svg .tk-ylab{text-anchor:end}.tk-svg .tk-xlab{text-anchor:middle}
+.tk-svg .tk-end{font-size:12px;font-weight:600;fill:var(--text)}
 .tk-svg .tk-line{fill:none;stroke:var(--c);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
 .tk-svg .tk-line.tk-dash{stroke-dasharray:5 4;stroke-width:1.6}
 .tk-svg .tk-pt{fill:var(--c);fill-opacity:0;stroke:none}
@@ -79,6 +102,7 @@ html.light .tk-root{--us:#16528c;--ea:#008070;--jp:#7fb23a;--bo:#008070;--bo2:#b
 .tk-freq{grid-column:2/4;font-size:13px;color:var(--muted);margin-top:-4px}
 .tk-why{font-size:14px;line-height:1.7;margin:14px 0 6px}
 .tk-note{font-size:13px;line-height:1.7;color:var(--muted);margin:0 0 8px}
+.tk-book{font-size:13px;line-height:1.7;margin:0 0 8px}.tk-book span{font-weight:650;color:var(--muted);margin-right:4px}.tk-book a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
 .tk-sources summary{font-size:13px;font-weight:600;color:var(--blue);cursor:pointer}
 .tk-sources ul{margin:8px 0 0;padding-left:18px;font-size:13px;line-height:1.7;color:var(--muted)}
 .tk-sources a{color:var(--blue)}
@@ -87,4 +111,7 @@ html.light .tk-root{--us:#16528c;--ea:#008070;--jp:#7fb23a;--bo:#008070;--bo2:#b
 
 @media (max-width:1100px){.tk-grid{grid-template-columns:1fr}}
 @media (max-width:850px){.tk-banner.has-art{grid-template-columns:1fr}.tk-banner img{max-height:200px}.tk-controls{top:64px}}
-@media (max-width:560px){.tk-card{padding:18px 14px 14px}.tk-stats{grid-template-columns:repeat(2,1fr)}.tk-banner>div{padding:20px}.tk-banner h2{font-size:24px}.tk-toc{display:none}.tk-plotly{height:340px}.tk-plot.is-live{min-height:340px}}
+@media (max-width:560px){.tk-moved{padding:16px 14px}.tk-inside{display:none}
+.intl-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.intl-table tr{display:grid;grid-template-columns:repeat(6,1fr);padding:10px 0;border-bottom:1px solid var(--line)}.intl-table tbody tr:last-child{border-bottom:0}.intl-table tbody th{grid-column:1/-1;font-size:16px}.intl-table th,.intl-table td{border:0;padding:3px 0;text-align:left;grid-column:span 2}.intl-table td:nth-child(-n+3),.intl-4 td{grid-column:span 3}
+.tk-controls{padding:8px 0}.tk-picker{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none}.tk-picker>*{flex:none}.intl-table td::before{content:attr(data-l);display:block;font-size:13px;color:var(--muted)}
+.tk-card{padding:18px 14px 14px}.tk-stats{grid-template-columns:repeat(2,1fr)}.tk-banner>div{padding:20px}.tk-banner h2{font-size:24px}.tk-toc{display:none}.tk-plotly{height:340px}.tk-plot.is-live{min-height:340px}}

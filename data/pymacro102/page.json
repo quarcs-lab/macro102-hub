@@ -94,12 +94,12 @@
    }},
   "labor_market": {"chapter": "ch07", "notebook": "ch07-the-labor-market-wages-and-unemployment", "title": "The labor market",
    "question": "What decides how many people work, and what they earn?",
-   "idea": "The wage brings labor demand and labor supply together. A tax puts a wedge between the two, and a rigid wage leaves some people without a job.",
+   "idea": "The wage brings labor demand and labor supply together. A tax puts a wedge between the two, and firms and workers share it. A rigid wage leaves some people without a job.",
    "change": "a_d=80", "ask": "Labor demand falls by 20 at every wage. Do the wage and employment both fall? By 20 each?",
    "words": "wage employment tax rigid wage minimum wage jobs supply demand",
    "graphs": {
     "diagram": "Labor demand, labor supply, and the equilibrium",
-    "tax": "Employment for every tax rate"
+    "tax": "Employment for every tax rate", "tax revenue": "The tax revenue for every tax rate"
    }},
   "bathtub": {"chapter": "ch07", "notebook": "ch07-the-labor-market-wages-and-unemployment", "title": "The bathtub model of unemployment",
    "question": "Why is there always some unemployment?",
@@ -109,7 +109,7 @@
    "graphs": {
     "flows": "Inflow, outflow, and the unemployment rate",
     "path": "The unemployment rate, month by month",
-    "natural rate": "The natural rate for every job finding rate"
+    "natural rate": "The natural rate for every job separation rate"
    }},
   "quantity_theory": {"chapter": "ch08", "notebook": "ch08-inflation", "title": "The quantity theory of money",
    "question": "What makes prices rise year after year?",
@@ -119,7 +119,7 @@
    "graphs": {
     "inflation": "Money growth and inflation",
     "price level": "The price level over the years",
-    "countries": "Money growth and inflation in 128 countries"
+    "countries": "Money growth and inflation in 147 countries"
    }},
   "seigniorage": {"chapter": "ch08", "notebook": "ch08-inflation", "title": "Seigniorage",
    "question": "How much inflation does a government need to pay for a deficit with new money?",
@@ -187,7 +187,7 @@
     "diagram": "Aggregate supply and aggregate demand, year by year",
     "path": "Inflation and output over the years",
     "loop": "The loop of output and inflation",
-    "interest rate": "The interest rate of the central bank"
+    "interest rate": "The interest rate of the central bank, and the rate that firms pay when there is a risk premium"
    }},
   "deflationary_spiral": {"chapter": "ch14", "notebook": "ch14-financial-crises-and-the-short-run-model", "title": "The deflationary spiral",
    "question": "Why can falling prices make a crisis worse and worse?",
@@ -199,7 +199,7 @@
    }},
   "dsge": {"chapter": "ch15", "notebook": "ch15-dsge-models-the-frontier-of-business-cycle-research", "title": "A simple DSGE model",
    "question": "What moves employment and wages from one quarter to the next?",
-   "idea": "A shock to productivity shifts labor demand, and then it fades quarter by quarter. With a sticky wage, employment moves by more. The model takes consumption as given.",
+   "idea": "A shock to productivity shifts labor demand, and then it fades quarter by quarter. With a sticky wage, employment moves by more until the wage catches up. The model takes consumption as given.",
    "change": "A=0.9", "ask": "Productivity falls by 10 percent. Does output fall by 10 percent, by less, or by more?",
    "words": "business cycle productivity shock sticky wage impulse response real business cycle",
    "graphs": {
@@ -305,7 +305,7 @@
    }},
   "development_accounting": {"chapter": "appD", "notebook": "appD-growth-and-development-accounting", "title": "Development accounting",
    "question": "Why are some countries so much poorer than the United States?",
-   "idea": "Output per worker, relative to the United States, is the product of three parts: capital, human capital, and productivity. In the poorest countries, productivity explains the largest part of the gap.",
+   "idea": "Output per worker, relative to the United States, is the product of three parts: capital, human capital, and productivity. In the poorest countries, productivity is the largest part of the gap.",
    "change": "h=1", "ask": "Human capital rises to the level of the United States. How much of the income gap closes?",
    "words": "income gap human capital TFP productivity real data",
    "graphs": {
@@ -314,14 +314,14 @@
    }},
   "convergence": {"chapter": "appE", "notebook": "appE-growth-and-convergence-across-countries", "title": "The speed of convergence",
    "question": "How fast does an economy close the gap to its steady state?",
-   "idea": "Near the steady state, the same share of the gap closes every year. With a share of capital of one third, this is about 5 percent a year, and the data show a speed near 2 percent.",
+   "idea": "Near the steady state, the same share of the gap closes every year. With a share of capital of one third, this is about 5 percent a year, and many estimates from data are near 2 percent.",
    "change": "d=0.1", "ask": "Capital wears out twice as fast. Does the economy converge faster or more slowly?",
    "words": "catch up half-life beta sigma convergence real data",
    "graphs": {
     "path": "The gap to the steady state over the years",
     "speed": "The speed for every share of capital",
     "countries": "Do poor countries grow faster? 84 countries",
-    "dispersion": "Are incomes becoming more equal? 84 countries"
+    "dispersion": "Do the average incomes of countries move closer together? 84 countries"
    }},
   "augmented_solow": {"chapter": "appF", "notebook": "appF-augmented-solow-growth-model", "title": "The Solow model with human capital",
    "question": "Does human capital explain the income gap between countries?",

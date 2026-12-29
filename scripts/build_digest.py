@@ -15,6 +15,11 @@ LANG_NAMES = {'en': 'English', 'es': 'Español', 'ja': '日本語'}
 SUMMARY_LABELS = {'en': ('What the model says', 'Takeaway', {'World': 'World', 'U.S.': 'U.S.', 'Japan': 'Japan', 'China': 'China', 'Bolivia': 'Bolivia', 'Chile': 'Chile'}),
                   'es': ('Lo que dice el modelo', 'Para recordar', {'World': 'Mundo', 'U.S.': 'EE. UU.', 'Japan': 'Japón', 'China': 'China', 'Bolivia': 'Bolivia', 'Chile': 'Chile'}),
                   'ja': ('モデルの見方', 'ポイント', {'World': '世界', 'U.S.': '米国', 'Japan': '日本', 'China': '中国', 'Bolivia': 'ボリビア', 'Chile': 'チリ'})}
+# the international economy section of a digest (exchange rates and the balance of payments; required from 4 Jan 2027,
+# scripts/international.py writes it into the digest's page): its labels in each language
+INTL_LABELS = {'en': ('International economy', 'Exchange rates', 'Balance of payments', 'What the model says'),
+               'es': ('Economía internacional', 'Tipos de cambio', 'Balanza de pagos', 'Lo que dice el modelo'),
+               'ja': ('国際経済', '為替レート', '国際収支', 'モデルの見方')}
 VERDICTS = {'held': 'positive', 'partly held': 'mixed', 'did not hold': 'negative', 'too early to tell': 'open'}
 for d in DIGESTS:   # scripts/check_digests.py checks the same fields with clearer messages
     assert (R / d['page'] / 'index.html').is_file() and (R / d['notebook']).is_file(), d['id']
@@ -25,7 +30,7 @@ for d in DIGESTS:   # scripts/check_digests.py checks the same fields with clear
     for f in d.get('followups', []): assert f['verdict'] in VERDICTS, (d['id'], f['verdict'])
 by_digest = {d['id']: d for d in DIGESTS}
 latest = DIGESTS[0]
-used = sorted({ch for d in DIGESTS for c in d['cases'] for ch in c['chapters']})
+used = sorted({ch for d in DIGESTS for c in d['cases'] + ([d['international']] if d.get('international') else []) for ch in c['chapters']})
 ext = 'target="_blank" rel="noopener"'
 # Illustrations from assets/art/ (made with OpenAI image generation, issue #10): a banner on the latest digest and one
 # picture per economy. Each is used only if its file is there, so the page builds without them.
@@ -64,6 +69,10 @@ def summaries(d, open_):
             t = c if l == 'en' else c['i18n'][l]
             items += (f'<li><span class="economy economy-{eco_class[c["economy"]]}">{esc(names[c["economy"]])}</span><div><p class="summary-headline">{esc(t["headline"])}</p>'
                       f'<p><strong>{says}:</strong> {esc(t["model_says"])}</p><p><strong>{take}:</strong> {esc(t["takeaway"])}</p></div></li>')
+        if d.get('international'):
+            t = d['international'] if l == 'en' else d['international']['i18n'][l]; name, fx, bop, model = INTL_LABELS[l]
+            items += (f'<li class="summary-intl"><span class="economy economy-intl">{name}</span><div><p class="summary-headline">{esc(t["headline"])}</p><p><strong>{fx}:</strong> {esc(t["exchange_rates"])}</p>'
+                      f'<p><strong>{bop}:</strong> {esc(t["balance_of_payments"])}</p><p><strong>{model}:</strong> {esc(t["model_says"])}</p></div></li>')
         panels += f'<div class="summary-panel" data-lang="{l}" lang="{l}"><ul>{items}</ul></div>'
     return (f'<details class="digest-summaries"{" open" if open_ else ""}><summary><span>Case summaries</span><span class="summary-langs" lang="en">English · Español · 日本語</span></summary>'
             f'<div class="summary-switch" role="group" aria-label="Language of the case summaries" hidden>{tabs}</div>{panels}</details>')
@@ -135,8 +144,8 @@ else:
 track = ('<section class="digest-section shell" id="what-next" aria-labelledby="next-title"><div class="digest-heading"><div><p class="eyebrow">Follow the story</p>'
          '<h2 id="next-title">What happened next. <span>And the longer line.</span></h2></div><p>Every case ends with a prediction from its model. A few weeks later, a digest goes back to one of them and checks it against what happened: held, partly held, did not hold, or too early to tell.</p></div>'
          + fu_body +
-         '<a class="tracker-teaser" href="tracker.html"><span class="eyebrow">Macro Tracker</span><strong>The rates, prices and exchange rates behind every digest, on one page</strong>'
-         '<span>Fed, ECB and Bank of Japan policy rates, inflation in the U.S., the euro area and Japan, the yen, China’s growth, lending rate, inflation, trade, saving and yuan, Bolivia’s reserves, inflation and exchange rate, and Chile’s policy rate, inflation, peso and copper price, with sources and dates.</span>'
+         '<a class="tracker-teaser" href="tracker.html"><span class="eyebrow">Macro Tracker</span><strong>The rates, prices, exchange rates and balances of payments behind every digest, on one page</strong>'
+         '<span>Fed, ECB and Bank of Japan policy rates, inflation in the U.S., the euro area and Japan, exchange rates, current accounts, trade balances and net foreign assets, China’s growth, lending rate, inflation, trade and saving, Bolivia’s reserves, inflation and exchange rate, and Chile’s policy rate, inflation, peso and copper price, with sources and dates.</span>'
          '<span class="digest-launch-arrow" aria-hidden="true">→</span></a></section>')
 
 uses = [
@@ -153,6 +162,11 @@ for d in DIGESTS:
     day, year = date_parts(d)
     search = ' '.join([d['week'], d['title'], d['summary'], *[' '.join([c['economy'], c['headline'], c['model'], c['model_says'], c['takeaway'], *[c['i18n'][l][k] for l in ('es', 'ja') for k in ('headline', 'model_says', 'takeaway')], *[byid[ch]['label'] + ' ' + byid[ch]['title'] for ch in c['chapters']]]) for c in d['cases']]])
     cases = ''.join(f'<li data-economy="{esc(c["economy"])}" data-chapters="{" ".join(c["chapters"])}">{tag(c["economy"])}<span class="case-headline">{esc(c["headline"])}</span><span class="case-chapters">{chapter_links(c)}<span class="case-checked"> · Sources checked on {day_label(c["sources_checked"])}</span></span></li>' for c in d['cases'])
+    if d.get('international'):
+        x = d['international']; links = ', '.join(f'<a href="{esc(byid[ch]["book"])}" {ext}>{short(ch)}</a>' for ch in x['chapters'])
+        cases += (f'<li class="case-intl" data-economy="International economy" data-chapters="{" ".join(x["chapters"])}"><span class="economy economy-intl">International economy</span><span class="case-headline">{esc(x["headline"])}</span><span class="case-chapters">{links} · exchange rates and the balance of payments'
+                  f'<span class="case-checked"> · Sources checked on {day_label(x["sources_checked"])}</span></span></li>')
+        search += ' ' + ' '.join([INTL_LABELS['en'][0], *[t[k] for t in (x, x['i18n']['es'], x['i18n']['ja']) for k in ('headline', 'exchange_rates', 'balance_of_payments', 'model_says')]])
     fus = ''.join(followup_html(f) for f in d.get('followups', []))
     entries += (f'<article class="digest-entry" id="digest-{esc(d["id"])}" aria-labelledby="digest-{esc(d["id"])}-title" data-search="{esc(search)}" '
                 f'data-economies="{esc("|".join(c["economy"] for c in d["cases"]))}" data-chapters="{" ".join(sorted({ch for c in d["cases"] for ch in c["chapters"]}))}">'

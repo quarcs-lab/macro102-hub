@@ -5,7 +5,7 @@
     python3 scripts/build_site.py && python3 scripts/check_site.py
 
 It reads data/pymacro102/page.json (the words and the code, written by hand) and writes
-  data/pymacro102/library.json   the version, the names, and the numbers of the library
+  data/pymacro102/library.json   the version, the names, the numbers, and the lessons of the library
   assets/pymacro102/*.html       the live graphs, exactly as pm.save() writes them
 An example that no longer runs, a graph without a description, or a model without an entry in page.json stops the script,
 so the page cannot promise something that the library does not have. It needs NumPy and pandas. Plotly for Python is used by
@@ -114,6 +114,16 @@ for n in found:
     for f in [f"notebooks/{card['notebook']}.ipynb", f'notebooks/reference/{n}.ipynb', f'notebooks/reference/learn-{n}.ipynb']:
         if not (LIB / f).is_file(): problems.append(f'pm.{n}(): {f} is not in the library')
     library['models'][n] = graphs
+# the lessons of the library's website: the title, the words of the card, and the models of each one
+import importlib.util
+spec = importlib.util.spec_from_file_location('pm_lessons', LIB / 'tools/lessons.py')
+sys.modules['pm_lessons'] = lessons = importlib.util.module_from_spec(spec); spec.loader.exec_module(lessons)
+story = {s.name: s for s in lessons.STORIES}
+library['lessons'] = [{'group': g.name, 'words': g.words, 'lessons': [{'name': n, 'title': story[n].title, 'card': story[n].card, 'models': story[n].models} for n in g.lessons]} for g in lessons.GROUPS]
+for n, s in story.items():
+    if not (LIB / f'notebooks/lessons/{n}.ipynb').is_file(): problems.append(f'the lesson {n} has no notebook in the library')
+    if not any(n in g.lessons for g in lessons.GROUPS): problems.append(f'the lesson {n} is in no group')
+    problems += [f'the lesson {n} uses pm.{m}(), and the library does not have it' for m in s.models if m not in found]
 problems += [f'page.json describes pm.{n}(), and the library does not have it' for n in PAGE['models'] if n not in found]
 if problems:
     print('\n'.join(problems)); sys.exit(1)

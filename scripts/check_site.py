@@ -189,8 +189,8 @@ for lang in ('','es/','ja/'):
   if not (f.parent/m.group(1)).resolve().is_file():errors.append(f'{lang}tutors.html: missing image {m.group(1)}')
   if 'alt="' not in m.group(0) or 'alt=""' in m.group(0) and '/tutors/' in m.group(1):errors.append(f'{lang}tutors.html: no alt text on {m.group(1)}')
  if 'notebook.google.com/notebook/' not in t:errors.append(f'{lang}tutors.html: no link to the notebook')
-# The Python Library page (scripts/build_pymacro102.py): it shows the version of data/pymacro102/library.json, every live graph is
-# there, every pm. name on it exists in the library, and every page's menu has it after Model Apps
+# The Python Library page (scripts/build_pymacro102.py): it shows the version of data/pymacro102/library.json, every live graph and
+# every lesson is there, every pm. name on it exists in the library, and every page's menu has it after Model Apps
 pm_page=(R/'pymacro102.html').read_text() if (R/'pymacro102.html').is_file() else ''
 pm_lib=json.loads((R/'data/pymacro102/library.json').read_text())
 if f'Version <b>{pm_lib["version"]}</b>' not in pm_page:errors.append('pymacro102.html: does not show the version of data/pymacro102/library.json')
@@ -198,6 +198,8 @@ pm_frames=re.findall(r'<iframe class="pm-graph" src="([^"?]+)',pm_page)
 if sorted(pm_frames)!=sorted([pm_lib['first']['file'],*(c['file'] for c in pm_lib['changes'].values())]):errors.append('pymacro102.html: its live graphs are not those of data/pymacro102/library.json; run scripts/refresh_pymacro102.py')
 pm_rows=re.findall(r'<details class="ai-details pm-model" id="model-(\w+)"',pm_page)
 if sorted(pm_rows)!=sorted(pm_lib['models']):errors.append('pymacro102.html: its list of models is not the one of data/pymacro102/library.json')
+pm_said=set(re.findall(r'pymacro102/lessons/([\w-]+)\.html"',pm_page)); pm_have={l['name'] for g in pm_lib['lessons'] for l in g['lessons']}
+if pm_said!=pm_have:errors.append(f'pymacro102.html: its lessons are not those of data/pymacro102/library.json ({", ".join(sorted(pm_said^pm_have))})')
 pm_text=re.sub(r'<[^>]+>','',pm_page)
 for x in re.findall(r'\{[^{}]*\}',pm_text):errors.append(f'pymacro102.html: {x} has no number')
 for n in set(re.findall(r'\bpm\.(?!learn\b)(\w+)',pm_text)):
@@ -207,6 +209,7 @@ for n in set(re.findall(r'\bpm\.learn\.(\w+)',pm_text)):
 for f in [*R.glob('*.html'),*(R/l/n for l in ('es','ja') for n in ('index.html','tutors.html'))]:
  nav=re.search(r'<nav id="navigation".*?</nav>',f.read_text(),re.S)
  if not nav or not re.search(r'href="(\.\./)?figure-apps\.html"[^<]*>[^<]*</a><a href="(\.\./)?pymacro102\.html"',nav.group(0)):errors.append(f'{f.name}: the menu lacks the Python Library page after Model Apps')
+ if not nav or not re.search(r'href="https://quarcs-lab\.github\.io/macro102-site/[^"]*"[^<]*>[^<]*</a><a href="https://quarcs-lab\.github\.io/pymacro102/"',nav.group(0)):errors.append(f'{f.name}: the menu lacks the Python library website after Book')
 if a.remote:
  urls={r[key] for r in resources for key in ('book','slides','mindmap')}|{app['url'] for r in resources for app in r['apps'].values()}|{ep['audio_sources'][0]['src'] for ep in config['episodes']}
  def check(url):
