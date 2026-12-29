@@ -87,6 +87,9 @@ def big_mac(root):   # the releases of big_mac.csv: {date: {economy: row}}
     return out
 
 
+def month_name(m): return datetime.date(int(m[:4]), int(m[5:7]), 1).strftime('%B %Y')
+
+
 def price(r): v = float(r['local_price']); return f'{v:,.0f} {r["currency"]}' if r['currency'] in ('yen', 'pesos') else f'{v:,.2f} {r["currency"]}'
 
 
@@ -96,13 +99,13 @@ def big_mac_table(root=R):
             for e, r in all_[m].items()]
     order = [e for e in ('United States', 'Euro area', 'Japan', 'China', 'Chile') if e in all_[m]]
     body.sort(key=lambda r: order.index(r[0]))
-    return {'head': ['Economy', 'Price', 'In dollars', 'Index', 'Year before', 'Income-adjusted'], 'body': body, 'signs': (), 'date': label(m)}
+    return {'head': ['Economy', 'Price', 'In dollars', 'Index', 'Year before', 'Income-adjusted'], 'body': body, 'signs': (), 'date': month_name(m)}
 
 
 def big_mac_example(root=R):
     all_ = big_mac(root); m = max(all_); us, jp = all_[m]['United States'], all_[m]['Japan']
     local, usd = float(jp['local_price']), float(us['local_price']); gap = float(jp['index_percent'])
-    return {'date': label(m), 'yen': price(jp), 'usd': f'{usd:.2f}', 'ppp': f'{local / usd:.1f}', 'market': f'{local / float(jp["dollar_price"]):.1f}', 'gap': f'{abs(gap):.1f}', 'cheaper': gap < 0}
+    return {'date': month_name(m), 'yen': price(jp), 'usd': f'{usd:.2f}', 'ppp': f'{local / usd:.1f}', 'market': f'{local / float(jp["dollar_price"]):.1f}', 'gap': f'{abs(gap):.1f}', 'cheaper': gap < 0}
 
 
 def table_html(t):
