@@ -89,7 +89,7 @@ p.pm-under{margin-block:8px 0;font-size:16px;line-height:1.6;color:var(--muted)}
 #figures .pm-ways td:first-child code{white-space:normal;overflow-wrap:anywhere}
 .pm-page .pm-factfinder{grid-template-columns:minmax(0,1fr) auto;max-width:860px;margin:20px auto 0}
 .pm-topics{max-width:860px;margin:16px auto 0}.pm-page .pm-topics .pm-topic{margin:0 0 10px}.pm-topic[hidden],.pm-fact[hidden]{display:none}
-.pm-topic em{font-style:normal;font-weight:500;color:var(--muted);font-size:14.5px;margin-left:6px}
+.pm-topic em{white-space:nowrap;font-style:normal;font-weight:500;color:var(--muted);font-size:14.5px;margin-left:6px}
 .pm-facts{list-style:none;margin:0;padding:0}
 .pm-fact{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:6px 24px;padding:13px 0;border-top:1px solid var(--line)}.pm-fact:first-child{border-top:0}
 .pm-fact>div{display:flex;flex-direction:column;gap:3px;align-items:flex-start}.pm-fact a{font-weight:600;font-size:16px}.pm-fact span,.pm-fact small{font-size:15px;line-height:1.5;color:var(--muted)}.pm-fact small{font-size:14.5px}

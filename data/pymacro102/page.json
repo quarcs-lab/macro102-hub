@@ -73,7 +73,7 @@
   "code": "# the figure of the book\npm.facts.inflation().plot()\n\n# your countries and your years\npm.facts.inflation([\"Bolivia\", \"Peru\", \"Japan\"], start=1992).plot()",
   "graphs": [
    {"id": "figure-inflation",
-    "tab": "Inflation in three countries",
+    "tab": "Inflation",
     "title": "Inflation in Bolivia, Peru, and Japan",
     "place": "Chapter 8",
     "code": "pm.facts.inflation([\"Bolivia\", \"Peru\", \"Japan\"], start=1992).plot()",
