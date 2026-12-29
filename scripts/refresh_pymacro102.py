@@ -11,7 +11,7 @@ An example that no longer runs, a graph without a description, or a model withou
 so the page cannot promise something that the library does not have. It needs NumPy and pandas. Plotly for Python is used by
 the library only for pictures in print, so a stand-in is enough here when it is not installed.
 """
-import argparse, json, os, re, subprocess, sys, tempfile, types
+import argparse, html, json, os, re, subprocess, sys, tempfile, types
 from pathlib import Path
 
 R = Path(__file__).resolve().parents[1]
@@ -62,6 +62,9 @@ def numbers(economy):
 
 git = lambda *a: subprocess.run(['git', '-C', str(LIB), *a], capture_output=True, text=True, check=True).stdout.strip()
 tools = ('data', 'learn', 'save', 'table')
+sys.path.insert(0, str(LIB / 'tools'))   # the library's own lists: what the data do in each model, and its functions for data analysis
+from true_data.glance import GLANCE
+from studies import STUDIES
 library = {'about': 'Written by scripts/refresh_pymacro102.py. Do not edit.', 'version': pm.__version__, 'commit': git('log', '-1', '--format=%H', '--', 'src'),
            'names': sorted(pm.__all__), 'learn': sorted(n for n in dir(pm.learn) if not n.startswith('_') and callable(getattr(pm.learn, n)) and getattr(pm.learn, n).__module__ == 'pymacro102.learn')}
 with tempfile.TemporaryDirectory() as folder:   # an example may save a file
@@ -95,15 +98,41 @@ with tempfile.TemporaryDirectory() as folder:   # an example may save a file
         library['predict'] = run(PAGE['predict']['code'])[-1].text
         # the commands
         for code, _ in PAGE['commands']: run(code, names)
+        # a real country in the models: three live graphs, the source of each number, and the ways to choose the data
+        real = PAGE['real']
+        for name, text in real['csv'].items(): Path(name).write_text(text)
+        names = {'pm': pm}
+        run(real['code'], names)
+        library['real'] = {'countries': int((pm.data('countries').country.drop_duplicates() != 'Euro area').sum()), 'variables': len(pm.data('variables')), 'graphs': {}}
+        for g in real['graphs']:
+            value = run(g['code'])[-1]
+            words = html.unescape(re.sub('<[^>]+>', '', str(value.text)))
+            def said(pattern):
+                found = re.search(pattern, words)
+                if not found: raise SystemExit(f'{g["id"]}: the words below the graph no longer say "{pattern}"')
+                return found[1]
+            library['real']['graphs'][g['id']] = {**graph(value, g['id']), 'values': {k: f"{eval(v, {'pm': pm, 'said': said, 'float': float}):.{g['digits']}f}" for k, v in g['values'].items()}}
+            if 'check' in g and not eval(g['check'], {'pm': pm}): problems.append(f'{g["id"]}: the sentence of the page is no longer true ({g["check"]})')
+        table = run(real['sources'])[-1].data
+        library['real']['sources'] = [[letter, row['meaning'], f"{row['value']:.3g}" if isinstance(row['value'], float) else str(row['value']), row['where it comes from']] for letter, row in table.iterrows()]
+        for code, _ in real['ways']: run(code, names)
+        library['studies'] = {}
+        for n, s in PAGE['studies'].items(): library['studies'][n] = list(run(s['code'])[-1].graphs)
     finally:
         os.chdir(home)
 # every model of the library has its card, with every graph
-found = [n for n in pm.__all__ if n not in tools]
+found = [n for n in pm.__all__ if n not in tools and n not in STUDIES]
+problems += [f'pm.{n}() has no entry in "studies" of data/pymacro102/page.json' for n in STUDIES if n not in PAGE['studies']]
+library['glance'] = {n: list(words) for n, words in GLANCE.items()}
 library['models'] = {}
 for n in found:
     card = PAGE['models'].get(n)
     if not card: problems.append(f'pm.{n}() has no entry in "models" of data/pymacro102/page.json'); continue
     graphs = list(type(getattr(pm, n)()).graphs)
+    if n in GLANCE:   # the graph "data" has the words of the library, and an example of the page
+        if 'real' not in card: problems.append(f'pm.{n}() accepts real data, and page.json has no "real" for it'); continue
+        run(card['real'])
+        graphs = [g for g in graphs if g != 'data']
     for name in graphs:
         if name not in card['graphs']: problems.append(f'pm.{n}(): the graph "{name}" has no description')
     for name in card['graphs']:
@@ -113,7 +142,7 @@ for n in found:
     if not hasattr(pm.learn, n): problems.append(f'pm.learn.{n}() does not exist')
     for f in [f"notebooks/{card['notebook']}.ipynb", f'notebooks/reference/{n}.ipynb', f'notebooks/reference/learn-{n}.ipynb']:
         if not (LIB / f).is_file(): problems.append(f'pm.{n}(): {f} is not in the library')
-    library['models'][n] = graphs
+    library['models'][n] = graphs + ['data'] * (n in GLANCE)
 # the lessons of the library's website: the title, the words of the card, and the models of each one
 import importlib.util
 spec = importlib.util.spec_from_file_location('pm_lessons', LIB / 'tools/lessons.py')
@@ -128,7 +157,7 @@ problems += [f'page.json describes pm.{n}(), and the library does not have it' f
 if problems:
     print('\n'.join(problems)); sys.exit(1)
 (R / 'data/pymacro102/library.json').write_text(json.dumps(library, ensure_ascii=False, indent=1) + '\n')
-keep = {f"{PAGE['first']['id']}.html", *(f"{c['id']}.html" for c in PAGE['changes'])}
+keep = {f"{PAGE['first']['id']}.html", *(f"{c['id']}.html" for c in PAGE['changes'] + PAGE['real']['graphs'])}
 for f in OUT.glob('*.html'):
     if f.name not in keep: f.unlink()
 print(f"pymacro102 {pm.__version__}: {len(found)} model(s), {len(keep)} live graphs, {len(PAGE['commands'])} commands; every example runs.")
