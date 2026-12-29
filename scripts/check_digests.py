@@ -10,7 +10,7 @@ hand), and tracker data that look stale. In GitHub Actions they show as annotati
     python3 scripts/check_digests.py --remote   # also request every outside link on the hosted digest pages
     python3 scripts/check_digests.py --today 2026-12-28   # judge freshness as of another day
 """
-import argparse, concurrent.futures, csv, datetime, html.parser, json, os, re, sys, urllib.parse, urllib.request
+import argparse, concurrent.futures, csv, datetime, html, html.parser, json, os, re, sys, urllib.parse, urllib.request
 from pathlib import Path
 
 R = Path(__file__).resolve().parents[1]
@@ -24,6 +24,8 @@ ECONOMIES = ['World', 'U.S.', 'Japan', 'China', 'Bolivia', 'Chile']   # the bigg
 VERDICTS = {'held', 'partly held', 'did not hold', 'too early to tell'}
 DIGEST_FIELDS = ['id', 'week', 'title', 'summary', 'page', 'notebook', 'colab', 'cases']
 CASE_FIELDS = ['economy', 'headline', 'chapters', 'model', 'model_says', 'takeaway', 'prediction', 'sources_checked', 'i18n']
+INTL_FROM = '2027-01-04'   # every digest from this one on has the international economy section
+INTL_TEXTS = ['headline', 'exchange_rates', 'balance_of_payments', 'model_says']
 FOLLOWUP_FIELDS = ['of', 'economy', 'prediction', 'outcome', 'verdict', 'lesson', 'sources_checked']
 
 
@@ -72,6 +74,25 @@ for d in digests:
             for k in ('headline', 'model_says', 'takeaway'):
                 if not t.get(k): errors.append(f'{cw}: missing {lang} {k}')
             if lang == 'ja' and t.get('headline') and not re.search(r'[\u3040-\u30ff\u4e00-\u9fff]', t['headline']): errors.append(f'{cw}: the ja headline has no Japanese text')
+    # the international economy section: its fields, its translations, and its place in the digest's page
+    x = d.get('international'); iw = f'{where} international'
+    if not x and str(d.get('id')) >= INTL_FROM: errors.append(f'{where}: missing international (exchange rates and the balance of payments); see the schema and the README, "To add a week"')
+    if x:
+        for k in INTL_TEXTS + ['watch', 'chapters', 'sources', 'sources_checked', 'i18n']:
+            if not x.get(k): errors.append(f'{iw}: missing {k}')
+        for ch in x.get('chapters', []):
+            if ch not in chapters: errors.append(f'{iw}: unknown chapter {ch}')
+        if len(x.get('sources', [])) < 2 or any(not s.get('title') or not str(s.get('url', '')).startswith('https://') for s in x.get('sources', [])): errors.append(f'{iw}: sources needs at least two {{title, url}}, one for the exchange rates and one for the balance of payments')
+        if not date_ok(x.get('sources_checked')): errors.append(f'{iw}: sources_checked must be YYYY-MM-DD')
+        elif date_ok(x['sources_checked']) > TODAY: errors.append(f'{iw}: sources_checked is in the future')
+        for lang in ('es', 'ja'):
+            t = (x.get('i18n') or {}).get(lang, {})
+            for k in INTL_TEXTS:
+                if not t.get(k): errors.append(f'{iw}: missing {lang} {k}')
+            if lang == 'ja' and t.get('headline') and not re.search(r'[\u3040-\u30ff\u4e00-\u9fff]', t['headline']): errors.append(f'{iw}: the ja headline has no Japanese text')
+        shown = page.read_text() if page.is_file() else ''
+        if shown and (shown.count('id="international"') != 1 or 'href="#international"' not in shown): errors.append(f'{iw}: the page has no international section; run python3 scripts/international.py {d["page"]}index.html')
+        elif shown and any(html.escape(str(x.get(k)), quote=True) not in shown for k in INTL_TEXTS + ['watch']): errors.append(f'{iw}: the page shows an older text; run python3 scripts/international.py {d["page"]}index.html again')
     for f in d.get('followups', []):
         fw = f'{where} follow-up {f.get("of")} {f.get("economy")}'
         for k in FOLLOWUP_FIELDS:
@@ -140,7 +161,7 @@ for s in meta['series']:
     if last != s.get('last_obs'): errors.append(f'data/tracker/series.json: {s["id"]} last_obs is {s.get("last_obs")} but the file ends {last}')
     end = datetime.date(int(last[:4]), 12 if len(last) == 4 else int(last[6]) * 3 if last[5] == 'Q' else int(last[5:7]), 28)   # 2026, 2026-Q3 or 2026-09
     behind = (TODAY - end).days
-    if behind > STALE_DAYS[s['frequency']] and not s.get('ended'):   # 'ended': the source itself stopped (e.g. Chile's OECD CPI)
+    if behind > s.get('stale_days', STALE_DAYS[s['frequency']]) and not s.get('ended'):   # 'ended': the source itself stopped (e.g. Chile's OECD CPI)
         warnings.append(f'Macro Tracker: {s["name"]} ends {last} ({behind} days ago)' + ('; it is typed in by hand, so update it from its source' if s['method'] == 'manual' else '; check whether the source has newer data'))
     checked = date_ok(s.get('last_checked'))
     if not checked: errors.append(f'data/tracker/series.json: {s["id"]} needs last_checked (YYYY-MM-DD)')

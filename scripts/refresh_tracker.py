@@ -6,25 +6,42 @@ The series are listed in data/tracker/series.json. Each one is fetched from its 
                       FRED_API_KEY set (a free key; in GitHub Actions the repository secret FRED_API_KEY) it uses FRED's
                       official API; without it, the CSV download (fredgraph.csv), which FRED may refuse from cloud machines
   method "worldbank"  the World Bank API (api.worldbank.org/v2), annual
+  method "oecd"       the OECD Data API (sdmx.oecd.org), quarterly balance of payments; `flow` is the dataflow and `key` the
+                      series key, its dimensions joined by dots. Series of one flow and unit share one request (see oecd())
+  method "eurostat"   the Eurostat API; `code` is the dataset and `filters` its dimensions (one series)
+  method "derived"    computed here from other series of the tracker, after the downloads: `calc` is
+                      {"op": "difference", "a": ID, "b": ID} (a minus b), or {"op": "dollar_value", "of": ID, "base": YEAR}
+                      (the dollar value of a currency quoted per dollar, its average in the base year = 100)
   method "manual"     typed in by hand from a named source (press reports of official data); never downloaded here.
                       Update its CSV and its `last_checked` date in series.json when the weekly digest finds new figures.
+A FRED series with "percent_of": "GDP" is a quarterly flow shown as a percentage of the GDP of the same quarter.
+A FRED series with "inverse": true is turned upside down (dollars per euro become euros per dollar).
+The latest daily exchange rates (`daily` in series.json) go to data/tracker/fx_daily.json, about 13 months of them, so the
+page and the weekly digest can say what moved in the last week.
 A series may list `corrections`: single values its source has wrong, replaced from a better source (see corrected()).
 A series that fails to download keeps its old file, and the script says so. It exits with an error only if every
-download failed. Run it where those two hosts can be reached, e.g. GitHub Actions (.github/workflows/tracker-refresh.yml):
+download failed. Run it where those hosts can be reached, e.g. GitHub Actions (.github/workflows/tracker-refresh.yml):
 
     python3 scripts/refresh_tracker.py            # rewrite data/tracker/
     python3 scripts/refresh_tracker.py --out DIR  # write to DIR instead (a dry run)
 """
-import argparse, csv, datetime, io, json, os, shutil, sys, urllib.parse, urllib.request
+import argparse, csv, datetime, io, json, os, shutil, sys, time, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 
 R = Path(__file__).resolve().parents[1]
 UA = {'User-Agent': 'macro102-hub-tracker/1.0 (+https://quarcs-lab.github.io/macro102-hub/tracker.html)'}
 
 
-def get(url):
-    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
-        return r.read().decode('utf-8')
+def get(url, tries=3):
+    for i in range(tries):   # a source that is slow or busy gets another chance; a refusal (HTTP 4xx) does not
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=45) as r:
+                return r.read().decode('utf-8')
+        except urllib.error.HTTPError as e:
+            if e.code < 500 or i == tries - 1: raise
+        except OSError:
+            if i == tries - 1: raise
+        time.sleep(3 * (i + 1))
 
 
 def fred(s, start):
@@ -42,7 +59,13 @@ def fred(s, start):
         rows = list(csv.reader(io.StringIO(get('https://fred.stlouisfed.org/graph/fredgraph.csv?' + urllib.parse.urlencode(q)))))
         pairs = [(r[0], r[1]) for r in rows[1:] if len(r) >= 2]
     scale = s.get('scale', 1)
-    return [(d[:7], round(float(v) / scale, 4)) for d, v in pairs if v.strip() not in ('', '.')]   # monthly: keep YYYY-MM
+    turn = (lambda v: 1 / v) if s.get('inverse') else (lambda v: v)
+    when = lambda d: d if s.get('keep_day') else f'{d[:4]}-Q{(int(d[5:7]) + 2) // 3}' if s.get('frequency') == 'quarterly' else d[:7]   # monthly: keep YYYY-MM
+    rows = [(when(d), round(turn(float(v)) / scale, 4)) for d, v in pairs if v.strip() not in ('', '.')]
+    if s.get('percent_of'):   # a quarterly flow in US$ billion as a percentage of GDP, which FRED gives at an annual rate
+        gdp = dict(fred({'code': s['percent_of'], 'frequency': 'quarterly'}, start))
+        rows = [(d, round(400 * v / gdp[d], 4)) for d, v in rows if d in gdp]
+    return rows
 
 
 def worldbank(s, start):
@@ -50,6 +73,68 @@ def worldbank(s, start):
     data = json.loads(get(f'https://api.worldbank.org/v2/country/{s["country"]}/indicator/{s["code"]}?' + urllib.parse.urlencode(q)))
     scale = s.get('scale', 1)
     return sorted((row['date'], round(row['value'] / scale, 4)) for row in data[1] if row['value'] is not None)
+
+
+OECD_DIMS = ['REF_AREA', 'COUNTERPART_AREA', 'MEASURE', 'ACCOUNTING_ENTRY', 'FS_ENTRY', 'FREQ', 'UNIT_MEASURE', 'ADJUSTMENT']
+_oecd = {}
+
+
+def oecd(s, start):
+    """One request serves every series with the same flow, unit and adjustment (the OECD limits how many requests an
+    address may make in an hour), then the rows of this series are picked out."""
+    group = lambda x: (x['flow'], tuple(x['key'].split('.')[3:]))
+    if group(s) not in _oecd:
+        keys = [x['key'].split('.') for x in META['series'] if x['method'] == 'oecd' and group(x) == group(s)]
+        key = '.'.join('+'.join(sorted({k[i] for k in keys})) for i in range(len(OECD_DIMS)))
+        q = {'startPeriod': f'{start[:4]}-Q1', 'dimensionAtObservation': 'AllDimensions', 'format': 'csvfile'}
+        text = get(f'https://sdmx.oecd.org/public/rest/data/{s["flow"]}/{key}?' + urllib.parse.urlencode(q))
+        _oecd[group(s)] = list(csv.DictReader(io.StringIO(text.lstrip('\ufeff'))))
+    want = dict(zip(OECD_DIMS, s['key'].split('.')))
+    scale = s.get('scale', 1)
+    # OBS_VALUE comes in the unit multiplier of the source (millions for amounts), which `scale` takes into account
+    return sorted((r['TIME_PERIOD'], round(float(r['OBS_VALUE']) / scale, 4)) for r in _oecd[group(s)]
+                  if r['OBS_VALUE'] and all(r[d] == v for d, v in want.items()))
+
+
+def eurostat(s, start):
+    q = {'format': 'JSON', 'lang': 'en', 'sinceTimePeriod': f'{start[:4]}-Q1', **s['filters']}
+    data = json.loads(get(f'https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/{s["code"]}?' + urllib.parse.urlencode(q)))
+    size = dict(zip(data['id'], data['size']))
+    if any(n != 1 for d, n in size.items() if d != 'time'): raise ValueError(f'the filters leave more than one series: {size}')
+    times = {i: t for t, i in data['dimension']['time']['category']['index'].items()}
+    return sorted((times[int(i)], round(v / s.get('scale', 1), 4)) for i, v in data['value'].items() if v is not None)
+
+
+def saved(folder, sid):
+    with open(folder / f'{sid}.csv') as f: return [(r['date'], float(r['value'])) for r in csv.DictReader(f) if r['value']]
+
+
+def derived(s, folder):
+    c = s['calc']
+    if c['op'] == 'difference':
+        b = dict(saved(folder, c['b']))
+        return [(d, round(v - b[d], 4)) for d, v in saved(folder, c['a']) if d in b]
+    if c['op'] == 'dollar_value':
+        rows = [(d, 1 / v) for d, v in saved(folder, c['of'])]
+        base = [v for d, v in rows if d.startswith(str(c['base']))]
+        return [(d, round(100 * v * len(base) / sum(base), 4)) for d, v in rows]
+    raise ValueError(f'unknown calculation {c["op"]}')
+
+
+def daily_rates(meta, out):
+    """The last 13 months of daily exchange rates, for "what moved this week" (data/tracker/fx_daily.json)."""
+    start = (datetime.date.today() - datetime.timedelta(days=400)).isoformat(); file = out / 'fx_daily.json'
+    old = json.loads(file.read_text())['rates'] if file.is_file() else {}
+    rates = {}
+    for r in meta.get('daily', []):
+        try:
+            rows = fred({**r, 'keep_day': True}, start)
+            if not rows: raise ValueError('no observations')
+            rates[r['id']] = rows; print(f'daily {r["id"]}: {len(rows)} days, last {rows[-1][0]} = {rows[-1][1]}')
+        except Exception as e:
+            print(f'WARNING daily {r["id"]}: download failed, kept the old values ({e})')
+            if r['id'] in old: rates[r['id']] = old[r['id']]
+    if rates: file.write_text(json.dumps({'about': 'Daily exchange rates per U.S. dollar, last 13 months: noon buying rates in New York (Federal Reserve, release H.10, via FRED). Written by scripts/refresh_tracker.py.', 'rates': rates}, separators=(',', ':')) + '\n')
 
 
 def corrected(s, rows):
@@ -70,12 +155,14 @@ def main():
     src = R / 'data/tracker'; out = Path(a.out) if a.out else src
     if out != src:
         shutil.copytree(src, out, dirs_exist_ok=True)
-    meta = json.loads((src / 'series.json').read_text())
+    global META
+    META = meta = json.loads((src / 'series.json').read_text())
     today = datetime.date.today().isoformat(); ok = failed = 0
-    for s in meta['series']:
+    for s in sorted(meta['series'], key=lambda x: x['method'] == 'derived'):   # derived series last: they need the others
         if s['method'] == 'manual': continue
         try:
-            rows = {'fred': fred, 'worldbank': worldbank}[s['method']](s, meta['start'])
+            if s['method'] == 'derived': rows = derived(s, out)
+            else: rows = {'fred': fred, 'worldbank': worldbank, 'oecd': oecd, 'eurostat': eurostat}[s['method']](s, meta['start'])
             if not rows: raise ValueError('no observations')
             rows = corrected(s, rows)
         except Exception as e:
@@ -84,6 +171,7 @@ def main():
             w = csv.writer(f); w.writerow(['date', 'value']); w.writerows(rows)
         s['last_obs'] = rows[-1][0]; s['last_checked'] = today; ok += 1
         print(f'{s["id"]}: {len(rows)} observations, last {rows[-1][0]} = {rows[-1][1]}')
+    daily_rates(meta, out)
     if ok: meta['refreshed'] = today
     (out / 'series.json').write_text(json.dumps(meta, ensure_ascii=False, indent=1) + '\n')
     print(f'{ok} series refreshed, {failed} failed.')
