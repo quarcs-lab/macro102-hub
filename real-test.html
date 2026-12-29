@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><title>Real data test</title>
+<style>body{margin:0;background:#888;font:13px/1.35 monospace}#log{white-space:pre-wrap;background:#fff;padding:6px;margin:0}iframe{border:0;display:block;margin:4px;background:#fff}</style>
+<div id="stage"></div><pre id="log">waiting</pre>
+<script>
+const q=new URLSearchParams(location.search), base='https://raw.githack.com/quarcs-lab/macro102-hub/'+q.get('c')+'/pymacro102.html';
+const w=+(q.get('w')||1180), h=+(q.get('h')||900), log=(...a)=>{document.getElementById('log').textContent+='\n'+a.join(' ')}, wait=(ms)=>new Promise(r=>setTimeout(r,ms));
+setTimeout(async()=>{
+ const f=document.createElement('iframe'); f.width=w; f.height=h; f.src='/quarcs-lab/macro102-hub/'+q.get('c')+'/pymacro102.html'; document.getElementById('stage').append(f);
+ await new Promise(r=>f.onload=r); const v=f.contentWindow,d=v.document; const errors=[]; v.addEventListener('error',e=>errors.push(e.message));
+ if(q.get('l'))d.documentElement.classList.add('light'); await wait(1500);
+ log('width',w,'overflow',d.documentElement.scrollWidth-d.documentElement.clientWidth,'frames',d.querySelectorAll('.pm-graph').length);
+ if(q.get('scan')){
+  for(const t of d.querySelectorAll('.ai-tabs .ai-tab')){t.click();const p=d.getElementById(t.getAttribute('aria-controls')),g=p.querySelector('.pm-graph');g.scrollIntoView({behavior:'instant'});
+   for(let i=0;i<40&&!(g.contentDocument&&g.contentDocument.querySelector('.main-svg'));i++)await wait(300);await wait(700);
+   const b=g.contentDocument; log(p.id,'svg',!!b.querySelector('.main-svg'),'frame',g.clientHeight,'body',Math.ceil(b.body.getBoundingClientRect().height),'side',b.documentElement.scrollWidth-b.documentElement.clientWidth,'open panels',[...d.querySelectorAll('.ai-tabpanel:not([hidden])')].map(x=>x.id).join(','));}
+  const s=d.getElementById('pm-search'); for(const x of ['Taylor','haircut','twin deficits','chapter 2']){s.value=x;s.dispatchEvent(new v.Event('input'));log('search',x,d.getElementById('pm-count').textContent,[...d.querySelectorAll('.pm-model:not([hidden])')].map(m=>m.id).join(','))}
+  s.value='';s.dispatchEvent(new v.Event('input')); d.querySelectorAll('details').forEach(x=>x.open=true); await wait(500);
+  log('all open: overflow',d.documentElement.scrollWidth-d.documentElement.clientWidth); log('wide:',[...d.querySelectorAll('#data *,#models *')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&r.right>d.documentElement.clientWidth+1&&!e.closest('pre,svg')}).slice(0,6).map(e=>e.tagName+'.'+e.className).join(' '));
+  log('errors',errors.length,errors.join('|'));f.remove();
+ }else{const t=q.get('t');if(t)d.getElementById('tab-'+t).click();const o=q.get('o');if(o)d.querySelectorAll(o).forEach(x=>x.open=true);await wait(300);const e=d.querySelector(q.get('s')||'#data');for(let i=0;i<4;i++){e.scrollIntoView({behavior:'instant'});v.scrollBy(0,+(q.get('y')||0));await wait(1200)}}
+ log('done');
+},2500);
+</script>
