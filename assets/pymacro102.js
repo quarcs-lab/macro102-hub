@@ -50,6 +50,33 @@
   }
   frames.forEach((frame) => { frame.addEventListener('load', () => ready(frame)); ready(frame); });
   new MutationObserver(() => frames.forEach(words)).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  // The finder: every word of the search must stand in the words of a model. Without this script, all models show.
+  const finder = document.querySelector('.pm-finder');
+  if (finder) {
+    const search = finder.querySelector('input'), part = finder.querySelector('select'), count = finder.querySelector('[role=status]');
+    const models = [...document.querySelectorAll('.pm-model')], parts = [...document.querySelectorAll('.pm-part')], none = document.querySelector('.pm-none');
+    const find = () => {
+      const words = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+      // a number or one letter must stand alone, so "chapter 1" does not find Chapter 13
+      const has = (text, w) => (/^(\d+|[a-z])$/.test(w) ? new RegExp(`\\b${w}\\b`).test(text) : text.includes(w));
+      let shown = 0;
+      models.forEach((m) => {
+        m.hidden = !((!part.value || m.dataset.part === part.value) && words.every((w) => has(m.dataset.words, w)));
+        shown += !m.hidden;
+      });
+      parts.forEach((p) => { p.hidden = !p.querySelector('.pm-model:not([hidden])'); });
+      none.hidden = shown > 0;
+      count.textContent = `${shown} of ${models.length} models`;
+    };
+    finder.hidden = false;
+    search.addEventListener('input', find); part.addEventListener('change', find);
+    find();   // the browser can keep a word after a reload
+    // a link to a hidden model shows all models again
+    window.addEventListener('hashchange', () => {
+      const m = document.getElementById(location.hash.slice(1));
+      if (m && m.hidden) { search.value = ''; part.value = ''; find(); m.scrollIntoView({ behavior: 'instant' }); }
+    });
+  }
   // The tabs of the changes also answer to the arrow keys.
   document.querySelectorAll('.pm-page [role=tablist]').forEach((list) => {
     const tabs = [...list.querySelectorAll('[role=tab]')];

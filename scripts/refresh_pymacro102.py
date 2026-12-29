@@ -5,7 +5,7 @@
     python3 scripts/build_site.py && python3 scripts/check_site.py
 
 It reads data/pymacro102/page.json (the words and the code, written by hand) and writes
-  data/pymacro102/library.json   the version, the names, and the numbers of the library
+  data/pymacro102/library.json   the version, the names, the numbers, and the lessons of the library
   assets/pymacro102/*.html       the live graphs, exactly as pm.save() writes them
 An example that no longer runs, a graph without a description, or a model without an entry in page.json stops the script,
 so the page cannot promise something that the library does not have. It needs NumPy and pandas. Plotly for Python is used by
@@ -78,14 +78,20 @@ with tempfile.TemporaryDirectory() as folder:   # an example may save a file
         for letter in ('y', 'Δk', 'k*'):
             if one[letter] != typed[letter]: problems.append(f'the two forms differ: {letter} is {one[letter]} and {typed[letter]}')
         if not all(line.startswith('✓') for line in library['check']): problems.append('mine.check() finds a mistake in the equations of the page')
-        # the four changes, each from the steady state
+        # the changes: the Solow model from its steady state, and other models with the numbers that they begin with
         library['changes'] = {}
         for c in PAGE['changes']:
-            new = eval(f"pm.solow().change({c['change']})", {'pm': pm})
-            now = numbers(new); raw = new.table().data['now']
-            loss = (raw['d'] + raw.get('n', 0)) * raw['k']
-            library['changes'][c['id']] = {**graph(new.plot(steps=True), c['id']), 'before': numbers(pm.solow()), 'now': now,
-                                           'investment': f"{raw['s'] * raw['y']:.3g}", 'depreciation': f'{loss:.3g}', 'text': new.table().text}
+            old = getattr(pm, c.get('model', 'solow'))()
+            new = eval(f"old.change({c['change']})", {'old': old})
+            found = {**graph(new.plot(steps=True), c['id']), 'before': numbers(old), 'now': numbers(new), 'text': new.table().text}
+            raw = new.table().data['now']
+            if 'model' not in c:
+                loss = (raw['d'] + raw.get('n', 0)) * raw['k']
+                found.update(investment=f"{raw['s'] * raw['y']:.3g}", depreciation=f'{loss:.3g}')
+            if 'years' in c:   # a dynamic model: the numbers of some years
+                path = new.simulate(years=max(c['years'])).data
+                found['years'] = {str(y): {letter: f'{path[letter].loc[y]:.3g}' for letter, _ in c['rows']} for y in c['years']}
+            library['changes'][c['id']] = found
         library['predict'] = run(PAGE['predict']['code'])[-1].text
         # the commands
         for code, _ in PAGE['commands']: run(code, names)
@@ -103,10 +109,21 @@ for n in found:
     for name in card['graphs']:
         if name not in graphs: problems.append(f'pm.{n}(): the library has no graph "{name}"')
         else: getattr(pm, n)().plot(name)
+    eval(f"pm.{n}({card.get('start', '')}).change({card['change']}).plot(steps=True)", {'pm': pm})   # the change to try
     if not hasattr(pm.learn, n): problems.append(f'pm.learn.{n}() does not exist')
-    for f in [f"notebooks/{card['notebook']}.ipynb", *(f'notebooks/reference/{r}.ipynb' for r in card['reference'])]:
+    for f in [f"notebooks/{card['notebook']}.ipynb", f'notebooks/reference/{n}.ipynb', f'notebooks/reference/learn-{n}.ipynb']:
         if not (LIB / f).is_file(): problems.append(f'pm.{n}(): {f} is not in the library')
     library['models'][n] = graphs
+# the lessons of the library's website: the title, the words of the card, and the models of each one
+import importlib.util
+spec = importlib.util.spec_from_file_location('pm_lessons', LIB / 'tools/lessons.py')
+sys.modules['pm_lessons'] = lessons = importlib.util.module_from_spec(spec); spec.loader.exec_module(lessons)
+story = {s.name: s for s in lessons.STORIES}
+library['lessons'] = [{'group': g.name, 'words': g.words, 'lessons': [{'name': n, 'title': story[n].title, 'card': story[n].card, 'models': story[n].models} for n in g.lessons]} for g in lessons.GROUPS]
+for n, s in story.items():
+    if not (LIB / f'notebooks/lessons/{n}.ipynb').is_file(): problems.append(f'the lesson {n} has no notebook in the library')
+    if not any(n in g.lessons for g in lessons.GROUPS): problems.append(f'the lesson {n} is in no group')
+    problems += [f'the lesson {n} uses pm.{m}(), and the library does not have it' for m in s.models if m not in found]
 problems += [f'page.json describes pm.{n}(), and the library does not have it' for n in PAGE['models'] if n not in found]
 if problems:
     print('\n'.join(problems)); sys.exit(1)

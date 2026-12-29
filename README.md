@@ -153,12 +153,12 @@ reader's account language instead).
 
 ## Python Library: pymacro102
 
-In the menu, "Python Library" (next to Book) opens the website of the library, https://quarcs-lab.github.io/pymacro102/. The hub's own Python Library page (`pymacro102.html`, "Python Library Guide" in the menu group "Explore data") introduces [pymacro102](https://github.com/quarcs-lab/pymacro102), the Python library of the book: open it in Colab, draw the first graph, use the two forms of a model, trace a change, and see what the library holds. It is in English only, like the library; the menu label is translated.
+In the menu, "Python Library" (next to Book) opens the website of the library, https://quarcs-lab.github.io/pymacro102/. The hub's own Python Library page (`pymacro102.html`, "Python Library Guide" in the menu group "Explore data") introduces [pymacro102](https://github.com/quarcs-lab/pymacro102), the Python library of the book: open it in Colab, draw the first graph, use the two forms of a model, trace a change (four in the Solow model, one in the IS/MP diagram, and one in the AS/AD framework), find the model for a question, and choose a lesson. It is in English only, like the library; the menu label is translated.
 
 - `data/pymacro102/page.json` holds the words and the code examples, written by hand. A word in braces, such as `{investment}`, is a number of the library.
-- `scripts/refresh_pymacro102.py` runs every example with a clone of the library. It writes the numbers to `data/pymacro102/library.json` and the live graphs to `assets/pymacro102/`, exactly as `pm.save()` writes them. It stops when an example does not run, when the two forms disagree, or when a model or a graph of the library has no description in `page.json`.
+- `scripts/refresh_pymacro102.py` runs every example with a clone of the library. It writes the numbers to `data/pymacro102/library.json` and the live graphs to `assets/pymacro102/`, exactly as `pm.save()` writes them. It stops when an example does not run, when the two forms disagree, or when a model or a graph of the library has no description in `page.json`. It also reads the list of lessons from the library (`tools/lessons.py`), so the section of lessons and the lessons in each model follow by themselves.
 - `scripts/build_pymacro102.py` (run by `build_site.py`) writes the page. `assets/pymacro102.css` and `assets/pymacro102.js` add the live graphs, their height, and their dark version to the styles of the For AI page.
-- `check_site.py` checks that the page shows the version in `library.json`, that every graph is there, and that every `pm.` name on the page exists in the library.
+- `check_site.py` checks that the page shows the version in `library.json`, that every graph and every lesson is there, and that every `pm.` name on the page exists in the library.
 
 When a new version of the library comes out:
 
@@ -168,7 +168,15 @@ python3 scripts/refresh_pymacro102.py --library ../pymacro102
 python3 scripts/build_site.py && python3 scripts/check_site.py
 ```
 
-A new model needs one entry in `models` of `page.json`: its chapter, notebook, reference notebooks, page on the website of the library, one or two sentences, and a line for each graph. The script names what is missing. The facts at the top of the page and the list of models follow by themselves.
+A new model needs one entry in `models` of `page.json`, in the order of the book. The script names what is missing. An entry holds:
+
+- `chapter`, `notebook`, and `title`: its chapter (such as `ch13` or `appD`), its chapter notebook, and its name.
+- `question` and `idea`: the question that it answers, and one or two sentences.
+- `change` and `ask`: a change to try, and a question to predict first. The script runs the change.
+- `words`: more words for the search of the page.
+- `graphs`: a line for each graph.
+
+The facts at the top of the page, the search, and the links to the notebooks, the live graphs, and the chapter follow by themselves.
 
 ## The look of the site
 

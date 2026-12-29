@@ -1,17 +1,77 @@
 {
  "about": "Written by scripts/refresh_pymacro102.py. Do not edit.",
- "version": "0.1.0",
- "commit": "f0a0276ddb016dd9127dbdf9e6e923dbcb92417d",
+ "version": "0.6.0",
+ "commit": "f6324d10365199b6641b93302b01ad87c893b3e7",
  "names": [
+  "as_ad",
+  "augmented_solow",
+  "bathtub",
+  "consumption",
+  "convergence",
+  "currency_peg",
   "data",
+  "deflationary_spiral",
+  "development_accounting",
+  "dsge",
+  "exchange_rate",
+  "fisher",
+  "foreign_debt",
+  "government_debt",
+  "growth",
+  "growth_accounting",
+  "institutions",
+  "investment",
+  "is_curve",
+  "is_mp",
+  "labor_market",
   "learn",
+  "okun_law",
+  "open_economy",
+  "phillips_curve",
+  "production",
+  "quantity_theory",
+  "romer",
   "save",
+  "seigniorage",
   "solow",
-  "table"
+  "solow_romer",
+  "stock_price",
+  "table",
+  "trade"
  ],
  "learn": [
+  "as_ad",
+  "augmented_solow",
+  "bathtub",
+  "consumption",
+  "convergence",
+  "currency_peg",
+  "deflationary_spiral",
+  "development_accounting",
+  "dsge",
+  "exchange_rate",
+  "fisher",
+  "foreign_debt",
+  "government_debt",
+  "growth",
+  "growth_accounting",
+  "institutions",
+  "investment",
+  "is_curve",
+  "is_mp",
+  "labor_market",
   "model",
-  "solow"
+  "okun_law",
+  "open_economy",
+  "phillips_curve",
+  "production",
+  "quantity_theory",
+  "romer",
+  "seigniorage",
+  "solow",
+  "solow_romer",
+  "stock_price",
+  "trade"
  ],
  "first": {
   "file": "assets/pymacro102/first-graph.html",
@@ -83,9 +143,9 @@
     "KY*": "6",
     "r*": "0.0556"
    },
+   "text": "Year 0: investment adds 1.2 to capital per person, and depreciation takes away 0.8. Net investment is 0.4, so capital per person grows. With s = 0.6 instead of 0.4, capital per person in the steady state rises from 8 to 14.7, and output per person rises from 2 to 2.45.",
    "investment": "1.2",
-   "depreciation": "0.8",
-   "text": "Year 0: investment adds 1.2 to capital per person, and depreciation takes away 0.8. Net investment is 0.4, so capital per person grows. With s = 0.6 instead of 0.4, capital per person in the steady state rises from 8 to 14.7, and output per person rises from 2 to 2.45."
+   "depreciation": "0.8"
   },
   "depreciation-rate": {
    "file": "assets/pymacro102/depreciation-rate.html",
@@ -121,9 +181,9 @@
     "KY*": "2.67",
     "r*": "0.125"
    },
+   "text": "Year 0: investment adds 0.8 to capital per person, and depreciation takes away 1.2. Net investment is −0.4, so capital per person falls. With d = 0.15 instead of 0.1, capital per person in the steady state falls from 8 to 4.35, and output per person falls from 2 to 1.63.",
    "investment": "0.8",
-   "depreciation": "1.2",
-   "text": "Year 0: investment adds 0.8 to capital per person, and depreciation takes away 1.2. Net investment is −0.4, so capital per person falls. With d = 0.15 instead of 0.1, capital per person in the steady state falls from 8 to 4.35, and output per person falls from 2 to 1.63."
+   "depreciation": "1.2"
   },
   "earthquake": {
    "file": "assets/pymacro102/earthquake.html",
@@ -159,9 +219,9 @@
     "KY*": "4",
     "r*": "0.0833"
    },
+   "text": "Year 0: investment adds 0.635 to capital per person, and depreciation takes away 0.4. Net investment is 0.235, so capital per person grows. With k0 = 4 instead of 8, capital per person in the steady state stays at 8, and output per person stays at 2.",
    "investment": "0.635",
-   "depreciation": "0.4",
-   "text": "Year 0: investment adds 0.635 to capital per person, and depreciation takes away 0.4. Net investment is 0.235, so capital per person grows. With k0 = 4 instead of 8, capital per person in the steady state stays at 8, and output per person stays at 2."
+   "depreciation": "0.4"
   },
   "population-growth": {
    "file": "assets/pymacro102/population-growth.html",
@@ -199,13 +259,235 @@
     "r*": "0.1",
     "g_Y*": "0.02"
    },
+   "text": "Year 0: investment adds 0.8 to capital per person, and depreciation and population growth take away 0.96. The difference is −0.16, so capital per person falls. With n = 0.02 instead of 0, capital per person in the steady state falls from 8 to 6.09, and output per person falls from 2 to 1.83.",
    "investment": "0.8",
-   "depreciation": "0.96",
-   "text": "Year 0: investment adds 0.8 to capital per person, and depreciation and population growth take away 0.96. Net investment is −0.16, so capital per person falls. With n = 0.02 instead of 0, capital per person in the steady state falls from 8 to 6.09, and output per person falls from 2 to 1.83."
+   "depreciation": "0.96"
+  },
+  "policy-rate": {
+   "file": "assets/pymacro102/policy-rate.html",
+   "title": "The IS/MP diagram of Islandia",
+   "height": 941,
+   "before": {
+    "i": "7",
+    "π": "2",
+    "a": "0",
+    "b": "2",
+    "r_bar": "5",
+    "R": "5",
+    "Y_tilde": "0",
+    "R_0": "5",
+    "i_0": "7"
+   },
+   "now": {
+    "i": "8",
+    "π": "2",
+    "a": "0",
+    "b": "2",
+    "r_bar": "5",
+    "R": "6",
+    "Y_tilde": "-2",
+    "R_0": "5",
+    "i_0": "7"
+   },
+   "text": "Short-run output falls from 0 to −2 percent. The real interest rate is 8 − 2 = 6 percent, and output is 2 percent below potential. To bring output back to potential, the central bank needs a real interest rate of 5 percent. With inflation at 2 percent, this is a nominal rate of 7 percent."
+  },
+  "oil-shock": {
+   "file": "assets/pymacro102/oil-shock.html",
+   "title": "Aggregate supply and aggregate demand in Islandia",
+   "height": 1023,
+   "before": {
+    "o": "0",
+    "a": "0",
+    "years of a": "1",
+    "π_bar": "2",
+    "m": "0.5",
+    "ν": "1",
+    "b": "2",
+    "r_bar": "2",
+    "past π": "2",
+    "Y_tilde": "0",
+    "π": "2",
+    "R": "2",
+    "i": "4",
+    "share": "0.5",
+    "sacrifice": "1"
+   },
+   "now": {
+    "o": "2",
+    "a": "0",
+    "years of a": "1",
+    "π_bar": "2",
+    "m": "0.5",
+    "ν": "1",
+    "b": "2",
+    "r_bar": "2",
+    "past π": "2",
+    "Y_tilde": "-1",
+    "π": "3",
+    "R": "2.5",
+    "i": "5.5",
+    "share": "0.5",
+    "sacrifice": "1"
+   },
+   "text": "Year 1: inflation is 3 percent, and output is 1 percent below potential. All years together, the economy loses 2 percent of the potential output of one year.",
+   "years": {
+    "0": {
+     "π": "2",
+     "Y_tilde": "0"
+    },
+    "1": {
+     "π": "3",
+     "Y_tilde": "-1"
+    },
+    "2": {
+     "π": "2.5",
+     "Y_tilde": "-0.5"
+    },
+    "3": {
+     "π": "2.25",
+     "Y_tilde": "-0.25"
+    },
+    "4": {
+     "π": "2.12",
+     "Y_tilde": "-0.125"
+    }
+   }
   }
  },
  "predict": "You predicted y = 3 in the steady state. The model finds y = 2.45 in the steady state. This year, y is 2.",
  "models": {
+  "as_ad": [
+   "diagram",
+   "path",
+   "loop",
+   "interest rate"
+  ],
+  "augmented_solow": [
+   "path",
+   "investment rate",
+   "speed"
+  ],
+  "bathtub": [
+   "flows",
+   "path",
+   "natural rate"
+  ],
+  "consumption": [
+   "budget",
+   "consumption function"
+  ],
+  "convergence": [
+   "path",
+   "speed",
+   "countries",
+   "dispersion"
+  ],
+  "currency_peg": [
+   "interest rate",
+   "price level"
+  ],
+  "deflationary_spiral": [
+   "path"
+  ],
+  "development_accounting": [
+   "parts",
+   "countries"
+  ],
+  "dsge": [
+   "diagram",
+   "impulse response"
+  ],
+  "exchange_rate": [
+   "interest rate",
+   "path",
+   "long run"
+  ],
+  "fisher": [
+   "real rate",
+   "after tax"
+  ],
+  "foreign_debt": [
+   "path",
+   "dynamics"
+  ],
+  "government_debt": [
+   "path",
+   "dynamics"
+  ],
+  "growth": [
+   "path",
+   "doubling time"
+  ],
+  "growth_accounting": [
+   "contributions",
+   "countries"
+  ],
+  "institutions": [
+   "islands",
+   "instrument",
+   "bias"
+  ],
+  "investment": [
+   "diagram",
+   "investment rate",
+   "tobin q"
+  ],
+  "is_curve": [
+   "diagram",
+   "multiplier"
+  ],
+  "is_mp": [
+   "diagram"
+  ],
+  "labor_market": [
+   "diagram",
+   "tax",
+   "tax revenue"
+  ],
+  "okun_law": [
+   "diagram",
+   "growth",
+   "cycle",
+   "united states",
+   "actual and potential"
+  ],
+  "open_economy": [
+   "diagram",
+   "path",
+   "loop",
+   "interest rate",
+   "is curve",
+   "net exports"
+  ],
+  "phillips_curve": [
+   "diagram",
+   "path",
+   "united states"
+  ],
+  "production": [
+   "output",
+   "per person",
+   "capital market",
+   "labor market",
+   "shares",
+   "predicted income",
+   "capital and income",
+   "productivity"
+  ],
+  "quantity_theory": [
+   "inflation",
+   "price level",
+   "countries"
+  ],
+  "romer": [
+   "path",
+   "growth",
+   "research share"
+  ],
+  "seigniorage": [
+   "diagram",
+   "inflation"
+  ],
   "solow": [
    "diagram",
    "output",
@@ -215,6 +497,252 @@
    "capital output",
    "convergence",
    "investment"
+  ],
+  "solow_romer": [
+   "path",
+   "growth",
+   "capital output"
+  ],
+  "stock_price": [
+   "price",
+   "price earnings"
+  ],
+  "trade": [
+   "consumption",
+   "price",
+   "gains"
   ]
- }
+ },
+ "lessons": [
+  {
+   "group": "Start here",
+   "words": "The first steps with the library. No Python needed.",
+   "lessons": [
+    {
+     "name": "start-here",
+     "title": "Start here: four questions about an economy",
+     "card": "The first lesson, for students who have not used Python before: growth, recessions, prices, and five commands.",
+     "models": [
+      "growth",
+      "solow",
+      "okun_law",
+      "quantity_theory"
+     ]
+    }
+   ]
+  },
+  {
+   "group": "The long run",
+   "words": "Why are some countries rich, and what can a poor one do?",
+   "lessons": [
+    {
+     "name": "capital-or-productivity",
+     "title": "Capital or productivity: what would make a poor country rich?",
+     "card": "A gift of machines, a gift of productivity, and the question why investors do not send all their capital to poor countries.",
+     "models": [
+      "production",
+      "development_accounting",
+      "growth_accounting"
+     ]
+    },
+    {
+     "name": "can-investment-keep-growth-going",
+     "title": "Can a country invest its way to lasting growth?",
+     "card": "Raise the investment rate again and again, and see what happens. Then let some people look for ideas.",
+     "models": [
+      "solow",
+      "romer",
+      "solow_romer"
+     ]
+    },
+    {
+     "name": "which-disaster-leaves-a-scar",
+     "title": "Which disaster leaves a scar?",
+     "card": "An earthquake, a civil war, and an epidemic hit the same island. One of them makes it poorer forever, and one makes the survivors richer for some time.",
+     "models": [
+      "solow",
+      "convergence",
+      "solow_romer"
+     ]
+    },
+    {
+     "name": "do-poor-countries-catch-up",
+     "title": "Two poor countries: why does only one of them catch up?",
+     "card": "Two economies start with the same capital, and one of them hardly grows. Then ask the same question to 110 real countries.",
+     "models": [
+      "solow",
+      "convergence"
+     ]
+    },
+    {
+     "name": "machines-or-schools",
+     "title": "Machines or schools: where should a country invest?",
+     "card": "The same five points of output for machines or for education. Which one pays more, and how long does it take?",
+     "models": [
+      "augmented_solow",
+      "development_accounting"
+     ]
+    },
+    {
+     "name": "why-is-anybody-unemployed",
+     "title": "Why is anybody unemployed in good times?",
+     "card": "Start with a job for everybody, and watch unemployment come back. Then find out which kind of unemployment a policy can reach.",
+     "models": [
+      "bathtub",
+      "labor_market",
+      "okun_law"
+     ]
+    },
+    {
+     "name": "who-pays-when-money-is-printed",
+     "title": "Who pays when a government prints money?",
+     "card": "A deficit without taxes and without loans. Follow the bill until you find the people who pay it.",
+     "models": [
+      "seigniorage",
+      "quantity_theory",
+      "fisher"
+     ]
+    }
+   ]
+  },
+  {
+   "group": "The short run",
+   "words": "What is a recession, and what can a central bank do about it?",
+   "lessons": [
+    {
+     "name": "what-does-a-recession-buy",
+     "title": "What does a recession cost, and what does it buy?",
+     "card": "Lost jobs on one side, lower inflation on the other. Calculate the price of a disinflation, and compare it with the United States of 1980.",
+     "models": [
+      "okun_law",
+      "phillips_curve",
+      "as_ad"
+     ]
+    },
+    {
+     "name": "you-set-the-interest-rate",
+     "title": "You set the interest rate",
+     "card": "You are the central bank of Islandia. Bad news arrives, inflation moves, and your information is wrong.",
+     "models": [
+      "is_curve",
+      "is_mp",
+      "phillips_curve",
+      "as_ad"
+     ]
+    },
+    {
+     "name": "one-oil-shock-three-central-banks",
+     "title": "One oil shock, three central banks",
+     "card": "The same bad news and three answers: patient, normal, and strict. Which one is the best?",
+     "models": [
+      "as_ad",
+      "phillips_curve"
+     ]
+    },
+    {
+     "name": "what-can-a-bank-do-at-zero",
+     "title": "What can a central bank do at a rate of zero?",
+     "card": "The interest rate is at its limit, and output is still too low. Look for other ways out before prices begin to fall.",
+     "models": [
+      "is_mp",
+      "deflationary_spiral",
+      "as_ad"
+     ]
+    },
+    {
+     "name": "which-shock-was-it",
+     "title": "Which shock was it?",
+     "card": "Three recessions and three different reasons. Be the detective, and then open the files of 1974, 1982, and 2009.",
+     "models": [
+      "as_ad",
+      "dsge",
+      "phillips_curve"
+     ]
+    }
+   ]
+  },
+  {
+   "group": "Decisions and policy",
+   "words": "What do families, firms, and governments do, and who pays for it?",
+   "lessons": [
+    {
+     "name": "would-you-spend-a-tax-rebate",
+     "title": "Would you spend a tax rebate?",
+     "card": "The government sends money to everybody. Some people spend all of it, others spend nothing, and both are right.",
+     "models": [
+      "consumption",
+      "is_curve"
+     ]
+    },
+    {
+     "name": "how-far-does-an-interest-rate-reach",
+     "title": "How far does an interest rate reach?",
+     "card": "One decision of the central bank travels to a factory, to the stock market, and to a family. Who feels it most?",
+     "models": [
+      "investment",
+      "stock_price",
+      "consumption",
+      "is_curve"
+     ]
+    },
+    {
+     "name": "can-a-government-borrow-forever",
+     "title": "Can a government borrow forever?",
+     "card": "One government has deficits every year and is safe. Another one owes less and is in danger. Find the difference.",
+     "models": [
+      "government_debt"
+     ]
+    },
+    {
+     "name": "who-gains-from-trade",
+     "title": "Who gains when a country opens its borders?",
+     "card": "The North is better at everything and still trades. Both countries gain, and some people in them lose.",
+     "models": [
+      "trade",
+      "foreign_debt",
+      "labor_market"
+     ]
+    },
+    {
+     "name": "should-a-country-fix-its-exchange-rate",
+     "title": "Should a country fix its exchange rate?",
+     "card": "Three wishes and only two of them come true: a stable currency, open capital markets, and an interest rate of your own.",
+     "models": [
+      "exchange_rate",
+      "currency_peg",
+      "open_economy",
+      "is_mp"
+     ]
+    }
+   ]
+  },
+  {
+   "group": "Evidence, and the whole economy",
+   "words": "How do we know what we know? And how do all parts fit together?",
+   "lessons": [
+    {
+     "name": "do-good-laws-make-a-country-rich",
+     "title": "Do good laws make a country rich?",
+     "card": "Everybody can see that the two go together. Learn how to find out whether one causes the other, on islands where you know the truth.",
+     "models": [
+      "institutions",
+      "production"
+     ]
+    },
+    {
+     "name": "one-crisis-from-start-to-end",
+     "title": "One crisis, from the first day to the last decade",
+     "card": "A bank fails in Islandia. Follow it through six models, and finish with a project of your own.",
+     "models": [
+      "is_mp",
+      "as_ad",
+      "okun_law",
+      "bathtub",
+      "government_debt",
+      "solow"
+     ]
+    }
+   ]
+  }
+ ]
 }
