@@ -1,7 +1,7 @@
 {
  "about": "Written by scripts/refresh_pymacro102.py. Do not edit.",
- "version": "0.7.0",
- "commit": "7ea5403d2241599cf619c8b67964fe40ae5c24e3",
+ "version": "0.8.0",
+ "commit": "5c933334d215aa62b8cd9e60739d0cff89d6b7b8",
  "names": [
   "as_ad",
   "augmented_solow",
@@ -16,6 +16,7 @@
   "development_accounting",
   "dsge",
   "exchange_rate",
+  "facts",
   "fisher",
   "foreign_debt",
   "gdp_expenditure",
@@ -455,6 +456,668 @@
    "points",
    "misses"
   ]
+ },
+ "figures": {
+  "graphs": {
+   "figure-inflation": {
+    "file": "assets/pymacro102/figure-inflation.html",
+    "title": "Inflation",
+    "height": 639,
+    "values": {
+     "peru0": "73.5",
+     "peru1": "1.5",
+     "bolivia0": "12.1",
+     "bolivia1": "19.5"
+    }
+   },
+   "figure-big-mac": {
+    "file": "assets/pymacro102/figure-big-mac.html",
+    "title": "Big Mac index",
+    "height": 639,
+    "values": {
+     "japan0": "23.8",
+     "japan1": "50.4"
+    }
+   }
+  },
+  "book": 136,
+  "topics": {
+   "Income and growth": [
+    {
+     "name": "income_per_person",
+     "title": "Income per person",
+     "question": "How much richer are people today than long ago, and do poor countries catch up?",
+     "places": [
+      "1",
+      "3",
+      "4",
+      "6",
+      "21"
+     ]
+    },
+    {
+     "name": "growth_and_income",
+     "title": "Growth and income",
+     "question": "Did the countries that are rich today grow fast, and do poor countries grow faster than rich ones?",
+     "places": [
+      "3",
+      "5",
+      "E",
+      "F"
+     ]
+    },
+    {
+     "name": "speed_of_convergence",
+     "title": "The speed of convergence",
+     "question": "How fast do poor countries come closer to rich ones, and does it depend on the years?",
+     "places": [
+      "E"
+     ]
+    },
+    {
+     "name": "income_dispersion",
+     "title": "The spread of incomes between countries",
+     "question": "Do the average incomes of countries become more alike?",
+     "places": [
+      "E"
+     ]
+    },
+    {
+     "name": "population_by_income",
+     "title": "People and the income of their country",
+     "question": "How many people live in poor countries, and how did this change?",
+     "places": [
+      "3"
+     ]
+    },
+    {
+     "name": "output_and_population",
+     "title": "GDP, population, and GDP per person",
+     "question": "Does an economy grow because it has more people, or because each person produces more?",
+     "places": [
+      "3"
+     ]
+    },
+    {
+     "name": "output_per_worker",
+     "title": "Output per worker",
+     "question": "How much does one worker produce, and do countries differ less or more than in income per person?",
+     "places": [
+      "D"
+     ]
+    },
+    {
+     "name": "predicted_and_actual_income",
+     "title": "Predicted and actual income",
+     "question": "Can differences in capital explain why some countries are rich and others are poor?",
+     "places": [
+      "4",
+      "F"
+     ]
+    },
+    {
+     "name": "productivity_and_income",
+     "title": "Productivity and income across countries",
+     "question": "Are rich countries rich because they use their resources better?",
+     "places": [
+      "4"
+     ]
+    },
+    {
+     "name": "productivity",
+     "title": "Total factor productivity over the years",
+     "question": "How fast do economies learn to produce more with the same resources?",
+     "places": [
+      "14",
+      "15",
+      "20"
+     ]
+    },
+    {
+     "name": "investment_rate",
+     "title": "Investment rate",
+     "question": "Which part of its output does a country use to build machines, houses, and roads?",
+     "places": [
+      "5"
+     ]
+    },
+    {
+     "name": "investment_and_capital",
+     "title": "Investment and the capital-output ratio",
+     "question": "Do countries with a high investment rate have more capital for each unit of output?",
+     "places": [
+      "5"
+     ]
+    },
+    {
+     "name": "investment_and_income",
+     "title": "Investment and income",
+     "question": "Are countries that invest more also richer?",
+     "places": [
+      "F"
+     ]
+    },
+    {
+     "name": "sources_of_growth",
+     "title": "Sources of growth",
+     "question": "Does a country grow because it has more machines, because more people work, or because it uses them better?",
+     "places": [
+      "D"
+     ]
+    },
+    {
+     "name": "sources_of_income_gaps",
+     "title": "Sources of income gaps",
+     "question": "Why does a worker in a poor country produce so much less than a worker in the United States?",
+     "places": [
+      "D"
+     ]
+    },
+    {
+     "name": "commodity_prices",
+     "title": "Real prices of commodities",
+     "question": "Do the prices of metals, fuels, and food rise, because the world needs more and more of them?",
+     "places": [
+      "6"
+     ]
+    },
+    {
+     "name": "institutions_and_income",
+     "title": "Institutions and income",
+     "question": "Are countries richer when the government protects property?",
+     "places": [
+      "G"
+     ]
+    },
+    {
+     "name": "settler_mortality_and_institutions",
+     "title": "Settler mortality and institutions",
+     "question": "Do the diseases of colonial times still show in the institutions of a country?",
+     "places": [
+      "G"
+     ]
+    },
+    {
+     "name": "settler_mortality_and_income",
+     "title": "Settler mortality and income",
+     "question": "Are countries poorer today when diseases kept settlers away in the past?",
+     "places": [
+      "G"
+     ]
+    },
+    {
+     "name": "data_coverage",
+     "title": "Countries with data",
+     "question": "How many countries can we compare, and since when?",
+     "places": [
+      "D"
+     ]
+    }
+   ],
+   "Work and wages": [
+    {
+     "name": "employment_rate",
+     "title": "The employment rate",
+     "question": "How many adults have a job, and does this number fall in every recession?",
+     "places": [
+      "1",
+      "7"
+     ]
+    },
+    {
+     "name": "unemployment_rate",
+     "title": "The unemployment rate",
+     "question": "How many people look for a job and do not find one?",
+     "places": [
+      "1",
+      "7",
+      "10"
+     ]
+    },
+    {
+     "name": "unemployment_forecasts",
+     "title": "Forecasts of unemployment in the Great Recession",
+     "question": "How well did experts know in 2009 what would happen to unemployment?",
+     "places": [
+      "11"
+     ]
+    },
+    {
+     "name": "number_of_jobs",
+     "title": "The number of jobs",
+     "question": "How many jobs does an economy have, and where are they?",
+     "places": [
+      "7",
+      "9",
+      "10"
+     ]
+    },
+    {
+     "name": "job_forecasts",
+     "title": "Forecasts of the number of jobs",
+     "question": "Did professional forecasters see the Great Recession coming?",
+     "places": [
+      "13"
+     ]
+    },
+    {
+     "name": "labor_share",
+     "title": "The labor share",
+     "question": "Which part of the income of a country goes to its workers?",
+     "places": [
+      "2"
+     ]
+    },
+    {
+     "name": "wages_and_education",
+     "title": "Wages and education",
+     "question": "How much more do people with a college degree earn, and is it because few people have one?",
+     "places": [
+      "7"
+     ]
+    },
+    {
+     "name": "top_income_share",
+     "title": "The income of the richest people",
+     "question": "How much of all income goes to the richest 0.1 percent of the people?",
+     "places": [
+      "7"
+     ]
+    },
+    {
+     "name": "growth_by_income_group",
+     "title": "Growth for poor, middle, and rich people",
+     "question": "When a country grows, does the income of everybody grow?",
+     "places": [
+      "7"
+     ]
+    },
+    {
+     "name": "unit_labor_costs",
+     "title": "Unit labor costs",
+     "question": "Do wages grow faster than productivity?",
+     "places": [
+      "20"
+     ]
+    }
+   ],
+   "Prices and money": [
+    {
+     "name": "inflation",
+     "title": "Inflation",
+     "question": "How fast do prices rise, and is it the same everywhere?",
+     "places": [
+      "1",
+      "2",
+      "8",
+      "9",
+      "10",
+      "12",
+      "13",
+      "20"
+     ]
+    },
+    {
+     "name": "inflation_over_centuries",
+     "title": "Inflation over centuries",
+     "question": "Is it normal that prices rise every year?",
+     "places": [
+      "13"
+     ]
+    },
+    {
+     "name": "countries_with_high_inflation",
+     "title": "How common is high inflation?",
+     "question": "Is high inflation the problem of a few countries, or of many?",
+     "places": [
+      "8"
+     ]
+    },
+    {
+     "name": "price_level",
+     "title": "The price level",
+     "question": "How much more expensive did everything become?",
+     "places": [
+      "2"
+     ]
+    },
+    {
+     "name": "money_growth_and_inflation",
+     "title": "Money growth and inflation",
+     "question": "Do countries with fast money growth have high inflation?",
+     "places": [
+      "8"
+     ]
+    },
+    {
+     "name": "money_growth",
+     "title": "Money growth",
+     "question": "How fast does the quantity of money grow, and what is money?",
+     "places": [
+      "14"
+     ]
+    }
+   ],
+   "Interest rates and assets": [
+    {
+     "name": "policy_interest_rate",
+     "title": "The policy interest rate",
+     "question": "When does a central bank raise its interest rate, and when does it cut it?",
+     "places": [
+      "10",
+      "12"
+     ]
+    },
+    {
+     "name": "policy_interest_rate_forecasts",
+     "title": "Forecasts of the policy interest rate",
+     "question": "Does the bond market know what the central bank will do?",
+     "places": [
+      "14"
+     ]
+    },
+    {
+     "name": "nominal_and_real_interest_rates",
+     "title": "Nominal and real interest rates",
+     "question": "What does a loan really cost after inflation?",
+     "places": [
+      "8"
+     ]
+    },
+    {
+     "name": "interest_rates_by_maturity",
+     "title": "Interest rates of short and long loans",
+     "question": "Is a loan for thirty years more expensive than a loan for three months?",
+     "places": [
+      "12"
+     ]
+    },
+    {
+     "name": "interest_rate_spreads",
+     "title": "The extra interest of risky borrowers",
+     "question": "How afraid are lenders?",
+     "places": [
+      "10",
+      "14"
+     ]
+    },
+    {
+     "name": "government_bond_rates",
+     "title": "Interest rates of government bonds",
+     "question": "Why does one government pay more for its debt than another?",
+     "places": [
+      "20"
+     ]
+    },
+    {
+     "name": "central_bank_assets",
+     "title": "What a central bank owns",
+     "question": "What did the central bank buy when its interest rate was already at zero?",
+     "places": [
+      "14"
+     ]
+    },
+    {
+     "name": "bank_lending",
+     "title": "Bank loans",
+     "question": "How large was the credit boom before the crisis of the euro area?",
+     "places": [
+      "20"
+     ]
+    },
+    {
+     "name": "share_prices",
+     "title": "Share prices",
+     "question": "How much did the shares of companies grow after inflation?",
+     "places": [
+      "4",
+      "10"
+     ]
+    },
+    {
+     "name": "share_prices_and_earnings",
+     "title": "Share prices and profits",
+     "question": "Are shares expensive, compared with the profits of the companies?",
+     "places": [
+      "14",
+      "17"
+     ]
+    },
+    {
+     "name": "house_prices",
+     "title": "House prices",
+     "question": "Do houses become more expensive than other goods?",
+     "places": [
+      "10",
+      "14"
+     ]
+    }
+   ],
+   "Output in the short run": [
+    {
+     "name": "real_output",
+     "title": "Real GDP",
+     "question": "How large is the economy, and in which years did it shrink?",
+     "places": [
+      "10",
+      "12"
+     ]
+    },
+    {
+     "name": "actual_and_potential_output",
+     "title": "Actual and potential output",
+     "question": "Does an economy produce as much as it could?",
+     "places": [
+      "9",
+      "14"
+     ]
+    },
+    {
+     "name": "short_run_output",
+     "title": "Short-run output",
+     "question": "How far is an economy above or below its potential?",
+     "places": [
+      "9",
+      "10"
+     ]
+    },
+    {
+     "name": "short_run_output_and_inflation",
+     "title": "Short-run output and inflation",
+     "question": "Does inflation rise when an economy produces more than its potential?",
+     "places": [
+      "9",
+      "13",
+      "21"
+     ]
+    },
+    {
+     "name": "short_run_output_and_unemployment",
+     "title": "Short-run output and unemployment",
+     "question": "How much does unemployment rise when output falls below its potential?",
+     "places": [
+      "9"
+     ]
+    },
+    {
+     "name": "pandemic_deaths_and_lost_output",
+     "title": "Deaths and lost output in the pandemic",
+     "question": "Did countries with fewer deaths lose more output, or less?",
+     "places": [
+      "10"
+     ]
+    }
+   ],
+   "Households and firms": [
+    {
+     "name": "household_income_and_consumption",
+     "title": "Income and consumption of households",
+     "question": "When income jumps, does consumption jump too?",
+     "places": [
+      "12"
+     ]
+    },
+    {
+     "name": "household_saving_rate",
+     "title": "Saving of households",
+     "question": "Which part of their income do households save?",
+     "places": [
+      "16"
+     ]
+    },
+    {
+     "name": "household_debt",
+     "title": "Debt of households",
+     "question": "How much do families owe, compared with the size of the economy?",
+     "places": [
+      "16"
+     ]
+    },
+    {
+     "name": "household_wealth",
+     "title": "Wealth of households",
+     "question": "How many years of income are families worth?",
+     "places": [
+      "16"
+     ]
+    },
+    {
+     "name": "investment_by_type",
+     "title": "Private investment by type",
+     "question": "Which kind of investment moves most in a recession?",
+     "places": [
+      "17"
+     ]
+    }
+   ],
+   "Government": [
+    {
+     "name": "government_spending",
+     "title": "Government spending",
+     "question": "How large is the government, compared with the economy?",
+     "places": [
+      "12",
+      "18"
+     ]
+    },
+    {
+     "name": "government_spending_by_type",
+     "title": "What the government spends its money on",
+     "question": "Which part of federal spending grows, and which one shrinks?",
+     "places": [
+      "18"
+     ]
+    },
+    {
+     "name": "government_revenue_and_spending",
+     "title": "Revenue and spending of the government",
+     "question": "Does the government spend more than it receives?",
+     "places": [
+      "18"
+     ]
+    },
+    {
+     "name": "government_debt_ratio",
+     "title": "Government debt",
+     "question": "How much does a government owe, and is the debt growing faster than the economy?",
+     "places": [
+      "18",
+      "20"
+     ]
+    },
+    {
+     "name": "debt_and_budget_balance",
+     "title": "Debt and budget balance",
+     "question": "How do the deficits of many years become a debt?",
+     "places": [
+      "18"
+     ]
+    },
+    {
+     "name": "investment_and_budget_balance",
+     "title": "Investment and the budget balance",
+     "question": "When the government borrows more, do firms invest less?",
+     "places": [
+      "18"
+     ]
+    },
+    {
+     "name": "health_spending",
+     "title": "Health spending",
+     "question": "Why does the United States spend so much more on health than other rich countries?",
+     "places": [
+      "18"
+     ]
+    }
+   ],
+   "The world economy": [
+    {
+     "name": "exports_and_imports",
+     "title": "Exports and imports",
+     "question": "How much does a country trade with the rest of the world?",
+     "places": [
+      "19"
+     ]
+    },
+    {
+     "name": "trade_balance",
+     "title": "The trade balance",
+     "question": "Does a country sell more to the world than it buys?",
+     "places": [
+      "19"
+     ]
+    },
+    {
+     "name": "budget_and_trade_deficits",
+     "title": "Two deficits",
+     "question": "When the government borrows more, does the country borrow more from abroad?",
+     "places": [
+      "1",
+      "19"
+     ]
+    },
+    {
+     "name": "current_account",
+     "title": "The current account",
+     "question": "Which countries borrow from the rest of the world, and which ones lend?",
+     "places": [
+      "20"
+     ]
+    },
+    {
+     "name": "net_foreign_assets",
+     "title": "What a country owns abroad",
+     "question": "Does a country own more in the world than it owes?",
+     "places": [
+      "19"
+     ]
+    },
+    {
+     "name": "currency_value",
+     "title": "Exchange rates",
+     "question": "How many yen, euros, or bolivianos does one dollar cost?",
+     "places": [
+      "20"
+     ]
+    },
+    {
+     "name": "real_exchange_rate",
+     "title": "The real exchange rate",
+     "question": "Is a country cheap or expensive, compared with the United States?",
+     "places": [
+      "20"
+     ]
+    },
+    {
+     "name": "big_mac_index",
+     "title": "The Big Mac index",
+     "question": "Which currencies look too expensive, and which ones too cheap?",
+     "places": [
+      "20"
+     ]
+    }
+   ]
+  }
  },
  "glance": {
   "gdp_expenditure": [

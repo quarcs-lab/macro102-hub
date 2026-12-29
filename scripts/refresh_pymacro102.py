@@ -53,6 +53,21 @@ def graph(value, name):
     return {'file': f'assets/pymacro102/{name}.html', 'title': value.title, 'height': int(re.findall(r'height:(\d+)px', value._repr_html_()[-200:])[-1])}
 
 
+def beside(graphs):
+    """The live graphs of a section about data, with the numbers that the page says about them."""
+    out = {}
+    for g in graphs:
+        value = run(g['code'])[-1]
+        words = html.unescape(re.sub('<[^>]+>', '', str(value.text)))
+        def said(pattern):
+            found = re.search(pattern, words)
+            if not found: raise SystemExit(f'{g["id"]}: the words below the graph no longer say "{pattern}"')
+            return found[1]
+        out[g['id']] = {**graph(value, g['id']), 'values': {k: f"{eval(v, {'pm': pm, 'said': said, 'float': float}):.{g['digits']}f}" for k, v in g['values'].items()}}
+        if 'check' in g and not eval(g['check'], {'pm': pm}): problems.append(f'{g["id"]}: the sentence of the page is no longer true ({g["check"]})')
+    return out
+
+
 def numbers(economy):
     """The numbers of an economy as people read them: 14.7 and 0.98."""
     table = economy.table().data
@@ -61,10 +76,12 @@ def numbers(economy):
 
 
 git = lambda *a: subprocess.run(['git', '-C', str(LIB), *a], capture_output=True, text=True, check=True).stdout.strip()
-tools = ('data', 'learn', 'save', 'table')
+tools = ('data', 'facts', 'learn', 'save', 'table')
 sys.path.insert(0, str(LIB / 'tools'))   # the library's own lists: what the data do in each model, and its functions for data analysis
 from true_data.glance import GLANCE
 from studies import STUDIES
+from facts_pages import FACTS, TOPIC   # the functions of pm.facts, and the data figures of the book that they draw
+from figures import MORE, figures
 library = {'about': 'Written by scripts/refresh_pymacro102.py. Do not edit.', 'version': pm.__version__, 'commit': git('log', '-1', '--format=%H', '--', 'src'),
            'names': sorted(pm.__all__), 'learn': sorted(n for n in dir(pm.learn) if not n.startswith('_') and callable(getattr(pm.learn, n)) and getattr(pm.learn, n).__module__ == 'pymacro102.learn')}
 with tempfile.TemporaryDirectory() as folder:   # an example may save a file
@@ -103,21 +120,22 @@ with tempfile.TemporaryDirectory() as folder:   # an example may save a file
         for name, text in real['csv'].items(): Path(name).write_text(text)
         names = {'pm': pm}
         run(real['code'], names)
-        library['real'] = {'countries': int((pm.data('countries').country.drop_duplicates() != 'Euro area').sum()), 'variables': len(pm.data('variables')), 'graphs': {}}
-        for g in real['graphs']:
-            value = run(g['code'])[-1]
-            words = html.unescape(re.sub('<[^>]+>', '', str(value.text)))
-            def said(pattern):
-                found = re.search(pattern, words)
-                if not found: raise SystemExit(f'{g["id"]}: the words below the graph no longer say "{pattern}"')
-                return found[1]
-            library['real']['graphs'][g['id']] = {**graph(value, g['id']), 'values': {k: f"{eval(v, {'pm': pm, 'said': said, 'float': float}):.{g['digits']}f}" for k, v in g['values'].items()}}
-            if 'check' in g and not eval(g['check'], {'pm': pm}): problems.append(f'{g["id"]}: the sentence of the page is no longer true ({g["check"]})')
+        library['real'] = {'countries': int((pm.data('countries').country.drop_duplicates() != 'Euro area').sum()), 'variables': len(pm.data('variables')), 'graphs': beside(real['graphs'])}
         table = run(real['sources'])[-1].data
         library['real']['sources'] = [[letter, row['meaning'], f"{row['value']:.3g}" if isinstance(row['value'], float) else str(row['value']), row['where it comes from']] for letter, row in table.iterrows()]
         for code, _ in real['ways']: run(code, names)
         library['studies'] = {}
         for n, s in PAGE['studies'].items(): library['studies'][n] = list(run(s['code'])[-1].graphs)
+        # the data figures: two live graphs, the ways to change them, and one line for each function of pm.facts
+        run(PAGE['figures']['code'], {'pm': pm})
+        for code, _ in PAGE['figures']['ways']: run(code, {'pm': pm})
+        drawn = [(f.number.partition('.')[0], f.call) for f in figures()] + [(place, f.call) for place, extra in MORE.items() for f in extra]
+        library['figures'] = {'graphs': beside(PAGE['figures']['graphs']), 'book': sum(f.call.startswith('pm.facts.') for f in figures()), 'topics': {}}
+        for n in pm.facts.__all__:
+            getattr(pm.facts, n)().plot()   # the line that the page prints
+            if not (LIB / f'notebooks/reference/facts-{n}.ipynb').is_file(): problems.append(f'pm.facts.{n}() has no notebook in the library')
+            library['figures']['topics'].setdefault(TOPIC[n], []).append({'name': n, 'title': FACTS[n].title, 'question': FACTS[n].question,
+                                                                          'places': list(dict.fromkeys(p for p, call in drawn if call.startswith(f'pm.facts.{n}(')))})
     finally:
         os.chdir(home)
 # every model of the library has its card, with every graph
@@ -157,7 +175,7 @@ problems += [f'page.json describes pm.{n}(), and the library does not have it' f
 if problems:
     print('\n'.join(problems)); sys.exit(1)
 (R / 'data/pymacro102/library.json').write_text(json.dumps(library, ensure_ascii=False, indent=1) + '\n')
-keep = {f"{PAGE['first']['id']}.html", *(f"{c['id']}.html" for c in PAGE['changes'] + PAGE['real']['graphs'])}
+keep = {f"{PAGE['first']['id']}.html", *(f"{c['id']}.html" for c in PAGE['changes'] + PAGE['real']['graphs'] + PAGE['figures']['graphs'])}
 for f in OUT.glob('*.html'):
     if f.name not in keep: f.unlink()
-print(f"pymacro102 {pm.__version__}: {len(found)} model(s), {len(keep)} live graphs, {len(PAGE['commands'])} commands; every example runs.")
+print(f"pymacro102 {pm.__version__}: {len(found)} model(s), {len(pm.facts.__all__)} functions for data figures, {len(keep)} live graphs, {len(PAGE['commands'])} commands; every example runs.")

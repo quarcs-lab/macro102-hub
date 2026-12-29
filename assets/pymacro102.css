@@ -71,18 +71,28 @@ html.light .pm-sheet{background:#fff}html.light .pm-graph{filter:none;mix-blend-
 .pm-said{margin:0;padding:14px 18px;border-radius:12px;background:color-mix(in srgb,var(--blue) 10%,transparent);font-size:15.5px;line-height:1.6}
 
 /* a real country in the model */
-#data>.ai-code,#data>.ai-table,.pm-under,.pm-studies,.pm-origin{max-width:860px;margin-inline:auto}
-#data>.ai-code{margin-top:28px}#data>.ai-tabs{margin-top:30px}
+:is(#data,#figures)>.ai-code,:is(#data,#figures)>.ai-table,.pm-under,.pm-studies,.pm-origin{max-width:860px;margin-inline:auto}
+:is(#data,#figures)>.ai-code{margin-top:28px}:is(#data,#figures)>.ai-tabs{margin-top:30px}
 .pm-origin{margin-top:30px}.pm-page .pm-origin h3{font-size:21px}.pm-origin h3 code{font-size:.82em}
 .pm-origin td:nth-child(2){white-space:nowrap;font-weight:600}.pm-origin i{font-family:var(--serif);margin-right:4px}.pm-origin tr:last-child th{border-bottom:0}.pm-page .pm-origin th[scope=row]{font-weight:500;color:var(--text)}
-#data>.pm-change{margin-top:38px}#data>.pm-ways{margin-block:14px 0}
-#data>.pm-links+.pm-under{margin-top:22px}
+:is(#data,#figures)>.pm-change{margin-top:38px}:is(#data,#figures)>.pm-ways{margin-block:14px 0}
+:is(#data,#figures)>.pm-links+.pm-under{margin-top:22px}
 p.pm-under{margin-block:8px 0;font-size:16px;line-height:1.6;color:var(--muted)}
 .pm-studies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-block:18px 26px}
 .pm-page .pm-study{display:flex;flex-direction:column;gap:10px;padding:20px}
 .pm-study h4{margin:0;font-size:16.5px;line-height:1.35}.pm-study p{margin:0;font-size:15px;line-height:1.55;color:var(--muted)}
 .pm-study>code{font-size:13.5px;line-height:1.5;overflow-wrap:anywhere;padding:8px 11px;border-radius:9px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 60%,var(--surface))}
 .pm-study .pm-study-links{margin-top:auto;display:flex;flex-wrap:wrap;gap:4px 18px}
+
+/* the data figures of the book */
+.pm-page .pm-factfinder{grid-template-columns:minmax(0,1fr) auto;max-width:860px;margin:20px auto 0}
+.pm-topics{max-width:860px;margin:16px auto 0}.pm-page .pm-topics .pm-topic{margin:0 0 10px}.pm-topic[hidden],.pm-fact[hidden]{display:none}
+.pm-topic em{font-style:normal;font-weight:500;color:var(--muted);font-size:14.5px;margin-left:6px}
+.pm-facts{list-style:none;margin:0;padding:0}
+.pm-fact{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:6px 24px;padding:13px 0;border-top:1px solid var(--line)}.pm-fact:first-child{border-top:0}
+.pm-fact>div{display:flex;flex-direction:column;gap:3px;align-items:flex-start}.pm-fact a{font-weight:600;font-size:16px}.pm-fact span,.pm-fact small{font-size:15px;line-height:1.5;color:var(--muted)}.pm-fact small{font-size:14.5px}
+.ai-page .pm-fact code{color:var(--pm-n);font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.pm-nofact{margin:20px 0;font-size:16px;color:var(--muted)}
 
 /* what it holds */
 .pm-finder{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) auto;gap:16px;align-items:end;margin-top:28px;padding:20px;border:1px solid color-mix(in srgb,var(--blue) 40%,var(--line));border-radius:16px;background:var(--surface)}
@@ -134,7 +144,7 @@ p.pm-under{margin-block:8px 0;font-size:16px;line-height:1.6;color:var(--muted)}
  .pm-code pre{font-size:14px}
  .pm-sheet{margin-inline:-10px}
  .pm-links .button{width:100%}
- .pm-finder{grid-template-columns:minmax(0,1fr);padding:16px}.pm-finder p{margin:0}
+ .pm-finder,.pm-page .pm-factfinder{grid-template-columns:minmax(0,1fr);padding:16px}.pm-fact{grid-template-columns:minmax(0,1fr)}.pm-finder p{margin:0}
  .pm-page .pm-model>summary{grid-template-columns:minmax(0,1fr) auto}.pm-model>summary>.pm-place{grid-column:1}.pm-model>summary>.pm-name{grid-column:1/-1}.pm-model>summary>code{grid-column:1;justify-self:start}.pm-model>summary>.ai-chev{grid-column:2;grid-row:1}
  .pm-page .pm-commands :is(table,tbody,tr,td){display:block}.pm-commands thead{display:none}.pm-page .pm-commands td{border:0;padding:4px 14px}.pm-commands tr{padding:8px 0;border-bottom:1px solid var(--line)}
  .pm-commands td:first-child code{white-space:normal;overflow-wrap:anywhere}
