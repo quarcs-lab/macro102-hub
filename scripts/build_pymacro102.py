@@ -172,7 +172,7 @@ for i, g in enumerate(PM['real']['graphs']):
                f'<p class="ai-note">{pm_fill(g["answer"], r["values"])}</p></div></details></div>')
 sources = ''.join(f'<tr><th scope="row">{pm_letter(a)} {esc(b)}</th><td>{esc(c)}</td><td>{esc(d)}</td></tr>' for a, b, c, d in pm_real['sources'])
 ways = ''.join(f'<tr><td><code>{pm_color(c)}</code></td><td>{esc(w)}</td></tr>' for c, w in PM['real']['ways'])
-studies = ''.join(f'<div class="ai-card pm-study"><h4>{esc(s["title"])}</h4><p>{esc(s["words"])}</p><code>{pm_color(s["code"])}</code>'
+studies = ''.join(f'<div class="ai-card pm-study"><h4>{esc(s["title"])}</h4><p>{esc(s["words"])}</p><code>{pm_color(s["code"]).replace("(", "(<wbr>")}</code>'
                   f'<p class="pm-study-links"><a {pm_out(PMSITE + "models/" + n + ".html")}>Live graphs {PM_ARROW}</a><a {pm_out(PMCOLAB + "reference/" + n + ".ipynb")}>Open in Colab {PM_ARROW}</a></p></div>' for n, s in PM['studies'].items())
 real_ = (pm_code('A real country', PM['real']['code'], 'after import pymacro102 as pm') + tabs + '</div>' + panels
          + '<div class="ai-card pm-origin"><h3><code>bolivia.sources()</code> says where each number comes from</h3>'

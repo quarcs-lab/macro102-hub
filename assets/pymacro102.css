@@ -76,6 +76,7 @@ html.light .pm-sheet{background:#fff}html.light .pm-graph{filter:none;mix-blend-
 .pm-origin{margin-top:30px}.pm-page .pm-origin h3{font-size:21px}.pm-origin h3 code{font-size:.82em}
 .pm-origin td:nth-child(2){white-space:nowrap;font-weight:600}.pm-origin i{font-family:var(--serif);margin-right:4px}.pm-origin tr:last-child th{border-bottom:0}.pm-page .pm-origin th[scope=row]{font-weight:500;color:var(--text)}
 #data>.pm-change{margin-top:38px}#data>.pm-ways{margin-block:14px 0}
+#data>.pm-links+.pm-under{margin-top:22px}
 p.pm-under{margin-block:8px 0;font-size:16px;line-height:1.6;color:var(--muted)}
 .pm-studies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-block:18px 26px}
 .pm-page .pm-study{display:flex;flex-direction:column;gap:10px;padding:20px}
@@ -137,4 +138,6 @@ p.pm-under{margin-block:8px 0;font-size:16px;line-height:1.6;color:var(--muted)}
  .pm-page .pm-model>summary{grid-template-columns:minmax(0,1fr) auto}.pm-model>summary>.pm-place{grid-column:1}.pm-model>summary>.pm-name{grid-column:1/-1}.pm-model>summary>code{grid-column:1;justify-self:start}.pm-model>summary>.ai-chev{grid-column:2;grid-row:1}
  .pm-page .pm-commands :is(table,tbody,tr,td){display:block}.pm-commands thead{display:none}.pm-page .pm-commands td{border:0;padding:4px 14px}.pm-commands tr{padding:8px 0;border-bottom:1px solid var(--line)}
  .pm-commands td:first-child code{white-space:normal;overflow-wrap:anywhere}
+ .pm-origin :is(table,tbody){display:block}.pm-origin thead{display:none}.pm-origin tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:11px 14px;border-bottom:1px solid var(--line)}.pm-origin tr:last-child{border-bottom:0}
+ .pm-page .pm-origin :is(th,td){border:0;padding:0}.pm-origin td:nth-child(3){grid-column:1/-1;color:var(--muted)}
 }
