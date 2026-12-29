@@ -109,7 +109,14 @@ html.light .tk-root{--i-us:#16528c;--i-ea:#008070;--i-jp:#7fb23a;--i-cn:#b3202c;
 .tk-page .resource-note code{font-size:13px}
 .tk-page .resource-note a{color:var(--blue)}
 
-@media (max-width:1100px){.tk-grid{grid-template-columns:1fr}}
+/* the Big Mac index: one card across both columns, the chart beside the table of the latest release */
+.tk-wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0 34px;align-items:start}
+.tk-wide>:is(header,.tk-why,.tk-note,.tk-book,.tk-sources){grid-column:1/-1}.tk-wide>:is(.tk-why,.tk-note){max-width:980px}
+.tk-side h4{font-size:16px;font-weight:600;letter-spacing:-.02em;margin:6px 0 4px}.tk-side .intl-table{font-size:14px;margin-bottom:10px}.tk-side .intl-table :is(th,td){padding:9px 6px}.tk-side .intl-table tr>:first-child{padding-left:0}.tk-side .intl-table thead th{white-space:normal;vertical-align:bottom;font-size:13px}
+.tk-side .tk-note a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.tk-example{border-left:3px solid var(--i-jp);background:var(--surface2);border-radius:0 10px 10px 0;padding:12px 16px;font-size:14px;line-height:1.7}.tk-example p{margin:0}.tk-example p+p{margin-top:6px}
+
+@media (max-width:1100px){.tk-grid{grid-template-columns:1fr}.tk-wide{grid-template-columns:minmax(0,1fr)}.tk-side{margin-top:18px}}
 @media (max-width:850px){.tk-banner.has-art{grid-template-columns:1fr}.tk-banner img{max-height:200px}.tk-controls{top:64px}}
 @media (max-width:560px){.tk-moved{padding:16px 14px}.tk-inside{display:none}
 .intl-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.intl-table tr{display:grid;grid-template-columns:repeat(6,1fr);padding:10px 0;border-bottom:1px solid var(--line)}.intl-table tbody tr:last-child{border-bottom:0}.intl-table tbody th{grid-column:1/-1;font-size:16px}.intl-table th,.intl-table td{border:0;padding:3px 0;text-align:left;grid-column:span 2}.intl-table td:nth-child(-n+3),.intl-4 td{grid-column:span 3}

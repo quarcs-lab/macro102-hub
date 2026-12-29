@@ -4,7 +4,9 @@
                    a week, a month and a year (fx_daily.json; the Chilean peso from its monthly average and
                    the boliviano from the central bank's reference rate)
   bop_table(root)  the latest current account of each economy, the quarter before and the same quarter a year earlier
-  table_html(t)    either one as an HTML table
+  big_mac_table(root)    the latest release of the Big Mac index (big_mac.csv), for tracker.html only
+  big_mac_example(root)  the same release as a worked example of the law of one price: yen per dollar
+  table_html(t)    any of them as an HTML table
 
 scripts/build_tracker.py shows both on tracker.html. For a digest, write the week's reading in data/digests.json (the field
 `international`, described in its schema) and put the section into the digest's page, after the Chile case:
@@ -76,6 +78,31 @@ def bop_table(root=R):
         s = rows(root, sid); d, now = s[-1]; back_year = 1 if len(d) == 4 else 4
         body.append([name, signed(now, 1, ''), label(d), signed(s[-2][1], 1, '') if len(d) > 4 else '–', signed(s[-1 - back_year][1], 1, '')])
     return {'head': ['Economy', 'Current account', 'Period', 'Quarter before', 'Year before'], 'body': body, 'signs': ()}
+
+
+def big_mac(root):   # the releases of big_mac.csv: {date: {economy: row}}
+    out = {}
+    with open(root / 'data/tracker/big_mac.csv') as f:
+        for r in csv.DictReader(f): out.setdefault(r['date'], {})[r['economy']] = r
+    return out
+
+
+def price(r): v = float(r['local_price']); return f'{v:,.0f} {r["currency"]}' if r['currency'] in ('yen', 'pesos') else f'{v:,.2f} {r["currency"]}'
+
+
+def big_mac_table(root=R):
+    all_ = big_mac(root); m = max(all_); old = all_.get(month_shift(m, -12), {}); pct = lambda r, k: signed(float(r[k])) if r and r[k] else '–'
+    body = [[e, price(r), f'{float(r["dollar_price"]):.2f}'] + (['base'] * 3 if e == 'United States' else [pct(r, 'index_percent'), pct(old.get(e), 'index_percent'), pct(r, 'adjusted_index_percent')])
+            for e, r in all_[m].items()]
+    order = [e for e in ('United States', 'Euro area', 'Japan', 'China', 'Chile') if e in all_[m]]
+    body.sort(key=lambda r: order.index(r[0]))
+    return {'head': ['Economy', 'Price', 'In dollars', 'Index', 'Year before', 'Income-adjusted'], 'body': body, 'signs': (), 'date': label(m)}
+
+
+def big_mac_example(root=R):
+    all_ = big_mac(root); m = max(all_); us, jp = all_[m]['United States'], all_[m]['Japan']
+    local, usd = float(jp['local_price']), float(us['local_price']); gap = float(jp['index_percent'])
+    return {'date': label(m), 'yen': price(jp), 'usd': f'{usd:.2f}', 'ppp': f'{local / usd:.1f}', 'market': f'{local / float(jp["dollar_price"]):.1f}', 'gap': f'{abs(gap):.1f}', 'cheaper': gap < 0}
 
 
 def table_html(t):

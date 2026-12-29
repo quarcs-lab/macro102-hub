@@ -81,6 +81,7 @@ def tk_chart(c):
             marks += f'<polyline class="tk-line tk-s{i}{col}{" tk-dash" if dashed else ""}" points="{" ".join(f"{x:.1f},{y:.1f}" for x, y, _, _ in pts)}"/>'
         marks += ''.join(f'<circle class="tk-pt tk-s{i}{col}{" tk-dot" if dashed else ""}" cx="{x:.1f}" cy="{y:.1f}" r="{4 if dashed else 3}">{tip(d, v)}</circle>' for x, y, d, v in pts)
         if c.get('labels'): ends.append((pts[-1][1], TK_CODES[s['economy']]))
+    if c.get('table') == 'big_mac': ends.append((Y(0), 'U.S.'))   # the zero line is the U.S. price
     if ends:   # each line's name at its end, so a reader never needs color alone
         for y, (_, name) in zip(tk_spread([y for y, _ in ends], 14, T + 6, H - B - 4), ends): marks += f'<text class="tk-end" x="{W - Rm + 6}" y="{y + 4:.1f}">{name}</text>'
     latest = '; '.join(f'{TSERIES[sid]["name"]}: {tk_fmt(data[sid][-1][1], c["unit"])} in {tk_label(data[sid][-1][0])}' for sid in c['series'] if data[sid])
@@ -97,10 +98,19 @@ def tk_chart(c):
     sources = ''.join(f'<li><a href="{esc(TSERIES[sid]["source_url"])}" target="_blank" rel="noopener">{esc(TSERIES[sid]["name"])}</a>: {esc(TSERIES[sid]["source"])}'
                       + (f' ({esc(TSERIES[sid]["code"])})' if TSERIES[sid].get('code') else '') + f'. Latest observation {tk_label(TSERIES[sid]["last_obs"])}, checked {tk_day(TSERIES[sid]["last_checked"])}. '
                       f'<a href="data/tracker/{sid}.csv" download>CSV</a></li>' for sid in c['series'])
-    return (f'<article class="tk-card" id="{c["id"]}" aria-labelledby="{c["id"]}-title"><header><div><h3 id="{c["id"]}-title">{esc(c["title"])}</h3><p class="tk-unit">{esc(c["unit"])}{" · " + TSERIES[c["series"][0]]["frequency"] if c["group"] in ("fx", "bop") and not any(w in c["unit"] for w in ("month", "quarter")) else ""}</p></div>'
+    side = tk_big_mac() if c.get('table') == 'big_mac' else ''
+    return (f'<article class="tk-card{" tk-wide" if side else ""}" id="{c["id"]}" aria-labelledby="{c["id"]}-title"><header><div><h3 id="{c["id"]}-title">{esc(c["title"])}</h3><p class="tk-unit">{esc(c["unit"])}{" · " + TSERIES[c["series"][0]]["frequency"] if c["group"] in ("fx", "bop") and not any(w in c["unit"] for w in ("month", "quarter")) else ""}</p></div>'
             f'<button type="button" class="tk-csv" data-csv="{c["id"]}" hidden>Download CSV</button></header>'
-            f'<figure><div class="tk-plot" id="plot-{c["id"]}">{svg}</div><figcaption><ul class="tk-legend">{legend}</ul></figcaption></figure><p class="tk-why">{esc(c["digests"])}</p><p class="tk-note">{esc(c["note"])}</p>{tk_book(c)}'
+            f'<figure><div class="tk-plot" id="plot-{c["id"]}">{svg}</div><figcaption><ul class="tk-legend">{legend}</ul></figcaption></figure>{side}<p class="tk-why">{esc(c["digests"])}</p><p class="tk-note">{esc(c["note"])}</p>{tk_book(c)}'
             f'<details class="tk-sources"><summary>Sources and data</summary><ul>{sources}</ul></details></article>')
+
+
+def tk_big_mac():   # the table of the latest release, beside the chart, and Japan as a worked example of equation (2) of Chapter 20
+    t, x = INTL.big_mac_table(R), INTL.big_mac_example(R)
+    return (f'<section class="tk-side" aria-labelledby="big-mac-table"><h4 id="big-mac-table">Latest release: {t["date"]}</h4><div class="tk-scroll" tabindex="0" role="region" aria-labelledby="big-mac-table">{INTL.table_html(t)}</div>'
+            f'<p class="tk-note">Index: the price in dollars against the U.S. price. Income-adjusted: the same gap after allowing for GDP per person, because a Big Mac tends to cost less in poorer countries. <a href="data/tracker/big_mac.csv" download>All releases (CSV)</a></p>'
+            f'<div class="tk-example"><p><strong>Read it with the law of one price.</strong> In {x["date"]} a Big Mac cost {x["yen"]} in Japan and {x["usd"]} dollars in the United States.</p>'
+            f'<p>For the two prices to be equal, a dollar would have to buy {x["yen"].split()[0]} ÷ {x["usd"]} = <strong>{x["ppp"]} yen</strong>. It bought <strong>{x["market"]} yen</strong>, so the Big Mac was {x["gap"]}% {"cheaper" if x["cheaper"] else "dearer"} in Japan.</p></div></section>')
 
 
 def tk_book(c):   # the sections of the book that the chart belongs to
@@ -154,7 +164,7 @@ hero = (f'<section class="apps-hero tk-hero shell" aria-labelledby="page-title">
         f'<h1 id="page-title">Macro <span>Tracker</span></h1><p class="apps-hook">The longer line<br>behind the news.</p>'
         f'<p class="apps-description">The rates, prices, exchange rates and balances of payments that the weekly macro digests keep coming back to. Each week’s news is one new point on these lines. Hover to read a value, drag to zoom, pick a time range, switch economies on and off, and download any chart as a picture or as data.</p>'
         f'<div class="actions"><a class="button primary" href="#charts">Explore the charts <span aria-hidden="true">↓</span></a><a class="text-link" href="#international">International economy <span aria-hidden="true">↓</span></a><a class="text-link" href="digest.html">Macro Digest <span aria-hidden="true">→</span></a></div>'
-        f'<div class="apps-facts"><span><strong>{len(TRACKER["series"])}</strong> series</span><span><strong>6</strong> economies</span><span><strong>{len(TRACKER["charts"])}</strong> interactive charts</span><span>From FRED, the OECD, Eurostat, the World Bank and official statistics · Updated {tk_day(TRACKER["refreshed"])}</span></div></div>'
+        f'<div class="apps-facts"><span><strong>{len(TRACKER["series"])}</strong> series</span><span><strong>6</strong> economies</span><span><strong>{len(TRACKER["charts"])}</strong> interactive charts</span><span>From FRED, the OECD, Eurostat, the World Bank, The Economist and official statistics · Updated {tk_day(TRACKER["refreshed"])}</span></div></div>'
         f'<figure class="apps-feature tk-feature"><div class="apps-feature-top"><p class="eyebrow">Latest readings</p><span>{tk_day(TRACKER["refreshed"])}</span></div>{hero_img}'
         f'<ul class="tk-stats" aria-label="Latest readings">{stats}</ul></figure></section>')
 picker = ('<div class="tk-picker" role="group" aria-label="Economies to show on the charts" hidden><span>Compare</span>'
@@ -170,12 +180,12 @@ for g, (title, text, art, alt) in GROUPS.items():
     sections += (f'<section class="tk-group tk-group-{g}" id="{GROUP_ID.get(g, "section-" + g)}" aria-labelledby="group-{g}"><div class="tk-banner{" has-art" if img else ""}">{img}<div><p class="eyebrow">{GROUP_EYEBROW[g]}</p>'
                  f'<h2 id="group-{g}">{esc(title)}</h2><p>{esc(text)}</p></div></div>{inside}{tk_moved(g) if g in ("fx", "bop") else ""}<div class="tk-grid">' + ''.join(tk_chart(c) for c in charts) + '</div></section>')
 # the page's data for assets/tracker.js: every observation of every series, with what the charts need to know
-payload = {'charts': [{k: c.get(k) for k in ('id', 'title', 'unit', 'from', 'kind', 'series', 'palette', 'labels', 'group')} for c in TRACKER['charts']],
+payload = {'charts': [{k: c.get(k) for k in ('id', 'title', 'unit', 'from', 'kind', 'series', 'palette', 'labels', 'group', 'table')} for c in TRACKER['charts']],
            'series': [{k: s.get(k) for k in ('id', 'name', 'short', 'economy', 'frequency', 'method', 'source', 'extends')} for s in TRACKER['series']],
            'data': {s['id']: [[d, v] for d, v in tk_rows(s['id'])] for s in TRACKER['series']}}
 data_tag = '<script type="application/json" id="tracker-data">' + json.dumps(payload, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '</script>'
 body = (hero + f'<div class="shell tk-page" id="charts"><div class="tk-controls">{picker}<nav class="tk-toc" aria-label="Sections of this page">{toc}</nav></div>'
         + '<p class="tk-js-note" hidden>The interactive charts could not load, so the page shows static charts.</p>' + sections
-        + f'<p class="resource-note">Data last refreshed {tk_day(TRACKER["refreshed"])}. The series from FRED, the OECD, Eurostat and the World Bank are downloaded again every Monday by <code>scripts/refresh_tracker.py</code>; series marked “typed in by hand” come from official statistics, read at their source or as reported in the press, and are updated by hand when a digest finds new figures. Dashed lines and dots mark annual, quarterly or hand-entered data. '
+        + f'<p class="resource-note">Data last refreshed {tk_day(TRACKER["refreshed"])}. The series from FRED, the OECD, Eurostat, the World Bank and The Economist are downloaded again every Monday by <code>scripts/refresh_tracker.py</code>; series marked “typed in by hand” come from official statistics, read at their source or as reported in the press, and are updated by hand when a digest finds new figures. Dashed lines and dots mark annual, quarterly or hand-entered data. '
         + '<a href="digest.html">Back to the Macro Digest</a> · <a href="https://github.com/quarcs-lab/macro102-hub/tree/main/data/tracker">All data files</a></p></div>' + data_tag)
 page('tracker.html', 'Macro Tracker', 'The policy rates, inflation, exchange rates and balances of payments behind the weekly macro digests: the U.S., the euro area, Japan, China, Bolivia and Chile, in interactive charts with sources and the date of every series.', '<div class="apps-page tk-root">' + body + '</div>')

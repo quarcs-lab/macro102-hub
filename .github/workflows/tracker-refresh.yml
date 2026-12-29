@@ -1,5 +1,5 @@
 # Refresh the Macro Tracker (tracker.html) every Monday before the weekly digest, or by hand (Actions → Run workflow).
-# It downloads the series of FRED, the World Bank, the OECD and Eurostat again (scripts/refresh_tracker.py), rebuilds and checks the site, and
+# It downloads the series of FRED, the World Bank, the OECD, Eurostat and The Economist again (scripts/refresh_tracker.py), rebuilds and checks the site, and
 # pushes the result to the branch tracker-refresh. It then opens a pull request if the repository lets GitHub Actions
 # do so (Settings → Actions → General); otherwise the weekly digest routine or the author opens it. Nothing reaches
 # the live site until that pull request is merged.
