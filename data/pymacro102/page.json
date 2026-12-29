@@ -46,7 +46,7 @@
     "values": {"start": "float(said(\"went from ([0-9.]+) to\"))", "end": "float(said(\"went from [0-9.]+ to ([0-9.]+)\"))", "d": "pm.government_debt(country=\"Japan\")[\"d\"]"}, "digits": 1,
     "check": "pm.government_debt(country=\"Japan\")[\"i\"] < pm.government_debt(country=\"Japan\")[\"g\"]",
     "answer": "No. It rose from {start} to {end} percent of GDP in 2024. The government had a primary deficit in every year, {d} percent of GDP on average, and each deficit came on top of the old debt. Move d to zero, and look at the line of the model."},
-   {"id": "data-united-states", "tab": "United States: interest rate", "model": "taylor_rule", "code": "pm.taylor_rule(country=\"United States\").plot(\"data\")",
+   {"id": "data-united-states", "tab": "United States: policy", "model": "taylor_rule", "code": "pm.taylor_rule(country=\"United States\").plot(\"data\")",
     "title": "Did the central bank follow the rule?",
     "ask": "Prices in the United States rose quickly in 2022. Was the interest rate of the central bank above the policy rule, on it, or below it?",
     "values": {"rule": "pm.taylor_rule(country=\"United States\", year=2022)[\"i\"]", "bank": "float(pm.taylor_rule(country=\"United States\", year=2022).actual)", "rule_next": "pm.taylor_rule(country=\"United States\", year=2023)[\"i\"]", "bank_next": "float(pm.taylor_rule(country=\"United States\", year=2023).actual)"}, "digits": 1,
@@ -55,7 +55,8 @@
   "sources": "pm.solow(country=\"Bolivia\").sources()",
   "csv": {"my_region.csv": "year,investment_rate,population\n2015,21.0,1.50\n2016,22.5,1.52\n2017,22.0,1.55\n2018,23.1,1.57\n2019,24.0,1.60\n2020,19.5,1.62\n"},
   "ways": [
-   ["pm.solow(country=\"Japan\", start=1960, end=1990)", "Other years. A model of one moment takes year=, such as pm.taylor_rule(country=\"United States\", year=2022)."],
+   ["pm.solow(country=\"Japan\", start=1960, end=1990)", "Other years, for a model with an average or a path."],
+   ["pm.taylor_rule(country=\"Japan\", year=2022)", "One year, for a model of one moment. Without a year, you get the last one with data."],
    ["bolivia.compare(pm.solow(country=\"Japan\"))", "Two countries side by side."],
    ["bolivia.change(s=0.29).plot(steps=True)", "What if? Bolivia with the investment rate of Japan."],
    ["pm.solow(country=\"My region\", data=\"my_region.csv\")", "Your own table: a CSV file, a table of pandas, or a dictionary."],

@@ -74,7 +74,7 @@ html.light .pm-sheet{background:#fff}html.light .pm-graph{filter:none;mix-blend-
 #data>.ai-code,#data>.ai-table,.pm-under,.pm-studies,.pm-origin{max-width:860px;margin-inline:auto}
 #data>.ai-code{margin-top:28px}#data>.ai-tabs{margin-top:30px}
 .pm-origin{margin-top:30px}.pm-page .pm-origin h3{font-size:21px}.pm-origin h3 code{font-size:.82em}
-.pm-origin td:nth-child(2){white-space:nowrap;font-weight:600}.pm-origin i{font-family:var(--serif);margin-right:4px}.pm-page .pm-origin th[scope=row]{font-weight:500;color:var(--text)}
+.pm-origin td:nth-child(2){white-space:nowrap;font-weight:600}.pm-origin i{font-family:var(--serif);margin-right:4px}.pm-origin tr:last-child th{border-bottom:0}.pm-page .pm-origin th[scope=row]{font-weight:500;color:var(--text)}
 #data>.pm-change{margin-top:38px}#data>.pm-ways{margin-block:14px 0}
 p.pm-under{margin-block:8px 0;font-size:16px;line-height:1.6;color:var(--muted)}
 .pm-studies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-block:18px 26px}
