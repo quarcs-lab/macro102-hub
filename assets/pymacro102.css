@@ -85,7 +85,8 @@ p.pm-under{margin-block:8px 0;font-size:16px;line-height:1.6;color:var(--muted)}
 .pm-study .pm-study-links{margin-top:auto;display:flex;flex-wrap:wrap;gap:4px 18px}
 
 /* the data figures of the book */
-#figures .pm-ways td:first-child{width:58%}#figures .pm-ways td:first-child code{white-space:normal;overflow-wrap:anywhere}
+@media(min-width:641px){#figures .pm-ways td:first-child{width:58%}}
+#figures .pm-ways td:first-child code{white-space:normal;overflow-wrap:anywhere}
 .pm-page .pm-factfinder{grid-template-columns:minmax(0,1fr) auto;max-width:860px;margin:20px auto 0}
 .pm-topics{max-width:860px;margin:16px auto 0}.pm-page .pm-topics .pm-topic{margin:0 0 10px}.pm-topic[hidden],.pm-fact[hidden]{display:none}
 .pm-topic em{font-style:normal;font-weight:500;color:var(--muted);font-size:14.5px;margin-left:6px}
