@@ -50,15 +50,35 @@
   }
   frames.forEach((frame) => { frame.addEventListener('load', () => ready(frame)); ready(frame); });
   new MutationObserver(() => frames.forEach(words)).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
-  // The finder: every word of the search must stand in the words of a model. Without this script, all models show.
-  const finder = document.querySelector('.pm-finder');
+  // a number or one letter must stand alone, so "chapter 1" does not find Chapter 13
+  const has = (text, w) => (/^(\d+|[a-z])$/.test(w) ? new RegExp(`\\b${w}\\b`).test(text) : text.includes(w));
+  // The finder of the data figures: a search opens the groups that have an answer. Without a search, all groups are closed.
+  const facts = document.querySelector('.pm-factfinder');
+  if (facts) {
+    const search = facts.querySelector('input'), count = facts.querySelector('[role=status]');
+    const rows = [...document.querySelectorAll('.pm-fact')], topics = [...document.querySelectorAll('.pm-topic')], none = document.querySelector('.pm-nofact');
+    const find = () => {
+      const words = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+      let shown = 0;
+      rows.forEach((r) => { r.hidden = !words.every((w) => has(r.dataset.words, w)); shown += !r.hidden; });
+      topics.forEach((t) => { t.hidden = !t.querySelector('.pm-fact:not([hidden])'); t.open = words.length > 0 && !t.hidden;
+        const all = t.querySelector('em'), here = t.querySelectorAll('.pm-fact:not([hidden])').length;
+        all.textContent = `${here < +all.dataset.all ? `${here} of ` : ''}${all.dataset.all} functions`;
+      });
+      none.hidden = shown > 0;
+      count.textContent = `${shown} of ${rows.length} functions`;
+    };
+    facts.hidden = false;
+    search.addEventListener('input', find);
+    if (search.value) find();   // the browser can keep a word after a reload
+  }
+  // The finder of the models: every word of the search must stand in the words of a model. Without this script, all models show.
+  const finder = document.querySelector('.pm-finder:not(.pm-factfinder)');
   if (finder) {
     const search = finder.querySelector('input'), part = finder.querySelector('select'), count = finder.querySelector('[role=status]');
     const models = [...document.querySelectorAll('.pm-model')], parts = [...document.querySelectorAll('.pm-part')], none = document.querySelector('.pm-none');
     const find = () => {
       const words = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
-      // a number or one letter must stand alone, so "chapter 1" does not find Chapter 13
-      const has = (text, w) => (/^(\d+|[a-z])$/.test(w) ? new RegExp(`\\b${w}\\b`).test(text) : text.includes(w));
       let shown = 0;
       models.forEach((m) => {
         m.hidden = !((!part.value || m.dataset.part === part.value) && words.every((w) => has(m.dataset.words, w)));

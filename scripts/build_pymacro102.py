@@ -65,6 +65,7 @@ pm_first = pm_models['solow']; pm_notebook = PMCOLAB + pm_first['notebook'] + '.
 pm_notebooks = len({m['notebook'] for m in pm_models.values()})
 pm_graphs = sum(len(g) for g in [*PMLIB['models'].values(), *PMLIB['studies'].values()])
 pm_real = PMLIB['real']
+pm_facts = [f for fs in PMLIB['figures']['topics'].values() for f in fs]
 one = PMLIB['start']
 pm_lessons = [l for g in PMLIB['lessons'] for l in g['lessons']]; pm_easy = pm_lessons[0]   # the first one is for students who are new to Python
 pm_lesson = lambda l: PMSITE + 'lessons/' + l['name'] + '.html'
@@ -74,11 +75,11 @@ body = ('<section class="ai-hero"><div class="shell ai-hero-grid"><div class="ai
         '<p class="eyebrow">Python library · pymacro102</p>'
         '<h1>One line of Python.<br><span>A whole economy to explore.</span></h1>'
         '<p class="ai-hero-lead"><em>pymacro102</em> is the Python library of this book. It turns the models of the book into '
-        'interactive graphs with a slider for each parameter. You can call a model in one line, type its equations yourself, or give it the data of a real country.</p>'
+        'interactive graphs with a slider for each parameter. You can call a model in one line, type its equations yourself, or give it the data of a real country. It also draws the data figures of the book.</p>'
         f'<div class="ai-hero-actions"><a class="button primary" {pm_out(pm_notebook)}>Open in Colab {PM_ARROW}</a>'
         '<a class="button ai-ghost" href="#models">Find your model <span aria-hidden="true">↓</span></a></div>'
         f'<ul class="ai-hero-facts"><li>Version <b>{PMLIB["version"]}</b></li><li><b>{pm_n}</b> models</li>'
-        f'<li><b>{pm_graphs}</b> interactive graphs</li><li>Real data for <b>{pm_real["countries"]}</b> countries</li><li><b>{len(pm_lessons)}</b> lessons</li><li><b>{pm_notebooks}</b> chapter notebooks</li><li>Free and open source</li></ul></div>'
+        f'<li><b>{pm_graphs}</b> interactive graphs</li><li>Real data for <b>{pm_real["countries"]}</b> countries</li><li><b>{len(pm_facts)}</b> functions for data figures</li><li><b>{len(pm_lessons)}</b> lessons</li><li><b>{pm_notebooks}</b> chapter notebooks</li><li>Free and open source</li></ul></div>'
         f'<div class="pm-window"><div class="pm-window-bar"><i></i><i></i><i></i><span>Islandia in one line</span></div><pre><code>{pm_color(PM["first"]["code"])}</code></pre>{pm_diagram()}</div>'
         '</div></section>')
 
@@ -161,32 +162,63 @@ body += pm_section('change', '04', 'CHANGE ONE THING', 'Trace a change from befo
 
 # ---------------------------------------------------------------- 05 a real country in the model
 pm_ticks = lambda x: re.sub(r'`([^`]+)`', r'<code>\1</code>', esc(x, quote=False))
-tabs, panels = '<div class="ai-tabs" role="tablist" aria-label="Choose a country">', ''
-for i, g in enumerate(PM['real']['graphs']):
-    r = pm_real['graphs'][g['id']]
-    tabs += f'<button type="button" role="tab" class="ai-tab" id="tab-{g["id"]}" aria-controls="{g["id"]}" aria-selected="{str(i == 0).lower()}">{g["tab"]}</button>'
-    panels += (f'<div class="ai-tabpanel" role="tabpanel" id="{g["id"]}" aria-labelledby="tab-{g["id"]}"{"" if i == 0 else " hidden"}>'
-               f'<h3 class="pm-change">{esc(g["title"])}</h3>' + pm_code('The model beside the data', g['code'], pm_place(pm_models[g['model']]['chapter']))
-               + f'<p class="pm-ask"><strong>Predict first.</strong> {esc(g["ask"])}</p>' + pm_graph(r, f'Live graph: {g["title"]}')
-               + '<details class="ai-details"><summary><span><strong>What do the data say?</strong><small>Read this after you look at the graph</small></span><span class="ai-chev" aria-hidden="true"></span></summary><div class="ai-details-body">'
-               f'<p class="ai-note">{pm_fill(g["answer"], r["values"])}</p></div></details></div>')
+def pm_beside(graphs, found, label, head, place):
+    """A row of tabs, each with the code, a question, the live graph, and what the data say."""
+    tabs, panels = f'<div class="ai-tabs" role="tablist" aria-label="{label}">', ''
+    for i, g in enumerate(graphs):
+        r = found[g['id']]
+        tabs += f'<button type="button" role="tab" class="ai-tab" id="tab-{g["id"]}" aria-controls="{g["id"]}" aria-selected="{str(i == 0).lower()}">{g["tab"]}</button>'
+        panels += (f'<div class="ai-tabpanel" role="tabpanel" id="{g["id"]}" aria-labelledby="tab-{g["id"]}"{"" if i == 0 else " hidden"}>'
+                   f'<h3 class="pm-change">{esc(g["title"])}</h3>' + pm_code(head, g['code'], place(g))
+                   + f'<p class="pm-ask"><strong>Predict first.</strong> {esc(g["ask"])}</p>' + pm_graph(r, f'Live graph: {g["title"]}')
+                   + '<details class="ai-details"><summary><span><strong>What do the data say?</strong><small>Read this after you look at the graph</small></span><span class="ai-chev" aria-hidden="true"></span></summary><div class="ai-details-body">'
+                   f'<p class="ai-note">{pm_fill(g["answer"], r["values"])}</p></div></details></div>')
+    return tabs + '</div>' + panels
 sources = ''.join(f'<tr><th scope="row">{pm_letter(a)} {esc(b)}</th><td>{esc(c)}</td><td>{esc(d)}</td></tr>' for a, b, c, d in pm_real['sources'])
 ways = ''.join(f'<tr><td><code>{pm_color(c)}</code></td><td>{esc(w)}</td></tr>' for c, w in PM['real']['ways'])
 studies = ''.join(f'<div class="ai-card pm-study"><h4>{esc(s["title"])}</h4><p>{esc(s["words"])}</p><code>{pm_color(s["code"]).replace("(", "(<wbr>")}</code>'
                   f'<p class="pm-study-links"><a {pm_out(PMSITE + "models/" + n + ".html")}>Live graphs {PM_ARROW}</a><a {pm_out(PMCOLAB + "reference/" + n + ".ipynb")}>Open in Colab {PM_ARROW}</a></p></div>' for n, s in PM['studies'].items())
-real_ = (pm_code('A real country', PM['real']['code'], 'after import pymacro102 as pm') + tabs + '</div>' + panels
+real_ = (pm_code('A real country', PM['real']['code'], 'after import pymacro102 as pm') + pm_beside(PM['real']['graphs'], pm_real['graphs'], 'Choose a country', 'The model beside the data', lambda g: pm_place(pm_models[g['model']]['chapter']))
          + '<div class="ai-card pm-origin"><h3><code>bolivia.sources()</code> says where each number comes from</h3>'
          f'<div class="ai-table"><table><thead><tr><th scope="col">Number</th><th scope="col">Value</th><th scope="col">Where it comes from</th></tr></thead><tbody>{sources}</tbody></table></div>'
          '<p class="ai-note">Only two numbers are measured in Bolivia: the investment rate and the growth of the population. No statistic measures the productivity <b>A</b> of this model, so it keeps the value of the book. The depreciation rate of 5 percent is the one that the book uses for real countries.</p></div>'
          f'<h3 class="pm-change">Choose the country, the years, or your own table</h3><div class="ai-table pm-commands pm-ways"><table><thead><tr><th scope="col">Code</th><th scope="col">What it does</th></tr></thead><tbody>{ways}</tbody></table></div>'
-         f'<h3 class="pm-change">Look at the data before you use a model</h3><p class="pm-under">Three functions have no equations. They describe the data of any country.</p><div class="pm-studies">{studies}</div>'
+         f'<h3 class="pm-change">Look at the data before you use a model</h3><p class="pm-under">These three functions have no equations. They describe the data of any country.</p><div class="pm-studies">{studies}</div>'
          f'<div class="pm-links pm-under"><a class="button primary" {pm_out(PMSITE + "data.html")}>Real data in the models {PM_ARROW}</a><a class="button ai-ghost" {pm_out(PMSITE + "models-with-data.html")}>Models with real data {PM_ARROW}</a></div>'
          '<p class="ai-note pm-under">The data come from the Penn World Table, the World Bank, the International Monetary Fund, the OECD, and the Bank for International Settlements. The last line of each graph names its source. '
          f'Commercial reuse of the data of the International Monetary Fund needs its permission. <a {pm_out(PMSITE + "data.html#sources")}>Sources and licenses</a> has the details.</p>')
 body += pm_section('data', '05', 'REAL DATA', 'Put a real country into the model.',
                    f'Islandia is imaginary. With <code>country=</code>, some numbers of the model come from real data, and all others keep the value of the book. The data for {pm_real["countries"]} countries are inside the library. Choose an example, predict, and look at the model beside the data.', real_)
 
-# ---------------------------------------------------------------- 06 what is in the library: one closed row for each model, by part of the book
+# ---------------------------------------------------------------- 06 the data figures of the book: two live graphs, the ways to change them, and a finder for all functions
+pm_figures = PMLIB['figures']
+PMFACTS = PMSITE + 'facts/'
+def pm_where(places):
+    """The chapters whose figures a function draws: Chapters 1, 3, and 21 · Appendix E."""
+    out = []
+    for word, words, here in (('Chapter', 'Chapters', [p for p in places if p.isdigit()]), ('Appendix', 'Appendices', [p for p in places if not p.isdigit()])):
+        if len(here) == 1: out.append(f'{word} {here[0]}')
+        elif here: out.append(f'{words} ' + (' and '.join(here) if len(here) == 2 else ', '.join(here[:-1]) + ', and ' + here[-1]))
+    return ' · '.join(out)
+def pm_fact(f, topic):
+    words = ' '.join([f['name'], f['name'].replace('_', ' '), f['title'], f['question'], topic, *(f'chapter {p}' if p.isdigit() else f'appendix {p}' for p in f['places'])]).lower()
+    return (f'<li class="pm-fact" data-words="{esc(words)}"><div><a {pm_out(PMFACTS + f["name"] + ".html")}>{esc(f["title"])}</a><span>{esc(f["question"])}</span></div>'
+            f'<div><code>pm.facts.{f["name"].replace("_", "_<wbr>")}()</code><small>{pm_where(f["places"])}</small></div></li>')
+topics = ''.join(f'<details class="ai-details pm-topic"><summary><span><strong>{esc(t)} <em data-all="{len(fs)}">{len(fs)} functions</em></strong></span><span class="ai-chev" aria-hidden="true"></span></summary>'
+                 f'<div class="ai-details-body"><ul class="pm-facts">{"".join(pm_fact(f, t) for f in fs)}</ul></div></details>' for t, fs in pm_figures['topics'].items())
+ways = ''.join(f'<tr><td><code>{pm_color(c)}</code></td><td>{esc(w)}</td></tr>' for c, w in PM['figures']['ways'])
+figures_ = (pm_code('Two lines, two figures', PM['figures']['code'], 'after import pymacro102 as pm')
+            + pm_beside(PM['figures']['graphs'], pm_figures['graphs'], 'Choose a figure', 'One line', lambda g: g['place'])
+            + f'<h3 class="pm-change">Choose countries, years, and the form of the numbers</h3><p class="pm-under">Most functions share the same few words, so you learn them only once.</p><div class="ai-table pm-commands pm-ways"><table><thead><tr><th scope="col">Code</th><th scope="col">What it does</th></tr></thead><tbody>{ways}</tbody></table></div>'
+            f'<div class="pm-links pm-under"><a class="button primary" {pm_out(PMFACTS + "gallery.html")}>Gallery of data figures {PM_ARROW}</a><a class="button ai-ghost" {pm_out(PMSITE + "choose-data.html")}>Countries, years, and forms {PM_ARROW}</a></div>'
+            f'<h3 class="pm-change" id="find-figure">Find a data figure</h3><p class="pm-under">Each name is the topic of the figure. Search for a word or a chapter, or open a group. A title leads to the page of the function, with its figure and a notebook.</p>'
+            f'<div class="pm-finder pm-factfinder" hidden><label>Search the data figures<input type="search" id="pm-fact-search" placeholder="Try debt, wages, or Chapter 8" autocomplete="off"></label><p role="status">{len(pm_facts)} of {len(pm_facts)} functions</p></div>'
+            f'<div class="pm-topics">{topics}<p class="pm-nofact" hidden>No data figure has these words. Try a shorter word, such as <b>price</b> or <b>trade</b>.</p></div>'
+            '<p class="ai-note pm-under">The last line of each graph names its source. Some owners do not allow a copy of their numbers, or do not say so. The function then reads them from the internet.</p>')
+body += pm_section('figures', '06', 'DATA FIGURES', 'Draw the data figures of the book.',
+                   f'The library has {len(pm_facts)} functions for data, one for each topic. Without an argument, almost every function draws a figure of the book. With arguments, it draws your countries and your years.', figures_)
+
+# ---------------------------------------------------------------- 07 what is in the library: one closed row for each model, by part of the book
 def pm_with_data(name, m):
     """The example with a real country, and the words of the library: which numbers the data set, and what the graph shows."""
     sets, shows = PMLIB['glance'][name]
@@ -224,9 +256,9 @@ library_ = (f'{finder}<div class="pm-models">{cards}</div><p class="ai-note pm-s
             f'The <a {pm_out(PMSITE + "changelog.html")}>changelog</a> lists what is new.</p>'
             '<details class="ai-details" id="commands"><summary><span><strong>The commands of every model</strong><small>Tables, simulations, comparisons, and files</small></span><span class="ai-chev" aria-hidden="true"></span></summary><div class="ai-details-body">'
             f'<p class="ai-note">These lines use <code>islandia = pm.solow(k0=2.7)</code> from above.</p><div class="ai-table pm-commands"><table><thead><tr><th scope="col">Code</th><th scope="col">What it does</th></tr></thead><tbody>{commands}</tbody></table></div></div></details>')
-body += pm_section('models', '06', 'WHAT IT HOLDS', 'Find the model for your question.', f'The library has {pm_n} models, in the order of the book. Search for a word or a chapter, and open a model to see what it can show you.', library_)
+body += pm_section('models', '07', 'WHAT IT HOLDS', 'Find the model for your question.', f'The library has {pm_n} models, in the order of the book. Search for a word or a chapter, and open a model to see what it can show you.', library_)
 
-# ---------------------------------------------------------------- 07 the lessons of the library's website, by group
+# ---------------------------------------------------------------- 08 the lessons of the library's website, by group
 def pm_story(l, main=False):
     colab = PMCOLAB + 'lessons/' + l['name'] + '.ipynb'
     return (f'<li><div><strong>{esc(l["title"])}</strong><span>{esc(l["card"])}</span></div><p class="pm-links"><a class="button {"primary" if main else "ai-ghost"}" {pm_out(pm_lesson(l))}>Read the lesson {PM_ARROW}</a>'
@@ -237,9 +269,9 @@ for g in PMLIB['lessons']:
     if rest:
         stories += (f'<details class="ai-details pm-lessons"><summary><span><strong>{esc(g["group"])} <em>{len(rest)} lessons</em></strong><small>{esc(g["words"])}</small></span><span class="ai-chev" aria-hidden="true"></span></summary>'
                     f'<div class="ai-details-body"><ul class="pm-stories">{"".join(pm_story(l) for l in rest)}</ul></div></details>')
-body += pm_section('lessons', '07', 'LESSONS', 'Begin with a question.', 'A chapter notebook follows one chapter of the book. A lesson follows one question through the models of several chapters: you predict, you move a graph, and then you explain. Each lesson has its own notebook.', stories)
+body += pm_section('lessons', '08', 'LESSONS', 'Begin with a question.', 'A chapter notebook follows one chapter of the book. A lesson follows one question through the models of several chapters: you predict, you move a graph, and then you explain. Each lesson has its own notebook.', stories)
 
-# ---------------------------------------------------------------- 08 where next
+# ---------------------------------------------------------------- 09 where next
 ref = PMCOLAB + 'reference/'
 apps_url = byid[pm_first['chapter']]['apps']['model']['url']
 nexts = [('Read the chapter', byid[pm_first['chapter']]['book'], 'The story, the equations, and the figures behind the Solow model.'),
@@ -251,7 +283,7 @@ nexts = [('Read the chapter', byid[pm_first['chapter']]['book'], 'The story, the
 next_ = ('<div class="pm-next">' + ''.join(f'<a class="ai-card" {pm_out(u)}><strong>{esc(t)} {PM_ARROW}</strong><span>{esc(d)}</span></a>' for t, u, d in nexts) + '</div>'
          f'<p class="ai-note">The library has <a {pm_out(PMSITE)}>its own website</a> with all functions, and its <a {pm_out(PMREPO)}>source code</a> is on GitHub under the MIT license. '
          f'If you use it in your work, please <a {pm_out(PMREPO + "/blob/main/CITATION.cff")}>cite it</a>. Something does not work? <a {pm_out(PMREPO + "/issues")}>Tell us on GitHub</a>.</p>')
-body += pm_section('next', '08', 'WHERE NEXT', 'Keep going.', 'Take the model to the book, to a notebook, or to an economy of your own.', next_)
+body += pm_section('next', '09', 'WHERE NEXT', 'Keep going.', 'Take the model to the book, to a notebook, or to an economy of your own.', next_)
 
-page('pymacro102.html', 'Python Library Guide', 'pymacro102, the Python library of the book: open it in Colab, draw the first interactive graph, type the equations of a model, trace a change from before to after, and compare a model with the data of a real country.',
+page('pymacro102.html', 'Python Library Guide', 'pymacro102, the Python library of the book: open it in Colab, draw the first interactive graph, type the equations of a model, trace a change from before to after, compare a model with the data of a real country, and draw the data figures of the book.',
      '<div class="ai-page pm-page">' + body + '</div>')

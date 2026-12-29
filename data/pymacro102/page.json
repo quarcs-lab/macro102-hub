@@ -69,6 +69,39 @@
   "business_cycle": {"title": "The business cycle of a country", "code": "pm.business_cycle(\"Bolivia\")", "words": "Real GDP, its trend, and short-run output, also for countries without an official estimate."},
   "relationship": {"title": "Two variables and a line", "code": "pm.relationship(\"investment_rate\", \"gdp_per_person\", log=\"y\")", "words": "Do two variables go together, and how sure can we be about the slope?"}
  },
+ "figures": {
+  "code": "# the figure of the book\npm.facts.inflation().plot()\n\n# your countries and your years\npm.facts.inflation([\"Bolivia\", \"Peru\", \"Japan\"], start=1992).plot()",
+  "graphs": [
+   {"id": "figure-inflation",
+    "tab": "Inflation",
+    "title": "Inflation in Bolivia, Peru, and Japan",
+    "place": "Chapter 8",
+    "code": "pm.facts.inflation([\"Bolivia\", \"Peru\", \"Japan\"], start=1992).plot()",
+    "ask": "Which of these countries had the highest inflation in 1992, and which one in 2025?",
+    "answer": "In 1992, it was Peru, with {peru0} percent. In 2025, it was Bolivia: its inflation rose from {bolivia0} to {bolivia1} percent, while inflation in Peru fell to {peru1} percent. In Japan, prices fell in several years, so its line goes below zero.",
+    "digits": 1,
+    "values": {"peru0": "float(said(r'1992 to 2025.*Peru: from ([\\d.]+) percent'))", "peru1": "float(said(r'Peru: from [\\d.]+ percent to ([\\d.]+) percent'))", "bolivia0": "float(said(r'Bolivia: from ([\\d.]+) percent'))", "bolivia1": "float(said(r'Bolivia: from [\\d.]+ percent to ([\\d.]+) percent'))"},
+    "check": "(lambda t: t.loc[1992].idxmax() == 'Peru' and t.loc[2025].idxmax() == 'Bolivia' and (t['Japan'] < 0).sum() > 3)(pm.facts.inflation(['Bolivia', 'Peru', 'Japan'], start=1992).data)"},
+   {"id": "figure-big-mac",
+    "tab": "The Big Mac index",
+    "title": "The price of a Big Mac, compared with the United States",
+    "place": "Chapter 20",
+    "code": "pm.facts.big_mac_index([\"Switzerland\", \"Japan\", \"Brazil\"]).plot()",
+    "ask": "Is a Big Mac in Japan cheaper or more expensive than in the United States? Was it the same in 2000?",
+    "answer": "In April 2000, a Big Mac in Japan cost {japan0} percent more than in the United States. In July 2026, it cost {japan1} percent less, so by this measure the yen is undervalued against the dollar. In Switzerland, it cost more in both years. Be careful: a Big Mac also needs local workers and a local shop, so it is usually cheaper in poor countries. With measure=\"adjusted\", the index takes the income of a country into account.",
+    "digits": 1,
+    "values": {"japan0": "float(said(r'April 2000 to July 2026.*Japan: from ([\\d.]+) percent'))", "japan1": "float(said(r'Japan: from [\\d.]+ percent to −([\\d.]+) percent'))"},
+    "check": "(lambda t: t['Switzerland'].dropna().iloc[0] > 0 and t['Switzerland'].dropna().iloc[-1] > 0)(pm.facts.big_mac_index(['Switzerland', 'Japan', 'Brazil']).data)"}
+  ],
+  "ways": [
+   ["pm.facts.inflation(\"OECD\", country=\"Japan\").plot()", "A group of countries, with one of them in color. Other groups are \"South Asia\", \"low income\", and \"all\"."],
+   ["pm.facts.investment_rate(\"South Asia\", year=2020).plot()", "Bars for one year. In round brackets, year=(2003, 2007) is the average of a period."],
+   ["pm.facts.income_per_person([\"South Korea\", \"Bolivia\"], form=\"log\").plot()", "Another form of the numbers. \"growth\" shows growth rates, and \"index\" starts at 100."],
+   ["pm.facts.investment_rate(\"all\", by=\"region\", start=1980).plot()", "The median country of each region. by=\"income\" uses income levels, and by=\"decade\" has one number for ten years."],
+   ["pm.facts.inflation(\"Japan\", start=2015).table(every=1)", "The numbers as a table, with every year."],
+   ["pm.facts.inflation(\"Japan\").sources()", "Who made the numbers, and their units."]
+  ]
+ },
  "models": {
   "gdp_expenditure": {"chapter": "ch02", "notebook": "ch02-measuring-the-macroeconomy", "title": "The expenditure on GDP",
    "question": "Who buys what a country produces?",
