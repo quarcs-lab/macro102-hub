@@ -42,7 +42,7 @@
         visible: shown.has(s.economy) ? true : 'legendonly', meta: s.economy, showlegend: !s.extends   // the page's own list names every series
       };
       if (c.kind === 'bars') return { ...base, type: 'bar', marker: { color, opacity: .85 } };
-      return { ...base, type: 'scatter', mode: sparse ? 'lines+markers' : 'lines',
+      return { ...base, type: 'scatter', mode: sparse || s.frequency === 'twice a year' ? 'lines+markers' : 'lines',
         line: { color, width: sparse ? 1.6 : 2.4, dash: sparse ? 'dot' : 'solid' }, marker: { color, size: sparse ? 7 : 4 } };
     });
   }
@@ -56,9 +56,9 @@
     const from = Date.parse(`${c.from}-01-01`);
     const values = c.series.flatMap(sid => D.data[sid].filter(r => Date.parse(xOf(r[0])) >= from).map(r => r[1]));
     const gap = (Math.max(...values) - Math.min(...values)) * .075;
-    const ends = c.series.map(sid => ({ sid, y: D.data[sid].at(-1)[1] })).filter(e => !hidden.includes(e.sid)).sort((a, b) => a.y - b.y);
+    const ends = c.series.map(sid => ({ sid, y: D.data[sid].at(-1)[1] })).filter(e => !hidden.includes(e.sid)).concat(c.table === 'big_mac' ? [{ y: 0, name: 'U.S.' }] : []).sort((a, b) => a.y - b.y);
     ends.forEach((e, i) => { if (i && e.y < ends[i - 1].y + gap) e.y = ends[i - 1].y + gap; });
-    return ends.map(e => ({ xref: 'paper', x: 1.005, xanchor: 'left', y: e.y, yanchor: 'middle', showarrow: false, text: CODES[SERIES[e.sid].economy], font: { size: 12, color: P.text } }));
+    return ends.map(e => ({ xref: 'paper', x: 1.005, xanchor: 'left', y: e.y, yanchor: 'middle', showarrow: false, text: e.name || CODES[SERIES[e.sid].economy], font: { size: 12, color: P.text } }));
   }
   const hiddenIn = (c, div) => c.series.filter((sid, i) => div.data[i].visible !== true && div.data[i].visible !== undefined);
 
@@ -82,7 +82,7 @@
         rangeselector: { x: 1, xanchor: 'right', y: 1.02, yanchor: 'bottom', bgcolor: isLight() ? '#edf2f9' : '#1e293b', activecolor: isLight() ? '#c7d7ee' : '#334155', font: { size: 11, color: P.text },
           buttons: [{ count: 1, label: '1y', step: 'year', stepmode: 'backward' }, { count: 5, label: '5y', step: 'year', stepmode: 'backward' },
                     { count: 10, label: '10y', step: 'year', stepmode: 'backward' }, { step: 'all', label: 'All' }] },
-        rangeslider: { visible: true, thickness: .07, bgcolor: isLight() ? '#f1f5f9' : 'rgba(30,41,59,.6)', bordercolor: P.grid }
+        rangeslider: { visible: true, thickness: .07, ...(c.table ? { range: [new Date(start).toISOString().slice(0, 10), end.toISOString().slice(0, 10)] } : {}), bgcolor: isLight() ? '#f1f5f9' : 'rgba(30,41,59,.6)', bordercolor: P.grid }
       },
       yaxis: { title: { text: c.unit, font: { size: 11, color: P.muted } }, gridcolor: P.grid, zerolinecolor: P.zero, tickfont: { color: P.muted }, automargin: true, fixedrange: false },
       bargap: .25, barmode: 'overlay'   // two bars in one chart: the second is a part of the first

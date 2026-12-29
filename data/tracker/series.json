@@ -1,5 +1,5 @@
 {
- "about": "The Macro Tracker (tracker.html): the series the weekly macro digests keep coming back to, and the international series for classes on Chapters 19 and 20. One CSV per series in this folder (columns date,value; monthly dates YYYY-MM, quarterly dates YYYY-Qn, annual dates YYYY). scripts/refresh_tracker.py downloads or computes every series whose method is not manual again (fred, worldbank, oecd, eurostat, derived) and updates last_obs and last_checked; manual series are typed in from the named source and updated by hand (with last_checked) when a digest finds new figures. daily lists the exchange rates kept day by day in fx_daily.json. scripts/build_tracker.py draws the page from these files (static SVG, replaced in the browser by interactive Plotly charts, assets/tracker.js). economy: us, ea (euro area), jp, cn (China), bo (Bolivia) or cl (Chile), for the page's economy selector. A chart's group is global, fx, bop, china, bolivia or chile; palette \"parts\" colors its lines by their order (parts of one total) instead of by economy; labels true names each line at its end; book lists the sections of the book it belongs to. A series with \"ended\" has stopped at its source and is not flagged as stale; stale_days says how far behind a slow source may be. A series with \"extends\" adds the newest points of another series in the same color, so the chart's own legend leaves it out. A series with \"corrections\" has single values its source has wrong, replaced from a better source.",
+ "about": "The Macro Tracker (tracker.html): the series the weekly macro digests keep coming back to, and the international series for classes on Chapters 19 and 20. One CSV per series in this folder (columns date,value; monthly dates YYYY-MM, quarterly dates YYYY-Qn, annual dates YYYY). scripts/refresh_tracker.py downloads or computes every series whose method is not manual again (fred, worldbank, oecd, eurostat, bigmac, derived) and updates last_obs and last_checked; manual series are typed in from the named source and updated by hand (with last_checked) when a digest finds new figures. daily lists the exchange rates kept day by day in fx_daily.json. big_mac lists the economies of big_mac.csv, the prices behind the Big Mac index and its table. scripts/build_tracker.py draws the page from these files (static SVG, replaced in the browser by interactive Plotly charts, assets/tracker.js). economy: us, ea (euro area), jp, cn (China), bo (Bolivia) or cl (Chile), for the page's economy selector. A chart's group is global, fx, bop, china, bolivia or chile; palette \"parts\" colors its lines by their order (parts of one total) instead of by economy; labels true names each line at its end; table big_mac makes a wide card with the table of the latest release beside the chart; book lists the sections of the book it belongs to. A series with \"ended\" has stopped at its source and is not flagged as stale; stale_days says how far behind a slow source may be. A series with \"extends\" adds the newest points of another series in the same color, so the chart's own legend leaves it out. A series with \"corrections\" has single values its source has wrong, replaced from a better source.",
  "start": "2000-01-01",
  "refreshed": "2026-12-28",
  "daily": [
@@ -15,6 +15,33 @@
   {
    "id": "CN_FX",
    "code": "DEXCHUS"
+  }
+ ],
+ "big_mac": [
+  {
+   "code": "USA",
+   "economy": "United States",
+   "currency": "dollars"
+  },
+  {
+   "code": "EUZ",
+   "economy": "Euro area",
+   "currency": "euros"
+  },
+  {
+   "code": "JPN",
+   "economy": "Japan",
+   "currency": "yen"
+  },
+  {
+   "code": "CHN",
+   "economy": "China",
+   "currency": "yuan"
+  },
+  {
+   "code": "CHL",
+   "economy": "Chile",
+   "currency": "pesos"
   }
  ],
  "charts": [
@@ -94,6 +121,37 @@
     {
      "label": "Purchasing power parity",
      "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch20-exchange-rates-and-international-finance.html#exchange-rates-in-the-long-run-the-law-of-one-price-and-ppp"
+    }
+   ],
+   "group": "fx"
+  },
+  {
+   "id": "big_mac",
+   "title": "The Big Mac index",
+   "unit": "% above or below the U.S. price",
+   "from": "2000",
+   "labels": true,
+   "table": "big_mac",
+   "series": [
+    "BM_EA",
+    "BM_JP",
+    "BM_CN",
+    "BM_CL"
+   ],
+   "digests": "A Big Mac is nearly the same good everywhere, so it is a simple test of the law of one price. At zero, it costs the same as in the United States. Below zero it is cheaper there, and the currency looks undervalued. The index is the real exchange rate of Chapter 20 for one good, minus one.",
+   "note": "A Big Mac also contains local wages and rent, which cannot be traded. This is why it tends to cost less in poorer countries, as the Balassa-Samuelson effect predicts, and why a gap can last for decades. The Economist recalculated the whole history in July 2022 with a new source for the U.S. price, so older publications show other numbers. The index came out about once a year until 2011. Bolivia is not in it, because it has no McDonald’s; the book uses an approximation instead.",
+   "book": [
+    {
+     "label": "The law of one price, Chapter 20",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch20-exchange-rates-and-international-finance.html#exchange-rates-in-the-long-run-the-law-of-one-price-and-ppp"
+    },
+    {
+     "label": "The Balassa-Samuelson effect",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch20-exchange-rates-and-international-finance.html#why-real-exchange-rates-drift-the-balassa-samuelson-effect"
+    },
+    {
+     "label": "The Big Mac and income, after Fig. 3",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch20-exchange-rates-and-international-finance.html#fig.-3-the-real-exchange-rate-for-japan"
     }
    ],
    "group": "fx"
@@ -1097,6 +1155,58 @@
    "source_url": "https://fred.stlouisfed.org/series/RBCLBIS",
    "last_obs": "2026-11",
    "last_checked": "2026-12-28"
+  },
+  {
+   "id": "BM_EA",
+   "name": "Euro area: Big Mac index, % above or below the U.S. price",
+   "short": "Euro area",
+   "economy": "ea",
+   "frequency": "twice a year",
+   "method": "bigmac",
+   "code": "EUZ",
+   "source": "The Economist, Big Mac index, open data (CC BY 4.0), column USD_raw",
+   "source_url": "https://github.com/TheEconomist/big-mac-data",
+   "last_obs": "2026-07",
+   "last_checked": "2026-12-29"
+  },
+  {
+   "id": "BM_JP",
+   "name": "Japan: Big Mac index, % above or below the U.S. price",
+   "short": "Japan",
+   "economy": "jp",
+   "frequency": "twice a year",
+   "method": "bigmac",
+   "code": "JPN",
+   "source": "The Economist, Big Mac index, open data (CC BY 4.0), column USD_raw",
+   "source_url": "https://github.com/TheEconomist/big-mac-data",
+   "last_obs": "2026-07",
+   "last_checked": "2026-12-29"
+  },
+  {
+   "id": "BM_CN",
+   "name": "China: Big Mac index, % above or below the U.S. price",
+   "short": "China",
+   "economy": "cn",
+   "frequency": "twice a year",
+   "method": "bigmac",
+   "code": "CHN",
+   "source": "The Economist, Big Mac index, open data (CC BY 4.0), column USD_raw",
+   "source_url": "https://github.com/TheEconomist/big-mac-data",
+   "last_obs": "2026-07",
+   "last_checked": "2026-12-29"
+  },
+  {
+   "id": "BM_CL",
+   "name": "Chile: Big Mac index, % above or below the U.S. price",
+   "short": "Chile",
+   "economy": "cl",
+   "frequency": "twice a year",
+   "method": "bigmac",
+   "code": "CHL",
+   "source": "The Economist, Big Mac index, open data (CC BY 4.0), column USD_raw",
+   "source_url": "https://github.com/TheEconomist/big-mac-data",
+   "last_obs": "2026-07",
+   "last_checked": "2026-12-29"
   },
   {
    "id": "GAP_EA",

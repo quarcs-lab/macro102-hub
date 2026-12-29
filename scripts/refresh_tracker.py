@@ -9,6 +9,8 @@ The series are listed in data/tracker/series.json. Each one is fetched from its 
   method "oecd"       the OECD Data API (sdmx.oecd.org), quarterly balance of payments; `flow` is the dataflow and `key` the
                       series key, its dimensions joined by dots. Series of one flow and unit share one request (see oecd())
   method "eurostat"   the Eurostat API; `code` is the dataset and `filters` its dimensions (one series)
+  method "bigmac"     The Economist's open data on GitHub, twice a year: the raw Big Mac index against the dollar, in percent;
+                      `code` is the economy. The prices behind it go to data/tracker/big_mac.csv, for the table of the page
   method "derived"    computed here from other series of the tracker, after the downloads: `calc` is
                       {"op": "difference", "a": ID, "b": ID} (a minus b), or {"op": "dollar_value", "of": ID, "base": YEAR}
                       (the dollar value of a currency quoted per dollar, its average in the base year = 100)
@@ -105,6 +107,38 @@ def eurostat(s, start):
     return sorted((times[int(i)], round(v / s.get('scale', 1), 4)) for i, v in data['value'].items() if v is not None)
 
 
+BIG_MAC = 'https://raw.githubusercontent.com/TheEconomist/big-mac-data/master/output-data/big-mac-full-index.csv'
+_big_mac = []
+
+
+def big_mac_rows():
+    """The Economist's file, downloaded once: one row per release and economy."""
+    if not _big_mac:
+        rows = list(csv.DictReader(io.StringIO(get(BIG_MAC).lstrip('\ufeff'))))
+        lost = {'date', 'iso_a3', 'local_price', 'dollar_price', 'USD_raw', 'USD_adjusted'} - set(rows[0] if rows else {})
+        if lost: raise ValueError(f'the file has no column {", ".join(sorted(lost))}')
+        _big_mac.extend(sorted(rows, key=lambda r: r['date']))
+    return _big_mac
+
+
+def bigmac(s, start):
+    return [(r['date'][:7], round(100 * float(r['USD_raw']), 4)) for r in big_mac_rows() if r['iso_a3'] == s['code'] and r['USD_raw'] and r['date'] >= start]
+
+
+def big_mac_table(meta, out):
+    """The prices behind the index, every release of the economies of the page (data/tracker/big_mac.csv)."""
+    try:
+        who = {x['code']: x for x in meta['big_mac']}; pct = lambda v: round(100 * float(v), 2) if v else ''
+        rows = [[r['date'][:7], who[r['iso_a3']]['economy'], who[r['iso_a3']]['currency'], round(float(r['local_price']), 2), round(float(r['dollar_price']), 4), pct(r['USD_raw']), pct(r['USD_adjusted'])]
+                for r in big_mac_rows() if r['iso_a3'] in who and r['date'] >= meta['start']]
+        if not rows: raise ValueError('no observations')
+    except Exception as e:
+        print(f'WARNING Big Mac prices: download failed, kept the old file ({e})'); return
+    with open(out / 'big_mac.csv', 'w', newline='') as f:
+        w = csv.writer(f); w.writerow(['date', 'economy', 'currency', 'local_price', 'dollar_price', 'index_percent', 'adjusted_index_percent']); w.writerows(rows)
+    print(f'Big Mac prices: {len(rows)} rows, last {rows[-1][0]}')
+
+
 def saved(folder, sid):
     with open(folder / f'{sid}.csv') as f: return [(r['date'], float(r['value'])) for r in csv.DictReader(f) if r['value']]
 
@@ -162,7 +196,7 @@ def main():
         if s['method'] == 'manual': continue
         try:
             if s['method'] == 'derived': rows = derived(s, out)
-            else: rows = {'fred': fred, 'worldbank': worldbank, 'oecd': oecd, 'eurostat': eurostat}[s['method']](s, meta['start'])
+            else: rows = {'fred': fred, 'worldbank': worldbank, 'oecd': oecd, 'eurostat': eurostat, 'bigmac': bigmac}[s['method']](s, meta['start'])
             if not rows: raise ValueError('no observations')
             rows = corrected(s, rows)
         except Exception as e:
@@ -172,6 +206,7 @@ def main():
         s['last_obs'] = rows[-1][0]; s['last_checked'] = today; ok += 1
         print(f'{s["id"]}: {len(rows)} observations, last {rows[-1][0]} = {rows[-1][1]}')
     daily_rates(meta, out)
+    big_mac_table(meta, out)
     if ok: meta['refreshed'] = today
     (out / 'series.json').write_text(json.dumps(meta, ensure_ascii=False, indent=1) + '\n')
     print(f'{ok} series refreshed, {failed} failed.')

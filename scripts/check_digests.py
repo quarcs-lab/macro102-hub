@@ -148,7 +148,7 @@ if a.remote:
 # 3. the Macro Tracker data
 meta = json.loads((R / 'data/tracker/series.json').read_text())
 series = {s['id']: s for s in meta['series']}
-STALE_DAYS = {'monthly': 75, 'quarterly': 140, 'annual': 550}   # how far behind today the last observation may be
+STALE_DAYS = {'monthly': 75, 'quarterly': 140, 'twice a year': 270, 'annual': 550}   # how far behind today the last observation may be (the January 2026 Big Mac index came out at the end of March)
 for c in meta['charts']:
     for sid in c['series']:
         if sid not in series: errors.append(f'data/tracker/series.json: chart {c["id"]} uses unknown series {sid}')
