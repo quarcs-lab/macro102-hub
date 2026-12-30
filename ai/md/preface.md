@@ -185,7 +185,7 @@ Others present each chapter in a different form, so you can look, watch, listen 
   [Spotify](https://open.spotify.com/show/5MpdN8gos8te393uEr4ooK). In
   [Japanese](https://quarcs-lab.github.io/macro102-hub/podcasts-ja.html), each episode has its own study page, with the
   script, its English translation, vocabulary and exercises.
-- **Lecture slides.** Every chapter and Appendices A–I have a lecture deck, made with AI assistance from the chapter
+- **Lecture slides.** Every chapter and appendix has a lecture deck, made with AI assistance from the chapter
   itself, with live charts you can hover over and play with. Every chapter also has an interactive version of the
   deck, with polls, short quizzes and other activities to answer from your phone or computer.
 - **Quizzes.** Every chapter has a quiz on its concepts and models, written with AI assistance. The practice set
@@ -231,7 +231,7 @@ sources.
 > - **PWT**, **WEO** and **GMD Snapshots:** the three snapshot pages, in the chapters that use them.
 > - **日本語 Podcast:** the Japanese episode and its study page.
 >
-> The appendices have two buttons: the notebook and, for Appendices A–I, the lecture slides.
+> The appendices have two buttons: the notebook and the lecture slides.
 
 ## The cycle of the book
 
