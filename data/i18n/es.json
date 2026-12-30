@@ -164,12 +164,14 @@
   "enlarge": "Ampliar el mapa mental del {label}",
   "map_alt": "Mapa mental del {label}: {title}",
   "map_caption": "Explora el mapa del capítulo",
+  "figure_caption": "Mira las figuras del apéndice",
+  "figure_alt": "Una figura del {label}: {title}",
   "chapter_label": "Capítulo {n}",
   "appendix_label": "Apéndice {n}"
  },
- "appendices_summary_html": "<strong>Nueve apéndices</strong><small>Python, datos, herramientas matemáticas y extensiones de investigación</small>",
+ "appendices_summary_html": "<strong>Once apéndices</strong><small>Python, datos, herramientas matemáticas y extensiones de investigación</small>",
  "empty": "Ningún capítulo o apéndice coincide. Prueba otra búsqueda u otro tema.",
- "curriculum_credit": "Cada capítulo y cada apéndice tiene un mapa mental y diapositivas de clase. Los 21 capítulos tienen pódcasts generados con IA. Están traducidas esta página, la del cuaderno de IA Gemini y la síntesis de cada caso del Resumen macro; los capítulos, las apps, los videos y los pódcasts están en inglés.",
+ "curriculum_credit": "Cada capítulo y los apéndices A a I tienen un mapa mental y diapositivas de clase. Los 21 capítulos tienen pódcasts generados con IA. Están traducidas esta página, la del cuaderno de IA Gemini y la síntesis de cada caso del Resumen macro; los capítulos, las apps, los videos y los pódcasts están en inglés.",
  "listen": "Escucha el pódcast",
  "groups": {
   "Foundations": "Fundamentos",
@@ -209,7 +211,9 @@
   "appF": "El modelo de crecimiento de Solow aumentado",
   "appG": "Crecimiento e instituciones",
   "appH": "Modelación DSGE con Python",
-  "appI": "El modelo DSGE de Smets y Wouters"
+  "appI": "El modelo DSGE de Smets y Wouters",
+  "appJ": "Balanza de pagos y tipos de cambio",
+  "appK": "El modelo Mundell-Fleming y las crisis cambiarias"
  },
  "curriculum": {
   "ch01": {
@@ -331,6 +335,14 @@
   "appI": {
    "question": "¿Cómo responde una economía estimada a los choques?",
    "introduction": "Trabaja con el modelo de Smets–Wouters en Python. Vuelve a calcular las respuestas al impulso y explora el papel de los salarios rígidos, los precios rígidos y la política monetaria."
+  },
+  "appJ": {
+   "question": "¿Por qué puede un país quedarse sin moneda extranjera?",
+   "introduction": "Lee una balanza de pagos y mira cómo un banco central defiende un tipo de cambio fijo. Pon a prueba la deuda y las reservas de países reales, y compara los tipos de cambio fijos y flexibles."
+  },
+  "appK": {
+   "question": "¿Por qué algunos tipos de cambio fijos terminan en una crisis?",
+   "introduction": "Construye paso a paso el modelo Mundell–Fleming en Python. Cambia una sola parte cada vez para obtener cuatro tipos de crisis y luego lee diez casos reales, desde México en 1982 hasta Bolivia en 2026."
   }
  },
  "player": {
@@ -393,5 +405,5 @@
    "of": "$1 de $2"
   }
  },
- "source_sha256": "e36a44a22cd2acd7533cddc4a1f152200547280e0773444f244bea5ee60f5407"
+ "source_sha256": "1b810b9876a73d202e0e61a55086e9a55e03e5994519e78c08c61d3c93ede425"
 }

@@ -921,5 +921,27 @@
     "apps": {},
     "mindmap": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/images/mindmaps/appI-the-dsge-model-of-smets-and-wouters-v2.webp",
     "slides": "https://quarcs-lab.github.io/macro102-site/slides/appI/"
+  },
+  {
+    "id": "appJ",
+    "slug": "appJ-balance-of-payments-and-exchange-rates",
+    "title": "Balance of Payments and Exchange Rates",
+    "label": "Appendix J",
+    "group": "Appendices",
+    "book": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html",
+    "colab": "https://colab.research.google.com/github/quarcs-lab/macro102-site/blob/main/notebooks/appJ-balance-of-payments-and-exchange-rates.ipynb",
+    "preview": "assets/previews/appJ.jpg",
+    "apps": {}
+  },
+  {
+    "id": "appK",
+    "slug": "appK-the-mundell-fleming-model-and-exchange-rate-crises",
+    "title": "The Mundell-Fleming Model and Exchange Rate Crises",
+    "label": "Appendix K",
+    "group": "Appendices",
+    "book": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html",
+    "colab": "https://colab.research.google.com/github/quarcs-lab/macro102-site/blob/main/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.ipynb",
+    "preview": "assets/previews/appK.jpg",
+    "apps": {}
   }
 ]

@@ -4,23 +4,23 @@
  "files": [
   {
    "path": "ai/book.json",
-   "bytes": 1140346,
-   "sha256": "0585e7183992d3b9a490e1fe49722f89756d61d1cfbe505d7c834fe573a5e110"
+   "bytes": 1241548,
+   "sha256": "69ddb000ff51ba3297d38c50f5d92e934faa98ff47495b3d5cb83abdf71a9b8d"
   },
   {
    "path": "ai/chunks.json",
-   "bytes": 4929076,
-   "sha256": "4be3c26154f922bfc24a31e0d4c614d1eef464849ee51f1f53fe9da4bb014939"
+   "bytes": 5228150,
+   "sha256": "6b90df899d1326e4b1782ede23b6e77655c262135fb8ee4ec7507b0b45b22e5b"
   },
   {
    "path": "ai/concepts.json",
-   "bytes": 548296,
-   "sha256": "24ebc2f8360f289d26d47f447498f774b6aff42025ae38835e71e39f20dead7c"
+   "bytes": 587592,
+   "sha256": "73bf524877f2563d77f27bcdb7c3ace7d8d47e8b02417dd88f5863996df16bdd"
   },
   {
    "path": "ai/data.json",
-   "bytes": 102106,
-   "sha256": "56c898b8c85bd3fce8643ddf0d67ad6cecb80aeec901ed35aaac2b800c930d1a"
+   "bytes": 105380,
+   "sha256": "efbb891866403aa8770e440c4a53c22021efb83df95f3c8f3c1339d982b06e42"
   },
   {
    "path": "ai/img/ch01/ch01-fig01-income.webp",
@@ -1839,8 +1839,8 @@
   },
   {
    "path": "ai/macro102-knowledge-pack.zip",
-   "bytes": 5122124,
-   "sha256": "4f0be17bbf6a2ed8365116cd21652d21c7c8a49a130391bdad0c39914da73f90"
+   "bytes": 5231496,
+   "sha256": "73baf0ae584f9df835545bcbe64e21af480fc2018cef0b915c7f0de18c7326af"
   },
   {
    "path": "ai/md/appA-code.md",
@@ -2021,6 +2021,26 @@
    "path": "ai/md/appI.md",
    "bytes": 76549,
    "sha256": "242de0c8467b19286e141bcad30e30afe89685262a3451164395857630b5b59e"
+  },
+  {
+   "path": "ai/md/appJ-code.md",
+   "bytes": 26278,
+   "sha256": "420673ed2c622ce3e832bce89c014a6a28156b6068445749ccf662dbf578e508"
+  },
+  {
+   "path": "ai/md/appJ.md",
+   "bytes": 90438,
+   "sha256": "c26288c541c2e2a472c7ead9b84d903884b3cef4b3e0754881d8f93f4906f6b6"
+  },
+  {
+   "path": "ai/md/appK-code.md",
+   "bytes": 48275,
+   "sha256": "3ff8050657d70063bf2709aeaf4a1e59ead08041eb6d548cacfe53b11064b33c"
+  },
+  {
+   "path": "ai/md/appK.md",
+   "bytes": 164059,
+   "sha256": "fc266687658a52230cf7ebead618c3303108e8ec78f357e7651ef021b0959da8"
   },
   {
    "path": "ai/md/apps-bolivia-data.md",
@@ -3094,8 +3114,8 @@
   },
   {
    "path": "ai/md/preface.md",
-   "bytes": 41100,
-   "sha256": "64adc8bd1b2bc61f529107bb4328f80633ba9330a95ea450d7300da7dccbb119"
+   "bytes": 42566,
+   "sha256": "15ec531fa0ed9eee1686c9b67d1f20b60d081f85e069f47dbe3f4e838be870a1"
   },
   {
    "path": "ai/quiz/ch01.json",
@@ -3204,13 +3224,13 @@
   },
   {
    "path": "llms.txt",
-   "bytes": 34656,
-   "sha256": "2a0553806868e15c48a88b4d0c501bf8017fe7ca215e4345cc3fa837bc49b004"
+   "bytes": 35387,
+   "sha256": "56ee0b80960fb68c00a26c9ae8b2e048206b5aa75bf8b1c84cccdbd22d46070f"
   },
   {
    "path": "llms-full.txt",
-   "bytes": 3856443,
-   "sha256": "50bd83ed307827391d87340956f39cbf41ff4f93267f19c68975a80ebc63b67c"
+   "bytes": 4110558,
+   "sha256": "e7c244f4d6b625c02a123e511144b29935ace23bf4dcbeba3c49364fea814e02"
   }
  ]
 }

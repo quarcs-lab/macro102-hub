@@ -197,7 +197,7 @@ def home(lang):
   if r.get('slides'): tools.append(action('slides','slides',K['slides'],r['slides']))
   if r.get('ahaslides'): tools.append(action('live','live',K['interactive_slides'],r['ahaslides']))   # the AhaSlides deck (/write-ahaslides)
   if r.get('quiz'): tools.append(action('quiz','quiz',K['quiz'],r['quiz']))   # the chapter quiz (/write-quiz)
-  links=f'<div class="chapter-actions"><div class="act-row">{main}</div>'+(f'<div class="act-row">{media}</div>' if media else '')+f'<div class="act-tools act-tools-{len(tools)}">{"".join(tools)}</div></div>'
+  links=f'<div class="chapter-actions"><div class="act-row">{main}</div>'+(f'<div class="act-row">{media}</div>' if media else '')+(f'<div class="act-tools act-tools-{len(tools)}">{"".join(tools)}</div>' if tools else '')+'</div>'
   if player:
    player,placed=re.subn(r'<div class="podcast-launch-row">.*?</div>',lambda m:links,player,count=1,flags=re.S); assert placed==1,r['id']
    links=''
@@ -205,7 +205,11 @@ def home(lang):
   tag=f'<span class="chapter-tag">{K["start_here"]}</span>' if r['id']=='ch01' else ''
   search=label+' '+title+' '+e['question']+' '+group_of(r)
   if not en: search=r['label']+' '+search+' '+r['title']   # English chapter numbers and titles match too
-  return f'''<article id="{anchor}" class="chapter-card resource" data-topic="{esc(group_of(r))}" data-search="{esc(search)}" aria-labelledby="title-{r['id']}"><div class="chapter-top"><span class="chapter-number">{number}</span><span class="chapter-method">{esc(title)}</span>{tag}</div><div class="chapter-story"><h3 id="title-{r['id']}">{esc(e['question'])}</h3><p>{esc(e['introduction'])}</p></div><a class="chapter-thumb" href="{esc(r['mindmap'])}" data-map-title="{esc(label+': '+title)}" aria-label="{esc(K['enlarge'].format(label=label))}" target="_blank" rel="noopener"><img src="{r['preview']}" alt="{esc(K['map_alt'].format(label=label,title=title))}" loading="lazy" width="900" height="506"><span class="art-caption">{K['map_caption']} <span aria-hidden="true">↗</span></span></a>{links}{player}</article>'''
+  # The picture of the card: the mind map, which opens in the viewer. A new appendix has no map yet: its card shows one of its
+  # own figures and opens the page of the appendix.
+  if r.get('mindmap'): picture=f'''<a class="chapter-thumb" href="{esc(r['mindmap'])}" data-map-title="{esc(label+': '+title)}" aria-label="{esc(K['enlarge'].format(label=label))}" target="_blank" rel="noopener"><img src="{r['preview']}" alt="{esc(K['map_alt'].format(label=label,title=title))}" loading="lazy" width="900" height="506"><span class="art-caption">{K['map_caption']} <span aria-hidden="true">↗</span></span></a>'''
+  else: picture=f'''<a class="chapter-thumb no-map" href="{esc(r['book'])}" target="_blank" rel="noopener"><img src="{r['preview']}" alt="{esc(K['figure_alt'].format(label=label,title=title))}" loading="lazy" width="900" height="506"><span class="art-caption">{K['figure_caption']} <span aria-hidden="true">↗</span></span></a>'''
+  return f'''<article id="{anchor}" class="chapter-card resource" data-topic="{esc(group_of(r))}" data-search="{esc(search)}" aria-labelledby="title-{r['id']}"><div class="chapter-top"><span class="chapter-number">{number}</span><span class="chapter-method">{esc(title)}</span>{tag}</div><div class="chapter-story"><h3 id="title-{r['id']}">{esc(e['question'])}</h3><p>{esc(e['introduction'])}</p></div>{picture}{links}{player}</article>'''
  search=f'<div class="filter-bar"><label>{S["search_label"].format(label=S["search_target"])}<input type="search" id="resource-search" placeholder="{S["search_placeholder"]}"></label><label>{S["topic_label"]}<select id="topic-filter"><option value="">{S["all_topics"]}</option>'+''.join(f'<option>{esc(g)}</option>' for g in dict.fromkeys(group_of(r) for r in resources))+'</select></label><p id="result-count" role="status"></p></div>'
  directory='<section class="home-curriculum" id="curriculum" aria-labelledby="curriculum-title"><div class="shell"><span id="chapters" class="anchor-alias"></span><div class="section-heading curriculum-heading"><div>'+S['curriculum_heading_html']+'</div>'+search+player_assets+SPRITE
  for group in dict.fromkeys(r['group'] for r in resources if r['id'].startswith('ch')):

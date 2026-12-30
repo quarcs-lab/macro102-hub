@@ -371,6 +371,150 @@
    "bytes": 5555
   },
   {
+   "path": "data/appJ/README.md",
+   "folder": "appJ",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/appJ/README.md",
+   "bytes": 4021
+  },
+  {
+   "path": "data/appJ/build_data.py",
+   "folder": "appJ",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/appJ/build_data.py",
+   "bytes": 4522
+  },
+  {
+   "path": "data/appJ/mexico_1982.csv",
+   "folder": "appJ",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/appJ/mexico_1982.csv",
+   "bytes": 591,
+   "columns": [
+    "order",
+    "account",
+    "item",
+    "value_bn",
+    "wdi_code"
+   ],
+   "rows": 8
+  },
+  {
+   "path": "data/appJ/regimes_fx.csv",
+   "folder": "appJ",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/appJ/regimes_fx.csv",
+   "bytes": 4704,
+   "columns": [
+    "iso3",
+    "country",
+    "year",
+    "per_usd",
+    "E"
+   ],
+   "rows": 144
+  },
+  {
+   "path": "data/appJ/reserves.csv",
+   "folder": "appJ",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/appJ/reserves.csv",
+   "bytes": 7899,
+   "columns": [
+    "iso3",
+    "country",
+    "year",
+    "reserves_bn",
+    "with_gold_bn"
+   ],
+   "rows": 245
+  },
+  {
+   "path": "data/appJ/short_term_debt.csv",
+   "folder": "appJ",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/appJ/short_term_debt.csv",
+   "bytes": 820,
+   "columns": [
+    "iso3",
+    "country",
+    "year",
+    "short_debt_bn",
+    "reserves_bn",
+    "with_gold_bn",
+    "debt_to_reserves",
+    "debt_to_with_gold",
+    "source"
+   ],
+   "rows": 9
+  },
+  {
+   "path": "data/appK/README.md",
+   "folder": "appK",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/appK/README.md",
+   "bytes": 4024
+  },
+  {
+   "path": "data/appK/bolivia_rate.csv",
+   "folder": "appK",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/appK/bolivia_rate.csv",
+   "bytes": 4888,
+   "columns": [
+    "date",
+    "per_usd",
+    "E"
+   ],
+   "rows": 202
+  },
+  {
+   "path": "data/appK/build_data.py",
+   "folder": "appK",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/appK/build_data.py",
+   "bytes": 3286
+  },
+  {
+   "path": "data/appK/crises.csv",
+   "folder": "appK",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/appK/crises.csv",
+   "bytes": 23948,
+   "columns": [
+    "iso3",
+    "country",
+    "year",
+    "reserves_bn",
+    "with_gold_bn",
+    "ca_gdp",
+    "growth",
+    "balance_gdp",
+    "per_usd",
+    "E"
+   ],
+   "rows": 423
+  },
+  {
+   "path": "data/appK/short_term_debt.csv",
+   "folder": "appK",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/appK/short_term_debt.csv",
+   "bytes": 541,
+   "columns": [
+    "iso3",
+    "year",
+    "debt_to_reserves",
+    "debt_to_with_gold",
+    "source"
+   ],
+   "rows": 9
+  },
+  {
+   "path": "data/appK/world_bank.csv",
+   "folder": "appK",
+   "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/appK/world_bank.csv",
+   "bytes": 10598,
+   "columns": [
+    "iso3",
+    "country",
+    "year",
+    "reserves_bn",
+    "with_gold_bn",
+    "ca_gdp"
+   ],
+   "rows": 298
+  },
+  {
    "path": "data/bolivia/README.md",
    "folder": "bolivia",
    "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/bolivia/README.md",

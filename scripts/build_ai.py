@@ -39,7 +39,7 @@ DROP_KINDS = {'drawing', 'widget', 'website', 'helper', 'folded'}
 PARTS = [('Preliminaries', ['ch01', 'ch02']), ('The Long Run', ['ch03', 'ch04', 'ch05', 'ch06', 'ch07', 'ch08']),
          ('The Short Run', ['ch09', 'ch10', 'ch11', 'ch12', 'ch13', 'ch14', 'ch15']),
          ('Applications', ['ch16', 'ch17', 'ch18', 'ch19', 'ch20', 'ch21']),
-         ('Appendices', ['appA', 'appB', 'appC', 'appD', 'appE', 'appF', 'appG', 'appH', 'appI'])]
+         ('Appendices', ['appA', 'appB', 'appC', 'appD', 'appE', 'appF', 'appG', 'appH', 'appI', 'appJ', 'appK'])]
 PART_OF = {c: p for p, cs in PARTS for c in cs}
 STOP = set('small large twice negative positive smooth own conditional log disposable inflationary higher lower more less '
            'fewer same different first second third last both every each never always only not real nominal growth '
@@ -507,7 +507,7 @@ def main():
 
 def llms_intro(b: dict) -> str:
     rules = '\n'.join(f'- {r}' for r in b['how_to_use'])
-    return (f'# {b["title"]}\n\n> {b["subtitle"]}, by {b["author"]}. Twenty-one chapters and nine appendices that take '
+    return (f'# {b["title"]}\n\n> {b["subtitle"]}, by {b["author"]}. Twenty-one chapters and eleven appendices that take '
             'intermediate macroeconomics from data to stylized facts to models, with live data, interactive figures and '
             f'runnable Python in Google Colab. It follows the structure of {b["follows"]}. Website: {b["url"]}. '
             f'Licence: {b["license"]}.\n\nHow an AI assistant should use this book:\n\n{rules}\n')

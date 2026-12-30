@@ -118,5 +118,13 @@
   "appI": {
     "question": "How does an estimated economy respond to shocks?",
     "introduction": "Work with the Smets–Wouters model in Python. Recompute impulse responses and explore the roles of sticky wages, sticky prices, and monetary policy."
+  },
+  "appJ": {
+    "question": "Why can a country run out of foreign money?",
+    "introduction": "Read a balance of payments, and see how a central bank defends a fixed exchange rate. Test the debt and the reserves of real countries, and compare fixed and flexible rates."
+  },
+  "appK": {
+    "question": "Why do some fixed exchange rates end in a crisis?",
+    "introduction": "Build the Mundell–Fleming model step by step in Python. Change one part at a time to obtain four types of crisis, then read ten real cases, from Mexico in 1982 to Bolivia in 2026."
   }
 }
