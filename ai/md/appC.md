@@ -502,8 +502,9 @@ Figs. 3.2 and 3.5 in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.
 
 - Click **Linear scale**: the early decades look flat and the recent ones steep, as if growth had sped up. On the
   **ratio scale** the line is nearly straight: growth has been roughly constant for 150 years.
-- On the ratio scale, the dip of the Great Depression (1929–1933) stands out clearly, while on the linear scale it
-  looks smaller than the 2008–2009 recession, which was much milder in percent.
+- On the ratio scale, the dip of the Great Depression (1929–1933) stands out clearly. On the linear scale it looks
+  similar to the 2008–2009 recession, because the two falls in dollars are close: about 3,300 and 2,800 dollars. In
+  percent they are very different: 29 and 4 percent.
 
 **Your turn.** Compute the average annual growth rate of GDP per person from 1950 to 2025 with the same formula.
 Is it faster or slower than over 1870–2025?
@@ -945,8 +946,9 @@ utility_fig
 **What to notice.**
 
 - The curve is flat at its peak, where the tangent is horizontal. That is the first-order condition at work.
-- The household consumes a little more than half today ($100/1.96=51.0$): with $\beta=0.96$ it is slightly
-  impatient, and the 5 percent interest rate is not quite enough to make up for it.
+- The household consumes a little more than half today ($100/1.96=51.0$), because with $\beta=0.96$ it is slightly
+  impatient. With log utility, the interest rate does not change this choice. It raises consumption in the future,
+  which is slightly higher than today: $c_{\text{future}}/c_{\text{today}}=0.96\times1.05=1.008$.
 
 **Your turn.** Check the household's answer with SciPy: use `optimize.minimize_scalar` on minus the utility along
 the budget line, with $\bar{X}=100$, $\beta=0.96$ and $R=0.05$, searching between 1 and 99.

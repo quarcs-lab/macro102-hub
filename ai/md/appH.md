@@ -1728,7 +1728,7 @@ summary.round(4)
 
 - **Where the data are informative**, the three columns agree and the posterior is much narrower than the prior.
   The policy responses $\rho_\pi$ and $\rho_g$ barely move. For the shock standard deviations and the persistence
-  parameters, the posterior standard error is a fifth of the prior standard deviation or less.
+  parameters, the posterior standard error is a quarter of the prior standard deviation or less.
 - **Where the likelihood is flat, the prior decides.** For $\alpha_x$ the posterior is hardly narrower than the prior
   (the ratio is close to one): the data say almost nothing about it. The file's tight normal prior around 0.2 pulls
   $\omega$ from 0.06 up to about 0.15. The conventional beta prior has the same mean but is five times wider, and

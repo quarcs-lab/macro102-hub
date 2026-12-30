@@ -114,7 +114,7 @@ This is the **national income identity**. Add $IM_t$ to both sides and it reads 
 
 $$C_t = \bar{a}_c\bar{Y}_t, \qquad G_t = \bar{a}_g\bar{Y}_t, \qquad EX_t = \bar{a}_{ex}\bar{Y}_t, \qquad IM_t = \bar{a}_{im}\bar{Y}_t.$$
 
-Potential output $\bar{Y}_t$ is what Islandia would make with all its workers and tools fully employed. The long-run model of [Chapters 5](https://quarcs-lab.github.io/macro102-site/notebooks/ch05-the-solow-growth-model.html) and [6](https://quarcs-lab.github.io/macro102-site/notebooks/ch06-growth-and-ideas.html) pins it down, so here it is given. Tying consumption to $\bar{Y}_t$, and not to actual output $Y_t$, is a real assumption about behavior:
+Potential output $\bar{Y}_t$ is what Islandia would make with all its workers and tools in normal use. The long-run model of [Chapters 5](https://quarcs-lab.github.io/macro102-site/notebooks/ch05-the-solow-growth-model.html) and [6](https://quarcs-lab.github.io/macro102-site/notebooks/ch06-growth-and-ideas.html) pins it down, so here it is given. Tying consumption to $\bar{Y}_t$, and not to actual output $Y_t$, is a real assumption about behavior:
 
 - potential output moves slowly, so when a slump pulls $Y_t$ down, $\bar{Y}_t$ barely changes;
 - so islanders keep spending much as before, for instance by drawing on their savings.

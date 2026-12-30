@@ -2602,7 +2602,9 @@ India          1960-2006:  2.3%   2009-2023:  4.9%   1970:  2.1%   2000:  3.4%
 
 - Add **Japan**: its 10-year growth fell from 8.6 percent a year in 1970 to 1.0 percent in 2000. Japan's
   slowdown came decades before the American one and was much deeper.
-- Every G7 country grew more slowly in 2009–2023 than in 1960–2006; Italy's GDP per person even shrank.
+- In every G7 country, average 10-year growth was lower in 2009–2023 than in 1960–2006. In Italy it was even
+  slightly negative, because most of these 10-year windows include the fall in output between 2007 and 2013. From
+  2009 to 2023 itself, GDP per person in Italy grew by about 0.5 percent a year.
 - Add **China** and **India**: they grew faster after 2009 than before. Countries far below the frontier can
   grow fast for decades by catching up, a theme of Chapters 5 and 6.
 

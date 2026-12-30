@@ -303,7 +303,9 @@ $\varepsilon^r_t$ is the **monetary policy shock**: a rate change that the rule 
 **The flexible-price economy.** To compute $y^p_t$, the file contains a second copy of the real side of the model:
 equations (I.1)–(I.6) for variables with an `f` at the end (`yf`, `cf`, `labf`, `wf`, ...), with marginal cost
 fixed ($\alpha r^k + (1-\alpha) w = \varepsilon^a$), the real wage equal to the MRS, and a real interest rate `rrf`
-in place of $r_t - E_t\pi_{t+1}$. Both economies face the same shocks. The flexible economy still has habits,
+in place of $r_t - E_t\pi_{t+1}$. The shocks to technology, government purchases and investment move both
+economies. The two markup shocks and the monetary policy shock move only the sticky one. The risk premium shock changes
+the real interest rate `rrf` of the flexible economy, but not its GDP or its hours. The flexible economy still has habits,
 adjustment costs and variable utilization: it removes the *nominal* frictions only. That makes it a ready-made
 experiment, which we use in Section I.11.
 

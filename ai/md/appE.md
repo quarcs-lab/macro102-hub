@@ -750,8 +750,9 @@ Prepared file: [`data/appE/pwt100_convergence.csv`](https://github.com/quarcs-la
 **What to notice.**
 
 - The slope λ is the mirror image of the speed β: when one is above zero, the other is below.
-- For start years up to the late 1980s, the band contains zero: no significant convergence. From the late 1990s
-  on, the whole band lies above zero for the speed.
+- For start years before 2000, the band contains zero: no significant convergence. The whole band lies above zero
+  for the speed only for start years from 2000 to 2008. The year 2003 is an exception, because its band just
+  includes zero.
 - The speed peaks for windows that start in 2008, at about 0.5 percent a year (half-life about 130 years), and
   falls for later starts, whose windows are short and noisy.
 - The OLS-route and NLS lines are identical. Only their bands differ slightly.
