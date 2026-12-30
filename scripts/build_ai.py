@@ -375,7 +375,7 @@ def slides_md(path: Path, title: str, url: str) -> str:
     text = re.sub(r'<[^>\n]+>', '', text)
     text = re.sub(r'^:::+.*$', '', text, flags=re.M)
     text = re.sub(r'^\. \. \.$', '', text, flags=re.M)
-    text = re.sub(r'\{[.#][^}]*\}', '', text)
+    text = re.sub(r' ?\{(?:[.#]|[a-z-]+=")[^}\n]*\}', '', text)     # attributes: {.core minutes="2"}, {minutes="2" sec="1.1"}
     text = re.sub(r'!\[[^\]]*\]\([^)]*\)', '', text)
     text = re.sub(r'\n{3,}', '\n\n', text).strip()
     return f'# Lecture slides: {title}\n\nThe deck: {url}\n\n{links_absolute(text)}\n'

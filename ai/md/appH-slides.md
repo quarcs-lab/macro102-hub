@@ -2,47 +2,57 @@
 
 The deck: https://quarcs-lab.github.io/macro102-site/slides/appH/
 
-## Same model, same data, same code: two different estimates
+## One number for the United States, estimated twice: 0.19 and 0.06
 
-[$\omega = 0.19$ or $\omega = 0.06$?]
-[One parameter of Ireland's (2004) New Keynesian model, estimated twice by maximum likelihood on the same U.S. data]
+[0.19 or 0.06?]
+[One parameter of a model of the United States, estimated twice. Both times: the same model, the same 220 quarters of data from 1948 to 2002, and the same program]
 
-[The two runs differ only in where the search started. The second run fits the data better (log-likelihood 2648.47 against 2646.66) and reproduces Ireland's published 0.0617. By the end of this deck you will know why, and what to do about it.]
+[Which number do you report? How can the same data give two answers?]
 
-Open with the puzzle. Both numbers come from the appendix notebook (Section H.11). The first run starts the optimizer from the rough values in Snowdrop's model file and stops at ω = 0.193 with a log-likelihood of 2646.66. The second run starts from Ireland's published estimates and stays there: ω = 0.062, log-likelihood 2648.47, Ireland's Table 1 to four decimals.
+Ask the room: you run a program twice with the same data, and you get 0.19 and 0.06. Which number goes into your report? Most students say: the answer of the computer. But the computer gave both.
 
-Worse: the first run is machine-dependent. In our Colab test it stopped at ω ≈ 0.16 instead, with yet another log-likelihood. Same code, same data.
+The parameter is ω in the model of Ireland (2004). It says how much the normal level of output moves when the wishes of households change. The meaning is not important yet. The numbers come from Section H.11: 0.193 in the first run, and 0.062 in the second run. The published number is 0.0617.
 
-Ask the room: which number would you report? How would you know which one is right? Most students say "the computer's answer". The deck builds the tools to give a better answer: what the likelihood is (Act IV), why it can be flat in some directions, and how priors help (Act V).
+Do not tell the difference between the two runs yet: only the start of the search was different. On another computer, in Colab, the first run stopped at about 0.16. The class comes back to the two numbers before the end.
 
-The habit this deck teaches, from the first slide to the last: check every result. Against a case you can solve by hand, against the residuals of the equations, against a second starting point, against the published numbers.
+The habit of this appendix, from the first slide to the last: check every result. Against a case that you can solve by hand, against the errors that are left in the equations, against a second start, and against the published numbers.
 
 ## Five questions, from equations to estimates
 
-- **I. Ideas and tools:** what is a DSGE model, and what is Snowdrop?
-- **II. Solving with expectations:** how do we solve a model in which the future matters today?
-- **III. Simulating three models:** how do we write, run and check a model in Python?
-- **IV. From model to data:** how does a model turn data into a likelihood?
-- **V. Estimating Ireland (2004):** what do U.S. data say, and how much do priors matter?
+- **Ideas and tools.** What is a DSGE model, and who uses it?
+- **Expectations.** How do we solve a model in which the future matters today?
+- **Simulation.** What do the models say, and how do we check them?
+- **From model to data.** How likely are the data, if the model is right?
+- **Estimation.** What do the data of the United States say, and how much do beliefs matter?
 
-[Each idea: intuition → equation → a small version by hand → the Snowdrop version → a check.]
+These are the five acts of the class and the five branches of the mind map on the title slide.
 
-These are the five acts of the deck and the five branches of the mind map on the title slide. A closing block follows: where to go next, the common errors, and the takeaways.
+Students need Chapters 12, 13, and 15 (the short-run model, AS/AD, and DSGE models), and Appendices A (Python) and C (mathematics). Everything else is built from zero.
 
-How the deck works. Most ideas appear twice: first as a tiny model built by hand with NumPy (one equation, one variable), then in Snowdrop at full size. The small version shows what the package does inside; the big one shows how to use it.
+The class version has no code. The slides for home show the program Snowdrop with its code. Students who want to run it open Appendix H in Colab. The class notebook needs only the library of the book.
 
-The cards:
-- PREDICT (blue): write down a guess before the chart appears.
-- CHECK IT (teal): a test that a result is right.
-- COMMON MISTAKE (red) and IN FACT (green): a typical error and its correction.
-- Code panels show the notebook's own code; OUTPUT panels show what it printed. Students who want to run it open the Appendix H notebook in Colab.
-- Six charts are live: move their sliders.
+The cards: CHECK IT (teal) is a test that a result is right. COMMON MISTAKE (red) and IN FACT (green) are an error that many people make, and its correction. Six charts are live: move their sliders.
 
-Each act ends with a formula sheet to photograph.
+## Open your notebook
 
-Prerequisites: Chapters 12, 13 and 15 (the short-run model, AS/AD, DSGE models), and Appendices A (Python) and C (math). Everything else is built up from zero.
+1. Scan the code, or press the button in the online slides.
+2. Save a copy in your Drive, and run the first cell.
+3. On a [violet] slide, you work: predict, test, explain.
+4. After class, you present one question in two minutes.
 
-# Ideas and tools 
+[[Open the class notebook in Colab](https://colab.research.google.com/github/quarcs-lab/macro102-site/blob/main/slides/appH/appH-class-notebook.ipynb)]
+
+[Keys: T class version or all slides, S notes and clock, B chalkboard, M menu]
+
+Let everybody open the notebook now, and go on when the first cell has run. It installs the library of the book, so do not leave it for the first question.
+
+The notebook has 8 questions. Each violet slide shows one of them with the same number and the same words. Walk through the room while students work, and collect two answers before you go on. Students write their prediction before they run the cell: a wrong prediction that they can explain is worth more than a right one that they cannot.
+
+In class, press T for the class version. It keeps the slides of the plan and leaves out the others.
+
+window.DECK_CLASS = {"page": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html", "minutes": 90, "notebook": "https://colab.research.google.com/github/quarcs-lab/macro102-site/blob/main/slides/appH/appH-class-notebook.ipynb", "sections": {"H.1": ["What a DSGE model is", "h.1-what-a-dsge-model-is-and-what-estimating-one-means"], "H.2": ["The Snowdrop paper", "h.2-the-snowdrop-paper"], "H.3": ["Setup", "h.3-setup"], "H.4": ["Rational expectations from small pieces", "h.4-rational-expectations-from-small-pieces"], "H.5": ["Anatomy of a Snowdrop model file", "h.5-anatomy-of-a-snowdrop-model-file"], "H.6": ["The AS/AD model of Chapter 13", "h.6-your-first-model-file-the-asad-model-of-chapter-13"], "H.7": ["A monetary policy model with expectations", "h.7-the-papers-example-a-monetary-policy-model-with-expectations"], "H.8": ["A real business cycle model", "h.8-a-real-business-cycle-model"], "H.9": ["State space and the Kalman filter", "h.9-from-model-to-data-state-space-and-the-kalman-filter"], "H.10": ["Maximum likelihood from small pieces", "h.10-maximum-likelihood-from-small-pieces"], "H.11": ["Estimating the model of Ireland (2004)", "h.11-estimating-ireland-2004-by-maximum-likelihood"], "H.12": ["Bayesian estimation", "h.12-bayesian-estimation-priors-and-the-posterior-mode"], "H.13": ["Going further", "h.13-going-further"], "H.14": ["Concluding remarks", "h.14-concluding-remarks"]}};
+
+# Ideas and tools
 
 [Act I]
 
@@ -50,17 +60,17 @@ Prerequisites: Chapters 12, 13 and 15 (the short-run model, AS/AD, DSGE models),
 
 **Dynamic**
 
-Decisions link the periods: households save today to consume tomorrow, firms invest today to produce tomorrow, and **expectations** about the future change what people do today.
+Decisions link the periods: households save today to consume tomorrow. What people **expect** changes what they do today.
 
 **Stochastic**
 
-Random **shocks** hit the economy: to productivity, preferences, firms' costs, monetary policy. Without them, the economy would sit at its steady state.
+Random **shocks** hit the economy: to productivity, to the wishes of households, to costs, to monetary policy.
 
 **General equilibrium**
 
-All markets clear **at once**, and every household's and firm's plans are consistent with each other and with the economy's resources.
+All markets clear **at once**. The plans of all households and firms fit together.
 
-[A DSGE model is a business cycle model in which every equation comes from someone's choice or a market's balance.]
+[A DSGE model is a model of the business cycle. Each equation comes from a choice, or from the balance of a market.]
 
 Link back to Chapter 15, which showed what DSGE models say about business cycles; this appendix opens the machine.
 
@@ -70,11 +80,13 @@ Ask: which of the three words does the AS/AD model of Chapter 13 lack? (It is dy
 
 ## A DSGE model is a list of equations from five ingredients
 
-- **Optimizing households and firms:** the Euler equation (Ch. 16), the demand for capital (Ch. 17), price setting
-- **Expectations:** rational, so people's forecasts are the model's own forecasts
-- **Constraints and market clearing:** output is consumed or invested; capital carries over
-- **Shocks:** each one an AR(1), $z_t = \rho\, z_{t-1} + \varepsilon_t$
-- **Policy rules:** the central bank's interest-rate rule (Ch. 13)
+- **Choices** of households and firms: how much to save, to invest, to charge
+- **Expectations:** people use the model to forecast
+- **Limits and markets:** output is consumed or invested
+- **Shocks:** each one fades, $z_t = \rho\, z_{t-1} + \varepsilon_t$
+- **Policy rules:** how the central bank sets the interest rate (Ch. 13)
+
+[$\rho$ is the part of the shock of the last quarter that is left. $\varepsilon_t$ is a new surprise.]
 
 Every equation in the three models of this deck comes from one of these five ingredients. Point back to them as each model appears.
 
@@ -82,13 +94,46 @@ AR(1) means "autoregressive of order one": today's shock is a fraction ρ of yes
 
 Rational expectations: people know the model and the odds of each shock, so they make no systematic mistakes. They do not know future shocks (a misconception we come back to in Act II).
 
+The chapters of the ingredients: the Euler equation is in Chapter 16, the demand for capital in Chapter 17, and the policy rule in Chapter 13. The next slide is the first question, and it needs only the equation of the shock.
+
+## A shock that lasts
+
+[Notebook question 1 · 3 minutes]
+
+[In 2009, productivity in the United States was 0.8 percent below its trend. In the model, 80 percent of this distance is left after one quarter: rho is 0.8. Half of it is gone after 3 quarters.]
+
+1. **Predict.** With rho = 0.9, when is half of it gone: after about 3.5, 5, or 7 quarters?
+2. **Test.** Run the cell. Move the slider **rho** to 0.9, and read the text above.
+3. **Explain.** The number rho went up by only 0.1. Why does the shock last so much longer?
+
+[**Finished early?** Move **rho** to 0.95. What happens now?]
+
+The number for the United States is 0.795, and the slider moves in steps of 0.01. The slider A is the size of the shock: leave it. Hint for a quiet room: with 0.8, how much is lost in one quarter? And with 0.9?
+
+The next slides give the answer. Collect predictions first.
+
+## When half as much is lost each quarter, the shock lasts twice as long
+
+| Persistence $\rho$ | 0.80 | 0.90 | 0.95 |
+|:------------------------------------|:-------:|:-------:|:-------:|
+| Lost in each quarter | 20% | 10% | 5% |
+| Half of the shock is gone after | 3 quarters | [7 quarters] | 14 quarters |
+
+[The path of the economy after one shock is an **impulse response**. It is the main picture of every DSGE model.]
+
+Compare with the predictions of the room. The exact numbers are 3.1, 6.6, and 13.5 quarters. The formula is the logarithm of 0.5 divided by the logarithm of ρ.
+
+The point: look at what is lost, 1 minus ρ, and not at ρ. From 0.8 to 0.9, the loss is cut in half, so the time doubles.
+
+The persistence of the United States comes from yearly data. In this simple model, output and employment follow productivity down and up again. The model does not say that productivity caused the recession of 2009: productivity also falls when machines stand still.
+
 ## To solve a model is to find its decision rules
 
-[A **decision rule** gives every variable today as a function of the **state** (what the past left behind) and of today's **shocks**.]
+[A **decision rule** says what people do today. It needs only what we know today: the past, and the shocks of today.]
 
-$$\underset{\text{today's choice}}{x_t} \;=\; f\big(\underset{\text{state}}{s_{t-1}},\ \underset{\text{shocks}}{\varepsilon_t}\big)$$
+$$\underset{\text{today}}{x_t} \;=\; f\big(\underset{\text{what the past left}}{s_{t-1}},\ \underset{\text{shocks of today}}{\varepsilon_t}\big)$$
 
-[With the decision rules in hand, we can simulate the economy for any sequence of shocks: one shock (an impulse response), a scenario, or thousands of random histories.]
+[With the rules, we can compute the path of the economy after any shock.]
 
 This is the single most important definition of the deck. The model's equations hold expectations of the future; the decision rule has none: it is a plain formula in things known today. Turning one into the other is what "solving" means.
 
@@ -96,35 +141,57 @@ Example to come in Act II: in a one-equation model, the rule is x_t = φ z_t, wi
 
 For a nonlinear model there may be no formula. Then "solving" means finding the whole path of every variable after a shock, by Newton's method (Act II and III).
 
-## Seven steps take a model from equations to estimates
+## Five steps take a model from equations to estimates
 
-| Step | What happens | In this deck |
-|------------------|-----------------------------------------------------------------------|---------------|
-| 1. Write | equations, variables, shocks and parameters go into a **model file** | Acts II, III |
-| 2. Calibrate | choose parameter values from long-run facts and other studies | Act III |
-| 3. Steady state | the values the model settles at when no shocks hit | Act III (RBC) |
-| 4. Solve | decision rules (linear models) or whole paths (nonlinear models) | Act II |
-| 5. Simulate | impulse responses, scenarios, contribution charts | Act III |
-| 6. Take to data | the solution in **state-space form**; the **Kalman filter** gives the likelihood | Act IV |
-| 7. Estimate | the parameters that make the data most likely, with or without priors | Acts IV, V |
+| Step | What happens |
+|:----------------|:------------------------------------------------------------|
+| 1. Write | equations, shocks, and parameters go into a **model file** |
+| 2. Calibrate | parameter values come from long-run facts and other studies |
+| 3. Solve | find the decision rules |
+| 4. Simulate | compute the path after a shock |
+| 5. Estimate | let the **data** choose the values |
+
+[To estimate a DSGE model is one command of a program.]
+
+[It is the last of five steps, and each step before it can go wrong.]
+
+These are the five boxes of the mind map. Calibration borrows the numbers from outside the model, and estimation asks the data.
+
+The common mistake is a real one: a program for DSGE models has a command with the name estimate, and it always prints a number. The first slide showed two such numbers. The appendix checked one published program, Snowdrop, and found five gaps in it. A check found each one: a solution by hand, a look at the errors, a graph. This is the habit of the class.
+
+For home, the next slides have the seven steps of the appendix, the two ways to choose the parameters, and the five gaps.
+
+## The appendix has the same way in seven steps
+
+| Step | What happens | Section |
+|:-----------------|:---------------------------------------------------------------------|:------------|
+| 1. Write | equations, shocks, and parameters go into a **model file** | H.5, H.6 |
+| 2. Calibrate | the values come from long-run facts and other studies | H.6 to H.8 |
+| 3. Steady state | find the values of the model when no shock hits | H.8 |
+| 4. Solve | decision rules (linear model), or the whole path (nonlinear model) | H.4, H.7, H.8 |
+| 5. Simulate | compute the path after a shock, and what each term adds | H.6 to H.8 |
+| 6. Take to data | the **Kalman filter** gives the likelihood of the data | H.9 to H.11 |
+| 7. Estimate | find the values that make the data most likely | H.10 to H.12 |
+
+[Steps 1 to 5 solve and simulate. Steps 6 and 7 take the model to the data.]
 
 The workflow of every DSGE study, and the map of the deck. Students often think "estimating a DSGE model" is a single command. It is the last step of seven, and each earlier step can break it.
 
 Steps 1–5 are the "solve and simulate" half (Acts II and III). Steps 6–7 are the "estimate" half (Acts IV and V).
 
-## Calibration borrows parameter values; estimation lets the data choose
+## Calibration borrows the values, and estimation asks the data
 
 ### Calibration
-- each value from **outside evidence**
-- capital share from the national accounts, discount factor from average interest rates
-- the real business cycle school (Ch. 15)
+- each value comes from **outside the model**
+- the share of capital comes from the national accounts, and the discount factor from interest rates
+- the way of the real business cycle school (Ch. 15)
 
 ### Estimation
-- the model's own **time series** pick the values
-- **maximum likelihood:** the values that make the observed data most probable
-- **Bayesian:** outside evidence enters as a **prior**, and the data update it
+- the data of the model choose the values
+- **maximum likelihood:** the values that make the data most likely
+- **Bayesian:** outside evidence enters as a **prior**, and the data correct it
 
-[Bayesian estimation combines the two, and it is how most central banks estimate their DSGE models.]
+[Bayesian estimation joins the two. Many central banks estimate their DSGE models in this way.]
 
 Calibration and estimation are not enemies. A calibrated model is a prior with no uncertainty; maximum likelihood is Bayesian estimation with a flat prior. Bayesian estimation sits in between: it says how sure we are about each parameter before seeing the data.
 
@@ -135,13 +202,13 @@ Smets and Wouters (2007) is the reference Bayesian DSGE study; the New York Fed'
 ## Central banks use estimated DSGE models to forecast and to test policies
 
 | Institution | Model | Used for |
-|----------------------------|---------------------------------|------------------------------------------------------------|
-| Federal Reserve Bank of New York | FRBNY DSGE model (Del Negro et al., 2013) | forecasts, published regularly, and policy analysis |
-| European Central Bank | New Area-Wide Model, NAWM (Christoffel, Coenen and Warne, 2008) | staff projections and policy analysis for the euro area |
-| Bank of England | COMPASS (Burgess et al., 2013) | built as the central model of its forecasting platform |
-| International Monetary Fund | GIMF (Kumhof et al., 2010) | fiscal and monetary policy analysis across countries |
+|:------------------------------|:---------------------------------|:------------------------------------------|
+| Federal Reserve Bank of New York | FRBNY model (Del Negro et al., 2013) | forecasts and policy analysis |
+| European Central Bank | New Area-Wide Model (Christoffel, Coenen, and Warne, 2008) | projections for the euro area |
+| Bank of England | COMPASS (Burgess et al., 2013) | the center of its forecasts |
+| International Monetary Fund | GIMF (Kumhof et al., 2010) | fiscal and monetary policy in many countries |
 
-[Each of these is a larger cousin of the models in this deck: the same ingredients, more shocks and frictions.]
+[These models are larger, but they have the same ingredients.]
 
 All four are documented in public working papers (Sources slide). Sizes differ: the FRBNY model builds on Smets and Wouters (2007) with financial frictions added; the NAWM and GIMF are open-economy models with many sectors.
 
@@ -153,17 +220,18 @@ Note the variety: central banks also use large semi-structural models (the Feder
 
 ## A DSGE model answers "what if" questions that data alone cannot
 
-[If the central bank followed a different rule, what would inflation and output have done?]
+[Suppose the central bank had followed another rule. What would inflation and output have done?]
 
-### What the models are good for
-- **counterfactuals:** change the policy rule, keep households' and firms' preferences and technology
-- forecasts told as a **story of shocks**
-- reading history: which shocks drove a recession
+### What the models do well
+- change the policy rule, and keep the wishes of people
+- tell a forecast as a **story of shocks**
 
-### What they leave out, or struggle with
-- financial crises, in the models used before 2008
-- large nonlinear events: a rate stuck at zero, a pandemic
-- differences between households (inequality)
+### What they leave out
+- financial crises, in the models before 2008
+- very large events, such as a pandemic
+- the differences between households
+
+At the Federal Reserve Bank of New York, the European Central Bank, the Bank of England, and the IMF, such models are part of the work on forecasts and policy. The slide before this one has their names.
 
 Why not just regress inflation on the interest rate? The Lucas (1976) critique: the relationships seen in past data depend on the policy in place. Change the policy and people change their behavior, so the old correlation breaks. A DSGE model separates the policy rule from preferences and technology, which (the hope goes) do not change when policy does. That is what makes counterfactuals meaningful.
 
@@ -171,16 +239,16 @@ The right column is honest about limits, and it is contested how serious they ar
 
 Ask the policy students: which question in your field is a "what if" question that past data cannot answer directly?
 
-## Economists rarely write solvers: three toolboxes dominate, and Snowdrop joins them
+## Three programs dominate, and Snowdrop joins them with free Python
 
-| Toolbox | Cost | Strength | Limit |
-|-------------|-----------------------------------|----------------------------------------|----------------------------------------|
-| **Dynare** | free; runs on MATLAB (commercial) or the free Octave | easy to use; the standard in research | **stationary** models only: growing variables must be rewritten as ratios |
-| **IRIS** | free; runs on MATLAB | **non-stationary** models; forecasting | needs a MATLAB license |
-| **TROLL** | commercial | very **large** systems | paid software |
-| **Snowdrop** | free (GNU GPL), Python | wide range of models; linked to Python's data tools | young; a small user base |
+| Program | Cost | Strength | Limit |
+|:------------|:-------------------------------|:-----------------------------------|:-------------------------------|
+| **Dynare** | free, but it needs MATLAB or Octave | the standard in research | variables without a trend only |
+| **IRIS** | free, but it needs MATLAB | growing variables, forecasts | a paid license for MATLAB |
+| **TROLL** | paid | very large models | a paid program |
+| **Snowdrop** | free, Python (IMF, 2025) | many kinds of models | young, with few users |
 
-[A free Python toolbox removes the license cost and connects DSGE modeling to the data tools of Appendices A and B.]
+[Snowdrop: Goumilevski and Otterson (2025), *Journal of Open Source Software*. Code: [github.com/gumilevskij/Framework](https://github.com/gumilevskij/Framework)]
 
 The table summarizes the Snowdrop paper's statement of need (Goumilevski and Otterson, 2025). Dynare is the research standard, and it is free, but MATLAB costs money (Octave is a free alternative that runs most Dynare code). IRIS was developed for central-bank forecasting.
 
@@ -188,18 +256,18 @@ The table summarizes the Snowdrop paper's statement of need (Goumilevski and Ott
 
 The "limit" in Snowdrop's row is our assessment, not the paper's: a new package has fewer users finding its bugs. That is why this deck keeps checking results.
 
-## Snowdrop is a free Python package for DSGE models, written at the IMF
+## Snowdrop is a free Python package from the IMF
 
-Goumilevski, A., and Otterson, J. (2025). **Snowdrop: Python Package for DSGE Modeling.** *Journal of Open Source Software* 10(112), 8197.
+### The package
+- the paper: Goumilevski and Otterson (2025), *Journal of Open Source Software* 10(112), 8197
+- the code: [github.com/gumilevskij/Framework](https://github.com/gumilevskij/Framework)
+- free, with the GNU General Public License
+- a User Guide of 56 pages
 
-- code: [github.com/gumilevskij/Framework](https://github.com/gumilevskij/Framework)
-- license: GNU General Public License
-- documentation: a 56-page User Guide and notes on the numerical algorithms
-
-### What JOSS reviews
-- the paper is a **short summary**
-- the **software** itself is peer-reviewed: installation, documentation, tests
-- the details live in the package, not the paper
+### What the journal checks
+- the paper is only a **short summary**
+- the reviewers test the **software**: does it install, is it explained, are there tests?
+- the details are in the package
 
 Both authors work at the International Monetary Fund. The doi is 10.21105/joss.08197.
 
@@ -207,29 +275,33 @@ The Journal of Open Source Software (JOSS) is unusual: its papers are two or thr
 
 We install a fixed version: the GitHub commit of 3 October 2026, which corrected the standard errors of estimated parameters (Act I setup slides).
 
-## The paper's case: central banks need DSGE tools, and Python lacked one
+## Why the authors wrote it: Python had no such program
 
-- DSGE models are a **basic tool** of central banks for monetary policy and forecasting
-- Python, for all its scientific libraries, lacked an **integrated** DSGE toolbox
-- each existing toolbox has a strength, but all are **commercial or run on commercial software**
-- Snowdrop is **free**, handles a **wide range** of models, and in the paper's benchmarks on models with several hundred equations runs **about as fast as Dynare and IRIS, with less memory**
+- DSGE models are a **basic tool** of central banks for policy and forecasts
+- Python had many scientific libraries, but no **complete** program for DSGE models
+- the other programs cost money, or they run on MATLAB, which costs money (Dynare also runs on the free Octave)
+- Snowdrop is **free**, and it handles many kinds of models. On models with several hundred equations it is **about as fast as Dynare and IRIS, with less memory**
+
+[These are the reasons of the authors. The speed is their test. We did not repeat it.]
 
 This is the statement of need of the paper, in our words. The benchmark claim is the authors'; we have not re-run it.
 
 "A wide range of models": New Keynesian, real business cycle, gap models, overlapping-generations models, and non-stationary ones.
 
-## One model file, many solvers, filters and estimators
+## One model file, many ways to solve and to estimate
 
-| Feature | In Snowdrop | In this deck |
-|------------------------|--------------------------------------------------------------------|---------------|
-| Model files | human-readable **YAML**; also Python, Dynare, IRIS and Sirius XML files | Acts II, III, V |
-| Nonlinear models | perfect-foresight paths by **Newton's method**: stacked **ABLR**, forward–backward **LBJ** | Acts II, III |
-| Linear models | Binder–Pesaran, Anderson–Moore, two **generalized Schur** methods (match Dynare and IRIS) | Acts III, V |
-| Time-varying parameters | a parameter can follow a path | Act II |
-| Estimation | maximum likelihood; **Bayesian** with priors | Act V |
-| Sampling | MCMC: the **emcee** ensemble sampler; adaptive Metropolis–Hastings | closing |
-| Filters | Kalman (several), unscented Kalman, particle, Hodrick–Prescott, band-pass | Acts IV, V |
-| Output | plots, contribution charts, Excel and SQLite files | throughout |
+| Part | In Snowdrop | In this appendix |
+|:----------------------|:---------------------------------------------------------------------|:-----------------|
+| Model files | plain text (**YAML**); also Python, Dynare, IRIS, and Sirius XML | H.5 to H.8, H.11 |
+| Nonlinear models | the whole path at once, with the **method of Newton** | H.4, H.7, H.8 |
+| Linear models | decision rules, with four methods | H.8, H.11 |
+| Moving parameters | a parameter can change over time | H.5 |
+| Estimation | maximum likelihood, and **Bayesian** with priors | H.11, H.12 |
+| Whole posterior | MCMC: the sampler emcee, and Metropolis–Hastings | H.13 |
+| Filters | Kalman, particle, Hodrick–Prescott, and others | H.9 to H.11 |
+| Output | charts, contributions of each term, files for Excel and SQLite | everywhere |
+
+[Snowdrop can do much more than this appendix shows.]
 
 Do not read the table aloud. Point at the right column: this deck touches almost every row.
 
@@ -239,25 +311,25 @@ Two families of solution method, which Act II explains from scratch:
 
 It runs on Windows, macOS and Linux, on CPUs and, through the CuPy library, on GPUs.
 
-## The paper shows three examples; this deck runs two of them
+## The paper has three examples, and this appendix runs two
 
 **A monetary policy model**
 
-Four equations: Phillips curve, real rate, policy rule, IS curve. Its Fig. 1: a 2% output shock in period 1 and a 3-point policy-rate revision in period 4.
+Four equations. In Figure 1 of the paper, output jumps by 2%. In period 4, the central bank raises its rate by 3 points more than its rule says.
 
-*Act III replicates Fig. 1.*
+*Act III repeats the figure.*
 
 **Ireland (2004)**
 
-A New Keynesian model estimated on U.S. data, 1948–2002.
+A model of the United States with four kinds of shocks, and data from 1948 to 2002.
 
-*Acts IV and V estimate it, by maximum likelihood and with priors.*
+*Act V estimates it, without and with priors.*
 
-**Eichenbaum–Rebelo–Trabandt (2020)**
+**A model of an epidemic**
 
-The macroeconomics of epidemics: 64 equations, highly nonlinear, solved by **homotopy**.
+Eichenbaum, Rebelo, and Trabandt (2020): 64 equations, far from linear.
 
-*Too big for an introduction: a pointer in the closing.*
+*Too large for this appendix. Its files are in Section H.13.*
 
 The paper runs a model in three steps: write or edit a YAML model file, open the test script tests/test_toy_models.py and set fname to the file's name, then run the script. In a notebook, two functions do the same: importModel reads the file, run solves and simulates.
 
@@ -265,35 +337,37 @@ Homotopy: to solve a very nonlinear model, start from a version that is easy to 
 
 The epidemic model is published as Eichenbaum, Rebelo and Trabandt (2021) in the Review of Financial Studies; the paper cites its 2020 working-paper version.
 
-## Research software needs checking: five gaps the appendix found
+## Research software needs checks: five gaps in one program
 
-- the paper's model listing has a **layout slip** and other names than the package's file
-- the ABLR solver **silently drops** an exogenous path
-- the RBC steady-state search **stops 0.3% short** for capital
-- the Ireland file **labels its shocks wrongly**
-- two of three **inverse-gamma priors** build the wrong distribution
+- the list of equations in the paper has a **wrong layout**, and other names than the file
+- one method, ABLR, **leaves out** a planned change, without a warning
+- the search for the steady state **stops 0.3% too high** for capital
+- the file of the model of Ireland (2004) gives three shocks a **wrong name**
+- two of the three **inverse gamma** priors have the wrong mean
 
-[None of these is serious, and each one was caught by a check: a hand solution, a residual, a plot.]
+[No gap is serious. A check found each one: a solution by hand, a look at the errors, or a graph.]
+
+The program is Snowdrop, a free Python package from the IMF. In class, the common mistake on the slide with the five steps has the same message: an estimate is the last step, and each step before it can go wrong.
 
 Preview of the appendix's running theme. Each gap gets its own slide later, at the moment it matters: the listing in Act III (JLMP98), ABLR in Act III, the steady state in Act III (RBC), the labels and the priors in Act V.
 
 The point is not that Snowdrop is bad. All research software has such gaps, and a short paper cannot document everything. The point is the habit: compare with a case you can solve by hand, look at the residuals of the equations, try more than one starting point, plot what you feed in.
 
-## Snowdrop installs in Colab in 20 seconds, without its old version pins
+## Snowdrop installs in Colab in 20 seconds
 
-- Snowdrop asks for NumPy 1.26 and SciPy 1.11, which **do not exist** for Colab's Python 3.13
-- everything the appendix uses runs on Colab's newer versions, so `--no-deps` installs **only the packages named**
-- `particles` (distributions), `ruamel.yaml` (reads YAML) and its C helper are the three libraries Colab lacks
+- Snowdrop asks for old versions of NumPy and SciPy that **do not exist** for the Python of Colab
+- `--no-deps` installs only the packages that we name, and they run with the new versions
+- `particles` and `ruamel.yaml` are small libraries that Snowdrop needs, and that Colab does not have
 
-`%pip install` is a notebook command that installs packages into the computer running the notebook. -q keeps it quiet. A GitHub address ending in .tar.gz is a compressed copy of the code at one commit: pinning the commit means the notebook keeps working when the package changes.
+`%pip install` is a notebook command that installs packages into the computer running the appendix. -q keeps it quiet. A GitHub address ending in .tar.gz is a compressed copy of the code at one commit: pinning the commit means the appendix keeps working when the package changes.
 
 pip then prints "you may need to restart the kernel". You do not: the install changes nothing Colab has already loaded.
 
 The 20 seconds were measured in Colab. The appendix's Colab "Run all" passed with this recipe.
 
-## Work in one folder: Snowdrop writes files and moves Python into its own folder
+## Work in one folder, because Snowdrop writes many files
 
-[Snowdrop caches every model file it reads next to the file, so we copy the examples into our own folder first.]
+[Snowdrop writes files next to each model that it reads. So we copy the examples into our own folder.]
 
 Three quirks, three lines:
 1. Snowdrop first tries CuPy, a GPU library; Colab has CuPy installed, which breaks a CPU runtime. Setting sys.modules["cupy"] = None tells Python that CuPy is not available.
@@ -302,16 +376,16 @@ Three quirks, three lines:
 
 SUPP is the package's supplements folder, found from snowdrop.src.__file__. It holds the example models (TOY: Ireland2004, JLMP98, MVF_US, RBC, RBC1) and data.
 
-## Four small helpers keep Snowdrop quiet and its tables readable
+## Four small helpers make Snowdrop quiet
 
 | Helper | What it does | Built on |
-|--------------------------------------------|----------------------------------------------------------------|-----------------------------|
-| `load_model(file)` | reads a model file; `verbose=True` prints Snowdrop's report | `driver.importModel` |
-| `simulate(model)` | solves and simulates; returns a table, one row per period | `driver.run` |
-| `set_values(model, "parameters", )` | changes parameters or starting values without editing the file | `model.calibration` |
-| `estimate(model, ...)` | runs an estimation; returns the results table | `driver.estimate` |
+|:---------------------------------------|:-------------------------------------------------------|:--------------------|
+| `load_model(file)` | reads a model file. With `verbose=True` it prints the report | `driver.importModel` |
+| `simulate(model)` | solves, simulates, and gives a table with a row for each period | `driver.run` |
+| `set_values(model, "parameters",)` | changes parameters or first values, and not the file | `model.calibration` |
+| `estimate(model, ...)` | estimates, and gives a table of the results | `driver.estimate` |
 
-[The code on the next slides uses these four names; everything else is plain Snowdrop.]
+[The code on the next slides uses these four names. The rest is plain Snowdrop.]
 
 Snowdrop prints a lot: reports, progress, colored tables. The helpers capture the printout (contextlib.redirect_stdout) and keep what matters.
 
@@ -321,34 +395,34 @@ Two of them fix real quirks:
 
 The appendix also has helpers that restyle Snowdrop's charts in the book's colors; they do not matter for the economics, and the deck skips them.
 
-## Act I in one table: the words to know 
+## Act I in one table: the words to know
 
-| Term | Meaning |
-|------------------------|-------------------------------------------------------------------------------|
-| DSGE | dynamic, stochastic, general equilibrium: optimizing agents, shocks, all markets clearing |
-| Steady state | the values the model settles at when no shocks hit |
-| Decision rule | today's variables as a function of the state and today's shocks |
-| Calibration | parameter values taken from outside evidence |
-| Estimation | parameter values chosen by the data: maximum likelihood, or Bayesian with priors |
-| Model file | a YAML text file with the model's symbols, equations, values and options |
+| Word | Meaning |
+|:----------------------|:------------------------------------------------------------------------------|
+| DSGE | dynamic, stochastic, general equilibrium: choices, shocks, and all markets clear |
+| Steady state | the values of the model when no shock hits |
+| Decision rule | what people do today, as a formula of the past and the shocks of today |
+| Calibration | the values of the parameters come from outside the model |
+| Estimation | the data choose the values: maximum likelihood, or Bayesian with priors |
+| Model file | a text file with the names, the equations, the values, and the options of a model |
 | Snowdrop | a free Python package (IMF, 2025): `importModel`, `run`, `estimate` |
-| Check it | compare with a hand solution, the residuals, a second start, the published numbers |
+| Check it | compare with a solution by hand, the errors, a second start, the published numbers |
 
 A summary to photograph. Quick round before Act II: ask a student to define "decision rule" in one sentence, and another to name one ingredient of a DSGE model and the chapter where it appeared.
 
-# Solving with expectations 
+# Solving with expectations
 
 [Act II]
 
-## Today's inflation depends on the inflation people expect tomorrow
+## Inflation today depends on the inflation people expect tomorrow
 
 $$x_t = a\,\mathbb{E}_t[x_{t+1}] + b\,z_t \qquad\qquad z_t = \rho\, z_{t-1} + \varepsilon_t$$
 
-- $x_t$: inflation; $z_t$: a **cost shock** that fades at rate $\rho$
-- $a$: close to 1, the discount factor of price setters; $b$: the slope of the curve
-- $\mathbb{E}_t[x_{t+1}]$: what people **expect today** for tomorrow's inflation
+- $x_t$: inflation. $\mathbb{E}_t[x_{t+1}]$: the inflation that people **expect** for the next quarter
+- $z_t$: a **shock to costs**. A part $\rho$ of it is left after each quarter
+- $a$: the weight of the next quarter, close to 1. $b$: the effect of costs on prices
 
-[The problem: tomorrow's inflation depends on the day after, and so on forever.]
+[The problem: inflation tomorrow depends on the day after, and so on, without an end.]
 
 This is the New Keynesian Phillips curve of Ireland's model (Act V), stripped to its core: equations (H.1) and (H.2) of the appendix.
 
@@ -356,91 +430,85 @@ Why expectations? Firms that cannot change prices every period set today's price
 
 Contrast with Chapter 12–13's Phillips curve, π_t = π_{t−1} + ν Ỹ_t: there, last year's inflation enters (adaptive expectations). Here, next year's expected inflation enters. That one change makes the model forward-looking, and solving it needs new tools.
 
-## Expectations chain forever: today's inflation sums every expected future shock
+## Expectations form a chain: firms look at all future costs
 
-[Step 1. Write the equation for tomorrow and take expectations today:]
+[Write the equation for the next quarter, with what people expect today:]
 $$\mathbb{E}_t[x_{t+1}] = a\,\mathbb{E}_t[x_{t+2}] + b\,\mathbb{E}_t[z_{t+1}]$$
 
-[Step 2. Substitute into today's equation, again and again:]
+[Put it into the equation of today. Do it again and again:]
 $$x_t = b\,z_t + a\,b\,\mathbb{E}_t[z_{t+1}] + a^2 b\,\mathbb{E}_t[z_{t+2}] + \dots$$
 
-[Step 3. The shock fades at rate $\rho$, so $\mathbb{E}_t[z_{t+j}] = \rho^j z_t$, and the sum is a geometric series:]
-$$x_t = b\,\big(1 + a\rho + (a\rho)^2 + \dots\big)\,z_t = \frac{b}{1-a\rho}\,z_t \qquad \text{if } a\rho < 1$$
+[Inflation today is a **sum**: the costs of today, and the costs that firms expect for all later quarters.]
 
-This derivation is not in the appendix notebook, which goes straight to guess and verify (next slide). It shows WHY the answer has the form it has: inflation today is the discounted sum of all the cost shocks price setters expect, with discount a.
+The chain is not in the appendix, which goes straight to guess and verify. It shows WHY the answer has its form: inflation today is a sum of all the costs that price setters expect, and later costs count less, because a is below 1.
 
-Step 3 uses the AR(1): with no new surprises expected, the shock j periods ahead is ρ^j times today's. The geometric series 1 + q + q² + … = 1/(1 − q) for |q| < 1 (Appendix C, present value).
+Do not give the formula of the sum yet. The question that follows lets students see its size, and the five steps after it give the formula. For your own use: the expected shock j quarters ahead is ρ^j times the shock of today, so the sum is b(1 + aρ + (aρ)² + …) = b/(1 − aρ), if aρ < 1 (Appendix C, present value). A shock that people expect to last forever (ρ = 1) with a = 1 would make inflation infinite.
 
-Notice what it needs: aρ < 1, so the sum converges. A shock that is expected to last forever (ρ = 1) with a = 1 would make inflation infinite.
+## Costs that stay high
 
-## Guess and verify reaches the same decision rule in three lines
+[Notebook question 2 · 3.5 minutes]
 
-[Step 1. Only $z_t$ moves the economy, so guess that inflation is proportional to it:]
-$$x_t = \phi\, z_t$$
+[Today, costs rise by 1, and a part rho of it is left after each quarter. Firms look at all future costs when they set prices, so inflation today is a sum. With rho = 0.8, it jumps by 0.5.]
 
-[Step 2. Then tomorrow's expected inflation is]
-$$\mathbb{E}_t[x_{t+1}] = \phi\,\mathbb{E}_t[z_{t+1}] = \phi\rho\, z_t$$
+1. **Predict.** With rho = 0.9, by how much does inflation jump today: 0.55, 0.75, or 1?
+2. **Test.** Run the cell. Then write **0.9** for rho, and run it again.
+3. **Explain.** The costs of today are the same in both cases. Why do firms raise their prices more?
 
-[Step 3. Put both into the equation: $\phi z_t = a\phi\rho\, z_t + b\, z_t$ must hold for every $z_t$, so]
-$$\phi = \frac{b}{1-a\rho}$$
+[**Finished early?** Write **0** for rho. Which part of the sum is left?]
 
-[The guess works: $x_t = \phi z_t$ is the **decision rule**, a formula in today's shock with no expectations left.]
+Each bar is one term of the sum on the last slide. The first bar has the costs of today, and the others have the expected costs of later quarters. The title of the graph gives the sum.
+
+The next slides give the answer. Collect predictions first.
+
+## What people expect about tomorrow moves prices today
+
+| Persistence of the shock, $\rho$ | 0.5 | 0.6 | 0.7 | 0.8 | 0.9 | 0.95 |
+|:---------------------------------------|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|
+| Jump of inflation today | 0.25 | 0.30 | 0.38 | 0.50 | [0.74] | 0.97 |
+
+[The costs of today are the same in every column. The only difference is how long firms expect them to last.]
+
+Compare with the predictions of the room: 0.74, so "0.75" was the best answer. With ρ = 0, only the first bar is left: 0.14 times the shock of today.
+
+This is why central banks watch what people expect, and why they ask if an energy shock is short or long: the same shock moves prices very differently.
+
+The numbers are 0.14/(1 − 0.9ρ). The formula comes on the next slide.
+
+## The decision rule, in five steps
+
+| Step | Reason |
+|:----------------------------------------------------|:------------------------------------------------|
+| $x_t = \phi\, z_t$ | a guess: only the shock moves inflation |
+| $\mathbb{E}_t[x_{t+1}] = \phi\,\rho\, z_t$ | a part $\rho$ of the shock is left |
+| $\phi\, z_t = a\,\phi\,\rho\, z_t + b\, z_t$ | put both into $x_t = a\,\mathbb{E}_t[x_{t+1}] + b\,z_t$ |
+| $\phi = b/(1-a\rho)$ | cancel $z_t$ and solve for $\phi$ |
+| $\phi = 0.14/(1 - 0.9 \times 0.8) = 0.5$ | the numbers of the appendix |
+
+[The rule $x_t = 0.5\,z_t$ has no expectation left. We need only the shock of today.]
+
+This way is called guess and verify. Write the guess on the board, and let students do the second line.
 
 Guess and verify is the workhorse for linear rational-expectations models: guess the form of the solution, plug it in, and solve for the unknown coefficients. "For every z_t" means the coefficients on z_t must match on both sides.
 
-Same answer as the previous slide, by a shorter road. Snowdrop's linear solvers do a matrix version of this for many variables at once.
+The sum of all expected costs gives the same answer. Snowdrop's linear solvers do a matrix version of this for many variables at once.
 
-Interpretation of φ: a shock that lasts longer (larger ρ) moves inflation more, because price setters expect it to raise their costs for longer. The live chart in three slides lets you check it.
+Interpretation of φ: a shock that lasts longer (larger ρ) moves inflation more, because price setters expect it to raise their costs for longer. The live chart that follows lets you check it.
 
-## With teaching values, inflation moves by half the cost shock
+## The rule in Python: inflation moves by half of the shock
 
-[After the shock, nothing new happens, so tomorrow's expected inflation is simply tomorrow's inflation: the code checks the equation period by period.]
+[Inflation is 0.5, 0.4, 0.32: always half of the shock. Nothing else moves it.]
 
 φ = 0.14/(1 − 0.9 × 0.8) = 0.14/0.28 = 0.5.
 
 The check: once the shock has hit, there are no more surprises, so E_t[x_{t+1}] = x_{t+1} and the equation can be tested with the simulated path itself. The largest error is 5.6e−17, which is zero up to the computer's rounding (about 1e−16 for numbers near 1). This is the first "check it" of the deck.
 
-## A cost shock of 1 hits in period 1. What does inflation do?
-
-[How high does inflation jump, and how fast does it return to normal?]
-
-[With $a = 0.9$, $b = 0.14$ and $\rho = 0.8$: does inflation jump by more or less than the shock? Does it fade faster than the shock, at the same rate, or more slowly?]
-
-Give the room 30 seconds. A common guess: inflation keeps rising for a while as expectations build up. In this model it cannot: the decision rule ties inflation to the shock in every period.
-
-## Inflation follows the cost shock at half its size 
-
-[Chart: our simulation of equations (H.1)–(H.3), $a = 0.9$, $b = 0.14$, $\rho = 0.8$; Appendix H, Section H.4.]
-
-How to read it: periods on the horizontal axis. Dashed gray: the cost shock, 1 in period 1, then 0.8, 0.64, … Blue dots: inflation from the decision rule.
-
-Point at period 1: the shock is 1, inflation 0.5. Then both fade at the same rate 0.8, and inflation is always half the shock.
-
-Click the chart to zoom.
-
-## The decision rule turns a forward-looking equation into a formula
-
-- inflation jumps by $\phi =$ [0.5] in period 1: half the shock
-- it then fades at the shock's own rate, $\rho = 0.8$: [0.5, 0.4, 0.32, …]
-- nothing else moves inflation: no momentum, no delay
-
-[Solving a model means finding this kind of rule; everything else (charts, forecasts, likelihoods) is computed from it.]
-
-Answer to the prediction: half the shock, and the same rate of decay. No build-up: inflation has no memory of its own here, because the model has no lagged inflation. Ireland's model adds a backward-looking term (α_π), and the paper's model (Act III) mixes past and expected inflation; then inflation does have momentum.
+Half the shock, and the same rate of decay. No build-up: inflation has no memory of its own here, because the model has no lagged inflation. Ireland's model adds a backward-looking term (α_π), and the paper's model (Act III) mixes past and expected inflation; then inflation does have momentum.
 
 0.5 × 0.8 = 0.4, 0.4 × 0.8 = 0.32.
 
-## If the shock lasts longer, does inflation respond more or less?
+## Inflation follows the shock, and a longer shock moves it more
 
-[Persistence $\rho$ rises from 0.8 to 0.95. What happens to the jump of inflation in period 1?]
-
-[Write down your guess for $\phi = b/(1 - a\rho)$ at $\rho = 0.95$ before moving the slider. Bigger or smaller than 0.5? By how much?]
-
-The formula answers it, but ask for intuition first: a firm that expects its costs to stay high for years raises its price more today than one that expects a blip.
-
-## A longer-lasting shock moves inflation more on impact 
-
-[Mini-model built for this deck from equations (H.1)–(H.3) of [Appendix H](https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html) ($a = 0.9$, $b = 0.14$, a cost shock of 1 in period 1).]
+[Small model from equations (H.1) to (H.3) of [Appendix H](https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html) ($a = 0.9$, $b = 0.14$, a shock to costs of 1 in period 1).]
 
 How to read it: periods on the horizontal axis; dashed gray is the cost shock z, blue is inflation x = φ z. The slider sets the persistence ρ; the title reports φ.
 
@@ -449,91 +517,67 @@ Do live:
 2. Move to 0.95: φ = 0.97, almost one for one, and the shock fades slowly.
 3. Move to 0.5: φ = 0.25, and both lines die out within a few periods.
 
-Point at the denominator 1 − aρ: as aρ approaches 1, φ grows without bound. That is the geometric sum of expected future costs from two slides ago.
+Point at the denominator 1 − aρ: as aρ approaches 1, φ grows without bound. That is the sum of all expected future costs.
 
-## Persistence multiplies the response: φ almost doubles from ρ = 0.8 to 0.95
+How to read it: periods on the horizontal axis. Dashed gray: the cost shock, 1 in period 1, then 0.8, 0.64, … Blue dots: inflation from the decision rule.
 
-| Persistence $\rho$ | 0.5 | 0.6 | 0.7 | 0.8 | 0.9 | 0.95 |
-|-------------------------------|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|
-| Jump of inflation $\phi = b/(1-a\rho)$ | 0.25 | 0.30 | 0.38 | 0.50 | 0.74 | [0.97] |
+Point at period 1: the shock is 1, inflation 0.5. Then both fade at the same rate 0.8, and inflation is always half the shock.
 
-[What people expect about a shock's duration matters as much as its size: a cost shock expected to last moves prices far more today.]
+Click the chart to zoom.
 
-Answer to the prediction: bigger, 0.97 instead of 0.50.
+## What if inflation starts a little above the rule?
 
-This is why central banks watch inflation expectations and talk about whether an energy shock is "transitory" or "persistent": the same shock moves prices very differently depending on how long firms expect it to last.
+[After the shock there are no more surprises. Then every path has to satisfy]
+$$x_t = a\,x_{t+1} + b\,z_t$$
 
-The numbers are the live chart's titles: 0.14/(1 − 0.9ρ).
+[The rule, $\phi z_t$, satisfies the same equation. Subtract it, and call the difference the **gap** $d_t$:]
+$$d_t = a\,d_{t+1}$$
 
-## The equation has many solutions; only one stays bounded
+[A path with a gap fits the equation too. So the equation alone does not tell us where inflation starts.]
 
-[Step 1. After the shock there are no surprises, so solve the equation for next period's inflation:]
-$$x_{t+1} = \frac{x_t - b\,z_t}{a}$$
+This is equation (H.4) of the appendix. The gap is d_t = x_t − φ z_t. The rule solves the same equation, so subtracting it takes the shock away.
 
-[Step 2. Start inflation off the rule by a gap $d_t = x_t - \phi z_t$, and subtract the rule from both sides:]
-$$d_{t+1} = \frac{1}{a}\, d_t$$
+Read the second line aloud: the gap of today is a times the gap of the next quarter. Do not say yet if the gap grows or shrinks. This is the question that follows.
 
-[Step 3. With $a = 0.9$, the factor $1/a = 1.11 > 1$: any gap grows by 11% a period and **explodes**.]
+The key idea: the equation says how inflation today and tomorrow must fit together, and many paths do. We need one more reason to choose one of them.
 
-[Every starting value of inflation satisfies the equation each period; only the one with no gap keeps inflation bounded.]
+## Five paths of inflation
 
-This is equation (H.4) of the appendix. The algebra of step 2: the rule satisfies φ z_{t+1} = (φ z_t − b z_t)/a (it solves the same equation), so subtracting gives d_{t+1} = d_t / a.
+[Notebook question 3 · 3.5 minutes]
 
-The key idea: the equation alone does not pin down inflation. It says how inflation today and tomorrow must relate, and many paths satisfy it. We pick the one that does not explode, because an explosive inflation path is not an equilibrium anyone would expect (prices would have to rise or fall without limit for no reason).
+[Inflation can start on the rule, or a little above or below it. Then the model fixes the gap: the gap of today is a times the gap of the next quarter.]
 
-## Inflation starts 0.05 above the decision rule. What happens next?
+1. **Predict.** With a = 1.1, how many of the five paths stay close to the rule: none, one, or all?
+2. **Test.** Run the cell with a = 0.9. Then write **1.1** for a, and run it again.
+3. **Explain.** All five paths fit the equation. In which case does the model tell you what inflation will be?
 
-[Follow the gap over 30 periods. Does it shrink, stay, or grow? How large is it at the end?]
+[**Finished early?** Write **1**. What do the paths do now?]
 
-[Use $d_{t+1} = d_t / a$ with $a = 0.9$: after 29 more periods the gap has been multiplied by $1.11^{29}$. Roughly how big is that?]
+Let students first say what happens with a = 0.9. If a times the gap of the next quarter is the gap of today, then the gap of the next quarter is the gap of today divided by a. The letter a is the weight of the inflation that people expect for the next quarter.
 
-Let them compute: 1.111^29 ≈ 21. So a gap of 0.05 becomes about 1.06, larger than the whole response to the shock.
+The next slides give the answer. Collect predictions first.
 
-## Only one path stays bounded: every other path explodes 
+## With a above 1, all five paths stay, and the model cannot choose
 
-[Chart: our simulation of equation (H.1) from starting gaps of ±0.05 and ±0.1, $a = 0.9$; Appendix H, Section H.4.]
+- $a = 0.9$: each quarter, the gap grows by the factor $1/a =$ [1.11]. **One** path stays.
+- $a = 1.1$: the factor is [0.91]. All gaps vanish, so **all** paths stay close to the rule.
+- The model is then **indeterminate**. Beliefs alone can move inflation.
 
-How to read it: thick blue is the decision rule (gap 0). The four gray paths start 0.05 and 0.1 above and below it. All five satisfy the model's equation in every period.
+[In New Keynesian models, where prices change slowly, a central bank prevents this when it raises its rate by more than one point for each point of inflation (Ch. 13).]
 
-Point: the gray paths fan out, slowly at first, then fast; they leave the chart (cut at −1.5 and 2.0) before period 30.
+Compare with the predictions of the room: all five. With a = 0.9, the gap is 21 times as large after 29 quarters. With a = 1, each gap stays as it is, so again all paths stay.
 
-## The jump variable picks the one bounded path
+The rule of the central bank on the slide is the Taylor principle.
 
-- a starting gap is multiplied by $1/a =$ [1.11] every period: about 21 times in 29 periods
-- inflation is a **jump variable**: nothing from the past ties it down, so it can jump in period 1
-- it jumps to the **one** value that puts the economy on the stable path: $x_1 = \phi z_1 = 0.5$
+The gaps shrink, and every path is a valid equilibrium. Blanchard–Kahn fails with fewer unstable roots than jump variables.
 
-[Rational expectations plus "no explosions" pin down a unique solution.]
+Why it matters for policy: in the 1970s, some economists argue, the Fed raised rates less than one for one with inflation, which in New Keynesian models allows self-fulfilling inflation (Clarida, Galí and Gertler, 2000, is the classic study; the interpretation is debated). The Taylor principle restores determinacy.
 
-Answer to the prediction: the gap grows, to about 21 × 0.05 ≈ 1.06 by period 30 (1.111^29 ≈ 21.2).
+In the full Ireland model of Act V, determinacy depends on the policy rule's coefficients; Snowdrop checks the root count each time it solves the model.
 
-Jump variables vs predetermined variables: capital is predetermined (this period's stock was decided last period), so it cannot jump; prices, inflation, consumption and asset prices can jump when news arrives. The distinction matters for the Blanchard–Kahn count on the next slide.
+## When a is below 1, one path stays; when it is above 1, all of them do
 
-## Blanchard–Kahn: a unique solution needs as many unstable roots as jump variables
-
-| Unstable roots (absolute value > 1) vs jump variables | Solutions that stay bounded | Name |
-|--------------------------------------|-------------------------------|---------------------|
-| **equal** | exactly one | [determinate] |
-| **fewer** unstable roots | infinitely many | indeterminate |
-| **more** unstable roots | none | no stable solution |
-
-[Our model: one unstable root ($1/a = 1.11$) and one jump variable ($x_t$): exactly one stable solution.]
-
-Blanchard and Kahn (1980) is the classic statement for linear models. Intuition: each unstable root is a direction in which deviations explode, and each jump variable is one free choice in period 1. Each free choice can kill one explosive direction. Equal numbers: every explosive direction is killed, uniquely. Fewer explosive directions than free choices: some choices are left free, so many paths are fine. More: some explosive direction cannot be killed.
-
-Snowdrop counts both for every model it solves; the last slides of this act show the count for the paper's model.
-
-## What if price setters weighed tomorrow more than today?
-
-[Set $a = 1.1$. What happens to the paths that start off the decision rule?]
-
-[The factor is now $1/a = 0.91 < 1$. Do the gaps still explode? How many stable solutions does the model have now?]
-
-This is the appendix's "Your turn" for Section H.4. Give the room a minute to reason with d_{t+1} = d_t / a.
-
-## When a > 1 every path is bounded: the model cannot pin down inflation 
-
-[Mini-model built for this deck from equations (H.1)–(H.4) of [Appendix H](https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html) ($b = 0.14$, $\rho = 0.8$; starting gaps of ±0.05 and ±0.1).]
+[Small model from equations (H.1) to (H.4) of [Appendix H](https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html) ($b = 0.14$, $\rho = 0.8$; starting gaps of ±0.05 and ±0.1).]
 
 How to read it: the same chart as before, live. The slider sets a; the title reports the root 1/a and what it means.
 
@@ -543,102 +587,144 @@ Do live:
 3. Move to 0.95: slower (1.05), but still away from the rule.
 4. Move to 1.05 and 1.10: now every gray path converges back toward the blue one.
 
-## Too few unstable roots: indeterminacy, and room for self-fulfilling expectations
+How to read it: thick blue is the decision rule (gap 0). The four gray paths start 0.05 and 0.1 above and below it. All five satisfy the model's equation in every period.
 
-- with $a = 1.1$ the root is $1/a =$ [0.91 < 1]: no unstable root, but still one jump variable
-- every gap **shrinks**, so every starting value of inflation gives a bounded path
-- the model is **indeterminate**: it cannot say what inflation will be, and expectations alone (*sunspots*) can move it
-- in New Keynesian models, a central bank that raises the rate **more than one for one** with inflation (the Taylor principle, Ch. 13) rules this out
+Point: the gray paths fan out, slowly at first, then fast; they leave the chart (cut at −1.5 and 2.0) before period 30.
 
-Answer to the prediction: the gaps shrink, and every path is a valid equilibrium. Blanchard–Kahn fails with fewer unstable roots than jump variables.
+## Inflation jumps to the one path that stays
 
-Why it matters for policy: in the 1970s, some economists argue, the Fed raised rates less than one for one with inflation, which in New Keynesian models allows self-fulfilling inflation (Clarida, Galí and Gertler, 2000, is the classic study; the interpretation is debated). The Taylor principle restores determinacy.
+$$d_{t+1} = \frac{1}{a}\,d_t \qquad\qquad (a = 0.9:\ \text{the gap grows by 11\% each quarter})$$
 
-In the full Ireland model of Act V, determinacy depends on the policy rule's coefficients; Snowdrop checks the root count each time it solves the model.
+- inflation is a **jump variable**: nothing from the past holds it, so it can jump in quarter 1
+- it jumps to the **one** value that starts the path without a gap: $x_1 = \phi z_1 =$ [0.5]
+- any other start fits the equation too, but then inflation explodes
 
-## "Rational expectations" does not mean that people know the future
+[Two ideas give one solution: people use the model to forecast, and inflation does not explode.]
 
-["Rational expectations means everyone knows what will happen."]
+The gap grows, to about 21 × 0.05 ≈ 1.06 by period 30 (1.111^29 ≈ 21.2).
 
-[People know the model and the odds of each shock, not the shocks themselves. Their forecasts are right **on average**; each new shock is a surprise.]
+Jump variables vs predetermined variables: capital is predetermined (this period's stock was decided last period), so it cannot jump; prices, inflation, consumption and asset prices can jump when news arrives. The distinction matters for the Blanchard–Kahn count on the next slide.
+
+This is equation (H.4) of the appendix. The algebra: the rule satisfies φ z_{t+1} = (φ z_t − b z_t)/a (it solves the same equation), so subtracting gives d_{t+1} = d_t / a.
+
+The key idea: the equation alone does not pin down inflation. It says how inflation today and tomorrow must relate, and many paths satisfy it. We pick the one that does not explode, because an explosive inflation path is not an equilibrium anyone would expect (prices would have to rise or fall without limit for no reason).
+
+## Count the paths that explode, and the variables that can jump
+
+| Factors above 1, compared with variables that can jump | Paths that stay | Name |
+|:------------------------------------------------|:----------------------:|:---------------------:|
+| **equal** | exactly one | [determinate] |
+| **fewer** | very many | indeterminate |
+| **more** | none | no stable solution |
+
+- Prices and inflation can **jump** when news arrives. The stock of capital cannot.
+- Our model with $a = 0.9$: one factor above 1, and one variable that can jump.
+
+[This is the condition of Blanchard and Kahn (1980).]
+
+A factor above 1 is called an unstable root.
+
+Blanchard and Kahn (1980) is the classic statement for linear models. Intuition: each unstable root is a direction in which deviations explode, and each jump variable is one free choice in period 1. Each free choice can kill one explosive direction. Equal numbers: every explosive direction is killed, uniquely. Fewer explosive directions than free choices: some choices are left free, so many paths are fine. More: some explosive direction cannot be killed.
+
+Snowdrop counts both for every model it solves; the last slides of this act show the count for the paper's model.
+
+## Rational expectations do not mean that people know the future
+
+[Rational expectations means that everyone knows what will happen.]
+
+[People know the model and how likely each shock is, but not the shocks. Their forecasts are right **on average**. Each new shock is a surprise.]
 
 A frequent confusion. In the one-equation model, before period 1 nobody expects the cost shock; when it hits, people revise their forecasts at once to φρ z_t, the model's own forecast. Forecast errors are unpredictable, not zero.
 
 Act III shows a concrete trap: Snowdrop's stochastic simulations, by default, let households know all future shocks at once, which is perfect foresight, not rational expectations. The option anticipate=False fixes it.
 
-## Perfect foresight: write every period's equation and solve them all together
+## The method of Newton finds the whole path at once
 
-[After the shock is known, (H.1) for periods $1, \dots, T$ is $T$ equations in $T$ unknowns, once we add a **terminal condition**: $x_{T+1} = 0$ (back at the steady state).]
+1. **Guess** a path for all quarters, for example: nothing happens.
+2. **Look at the errors.** How far is each equation from being true?
+3. **Correct** the path, along a straight line, and start again. Stop when the errors are gone.
 
-$$\begin{pmatrix} 1 & -a & 0 & 0 \\ 0 & 1 & -a & 0 \\ 0 & 0 & 1 & -a \\ 0 & 0 & 0 & 1 \end{pmatrix}
-\begin{pmatrix} x_1 \\ x_2 \\ x_3 \\ x_4 \end{pmatrix} = b \begin{pmatrix} z_1 \\ z_2 \\ z_3 \\ z_4 \end{pmatrix}
-\qquad (T = 4)$$
+[We need it when the equations are curved, and there is no formula for the rule. In a linear model, one step is enough.]
 
-[This is the second way to solve a model, and the one Snowdrop uses for nonlinear models: find the whole path at once.]
+In symbols: the errors are the residuals r(x), J is the matrix of their derivatives (the Jacobian), and the correction is x ← x − J⁻¹ r(x). The slide after this one has them, for home.
 
-Each row is one period's equation, x_t − a x_{t+1} = b z_t. The last row uses the terminal condition x_5 = 0.
+This is how a program finds the path of a nonlinear model. The first step solves the straight version of the model, and each later step is closer to the true one. In Act III, the second model needs five steps.
 
-Why "perfect foresight": once the shock has hit, the whole future path of z is known (it just fades), so expectations equal the actual future. There is no randomness left to average over.
+## The method of Newton in symbols
 
-The terminal condition is an approximation: the economy is assumed back at its steady state at T + 1. With a long horizon the error is negligible (two slides on).
+[1. Guess a path $x$. For example, nothing happens: $x = 0$.]
 
-## Newton's method: guess the path, measure the residuals, correct with the Jacobian
+[2. Compute the **errors** $r(x)$ of all equations, in all quarters. They are also called residuals.]
 
-[Step 1. Guess a path $x$ (e.g., "nothing happens": $x = 0$).]
-
-[Step 2. Compute the **residuals** $r(x)$: how far each period's equation is from holding.]
-
-[Step 3. Correct the guess with the matrix of derivatives $J$, the **Jacobian**, and repeat until the residuals vanish:]
+[3. Correct the guess with $J$, the table of the slopes of the errors (the **Jacobian**). Repeat until the errors are gone.]
 $$x \;\leftarrow\; x - J^{-1}\, r(x)$$
 
-[In one dimension this is "follow the tangent line to zero"; with $T$ periods it does the same for all of them at once.]
+[With one unknown, this means: follow the tangent line down to zero. With 80 quarters, it does the same for all of them at once.]
 
 Appendix C's root finders search for x with f(x) = 0. Newton's method uses the slope: from a guess x, the tangent line f(x) + f'(x)(y − x) hits zero at y = x − f(x)/f'(x). In many dimensions, f'(x) becomes the Jacobian matrix J, and dividing becomes solving a linear system.
 
 For a linear model the tangent IS the function, so one step lands exactly on the solution. A nonlinear model needs a few steps, each one closer (Act III shows five steps on the paper's model, live).
 
-## For a linear model, Newton's method converges in one step
+## In the linear model, one step solves 80 quarters
 
-[Two methods, one answer: the stacked path matches the decision rule of guess and verify.]
+[Write the equation of each quarter below the other. The last row says: at the end, inflation is back to normal.]
+
+$$\begin{pmatrix} 1 & -a & 0 & 0 \\ 0 & 1 & -a & 0 \\ 0 & 0 & 1 & -a \\ 0 & 0 & 0 & 1 \end{pmatrix}
+\begin{pmatrix} x_1 \\ x_2 \\ x_3 \\ x_4 \end{pmatrix} = b \begin{pmatrix} z_1 \\ z_2 \\ z_3 \\ z_4 \end{pmatrix}
+\qquad (T = 4)$$
+
+[This is the second way to solve a model: find the whole path at once. Snowdrop does this for nonlinear models. With 80 quarters, one step is enough here.]
+
+Each row is one period's equation, x_t − a x_{t+1} = b z_t. The last row uses the terminal condition x_5 = 0.
+
+Why "perfect foresight": once the shock has hit, the whole future path of z is known (it just fades), so expectations equal the actual future. There is no randomness left to average over.
+
+The terminal condition is an approximation: the economy is assumed back at its steady state at T + 1. With a long horizon the error is negligible (the next slide has the numbers).
+
+## The same in Python: after one step, the errors are gone
+
+[Two methods, one answer: this path is the one of the decision rule.]
 
 np.eye(T) is the identity matrix and np.eye(T, k=1) has ones just above the diagonal, so J @ x gives x_t − a x_{t+1} for every t: exactly the matrix of the previous slide, 80 × 80.
 
-Newton's first step already solves it (residual 2.8e−17, rounding error); steps 2 and 3 change nothing. The last line compares the path with the decision rule: 4.1e−11.
+Newton's first step already solves it (residual 2.8e−17, rounding error), and the second step changes nothing. The largest distance to the decision rule in the periods 1 to 30 is 4.1e−11 (the appendix prints it).
 
 The gap of 4.1e−11 is the terminal condition's doing: the true value of x_81 is 0.5 × 0.8^80 ≈ 9e−9, not 0. Eighty periods back, that error has shrunk to almost nothing.
 
-## Snowdrop's two Newton methods: ABLR stacks all periods, LBJ sweeps forward and back
+## Two methods of Newton in Snowdrop: ABLR and LBJ
 
-**ABLR: one big system**
+**ABLR: one large system**
 
-Stack every equation of every period into one large, sparse system, as on the previous slides, and apply Newton's method to the whole of it.
+It puts the equations of all periods into one large table, as on the last slides. Then it corrects all periods together.
 
 **LBJ: period by period**
 
-Solve the same system by working through the periods, forward and then backward (Juillard, Laxton, McAdam and Pioro, 1998). Cheaper for long horizons.
+It solves the same system one period after the other, forward and then backward (Juillard, Laxton, McAdam, and Pioro, 1998). This costs less when there are many periods.
 
-**Both: the same answer**
+**The answer must be the same**
 
-They solve the same equations, so they must agree. On the paper's model they do, to 1.3e−17, until an exogenous path enters (Act III).
+Both solve the same equations. In the model of the paper they agree up to $10^{-17}$, until a planned change enters (Act III).
 
 Both are Newton methods for perfect-foresight paths. They differ in how they solve the linear system J Δx = −r at each Newton step: ABLR builds the whole sparse Jacobian; LBJ exploits its block structure (each period's equations involve only the previous, current and next period), which is much faster for long horizons and many equations.
 
 Teaser for Act III: on the paper's Fig. 1 experiment the two methods disagree, and only a residual check reveals which one is wrong.
 
-## YAML: four rules cover almost every model file
+## YAML: four rules explain almost every model file
 
-- `key: value` pairs, one per line
-- nesting by **indentation with spaces** (never tabs)
-- lists in brackets `[x, z]` or one item per line after `- `
+- `key: value`, one pair on each line
+- **spaces** at the start of a line show what belongs together (never tabs)
+- a list is in brackets, `[x, z]`, or has one item on each line after `- `
 - `#` starts a comment
 
 YAML ("YAML Ain't Markup Language") is a plain-text format for structured data, widely used for configuration files. Python reads it into dictionaries and lists, as the output shows: symbols is a dictionary whose values are lists.
 
 The most common error: a tab instead of spaces, or one space too many. YAML reads the structure from the indentation.
 
-## A Snowdrop model file: the paper's monetary model as the package ships it
+## A model file looks like the model on paper
 
-[Four variables, four equations: one equation per endogenous variable, written as you would on paper.]
+[Four variables, and four equations: inflation `PDOT`, the real rate `RR`, the rate of the central bank `RS`, and the output gap `Y`.]
+
+In the file, the equation of inflation stands on one line. The slide breaks it in two, so that it fits.
 
 The file is JLMP98.yaml from Snowdrop's examples (supplements/models/TOY). JLMP98 refers to Juillard, Laxton, McAdam and Pioro (1998), the paper behind the LBJ method. Act III reads these equations as economics.
 
@@ -646,7 +732,11 @@ symbols has four lists: variables (endogenous: the model determines them), exoge
 
 The ^ means "to the power of", as in g^2.
 
-## The file's last blocks hold the numbers, the labels and the experiment
+## The other half of the file: numbers, names, and the experiment
+
+[**The experiment:** 14 periods. In period 1, the first shock in the list, `ey`, is 0.02: output jumps by 2 percent.]
+
+[Change the numbers here, and you have another experiment. The equations stay the same.]
 
 Shortened from the file (it has more labels and a few commented-out lines, such as a time-varying p_pdot1: [0.4,0.5,0.6,0.7]).
 
@@ -656,12 +746,14 @@ Shortened from the file (it has more labels and a few commented-out lines, such 
 
 So a model file has six blocks: name, symbols, equations, calibration, labels, options. Models that are estimated have four more (measurement_variables, measurement_shocks, measurement_equations, estimated_parameters); Act V reads them in Ireland's file.
 
-## Timing is written in brackets: x(−1) is a lag, x(+1) an expectation
+## Time stands in brackets: x(−1) is the past, x(+1) is expected
 
-- `PDOT(-1)` is last period's value, a **lag**; `PDOT(+1)` is the value expected for next period, a **lead**: an equation with a lead is forward-looking
-- **shocks** hit in the periods of `options: periods`, with the sizes in `shock_values`, in the order of the shock list
-- **exogenous variables** follow a path set from outside, period by period (Act III uses one for a policy-rate revision)
-- a parameter can **change over time**: `p_pdot1: [0.4, 0.5, 0.6]` means 0.4 in period 1, 0.5 in period 2, and 0.6 from period 3 on
+- `PDOT(-1)` is the inflation of the last period, a **lag**. `PDOT(+1)` is the inflation that people expect for the next period, a **lead**
+- a **shock** hits in the periods of `periods`, with the size in `shock_values`
+- an **exogenous variable** is a path that we choose, such as a planned change of the interest rate
+- a parameter can **change over time**: `p_pdot1: [0.4, 0.5, 0.6]` means 0.4 in period 1, 0.5 in period 2, and 0.6 from period 3
+
+[An equation with a lead looks forward. This is what makes a model difficult to solve.]
 
 Leads are the "E_t[x_{t+1}]" of the equations on paper: Snowdrop treats PDOT(+1) as the rational expectation of next period's inflation (under perfect foresight, the actual value).
 
@@ -669,25 +761,25 @@ Exogenous variables vs shocks: a shock is a one-off random disturbance in the eq
 
 Time-varying parameters are one of Snowdrop's features that Dynare lacks in this simple form.
 
-## importModel reads the file and reports each equation's residual
+## The program reads the file and shows the error of each equation
 
-[The number before each equation is its residual at the starting values: 0.000 everywhere means you start from a steady state.]
+[The number before each equation is its error at the first values. With 0.000 in every line, the model starts at rest.]
 
 importModel parses the file, checks its syntax, and writes Python functions for the equations and their derivatives (that is the cache it saves next to the file). "Non-Linear Model" because of the g^2/(g − Y) term.
 
 The residual column is a free check. If a residual is not 0.000, your starting values are not a steady state, and a simulation will drift even with no shock (Act III shows this with the RBC model).
 
-## The model object holds everything the file defined
+## The model in Python holds everything that the file says
 
-[`model.symbols`, `model.calibration` and `model.options` are ordinary Python dictionaries: change them in code instead of editing the file.]
+[`symbols`, `calibration`, and `options` are Python dictionaries. So we change an experiment in Python, and the file stays as it is.]
 
-The notebook also prints the parameters as a dictionary (zip of names and values). Notice that shock_values is now [0.02]: Snowdrop replaced std by its value from the calibration block.
+The appendix also prints the parameters as a dictionary (zip of names and values). Notice that shock_values is now [0.02]: Snowdrop replaced std by its value from the calibration block.
 
 Act III changes options (periods, shock_values) and calibration (with set_values) to run experiments without touching the file.
 
-## Snowdrop counts the roots: one unstable root, one forward-looking variable
+## Snowdrop counts: one root above 1, and one variable that can jump
 
-[One unstable root (1.42) and one jump variable (inflation, `PDOT(+1)`): Blanchard–Kahn holds, and the paper's model has a unique stable solution.]
+[A root is the factor of a gap from one period to the next. One root is above 1 (1.42), and one variable can jump (inflation). So exactly one path stays.]
 
 findEigenValues linearizes the model around its steady state and computes the roots of its dynamics: the same count we did by hand with 1/a = 1.11. Here the roots are 0, 0.015, 0.015, 0.995 and 1.42. Only 1.42 exceeds 1 in absolute value.
 
@@ -695,160 +787,190 @@ The one forward-looking variable is inflation, which appears with a lead in two 
 
 The root 0.995 is close to 1: some deviations die out very slowly in this model.
 
-## Act II formula sheet: solving with expectations 
+## Act II in one table: solving with expectations
 
-| Idea | Formula | In code / Snowdrop |
-|-------------------------|-------------------------------------------------|----------------------------------------|
-| Model with expectations | $x_t = a\,\mathbb{E}_t x_{t+1} + b z_t$, $z_t = \rho z_{t-1} + \varepsilon_t$ | `PDOT(+1)` in a model file |
-| Decision rule | $x_t = \phi z_t$, $\phi = b/(1 - a\rho)$ | `phi = b / (1 - a * rho)` |
-| Gap from the rule | $d_{t+1} = d_t / a$: explodes if $1/a > 1$ | the root count |
-| Blanchard–Kahn | unstable roots = jump variables ⇒ unique solution | `driver.findEigenValues` |
-| Perfect foresight | stack $T$ periods + terminal condition $x_{T+1} = 0$ | `options: T` |
-| Newton's method | $x \leftarrow x - J^{-1} r(x)$ | `np.linalg.solve(J, r)`; ABLR, LBJ |
-| Model file | `symbols`, `equations`, `calibration`, `labels`, `options` | `importModel` / `load_model` |
-| Timing | `x(-1)` lag, `x(+1)` lead (expectation) | |
+| Idea | Formula | In Snowdrop or Python |
+|:-------------------------|:-------------------------------------------------|:----------------------------------------|
+| Model with expectations | $x_t = a\,\mathbb{E}_t x_{t+1} + b z_t$, $\ z_t = \rho z_{t-1} + \varepsilon_t$ | `PDOT(+1)` in a model file |
+| Decision rule | $x_t = \phi z_t$, $\ \phi = b/(1 - a\rho)$ | `phi = b / (1 - a * rho)` |
+| Gap from the rule | $d_{t+1} = d_t / a$: explodes if $1/a > 1$ | the count of the roots |
+| Blanchard and Kahn | roots above 1 = variables that can jump: one path | `driver.findEigenValues` |
+| The whole path at once | all $T$ periods, and at the end $x_{T+1} = 0$ | `options: T` |
+| Method of Newton | $x \leftarrow x - J^{-1} r(x)$ | `np.linalg.solve(J, r)`; ABLR, LBJ |
+| Model file | names, equations, values, labels, options | `load_model` |
+| Time | `x(-1)` the past, `x(+1)` expected | |
 
 A summary to photograph. Quick check before Act III: "a = 1.1 — unique solution or not?" (No: no unstable root, one jump variable, indeterminate.) "What does a residual of 0.000 in importModel's report tell you?" (The starting values satisfy that equation: you start from a steady state.)
 
-# Simulating three models 
+# Simulating three models
 
 [Act III]
 
-## Start with a model you know: the AS/AD model of Chapter 13
+## Start with a model that you know: AS/AD of Chapter 13
 
-$$\widetilde{Y}\!_t = \bar{a}_t - \bar{b}\bar{m}\,(\pi_t - \bar{\pi}) \qquad \text{(AD: the IS curve plus the policy rule)}$$
+$$\widetilde{Y}\!_t = \bar{a}_t - \bar{b}\bar{m}\,(\pi_t - \bar{\pi}) \qquad \text{(AD: spending and the policy rule)}$$
 $$\pi_t = \pi_{t-1} + \bar{\nu}\,\widetilde{Y}\!_t + \bar{o}_t \qquad \text{(AS: the Phillips curve)}$$
 
-- $\widetilde{Y}\!_t$: output gap; $\pi_t$: inflation, both in percent; $\bar{a}_t$: demand shock; $\bar{o}_t$: inflation shock
-- Chapter 13's baseline: $\bar{\pi} = 2$, $\bar{m} = 0.5$, $\bar{b} = 2$, $\bar{\nu} = 1$
-- no expected future values, only the past $\pi_{t-1}$: not a DSGE model, but written, solved and simulated with **the same tools**
+- $\widetilde{Y}\!_t$: the output gap. $\pi_t$: inflation, with the target $\bar{\pi} = 2$ percent
+- $\bar{m} = 0.5$: how strongly the central bank reacts to inflation. $\bar{b} = 2$: how strongly spending reacts to the interest rate. $\bar{\nu} = 1$: how strongly inflation reacts to output
+- $\bar{a}_t$: a shock to spending. $\bar{o}_t$: a shock to inflation, such as a higher price of oil
+
+[We know the answers from Chapter 13. So we can test the program.]
 
 Equations (H.5) and (H.6) of the appendix, which are Chapter 13's AD curve (the IS curve with the central bank's rule R_t − r̄ = m̄(π_t − π̄) substituted in) and AS curve (the Phillips curve with adaptive expectations).
 
 Why start here: students know the answers from Chapter 13, so they can focus on the tool. If Snowdrop reproduces Chapter 13 exactly, we trust the workflow before moving to models we cannot solve by hand.
 
-## The whole model fits in one short model file
+## The whole model fits in one short file
 
-[Don't call a variable `pi`: in the algebra library Snowdrop uses, `pi` is the constant 3.14159…]
+[Never call a variable `pi`: for the program, `pi` is the number 3.14159. So inflation is `infl`.]
 
-The notebook writes this file from a cell with the %%writefile asad.yaml command, which saves the rest of the cell as a file. The deck leaves out the labels block (readable chart names).
+The appendix writes this file from a cell with the %%writefile asad.yaml command, which saves the rest of the cell as a file. The deck leaves out the labels block (readable chart names).
 
 Read it block by block with the room: two variables, two shocks, four parameters; two equations; the baseline values; and the experiment in options. shock_values: [[0.0, 2.0]] lists one row per shock period, one value per shock in the order [a, o]: a = 0, o = 2.
 
 The pi trap is real: Snowdrop parses equations with SymPy, where pi is the number π. A variable named pi would silently become 3.14159.
 
-## An inflation shock of 2 points hits in period 1. What happens?
+## A tougher central bank
 
-[How far does output fall, and how fast does inflation return to its 2% target?]
+[Notebook question 4 · 3 minutes]
 
-[Use what you know from Chapter 13: does output fall by more or less than 1%? Does the inflation gap close in one period, halve each period, or close more slowly?]
+[An oil shock adds 2 points to inflation in Islandia, the country of the book. With m = 0.5, it loses 2 percent of the output of one year in all.]
 
-Students who remember Chapter 13 will say: inflation jumps less than 2 points because the central bank raises the real rate and opens a recession, and the gap shrinks by a constant factor each period.
+1. **Predict.** The central bank now reacts twice as strongly: m = 1. Is the loss of all years smaller, equal, or larger?
+2. **Test.** Move the slider **m** from 0.5 to 1. Read the text above the graph.
+3. **Explain.** Compare the first year with all years. What does the tougher bank change?
 
-## Snowdrop solves the model and returns one row per period
+[**Finished early?** Move **nu** from 1 to 0.5: inflation reacts less to output. What happens to the loss?]
 
-[Period 0 holds the starting values. `simulate` is our helper around Snowdrop's `run`: it solves the model and returns a pandas table.]
+The letter m is the response of the real interest rate to one point of inflation above the target. Leave the other sliders. This is Event 1 of Chapter 13, so students have seen the case with m = 0.5.
+
+The next slides give the answer. Collect predictions first.
+
+## The loss is the same, but it comes sooner
+
+| Response of the central bank, $\bar{m}$ | 0.5 | 1 | 2 |
+|:--------------------------------------------|:--------:|:--------:|:--------:|
+| Output gap in year 1 | −1% | [−1.33%] | −1.6% |
+| Part of the inflation gap left after a year | 1/2 | [1/3] | 1/5 |
+| Loss of all years together | 2% | [2%] | 2% |
+
+[A tougher central bank ends inflation sooner. The bill is the same, and it comes in the first years.]
+
+Compare with the predictions of the room. Many say larger, because the first recession is deeper. But it is also shorter.
+
+Why equal: in the AS curve with ν = 1, each point of inflation needs 1 percent of lost output. The shock adds 2 points, so the loss is 2 percent, now or later. The part of the gap that is left after a year is λ = 1/(1 + b m ν).
+
+The extra line of the question: with ν = 0.5, the loss is 4 percent, because each point of inflation costs twice as much output.
+
+## Snowdrop solves the model: one row for each year
+
+- year 0 is the start: no output gap, and inflation of 2 percent
+- year 1: the shock of 2 points hits. Inflation is 3 percent, and output is 1 percent below normal
+- then both gaps are cut in half each year
+
+[The shock is 2 points, but inflation rises by only 1. The recession takes away the other half.]
 
 importModel's report (verbose=True) says "Linear Model" this time and lists both equations with residual 0.000 at the starting values (the steady state: gap 0, inflation 2).
 
-Answer to the prediction: output falls 1 percent in period 1, inflation rises to 3 (not 4): the central bank's reaction absorbs half the shock. Then each period both gaps halve.
+Output falls 1 percent in period 1, inflation rises to 3 (not 4): the central bank's reaction absorbs half the shock. Then each period both gaps halve.
 
-## Snowdrop's chart of the inflation shock 
+## Snowdrop gives exactly the numbers of Chapter 13
 
-[Chart: Snowdrop's `plot` (restyled) of our AS/AD model file, equations (H.5)–(H.6); Appendix H, Section H.6.]
+[Chart: Snowdrop, equations (H.5) and (H.6), a shock to inflation of 2 points in period 1; Appendix H, Section H.6.]
 
-plot(...) draws every variable of a simulation in its own panel. In the notebook we ask it to return the figure (show=False, save=False) and restyle it in the book's colors.
+The largest difference between the path of Snowdrop and the formula of Chapter 13 is zero. This is the strongest check that there is: a case with a known answer.
+
+plot(...) draws every variable of a simulation in its own panel. In the appendix we ask it to return the figure (show=False, save=False) and restyle it in the book's colors.
 
 Point at the shape: a jump in period 1 and a smooth return, exactly Chapter 13's Event 1 chart.
 
-## The inflation gap halves every period, exactly as in Chapter 13
+## The formula of Chapter 13 gives the same path
 
-- output falls [1%] and inflation rises to [3%] in period 1
-- each period the gaps shrink by $\lambda = 1/(1 + \bar{b}\bar{m}\bar{\nu}) = 1/2$
-- Chapter 13's formula: $\widetilde{Y}\!_t = \big[\bar{a}_t - \bar{b}\bar{m}(\pi_{t-1} + \bar{o}_t - \bar{\pi})\big] / (1 + \bar{b}\bar{m}\bar{\nu})$
+[In each year, AD and AS are two equations with two unknowns. The solution is]
+$$\widetilde{Y}\!_t = \frac{\bar{a}_t - \bar{b}\bar{m}\,(\pi_{t-1} + \bar{o}_t - \bar{\pi})}{1 + \bar{b}\bar{m}\bar{\nu}}$$
 
-[Largest difference between Snowdrop's path and Chapter 13's formula, over 20 periods: **0.0e+00**.]
+- year 1: $\widetilde{Y}\!_1 = -\,2 \times 0.5 \times (2 + 2 - 2) / (1 + 1) =$ [−1 percent]
+- each year, the part $\lambda = 1/(1 + \bar{b}\bar{m}\bar{\nu}) =$ [1/2] of the gap is left
 
-The formula: given last period's inflation, the AD and AS equations are two linear equations in this period's Ỹ and π; solving them gives the line above. The notebook codes it as ch13_path(...) and subtracts it from Snowdrop's table.
+[The largest difference between Snowdrop and this formula, over 20 years, is exactly 0.]
+
+The formula: given last period's inflation, the AD and AS equations are two linear equations in this period's Ỹ and π; solving them gives the line above. The appendix codes it as ch13_path(...) and subtracts it from Snowdrop's table.
 
 Zero difference, not just a small one: both compute the same arithmetic. This is the strongest possible check, and it is why we started with a model we already know.
 
 With b̄ = 2, m̄ = 0.5, ν̄ = 1: λ = 1/(1 + 1) = 1/2. Output in period 1: −b̄ m̄ λ ō = −2 × 0.5 × 0.5 × 2 = −1.
 
-## Change an experiment in code: new starting values, new shocks
+## Another experiment: change the start, or change the shock
 
-[The file stays the same; `set_values` and `options` set up each experiment.]
+[The file stays the same. Read it again before each experiment, so that the old changes are gone.]
 
 Two ways to change a model without editing the file:
-- set_values(model, "variables", ) changes starting values (or "parameters" for parameters). Our helper handles Snowdrop's read-only arrays.
+- set_values(model, "variables",) changes starting values (or "parameters" for parameters). Our helper handles Snowdrop's read-only arrays.
 - model.options is a dictionary: periods lists when shocks hit, and shock_values gives one row of shock values per period. [[2.0, 0.0]] * 9 repeats the row nine times.
 
 Each experiment reloads the model first, so the previous experiment's changes do not leak into the next.
 
-## The central bank lowers its target from 4% to 2%. What does it cost?
+## A lower target: a recession brings inflation from 4 to 2 percent
 
-[Inflation starts at the old target, 4%. The rule now aims at 2%. What happens to output?]
-
-[Is there a recession? How deep is it in period 1, and how long does disinflation take?]
-
-This is Chapter 13's Event 2. Expect the answer "a recession", but ask for its depth: the formula gives Ỹ_1 = −b̄ m̄ (4 − 2)/(1 + b̄ m̄ ν̄) = −2 × 0.5 × 2 / 2 = −1.
-
-## Disinflation: a recession of 1% brings inflation from 4% to 2% 
-
-[Chart: Snowdrop's `plot` (restyled) of our AS/AD model file with inflation starting at 4% and a 2% target; Appendix H, Section H.6.]
+[Chart: Snowdrop, equations (H.5) and (H.6), inflation starts at 4 percent and the target is 2 percent; Appendix H, Section H.6.]
 
 How to read it: left panel output gap, right panel inflation; period 0 is the old steady state (inflation 4, gap 0).
 
 Point at period 1: output falls 1 percent, inflation drops to 3. Then both gaps halve each period.
 
-## Disinflation costs a recession that halves every period
+## The price of 2 points less inflation is 2 percent of output
 
-- in period 1 output falls [1%]: $\widetilde{Y}\!_1 = -\bar{b}\bar{m}(4-2)/(1+\bar{b}\bar{m}\bar{\nu}) = -1$
-- inflation falls to 3%, then 2.5%, 2.25%, …: the gap to the new target halves each period
-- the same dynamics as Event 1, mirrored: the economy starts 2 points above target instead of being pushed there
+| Year | 0 | 1 | 2 | 3 | 4 |
+|:--------------------|:------:|:------:|:------:|:------:|:------:|
+| Inflation, percent | 4 | 3 | 2.5 | 2.25 | 2.125 |
+| Output gap, percent | 0 | [−1] | −0.5 | −0.25 | −0.125 |
 
-[Largest difference to Chapter 13's formula: **0.0e+00** again.]
+- year 1: $\widetilde{Y}\!_1 = -\bar{b}\bar{m}\,(4-2)/(1+\bar{b}\bar{m}\bar{\nu}) = -1$
+- all years together: $1 + 0.5 + 0.25 + \dots = 2$ percent of the output of one year
+- the oil shock has the same path: there, a shock puts inflation 2 points above the target
 
-Answer to the prediction: yes, a recession, deepest in period 1 (−1 percent) and halving each period. The cumulative output loss is 1 + 0.5 + 0.25 + … ≈ 2 percent of a period's output, for 2 points less inflation: a sacrifice ratio of 1 in Chapter 13's sense (output lost per point of disinflation).
+[Again, the difference between Snowdrop and the formula of Chapter 13 is exactly 0.]
+
+A recession, deepest in period 1 (−1 percent) and halving each period. The cumulative output loss is 1 + 0.5 + 0.25 + … ≈ 2 percent of a period's output, for 2 points less inflation: a sacrifice ratio of 1 in Chapter 13's sense (output lost per point of disinflation).
 
 A tougher central bank (m̄ = 1, the appendix's Your turn for H.6) would make λ = 1/3: faster disinflation, a deeper first recession (−1.33 percent with the inflation shock of Event 1).
 
-## A demand boom for nine periods. What happens during and after?
+## A boom raises inflation, and the end of the boom needs a recession
 
-[Spending rises by 2% of potential output in periods 1 to 9, then returns to normal. Trace output and inflation.]
-
-[During the boom, does output stay 2% above potential? Where does inflation go? And when the boom ends, does output simply return to potential?]
-
-Chapter 13's Event 3. The trap: many students expect output to fall straight back to potential when the shock ends. But inflation is now high, so the central bank keeps the real rate high.
-
-## A demand boom raises inflation; ending it takes a recession 
-
-[Chart: Snowdrop's `plot` (restyled) of our AS/AD model file with a demand shock of 2 in periods 1–9; Appendix H, Section H.6.]
+[Chart: Snowdrop, equations (H.5) and (H.6), demand is 2 percent higher in the years 1 to 9; Appendix H, Section H.6.]
 
 How to read it: left panel output gap, right panel inflation. Point at period 10, when the shock ends: output drops below potential, because inflation (near 4) is far above the target and the rule keeps the real rate high.
 
-## All three events match Chapter 13 exactly
+## During the boom, the central bank pulls output back
 
-- during the boom, rising inflation makes the rule raise the real rate, which pulls output **back toward potential**
-- inflation climbs toward [4%] and stays there while the shock lasts
-- when the shock ends, a **recession** is needed to bring inflation back to 2%
-- largest difference to Chapter 13 in each event: [0.0e+00]
+- inflation rises, so the rule raises the real interest rate. Output falls **back toward normal**, though demand is still high
+- inflation climbs toward [4%], and stays there as long as demand is high
+- when demand is normal again, a **recession** brings inflation back to 2%
 
-[The workflow works: write the file, load it, change the experiment in code, simulate, plot, check against a known answer.]
+[The three events of Chapter 13, and three times the difference is exactly 0. Now we can trust the program with a model that we cannot solve by hand.]
 
-Answer to the prediction: output does not stay 2 percent above potential; it is pulled back while the shock lasts. After the shock, a recession.
+Output does not stay 2 percent above potential; it is pulled back while the shock lasts. After the shock, a recession.
 
 The economics is Chapter 13's: the central bank cannot offset a demand shock immediately because it reacts to inflation, not to the shock itself.
 
 From here on, the models have expectations, and there is no Chapter 13 formula to check against. We will need other checks: residuals, two solvers, steady states by hand.
 
-## The paper's model: a Phillips curve that bends upward near full capacity
+## A second model: people look forward, and output has a limit
 
-$$\pi_t = p_1\,\pi_{t+1} + (1-p_1)\,\pi_{t-1} + p_2\Big(\frac{g^2}{g-y_t}-g\Big) + p_3\Big(\frac{g^2}{g-y_{t-1}}-g\Big) + \varepsilon^{\pi}_t$$
+$$\pi_t = p_1\,\pi_{t+1} + (1-p_1)\,\pi_{t-1} + p_2\Big(\frac{g^2}{g-y_t}-g\Big) + \dots$$
 
-- inflation mixes **expected** inflation (weight $p_1 = 0.414$) and **past** inflation
-- the output gap $y_t$ enters through $g^2/(g-y) - g$: close to $y$ for small gaps, but rising ever faster as $y$ approaches $g = 0.049$
-- all variables are deviations from the steady state, in decimals (0.01 is one percentage point)
+- Inflation has a part from **expected** inflation, $p_1 = 0.414$, and a part from the **last quarter**
+- $y_t$ is the output gap. It enters with the term $\frac{g^2}{g-y}-g$, and its weight is $p_2$
+- $g = 0.049$ is a limit: output cannot be more than 4.9 percent above normal
+
+[The interest rate follows a policy rule, and a higher real rate lowers output.]
+
+The dots stand for the same term with the output gap of the last quarter (weight p3) and a shock. This is the first example of the Snowdrop paper.
+
+The question that follows draws the term with the limit g. Do not say yet that booms count more than slumps.
+
+The third model of this act, a household that saves, is on the slides for home. Say so, because the mind map shows three models.
 
 Equation (H.7) of the appendix, with the paper's names p1…p7 (the package's file calls them p_pdot1 and so on).
 
@@ -856,15 +978,15 @@ A convex Phillips curve: an economy near full capacity sees inflation accelerate
 
 Because inflation depends on expected inflation, the model is forward-looking; because of the convex term, it is nonlinear. So: Newton's method on the whole path.
 
-## Three more equations: the real rate, the policy rule and the IS curve
+## Three more equations: real rate, policy rule, and IS curve
 
 $$r_t = i_t - p_1\,\pi_{t+1} - (1-p_1)\,\pi_{t-1} + \varepsilon^{r}_t$$
 $$i_t = p_4\,\pi_t + y_t + \varepsilon^{i}_t + \text{exo}_t$$
 $$y_t = p_5\,y_{t-1} - p_6\,r_t - p_7\,r_{t-1} + \varepsilon^{y}_t$$
 
-- **real rate:** the policy rate minus expected inflation (Ch. 8, 12)
-- **policy rule:** $p_4 = 3$ points per point of inflation, one for one with the gap; $\text{exo}_t$ a deliberate change
-- **IS curve:** a higher real rate, now or last period, lowers the gap (Ch. 11, 12)
+- **real rate:** the interest rate of the central bank minus the inflation that people expect
+- **policy rule:** the rate rises by $p_4 = 3$ points for each point of inflation, and by 1 for each point of output. $\text{exo}_t$ is a planned change
+- **IS curve:** a higher real rate, now or in the last period, lowers output (Ch. 11, 12)
 
 Equations (H.8)–(H.10). In the file: RR is the real rate r, RS the policy rate i, Y the output gap y, PDOT inflation π.
 
@@ -872,69 +994,74 @@ p4 = 3 is far above 1: the Taylor principle holds, consistent with the root coun
 
 exo is an exogenous variable: a path we set from outside. The paper's Fig. 1 uses it for a policy revision of 3 points in period 4.
 
-## A boom and a slump of the same size: do they move inflation equally?
+## A boom and a slump of the same size
 
-[Compare an output gap of +3% with one of −3%. Does the convex term treat them symmetrically?]
+[Notebook question 5 · 3.5 minutes]
 
-[Sketch $g^2/(g-y) - g$ against $y$ for $g = 0.049$. Where does it bend, and which way?]
+[In this Phillips curve, the output gap moves prices along a curved line. Output cannot be more than 4.9 percent above normal.]
 
-Hint for the sketch: at y = 0 the term is 0; its slope at 0 is 1 (so it starts like y); as y approaches g from below, the denominator g − y goes to zero and the term shoots up.
+1. **Predict.** Is the push of a boom of 3 percent as strong as the pull of a slump of 3 percent, twice as strong, or four times?
+2. **Test.** Run the cell. Read the line at 3 and at -3.
+3. **Explain.** Where does the curve leave a straight line through 0, and why?
 
-## The convex term matches the gap near zero but rises much faster in booms 
+[**Finished early?** Write **0.1** for the limit g: more free capacity. How different are the two sides now?]
 
-[Chart: the output-gap term of equation (H.7), $g = 0.049$, against a linear Phillips curve; Appendix H, Section H.7.]
+The formula is the one of the slide with the second model. The vertical axis shows the term before its weight in the equation, so compare the two sides and do not read the numbers as inflation. Students move the mouse over the line, or touch it on a phone.
+
+The next slides give the answer. Collect predictions first.
+
+## A boom pushes four times as hard as a slump pulls
+
+[Chart: equation (H.7), $g = 0.049$; Appendix H, Section H.7.]
+
+- gap of +3%: [+7.7]
+- gap of −3%: [−1.9]
+- near 0: almost a straight line
+- inflation in the whole model: up to [+1.2] after a shock of +2% to output, and [−0.55] after −2%
+
+[The answer depends on the **size** and the **sign** of the shock. A straight line cannot do this.]
+
+Compare with the predictions of the room: 7.7 divided by 1.9 is about four. The two numbers are the term before its weight in the equation, in percent.
+
+The extra line of the question: with a limit of 10 percent, the numbers are 4.3 and 2.3, so the boom is less than twice as strong.
 
 How to read it: output gap in percent on the horizontal axis; dashed gray is a linear Phillips curve (the effect equals y); blue is the paper's convex term.
 
 Point: near zero the two lines touch; at −4 percent the blue curve is above the dashed line (a slump lowers inflation by less); at +3 percent it is far above (a boom raises inflation by more).
 
-## Booms raise inflation by more than slumps of the same size lower it
-
-- simulate an output shock of +2% and one of −2%: inflation peaks at about [+1.2%] after the boom but falls only about [−0.55%] after the slump
-- a **linear** model would give mirror images; the asymmetry is the nonlinearity
-- the model's solution therefore depends on the **size and sign** of the shock, so it needs a nonlinear solver
-
-[Nonlinear models are where Newton's method on the whole path earns its keep.]
-
 The numbers are the appendix's "Your turn" for Section H.7 (simulate with shock_values [0.02] and [−0.02], no policy revision, and compare the largest movement of inflation).
 
 Policy reading: in a convex world, letting the economy run hot is more inflationary than a slump is disinflationary, which argues for tightening early in a boom (Laxton, Meredith and Rose, 1995, made this case at the IMF; how convex the real-world Phillips curve is remains debated).
 
-## The paper's listing and the package's file differ in five small ways
+## The paper and the file of the program are not the same
 
-| | The paper's listing | Snowdrop's `JLMP98.yaml` |
-|--------------------------|----------------------------------------|----------------------------------------------|
-| Parameter names | `p1`, …, `p7` | `p_pdot1`, `p_pdot2`, `p_pdot3`, `p_rs1`, `p_y1`, `p_y2`, `p_y3` |
-| Shocks | one, `ey` (to output) | four: `ey`, `err`, `ers`, `epdot` |
-| Layout | `equations` and `calibration` indented under `symbols`: Snowdrop would reject it | separate blocks |
-| The policy revision | `exo: [0,0,0,0.03,0]` in `calibration` | not set: we set it in code |
-| Shock | `periods: [1]`, `shock_values: [std]`, `std: 0.02` | the same |
+| | In the paper | In the file `JLMP98.yaml` |
+|:-------------------|:-------------------------------------------|:-------------------------------------------------|
+| Parameters | `p1` to `p7` | `p_pdot1`, `p_rs1`, `p_y1`, and so on |
+| Shocks | one, `ey`, to output | four: `ey`, `err`, `ers`, `epdot` |
+| Layout | equations inside `symbols`: Snowdrop stops | separate blocks |
+| Planned change | `exo: [0,0,0,0.03,0]` | not there: we write it in Python |
+| Size of the shock | `std: 0.02`, in period 1 | the same |
 
-[Harmless, but you must know them to reproduce the paper's figure.]
+[The differences do no harm. But you must know them to repeat the figure of the paper.]
 
 This is the first entry of the "five gaps" from Act I. A printed listing in a short paper is a summary; the package's own file is what runs. When you replicate a paper, always start from the authors' code and compare it with the printed equations.
 
 The layout slip: in YAML, indentation is structure. Indenting equations under symbols makes them part of symbols, which Snowdrop does not accept.
 
-## Newton's method solves the nonlinear model in five iterations; LBJ and ABLR agree
+## Two methods, five steps each, and the same path
+
+[This model is curved, so one step is not enough. Here the two methods agree, because no planned change is in the experiment.]
 
 Solver="LBJ" or "ABLR" is set when the model is read. driver.run solves and simulates; quietly keeps Snowdrop's printout so we can show its last two lines.
 
 Both methods take 5 Newton iterations and reach an error of 1.9e−11. LBJ is ten times faster here. The two paths differ by 1.3e−17: the same solution.
 
-This is the output shock alone. The next slides add the policy revision, and the two methods will part ways.
+This is the output shock alone. With the policy revision, the two methods part ways.
 
-## How close is the first Newton step to the solution?
+## Each step of Newton brings the path closer, and the errors vanish
 
-[Newton's first step from "nothing happens" is the solution of the **linearized** model. With the convex Phillips curve, will it over- or underestimate the rise of inflation after the boom?]
-
-[Think of the convex term: the linear approximation replaces it by $y$. Is $y$ above or below $g^2/(g-y) - g$ for a positive gap?]
-
-The live chart that follows solves the paper's model (with the output shock and the policy revision of Fig. 1) by Newton's method in NumPy: 4 equations × 14 periods = 56 unknowns, stacked as in Act II. It reproduces the notebook's Fig. 1 table exactly, so it is Snowdrop's computation, opened up.
-
-## Each Newton step brings the path closer; the residuals collapse 
-
-[Mini-model built for this deck: equations (H.7)–(H.10) of [Appendix H](https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html), 14 periods stacked and solved by Newton's method in NumPy; it reproduces the notebook's Fig. 1 table.]
+[Small model from equations (H.7) to (H.10) of [Appendix H](https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html): 14 periods, solved with the method of Newton. It gives the numbers of the table for Fig. 1 in the appendix.]
 
 How to read it: left, the inflation path (percent) after k Newton steps (blue) and the final solution (dashed amber). Right, the largest residual of the 56 equations after each step, on a log scale; the current step is highlighted. The slider sets k.
 
@@ -944,68 +1071,58 @@ Do live:
 3. k = 2: almost on the dashed line; residual 6.3e−5.
 4. k = 3, 4, 5: 7.6e−8, 1.2e−13, 6.9e−18. The number of correct digits roughly doubles each step: quadratic convergence.
 
-## The linearized first step misses a third of the inflation; four more steps fix it
+## The first step misses a third of the inflation
 
-- after one step, inflation in period 1 is [0.62%]; the solution is [0.94%]
-- the linear approximation replaces the convex term by $y$, which is **smaller** for a positive gap
-- the residuals fall from 3.0e−2 to 2.6e−3, 6.3e−5, 7.6e−8, 1.2e−13 and 6.9e−18: correct digits **double** each step
+| Step of Newton | 0 | 1 | 2 | 3 | 4 | 5 |
+|:--------------------|:--------:|:--------:|:--------:|:--------:|:---------:|:---------:|
+| Inflation in period 1, % | 0 | [0.62] | 0.937 | 0.942 | 0.942 | 0.942 |
+| Largest error | $3 \times 10^{-2}$ | $3 \times 10^{-3}$ | $6 \times 10^{-5}$ | $8 \times 10^{-8}$ | $1 \times 10^{-13}$ | $7 \times 10^{-18}$ |
 
-[This is what Snowdrop's "Number of iterations: 5" means: five Newton steps on the stacked system.]
+- the first step puts a **straight line** in the place of the curve. In a boom, the line is below the curve, so inflation is too low
+- each step has about twice as many correct digits as the last one
 
-Answer to the prediction: underestimate, because for y > 0 the convex term exceeds y. A model solved by linearization (Dynare's first-order perturbation, Snowdrop's Klein solver) would understate the inflation of a large boom in this model.
+[A linear model would say 0.62%, and the true answer of this model is 0.94%.]
+
+The first step is too low, because for y > 0 the convex term exceeds y. A model solved by linearization (Dynare's first-order perturbation, Snowdrop's Klein solver) would understate the inflation of a large boom in this model.
 
 Quadratic convergence is the signature of Newton's method near a solution: the error after a step is roughly the square of the error before it (2.6e−3 → 6.3e−5 → 7.6e−8 …). Snowdrop stops at an error of about 1e−11.
 
-## The policy revision is an exogenous path: 3 points in period 4
+## A planned change of policy is a path that we choose
 
-[The policy rate is raised by 3 percentage points above what the rule says, in period 4 only.]
+[In period 4 alone, the interest rate is 3 points higher than the rule says. The next slide has the table.]
 
 pd.Series([0.03, 0.0], index=[4, 5]) is a column of two numbers labelled by the periods 4 and 5. Snowdrop keeps the last value (0) for all later periods. getExogenousSeries turns the path into the form Snowdrop uses internally.
 
 Why an exogenous path rather than a shock? A shock in the policy rule (ers) would do the same arithmetic here; the paper models the revision as an exogenous variable, a planned deviation from the rule, and we follow it.
 
-## A 2% output shock, then a 3-point policy revision: sketch the response
+## Our numbers match the figure of the paper
 
-[Output jumps 2% in period 1. In period 4 the central bank raises its rate 3 points more than its rule says. Sketch inflation and the output gap for eight periods.]
+[PDOT: inflation. RR: real rate. RS: rate of the central bank. Y: output gap. All in percent.]
 
-[When does inflation peak? When does the output gap turn negative? What does the revision in period 4 do to period 5?]
-
-Give two minutes. Most students get the first half (inflation up, then the rule raises rates). Few predict that the output gap turns negative already in period 2: the policy rate jumps by more than 4 points in period 1.
-
-## Our numbers match the paper's Fig. 1
-
-### The paper's Fig. 1 shows
-- inflation about [0.9%] in period 1, [1.1%] in period 2, a low of about [−0.45%] in period 5
+### Figure 1 of the paper shows
+- inflation: about [0.9%] in period 1, [1.1%] in period 2, and [−0.45%] in period 5
 - the real rate jumps to about [4%]
-- the output gap [1.6%] in period 1, [−0.9%] in period 2
+- the output gap: [1.6%] in period 1, and [−0.9%] in period 2
 
-[The table has the same numbers: the replication works, with the LBJ solver.]
+[The table has the same numbers. So the replication works, with the method LBJ.]
+
+The experiment: output jumps by 2 percent in period 1. In period 4, the central bank raises its rate by 3 points more than its rule says.
 
 Columns, in percent: PDOT inflation, RR the real rate, RS the policy rate, Y the output gap. Periods 0 to 8.
 
-Answer to the prediction: inflation peaks in period 2 (1.14); the gap turns negative in period 2 (−0.94), because the policy rate jumps 4.44 points in period 1; the revision in period 4 raises the real rate to 1.97 and deepens the slump in period 5 (gap −0.52, inflation −0.46).
+Inflation peaks in period 2 (1.14); the gap turns negative in period 2 (−0.94), because the policy rate jumps 4.44 points in period 1; the revision in period 4 raises the real rate to 1.97 and deepens the slump in period 5 (gap −0.52, inflation −0.46).
 
-## Check before you trust: LBJ satisfies the equations, ABLR misses the revision
+## The figure of the paper: what each term adds
 
-[ABLR leaves a residual of exactly 0.03 in the policy rule: in this version it ignores the exogenous path. Snowdrop's report gives no warning; only the residual check reveals it.]
-
-checkSolution puts a path back into the model's equations and returns what is left over in each equation and period. A correct solution leaves only rounding errors (3.5e−18 for LBJ).
-
-ABLR's residual is exactly 0.03, the size of the revision: its path is the solution of the model WITHOUT the revision, so the policy-rule equation is off by exo = 0.03 in period 4. It solved the output shock alone correctly (two slides back).
-
-This is why the paper's model runs with LBJ, and why every nonlinear solution in your own work deserves a residual check.
-
-## Replication of the paper's Fig. 1: the contribution of every term 
-
-[Replication of Fig. 1 in Goumilevski and Otterson (2025), *JOSS* 10(112), 8197, with Snowdrop's `plotDecomposition` (restyled); Appendix H, Section H.7.]
+[Replication of Fig. 1 in Goumilevski and Otterson (2025), with Snowdrop; Appendix H, Section H.7.]
 
 Four panels, one per equation: inflation, the real interest rate, the policy rate, the output gap. In each period, the colored bars are the terms on the right-hand side of that variable's equation; positive above zero, negative below. The white line (TOTAL) is the variable itself, the sum of the bars.
 
 Click to zoom, then read the inflation panel with the room (next slide gives the numbers).
 
-## A contribution chart splits each equation into its terms
+## Inflation is the sum of its four terms
 
-| Period | Lead of inflation | Lag of inflation | Output gap | Lag of output gap | Sum = inflation |
+| Period | Expected inflation | Inflation of the last period | Output gap | Gap of the last period | Sum: inflation |
 |:------:|:-------:|:-------:|:-------:|:-------:|:-------:|
 | 1 | 0.471 | 0.000 | 0.471 | 0.000 | [0.942] |
 | 2 | 0.079 | 0.552 | −0.155 | 0.663 | [1.139] |
@@ -1014,257 +1131,292 @@ Click to zoom, then read the inflation panel with the room (next slide gives the
 | 5 | −0.138 | −0.178 | −0.093 | −0.051 | [−0.461] |
 | 6 | −0.013 | −0.270 | 0.080 | −0.131 | −0.334 |
 
-[The terms add up to inflation in every period: Snowdrop's `decompose` returns the numbers behind the bars.]
+[In every period, the terms add up to inflation (in percent, up to rounding). The function `decompose` gives these numbers.]
 
 Inflation's equation (H.7) has five terms: the lead of inflation (p1 π_{t+1}), the lag ((1 − p1) π_{t−1}), the output-gap term, the lagged output-gap term and the inflation shock (zero throughout here, so not shown). In percent.
 
 The check: the sum of the terms equals inflation in every row, to three decimals.
 
-## The paper's chart tells the whole story at a glance
+## One figure tells the whole story
 
-- **period 1:** the boom pushes inflation up through the output gap (0.471) and through expectations of more inflation (0.471)
-- the policy rate jumps, the real rate reaches [4%], and the output gap turns **negative from period 2**
-- **period 2:** inflation peaks at [1.14%], carried by its own lag and the lagged boom
-- **periods 4–5:** the revision raises the real rate once more and deepens the slump; inflation reaches its low, [−0.46%]
+- **period 1:** the boom raises inflation in two ways: output is high, and people expect more inflation
+- the central bank answers. The real rate jumps to [4%], and from period 2 output is **below normal**
+- **period 2:** inflation has its top, [1.14%], because the boom and the inflation of period 1 still count
+- **periods 4 and 5:** the planned change raises the real rate again. The slump is deeper, and inflation falls to [−0.46%]
 
 Walk the inflation panel of the chart with these four points. Then ask: which bar would disappear if people did not look forward (p1 = 0)? (The lead of inflation; inflation in period 1 would then rise only through the gap term.)
 
 The point of contribution charts for policy: they answer "why" questions. "Why is inflation negative in period 5?" Because of its own lag (−0.178), the expected future (−0.138) and the slump (−0.093 and −0.051), all set off by the policy revision.
 
-## A real business cycle model: five equations, one household, no frictions
+## A program without an error message can still be wrong
+
+[The program finished, and the path looks good. So the result is right.]
+
+[Two methods of the same program gave two different paths. One of them had left out a planned change of the interest rate. **It gave no warning.** The appendix saw it because it put both paths back into the equations: one path fits, and the other one misses the policy rule by 3 points.]
+
+The method with the gap is ABLR, in the version of October 2026. The other one, LBJ, is right. This is the check of every solution: put it back into the equations, and look at what is left. The slide after this one has the code, for home.
+
+## The check in Python: put the path back into the equations
+
+[ABLR leaves an error of 0.03 in the policy rule: exactly the planned change of 3 points. The program gives no warning. Only this check finds it.]
+
+checkSolution puts a path back into the model's equations and returns what is left over in each equation and period. A correct solution leaves only rounding errors (3.5e−18 for LBJ).
+
+ABLR's residual is exactly 0.03, the size of the revision: its path is the solution of the model WITHOUT the revision, so the policy-rule equation is off by exo = 0.03 in period 4. It solved the output shock alone correctly.
+
+This is why the paper's model runs with LBJ, and why every nonlinear solution in your own work deserves a residual check.
+
+## A third model: one household, no money, no central bank
+
+- The household chooses: **consume today, or save** and consume more tomorrow (Ch. 16)
+- What it does not consume becomes **capital**, for the output of the next quarters
+- Firms use capital until it pays only its cost: the interest rate and the wear (Ch. 17)
+- The only shock is to **technology**, and a part of 0.8 is left after each quarter
+
+[This is a real business cycle (RBC) model, as in Chapter 15.]
+
+The third model, for home. If there is time in class, show this slide and the one with the picture of output and consumption. Say first that technology jumps by 10.5 percent and that everybody knows that the shock fades. Then ask which jumps more, output or consumption.
+
+## The third model has five equations
 
 $$\frac{1}{C_t}=\beta\,\frac{1+r_t}{C_{t+1}} \qquad\qquad Y_t = C_t + K_t-(1-\delta)K_{t-1}$$
 $$Y_t = K_{t-1}^{\gamma}\,A_t^{1-\gamma} \qquad\qquad \gamma\,\frac{Y_{t+1}}{K_t}=r_t+\delta$$
 $$\log A_t=\rho\log A_{t-1}+(1-\rho)\log a+\varepsilon_t$$
 
-[Calibration: $\beta = 0.99$, $\gamma = 0.5$, $\delta = 0.03$, $\rho = 0.8$, $a = 0.1$; one period is a quarter; labor is fixed at one.]
+[$C$: consumption. $r$: interest rate. $Y$: output. $K$: capital. $A$: technology.]
+
+[The numbers: $\beta = 0.99$, $\gamma = 0.5$, $\delta = 0.03$, $\rho = 0.8$, $a = 0.1$. One period is a quarter, and the hours of work do not change.]
 
 Equations (H.11)–(H.15): Snowdrop's RBC.yaml, the simplest RBC model with a household that chooses how much to save. Chapter 15 described RBC models: an economy without frictions, hit by productivity shocks.
 
 The next slide reads each equation. Note the timing: capital chosen in period t, K_t, produces in t + 1, so production uses K_{t−1}.
 
-## Each equation is a choice, a constraint or a shock
+## Each equation is a choice, a limit, or a shock
 
-- **Euler equation** (Ch. 16), log utility: give up a unit of consumption today if the return $1+r_t$, discounted by $\beta$, makes up for it
-- **resource constraint:** output is consumed or invested; investment $K_t-(1-\delta)K_{t-1}$ builds capital, which depreciates at $\delta$ (Ch. 17)
-- **production function** (Ch. 4) with labor-augmenting technology $A_t$
-- **demand for capital:** rent capital until its marginal product equals its user cost $r_t+\delta$ (Ch. 17)
-- **technology shock:** an AR(1) in logs around the level $a$
+- **save or consume** (the Euler equation, Ch. 16): consume less today if the return $1+r_t$ pays for the waiting
+- **the limit:** output is consumed, or it becomes new capital. A part $\delta$ of capital wears out (Ch. 17)
+- **production** (Ch. 4): output needs capital and technology $A_t$
+- **use of capital:** firms use capital until one more unit adds just its cost, $r_t+\delta$ (Ch. 17)
+- **the shock to technology:** a part $\rho$ is left after each quarter
 
 Map each to the five ingredients of Act I: optimizing households (Euler) and firms (capital demand), constraints (resources, production), shocks (technology). No policy rule: an RBC economy has no money and no central bank.
 
 Ask: which equations are forward-looking? (The Euler equation has C_{t+1}; the capital demand has Y_{t+1}.) Two leads: consumption is a jump variable; capital is predetermined.
 
-## In the steady state nothing moves: four formulas give every value
+## At rest: four formulas give every value of the third model
 
-[Step 1. Euler equation with $C_{t+1} = C_t$: $1 = \beta(1+r)$, so]
+[1. Consumption does not change, so the first equation becomes $1 = \beta(1+r)$:]
 $$r^* = \frac{1}{\beta} - 1$$
 
-[Step 2. Capital demand with $Y_{t+1} = Y$: the capital–output ratio is]
+[2. Output does not change, so the use of capital gives]
 $$\frac{K^*}{Y^*} = \frac{\gamma}{r^* + \delta}$$
 
-[Step 3. Production, written as $Y = (K/Y)^{\gamma/(1-\gamma)} A$ with $A = a$; then the resource constraint:]
+[3. Production gives output, and the limit gives consumption:]
 $$Y^* = a\Big(\frac{K^*}{Y^*}\Big)^{\gamma/(1-\gamma)} \qquad C^* = Y^* - \delta K^*$$
 
 Equation (H.16) of the appendix. Step 3's rearrangement: Y = K^γ A^{1−γ}; divide both sides by Y^γ: Y^{1−γ} = (K/Y)^γ A^{1−γ}; raise to 1/(1 − γ): Y = (K/Y)^{γ/(1−γ)} A.
 
 In the steady state, investment just replaces depreciation: K_t − (1 − δ)K_{t−1} = δK.
 
-## The steady state by hand: capital is about 12 times quarterly output
+## Capital is about 12 times the output of a quarter
+
+[Capital 15.5, output 1.25: about 12 quarters, or 3 years, of output.]
 
 r* = 1/0.99 − 1 = 0.0101 per quarter (about 4 percent a year). K/Y = 0.5/(0.0101 + 0.03) = 12.47 quarters of output, about 3 years: a plausible capital–output ratio. Y* = 0.1 × 12.47 = 1.247; K* = 15.55; C* = 1.247 − 0.03 × 15.55 = 0.780. Consumption is about 63 percent of output, investment 37 percent (high, because γ = 0.5 is a large capital share).
 
-## Snowdrop's steady-state search stops 0.3% short: use the formula
+## The search of the program stops 0.3% too high: use the formula
 
-| | K | r | A | Y | C |
-|----------------------------|:---:|:---:|:---:|:---:|:---:|
+| | $K$ | $r$ | $A$ | $Y$ | $C$ |
+|:-------------------|:--------:|:--------:|:--------:|:--------:|:--------:|
 | by hand | 15.54638 | 0.01010 | 0.10000 | 1.24685 | 0.78046 |
-| Snowdrop's search | 15.58878 | 0.01008 | 0.10000 | 1.24856 | 0.78090 |
+| search of Snowdrop | 15.58878 | 0.01008 | 0.10000 | 1.24856 | 0.78090 |
 | difference, % | [0.27] | −0.21 | 0.00 | 0.14 | 0.06 |
 
-- the search stops at residuals of about 0.00003, which it treats as small enough
-- a model that starts slightly off its steady state **drifts** even when no shock hits
-- with the formula's values as starting values, the largest move with no shock is [2.2e−16]
+- the search stops when the errors are about 0.00003
+- a model that starts a little away from rest **moves** without any shock
+- with the values of the formula, the largest move without a shock is $2 \times 10^{-16}$: nothing
 
-[When the steady state has a formula, use the formula; then check that a run with no shock stays put.]
+[If the steady state has a formula, use it. Then run the model without a shock: nothing may move.]
 
 driver.findSteadyStateSolution starts from the starting values in the file (C 0.78046, K 15.5546, Y 1.25, r 0.0101) and searches with Newton's method. It stops 0.27 percent too high for capital.
 
 Why it matters: in a dynamic simulation, a start 0.3 percent off the steady state looks like a small shock, and the model moves back toward the true steady state. That movement would contaminate the impulse responses.
 
-The fix in the notebook: set_values(rbc, "variables", steady); then findSteadyStateSolution returns the formula's values unchanged, and a no-shock run moves by 2.2e−16.
+The fix in the appendix: set_values(rbc, "variables", steady); then findSteadyStateSolution returns the formula's values unchanged, and a no-shock run moves by 2.2e−16.
 
-## Technology jumps 10.5% and then fades. What do households do?
+## After the shock: technology falls back, and capital rises for years
 
-[Which jumps more on impact: output or consumption? Does capital jump? What does the interest rate do?]
-
-[Remember Chapter 16: households smooth consumption, and they know this shock is temporary ($\rho = 0.8$).]
-
-The file's experiment: a technology shock ε_1 = 0.1 in period 1, so A jumps by e^{0.1} − 1 = 10.5 percent and then returns at the rate ρ = 0.8. After the shock the path is known: perfect foresight, solved by Newton's method.
-
-## Snowdrop's chart of the RBC model after a technology shock 
-
-[Chart: Snowdrop's `plot` (restyled) of `RBC.yaml`, a technology shock of 0.1 in period 1, 60 quarters; Appendix H, Section H.8.]
+[Chart: Snowdrop, `RBC.yaml`, a shock to technology of 0.1 in period 1, 60 quarters; Appendix H, Section H.8.]
 
 Five panels, in levels: capital, the interest rate (quarterly), technology, output, consumption. Point at the shapes: technology and output spike and fade; capital and consumption rise slowly in humps.
 
 Levels hide the sizes: capital around 15.5 and consumption around 0.78 are on different scales. Next: percent deviations.
 
-## Impulse responses: percent deviations from the steady state
+## The same response in numbers: consumption is still rising in quarter 8
 
 | Quarter | 1 | 2 | 4 | 8 | 16 | 40 |
-|-------------------------------------|---:|---:|---:|---:|---:|---:|
+|:-------------------------------|------:|------:|------:|------:|------:|------:|
 | Technology $A$ | 10.52 | 8.33 | 5.25 | 2.12 | 0.35 | 0.00 |
 | Output $Y$ | [5.13] | 4.28 | 3.05 | 1.73 | 0.86 | 0.38 |
 | Consumption $C$ | [0.61] | 0.76 | 0.96 | 1.11 | 1.02 | 0.55 |
 | Capital $K$ | 0.38 | 0.67 | 1.07 | 1.39 | 1.35 | 0.74 |
-| Interest rate $r$ (points, annual) | 0.62 | 0.47 | 0.25 | 0.02 | −0.09 | −0.06 |
+| Interest rate $r$ (points, per year) | 0.62 | 0.47 | 0.25 | 0.02 | −0.09 | −0.06 |
+
+[After 40 quarters, technology is normal again. Output is still higher, because the households have more capital.]
 
 An impulse response is the path of a variable after one shock, measured relative to where it would have been (here the steady state). The interest rate is in percentage points at an annual rate (400 × the quarterly deviation).
 
 Read across a row: output follows technology down; consumption keeps rising until quarter 8; capital peaks between quarters 8 and 16.
 
-## Output jumps with technology; consumption rises little but stays up 
+## Households save most of a short piece of luck
 
-[Chart: impulse responses of our RBC simulation (`RBC.yaml`, steady state by formula); Appendix H, Section H.8.]
+[Chart: model `RBC.yaml`, percent from the steady state; Appendix H, Section H.8.]
+
+- technology: [+10.5%] in the first quarter
+- output: [+5.1%]
+- consumption: only [+0.6%]
+- the rest becomes **capital**, which grows for years
+
+[The shock is short, so households spread the gain over many years. Capital carries it into the future.]
+
+Output jumps far more than consumption; capital does not jump (it is predetermined) but rises from period 1 through investment.
+
+Connect to Chapter 15's critique of RBC models: in this calibration, output's response mostly mirrors technology, and the propagation through capital is modest. Ireland's estimation in Act V asks how important technology shocks really are once other shocks are allowed.
 
 How to read it: quarters after the shock; percent deviation from the steady state. Dashed gray: technology. Blue: output. Teal: consumption. Green: capital.
 
 Point at the crossing: after about a year and a half, output is below its peak but consumption and capital are still rising.
 
-## Households save most of a temporary windfall
+## Small shocks scale, and large ones do not
 
-- output jumps [5.1%], about half of technology's [10.5%]: the exponent $1-\gamma = 0.5$
-- consumption rises only [0.6%]: the shock is temporary, so households **smooth** consumption (Ch. 16)
-- the rest is **invested**: capital builds up for years (it peaks between quarters 8 and 16) and keeps output and consumption up after technology has returned
-- the interest rate rises with the marginal product of capital, then falls **below** its steady state while the extra capital is run down
+[Chart: response of output for each 1% of the shock, `RBC.yaml`; Appendix H, Section H.8.]
 
-[The propagation comes from capital: a one-quarter shock has effects for a decade.]
+- shocks of 1% and 10%: the lines lie **on each other**
+- shocks of +30% and −30%: they come apart
+- normal business cycles are small, so a **linear** model is good enough to estimate
 
-Answer to the prediction: output jumps far more than consumption; capital does not jump (it is predetermined) but rises from period 1 through investment.
-
-Connect to Chapter 15's critique of RBC models: in this calibration, output's response mostly mirrors technology, and the propagation through capital is modest. Ireland's estimation in Act V asks how important technology shocks really are once other shocks are allowed.
-
-## Twice the shock, twice the response?
-
-[Scale each response of output to a shock of 1%. Do shocks of 1%, 10%, +30% and −30% give the same scaled response?]
-
-[A linear model answers yes. The RBC model has a power and a ratio. Where would you expect the scaled responses to differ?]
-
-The experiment: simulate technology shocks ε_1 of 0.01, 0.1, 0.3 and −0.3, compute output's percent deviation, and divide by the shock size in percent. If the model were linear, all four lines would coincide.
-
-## Small shocks scale; large positive and negative shocks do not 
-
-[Chart: output response per 1% of technology shock in `RBC.yaml`, four shock sizes; Appendix H, Section H.8.]
+[Pandemics and financial crises need nonlinear methods.]
 
 How to read it: quarters after the shock; output's percent response per percent of shock. Gray (1%) and blue (10%) lie on top of each other. Teal (+30%) is above them, rust (−30%) below.
 
-## Linear methods serve normal business cycles; big events need nonlinear ones
+## A large shock up is not the mirror of a large shock down
 
-- for small shocks the scaled responses **coincide**: a linear solution would be accurate
-- for ±30% they come apart: technology enters in logs, so $\varepsilon = 0.3$ raises $A$ by [35%] ($e^{0.3}-1$), while $\varepsilon = -0.3$ lowers it by only [26%]
-- normal business cycles are small, so linear methods serve well for **estimation** (Acts IV and V)
-- pandemics, financial crises and the zero lower bound are where nonlinear methods earn their keep
+| Shock $\varepsilon$ (in logs) | 0.01 | 0.10 | 0.30 | −0.30 |
+|:-----------------------------------|:---------:|:---------:|:---------:|:---------:|
+| Technology changes by | +1.0% | +10.5% | [+35%] | [−26%] |
+| Is a straight line good enough? | yes | yes | no | no |
+
+- technology is in **logs**: $e^{0.3} - 1 = 0.35$, but $e^{-0.3} - 1 = -0.26$
+- normal business cycles are small. So **linear** models are good enough for the estimation in Act V
+- a pandemic, a financial crisis, or an interest rate stuck at zero needs a nonlinear method
 
 Linear solution methods, like Klein's and Dynare's first-order perturbation, replace the model by a straight-line approximation around the steady state. They are fast and they are what the Kalman filter needs (Act IV). The test on this slide is a cheap way to see whether linearization is safe for the shocks you care about.
 
 1 − e^{−0.3} = 0.26.
 
-## Random shocks: one model, ten histories
+## Random shocks: the program writes ten histories
 
-RBC1.yaml adds a second shock (to output) and draws both every period from a multivariate normal distribution (!MvNormal), for ten histories (Npaths). The file gives the shocks means of −0.05 and 0.05; the notebook writes a copy, RBC1_zero.yaml, with means of zero, so the shocks only add noise around the steady state.
+RBC1.yaml adds a second shock (to output) and draws both every period from a multivariate normal distribution (!MvNormal), for ten histories (Npaths). The file gives the shocks means of −0.05 and 0.05; the appendix writes a copy, RBC1_zero.yaml, with means of zero, so the shocks only add noise around the steady state.
 
 np.random.seed(2026) fixes the random numbers. The result has three dimensions: 10 paths, 53 periods, 5 variables.
 
 anticipate=False is the subject of the next slide.
 
-## By default, Snowdrop's households know every future shock
+## Careful: by default, the households know every future shock
 
-["In a stochastic simulation, the model solves each period with the information people have."]
+[In a simulation with random shocks, the program gives people only the information that they have.]
 
-[Snowdrop's default solves each history as **one perfect-foresight path**: all random shocks are known in period 1. `anticipate=False` reveals each shock only when it hits.]
+[In Snowdrop, the households know **all** shocks of the history already in period 1, if we do not write `anticipate=False`. With it, each shock is a surprise when it comes.]
 
 This connects to the rational-expectations misconception of Act II. With anticipate on, households "know" the whole sequence of future technology draws: consumption jumps once in period 1 to its new permanent level and then drifts, and capital wanders far from its steady state. That is not a business cycle; it is clairvoyance.
 
 anticipate=False makes Snowdrop solve the model period by period and reveal each shock as a surprise. It takes a few seconds longer.
 
-## Ten simulated histories of the same economy 
+## Ten histories of the same economy
 
-[Chart: Snowdrop's `plot` (restyled) of `RBC1` with zero-mean shocks, ten paths, `anticipate=False`, seed 2026; Appendix H, Section H.8.]
+[Chart: Snowdrop, `RBC1` with random shocks, ten paths, `anticipate=False`; Appendix H, Section H.8.]
 
 Five panels, ten colored lines in each: one per simulated history.
 
 Point at consumption versus output: consumption's lines are much smoother. Capital moves slowly around its steady state.
 
-## A stable economy hit by small random shocks: the DSGE view of the cycle
+## Shocks make the cycle: one model, and every history is different
 
-- the same model, parameters and distribution of shocks produce **ten different histories**
-- consumption is much **smoother** than output in every history; capital moves slowly
-- this is how DSGE models see business cycles: no cycle is built in; random shocks plus propagation make one
-- estimation asks the **reverse question**: given the one history we observed, which parameters make it most likely?
+- the equations and the parameters are the same. Only the random shocks differ, and we get **ten different histories**
+- in every history, consumption is much **smoother** than output, and capital moves slowly
+- no cycle is built into the model. The shocks start it, and the model makes it last
 
-[That question is Acts IV and V.]
+[Estimation turns the question around: we have one history. Which parameters fit it best? This is the subject of Acts IV and V.]
 
 Frisch's (1933) rocking-horse image, which he credited to Wicksell, fits: hit a rocking horse with a stick and it rocks; the shape of the rocking comes from the horse (the model), the timing from the blows (the shocks).
 
 Transition: so far we chose parameters and simulated data. Now we turn it around: take data, and ask which parameters could have generated them.
 
-## Act III formula sheet: simulating three models 
+## Act III in one table: simulating three models
 
-| Idea | Formula | In Snowdrop / code |
-|---------------------------|---------------------------------------------------|-------------------------------------------|
-| AS/AD gap decay | $\lambda = 1/(1+\bar{b}\bar{m}\bar{\nu})$ | `simulate(asad)`; check vs Ch. 13: 0.0e+00 |
-| Change an experiment | new starting values, shocks, periods | `set_values`, `model.options[...]` |
-| Exogenous path | a planned path, e.g. 0.03 in period 4 | `exog_data` + `getExogenousSeries` |
-| Residual check | put the path back into the equations | `checkSolution` (LBJ 3.5e−18, ABLR 0.03) |
-| Contribution chart | variable = sum of its equation's terms | `plotDecomposition`, `decompose` |
-| RBC steady state | $r^* = 1/\beta - 1$, $K^*/Y^* = \gamma/(r^*+\delta)$, $Y^* = a(K^*/Y^*)^{\gamma/(1-\gamma)}$ | by formula, then `set_values` |
+| Idea | Formula or rule | In Snowdrop or Python |
+|:-------------------------|:------------------------------------------------------|:------------------------------------------|
+| Gap in AS/AD | the part $\lambda = 1/(1+\bar{b}\bar{m}\bar{\nu})$ is left each year | `simulate(asad)` |
+| Another experiment | other first values, shocks, periods | `set_values`, `model.options[...]` |
+| Planned change | a path that we choose, such as 0.03 in period 4 | `exog_data`, `getExogenousSeries` |
+| Check a solution | put the path back into the equations | `checkSolution` |
+| Contributions | a variable is the sum of the terms of its equation | `plotDecomposition`, `decompose` |
+| Third model at rest | $r^* = 1/\beta - 1$, $\ K^*/Y^* = \gamma/(r^*+\delta)$ | the formula, then `set_values` |
 | Impulse response | $100\,(X_t/X^* - 1)$ | `simulate` with one shock |
-| Linearity test | response per unit of shock, several sizes | compare scaled paths |
-| Random histories | shocks drawn each period, as surprises | `Npaths`, `!MvNormal`, `anticipate=False` |
+| Is it linear? | the response for each 1% of the shock, for several sizes | compare the paths |
+| Random histories | new shocks in each period, as surprises | `Npaths`, `anticipate=False` |
 
 A summary to photograph. Quick round: "Name the three checks we used in this act." (A known answer — Chapter 13; a residual check — checkSolution; a steady state by formula and a no-shock run.)
 
-# From model to data 
+# From model to data
 
 [Act IV]
 
-## A solved linear model is a state-space model
+## We see three variables, and the model has seven
 
-$$s_t = T\,s_{t-1} + R\,\varepsilon_t \qquad \text{(transition: the model)}$$
-$$y_t = Z\,s_t + u_t \qquad \text{(measurement: what the data show)}$$
+$$s_t = T\,s_{t-1} + R\,\varepsilon_t \quad \text{(the model)} \qquad\qquad y_t = Z\,s_t + u_t \quad \text{(what we see)}$$
 
-- $s_t$: the **state**, all the model's variables stacked in a vector; $T$ and $R$ come from the decision rules
-- $y_t$: the **observed** data; $Z$ picks which combinations of the state we see
-- $u_t$: **measurement errors** (Ireland sets them to zero)
+- $s_t$: the **state**, all variables of the model. $y_t$: the data, with errors $u_t$. $T$, $R$, and $Z$ hold the numbers of the solved model
+- In the model of Ireland (2004) for the United States, we see growth, inflation, and the interest rate
+- Nobody sees the output gap, normal output, or the shocks
 
-[The first line is the solved model; the second connects it to a spreadsheet of data.]
+[The **Kalman filter** guesses what we do not see. It also tells how likely the data are.]
+
+So far, we chose the parameters and simulated an economy. Now we turn the question around: we have the data of one country, and we ask which parameters fit them.
+
+Ireland (2004) is an author, and his data are from the United States. T, R, and Z are tables of numbers from the solution of the model.
 
 Act II solved models for decision rules: variables today as functions of variables yesterday and today's shocks. Stack all variables into s_t and those rules are the transition equation. T is a matrix of coefficients from the solution (not the T of "number of periods"; the notation is standard, sorry).
 
 The measurement equation is new: data are not the model's variables, but some of them, possibly transformed (e.g., output growth instead of the output level) and possibly measured with error.
 
-## In Ireland's model we observe 3 of 7 variables; the filter infers the rest
+Preview of Act V. Ireland's state has seven variables (y, x, r, g, π, a, e); the data have three columns. A central bank faces exactly this problem in real time: it sees GDP growth, inflation and interest rates, and must infer the output gap and the shocks hitting the economy.
 
-### Observed every quarter
-- output growth $g_t$
+We build the filter for the smallest possible case first: one state, one observation.
+
+## The model of Ireland (2004): what we see, and what we never see
+
+### We see, every quarter
+- growth of output $g_t$
 - inflation $\pi_t$
 - the interest rate $r_t$
 
-### Never observed
-- the output gap $x_t$ and output $y_t$
-- the preference shock $a_t$
-- the cost-push shock $e_t$
+### We never see
+- the output gap $x_t$, and output without its trend $y_t$
+- the shock to the wishes of households $a_t$
+- the shock to costs $e_t$
 
-[The **Kalman filter** does two jobs at once: it infers the unobserved states from the data, period by period, and it computes the **likelihood** of the data, the number that estimation maximizes.]
+[The filter has two jobs: it guesses the four hidden variables in each quarter, and it computes the **likelihood** of the data.]
 
 Preview of Act V. Ireland's state has seven variables (y, x, r, g, π, a, e); the data have three columns. A central bank faces exactly this problem in real time: it sees GDP growth, inflation and interest rates, and must infer the output gap and the shocks hitting the economy.
 
 We build the filter for the smallest possible case first: one state, one observation.
 
-## The smallest case: an AR(1) state seen through noise
+## The smallest case: one hidden number, seen with an error
 
-$$s_t=\rho\,s_{t-1}+e_t,\quad e_t\sim N(0,\sigma_e^2) \qquad\qquad y_t=s_t+u_t,\quad u_t\sim N(0,\sigma_u^2)$$
+$$s_t=\rho\,s_{t-1}+e_t \ \text{ (what is true)} \qquad\qquad y_t=s_t+u_t \ \text{ (what we see)}$$
+
+[We make the data ourselves, so we know the truth. Then we can see how well the filter works.]
 
 Equations (H.17) and (H.18). Think of s_t as the true output gap and y_t as a noisy first estimate of it. Because we simulate, we know the truth and can grade the filter.
 
@@ -1272,15 +1424,93 @@ np.random.default_rng(2026) creates a random number generator with a fixed seed,
 
 The data vary more than the state (2.25 vs 2.00) because noise adds variance: 2.00² + 1² ≈ 2.25².
 
-## Each period the filter predicts, compares and updates
+## Each quarter, the filter predicts, compares, and updates
 
-[1. **Predict** the state with the model:]
+[We want to know the output gap, and we get a number with an error. **Predict** with the model, before the number arrives:]
+$$\text{forecast} = \rho \times \text{last guess}$$
+
+[**Compare** the new number with the forecast:]
+$$\text{surprise} = \text{new number} - \text{forecast}$$
+
+[**Update** the guess, but only a part $K$ of the way:]
+$$\text{new guess} = \text{forecast} + K \times \text{surprise}$$
+
+[$K$ is the **Kalman gain**, between 0 and 1.]
+
+An example from the appendix (its simulated data, Section H.9): the forecast is 0, the new number is −0.553, and K is 0.840. The new guess is 0 + 0.840 × (−0.553) = −0.464. In the next quarter the forecast is 0.9 × (−0.464) = −0.418.
+
+Do not say yet what makes K large or small: this is the question that follows.
+
+The formulas with the uncertainties P and F are (H.19) to (H.21) of the appendix, and the slide with the three steps in symbols, for home, has them.
+
+## A noisy number for the output gap
+
+[Notebook question 6 · 3 minutes]
+
+[Each quarter, a central bank gets a new number for the output gap, with an error. When the size of the error is 1, the filter moves 60 percent of the way from its forecast to the new number.]
+
+1. **Predict.** With an error of 2, how far does it move: 60, 35, or 10 percent?
+2. **Test.** Run the cell. Then write **2** for the noise, and run it again.
+3. **Explain.** Does the filter now trust the model more, or the data? Is this a good idea?
+
+[**Finished early?** Write **0.25**: almost no error. What happens?]
+
+Students do not have to read the lines of the loop: they change the noise. The loop runs 50 quarters, until the uncertainty is the same in every quarter. The sizes are standard deviations.
+
+The next slides give the answer. Collect predictions first.
+
+## With noisy data, the filter trusts the model more
+
+$$K = \frac{\text{uncertainty of the forecast}}{\text{uncertainty of the forecast} + \text{noise}^2}$$
+
+| Error of the data | 0.25 | 0.5 | 1 | 2 | 3 |
+|:---------------------------------|:----:|:----:|:----:|:----:|:----:|
+| Kalman gain $K$ | 0.94 | 0.82 | 0.60 | [0.35] | 0.23 |
+| Mistake if we take the data as they are | 0.27 | 0.54 | 1.07 | 2.14 | 3.21 |
+| Mistake of the filter | 0.26 | 0.47 | 0.76 | [1.07] | 1.26 |
+
+[The more noise, the more the model helps. A central bank should not follow every new number.]
+
+Compare with the predictions of the room: 35 percent of the way. With an error of 2, the filter is wrong by 1.07 on average, and the data by 2.14: the filter cuts the mistake in half.
+
+The mistakes are typical errors (standard deviations) in the 200 simulated quarters of the appendix, where we know the truth.
+
+The filter follows the data less (gain 0.23), its estimate becomes smoother, and its error rises (to 1.26) but much less than the data's (3.21).
+
+Policy reading: real-time GDP and output-gap estimates are noisy and revised later. A central bank that knows this should react less to each new release, exactly what a small Kalman gain does.
+
+Same logic as averaging two measurements of the same thing: weight each by its precision (one over its variance). The updated estimate is (1 − K) × prediction + K × data.
+
+Because K depends only on variances, you can compute the whole path of gains before seeing any data (the appendix's Your turn for H.9 does exactly that). The live chart after this slide changes σ_u and shows the gain fall.
+
+## The filter follows the truth more closely than the data do
+
+[Small model from equations (H.17) to (H.21) of [Appendix H](https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html), with the simulated state of the appendix ($\rho = 0.9$) and its noise times $\sigma_u$.]
+
+How to read it: the same chart as before, live. The true state (green) never changes; the slider scales the noise in the data (gray dots); the blue line is the filter's estimate. The title reports the gain and the two typical errors.
+
+Do live:
+1. σ_u = 1: gain 0.60, errors 1.07 and 0.76 (the appendix's case).
+2. σ_u = 3: gain 0.23; the blue line becomes smooth and slow; the dots scatter widely.
+3. σ_u = 0.25: gain 0.94; the filter follows the dots, which are nearly the truth.
+
+How to read it: gray dots are the data; the teal line is the true state (which in real life we never see); the blue line is the filtered state.
+
+Point at a stretch where the dots jump around: the blue line stays close to the teal one.
+
+0.76, against 1.07 for the raw data: (1.07 − 0.76)/1.07 ≈ 29 percent smaller.
+
+"Best" in a precise sense: for a linear model with normal shocks, the Kalman filter gives the most accurate estimate (the smallest mean squared error) that uses only data up to period t. The smoother (closing block) also uses later data.
+
+## The three steps of the filter in symbols
+
+[**Predict.** The guess $\widehat{s}$, and its uncertainty $P$, before the new number:]
 $$\widehat{s}_{t|t-1}=\rho\,\widehat{s}_{t-1|t-1} \qquad P_{t|t-1}=\rho^2P_{t-1|t-1}+\sigma_e^2$$
 
-[2. **Compare** with the data: the forecast error and its variance]
+[**Compare.** The surprise $v$, and its uncertainty $F$:]
 $$v_t=y_t-\widehat{s}_{t|t-1} \qquad F_t=P_{t|t-1}+\sigma_u^2$$
 
-[3. **Update**: move toward the data by the Kalman gain $K_t = P_{t|t-1}/F_t$]
+[**Update.** The gain is $K_t = P_{t|t-1}/F_t$:]
 $$\widehat{s}_{t|t}=\widehat{s}_{t|t-1}+K_t\,v_t \qquad P_{t|t}=(1-K_t)\,P_{t|t-1}$$
 
 Equations (H.19)–(H.21). Notation: ŝ_{t|t−1} is the best guess of the state before seeing y_t; ŝ_{t|t} after. P is the variance (the uncertainty) of each guess.
@@ -1291,21 +1521,20 @@ Step 3: move the guess part of the way toward the data. After updating, uncertai
 
 Before the first observation we start from the state's long-run mean (0) and variance, σ_e²/(1 − ρ²). Snowdrop calls this choice Prior="Equilibrium".
 
-## Worked example: the first two periods by hand
+## The first two quarters of the filter by hand
 
-| | Period 1 | Period 2 |
-|---------------------------------|:--------:|:--------:|
-| Predicted state $\widehat{s}_{t\mid t-1}$ | 0 | $0.9 \times (-0.464) = -0.418$ |
-| Its variance $P_{t\mid t-1}$ | $0.81 \times 5.263 + 1 = 5.263$ | $0.81 \times 0.840 + 1 = 1.681$ |
-| Data $y_t$ | −0.553 | −1.214 |
-| Forecast error $v_t$, variance $F_t$ | −0.553, 6.263 | −0.796, 2.681 |
-| Kalman gain $K_t = P_{t\mid t-1}/F_t$ | [0.840] | [0.627] |
-| Updated state $\widehat{s}_{t\mid t}$ | $0 + 0.840 \times (-0.553) = -0.464$ | $-0.418 + 0.627 \times (-0.796) = -0.917$ |
-| Updated variance $P_{t\mid t}$ | 0.840 | 0.627 |
+| | Quarter 1 | Quarter 2 |
+|:------------------------------------|:------------------------------------:|:--------------------------------------------:|
+| Forecast | 0 | $0.9 \times (-0.464) = -0.418$ |
+| Its uncertainty $P$ | 5.263 | $0.81 \times 0.840 + 1 = 1.681$ |
+| New number | −0.553 | −1.214 |
+| Surprise | −0.553 | −0.796 |
+| Gain $K = P/(P+1)$ | [0.840] | [0.627] |
+| New guess | $0.840 \times (-0.553) = -0.464$ | $-0.418 + 0.627 \times (-0.796) = -0.917$ |
 
-[At first the filter knows little and follows the data closely; as its uncertainty shrinks, the gain falls toward its long-run value of 0.60.]
+[At first the filter knows little, so it follows the data. Later, the gain falls to 0.60.]
 
-The numbers come from the notebook's own data (seed 2026), computed with the equations of the previous slide. The starting variance is the long-run variance 1/(1 − 0.81) = 5.263.
+The numbers come from the appendix's own data (seed 2026), computed with the equations of the previous slide. The starting variance is the long-run variance 1/(1 − 0.81) = 5.263.
 
 Period 1: before any data, the filter's guess is 0 with a large variance, so it trusts the data: gain 0.84. The true state was −0.793; the filter says −0.464, closer than 0 but cautious.
 
@@ -1313,112 +1542,23 @@ Period 2: the prediction is 0.9 times the last estimate, with variance 1.681 (mu
 
 After a few periods the gain settles at 0.60 (with σ_u = 1): the variances stop changing.
 
-## The Kalman gain weighs the model against the data
+## The whole filter is one short loop in Python
 
-$$K = \frac{P_{t|t-1}}{P_{t|t-1} + \sigma_u^2}$$
-
-- the model's prediction is **uncertain** ($P$ large) → $K$ near 1: trust the **data**
-- the data are **noisy** ($\sigma_u$ large) → $K$ near 0: trust the **model**
-- the gain does not depend on the data, only on the variances
-
-[The filter is a weighted average of what the model predicts and what the data say, with weights set by their precision.]
-
-Same logic as averaging two measurements of the same thing: weight each by its precision (one over its variance). The updated estimate is (1 − K) × prediction + K × data.
-
-Because K depends only on variances, you can compute the whole path of gains before seeing any data (the appendix's Your turn for H.9 does exactly that). The live chart in a few slides changes σ_u and shows the gain fall.
-
-## The likelihood comes for free: one normal density per forecast error
-
-[If the model is right, each forecast error $v_t$ is normal with mean 0 and variance $F_t$. The probability of the whole sample is the product of these densities, so its logarithm is a sum:]
-
-$$\log L=-\frac{1}{2}\sum_{t=1}^{T}\Big(\log 2\pi+\log F_t+\frac{v_t^2}{F_t}\Big)$$
-
-- **large surprises** $v_t^2$ relative to their variance lower the likelihood
-- a model that claims too much **uncertainty** ($F_t$ large) is punished by $\log F_t$
-- period 1 of the worked example adds $-\tfrac{1}{2}\big(\log 2\pi + \log 6.263 + 0.553^2/6.263\big) = -1.86$
-
-Equation (H.22). The forecast errors are independent over time (each is the new information of its period), so the joint density of the data is the product of the one-period densities. Logs turn the product into a sum, and keep the number in a range computers handle.
-
-The two penalties pull in opposite directions: a model can avoid large standardized surprises by claiming huge variances, but then log F_t is large. The likelihood rewards a model that predicts well AND knows how well it predicts.
-
-This is the number maximum likelihood maximizes, and the number Snowdrop's filter returns for Ireland's model.
-
-## The whole filter is one short loop in NumPy
+[The mistake of the filter is smaller than the one of the data: 0.76, and not 1.07.]
 
 Each line maps to one equation of the three steps; the last line of the loop is the likelihood sum. Run on the 200 simulated observations at the true parameters, the log-likelihood is −381.78.
 
 The "typical error" is the standard deviation of (data − truth) and of (filtered − truth): 1.07 and 0.76.
 
-## Will the filtered state be closer to the truth than the data are?
-
-[The data are the truth plus noise. The filter mixes the data with the model's prediction. Which one tracks the true state better?]
-
-[The typical error of the data is 1.07. Guess the typical error of the filtered state.]
-
-Some students expect the filter to be worse, because it "lags" the data. It does lag a little, but it removes much of the noise.
-
-## The filter recovers the state from noisy data 
-
-[Chart: our simulation of equations (H.17)–(H.21), $\rho = 0.9$, $\sigma_e = \sigma_u = 1$, first 80 of 200 periods; Appendix H, Section H.9.]
-
-How to read it: gray dots are the data; the teal line is the true state (which in real life we never see); the blue line is the filtered state.
-
-Point at a stretch where the dots jump around: the blue line stays close to the teal one.
-
-## Combining the model with the data cuts the error by almost a third
-
-- typical error of the data: [1.07]; of the filtered state: [0.76]
-- the filter smooths out noise because the model says the state moves **gradually** ($\rho = 0.9$)
-- it still reacts to the data, with a gain of about 0.60 per period
-
-[The filter is the best guess of the state given the model and the data so far.]
-
-Answer to the prediction: 0.76, against 1.07 for the raw data: (1.07 − 0.76)/1.07 ≈ 29 percent smaller.
-
-"Best" in a precise sense: for a linear model with normal shocks, the Kalman filter gives the most accurate estimate (the smallest mean squared error) that uses only data up to period t. The smoother (closing block) also uses later data.
-
-## The data get noisier. How does the filter respond?
-
-[Raise the measurement noise $\sigma_u$ from 1 to 3. What happens to the Kalman gain and to the filtered state?]
-
-[Does the filter follow the data more closely or less? Does its error rise or fall, and by more or less than the data's error?]
-
-The appendix's Your turn for H.9. Let the room reason from K = P/(P + σ_u²).
-
-## Noisier data, smaller gain: the filter leans on the model 
-
-[Mini-model built for this deck from equations (H.17)–(H.21) of [Appendix H](https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html), with the notebook's simulated state ($\rho = 0.9$, seed 2026) and its measurement noise scaled by $\sigma_u$.]
-
-How to read it: the same chart as before, live. The true state (green) never changes; the slider scales the noise in the data (gray dots); the blue line is the filter's estimate. The title reports the gain and the two typical errors.
-
-Do live:
-1. σ_u = 1: gain 0.60, errors 1.07 and 0.76 (the notebook's case).
-2. σ_u = 3: gain 0.23; the blue line becomes smooth and slow; the dots scatter widely.
-3. σ_u = 0.25: gain 0.94; the filter follows the dots, which are nearly the truth.
-
-## The gain falls from 0.94 to 0.23 as the noise rises
-
-| Noise $\sigma_u$ | 0.25 | 0.5 | 1 | 2 | 3 |
-|------------------------------------|:----:|:----:|:----:|:----:|:----:|
-| Kalman gain | 0.94 | 0.82 | [0.60] | 0.35 | [0.23] |
-| Typical error of the data | 0.27 | 0.54 | 1.07 | 2.14 | 3.21 |
-| Typical error of the filtered state | 0.26 | 0.47 | 0.76 | 1.07 | 1.26 |
-
-[The noisier the data, the more the filter gains over them: at $\sigma_u = 3$ its error is 1.26 against the data's 3.21.]
-
-Answer to the prediction: the filter follows the data less (gain 0.23), its estimate becomes smoother, and its error rises (to 1.26) but much less than the data's (3.21).
-
-Policy reading: real-time GDP and output-gap estimates are noisy and revised later. A central bank that knows this should react less to each new release, exactly what a small Kalman gain does.
-
-## With many variables, the scalars become matrices
+## With many variables, the numbers become tables of numbers
 
 $$P_{t|t-1}=T\,P_{t-1|t-1}\,T'+R\,Q\,R' \qquad F_t=Z\,P_{t|t-1}\,Z'+H \qquad K_t=P_{t|t-1}\,Z'\,F_t^{-1}$$
 
 $$\log L = -\frac{1}{2}\sum_t\Big(n\log 2\pi+\log\det F_t+v_t'\,F_t^{-1}\,v_t\Big)$$
 
-- $Q$ and $H$ hold the variances of the shocks and of the measurement errors; $n$ is the number of observed series
-- the logic is unchanged: predict, compare, update, add up the likelihood
-- Snowdrop's `Filter="Durbin_Koopman"` does this, in a fast and numerically careful version
+- $Q$ and $H$ hold the uncertainty of the shocks and of the errors in the data. $n$ is the number of variables that we see
+- the steps are the same: predict, compare, update, and add up the likelihood
+- in Snowdrop, this is `Filter="Durbin_Koopman"` (Durbin and Koopman, 2012)
 
 Line by line: the predicted state's covariance matrix (the model moves it with T, shocks add R Q R'); the forecast errors' covariance (Z picks the observed part, H adds measurement noise); the gain (a matrix: how much each data surprise moves each state).
 
@@ -1426,55 +1566,47 @@ For Ireland's model: 7 states, 3 observed series, 4 shocks, H = 0.
 
 Durbin and Koopman (2012) is the reference text. Hamilton (1994), Chapter 13, is a gentler introduction.
 
-## Maximum likelihood: choose the parameters that make the data most probable
+## The likelihood adds up the surprises
 
-$$\widehat{\theta} = \arg\max_{\theta}\ \log L(\theta)$$
+$$\log L=-\frac{1}{2}\sum_{t}\Big(\log 2\pi+\log F_t+\frac{v_t^2}{F_t}\Big)$$
 
-- every value of $\theta$ gives a log-likelihood: how probable the observed data would be **if** $\theta$ were the truth
-- the **maximum likelihood estimate** is the value that makes the data most probable
-- with one parameter we can simply try a grid of values and look
+- $v_t$: the **surprise** of each quarter. Large surprises make the model less likely
+- $F_t$: how large a surprise the model expects. A model that expects everything has a penalty too
+- One number tells how well the model, with these parameters, predicts the data
 
-[The recipe: model in state-space form → Kalman filter → log-likelihood → search for its peak.]
+[Here $\pi$ is the number 3.14, and not inflation.]
+
+[A good model predicts well, and it knows how well it predicts.]
+
+The likelihood answers: if this model with these parameters is right, how probable are the data that we have?
+
+The first quarter of the worked example in the appendix adds −1.86: the surprise is −0.553, and F is 6.263.
+
+Equation (H.22). The forecast errors are independent over time (each is the new information of its period), so the joint density of the data is the product of the one-period densities. Logs turn the product into a sum, and keep the number in a range computers handle.
+
+The two penalties pull in opposite directions: a model can avoid large standardized surprises by claiming huge variances, but then log F_t is large. The likelihood rewards a model that predicts well AND knows how well it predicts.
+
+This is the number maximum likelihood maximizes, and the number Snowdrop's filter returns for Ireland's model.
+
+## Maximum likelihood: choose the parameters that make the data most likely
+
+1. Take a value for the parameter, such as $\rho = 0.7$.
+2. Run the filter over all quarters, and write down the likelihood.
+3. Take another value. Keep the value with the **highest** likelihood.
+
+[**The top** of the hill is the estimate.]
+
+[**A sharp top** is a sure estimate. A flat top is not: many values are almost as good.]
 
 Pretend we do not know ρ in our simulated data. For each candidate ρ, run the filter on the data and record log L. The candidate with the highest log L wins.
 
 Careful with the words: the likelihood is a function of the parameters, with the data held fixed. It is not the probability that θ is true (that is the Bayesian posterior of Act V).
 
-## The true persistence is 0.9. Where does the likelihood peak?
+## More data, a sharper hill
 
-[Run the filter for every $\rho$ between 0.5 and 0.99 on the 200 observations, and plot the log-likelihood.]
+[Small model from equation (H.22) of [Appendix H](https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html) and its 200 simulated observations (the first 25, 50, 100, or 200).]
 
-[Will the peak be exactly at 0.9? Above it or below it? How flat will the curve be around its peak?]
-
-Most students say "exactly 0.9". It cannot be exact: the data are one random sample. The question is how close, and how sure we can be.
-
-## The log-likelihood peaks near the true value 
-
-[Chart: log-likelihood (H.22) of our 200 simulated observations on a grid of $\rho$; Appendix H, Section H.10.]
-
-How to read it: ρ on the horizontal axis; the log-likelihood on the vertical axis (only the top 40 units shown). Dashed gray: the true value 0.9. Rust: the grid's maximum, 0.85.
-
-Point at the shape: a hill with a rounded top. How sharply it falls on each side tells how precise the estimate is: next slide.
-
-## Curvature measures precision: standard error = 1/√(−curvature)
-
-A steep peak means values away from it are much less likely: a precise estimate. A flat peak means many values fit almost as well. The curvature (second derivative) at the peak measures it, computed numerically from three nearby points (Appendix C's finite differences).
-
-The estimate is 0.8512 with a standard error of 0.0376; the 95 percent interval (± 1.96 s.e.) is 0.778 to 0.925 and contains the true 0.9.
-
-Snowdrop does exactly this for all its parameters at once.
-
-## With a quarter of the data, is the likelihood flatter or steeper?
-
-[Estimate $\rho$ from the first 50 observations instead of 200. What happens to the curve and to the standard error?]
-
-[Guess the standard error with 50 observations. Hint: precision usually grows with the square root of the sample size.]
-
-The appendix's Your turn for H.10. The square-root rule: four times the data, half the standard error.
-
-## More data, a sharper peak: the standard error shrinks 
-
-[Mini-model built for this deck from equation (H.22) of [Appendix H](https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html) and the notebook's 200 simulated observations (the first 25, 50, 100 or 200).]
+The standard error is a number for the width of the hill: about two of them on each side hold the plausible values.
 
 How to read it: each curve is the log-likelihood minus its own peak, so every curve tops out at 0 and their widths compare directly. Dashed gray: the true 0.9. Rose: the estimate. The title reports the estimate and standard error.
 
@@ -1483,96 +1615,121 @@ Do live:
 2. 50: 0.810 (0.081), wider.
 3. 25: 0.825 (0.129), very flat: values from 0.6 to 1 are all plausible.
 
-## Four times the data, about half the standard error
+## The hill for all 200 quarters: the top is near the true value
 
-| Observations | 25 | 50 | 100 | 200 |
-|------------------------------|:-----:|:-----:|:-----:|:-----:|
-| Estimate of $\rho$ (truth 0.9) | 0.825 | 0.810 | 0.830 | [0.851] |
+[Chart: log-likelihood, equation (H.22), of our 200 simulated quarters for each value of $\rho$; Appendix H, Section H.10.]
+
+How to read it: ρ on the horizontal axis; the log-likelihood on the vertical axis (only the top 40 units shown). Dashed gray: the true value 0.9. Rust: the grid's maximum, 0.85.
+
+Point at the shape: a hill with a rounded top. How sharply it falls on each side tells how precise the estimate is: next slide.
+
+## The standard error in Python: how sharp is the top?
+
+$$\text{standard error} = \frac{1}{\sqrt{-\,\text{curvature at the top}}}$$
+
+A steep peak means values away from it are much less likely: a precise estimate. A flat peak means many values fit almost as well. The curvature (second derivative) at the peak measures it, computed numerically from three nearby points (Appendix C's finite differences).
+
+The estimate is 0.8512 with a standard error of 0.0376; the 95 percent interval (± 1.96 s.e.) is 0.778 to 0.925 and contains the true 0.9.
+
+Snowdrop does exactly this for all its parameters at once.
+
+## Four times the data, and half of the standard error
+
+| Quarters of data | 25 | 50 | 100 | 200 |
+|:------------------------------|:-----:|:-----:|:-----:|:-----:|
+| Estimate of $\rho$ (the truth is 0.9) | 0.825 | 0.810 | 0.830 | 0.851 |
 | Standard error | 0.129 | [0.081] | 0.054 | [0.038] |
 
-[Precision grows with the square root of the sample: from 50 to 200 observations the standard error falls from 0.081 to 0.038.]
+[To cut the uncertainty in half, we need four times as many quarters. Economists cannot wait for that: 200 quarters are 50 years.]
 
-Answer to the prediction: about twice as large with 50 observations (0.081 vs 0.038: a factor 2.2).
+About twice as large with 50 observations (0.081 vs 0.038: a factor 2.2).
 
 The estimates also move around (0.81 to 0.85): each sample is random. None is exactly 0.9, and all lie within two standard errors of it.
 
 For DSGE estimation: Ireland's sample has 220 quarters, a long sample by macro standards and still short for many parameters.
 
-## An optimizer finds the peak for all parameters at once
+## The estimate is not the truth
 
-- **L-BFGS-B**: SciPy's optimizer with **bounds**, the one Snowdrop uses
-- standard errors: square roots of the diagonal of the inverse **Hessian** of $-\log L$
+[Maximum likelihood finds the true parameter.]
 
-optimize.minimize finds a minimum, so we give it minus the log-likelihood. x0 is the starting point (0.5 for every parameter, far from the truth); bounds keep ρ between 0 and 1 and the standard deviations positive.
-
-The Hessian is the matrix of second derivatives (the appendix computes it by central differences with a small helper). With one parameter it is the curvature of the previous slides; with several it also captures how parameters trade off against each other.
-
-## The data cannot tell shocks from noise apart: weak identification
-
-- all three estimates lie within about two standard errors of the truth, but not very close: $\widehat{\rho} = 0.747$, $\widehat{\sigma}_e = 1.455$, $\widehat{\sigma}_u = 0.546$
-- the standard error of $\sigma_u$ ([0.417]) is almost as large as the estimate ([0.546])
-- the data see $y_t = s_t + u_t$: more persistent, smaller shocks plus more noise fit them almost as well as the truth
-
-[A parameter whose standard error is as large as its estimate is **weakly identified**: don't build conclusions on it.]
-
-Why: with 200 observations, the data cannot tell well how much of the movement in y_t comes from shocks to the state (σ_e) and how much from measurement noise (σ_u). A lower ρ with bigger shocks and less noise produces similar-looking data.
-
-This is a first taste of what Act V meets in Ireland's model: ω and α_x are weakly identified there, and the first optimizer run stops in a different place.
-
-## The maximum likelihood estimate is not the true value
-
-["Maximum likelihood finds the true parameter."]
-
-[It finds the value that best fits **this sample**: 0.851 with a standard error of 0.038 when the truth is 0.9. The standard error says how far off it may be.]
+[It finds the value that fits **this sample** best. With 200 quarters from a model with a true value of 0.9, the estimate is 0.851. Its **standard error**, the usual size of the mistake, is 0.038. Another sample gives another number.]
 
 Another sample from the same model would give another estimate; the standard error measures how much estimates vary from sample to sample. Always report it.
 
 With 50 observations, 0.810 (0.081); estimating all three parameters at once, ρ = 0.747 (0.080). Each is a reasonable estimate; none is 0.9.
 
-## Act IV formula sheet: from model to data 
+## A search finds the top for all three parameters at once
 
-| Idea | Formula | In code / Snowdrop |
-|-------------------------|-----------------------------------------------------------|-----------------------------------------|
-| State space | $s_t = T s_{t-1} + R\varepsilon_t$, $y_t = Z s_t + u_t$ | `measurement_equations` |
-| Predict | $\widehat{s}_{t\mid t-1} = \rho\widehat{s}_{t-1\mid t-1}$, $P_{t\mid t-1} = \rho^2 P + \sigma_e^2$ | `kalman_filter` |
-| Compare | $v_t = y_t - \widehat{s}_{t\mid t-1}$, $F_t = P_{t\mid t-1} + \sigma_u^2$ | |
-| Update | $K_t = P_{t\mid t-1}/F_t$, $\widehat{s}_{t\mid t} = \widehat{s}_{t\mid t-1} + K_t v_t$ | `Filter="Durbin_Koopman"` |
-| Starting point | mean 0, variance $\sigma_e^2/(1-\rho^2)$ | `Prior="Equilibrium"` |
-| Log-likelihood | $-\tfrac12\sum(\log 2\pi + \log F_t + v_t^2/F_t)$ | |
-| Estimate | $\widehat{\theta} = \arg\max \log L(\theta)$ | `optimize.minimize`, L-BFGS-B |
-| Standard error | $1/\sqrt{-\text{curvature}}$; $\sqrt{\text{diag}(H^{-1})}$ for $-\log L$ | Snowdrop's table |
+- `x0` is the start of the search, and `bounds` are its limits
+- `L-BFGS-B` is the name of the search. Snowdrop uses it too
+- the **Hessian** is the table of the curvatures
+
+optimize.minimize finds a minimum, so we give it minus the log-likelihood. x0 is the starting point (0.5 for every parameter, far from the truth); bounds keep ρ between 0 and 1 and the standard deviations positive.
+
+The Hessian is the matrix of second derivatives (the appendix computes it by central differences with a small helper). With one parameter it is the curvature of one hill; with several it also captures how parameters trade off against each other.
+
+## The data cannot tell shocks from errors
+
+| | Truth | Estimate | Standard error |
+|:----------------------------------|:-------:|:---------:|:---------:|
+| Size of the shocks, $\sigma_e$ | 1 | 1.455 | 0.243 |
+| Size of the errors in the data, $\sigma_u$ | 1 | [0.546] | [0.417] |
+
+- we see only the sum, $y_t = s_t + u_t$. Large shocks with small errors fit almost as well as the truth
+- the standard error of $\sigma_u$ is almost as large as the estimate
+
+[Such a parameter is **weakly identified**. Do not build a conclusion on it. Act V has a famous case.]
+
+Why: with 200 observations, the data cannot tell well how much of the movement in y_t comes from shocks to the state (σ_e) and how much from measurement noise (σ_u). A lower ρ with bigger shocks and less noise produces similar-looking data.
+
+This is a first taste of what Act V meets in Ireland's model: ω and α_x are weakly identified there, and the first optimizer run stops in a different place.
+
+## Act IV in one table: from model to data
+
+| Idea | Formula | In Snowdrop or Python |
+|:--------------------|:-----------------------------------------------------------|:-------------------------------------|
+| Model and data | $s_t = T s_{t-1} + R\varepsilon_t$, $\ y_t = Z s_t + u_t$ | `measurement_equations` |
+| Predict | $\widehat{s}_{t\mid t-1} = \rho\,\widehat{s}_{t-1\mid t-1}$, $\ P_{t\mid t-1} = \rho^2 P_{t-1\mid t-1} + \sigma_e^2$ | `kalman_filter` |
+| Compare | $v_t = y_t - \widehat{s}_{t\mid t-1}$, $\ F_t = P_{t\mid t-1} + \sigma_u^2$ | |
+| Update | $K_t = P_{t\mid t-1}/F_t$, $\ \widehat{s}_{t\mid t} = \widehat{s}_{t\mid t-1} + K_t v_t$ | `Filter="Durbin_Koopman"` |
+| First guess | 0, with uncertainty $\sigma_e^2/(1-\rho^2)$ | `Prior="Equilibrium"` |
+| Likelihood | $\log L = -\tfrac12\sum(\log 2\pi + \log F_t + v_t^2/F_t)$ | |
+| Estimate | the values with the highest $\log L$ | `optimize.minimize` |
+| Standard error | $1/\sqrt{-\text{curvature}}$ | the table of Snowdrop |
 
 A summary to photograph. Quick check: "Data get noisier: does the gain rise or fall?" (Falls.) "Four times the data: what happens to the standard error?" (Roughly halves.)
 
-# Estimating Ireland (2004) 
+# Estimating Ireland (2004)
 
 [Act V]
 
-## Ireland asked how much technology shocks matter once other shocks get a chance
+## Four kinds of shocks compete to explain the United States
 
-[Real business cycle theory puts technology shocks at the heart of the cycle. In a New Keynesian model where four kinds of shocks compete, how much of the U.S. cycle do they explain?]
+**Wishes** $a_t$
 
-**Preference shock** $a_t$
+Households want to spend more or less.
 
-shifts demand (the IS curve)
+**Costs** $e_t$
 
-**Cost-push shock** $e_t$
+Prices move without a change in demand.
 
-shifts the Phillips curve
+**Technology** $\varepsilon_{zt}$
 
-**Technology shock** $\varepsilon_{zt}$
+Output moves to a new level.
 
-moves output's level permanently
+**Policy** $\varepsilon_{rt}$
 
-**Policy shock** $\varepsilon_{rt}$
+The central bank leaves its rule.
 
-moves the interest-rate rule
+[Ireland (2004) asks: when all four compete, how much of the cycle comes from **technology**?]
+
+The appendix calls the first two the preference shock and the cost-push shock.
 
 Ireland, P. N. (2004), "Technology Shocks in the New Keynesian Model", Review of Economics and Statistics 86(4), 923–936. The Snowdrop paper uses this model as its estimation example, and the package ships its model file and data.
 
 The answer, which we read off our estimates later: technology matters, but it is part of the story, not all of it.
 
-## Seven equations: two shocks, an IS curve, a Phillips curve, growth and a policy rule
+## Seven equations, and each one has a simple meaning
 
 $$a_t=\rho_a\,a_{t-1}+\varepsilon_{at} \qquad\qquad e_t=\rho_e\,e_{t-1}+\varepsilon_{et}$$
 $$x_t=\alpha_x\,x_{t-1}+(1-\alpha_x)\,\mathbb{E}_tx_{t+1}-(r_t-\mathbb{E}_t\pi_{t+1})+(1-\omega)(1-\rho_a)\,a_t$$
@@ -1580,17 +1737,19 @@ $$\pi_t=\beta\,[\alpha_\pi\,\pi_{t-1}+(1-\alpha_\pi)\,\mathbb{E}_t\pi_{t+1}]+\ps
 $$x_t=y_t-\omega\,a_t \qquad\qquad g_t=y_t-y_{t-1}+\varepsilon_{zt}$$
 $$r_t-r_{t-1}=\rho_\pi\,\pi_t+\rho_g\,g_t+\rho_x\,x_t+\varepsilon_{rt}$$
 
-[All variables are quarterly deviations from the steady state, in decimals.]
+[Two shocks, the IS curve, the Phillips curve, the output gap, growth, and the policy rule. All variables are quarterly distances from the steady state.]
 
 Equations (H.23)–(H.29) of the appendix. Next slide reads them one by one. Do not derive them here: Galí (2015) is the textbook derivation of the New Keynesian IS and Phillips curves.
 
-## Each equation, read as economics
+## The seven equations in words
 
-- **IS curve:** the output gap $x_t$ depends on the expected gap and the real rate (Ch. 11–12); $\alpha_x$ adds a backward-looking part; a preference shock raises demand
-- **Phillips curve:** the New Keynesian curve of Act II, with a backward-looking weight $\alpha_\pi$; $-e_t$: a fall in $e_t$ raises inflation
-- **output gap** = output minus its efficient level, which moves with the preference shock ($\omega$)
-- **growth** $g_t$: the technology shock $\varepsilon_{zt}$ changes the level of output permanently, so it shows up in growth
-- **policy rule**, in **changes** of the rate: the Fed raises it when inflation, growth or the gap are high (Ch. 13)
+- **IS curve:** the output gap falls when the real interest rate rises. It rises when households want to spend more
+- **Phillips curve:** as in Act II, with a part $\alpha_\pi$ for the inflation of the past. A **fall** in $e_t$ raises inflation
+- **output gap:** output minus its normal level. The normal level moves with the wishes of households, by the factor $\omega$
+- **growth:** a shock to technology moves the level of output for good
+- **policy rule:** the central bank **changes** the rate when inflation, growth, or the gap is high (Ch. 13)
+
+[The number $\omega$ of the first slide is here: how much normal output moves when the wishes of households change.]
 
 The Phillips curve is Act II's x_t = a E_t x_{t+1} + b z_t, with a = β = 0.99, b = ψ = 0.1, a backward-looking term, and the cost-push shock entering with a minus sign (Ireland's convention).
 
@@ -1598,141 +1757,129 @@ The policy rule in changes means the responses accumulate: a persistent rise in 
 
 β = 0.99 and ψ = 0.1 are fixed; the other twelve parameters are estimated: eight coefficients (ω, α_x, α_π, ρ_π, ρ_g, ρ_x, ρ_a, ρ_e) and four shock standard deviations (σ_a, σ_e, σ_z, σ_r).
 
-## Three U.S. series feed the estimation
+## The data: the United States, 1948 to 2002
 
-[What did U.S. output growth, inflation and interest rates do from 1948 to 2002?]
-
-A plain question slide: ask the room what they expect to see in the 1970s and early 1980s (Chapter 8's Great Inflation and the Volcker disinflation).
-
-## Ireland's data: the United States, 1948–2002 
-
-[Data: Ireland (2004), U.S. per-capita real GDP growth, GDP-deflator inflation and the three-month Treasury bill rate, 1948Q1–2002Q4 (Snowdrop's file `gpr_1948.csv`). Chart: Appendix H, Section H.11.]
+[Data: Ireland (2004), growth of real GDP per person, inflation of the GDP deflator, and the three-month Treasury bill rate (file `gpr_1948.csv` of Snowdrop). Chart: Appendix H, Section H.11.]
 
 Three panels, in percent per year: output growth (very volatile, especially before 1960), inflation (the hump of the 1970s), the interest rate (rising to its peak around 1980–81, then falling).
 
-## 220 quarters with the Great Inflation and the Volcker disinflation in the middle
+Ask the room what they expect to see in the 1970s and early 1980s (Chapter 8's Great Inflation and the Volcker disinflation).
 
-- 1948Q1–2002Q4: [220] quarters; Ireland's own sample ends one quarter later
-- averages: output growth [1.94%], inflation [3.43%], interest rate [5.00%] a year
-- the model uses each series as a **deviation from its mean** (the `obs_` columns), because it describes fluctuations around a steady state
+## 220 quarters: the model explains the distance from the average
 
-[We observe three series; the model must explain all three with four shocks.]
+| Average, 1948 to 2002, percent per year | |
+|:----------------------------------------------|:---------:|
+| Growth of output per person | [1.94] |
+| Inflation | [3.43] |
+| Interest rate (Treasury bill, three months) | [5.00] |
 
-The file has two versions of each series: obsg, obspie, obsr are the raw quarterly rates; obs_g, obs_pie, obs_r subtract the sample means. The averages are printed in the notebook at annual rates (400 × the quarterly mean).
+- the model describes movements around the steady state. So we subtract the average from each series
+- three series, and four kinds of shocks: the model must explain all three at the same time
+
+The file has two versions of each series: obsg, obspie, obsr are the raw quarterly rates; obs_g, obs_pie, obs_r subtract the sample means. The averages are printed in the appendix at annual rates (400 × the quarterly mean).
 
 There are no measurement errors (Ireland's choice), so the model must match the three series exactly, period by period: with three series and four shocks, it can.
 
-## The model file links the data to the model and lists what to estimate
+## The model file says what to estimate, and where to start
 
-- `measurement_equations`: the data columns equal model variables plus measurement errors (here with standard deviations of zero)
-- `estimated_parameters`: name, **starting value**, **bounds**, and the **prior** (used only in the Bayesian part)
+- the first block connects the data (`obs_`) with the variables of the model. The errors of the data (`res_`) are zero here
+- `START`: where the search begins. `LOWER` and `UPPER`: its limits
+- the last three columns are a belief (a **prior**), for later
 
-Three of the twelve lines of estimated_parameters, with a header comment we added. The full list is in the notebook. Shock standard deviations are estimated too, as std_epsa and so on.
+Three of the twelve lines of estimated_parameters, with a header comment we added. The full list is in the appendix. Shock standard deviations are estimated too, as std_epsa and so on.
 
 Maximum likelihood uses only the first four entries (name, start, lower, upper bound). The last three are the prior; we come back to them, and to their problems, later in this act.
 
 The calibration block of the file holds Ireland's own estimates, and options sets the sample (range, and filter_range for the filter).
 
-## Read every label: the file names Ireland's shocks wrongly
+## The file gives three shocks a wrong name
 
-| Symbol | The file's label | What it is in the equations |
-|---------|----------------------------------|------------------------------|
-| `a` | "Total Factor Productivity" | the **preference** shock |
-| `e` | "Aggregate Technology" | the **cost-push** shock |
-| `epsz` | "Shock to Output Gap" | the **technology** shock |
+| Symbol | Name in the file | What it is in the equations |
+|:---------|:----------------------------------|:------------------------------|
+| `a` | "Total Factor Productivity" | the shock to the **wishes** of households |
+| `e` | "Aggregate Technology" | the shock to **costs** |
+| `epsz` | "Shock to Output Gap" | the shock to **technology** |
 
-[Labels only name charts, but wrong names mislead: the appendix fixes them in its copy, `ireland.yaml`, and says so.]
+[The names are only on the charts, but a wrong name leads to a wrong story. So read the equations, and correct the names in your copy of the file.]
 
 The fourth of the five gaps from Act I. A reader who trusted the labels would read the smoothed "Total Factor Productivity" chart as technology, when it is the preference shock. The equations are what count; read them before the labels.
 
-The notebook fixes eight labels with a few lines of re.sub (regular-expression replacement) and writes ireland.yaml.
+The appendix fixes eight labels with a few lines of re.sub (regular-expression replacement) and writes ireland.yaml.
 
-## Estimation needs four settings when the model is read
+## The estimation needs four settings
 
 | Setting | What it does |
-|------------------------------|-------------------------------------------------------------------------|
-| `Solver="Klein"` | solves the linear model with the generalized Schur method (as IRIS does) |
-| `Filter="Durbin_Koopman"` | the Kalman filter of Act IV; estimation works only with this one or `"Non_Diffuse_Filter"` |
-| `Smoother="Durbin_Koopman"` | also computes the smoothed variables (without it, `estimate` fails at the end) |
-| `Prior="Equilibrium"` | starts the filter from the long-run variance of the state |
+|:------------------------------|:-------------------------------------------------------------------------|
+| `Solver="Klein"` | finds the decision rules of the linear model, as IRIS does |
+| `Filter="Durbin_Koopman"` | the Kalman filter of Act IV |
+| `Smoother="Durbin_Koopman"` | also guesses the hidden variables, with the data of all quarters |
+| `Prior="Equilibrium"` | the filter starts from the long-run uncertainty of the model |
+
+[Careful with the word `Prior`: here it is the start of the filter. It is not the belief about a parameter.]
 
 Careful with the word: Prior="Equilibrium" is the filter's starting point (Act IV's σ_e²/(1 − ρ²)), not a Bayesian prior.
 
 estimate_ML=True maximizes the likelihood, starting from the second column of estimated_parameters. It takes about a minute locally and two in Colab.
 
-The two failure modes in the right column are real: without a smoother, estimate stops with "TypeError: 'NoneType' object is not subscriptable"; with another filter, the estimation does not run correctly. Both are in the common-errors table at the end.
+Two mistakes are common: without a smoother, estimate stops with "TypeError: 'NoneType' object is not subscriptable"; with another filter, the estimation does not run correctly. Both are in the common-errors table at the end.
 
-## The optimizer starts from the file's rough values. Will it find Ireland's estimates?
+## Two starts, two answers: a search can stop too early
 
-[Snowdrop's file starts the search at $\omega = 0.2$, $\rho_\pi = 0.3$, $\rho_g = 0.2$, … Ireland published $\omega = 0.0617$, $\rho_\pi = 0.3597$, $\rho_g = 0.2536$.]
+[$\omega$: how much normal output moves when the wishes of households change]
 
-[Will maximum likelihood land on Ireland's numbers? If it does not, which run should you believe?]
+| The search starts from | $\omega$ | Likelihood (in logs) |
+|:------------------------------------------|:----------:|:------------------:|
+| rough values in the file, $\omega = 0.20$ | 0.193 | 2646.66 |
+| the values that Ireland (2004) published | [0.062] | [2648.47] |
+| *for comparison: Ireland (2004), Table 1* | *0.0617* | |
 
-This is the hook from the start of the deck. Collect answers. Most students expect the optimizer to find "the" maximum wherever it starts.
+[The program stopped, so it has found the top of the hill.]
 
-## Two starting points, two answers: the second fits the data better
+[A search stops when no small step is better. The second answer has the **higher** likelihood, so the first search stopped too early.]
 
-| | Iterations | $\omega$ | $\rho_\pi$ | $\rho_g$ | Log-likelihood |
-|-------------------------------|:---:|:---:|:---:|:---:|:---:|
-| First run: the file's starting values | 57 | 0.193 | 0.301 | 0.211 | 2646.66 |
-| Second run: Ireland's values | 14 | [0.062] | [0.360] | [0.254] | [2648.47] |
-| Ireland (2004), Table 1 | | 0.0617 | 0.3597 | 0.2536 | |
+This is the opening case. The difference in the likelihood is small, 1.81, and this is the point: the hill is almost flat between the two values. The next slide of the class explains it. Look at the first row: the search started at 0.20 and stopped at 0.193. It hardly moved.
 
-[The first run stopped early: on a flat likelihood an optimizer can stop where it no longer finds improvements, and where that is can differ from computer to computer.]
+One detail for experts: the program computes the start of the filter once, from the first values of the search. So the two runs do not have exactly the same likelihood function, and a comparison of the two numbers is not perfect. A clean test puts both answers into one function. The published numbers are the third check, and they agree with the second run.
 
-ireland_start.yaml is ireland.yaml with Ireland's published estimates written into the starting-value column (a few lines of re.sub in the notebook).
+ireland_start.yaml is ireland.yaml with Ireland's published estimates written into the starting-value column (a few lines of re.sub in the appendix).
 
-Answer to the prediction: from the rough values, no. The second run stays at Ireland's numbers and reaches a higher log-likelihood (2648.47 vs 2646.66), so it is the better estimate: maximum likelihood means the HIGHEST likelihood.
+The first run did not reach the numbers of Ireland. The second run stays at them and reaches a higher log-likelihood (2648.47 vs 2646.66), so it is the better estimate: maximum likelihood means the HIGHEST likelihood.
 
 Machine dependence: our Colab test of the first run stopped elsewhere again (ω ≈ 0.16), with a log-likelihood close to the second run's. Numerical details (the computer's linear-algebra library) change where a search stops on a flat surface. The second run gives 2648.47 everywhere.
 
-## Started from Ireland's values, our estimates match his Table 1 
+Numerical optimizers find local maxima (or stop on flat ground) and report success. "Converged" means the steps became small, not that the answer is global. Always compare runs from different starting points.
 
-[Chart: our maximum likelihood estimates (Snowdrop, Klein solver, Durbin–Koopman filter) with ±1.96 standard errors, next to Ireland (2004), Table 1; Appendix H, Section H.11.]
+## The first search stopped close to its start
 
-How to read it: left panel, the eight coefficients; right panel, the four shock standard deviations in percent. Blue dots with bars: our estimates and 95 percent intervals. Orange diamonds: Ireland's estimates.
+| | Steps | $\omega$ | $\rho_\pi$ | $\rho_g$ | Likelihood |
+|:----------------------------------------|:------:|:-------:|:-------:|:-------:|:-----------:|
+| first search: its start | | 0.200 | 0.300 | 0.200 | |
+| first search: where it stopped | 57 | [0.193] | 0.301 | 0.211 | 2646.66 |
+| second search: its start (Ireland, 2004) | | 0.0617 | 0.3597 | 0.2536 | |
+| second search: where it stopped | 14 | [0.062] | 0.360 | 0.254 | [2648.47] |
 
-Point at the wide bars of ω and α_x (weakly identified) and at α_π, a dot with no bar at zero.
+- the first search made 57 steps, but these three numbers moved very little
+- on a flat hill, no small step is much better. So the search stops, and on another computer it can stop at another place
 
-## Our estimates reproduce Ireland's almost to the last digit
+[The two answers are close to their starts. So start from several places, and compare the likelihoods.]
 
-| | $\omega$ | $\alpha_x$ | $\alpha_\pi$ | $\rho_\pi$ | $\rho_g$ | $\rho_x$ | $\rho_a$ | $\rho_e$ | $\sigma_a$ | $\sigma_e$ | $\sigma_z$ | $\sigma_r$ |
-|----------------|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| Ireland (2004) | 0.0617 | 0.0836 | 0.0001 | 0.3597 | 0.2536 | 0.0347 | 0.9470 | 0.9625 | 0.0405 | 0.0012 | 0.0109 | 0.0031 |
-| his s.e. | 0.0634 | 0.1139 | 0.0737 | 0.0469 | 0.0391 | 0.0152 | 0.0250 | 0.0248 | 0.0157 | 0.0003 | 0.0028 | 0.0003 |
-| ours | 0.0619 | 0.0836 | 0.0000 | 0.3597 | 0.2536 | 0.0346 | 0.9470 | 0.9626 | 0.0402 | 0.0012 | 0.0109 | 0.0031 |
-| our s.e. | 0.0627 | 0.1225 | [0.0000] | 0.0514 | 0.0396 | 0.0157 | 0.0149 | 0.0275 | 0.0093 | 0.0002 | 0.0028 | 0.0004 |
+ireland_start.yaml is ireland.yaml with Ireland's published estimates written into the starting-value column (a few lines of re.sub in the appendix).
 
-[Most standard errors are close to Ireland's; two exceptions are worth understanding.]
+The first run did not reach the numbers of Ireland. The second run stays at them and reaches a higher log-likelihood (2648.47 vs 2646.66), so it is the better estimate: maximum likelihood means the HIGHEST likelihood.
 
-The notebook's comparison table (four decimals). The estimates agree to the fourth decimal for almost every parameter.
+Machine dependence: our Colab test of the first run stopped elsewhere again (ω ≈ 0.16), with a log-likelihood close to the second run's. Numerical details (the computer's linear-algebra library) change where a search stops on a flat surface. The second run gives 2648.47 everywhere.
 
-Standard errors: close for most; ρ_a and σ_a differ by a third or more. Numerical second derivatives are sensitive to the step size, and Ireland's sample has one more quarter. And α_π: next slide.
+## On a flat hill, many values are almost as good
 
-## A parameter at its bound has no meaningful standard error
+- For $\omega$ the estimate is [0.062], and the standard error is [0.063]: as large as the estimate
+- So the data say little about $\omega$. It is **weakly identified**
+- For the reaction of the Fed to inflation, the estimate is 0.36, and the standard error is 0.05: the data say a lot
 
-- $\alpha_\pi$ sits at its **lower bound**, zero, and Snowdrop reports a standard error of [0]
-- standard errors come from the **curvature** of the likelihood, computed by stepping a little to each side of the estimate
-- at a bound one side is off limits, so the calculation **breaks down**
-- Ireland reports 0.0737 for his estimate of zero, computed another way
+[**Start from several places.** Keep the highest likelihood.]
 
-[A standard error of exactly zero is a warning sign, not a sign of precision.]
+[**Read the standard error** next to each estimate.]
 
-What it means economically: the data prefer a purely forward-looking Phillips curve (no weight on past inflation). That is itself a finding, but its uncertainty cannot be read off this table.
-
-Bayesian estimation with a prior that puts no mass exactly at zero (a beta prior) moves α_π off the bound; we will see it later in this act.
-
-## A flat ridge: many parameter values fit the data almost equally well
-
-- the two runs can reach almost the same log-likelihood with **very different** $\omega$ and $\alpha_x$ (Colab: $\omega \approx 0.16$ instead of 0.06)
-- Ireland's own standard errors say the same: 0.063 for $\omega = 0.062$; 0.114 for $\alpha_x = 0.084$
-- such parameters are **weakly identified**: the data cannot tell them apart
-
-[**1. Start from several places**, including published estimates; keep the highest log-likelihood.]
-
-[**2. Read the standard errors:** one as large as its estimate means "barely identified".]
-
-[**3. Know your software:** Snowdrop sets the filter's start once, from the starting values.]
+The same is true for another parameter, α_x, the weight of the past in the output gap: the estimate is 0.084, and the standard error is 0.12.
 
 Picture the likelihood as a mountain range: a weakly identified parameter is a direction along which the ridge is flat. An optimizer walking uphill reaches the ridge and stops wherever the slope becomes too small to measure.
 
@@ -1740,47 +1887,67 @@ Habit 3: Prior="Equilibrium" computes the filter's starting variance once, at th
 
 Bayesian estimation is the other standard remedy: a prior adds curvature exactly where the likelihood is flat.
 
-## The optimizer's answer is where it stopped, not necessarily the maximum
+## From the second start, our estimates match the ones of Ireland (2004)
 
-["The software found the maximum likelihood estimate."]
+[Chart: our maximum likelihood estimates (Snowdrop) with 1.96 standard errors on each side, next to Ireland (2004), Table 1; Appendix H, Section H.11.]
 
-[It found a point where it stopped improving. From the file's starting values it stopped at **2646.66**; from Ireland's values the likelihood reaches **2648.47**.]
+How to read it: left panel, the eight coefficients; right panel, the four shock standard deviations in percent. Blue dots with bars: our estimates and 95 percent intervals. Orange diamonds: Ireland's estimates.
 
-Numerical optimizers find local maxima (or stop on flat ground) and report success. "Converged" means the steps became small, not that the answer is global. Always compare runs from different starting points.
+Point at the wide bars of ω and α_x (weakly identified) and at α_π, a dot with no bar at zero.
+
+## Our estimates and the ones of Ireland (2004), number by number
+
+| | $\omega$ | $\alpha_x$ | $\alpha_\pi$ | $\rho_\pi$ | $\rho_g$ | $\rho_x$ | $\rho_a$ | $\rho_e$ | $\sigma_a$ | $\sigma_e$ | $\sigma_z$ | $\sigma_r$ |
+|:----------------|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| Ireland | 0.0617 | 0.0836 | 0.0001 | 0.3597 | 0.2536 | 0.0347 | 0.9470 | 0.9625 | 0.0405 | 0.0012 | 0.0109 | 0.0031 |
+| his error | 0.0634 | 0.1139 | 0.0737 | 0.0469 | 0.0391 | 0.0152 | 0.0250 | 0.0248 | 0.0157 | 0.0003 | 0.0028 | 0.0003 |
+| ours | 0.0619 | 0.0836 | 0.0000 | 0.3597 | 0.2536 | 0.0346 | 0.9470 | 0.9626 | 0.0402 | 0.0012 | 0.0109 | 0.0031 |
+| our error | 0.0627 | 0.1225 | [0.0000] | 0.0514 | 0.0396 | 0.0157 | 0.0149 | 0.0275 | 0.0093 | 0.0002 | 0.0028 | 0.0004 |
+
+- for $\omega$ and $\alpha_x$, the standard error is as large as the estimate, or larger: in our table, and in his
+- one of our errors is exactly 0. This is not good news: see the next slide
+
+The appendix's comparison table (four decimals). The largest difference between the two rows of estimates is 0.0003 (σ_a), and seven of the twelve agree in all four decimals.
+
+Standard errors: close for most; ρ_a and σ_a differ by a third or more. Numerical second derivatives are sensitive to the step size, and Ireland's sample has one more quarter. And α_π: next slide.
+
+## A standard error of exactly zero is a warning
+
+- the estimate of $\alpha_\pi$ is at its **limit**, zero, and the program gives a standard error of [0]
+- the standard error comes from the curvature: the program takes a small step to each side of the estimate
+- at the limit, one side is closed. So the number has **no meaning**
+- Ireland (2004) reports 0.0737 for the same estimate, with another method
+
+[A standard error of zero says that the calculation failed. It does not say that we are sure.]
+
+What it means economically: the data prefer a purely forward-looking Phillips curve (no weight on past inflation). That is itself a finding, but its uncertainty cannot be read off this table.
+
+Bayesian estimation with a prior that puts no mass exactly at zero (a beta prior) moves α_π off the bound; we will see it later in this act.
 
 ## The estimates describe a Fed that reacts to inflation and growth
 
-- the rule responds strongly to inflation ($\rho_\pi \approx$ [0.36]) and output growth ($\rho_g \approx$ [0.25]), little to the gap ($\rho_x \approx 0.03$); in a rule written in changes, these responses **accumulate**
-- preference and cost-push shocks are very **persistent**: $\rho_a$ and $\rho_e$ near 0.95
-- the backward-looking weights $\alpha_x$ and $\alpha_\pi$ are small: the data prefer **forward-looking** IS and Phillips curves
+- One point more **inflation** raises the rate by about [0.36] points in the same quarter, and again in the next one, as long as inflation is higher
+- One point more **growth** raises it by about [0.25] points. The output gap counts little: 0.03
+- The shocks to wishes and to costs are very **persistent**: about 0.95 is left after each quarter
+- The weights of the past are small: households and firms look **forward**
 
 Reading the policy rule: if inflation rises by 1 point and stays there, the rate rises by 0.36 points this quarter, and again next quarter, and so on. Over a year that is about 1.4 points: more than one for one, consistent with the Taylor principle and with determinacy.
 
 The persistence of the shocks: much of the slow movement in the data is attributed to slow-moving shocks rather than to slow-moving behavior (small α's). This trade-off between persistence in shocks and in behavior is a recurring theme in DSGE estimation.
 
-## What does the estimated model say happened in the 1970s and early 1980s?
+## Oil, the Fed, and a quarter from technology
 
-[Using the whole sample, the filter's smoother estimates the variables we never observe. What should the cost-push shock and the output gap show around the oil shocks and the Volcker disinflation?]
+[Chart: Snowdrop, the model at our estimates, with the data (dots); Appendix H, Section H.11. Last point: Ireland (2004), Table 2.]
 
-Remind the room: the smoother uses all 220 quarters for each estimate, unlike the filter, which uses only data up to each quarter.
+- **1974, and 1979 to 1980:** shocks to costs (oil)
+- **early 1980s:** output far below normal. The Fed fought inflation
+- **surprises in growth:** [a quarter] from technology, [more than a third] from policy
 
-Hint for the cost-push shock: it enters the Phillips curve with a minus sign, so an inflationary cost shock is a fall in e_t.
-
-## The model reads U.S. history through its shocks 
-
-[Chart: Snowdrop's `plot` (restyled) of the smoothed variables of Ireland's model at our maximum likelihood estimates, with the data (dots); Appendix H, Section H.11.]
+[Technology is a part of the cycle in the United States, not all of it.]
 
 Six panels: output growth, inflation, the interest rate (each with the data as dots, matched exactly because there is no measurement error), then the output gap, the preference shock and the cost-push shock, which we never observe.
 
 Point at the cost-push panel in 1974 and 1979–80, and at the output gap in the early 1980s.
-
-## Oil shocks, a Volcker recession, and a quarter of the cycle from technology
-
-- the cost-push shock **falls sharply in 1974 and 1979–80**: with its minus sign, these are inflationary cost shocks, the two oil shocks
-- the output gap is **deeply negative in the early 1980s**, when the Fed raised rates to bring inflation down
-- in Ireland's variance decomposition (his Table 2), technology explains **about a quarter** of output growth's forecast-error variance, monetary policy **more than a third**
-
-[Technology shocks are part of the U.S. business cycle, not all of it: Ireland's answer to his question.]
 
 A large positive preference shock (strong demand) pushed the other way in the early 1980s.
 
@@ -1788,14 +1955,39 @@ The variance decomposition is Ireland's, not computed in the appendix: it splits
 
 Policy reading: the same data that an RBC economist reads as technology, a New Keynesian model reads as a mix of demand, cost and policy shocks. The model you choose shapes the story you tell, which is why estimated models are compared on their fit (the likelihood) and their plausibility.
 
-## Bayes' rule: the posterior is the likelihood times the prior
+Remind the room: the smoother uses all 220 quarters for each estimate, unlike the filter, which uses only data up to each quarter.
 
-$$p(\theta\mid y)\;\propto\;p(y\mid\theta)\,p(\theta) \qquad\Longleftrightarrow\qquad \log p(\theta\mid y)=\log L(\theta)+\log p(\theta)+\text{constant}$$
+Hint for the cost-push shock: it enters the Phillips curve with a minus sign, so an inflationary cost shock is a fall in e_t.
 
-- the **prior** $p(\theta)$ sums up outside evidence before seeing the data
-- the **likelihood** $p(y\mid\theta)$ is Act IV's, from the Kalman filter
-- the **posterior mode** maximizes the sum: maximum likelihood plus one term, the log of the prior
-- example prior for a persistence: a **beta** distribution (it lives between 0 and 1) with mean $m = 0.5$ and s.d. $s = 0.15$: shapes $mk$ and $(1-m)k$ with $k = m(1-m)/s^2 - 1 = 10.1$
+## What the model sees in the history of the United States
+
+[Chart: Snowdrop, the model of Ireland (2004) at our estimates, with the data (dots); Appendix H, Section H.11.]
+
+Six panels: output growth, inflation, the interest rate (each with the data as dots, matched exactly because there is no measurement error), then the output gap, the preference shock and the cost-push shock, which we never observe.
+
+Point at the cost-push panel in 1974 and 1979–80, and at the output gap in the early 1980s.
+
+## Bayesian estimation adds what we believed before
+
+$$\underbrace{\text{posterior}}_{\text{what we say now}} \;\propto\; \underbrace{\text{likelihood}}_{\text{the data}} \;\times\; \underbrace{\text{prior}}_{\text{what we believed before}}$$
+
+- The **prior** comes from other studies or from experience
+- It has a center, and an **uncertainty**: how sure are we?
+- The posterior is a compromise of the two
+
+[Many central banks estimate their DSGE models in this way.]
+
+The sign ∝ means: proportional to. The posterior is the product of the two, up to a constant that does not change where its top is.
+
+Examples of central banks are on the slide for home in Act I. Do not say yet which side has more weight. The question that follows shows it.
+
+## In logs, the prior is one more term
+
+$$\log p(\theta\mid y)=\underbrace{\log L(\theta)}_{\text{the data}}+\underbrace{\log p(\theta)}_{\text{the prior}}+\text{constant}$$
+
+- $\theta$: the parameter. $y$: the data. $\log L(\theta)$: the likelihood of Act IV, from the Kalman filter
+- the **posterior mode** is the value with the highest sum. The search is the same as before, with one more term
+- a **beta** prior stays between 0 and 1, so it fits a persistence. From its center $m$ and its uncertainty $s$: $k = m(1-m)/s^2 - 1$, and the shapes are $mk$ and $(1-m)k$
 
 Equation (H.30). "∝" means "proportional to": the constant that makes the posterior integrate to one does not change where its peak is.
 
@@ -1803,87 +1995,108 @@ The beta's two shape parameters from a mean and a standard deviation: k = 0.25/0
 
 Back to the AR(1) of Act IV, with only 40 observations, and an economist who believes shocks fade fast: prior mean 0.5, s.d. 0.15.
 
-## A prior says 0.5, the data say 0.815. Where does the posterior land?
+## How strongly does the Fed react?
 
-[With the first 40 observations, the maximum likelihood estimate of $\rho$ is 0.815. The prior is a beta with mean 0.5 and s.d. 0.15. The truth is 0.9.]
+[Notebook question 7 · 3.5 minutes]
 
-[Guess the posterior mode. Halfway between, at about 0.66? Closer to the data? Closer to the prior?]
+[The data say: one point more inflation raises the interest rate of the United States by 0.36 points in the same quarter. An economist believes 0.50. Both have an uncertainty of 0.05, so the estimate is 0.43.]
 
-Ask: which is more precise here, the prior (s.d. 0.15) or the likelihood with 40 observations? From Act IV, 50 observations gave a standard error of 0.081, so 40 give a bit more: the likelihood is narrower than the prior.
+1. **Predict.** The economist is now five times surer: 0.01. Is the estimate 0.43, 0.46, or 0.49?
+2. **Test.** Run the cell. Then write **0.01** for belief_error, and run it again.
+3. **Explain.** The data did not change. What should a study tell you about its estimate?
 
-## The posterior lies between the prior and the likelihood 
+[**Finished early?** Write **0.2**: an economist who is not sure. Who decides now?]
 
-[Chart: prior (beta, mean 0.5, s.d. 0.15), likelihood and posterior of $\rho$ for the first 40 simulated observations, equation (H.30); Appendix H, Section H.12.]
+The estimate is the coefficient of inflation in the policy rule, from the data of 1948 to 2002. Its standard error in the appendix is 0.051, rounded to 0.05 here. The cell uses a short formula for one parameter alone. The full model moves all parameters together.
 
-How to read it: ρ on the horizontal axis; densities on the vertical axis (the likelihood is scaled to integrate to one, so all three can share the axis). Dashed gray: prior. Teal: likelihood. Blue: posterior. The thin line marks the truth, 0.9.
+The next slides give the answer. Collect predictions first.
 
-## The posterior leans toward the more precise source
+## The surer side gets the larger weight
 
-- maximum likelihood [0.815], prior mean [0.5], posterior mode [0.740]
-- the likelihood is narrower than the prior, so the data **win most of the argument**
-- the prior still pulls the mode down from 0.815
-- with more data the likelihood narrows and the prior matters less; where the likelihood is **flat**, the prior **decides**
+| Uncertainty of the belief | 0.20 | 0.05 | 0.01 |
+|:-------------------------------------|:-------:|:-------:|:-------:|
+| Weight of the belief, 0.50 | 6% | 50% | [96%] |
+| Weight of the data, 0.36 | 94% | 50% | 4% |
+| Estimate | 0.37 | 0.43 | [0.49] |
 
-Answer to the prediction: 0.740, closer to the data than halfway (0.66).
+[A very sure belief turns the "estimate" into the opinion of the author. So a study must show its priors.]
 
-The posterior is also narrower than either the prior or the likelihood alone: two sources of information add up.
+Compare with the predictions of the room: 0.49. The weights are one divided by the uncertainty squared.
 
-The last bullet sets up Ireland's model: ω and α_x were weakly identified (flat likelihood). A prior there will decide the estimate.
+The table uses the short formula of the class notebook for one parameter. In the full model, with a belief of 0.50 and an uncertainty of 0.05, the estimate is about 0.41 (Section H.12), because the other priors and the other parameters move too. So the direction is right, and the exact number needs the full model.
 
-## What if the prior were tighter, or flat?
+## A sure belief pulls the estimate; without a belief, the data decide
 
-[Change the prior's standard deviation from 0.15 to 0.05, then to a flat prior. Where does the posterior mode go?]
-
-[Predict the mode for a very tight prior (s.d. 0.05) and for a flat one.]
-
-A flat prior (every value between 0 and 1 equally likely) adds nothing: the posterior mode should equal the maximum likelihood estimate.
-
-## A tight prior drags the estimate; a flat prior leaves it to the data 
-
-[Mini-model built for this deck from equation (H.30) of [Appendix H](https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html): the notebook's first 40 observations and beta priors with mean 0.5.]
+[Small model from equation (H.30) of [Appendix H](https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html): its first 40 observations, and beliefs with the center 0.5.]
 
 How to read it: the same chart as before, live. The likelihood (green) never changes. The slider sets the prior's standard deviation; the title reports the posterior mode.
 
 Do live:
-1. s.d. 0.15: the notebook's case, mode 0.740.
+1. s.d. 0.15: the appendix's case, mode 0.740.
 2. s.d. 0.05: the prior is a spike at 0.5, and the posterior mode falls to 0.565.
 3. Flat: the prior is a horizontal line, and the posterior coincides with the likelihood (0.815).
 
-## The tighter the prior, the more it decides
+How to read it: ρ on the horizontal axis; densities on the vertical axis (the likelihood is scaled to integrate to one, so all three can share the axis). Dashed gray: prior. Teal: likelihood. Blue: posterior. The thin line marks the truth, 0.9.
 
-| Prior s.d. | 0.05 | 0.10 | 0.15 | 0.20 | 0.25 | flat |
-|-----------------------------|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|
-| Posterior mode of $\rho$ | [0.565] | 0.670 | 0.740 | 0.780 | 0.805 | [0.815] |
+The estimate is 0.740: closer to the data than halfway (0.66).
 
-[A prior is a statement of confidence: the more confident it is, the more the result reflects it rather than the data.]
+The posterior is also narrower than either the prior or the likelihood alone: two sources of information add up.
 
-Answer to the prediction: 0.565 with s.d. 0.05; 0.815 (the maximum likelihood estimate) with a flat prior.
+This prepares the model of Ireland: ω and α_x were weakly identified (flat likelihood). A prior there will decide the estimate.
+
+## The surer the belief, the more it decides
+
+| Uncertainty of the belief | 0.05 | 0.10 | 0.15 | 0.20 | 0.25 | no belief |
+|:-----------------------------|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|
+| Estimate of $\rho$ | [0.565] | 0.670 | 0.740 | 0.780 | 0.805 | [0.815] |
+
+- the belief has its center at 0.5, and the 40 quarters of data alone say 0.815
+- a sure belief keeps the estimate close to 0.5
+- with more data, the hill gets sharper, and the same belief counts less
+
+[Before you read an estimate, look at the table of the priors.]
+
+0.565 with s.d. 0.05; 0.815 (the maximum likelihood estimate) with a flat prior.
 
 The lesson for reading Bayesian DSGE studies: look at the prior table. A tight prior on a weakly identified parameter turns the "estimate" into the author's assumption.
 
-## The file's priors are all normal: the posterior mode in one call
+## For the opening number, the belief decides
+
+| What we use to estimate $\omega$ | Belief, and its uncertainty | Estimate |
+|:-----------------------------------|:----------------------:|:------------:|
+| the data alone | | [0.062] |
+| the data, and a loose belief | 0.20, ± 0.10 | [0.094] |
+| the data, and a sure belief | 0.20, ± 0.02 | [0.155] |
+
+- The data say little about $\omega$, so the belief has a large weight
+- The sure belief stands in the file of the program, **without a reason**
+
+[Where the data are silent, the prior speaks.]
+
+The answer to a question that many students have: does a long sample not make the prior unimportant? Only where the hill of the likelihood is sharp. On a flat hill, the prior counts even with 220 quarters.
+
+The "prior washes out" result is true for parameters the data identify well (the shock standard deviations here). For weakly identified parameters, more data of the same kind may help little, because the ridge stays flat.
+
+Fernández-Villaverde and Guerrón-Quintana (2021) discuss identification problems in estimated DSGE models.
+
+## The estimate with the priors of the file needs one line
 
 | | $\omega$ | $\alpha_x$ | $\rho_\pi$ | $\rho_g$ | $\rho_x$ | $\sigma_a$ |
-|-------------------------------|:---:|:---:|:---:|:---:|:---:|:---:|
-| prior (normal): mean, s.d. | 0.20, 0.02 | 0.10, 0.05 | 0.30, 0.10 | 0.30, 0.10 | 0.25, 0.0625 | 0.03, 1.80 |
-| maximum likelihood | 0.062 | 0.084 | 0.360 | 0.254 | 0.035 | 0.040 |
-| posterior mode | [0.155] | 0.110 | 0.348 | 0.276 | 0.070 | [0.025] |
+|:-------------------------------|:---:|:---:|:---:|:---:|:---:|:---:|
+| prior: center | 0.20 | 0.10 | 0.30 | 0.30 | 0.25 | 0.03 |
+| prior: uncertainty | 0.02 | 0.05 | 0.10 | 0.10 | 0.0625 | 1.80 |
+| the data alone | 0.062 | 0.084 | 0.360 | 0.254 | 0.035 | 0.040 |
+| the data and the prior | [0.155] | 0.110 | 0.348 | 0.276 | 0.070 | [0.025] |
 
-estimate_Posterior=True maximizes log-likelihood plus log-prior, starting from the same values as the maximum likelihood run. Six of the twelve parameters shown; the notebook prints all of them, with posterior standard errors.
+[Six of the twelve parameters. The one with the weak data and the sure prior, $\omega$, moves most.]
+
+estimate_Posterior=True maximizes log-likelihood plus log-prior, starting from the same values as the maximum likelihood run. Six of the twelve parameters shown; the appendix prints all of them, with posterior standard errors.
 
 The value of the objective at the mode is 2640.56 (log-likelihood plus log-prior). It is not comparable with the maximum likelihood value, because it includes the prior densities.
 
-## Where do the posterior modes land, relative to the priors and the ML estimates?
+## The priors of the file: twelve normal curves
 
-[For each parameter, compare three things: the prior's shape, the maximum likelihood estimate, and the posterior mode.]
-
-[Which parameter do you expect the prior to move most: one with a precise likelihood, or a weakly identified one like $\omega$?]
-
-Students who followed the AR(1) example should say ω: a flat likelihood plus a tight prior (s.d. 0.02 around 0.2).
-
-## The file's normal priors, the ML estimates and the posterior modes 
-
-[Chart: Snowdrop's prior densities (`pdf`) from the file `Ireland2004.yaml`, with our ML estimates (dashed) and posterior modes (solid); Appendix H, Section H.12.]
+[Chart: prior (area), maximum likelihood (dashed), posterior mode (line); Snowdrop, Appendix H, Section H.12.]
 
 Twelve panels, one per parameter. Shaded: the prior density as estimate() evaluates it. Dashed rust: maximum likelihood estimate. Solid blue: posterior mode.
 
@@ -1891,84 +2104,83 @@ Snowdrop draws prior-versus-posterior charts only for MCMC, so the appendix draw
 
 Point at ω (the posterior mode sits deep inside a narrow prior, far from the ML line), at α_π (a prior squeezed at zero) and at σ_a (a prior so wide it looks flat).
 
-## A tight prior decided ω; a flat one decided nothing
+## A narrow prior decides, and a flat one says nothing
 
-- the prior for $\omega$, normal with s.d. 0.02 around 0.2, pulls it from [0.062] to [0.155]
-- the prior for $\alpha_\pi$ has mean 0.000005 and s.d. 0.000001: it **nails** $\alpha_\pi$ at zero before any data are seen
-- the prior for $\sigma_a$ (s.d. 1.8) is flat over every plausible value, yet $\sigma_a$ falls from 0.040 to 0.025, because $\omega$ moved
+| Parameter | Prior in the file | The data alone | With the prior |
+|:-----------------------|:----------------------------------|:---------------:|:---------------:|
+| $\omega$ | center 0.2, very narrow (0.02) | 0.062 | [0.155] |
+| $\alpha_\pi$ | center 0.000005, almost a point | 0.000 | 0.000 |
+| $\sigma_a$ | center 0.03, almost flat (1.8) | 0.040 | [0.025] |
 
-[Some of the file's priors are very tight and some very loose: neither choice is explained, and both shape the results.]
+- $\alpha_\pi$ cannot move: the prior fixed it at zero before the data came
+- the prior of $\sigma_a$ is flat, but the estimate moves. It follows $\omega$: the two work together in the model
 
-Answer to the prediction: ω moves most, as expected.
+[Some priors of the file are very narrow, and some are very wide. The file gives no reason.]
+
+The number ω moves most, as expected.
 
 Normal priors also put probability on negative values and, for persistence parameters, on values above one, which the model rules out (the bounds then cut the distribution off). The next slides replace them with the shapes DSGE studies usually use.
 
-## Match the prior's shape to the parameter's range
+## Match the shape of the prior to the range of the parameter
 
-| Parameters | Range | Usual prior | Our choice (mean, s.d.) |
-|------------------------------------------|---------------|------------------|----------------------------------------|
-| $\omega$, $\alpha_x$, $\alpha_\pi$, $\rho_a$, $\rho_e$ | between 0 and 1 | **beta** | $\omega$ (0.2, 0.1); $\alpha_x$, $\alpha_\pi$ (0.1, 0.05); $\rho_a$, $\rho_e$ (0.85, 0.1) |
-| $\rho_\pi$, $\rho_g$, $\rho_x$ | positive | **gamma** | $\rho_\pi$, $\rho_g$ (0.3, 0.1); $\rho_x$ (0.1, 0.05) |
-| $\sigma_a$, $\sigma_e$, $\sigma_z$, $\sigma_r$ | positive, possibly large | **inverse gamma** | mean = s.d. = 0.03, 0.002, 0.01, 0.003 |
+| Parameters | Range | Usual prior | Our center and uncertainty |
+|:-------------------------------|:----------------|:----------------|:--------------------------------------------|
+| $\omega$ | 0 to 1 | **beta** | 0.2 and 0.1 |
+| $\alpha_x$, $\alpha_\pi$ | 0 to 1 | **beta** | 0.1 and 0.05 |
+| $\rho_a$, $\rho_e$ | 0 to 1 | **beta** | 0.85 and 0.1 |
+| $\rho_\pi$, $\rho_g$; $\rho_x$ | positive | **gamma** | 0.3 and 0.1; 0.1 and 0.05 |
+| $\sigma_a$, $\sigma_e$, $\sigma_z$, $\sigma_r$ | positive | **inverse gamma** | both the same: 0.03, 0.002, 0.01, 0.003 |
 
-[The same mean for $\omega$ (0.2) as the file, but five times wider: the data get a say.]
+[For $\omega$, the center is 0.2 as in the file, but the prior is five times wider. Now the data have a voice.]
 
 This is the convention of Smets and Wouters (2007) and most Bayesian DSGE studies: beta for parameters between 0 and 1, gamma for positive coefficients, inverse gamma for standard deviations (it has a long right tail, so large shocks are not ruled out).
 
 The set builds on the one in Snowdrop's own file distributions.py.
 
-## From a mean and a standard deviation to each distribution's parameters
+## From a center and an uncertainty to a prior in the file
 
-- **beta:** $k = m(1-m)/s^2 - 1$; shapes $mk$ and $(1-m)k$
-- **gamma:** shape $m^2/s^2$, scale $s^2/m$
-- **inverse gamma:** use `inv_gamma1_pdf`, the version Dynare uses
+- **beta:** $k = m(1-m)/s^2 - 1$, and the shapes are $mk$ and $(1-m)k$
+- **gamma:** shape $m^2/s^2$, and scale $s^2/m$
+- **inverse gamma:** use `inv_gamma1_pdf`, as in Dynare
 
-[In this version, `inv_gamma_pdf` and `inv_gamma2_pdf` turn the mean and s.d. into the wrong distribution: plot every prior you use.]
+[Careful: `inv_gamma_pdf` and `inv_gamma2_pdf` build a prior with the wrong mean. Draw every prior that you use.]
 
 Snowdrop takes the mean and standard deviation from the file and computes each distribution's own parameters. Example: the gamma prior for ρ_π with mean 0.3 and s.d. 0.1 has shape 9 and scale 0.033.
 
 The fifth gap from Act I: two of the three inverse-gamma variants mis-handle their inputs, so a prior written as "mean 0.03" is not centred there. The chart on the next slides (plotting each prior from Snowdrop's own density function) is how to catch it.
 
-One more detail: a beta prior has almost no density at zero, so α_π starts at 0.05 instead of its ML value 0. The notebook writes the twelve lines into ireland_conventional.yaml.
+One more detail: a beta prior has almost no density at zero, so α_π starts at 0.05 instead of its ML value 0. The appendix writes the twelve lines into ireland_conventional.yaml.
 
-## With wider, better-shaped priors, how far do the posterior modes move?
+## The usual priors: each in the range of its parameter
 
-[Estimate the posterior mode again with the conventional priors. Compare each mode with the ML estimate and with the prior.]
-
-[Where will $\omega$ land now: near the ML 0.06, the prior mean 0.2, or in between? Will $\alpha_\pi$ stay at zero?]
-
-Give the room a minute with the previous slide's table: the ω prior is now beta(0.2, 0.1), five times wider than the file's.
-
-## Conventional priors, the ML estimates and the posterior modes 
-
-[Chart: our conventional priors (beta, gamma, inverse gamma) from Snowdrop's `pdf`, with our ML estimates (dashed) and posterior modes (solid); Appendix H, Section H.12.]
+[Chart: prior (area), maximum likelihood (dashed), posterior mode (line); Snowdrop, Appendix H, Section H.12.]
 
 The same layout as before. Now every prior lives on the parameter's own range: the betas between 0 and 1, gammas and inverse gammas on positive values, with long right tails.
 
 Point at ω (the posterior mode lands between the ML line and the prior's peak) and α_π (no longer at zero).
 
-## Three columns of estimates: who decided, the data or the prior?
+## Who decided, the data or the prior?
 
 | | $\omega$ | $\alpha_x$ | $\alpha_\pi$ | $\rho_\pi$ | $\rho_g$ | $\rho_x$ | $\rho_a$ | $\rho_e$ | $\sigma_a$ | $\sigma_e$ | $\sigma_z$ | $\sigma_r$ |
 |------------------------------|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | maximum likelihood | 0.062 | 0.084 | 0.000 | 0.360 | 0.254 | 0.035 | 0.947 | 0.963 | 0.040 | 0.0012 | 0.011 | 0.0031 |
-| posterior, file's priors | 0.155 | 0.110 | 0.000 | 0.348 | 0.276 | 0.070 | 0.925 | 0.963 | 0.025 | 0.0009 | 0.012 | 0.0034 |
-| posterior, conventional | [0.094] | 0.078 | [0.031] | 0.353 | 0.262 | 0.039 | 0.930 | 0.955 | 0.031 | 0.0012 | 0.011 | 0.0032 |
-| posterior s.e. / prior s.d. | 0.50 | [0.88] | 0.38 | 0.40 | 0.37 | 0.24 | 0.17 | 0.24 | 0.19 | [0.10] | 0.21 | 0.11 |
+| posterior, priors of the file | 0.155 | 0.110 | 0.000 | 0.348 | 0.276 | 0.070 | 0.925 | 0.963 | 0.025 | 0.0009 | 0.012 | 0.0034 |
+| posterior, usual priors | [0.094] | 0.078 | [0.031] | 0.353 | 0.262 | 0.039 | 0.930 | 0.955 | 0.031 | 0.0012 | 0.011 | 0.0032 |
+| uncertainty after / before | 0.50 | [0.88] | 0.38 | 0.40 | 0.37 | 0.24 | 0.17 | 0.24 | 0.19 | [0.10] | 0.21 | 0.11 |
 
-[A small ratio means the data were informative; a ratio near one means the data said little, and the prior decided.]
+[Last row: a small number means that the data taught us a lot. A number near 1 means that the data said little, and the prior decided.]
 
 The last row compares the uncertainty after seeing the data (the posterior standard error, conventional priors) with the uncertainty before (the prior standard deviation).
 
-Answer to the prediction: ω lands at 0.094, between the ML estimate (0.062) and the prior mean (0.2); α_π moves off its bound to 0.031.
+ω lands at 0.094, between the ML estimate (0.062) and the prior mean (0.2); α_π moves off its bound to 0.031.
 
-## Where the data are silent, the prior speaks, and it can move other parameters
+## Three lessons from the last row
 
-- **informative data:** the policy responses $\rho_\pi$, $\rho_g$ barely move; for the shocks and their persistence, the posterior is **a quarter of the prior's width or less**
-- **silent data:** for $\alpha_x$ the ratio is [0.88]: the posterior is hardly narrower than the prior
-- **spillovers:** when the file's prior pushes $\omega$ up, $\sigma_a$ falls from 0.040 to 0.025: the data pin down a **combination** of the two
+- **the data speak:** the reaction of the Fed to inflation and to growth moves very little. For the persistence of the shocks and their size, a quarter or less of the uncertainty is left
+- **the data are silent:** for $\alpha_x$, the ratio is [0.88]. We know almost as little as before
+- **one prior moves another number:** the prior of the file pushes $\omega$ up, and $\sigma_a$ falls from 0.040 to 0.025. The data fix only the two **together**
 
-[Always report the priors and compare the posterior with them: a careless prior can decide a result that looks like a finding.]
+[Always show the priors, and compare the result with them. A careless prior can look like a finding.]
 
 Ratios 0.10–0.24 for the persistence parameters and the shock standard deviations.
 
@@ -1976,110 +2188,102 @@ Spillovers: ω and σ_a both shape how preference shocks enter the model (throug
 
 The appendix's Your turn for H.12: a tight gamma prior on ρ_π (mean 0.5, s.d. 0.05) pulls ρ_π from about 0.35 to about 0.41, halfway to the prior mean, with a posterior standard error of about 0.03: prior and data both carry information.
 
-## With 220 quarters of data, the prior still matters for some parameters
+## Act V in one table: estimating a DSGE model
 
-["With a long sample, the prior washes out; Bayesian and ML estimates are the same."]
-
-[Only where the likelihood is curved. Along a flat ridge the prior decides at any sample size: with the file's priors $\omega$ is **0.155**, with conventional priors **0.094**, by ML **0.062**.]
-
-The "prior washes out" result is true for parameters the data identify well (the shock standard deviations here). For weakly identified parameters, more data of the same kind may help little, because the ridge stays flat.
-
-Fernández-Villaverde and Guerrón-Quintana (2021) discuss identification problems in estimated DSGE models.
-
-## Act V formula sheet: estimating a DSGE model 
-
-| Idea | Formula / rule | In Snowdrop |
-|---------------------------|------------------------------------------------------|----------------------------------------------|
-| Read the model | `Solver="Klein"`, `Filter="Durbin_Koopman"`, `Smoother="Durbin_Koopman"`, `Prior="Equilibrium"` | `importModel(..., measurement_file_path=...)` |
-| Maximum likelihood | $\widehat{\theta} = \arg\max \log L(\theta)$ | `estimate(model, estimate_ML=True)` |
-| Several starting points | keep the run with the highest log-likelihood | starting values in `estimated_parameters` |
-| At a bound | the standard error is not meaningful | — |
-| Bayes' rule | $\log p(\theta\mid y) = \log L(\theta) + \log p(\theta) + c$ | `estimate(model, estimate_Posterior=True)` |
+| Idea | Formula or rule | In Snowdrop |
+|:--------------------------|:------------------------------------------------------|:---------------------------------------------|
+| Read the model | solver, filter, smoother, and data | `load_model(..., measurement_file_path=DATA)` |
+| Maximum likelihood | the values with the highest $\log L(\theta)$ | `estimate(model, estimate_ML=True)` |
+| Several starts | keep the run with the highest likelihood | first values in `estimated_parameters` |
+| At a limit | the standard error has no meaning | |
+| Bayes | $\log p(\theta\mid y) = \log L(\theta) + \log p(\theta) + c$ | `estimate(model, estimate_Posterior=True)` |
 | Beta prior | $k = m(1-m)/s^2 - 1$; shapes $mk$, $(1-m)k$ | `beta_pdf, m, s` |
 | Gamma prior | shape $m^2/s^2$, scale $s^2/m$ | `gamma_pdf, m, s` |
-| Inverse gamma | Dynare's version | `inv_gamma1_pdf, m, s` |
-| Who decided | posterior s.e. / prior s.d.: small = data, near 1 = prior | compare the tables |
+| Inverse gamma prior | the version of Dynare | `inv_gamma1_pdf, m, s` |
+| Who decided? | uncertainty after / before: small = the data, near 1 = the prior | compare the tables |
 
 A summary to photograph. Quick check: "Two runs give different estimates. Which do you report?" (The one with the higher log-likelihood, after trying more starting points.) "What does a ratio of 0.88 tell you?" (The data said almost nothing; the prior decided.)
 
-## Going further: sample the whole posterior, and smooth the shocks
+## Going further: the whole posterior, and history shock by shock
 
-### Markov chain Monte Carlo
-- report the **whole posterior**, not just its mode
-- the **emcee** sampler (Goodman and Weare, 2010) or adaptive Metropolis–Hastings
+### Draw the whole posterior (MCMC)
+- the program draws many values from the whole hill: the sampler **emcee** (Goodman and Weare, 2010)
 - `SamplingMethod="emcee"`, then `estimate(..., sample=True)`
-- runs take **hours**; check convergence
+- it can take **hours**
 
-### The Kalman smoother
-- `estimate` also returns the smoothed **shocks**, quarter by quarter
-- rebuild history shock by shock: how much of 1980–82 was **policy**?
-- start from `kalman_filter` and `plotDecomposition(..., isKF=True)`
+### Tell history shock by shock
+- `estimate` also gives the hidden **shocks** of each quarter
+- how much of the recession of 1980 to 1982 came from **policy**?
+- start with `kalman_filter` and `plotDecomposition(..., isKF=True)`
 
-Both are left out of the appendix on purpose (user decision): they are the natural next steps.
+Both are left out of the appendix on purpose: they are the natural next steps.
 
 MCMC draws a sequence of parameter values whose distribution approaches the posterior; with Plot=True Snowdrop draws prior and posterior densities and a corner plot of the draws. Herbst and Schorfheide (2016) explain how to check convergence and how many draws are enough.
 
 A historical decomposition is the contribution chart of Act III applied to the data: each quarter's output growth split into the parts due to each shock.
 
-## Bigger models wait in the package, and Snowdrop reads other formats
+## Larger models wait in the package
 
-| Where (in `supplements/`) | What | Why look |
-|--------------------------------|-------------------------------------------------------------|-----------------------------------------|
-| `models/COVID19/ert_model.yaml` | the paper's epidemic model (Eichenbaum, Rebelo and Trabandt) | 64 equations, solved by homotopy |
-| `models/COVID19/sw_model.yaml` | Smets and Wouters (2007) | the estimated responses of Chapter 15 |
-| `models/COVID19/gsw_model.yaml` | the Galí–Smets–Wouters model applied to the lockdowns | a modern medium-scale model |
-| `models/MPAF/model.mod`, `model.yaml` | the IMF's basic Quarterly Projection Model, in Dynare and Snowdrop form | compare two toolboxes on one model |
-| `docs/UserGuide.pdf`, `docs/NumericalAlgorithms.pdf` | every option; the solvers and filters | the real documentation |
+| File, in the folder `supplements` | What it is |
+|:----------------------------------------------|:-----------------------------------------------------------------|
+| `models/COVID19/ert_model.yaml` | the epidemic model of the paper, with 64 equations |
+| `models/COVID19/sw_model.yaml` | Smets and Wouters (2007): the responses of Chapter 15 |
+| `models/COVID19/gsw_model.yaml` | a model of Galí, Smets, and Wouters for the lockdowns |
+| `models/MPAF/model.mod`, `model.yaml` | a model of the IMF for forecasts, for Dynare and for Snowdrop |
+| `docs/UserGuide.pdf` | every option, explained |
+| `docs/NumericalAlgorithms.pdf` | the methods to solve and to filter |
 
-[Read a big model's file first; then simulate it with the tools of Act III. Other Python projects exist too, for example `dolo` and `pydsge`.]
+[Read the file of a large model first. Then simulate it with the tools of Act III.]
 
 The paper's epidemic model runs from snowdrop/src/epidemic/ert.py with its data in supplements/data/COVID19. importModel also reads Dynare (.mod) and IRIS model files, so models from the literature can be tried without rewriting them.
 
-## Re-estimate Ireland on today's data in five steps
+## The model of Ireland with the data of today, in five steps
 
-1. download `GDPC1`, `CNP16OV`, `GDPDEF`, `TB3MS` from FRED (Appendix B)
-2. average the monthly series by quarter
-3. per-capita growth and inflation (log differences); quarterly rate = annual / 400
-4. subtract the means; save `Date`, `obs_g`, `obs_pie`, `obs_r` as a CSV
-5. set `range` and `filter_range`; pass the file as `measurement_file_path`
+1. Take `GDPC1`, `CNP16OV`, `GDPDEF`, and `TB3MS` from FRED (Appendix B)
+2. Turn the monthly series into averages of each quarter
+3. Compute the growth of output per person and inflation (differences of logs). Divide the yearly interest rate by 400
+4. Subtract the averages, and save `Date`, `obs_g`, `obs_pie`, `obs_r` as a CSV file
+5. Change `range` and `filter_range` in the model file, and give the new file as `measurement_file_path`
 
-[Two warnings: from 2009 to 2015 the rate was stuck at **zero**, which a linear rule cannot describe; the pandemic quarters of 2020 are huge **outliers**.]
+[Two warnings: the interest rate was stuck at zero from 2009 to 2015, and the quarters of the pandemic are far from normal.]
 
 A good term project: compare the estimates for 1948–2002 with those for a sample that ends in 2008 or 2019, and discuss which parameters move. The zero lower bound and the 2020 outliers are exactly the "big nonlinear events" where Act III said linear methods struggle.
 
-## Common errors, part 1: installing, files and solving
+## Common errors, part 1: files and simulations
 
 | What you see | Why | What to do |
-|-----------------------------------------------|-----------------------------------------------------------|-----------------------------------------------|
-| `ModuleNotFoundError: No module named 'snowdrop'` | Colab forgets installed packages when the runtime restarts | run the install cell again |
-| pip tries to build NumPy 1.26 and fails | the install cell lost its `--no-deps` | install exactly as in the setup slides |
-| `FileNotFoundError` for a file you just wrote | importing Snowdrop (or its estimation module) moved Python into its folder | `os.chdir(WORK)` |
-| a variable named `pi` gives odd results | it clashes with the constant $\pi$ | rename it (`infl`, `pie`) |
-| `run(..., irf=True)` fails for a nonlinear model | a limitation of this version | simulate with and without the shock and subtract |
-| a simulation drifts with no shock | the starting values are not the steady state | steady state by formula; check residuals of 0.000 |
-| random histories look too smooth | Snowdrop anticipates all future shocks by default | `anticipate=False` |
-| a plausible-looking path | ABLR leaves out exogenous paths in this version | `checkSolution`; use LBJ |
+|:--------------------------------------------|:------------------------------------------------|:-------------------------------------------|
+| `No module named 'snowdrop'` | Colab forgets packages after a restart | run the first cell again |
+| pip tries to build NumPy 1.26, and fails | the first cell has no `--no-deps` | copy the line of Section H.3 |
+| `FileNotFoundError` for a file that you wrote | Snowdrop moved Python into its own folder | `os.chdir(WORK)` |
+| a variable `pi` gives strange results | for the program, it is the number 3.14159 | another name, such as `infl` |
+| `run(..., irf=True)` fails | it does not work for nonlinear models yet | simulate with and without the shock |
+| the model moves without a shock | it does not start at rest | take the steady state from the formula |
+| random histories look too smooth | the households know all future shocks | `anticipate=False` |
+| a good path that is wrong | ABLR leaves out planned changes | `checkSolution`; use LBJ |
 
-The appendix's table of common errors, first half. Each row was met while building the appendix. Ask students to keep this slide open while they work through the notebook.
+The appendix's table of common errors, first half. Each row was met while building the appendix. Students who run the appendix can keep this slide open.
 
-## Common errors, part 2: estimating
+## Common errors, part 2: the estimation
 
 | What you see | Why | What to do |
-|-----------------------------------------------|-----------------------------------------------------------|-----------------------------------------------|
-| nonsense estimates, or "Model calibration failed" | the filter does not support estimation, or a start lies outside its bounds | `Filter="Durbin_Koopman"`; check the bounds |
-| `TypeError: 'NoneType' object is not subscriptable` at the end of `estimate` | no smoother was chosen | `Smoother="Durbin_Koopman"` |
-| a second estimation lists the `std_` parameters twice | Snowdrop keeps a list between runs | clear `est_shocks_names` (our `estimate` helper does); read the model again |
-| estimates change from run to run | the likelihood is flat in some directions | several starting points; keep the highest log-likelihood |
-| an inverse-gamma prior with the wrong mean | `inv_gamma_pdf` and `inv_gamma2_pdf` mis-handle their inputs | `inv_gamma1_pdf`; plot every prior |
-| `algorithm="..."` changes nothing | Snowdrop uses L-BFGS-B when it computes standard errors | nothing to do |
+|:--------------------------------------------|:------------------------------------------------|:-------------------------------------------|
+| strange estimates, or "Model calibration failed" | the filter cannot estimate, or a start is outside its limits | `Filter="Durbin_Koopman"`; check the limits |
+| `'NoneType' object is not subscriptable` | there is no smoother | `Smoother="Durbin_Koopman"` |
+| the second estimation shows `std_` twice | Snowdrop keeps an old list | use our helper `estimate`; read the model again |
+| the estimates change from run to run | the hill is flat | several starts; the highest likelihood |
+| a prior with the wrong mean | two inverse gamma priors have a mistake | `inv_gamma1_pdf`; draw every prior |
+| `algorithm="..."` changes nothing | for standard errors, Snowdrop always takes L-BFGS-B | nothing |
+
+[Every error on these two slides happened when the appendix was written.]
 
 Second half of the appendix's table. The last row is a quirk, not an error: the option is accepted and ignored.
 
-## Why learn DSGE models if they missed the 2008 crisis?
+## Why learn DSGE models if they missed the crisis of 2008?
 
-[A skeptic says: "The DSGE models central banks used before 2008 had no banks and no financial crises. Their core assumptions (rational expectations, representative households) are the problem, so learning to estimate them is learning to be wrong precisely."]
+[A skeptic: "Before 2008, the models of central banks had no banks and no financial crises. We learn to be wrong with precision."]
 
-[Reply: the criticism of the pre-2008 models is fair and contested in its reach. Defenders show that models now include financial frictions and the zero lower bound (Christiano, Eichenbaum and Trabandt, 2018); critics argue the core assumptions still fail (Stiglitz, 2018); a middle view keeps DSGE models as one tool among several (Blanchard, 2018; Lindé, 2018). Either way, what this deck practices (writing a model down, solving it, confronting it with data and checking every result) is how you find out what a model gets wrong.]
+[Reply: the criticism is fair, and economists disagree on how far it goes. New models have financial problems (Christiano, Eichenbaum, and Trabandt, 2018). Critics say that the core still fails (Stiglitz, 2018). Others keep DSGE models as one tool among several (Blanchard, 2018). A model that we test shows us where it is wrong.]
 
 Present both sides fairly; this is a live debate among macroeconomists, and the policy students should know it.
 
@@ -2090,38 +2294,70 @@ Present both sides fairly; this is a live debate among macroeconomists, and the 
 
 Connect to the deck: Act III showed where linear methods fail (big shocks), and Act V showed where data are silent (flat ridges). Knowing the tools is what lets you see those limits.
 
+## Two minutes about one country
+
+[Notebook question 8 · to present after class · 4 minutes]
+
+[When productivity falls in one country, how long does it last, and does output fall with it? Tell the story with one graph and one number.]
+
+1. **Choose.** Take one country, and write what you expect: does a shock last longer there than in the United States, or shorter?
+2. **Look.** Write its name in the first line, and run the three cells one after another.
+3. **Prepare.** Keep one graph. Write the fact, the number, and one event of the country that this model does not explain.
+
+Start it in class and let students finish at home. In the next class, three or four students present, two minutes each. The number rho in the first table is the persistence, and the United States has 0.795. 120 countries work. Some others, such as Vietnam, Pakistan, and Uganda, have no productivity data: then students choose another country.
+
+This question has no answer in the slides. Every student brings a different one.
+
+## Back to 0.19 and 0.06
+
+| Number | Where it comes from | Report it? |
+|:----------|:------------------------------------------------|:--------------------------------------|
+| 0.19 | a search that stopped before the top | no |
+| 0.06 | the highest point that we found, with the data alone | [yes, with its error of 0.06] |
+| 0.09 to 0.16 | the data and a belief | only with the belief |
+
+[The same data gave two answers, because the hill is almost flat: the data say little about this number.]
+
+[We know it because we checked: a second start, the likelihood, the standard error, and the published number.]
+
+Go back to the answers on the board from the first slide. Ask again: which number do you report?
+
+The numbers: 0.193 and 0.062 from the two starts, with likelihoods of 2646.66 and 2648.47 in logs. The standard error of the second one is 0.063. With a loose prior the estimate is 0.094, and with the narrow prior of the file 0.155.
+
+So the honest report has three parts: the estimate 0.06, its standard error, and the sentence that the data say little about ω. The first number is only the place where a search stopped. In a test in Colab, the first run stopped at 0.16 with the same likelihood to two decimals (Section H.11). So even the top is not one point: it is a flat ridge.
+
+The policy numbers of the same model, such as the reaction of the Fed to inflation, are much surer. A model can be good for one question and silent on another.
+
 ## What to remember from this appendix
 
-- **I.** A DSGE model is a list of equations from choices, markets, shocks and policy rules; **solving** it means finding decision rules or a whole path
-- **II.** With expectations, many paths satisfy the equations; **Blanchard–Kahn** says when exactly one stays bounded, and **Newton's method** finds it
-- **III.** Snowdrop turns a **YAML** file into simulations: it reproduced Chapter 13 exactly, the paper's Fig. 1, and the RBC model's responses, but only checks caught its gaps
-- **IV.** The **Kalman filter** turns a state-space model into a **likelihood**; its peak is the estimate and its curvature the precision
-- **V.** Ireland's estimates were reproduced only from a second starting point; **priors** decide where the likelihood is flat, so report them
+- A **DSGE model** is a list of equations from choices, markets, shocks, and policy rules
+- To **solve** it is to find what people do today. Many paths fit, and we need the one that stays
+- **Simulate**, and then check: a known answer, the errors in the equations, a second method
+- The **Kalman filter** turns the model into a likelihood. The top is the estimate, and the width is the uncertainty
+- **Priors** decide where the data are silent. A study must show them
 
 One takeaway per act, in the order of the mind map's branches. Ask students which one surprised them most.
 
-## 
+The thesis of the appendix and of the mind map: solve for the one stable path, let the data speak through the filter, let priors speak only where the data are silent, and check every result.
 
-Walk the five branches in a minute each, clockwise from the top left: Ideas and tools; Solving with expectations; Estimating Ireland (bottom); From model to data; Simulating three models. Then the thesis on the next slide.
+The habit that runs through the appendix: check every result, against a case you can solve by hand, against the residuals of the equations, against a second starting point, against the published numbers. Research software is powerful, and like any tool it is only as reliable as the checks you run on it.
 
-## Solve for the one stable path, let the data speak through the filter, let priors speak only where the data are silent, and check every result 
+##
 
-[Open the Appendix H notebook in Colab and run every model yourself]
+Walk the five branches in a minute each, clockwise from the top left: Ideas and tools; Simulating three models; From model to data; Estimating Ireland (bottom); Solving with expectations. End with the thesis: solve for the one stable path, let the data speak through the filter, let priors speak only where the data are silent, and check every result.
 
-The thesis of the appendix and of the mind map. The habit that runs through it: check every result, against a case you can solve by hand, against the residuals of the equations, against a second starting point, against the published numbers. Research software is powerful, and like any tool it is only as reliable as the checks you run on it.
+## Sources: figures, data and software
 
-## Sources: figures, data and software 
-
-- **Charts by hand (inflation and the cost shock; stable and exploding paths; the convex term; impulse responses; nonlinearity; the Kalman filter; the log-likelihood; prior, likelihood and posterior).** Our computations in [Appendix H](https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html), Sections H.4, H.7–H.10, H.12.
+- **Charts by hand (the curved term; impulse responses; small and large shocks; the hill of the likelihood).** Our computations in [Appendix H](https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html), Sections H.7, H.8, and H.10.
 - **Snowdrop's charts (AS/AD events 1–3; RBC after a technology shock; ten random histories; Ireland's smoothed variables).** Snowdrop's `plot`, restyled in the book's colors; Appendix H, Sections H.6, H.8, H.11.
 - **Replication of the paper's Fig. 1.** Snowdrop's `plotDecomposition`; Goumilevski and Otterson (2025), Fig. 1; Appendix H, Section H.7.
 - **Ireland's data.** U.S. per-capita real GDP growth, GDP-deflator inflation and the three-month Treasury bill rate, 1948Q1–2002Q4, from Ireland (2004), as shipped with Snowdrop (`supplements/data/gpr_1948.csv`).
 - **Estimates and priors charts.** Our maximum likelihood and posterior-mode estimates with Snowdrop; Ireland (2004), Table 1; priors from Snowdrop's `pdf`; Appendix H, Sections H.11–H.12.
-- **Live mini-models (six).** Built for this deck from equations (H.1)–(H.4), (H.7)–(H.10), (H.17)–(H.22) and (H.30) of Appendix H, with the notebook's parameters and random seeds; they reproduce the notebook's printed numbers.
-- **Software.** Snowdrop, commit 47a63b2 of 3 October 2026, [github.com/gumilevskij/Framework](https://github.com/gumilevskij/Framework) (GNU GPL); model files `JLMP98.yaml`, `RBC.yaml`, `RBC1.yaml`, `Ireland2004.yaml`.
+- **Live mini-models (six).** Built for this deck from equations (H.1)–(H.4), (H.7)–(H.10), (H.17)–(H.22) and (H.30) of Appendix H, with its parameters and random seeds; they reproduce the printed numbers of the appendix.
+- **Software.** Snowdrop, commit 47a63b2 of 3 October 2026, [github.com/gumilevskij/Framework](https://github.com/gumilevskij/Framework) (GNU GPL); model files `JLMP98.yaml`, `RBC.yaml`, `RBC1.yaml`, `Ireland2004.yaml`. The class notebook uses pymacro102, with productivity from the Penn World Table 11.0 (Feenstra, Inklaar, and Timmer, 2015).
 - **Book appendix.** [Intermediate Macroeconomics: An Interactive Python Approach, Appendix H: DSGE Modeling with Python](https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html).
 
-## Sources: research cited (A–H) 
+## Sources: research cited (A–H)
 
 - Blanchard, O. (2018). On the future of macroeconomic models. *Oxford Review of Economic Policy* 34(1–2), 43–54.
 - Blanchard, O. J., and Kahn, C. M. (1980). The solution of linear difference models under rational expectations. *Econometrica* 48(5), 1305–1311.
@@ -2140,7 +2376,7 @@ The thesis of the appendix and of the mind map. The habit that runs through it: 
 - Hamilton, J. D. (1994). *Time Series Analysis*. Princeton University Press.
 - Herbst, E. P., and Schorfheide, F. (2016). *Bayesian Estimation of DSGE Models*. Princeton University Press.
 
-## Sources: research cited (I–Z) 
+## Sources: research cited (I–Z)
 
 - Ireland, P. N. (2004). Technology shocks in the New Keynesian model. *Review of Economics and Statistics* 86(4), 923–936.
 - Juillard, M., Laxton, D., McAdam, P., and Pioro, H. (1998). An algorithm competition: first-order iterations versus Newton-based techniques. *Journal of Economic Dynamics and Control* 22(8–9), 1291–1318.
@@ -2152,3 +2388,13 @@ The thesis of the appendix and of the mind map. The habit that runs through it: 
 - Smets, F., and Wouters, R. (2007). Shocks and frictions in US business cycles: a Bayesian DSGE approach. *American Economic Review* 97(3), 586–606.
 - Stiglitz, J. E. (2018). Where modern macroeconomics went wrong. *Oxford Review of Economic Policy* 34(1–2), 70–106.
 - **Textbook.** Jones, C. I. (2024). [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612) W. W. Norton (Chapters 12, 13, 15–17, which this appendix builds on).
+
+## Three questions that the book answers
+
+1. A shock to technology lasts longer: 0.95 is left each quarter, and not 0.8. Do households consume more at once, or less? (Your turn, Section H.8)
+2. A strong belief about one parameter of the Fed: which other estimates of the model move with it? (Your turn, Section H.12)
+3. What do you need to estimate the model with the data of today? (Section H.13)
+
+[Read and run Appendix H online](https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html). The sections have the code and hints.
+
+Leave this slide on the screen at the end. Students who want to go on choose one of the three questions. The first two are exercises of the appendix with an answer, and the third one is a project with five steps.

@@ -5,138 +5,147 @@ The deck: https://quarcs-lab.github.io/macro102-site/slides/appB/
 ## Five sources, three answers to one simple question
 
 [1.28% or 1.11%?]
-[Average yearly growth of U.S. real GDP per person, 2000–2022, depending on where you download it]
+[Growth of real GDP per person in the United States, average for each year from 2000 to 2022]
 
-[FRED, the World Bank and the IMF say 1.28% a year. The Penn World Table says 1.16%, the Maddison Project 1.11%. All five are respected sources. By the end of this deck you will download all five yourself, in a few lines of Python, and know why they differ.]
+[FRED (a data website of the U.S. central bank), the World Bank, and the International Monetary Fund (IMF) say 1.28%. Two research datasets say less: 1.16% in the Penn World Table, and 1.11% in the Maddison Project. All five are respected. Why do they differ, and which number belongs in a report?]
 
-Open with the number. These are the growth rates computed in the last section of the appendix notebook (B.10), data downloaded on 17 October 2026: FRED 1.28, World Bank 1.28, IMF WEO 1.28, Penn World Table 1.16, Maddison 1.11 percent per year, 2000–2022.
+Ask the room first: how fast did income per person grow in the United States since 2000? Where would you look for the number? Collect two or three websites, and leave them on the board.
 
-Ask the room: which number would you put in a report? Most students say "the official one" without knowing which that is. The point of the appendix is that every macroeconomic number has a source, a code, units and a date, and that Python lets you fetch it, check it and record it.
+Then show the number. The growth rates come from Section B.10 of the appendix, with data of 17 October 2026: FRED 1.28, World Bank 1.28, IMF 1.28, Penn World Table 1.16, Maddison Project 1.11 percent a year.
 
-This is a technical appendix, so unlike the chapter decks this one shows code. Every code block is real code from the appendix notebook, and every output is what the notebook printed.
+Ask: which one would you put in a report? The class comes back to this question before the end. The point of the appendix: every number has a source, a code, a unit, and a date, and Python can fetch it, check it, and record it.
 
-## Today: six questions, one per act
+This deck shows code, because the appendix teaches code. The code blocks come from the appendix, sometimes shorter, and the outputs are what the appendix printed.
 
-- **Where do macroeconomic data live?** Who publishes them, four ways in, three ideas.
-- **How do you get U.S. data from FRED?** Three routes: a CSV address, `pandas-datareader`, `fredapi`.
-- **How do the World Bank and IMF libraries work?** `wbgapi` and `imfp`: search, then download.
-- **Can one piece of code reach many agencies?** SDMX, Eurostat and DBnomics.
-- **What if a dataset has no library?** Read its file: Penn World Table, Maddison, Our World in Data.
-- **Why does one number differ across sources?** The comparison, and good habits.
+## Today: six questions, one for each act
+
+- **A map.** Where do macroeconomic data live?
+- **FRED.** How do we get data about the United States?
+- **Agency libraries.** How do the World Bank and the IMF give us their data?
+- **One standard.** Can one piece of code reach many agencies?
+- **Files.** What do we do when a dataset has no library?
+- **One number.** Why does it differ from source to source?
 
 These are the six acts of the deck and the six branches of the mind map on the title slide, read clockwise from the upper left.
 
 The arc goes from the map of sources (Act I), through the tools source by source (Acts II–V), to the payoff (Act VI): putting five sources side by side and learning why they disagree.
 
-Tell students they can follow along in Colab: the badge on the appendix page opens the same notebook. The downloads are live, so their numbers may be more recent than the ones on these slides.
+Students work in the class notebook. The appendix has its own, longer notebook with live downloads, so its numbers may be more recent than the ones on these slides.
 
-## Every tool in this deck is taught the same way, in four steps
+The cards: blue means predict the output before it appears, violet is a task of the class notebook, amber is an error that students really meet, and red and green are a common mistake and the facts.
+
+## Every tool in this deck is taught in the same four steps
 
 1. **What it does**, in one sentence
 2. **The code**, a few lines at a time
-3. **The output** the notebook printed
+3. **The output** that the appendix printed
 4. **The pitfalls**, and how to avoid them
 
 [Guess before the output appears.]
 
-[Run a variation yourself.]
+[An error that people really meet, and its repair.]
 
-[A common error and its fix.]
+[A wrong idea that many students have.]
 
-Explain the legend of the deck before starting.
+[What is true.]
 
-- The blue "Predict the output" cards: before the output appears, students say what they expect (how many rows, what kind of dates, which country is on top). Wrong guesses are the useful ones.
-- The purple "Try it in Colab" cards are the appendix's "Your turn" exercises. The hint is in these notes; the solution idea is on the slide only when it teaches something.
-- The amber "Watch out" cards collect the errors students actually hit: API keys, rate limits, wrong codes, units.
+The cards of the deck. Blue: say what you expect before the output appears, for example how many rows, or which kind of dates. A wrong guess is useful. Amber: an error that students really meet. Red and green: a common mistake, and the facts. A violet slide is a task of the class notebook.
 
-Every code block is copied from the appendix notebook (sometimes with a long comment trimmed). Outputs are copied from the executed notebook: data downloaded on 17 October 2026.
+The code comes from the appendix, sometimes shorter. The outputs are what the appendix printed on 17 October 2026.
 
-# A map of the data 
+## Open your notebook
+
+1. Scan the code, or press the button in the online slides.
+2. Save a copy in your Drive, and run the first cell.
+3. On a [violet] slide, you work: predict, test, explain.
+4. After class, you present one question in two minutes.
+
+[[Open the class notebook in Colab](https://colab.research.google.com/github/quarcs-lab/macro102-site/blob/main/slides/appB/appB-class-notebook.ipynb)]
+
+[Keys: T class version or all slides, S notes and clock, B chalkboard, M menu]
+
+Let everybody open the notebook now, and go on when the first cell has run. It installs the library of the book, so do not leave it for the first question.
+
+The notebook has 8 questions. Each violet slide shows one of them with the same number and the same words. Walk through the room while students work, and collect two answers before you go on. Students write their prediction before they run the cell: a wrong prediction that they can explain is worth more than a right one that they cannot.
+
+In class, press T for the class version. It keeps the slides of the plan and leaves out the others.
+
+window.DECK_CLASS = {"page": "https://quarcs-lab.github.io/macro102-site/notebooks/appB-accessing-macroeconomic-data-with-python.html", "minutes": 90, "notebook": "https://colab.research.google.com/github/quarcs-lab/macro102-site/blob/main/slides/appB/appB-class-notebook.ipynb", "sections": {"B.1": ["A map of macroeconomic data sources", "b.1-a-map-of-macroeconomic-data-sources"], "B.1.1": ["Four ways to get data into Python", "b.1.1-four-ways-to-get-data-into-python"], "B.1.2": ["Three ideas to keep in mind", "b.1.2-three-ideas-to-keep-in-mind"], "B.2": ["Setup", "b.2-setup"], "B.3": ["FRED", "b.3-fred"], "B.3.1": ["Read the CSV file of a series", "b.3.1-way-4-read-the-csv-file-of-a-series"], "B.3.2": ["pandas-datareader", "b.3.2-way-1-pandas-datareader"], "B.3.3": ["fredapi, with a free key", "b.3.3-way-1-fredapi-with-a-free-api-key"], "B.4": ["World Bank: wbgapi", "b.4-world-bank-wbgapi"], "B.4.1": ["A snapshot across all countries", "b.4.1-a-snapshot-across-all-countries"], "B.5": ["IMF: imfp", "b.5-imf-imfp"], "B.6": ["SDMX: one library for many agencies", "b.6-sdmx-one-library-for-many-agencies-sdmx1"], "B.6.1": ["The same code for another agency", "b.6.1-the-same-code-for-another-agency"], "B.7": ["Eurostat: the eurostat package", "b.7-eurostat-the-eurostat-package"], "B.8": ["DBnomics: one door to many providers", "b.8-dbnomics-one-door-to-many-providers"], "B.9": ["Reading data files straight from the web", "b.9-reading-data-files-straight-from-the-web"], "B.9.1": ["The Penn World Table", "b.9.1-the-penn-world-table"], "B.9.2": ["The Maddison Project Database", "b.9.2-the-maddison-project-database"], "B.9.3": ["Our World in Data", "b.9.3-our-world-in-data"], "B.9.4": ["This book's own data files", "b.9.4-this-books-own-data-files"], "B.10": ["One number, many sources", "b.10-putting-it-together-one-number-many-sources"], "B.11": ["Good habits and going further", "b.11-good-habits-and-going-further"], "B.11.1": ["Keep a copy and record your sources", "b.11.1-keep-a-copy-and-record-your-sources"], "B.11.2": ["When a download fails", "b.11.2-when-a-download-fails"], "B.11.3": ["Common errors and how to fix them", "b.11.3-common-errors-and-how-to-fix-them"]}};
+
+# A map of the data
 
 [Act I]
 
-## Most numbers start at a national statistical office, then get collected
+## Most numbers start at a national statistical office, and then others collect them
 
-- **Producers**: national statistical offices, such as the U.S. Bureau of Economic Analysis (BEA) and Bureau of Labor Statistics (BLS), measure GDP, prices and jobs.
-- **Collectors**: FRED, the World Bank, the IMF, the OECD, Eurostat, the ECB and the BIS gather these numbers, check them and put them in one place.
-- **Research datasets**: the Penn World Table and the Maddison Project rebuild the numbers to compare countries and centuries.
-- **You**: one line of Python per series.
+- **Producers** measure GDP, prices, and jobs. In the United States: the Bureau of Economic Analysis (BEA) and the Bureau of Labor Statistics (BLS).
+- **Collectors** put these numbers in one place: FRED, the World Bank, the IMF, the OECD (38 countries), and Eurostat (the European Union).
+- **Research datasets** rebuild the numbers to compare countries and centuries: the Penn World Table and the Maddison Project.
 
-[That is why the same series often appears in several sources, and why the copies can differ.]
+[So the same number appears in many places, and the copies can differ.]
 
 The supply chain of a macroeconomic number. The BEA computes U.S. GDP; FRED copies it within days; the World Bank and the IMF copy it into their cross-country databases; the Penn World Table and Maddison rework it with their own prices and population figures every few years.
 
-Keep this picture in mind: Act VI comes back to it to explain why the five sources in the hook disagree.
+FRED is the website of the Federal Reserve Bank of St. Louis, one of the twelve regional banks of the central bank of the United States. Keep this picture in mind: Act VI uses it to explain why the five sources of the first slide disagree.
 
-## Seven collectors hold the official statistics 
+## Eleven sources hold most of the numbers that we need
 
-| Source | Published by | What it covers | Easiest route |
-|-----------------|----------------------|------------------------------------------------------|-----------------------|
-| **FRED** | St. Louis Fed | over 800,000 series, mostly U.S.; daily to annual | CSV address; `pandas-datareader`; `fredapi` |
-| **WDI** | World Bank | about 1,400 indicators, 217 economies, since 1960 | `wbgapi` |
-| **WEO, IMF Data** | IMF | GDP, inflation, debt for about 190 countries, **with forecasts** | `imfp`; `sdmx1`; DBnomics |
-| **OECD Data Explorer** | OECD | monthly and quarterly data for 38 members | DBnomics; `sdmx1` |
-| **Eurostat** | European Commission | official statistics of the EU | `eurostat`; `sdmx1` |
-| **ECB Data Portal** | European Central Bank | euro-area money, interest and exchange rates | `sdmx1` |
-| **BIS Data Portal** | Bank for International Settlements | policy rates, credit, house prices | DBnomics; `sdmx1` |
+| Source | Published by | What it covers | Way from Python |
+|:--------------------------------|:------------------------------------|:------------------------------------------------|:--------------------------------|
+| **FRED** | Federal Reserve Bank of St. Louis | over 800,000 series, mostly United States | file, two libraries |
+| **World Development Indicators** | World Bank | 1,400 indicators, 217 economies | `wbgapi` |
+| **World Economic Outlook** | IMF | 190 countries, **with forecasts** | `imfp`, `sdmx1`, DBnomics |
+| **Data Explorer** | OECD | monthly data for 38 members | DBnomics, `sdmx1` |
+| **Eurostat** | European Commission | the European Union | `eurostat`, `sdmx1` |
+| **ECB Data Portal** | European Central Bank | money, interest and exchange rates | `sdmx1` |
+| **BIS Data Portal** | Bank for International Settlements | policy rates, credit, house prices | DBnomics, `sdmx1` |
+| **Penn World Table** | University of Groningen | productivity, 185 countries, since 1950 | read its Stata file |
+| **Maddison Project** | University of Groningen | GDP per person since the year 1 | read its Excel file |
+| **Our World in Data** | Oxford, Global Change Data Lab | thousands of charts | read its CSV address |
+| **DBnomics** | Banque de France and partners | copies of many providers | `dbnomics` |
 
-This is the first half of the appendix's map (B.1). Students do not need to memorize it: it is a reference to come back to.
+This is the map of Section B.1. Students do not need to remember it: it is a page to come back to.
 
-Point at the last column: the route from Python. Several sources have more than one route, and Act IV shows that one library (sdmx1) reaches four of them.
+The first seven are collectors of official statistics. The number of indicators and of countries is approximate. The IMF is the only one here with forecasts, which matters in Act III. The research datasets have no library of their own: pandas reads their files (Act V). DBnomics is no producer: it copies many providers.
 
-The IMF's World Economic Outlook is the only one here with forecasts, which matters in Act III.
+Ask: which source has GDP per person in 1870? (Maddison.) Which one compares productivity across countries in 2019? (Penn World Table.)
 
-## Four more sources rebuild or regroup the numbers 
+## There are four ways to get data into Python
 
-| Source | Published by | What it covers | Easiest route |
-|-----------------|----------------------|------------------------------------------------------|-----------------------|
-| **Penn World Table** | University of Groningen | real GDP, capital, jobs, productivity; 185 countries, 1950–2023 | read its Stata or Excel file |
-| **Maddison Project** | University of Groningen | GDP per person and population back to the year 1 | read its Excel file |
-| **Our World in Data** | Oxford and Global Change Data Lab | thousands of charts, each with a CSV download | read its CSV address |
-| **DBnomics** | Banque de France and partners | many providers through one website and one library | `dbnomics` |
+| Way | Example | Watch out |
+|:------------------------------------------|:------------------------------|:-------------------------------------|
+| **1. A library** for one source | `wbgapi`, `imfp`, `fredapi` | libraries change over time |
+| **2. A standard** that many agencies share | `sdmx1` | each dataset has its own key |
+| **3. A collection** of many sources | `dbnomics` | its copy can be months old |
+| **4. A file**, read from its address | FRED, Penn World Table | the address can move |
 
-[The research datasets have no Python library: pandas reads their files directly (Act V).]
+[A **library** is code that other people wrote: install it, and use it. Way 4 needs only **pandas**, the library for tables.]
 
-The second half of the map. The Penn World Table and Maddison are the datasets of the growth chapters (3 to 6). Our World in Data is a chart website built on top of the other sources. DBnomics is not a producer at all: it is a collection that copies many providers.
+This is the idea that organizes the appendix. Every tool in the deck belongs to one of these four ways. FRED can be reached in two of them: way 4 (its CSV address) and way 1 (two libraries).
 
-Ask: which of these would you use for GDP per person in 1870? (Maddison.) For comparing productivity across countries in 2019? (Penn World Table.)
-
-## There are four ways to get data into Python 
-
-| Way | Example in this deck | Good | Watch out |
-|----------------------------|-------------------------------|---------------------------------|----------------------------------|
-| **1. A specialized library** for one source | `wbgapi`, `imfp`, `fredapi`, `eurostat` | easy; search functions; tidy tables | one library per source; libraries change |
-| **2. A general library** that speaks SDMX | `sdmx1` for the ECB, IMF, OECD, Eurostat | the same code for many agencies | you must learn each dataset's key |
-| **3. A collection** of many sources | `dbnomics` | one library and one website | its copy can lag months behind |
-| **4. Read a file** from its web address | FRED CSV, PWT, Maddison, OWID | pandas alone; any file online | you must find the address; it can move |
-
-[Acts II–V walk through all four ways, source by source.]
-
-This is the organizing idea of the appendix. Every tool in the deck belongs to one of these four ways.
-
-FRED is the nice case because it can be reached in two of the ways: way 4 (its CSV address) and way 1 (two specialized libraries).
-
-The trade-off in one sentence: libraries are convenient but each one is a dependency that can change; reading a file needs nothing but pandas, but you must find the address.
+The trade-off in one sentence: a library is convenient, but it can change. A file needs nothing but pandas, but you must find its address.
 
 ## Which way would you use?
 
-[You need (a) India's GDP per person in 1870, (b) the euro–dollar exchange rate every month since 1999, and (c) unemployment in five OECD countries. Which of the four ways fits each?]
+[You need GDP per person of India in 1870, the monthly price of the euro in dollars, and unemployment in five rich countries. Which of the four ways fits each one?]
 
-- (a) **Way 4**: read the Maddison Excel file; there is no library.
-- (b) **Way 2**: `sdmx1` with the ECB's key (or way 3, DBnomics).
-- (c) **Way 3**: DBnomics, which copies the OECD (or way 2, `sdmx1`).
+| You need | A way that fits | Also possible |
+|:--------------------------------------------|:------------------------------------|:-------------------|
+| GDP per person of India in 1870 | way 4: the file of the Maddison Project | |
+| dollars for one euro, every month since 1999 | way 2: the standard, with `sdmx1` | way 3 |
+| unemployment in five rich countries | way 3: the collection, with `dbnomics` | way 2 |
 
-A quick check that the map makes sense. Give 30 seconds, then reveal one answer at a time.
+[Often more than one door is open. Know which doors exist.]
 
-There is often more than one right answer: the point is to know which doors exist. The deck does each of these three downloads later: Maddison in Act V, the ECB exchange rate and the OECD unemployment rates in Act IV.
+Give 30 seconds before the table appears. The deck does each of these three downloads later: the Maddison Project in Act V, the exchange rate and the unemployment rates in Act IV.
 
 ## Why write code when every site has a Download button?
 
-[A skeptic says: "I can click Download and open the file in Excel. Why learn five libraries?"]
+[A skeptic says: "I can press Download and open the file in Excel. Why learn five libraries?"]
 
-[Reply: code is a record. It says exactly which series, which countries and which dates you used; it reruns in seconds when the data are revised; and the same three lines work for 197 countries as for one.]
+[Reply: code is a record. It says which series, which countries, and which dates you used. It runs again in seconds when the data are revised. And the same three lines work for one country or for 197.]
 
-The Devil's advocate of this deck comes early, because it motivates everything else.
+The skeptic of this deck comes early, because the answer is the reason for everything else.
 
 Three arguments for code:
 
@@ -150,71 +159,99 @@ Concede the point that matters: for a one-off look at one series, the website is
 
 `UNRATE`
 
-[U.S. unemployment rate, FRED]
+[Unemployment in the United States, FRED]
 
 `NY.GDP.PCAP.KD`
 
-[GDP per person, constant dollars, World Bank]
+[GDP per person in constant dollars, World Bank]
 
-- Names are vague ("GDP per capita" has seven versions at the World Bank); codes are exact.
-- Find the code first: the source's search box, or a search function in Python.
+- A name is vague: "GDP per capita" has seven versions at the World Bank.
+- A code is exact. Find it in the search box of the website, or with a search function in Python.
 
-[Step one of every download: find the right code.]
-
-The first of three ideas from B.1. The FRED code is the end of the series' web address: fred.stlouisfed.org/series/UNRATE.
+The first of three ideas from Section B.1. Step one of every download: find the right code. The FRED code is the end of the series' web address: fred.stlouisfed.org/series/UNRATE.
 
 The "seven versions" is a preview of Act III, where wb.series.info(q="GDP per capita") returns 7 indicators: current dollars, local currency, constant 2015 dollars, growth, constant local currency, PPP current and PPP constant.
 
 ## Idea 2: read the units before you compute anything
 
-- **Percent or fraction?** 4.2 or 0.042
-- **Dollars or thousands of dollars?** Maddison counts population in thousands, the Penn World Table in millions.
-- **Current or constant prices?** Only constant prices remove inflation.
-- **Monthly, quarterly or annual?** FRED's GDP is quarterly; its unemployment rate is monthly.
-- **Seasonally adjusted or not?**
+- **Percent or a fraction?** 4.2 or 0.042
+- **Dollars, thousands, or millions?** The same for people.
+- **Current or constant prices?** Only constant prices take inflation out.
+- **Each day, month, quarter, or year?** At FRED, GDP is quarterly and unemployment is monthly.
+- **Seasonally adjusted?** This takes out the ups and downs that come back every year.
 
-[A wrong unit gives a wrong answer that looks right.]
-
-The second idea. The population example is real and comes from the notebook outputs in Act V: Zimbabwe in 2022 has a population of 15204.66 in Maddison (thousands of people) and 16.07 in the Penn World Table (millions). Dividing GDP by the wrong one is an error of a factor of 1,000.
+The second idea. The question that follows is about units, so do not say yet which units the Penn World Table and the Maddison Project use.
 
 FRED's notes on every series page state the units, the frequency and the seasonal adjustment. At the World Bank, the units are in the indicator name ("constant 2015 US$").
 
+## One country, two population numbers
+
+[Notebook question 1 · 3.5 minutes]
+
+[Zimbabwe in 2022: the Penn World Table has a real GDP of 48,054 million dollars, and a population of 16.069. The Maddison Project has 15,205 for the same population.]
+
+1. **Predict.** You divide GDP by 15,205. Does Python print about 2,990, about 3, or an error message?
+2. **Test.** Run the cell. Then write **15205** in the place of 16.069, and run it again.
+3. **Explain.** What does your result tell you about the unit of each population?
+
+[**Finished early?** Write both populations in the same unit. By how many people do they differ?]
+
+Say nothing about the units of the two populations: students have to find them. A hint for a quiet room: can a country with a GDP of 48,054 million dollars have 16 people? The cell shows the value of its last line. After the test, ask: how do you get dollars for each person from the second line?
+
+The next slides give the answer. Collect predictions first.
+
+## The result is 3.16: no error message, and the wrong unit
+
+| Population from | Its unit | 48,054 million dollars divided by it |
+|:----------------------------|:----------------|:-------------------------------------|
+| Penn World Table: 16.069 | millions | 2,990 = dollars for each person |
+| Maddison Project: 15,205 | thousands | 3.16 = **thousand** dollars for each person |
+
+[The code runs without an error, so the result is right.]
+
+[Python divides numbers. It does not know their units. A wrong unit gives a wrong answer that can look right.]
+
+Compare with the predictions of the room. Many expect an error message.
+
+The repair: millions of dollars divided by millions of people is dollars for each person. Millions of dollars divided by thousands of people is thousand dollars for each person. So multiply 3.16 by 1,000, or write the population as 15.205.
+
+The extra line of the question: 16.069 minus 15.205 is 0.864 million, or 864,000 people. With the same unit, the two sources still differ: 2,990 against 3,160 dollars. This is the topic of Act VI.
+
+Both outputs are in Act V of the appendix: 16.069056 in the Penn World Table, and 15204.66 in the file of the Maddison Project.
+
 ## Idea 3: numbers are revised, so each download is a vintage
 
-- Statistical offices **revise** their numbers as better information arrives.
-- The growth rate you download today for 2024 may differ from the one published in 2025.
-- Each release is a **vintage**. The IMF even keeps its old forecast editions as separate datasets.
-- So: **always write down when you downloaded your data.**
+| Growth of income per person in China, 2000 to 2019 | Percent a year |
+|:------------------------------------------------------|:----------------------:|
+| Penn World Table, edition 10.0 | [5.2] |
+| Penn World Table, edition 11.0 | [7.2] |
 
-The third idea, and the one most students have never heard of. The output is the last line of the setup cell: the variable TODAY holds the date of the run, and the notebook prints it so that every result can be dated.
+- The same source, country, and years. Only the edition is new.
+- Each edition or download is a **vintage**: the numbers as they were on one day.
+- So write down **when** you downloaded your data.
 
-Vintages come back three times: the IMF's datasets list (WEO_2026_APR_VINTAGE and others) in Act III, the DBnomics copy that lags in Act IV, and the five-source comparison in Act VI.
+[Data: Penn World Table 10.0 and 11.0, real GDP at international prices for each person (`rgdpe / pop`)]
 
-## Setup: install the data libraries once per Colab session
+The third idea, and the one that most students have never heard of. Statistical offices revise their numbers when better information arrives: the growth of 2024 that you download today may differ from the one published in 2025.
+
+China: income per person goes from 4,691 to 12,332 dollars of 2017 in edition 10.0 (the data of Appendix E), and from 4,714 to 17,770 dollars of 2021 in edition 11.0 (the data of Chapter 3). The unit of the dollars changes too, but this alone moves both years by the same factor. Of the 84 countries in both tables, China has the largest rise of its growth rate. For India, the two editions say 6.1 and 6.3 percent.
+
+Vintages come back three times: in the list of datasets of the IMF in Act III, in the old copy at DBnomics in Act IV, and in the five sources of Act VI.
+
+## Setup: install the libraries once in each Colab session, and record the date
 
 - Lines that start with `%` are commands for the **notebook**, not Python.
-- `-q` ("quiet") hides most messages.
-- `--no-deps` keeps Colab's own pandas and requests: `imfp` asks for exact versions that Colab may not have.
+- `-q` hides most messages. `--no-deps` keeps the versions of pandas and requests that Colab has.
 
-[This note is harmless: ignore it.]
+This is the setup of the appendix, a little shorter. The class notebook does not need it: its first cell installs only the library of the book.
 
-Colab has pandas, NumPy and Plotly already; the seven data libraries are not installed. pip installs them from PyPI, the online catalog of Python libraries.
+Colab has pandas, NumPy, and Plotly already. pip installs the seven data libraries from PyPI, the online catalog of Python libraries. It takes about 30 seconds.
 
-The two-line install is deliberate. imfp pins exact versions of pandas and requests; installing it normally would downgrade Colab's pandas. --no-deps tells pip not to touch the dependencies, and Colab's versions work fine.
+imfp asks for exact versions of pandas and requests. A normal installation would replace the pandas of Colab, so --no-deps tells pip to leave the other libraries alone.
 
-The "restart the kernel" note appears twice in the executed notebook (once per %pip line). It can be ignored here.
+The note "you may need to restart the kernel" is harmless here. The variable TODAY gives each result its date, and Act VI uses it for the names of saved files. BOOK_DATA is the address of the data files of this book: Acts V and VI use it.
 
-## Setup: one cell loads the common libraries and records the date
-
-[Each data library is imported in its own section, right where it is first needed.]
-
-The setup cell, trimmed: the notebook version also sets the chart colours, the chart size and readable tick labels for ratio scales (LOG_TICKS), which we skip here.
-
-Two variables matter later. BOOK_DATA is the address of the book's prepared data files (used in Act V and in the fallback of Act VI). TODAY is the download date, used to name saved files in Act VI.
-
-Importing each data library in its own section is a teaching choice: students see which line belongs to which source.
-
-# FRED, three routes 
+# FRED, three routes
 
 [Act II]
 
@@ -222,102 +259,122 @@ Importing each data library in its own section is a teaching choice: students se
 
 fred.stlouisfed.org/series/[UNRATE]
 
-- **FRED** (Federal Reserve Economic Data, St. Louis Fed): over 800,000 series, many of them international too.
-- To find a code, type what you want in the FRED search box.
-- Three routes into Python:
-  - **Way 4**: read the CSV file of a series (no library, no key)
-  - **Way 1**: `pandas-datareader` (several series in one call)
-  - **Way 1**: `fredapi` (the official API, with a free key)
+- **FRED** has over 800,000 series. Many of them are international.
+- Type what you want in its search box. The code is at the end of the address.
+- Three routes lead into Python: a file (**CSV**, a plain text table with commas), a library, and a library with a key.
 
 Open the FRED page of UNRATE live if there is internet in the room. Show the code in the address bar and in the page title, the units and the frequency under the chart, and the Download button.
 
-We try all three routes. The first one is the one used in every chapter notebook of the book.
+FRED means Federal Reserve Economic Data. The three routes: way 4, the CSV file of a series (no library, no key); way 1, `pandas-datareader` (several series in one call); way 1 again, `fredapi` (the official interface, with a free key). The chapters of the book use the first route.
 
-## Route 1: a FRED series is a CSV file at a fixed address
+## Route 1: every FRED series is a CSV file
 
-[`pd.read_csv` reads a CSV file, and it accepts a web address as easily as a file on your computer.]
+[Which dates stand in the last rows: days, months, or years?]
 
-[How many columns will the table have? What will the dates in the last rows look like?]
+[Change the code at the end of the address, and you get any other series.]
 
-CSV: a plain text table, values separated by commas. The address is a fixed beginning plus the series code, so changing UNRATE to any other code downloads that series.
+CSV is a plain text table: values with commas between them. The function read_csv reads a file on your computer or at a web address. The part parse_dates tells pandas that this column holds dates.
 
-parse_dates=["observation_date"] tells pandas that this column holds dates, so charts put them on a time axis. .tail() shows the last five rows, .head() the first five.
+Two columns: the date, and the series with its code as the name. Monthly data have the first day of the month as their date. The value 4.2 is percent of the labor force, seasonally adjusted: this unit is on the page of FRED, and not in the file.
 
-Ask for the prediction: two columns (the date and the series, named after its code); monthly dates on the first day of each month.
+The numbers on the left are the index of pandas: row 0 is January 1948, so row 944 is September 2026. Data downloaded on 17 October 2026.
 
-## Two columns, monthly dates: the last value is 4.2% for September 2026
+## A small function turns three lines into a tool for every series
 
-- The column is named after the code: `UNRATE`.
-- Monthly data are dated on the **first day of the month**.
-- Row 944 is the 945th month: the series starts in January 1948.
+- A **function** is a small machine: give it a code, and it returns the table.
+- The CPI is a **level** of prices, with 100 for the average of 1982 to 1984. It is not inflation.
 
-The output of the notebook, data downloaded 17 October 2026.
+The function is route 1 with a name. It puts the code at the end of the address, reads the file, and gives the date column the short name date. We use it many times in this deck.
 
-The row numbers on the left are pandas' index: row 0 is January 1948, so row 944 is September 2026 (944 months later). Ask students to check: 1948 + 944/12 = 1948 + 78.67, i.e. September 2026.
-
-The value 4.2 is percent of the labor force, seasonally adjusted: the units are on the FRED page, not in the file.
-
-## A small function turns one line into a reusable tool
-
-A function: give it a code, it returns the table, with the long date column renamed to date. We will call it many times in this deck (unemployment, CPI, the 10-year bond in the exercise, GDP per person in Act VI).
-
-The CPI is an index (1982–84 = 100), a price level: 336.298 in September 2026. It is not inflation. That is the next slide.
+The next slide computes inflation from this level.
 
 ## Inflation is the 12-month growth rate of the price level
 
 $$\text{inflation}_t = \left(\frac{\text{CPI}_t}{\text{CPI}_{t-12}} - 1\right) \times 100$$
 
-- `.shift(12)` moves the column down by 12 rows, so each row sees the value of 12 months earlier.
-- The formula on the slide and the line of code are the same thing.
+- `.shift(12)` moves the column down by 12 rows, so each month sees the same month one year before.
+- The first 12 rows of the result are empty. Python writes `NaN` there.
 
-[What will the inflation column hold in the first 12 rows of the table?]
+The CPI is a price level: 336.298 in September 2026, with 100 for the average of 1982 to 1984. Inflation is its growth. Ask before the second point appears: what stands in the first 12 rows? They have no month one year before, so the result is NaN, "not a number".
 
-The predict question: the first 12 rows have no value 12 months earlier, so .shift(12) gives NaN ("not a number", pandas' mark for a missing value), and so does the inflation rate. Inflation starts in January 1948 + 12 months.
+The function read_fred is route 1 with a name: it puts the code into the address of the last core slide, reads the file, and gives the date column the short name date.
 
 Why 12 months: with monthly data, comparing with the same month a year earlier removes seasonal patterns and gives the rate that the news reports.
 
-## `merge` lines up two series by date in one table
+## `merge` puts two series side by side, matched by date
 
-merge(..., on="date") keeps the months present in both tables and puts the columns side by side. The rename gives readable names for the chart legend; the filter keeps 1960 onward.
+[September 2026: unemployment was 4.2 percent, and prices were 3.7 percent higher than one year before.]
 
-Point at the last row: September 2026, unemployment 4.2 percent, inflation 3.72 percent over the past 12 months.
+The part on="date" keeps the months that are in both tables, and puts the columns side by side. rename gives names that people can read in the legend of the chart. The last line keeps the months since 1960.
 
-## Plotly wants long tables: `melt` stacks the columns 
+## Plotly wants a long table: `melt` stacks the columns
 
-**Wide**: one column per series
+**Wide**: one column for each series
 
 | date | Unemployment | Inflation |
 |------------|:-----:|:-----:|
+| 2026-08-01 | 4.1 | 3.35 |
 | 2026-09-01 | 4.2 | 3.72 |
 
-**Long**: one row per date *and* series
+**Long**: one row for each date *and* series
 
 | date | series | percent |
 |------------|------------|:-----:|
+| 2026-08-01 | Unemployment | 4.1 |
 | 2026-09-01 | Unemployment | 4.2 |
+| 2026-08-01 | Inflation | 3.35 |
 | 2026-09-01 | Inflation | 3.72 |
 
-[Long format lets `px.line(..., color="series")` draw one line per series.]
+[Plotly draws one line for each name in the column `series`.]
 
-Wide versus long is the most useful reshaping idea in the appendix; it comes back for the World Bank (one column per year) and in Act VI.
+id_vars stays as it is. Every other column becomes pairs of a name and a value. The names after var_name and value_name are ours.
 
-id_vars stays as it is; every other column becomes a pair of (series name, value). The names var_name and value_name are ours.
+Wide and long tables are the most useful idea about the form of a table in this appendix. The data of the World Bank arrive in the wide form, with one column for each year.
 
-The numbers are the last row of the previous output.
+## A few more lines print the latest month and draw the chart
 
-## One more cell prints the latest month and draws the chart
+[`dropna()` leaves out rows with an empty cell, and `iloc[-1]` takes the last row.]
 
-.dropna() drops rows with a missing value; .iloc[-1] takes the last row. The f-strings format the date as "September 2026" (%B %Y) and the numbers with one decimal (:.1f).
+An f-string is a text with values inside curly brackets. The part :%B %Y writes the date as "September 2026", and :.1f writes a number with one decimal.
 
-The notebook also moves the legend above the chart (fig.update_layout), trimmed here.
+The appendix prints inflation too (3.7 percent), and it moves the legend above the chart. The chart comes after question 2.
 
-## U.S. unemployment and inflation
+## The highest month, or the year?
 
-[When were inflation and unemployment at their highest since 1960?]
+[Notebook question 2 · 3.5 minutes]
 
-Collect guesses. Students usually know the 2020 unemployment spike and the 2022 inflation; fewer know that inflation was far higher around 1980.
+[In April 2020, unemployment in the United States was 14.8 percent. A table with one number for each year has the average of the twelve months.]
 
-## Two series, one line of code each, sixty-six years of history 
+1. **Predict.** Which number does this table have for 2020: about 14, about 11, or about 8 percent?
+2. **Test.** Run the cell. Then write **mean** in the place of max, and run it again.
+3. **Explain.** Both numbers are correct. When do you need the highest month, and when the average?
+
+[**Finished early?** Write **"Germany"** as the country. How large is the difference between max and mean there?]
+
+The table months has one row for each month of 2020 and 2021. The part .loc["2020"] keeps the twelve months of 2020, and max() takes the largest one. Students change one word.
+
+The next slides give the answer. Collect predictions first.
+
+## One year, two correct numbers: 14.8 percent in April, 8.1 percent on average
+
+| Unemployment in 2020, percent | The highest month | The average of the year |
+|:------------------------------|:-------------------:|:--------------------:|
+| United States | [14.8] | [8.1] |
+| Germany | 3.9 | 3.65 |
+
+- The highest month shows how deep a shock is.
+- The average fits other yearly numbers, such as GDP.
+- Before you compare two tables, look at their dates: days, months, quarters, or years?
+
+[A number without its frequency is only half a number.]
+
+Compare with the predictions of the room. In the United States, unemployment was 3.5 percent in February 2020, 14.8 in April, and 6.7 in December. The average of the twelve months is 8.1.
+
+A yearly table is not wrong, and neither is a monthly one. A headline of April 2020 and a yearly report about 2020 can both be correct.
+
+The extra line of the question: in Germany, the two numbers are 3.9 and 3.65, because unemployment moved little. A slide for home in Act IV comes back to the reason.
+
+## Two series, one line of code each, sixty-six years of history
 
 [Data: U.S. Bureau of Labor Statistics through [FRED](https://fred.stlouisfed.org/), [`UNRATE`](https://fred.stlouisfed.org/series/UNRATE) and [`CPIAUCSL`](https://fred.stlouisfed.org/series/CPIAUCSL), seasonally adjusted; inflation is our 12-month percent change. Topics of Chapters 7, 8 and 12 of Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)]
 
@@ -325,191 +382,185 @@ How to read it: monthly data since January 1960, both in percent. Hover to read 
 
 Do live: zoom into 1973–1983 (the Great Inflation and the Volcker disinflation), then into 2019–2023 (the pandemic spike in unemployment and the inflation surge that followed).
 
-## Inflation peaked around 1980; unemployment spikes in every recession
+## Inflation was highest in 1980, and unemployment jumps in recessions
 
-- Inflation peaked in the 1970s and early 1980s, fell for decades, and jumped again in 2021–2022.
-- Unemployment spikes in every recession; April 2020 (the pandemic) is the highest in the chart.
-- Latest month in the download: unemployment [4.2%], inflation [3.7%] (September 2026).
+| United States, percent | Inflation | Unemployment |
+|:------------------------------------|:-----------:|:-----------:|
+| March 1980: the highest inflation | [14.6] | 6.3 |
+| April 2020: the highest unemployment | 0.3 | [14.8] |
+| June 2022: prices rise again after the pandemic | 9.0 | 3.6 |
+| September 2026: the latest month | 3.7 | 4.2 |
 
-[Two series, one line of code each: the CSV route needs no library and no registration.]
+- Inflation fell for decades after 1980, and it jumped again in 2021 and 2022.
+- Unemployment jumps in every recession, and then it falls slowly.
 
-These are the "What to notice" points of the appendix. The economics of each line is in the chapters: unemployment in Chapter 7, inflation in Chapter 8, the two together in Chapter 12.
+[Two series, one line of code each: no library and no key.]
 
-The route is the one used by every chapter notebook in this book, because it needs nothing but pandas.
+The highest and the latest numbers since 1960, read from the graph. Inflation is the change of the price level over 12 months. The economics is in the chapters: unemployment in Chapter 7, inflation in Chapter 8, and both together in Chapter 12.
 
 ## Route 2: `pandas-datareader` asks for several series in one call
 
-[It reads FRED (and a few other sources) and lines the series up by date for you.]
+[You **install** `pandas-datareader` with a hyphen, and you **import** `pandas_datareader` with an underscore. A Python name cannot have a hyphen.]
 
-DataReader(list of codes, "fred", start=...) returns one table with one column per code, indexed by the date (the column DATE). Quarterly data are dated on the first day of the quarter.
+The library reads FRED and a few other sources, and it puts the series side by side by date. GDPC1 is real GDP, and PCECC96 is real consumption. Both are quarterly, in billions of dollars of 2017, so the ratio has no unit. A quarter has its first day as the date.
 
-The ratio is the consumption share of GDP: about 0.69 in every recent quarter (0.687835 in 2026 Q2), the well-known fact that consumption is about two thirds of GDP (Chapter 2). Both series are in billions of chained 2017 dollars, so the ratio is a pure number.
+Consumption is about 69 percent of GDP in each of these quarters: the well-known fact that it is about two thirds (Chapter 2).
 
-## You install with a hyphen, but import with an underscore
+The hyphen is a classic error of beginners. Python reads import pandas-datareader as "pandas minus datareader" and stops with a SyntaxError. The same happens with sdmx1, which you import as sdmx.
 
-[`%pip install pandas-datareader`, then `import pandas-datareader`.]
+## Get a free key, and store it outside the notebook
 
-[Python names cannot contain hyphens. You **install** `pandas-datareader` and **import** `pandas_datareader`. The same happens with `sdmx1`, which you import as `sdmx`.]
-
-A classic beginner error: import pandas-datareader is read by Python as "pandas minus datareader" and fails with a SyntaxError.
-
-The name on PyPI and the name in Python often differ. Two more examples from this appendix: pip install sdmx1 → import sdmx; pip install wbgapi → import wbgapi as wb (here only a nickname is added).
-
-## Route 3: `fredapi` uses FRED's official API, with a free key
-
-- An **API** (application programming interface) is a web address designed for programs rather than people.
-- `fredapi` can also **search** FRED from Python.
-- It needs an **API key**: a personal password for programs, 32 letters and digits, free.
+[An **API** is a web address made for programs. An **API key** is a personal password for a program.]
 
 **Get a key**
 
-1. Create a free FRED account.
-2. Request a key on the API keys page.
+1. Create a free account at FRED.
+2. Ask for a key on the page for API keys. It has 32 letters and digits.
 
 **Store it in Colab**
 
-3. Key icon (*Secrets*) → *Add new secret*: `FRED_API_KEY`.
-4. Paste the key; switch on *Notebook access*.
+3. Press the key icon in the left bar (*Secrets*), and add a secret with the name `FRED_API_KEY`.
+4. Paste the key, and switch on *Notebook access*.
 
-Walk through the steps; do not show a real key. The account is at fred.stlouisfed.org, the key at fredaccount.stlouisfed.org/apikeys.
+[Never put a key on a slide or in a picture of your screen. Whoever sees it can use it.]
 
-Colab Secrets live in the left sidebar under the key icon. A secret is stored with the user's Google account, not inside the notebook file, so sharing the notebook does not share the key.
+API means application programming interface. The page for keys is fredaccount.stlouisfed.org/apikeys. Do not show a real key on the screen.
 
-## The key is read from Colab Secrets, never typed into the notebook
+A secret is stored with the account of the user, and not inside the notebook. So you can share the notebook, and the key stays with you.
 
-[`try:` runs a block; `except:` says what to do if it fails, instead of stopping with an error.]
+## Route 3: `fredapi` can also search FRED, and it needs a free key
 
-Read it top to bottom:
+[Our run had no key, so the cell printed the message and went on. `try` runs a block, and `except` says what to do when it fails.]
 
-1. Start with no key.
-2. Try to read the secret. Outside Colab, or without a secret called FRED_API_KEY, this fails, and the except block prints a message.
-3. Only if a key was found, connect to FRED, search for "real gross domestic product per capita", print the ten most popular matches (title, frequency, units, popularity), and download real GDP since 2020.
+Read the code from top to bottom. It tries to read the secret. Outside Colab, or without a secret of this name, this fails, and the except block prints a message. Only with a key does it connect to FRED and search. So the notebook runs for everybody.
 
-The if makes the notebook run for everybody, key or no key.
+The appendix was run without a key, so we have no output of the search to show.
 
-## Our run had no key, so the cell skipped politely
+## A key belongs to a person, and a notebook belongs to everyone who gets it
 
-- The notebook was executed outside Colab, without a secret: the `except` branch ran.
-- With a key, the cell prints the ten most popular FRED series matching the search, then the last values of `GDPC1`.
+Some websites ask for a **key**: a personal password for a program. The key of FRED is free.
 
-[Never paste a key into a notebook you share: anybody who sees it can use it. Never put one on a slide or in a screenshot either.]
+[I paste my key into the notebook while I test. I will delete it later.]
 
-This is honest output: the website version of the notebook was built without a key, so we cannot show the search results here. Students who add a key in Colab will see a table of matching series.
+[Notebooks are copied, shared, and saved with their history. Whoever sees the key can use it under your name. From the first run, keep it in **Colab Secrets**, the key icon in the left bar.]
 
-If a key leaks (in a shared notebook, a GitHub repository, a screenshot), delete it on the FRED API keys page and request a new one.
-
-## Pasting a key into a cell is not "just for now"
-
-[It is fine to paste my API key into the notebook while I test; I will delete it later.]
-
-[Notebooks are copied, shared and saved with their history. Anyone who sees the key can use it under your name. Keep it in Colab Secrets from the first run.]
+FRED gives a key to people who use its official interface, for example with the library fredapi.
 
 The habit matters more than the FRED key itself: later in their careers students will hold keys to paid services and private databases.
 
-Rule of thumb: a key belongs to a person, a notebook belongs to everyone who receives it.
+A secret is stored with the account of the user, and not inside the notebook. If a key gets out, delete it on the website and ask for a new one.
 
-## Three routes to FRED: pick by what you need 
+## Three routes to FRED give the same data: choose by what you need
 
-| Route | Needs | Strength | Use it when |
-|------------------------|---------------------|-----------------------------------|----------------------------------|
-| **CSV address** (way 4) | pandas only | no library, no key, always works | one series at a time; the book's choice |
-| **`pandas-datareader`** (way 1) | one library | several series, aligned by date | a few series you want in one table |
-| **`fredapi`** (way 1) | a free key | search, metadata, the official API | you search for codes from Python |
+| Route | Needs | Use it when |
+|:------------------------------------|:------------------------|:------------------------------------|
+| **CSV address** (way 4) | only pandas | you want one series at a time |
+| **`pandas-datareader`** (way 1) | one library | you want several series in one table |
+| **`fredapi`** (way 1) | a library and a free key | you search for codes from Python |
 
-[Same data, three doors: the CSV route is the simplest and the one every chapter notebook uses.]
+[The chapters of this book use the first route: no library, no key.]
 
-A summary to photograph. All three return the same numbers: they read the same FRED database.
+A slide to photograph. All three routes read the same database, so they return the same numbers.
 
-FRED also has an official API without a library (a web address with your key), but that is what fredapi wraps for you.
+FRED also has an official interface without a library, a web address with your key. The library fredapi does this for you.
 
-## Daily or monthly? Check the dates of what you download
-
-[Use `read_fred` to download the 10-year Treasury yield (`DGS10`) and the federal funds rate (`FEDFUNDS`). Print the last rows of each. Which one is monthly, and which one is daily?]
-
-The "Your turn" of B.3. Hint: bond = read_fred("DGS10") and then bond.tail(). Look at the dates in the first column: consecutive working days, or the first day of each month? The FRED page of each series states its frequency.
-
-Answer: DGS10 is daily (business days), FEDFUNDS is monthly. The lesson: the frequency lives in the dates, so look at them before merging two series.
-
-# Agency libraries 
+# Agency libraries
 
 [Act III]
 
-## The World Bank's own library searches before it downloads
+## The library of the World Bank searches before it downloads
 
-- **World Development Indicators** (WDI): about 1,400 indicators for 217 economies, mostly annual since 1960.
-- The standard source for comparing countries over time.
-- `wbgapi`, written by the World Bank, imported as `wb`.
-- The workflow: **search** the indicator → **find** the country codes → **download** → **reshape**.
+- **World Development Indicators:** about 1,400 indicators for 217 economies, most of them yearly since 1960.
+- The library is `wbgapi`, written by the World Bank.
+- Four steps: **search** the indicator, **find** the codes of the countries, **download**, and change the **form** of the table.
 
 This is way 1: a specialized library. Its advantage over reading files: search functions and tidy tables.
 
-The four steps of the workflow are the four next slides.
+This is the standard source for comparing countries over time. The next slides take the four steps one after another.
 
-## Search the indicator names first
+## Seven codes for GDP per capita: which one?
 
-q= searches the indicator names. Seven indicators measure "GDP per capita" in different ways: current or constant dollars (with or without inflation), local currency units (LCU), growth rates, and PPP (purchasing power parity).
+[LCU: the money of each country. PPP: the same prices in every country.]
 
-Next slide: which one should we pick?
+[Five countries since 1960: which code?]
 
-## Which of the seven codes measures growth over time?
+[`NY.GDP.PCAP.KD`: no inflation, and the same unit for all countries.]
 
-[You want to compare how fast GDP per person grew in five countries since 1960. Which code do you pick, and why?]
+The letter q stands for the words of the search. LCU means local currency unit. PPP means purchasing power parity: the same prices in every country.
 
-- `NY.GDP.PCAP.KD`: **constant 2015 U.S. dollars** remove inflation, so changes are real growth.
-- Current dollars (`.CD`) mix real growth with inflation and exchange-rate swings.
-- For comparing *levels* across countries in one year, use PPP (`NY.GDP.PCAP.PP.KD`); we do that next.
+Give the room 20 seconds. The common wrong answer is .CD, the first in the list. Current dollars mix real growth with inflation and with changes of the exchange rate.
 
-Give the room 20 seconds. The common wrong answer is .CD, the first in the list.
+The growth series .KD.ZG is also possible for growth from one year to the next. For a chart of levels over time we want .KD on a ratio scale, where the slope is the growth rate. Constant LCU gives the same growth, but then each country has another unit. To compare living standards across countries in one year, take PPP: `NY.GDP.PCAP.PP.KD`.
 
-The growth-rate series .KD.ZG is also tempting; it is fine for year-to-year growth, but for a chart of levels over time we want .KD on a ratio scale, where the slope is the growth rate.
+## How many countries match one word?
 
-The PPP version is the right measure for comparing living standards across countries (Chapter 2 of Jones explains why market exchange rates mislead).
+[Notebook question 3 · 3 minutes]
 
-## Countries have three-letter codes; search them too
+[You want data about Guinea, in West Africa. A program searches the names of all countries, as the library of the World Bank does.]
 
-[How many economies will match "Korea"?]
+1. **Predict.** How many countries have the word Guinea in their name: 1, 2, or 4?
+2. **Test.** Run the cell: it searches for Korea. Then write **Guinea** in the place of Korea.
+3. **Explain.** Your program takes the first country of the list. What goes wrong, and what is safer than a name?
 
-[Two Koreas: `KOR` (South, high income) and `PRK` (North, low income). Check the name, not just the word.]
+[**Finished early?** Search for **Niger**, and then for **Dominica**. Who comes along?]
 
-wb.economy.info searches the economy names and returns the code, the region (EAS = East Asia and Pacific) and the income level (HIC = high income, LIC = low income).
+The third line asks each name: do you contain this word? The last line keeps the rows with the answer yes. Let students write the names of the countries that they expect before they run the cell.
 
-The same trap exists elsewhere: "Congo" matches two countries (Congo, Dem. Rep. and Congo, Rep.). Codes are precise; names are not (Idea 1).
+The next slides give the answer. Collect predictions first.
+
+## Four countries have Guinea in their name, and each one has its own code
+
+| Search | What comes back |
+|:--------------|:------------------------------------------------------------------------|
+| Guinea | `GNQ` Equatorial Guinea, `GIN` Guinea, `GNB` Guinea-Bissau, `PNG` Papua New Guinea |
+| Korea | `KOR` South Korea, `PRK` North Korea |
+| Niger | `NER` Niger, `NGA` Nigeria |
+
+- The first country of the list was Equatorial Guinea, and not Guinea.
+- At the World Bank, `wb.economy.info(q="Guinea")` does this search.
+
+[Search with a name, and download with a code.]
+
+Compare with the predictions of the room. Papua New Guinea is not even in Africa.
+
+The list of the class notebook is in alphabetical order, so a program that takes the first match gets Equatorial Guinea. Nothing in the result says that it is the wrong country.
+
+The extra line of the question: Niger also finds Nigeria, and Dominica also finds the Dominican Republic.
+
+## A search for Korea finds two countries
+
+- `KOR` is South Korea, with high income (`HIC`). `PRK` is North Korea, with low income (`LIC`).
+- `EAS` is the region: East Asia and the Pacific.
+- Each source writes names in its own way: here South Korea is "Korea, Rep.".
+
+[Check the whole name, and not only one word of it.]
+
+The function searches the names of all economies. It returns the code, the name, the region, and the income group.
+
+The slide cuts the long name of North Korea. The word Congo has the same problem: it finds Congo, Dem. Rep. and Congo, Rep.
 
 ## One call downloads one indicator for five countries
 
-- `time=range(1960, 2030)`: every year available in that range.
-- `numericTimeKeys=True`: years as numbers (`2020`), not text (`"YR2020"`).
-- `labels=True`: adds the country names.
+[A wide table: one row for each country, one column for each year. In 1960, South Korea was poorer than Brazil.]
 
-range(1960, 2030) asks for 1960 to 2029; years without data are simply not returned, so asking a little beyond today is safe and future-proof.
+The call has the code of the indicator, the codes of the countries, and the years. The range goes to 2029: years without data do not come back, so it is safe to ask for more. The part numericTimeKeys=True gives the years as numbers, and labels=True adds the names of the countries.
 
-.iloc[:, :6] selects all rows and the first six columns, so the table fits on screen: the country name and five years.
+The output is cut after 1962. The values are constant dollars of 2015: about 1,038 in South Korea and 2,604 in Brazil in 1960.
 
-## The table is wide: one row per country, one column per year
+## `melt` again, and then a chart on a ratio scale
 
-[In 1960 Korea's GDP per person (about \$1,038) was below Brazil's (about \$2,604), in constant 2015 dollars.]
+- `melt` turns each column of a year into rows, as for FRED.
+- `log_y=True` draws a **ratio scale**: the same distance up is the same ratio, so the same slope is the same growth rate.
 
-The output, trimmed to the first rows of the continuation block. The index is the economy code; the backslash at the end of the first block means "the table continues below".
+The ratio scale is explained in Appendix A, Section A.5.5, and in Chapter 3. The appendix also sets the names of the axes and the numbers on them (100, 300, 1,000, and so on).
 
-Wide tables are how the World Bank thinks (a spreadsheet with years across). Plotly needs long tables, so the next step is melt, exactly as for FRED.
+## Which of the five economies grew fastest since 1960?
 
-The Korea–Brazil comparison sets up the chart: by the end of the period the order is reversed.
+[Brazil, China, India, South Korea, or the United States? And how can you see it on a ratio scale?]
 
-## `melt` again, then a ratio-scale chart
+Ask for one country and one reason. The reason that we want: on a ratio scale, the steepest line grew fastest, whatever its level.
 
-melt with id_vars="Country" turns every year column into rows. .dropna() drops the country-years without data.
-
-log_y=True puts the vertical axis on a ratio (log) scale: equal vertical distances are equal ratios, so equal slopes mean equal growth rates (Appendix A, Section A.5.5, and Chapter 3). LOG_TICKS gives readable tick labels (100, 300, 1,000, ...).
-
-The data run from 1960 to 2025 in this download.
-
-## GDP per person in five economies
-
-[Which of the five economies grew fastest since 1960, and how can you tell on a ratio scale?]
-
-Ask for one country and one reason. The reason we want: on a ratio scale, the steepest line grew fastest, whatever its level.
-
-## On a ratio scale the steepest line grew fastest 
+## On a ratio scale the steepest line grew fastest
 
 [Data: World Bank, [World Development Indicators](https://databank.worldbank.org/source/world-development-indicators), [`NY.GDP.PCAP.KD`](https://data.worldbank.org/indicator/NY.GDP.PCAP.KD) (constant 2015 U.S. dollars), downloaded with `wbgapi`. Growth across countries: Chapter 3 of Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)]
 
@@ -517,52 +568,49 @@ How to read it: GDP per person in constant 2015 dollars, ratio scale, 1960–202
 
 Do live: isolate Korea and Brazil to show the crossing; then China and India.
 
-## China and Korea grew fastest; Brazil slowed after 1980
+## China and South Korea grew fastest, and Brazil slowed down after 1980
 
-- China's and Korea's lines are the **steepest**: their incomes grew fastest.
-- Brazil's line is much **flatter after 1980**: its income per person grew slowly.
-- Korea started below Brazil in 1960 and is now far above it.
+| Growth of GDP per person, percent a year | 1960 to 1980 | 1980 to 2025 | 1960 to 2025 |
+|:-----------------------------------------|:-----------:|:-----------:|:-----------:|
+| China | 3.0 | 8.0 | [6.4] |
+| South Korea | 7.2 | 5.0 | [5.7] |
+| India | 1.2 | 4.2 | 3.3 |
+| Brazil | 4.7 | [0.9] | 2.1 |
+| United States | 2.5 | 1.8 | 2.0 |
 
-[One call, five countries, sixty-six years: the World Bank library does the search, the download and the labels.]
+- South Korea was poorer than Brazil in 1960. It passed Brazil in 1986.
+- The distance between two lines is a ratio, and not a number of dollars.
 
-The "What to notice" of B.4. The economics of why some countries grow fast is in Chapters 3 to 6.
-
-A reading caution worth repeating: the vertical distance between two lines on a ratio scale is a ratio, not a dollar gap.
+The numbers are average growth rates, computed from the data of the graph (constant dollars of 2015). Why some countries grow fast is the topic of Chapters 3 to 6.
 
 ## A snapshot: two indicators for every country in one year
 
-- `"all"`: every economy. `skipAggs=True`: leave out groups such as "World" or "Euro area".
-- `columns="series"`: one column per indicator (instead of one per year).
+- `"all"` asks for every economy. `skipAggs=True` leaves out groups such as "World".
+- `columns="series"` gives one column for each indicator.
 
-Two indicators at once: GDP per person at PPP (constant 2021 international dollars), the right measure for comparing living standards, and life expectancy at birth.
+Two indicators in one call: GDP per person at PPP, in constant international dollars of 2021, and life expectancy at birth in years. PPP is the right measure to compare living standards.
 
-Without skipAggs, the table would also hold dozens of regional and income-group aggregates, which would show up as giant dots in a scatter plot.
+Without skipAggs, the table would also have regions and income groups, and each of them would be a point of the graph. The rows come in reverse order of the codes, which does not matter for a graph with points.
 
-## 197 countries have both numbers for 2023
+The code on the slide is a little shorter than the one of the appendix, which renames the columns one by one.
 
-[The rows come in reverse alphabetical order of the code; order never matters for a scatter plot.]
+## `merge` adds the income group of each country
 
-197 economies after dropping those with a missing value. The World Bank uses "economies" because some (West Bank and Gaza, Hong Kong SAR) are not countries.
+[A dictionary turns codes into names. The two tables meet at the code of the country: 73 + 58 + 46 + 20 = 197.]
 
-Units: gdp_pc_ppp is in constant 2021 international dollars; life expectancy in years.
+wb.economy.DataFrame lists every economy with its region and its income group. The function map looks up each code in the dictionary.
 
-## Merge in each country's income group
+The parts left_index and right_index tell merge to match the two tables by their index, the code with three letters.
 
-wb.economy.DataFrame lists every economy with its region and income group. A dictionary turns the World Bank's codes into readable names, and .map applies it.
-
-merge(left_index=True, right_index=True) matches the two tables on their index, the three-letter economy code.
-
-73 + 58 + 46 + 20 = 197: every country in the snapshot got a group.
-
-## Richer countries live longer
+## Do people in richer countries live longer?
 
 [As income rises, does life expectancy rise steadily, faster and faster, or more and more slowly?]
 
-[Sketch the shape of the cloud of 197 countries before you see it: x is GDP per person (ratio scale), y is life expectancy.]
+[Draw the cloud of 197 countries before you see it. To the right: GDP per person, on a ratio scale. Up: life expectancy in years.]
 
-Ask students to draw the shape in the air or on paper. The interesting debate is between "straight line" and "flattening curve".
+Let students draw the shape in the air or on paper. The good debate is between a straight line and a line that becomes flat.
 
-## Life expectancy rises steeply among poor countries, then flattens 
+## Life expectancy rises steeply among poor countries, then flattens
 
 [Data: World Bank, [WDI](https://databank.worldbank.org/source/world-development-indicators), [`NY.GDP.PCAP.PP.KD`](https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.KD) (PPP, constant 2021 international dollars) and [`SP.DYN.LE00.IN`](https://data.worldbank.org/indicator/SP.DYN.LE00.IN), 2023; income groups from the [World Bank classification](https://datahelpdesk.worldbank.org/knowledgebase/articles/906519). Related to Chapter 3 of Jones (2024).]
 
@@ -570,104 +618,110 @@ How to read it: one dot per country in 2023; x is GDP per person at PPP on a rat
 
 Do live: hover the lowest dots in the high-income group and the highest in the low-income group; click income groups in the legend to hide and show them.
 
-## The cloud bends: big gains at low incomes, small gains at high incomes
+## The cloud bends: large gains at low incomes, small gains at high incomes
 
 - Among poor countries, life expectancy **rises steeply** with income.
-- Among rich countries, the cloud **flattens**.
-- The ratio scale matters: each step to the right is a doubling or tripling of income.
+- Among rich countries, the cloud is **almost flat**.
+- The scale matters: each step to the right multiplies income by the same number.
 
-[The chart shows an association, not a cause: income, health systems and education move together.]
+[The graph shows that two things go together. It does not show a cause: health systems and education also differ between rich and poor countries.]
 
-"What to notice" of B.4. Caution for the policy students: the chart does not say that raising income raises life expectancy by a given amount. Public health, education and institutions differ along the same axis.
+A warning for students of public policy: the graph does not say how many years of life a country wins when its income rises. Health systems, education, and institutions change along the same axis.
 
-## Unemployment in Spain, Germany and South Africa
+## The World Economic Outlook of the IMF comes with forecasts
 
-[Search the indicator code of the **unemployment rate** with `wb.series.info(q="unemployment")`, then download it for Spain, Germany and South Africa (`ESP`, `DEU`, `ZAF`) from 2000 on and show the table.]
+- The IMF publishes it **twice a year**, in April and October.
+- It has growth, inflation, unemployment, and debt for about 190 countries, **with forecasts for the next five years**.
 
-The "Your turn" of B.4. Hint: the modeled ILO estimate is SL.UEM.TOTL.ZS. Then:
+Which datasets? → Which dimensions? → Which codes? → The data
 
-wb.data.DataFrame("SL.UEM.TOTL.ZS", ["ESP", "DEU", "ZAF"], time=range(2000, 2030), numericTimeKeys=True, labels=True)
-
-The search returns many unemployment indicators (by sex, age, education, national or ILO definitions). Picking the right one is the exercise. South Africa's rate is far above the two European ones.
-
-## The IMF's World Economic Outlook comes with forecasts
-
-- Published **twice a year**, in April and October.
-- GDP growth, inflation, unemployment and debt for about 190 countries.
-- Unlike most sources: **forecasts for the next five years**.
-- `imfp` reads it, and every other dataset of the IMF's data portal, in **four steps**:
-
-`imf_get_dataflows()` → `imf_get_datastructure()` → `imf_get_codelists()` → `imf_get()`
-
-[which datasets? → which dimensions? → which codes? → the data]
+[The four steps of the library `imfp`. A **dimension** is a choice that you make: the country, the indicator, and how often.]
 
 The four steps are the logic of most international databases, so they are worth learning once: a database holds datasets; each dataset has dimensions (country, indicator, frequency); each dimension has a list of allowed codes; a download picks codes for each dimension.
 
-The same logic returns in Act IV with SDMX.
+The four functions of imfp are imf_get_dataflows, imf_get_datastructure, imf_get_codelists, and imf_get. The same logic returns in Act IV.
 
 ## Step 1: which datasets exist?
 
-[`WEO` is the latest edition; the others are **vintages**, kept to show what the IMF predicted at the time.]
+[`WEO` is the latest edition. The other two are old editions, kept as **vintages**.]
 
-224 datasets on the IMF portal. The filter keeps the rows whose name contains "World Economic Outlook".
+The site of the IMF has 224 datasets. The filter keeps the ones with World Economic Outlook in their name.
 
-Idea 3 in action: the IMF keeps old editions as separate datasets. A researcher who wants to know how wrong the April 2026 forecast was can download that vintage and compare it with the latest data.
+This is Idea 3 again. With the old editions, a researcher can compare what the IMF expected in April 2026 with what happened.
 
 ## Steps 2 and 3: which dimensions, and which codes?
 
-Step 2: the WEO has three dimensions, in this order: COUNTRY, INDICATOR, FREQUENCY.
+[Five codes, and Python cuts the names. Print a name in full before you trust it: `indicators.loc[16, "name"]`.]
 
-Step 3: the indicator codes, filtered to those about GDP at constant prices. case=False makes the search ignore capital letters. The names are cut off with "..." because they are long; print indicators.loc[16, "name"] to read one in full.
+Step 2: the dataset has three dimensions, in this order: country, indicator, and frequency.
 
-Next slide: which code is real GDP growth?
+Step 3: the filter keeps the codes about GDP at constant prices. The part case=False ignores capital letters. The names are long, and pandas cuts them after 50 letters.
 
 ## Which code is the growth rate of real GDP?
 
-[Five codes all start with "GDP, constant prices". `NGDP_R`, `NGDP_RPCH`, `NGDPRPC`, …: which one is the **percent change**?]
+[Five codes are about GDP at constant prices. Which one is the **percent change**?]
 
-- `NGDP_RPCH`: real GDP, **p**ercent **ch**ange. That is the growth rate.
-- `NGDP_R`: the level of real GDP; `NGDPRPC`: real GDP **p**er **c**apita (used in Act VI).
-- When the names are cut off, print one in full before you trust it.
+| Code | How to read it | What it is |
+|:----------------|:------------------------------------|:-----------------------------------|
+| `NGDP_R` | GDP, **r**eal | the level of real GDP |
+| `NGDP_RPCH` | GDP, **r**eal, **p**ercent **ch**ange | [the growth rate] |
+| `NGDPRPC` | GDP, **r**eal, **p**er **c**apita | real GDP per person, used in Act VI |
 
-IMF codes are abbreviations that become readable once you know the pattern: NGDP = nominal GDP, _R = real (constant prices), PCH = percent change, PC = per capita, PPPPC = PPP per capita.
+The codes of the IMF are easy to read when you know the pattern: NGDP is GDP, R is real, PCH is percent change, and PC is per capita.
 
-NGDPRPC is the one we use in Act VI for the five-source comparison.
+## Step 4: choose the codes, and download
 
-## Step 4: pick codes for each dimension and download
+[We made this download in October 2026. What is the last year in the table?]
 
-[What will be the last year in the table, in a download made in October 2026?]
+[The numbers for 2027 to 2031 are forecasts, and nothing in the table says so.]
 
-imf_get takes the dataset and a dictionary {dimension: codes}. The columns TIME_PERIOD and OBS_VALUE hold the year and the value; these names come from the SDMX standard (Act IV).
+The function takes the dataset and a dictionary: for each dimension, the codes that we want. The columns TIME_PERIOD and OBS_VALUE hold the year and the value. The years arrive as text, and astype(int) turns them into numbers.
 
-The years arrive as text ("2025"), so .astype(int) turns them into numbers; otherwise the filter year >= 2000 would compare text with a number and fail.
+Ask for the prediction. Many students say 2025 or 2026. The table goes to 2031. Data and forecasts stand in one column, and nothing in it says where the facts end. The appendix also prints the date of the update: 30 September 2026, for the October edition.
 
-Ask for the prediction: most students say 2025 or 2026. The answer is on the next slide.
+The output is a little shorter than the one of the appendix, which writes the names of the countries.
 
-## The table runs to 2031: the last years are forecasts
+## Shade the years of the forecasts, so that nobody takes them for data
 
-[Data and forecasts arrive in one column. From the current year on, most values are projections: label them.]
+- `add_vrect` draws a gray band over the forecasts. `add_hline` draws the line at zero.
+- The band moves by itself: in a new run in 2027, it begins in 2027.
 
-The WEO gives five years of forecasts beyond the current year: here to 2031. The update date, 30 September 2026, is the October 2026 edition.
+The band begins half a year before the first forecast, so that its point stands inside the band. The code is a little shorter than the one of the appendix, which also writes the names of the countries and of the axes, and shows the years since 2000.
 
-For a few countries the last year or two of "data" are estimates too. The notebook shades every year from the current one (2026) on.
+## A forecast from the year 2009
 
-## Shade the forecast years so nobody mistakes them for data
+[Notebook question 4 · 3.5 minutes]
 
-[`add_vrect` shades a vertical band; `add_hline` draws the zero line.]
+[In February 2009, an office of the U.S. Congress made a forecast. With a new spending program, unemployment would be 5.4 percent at the end of 2013.]
 
-pd.Timestamp.today().year makes the chart update itself: rerun the notebook in 2027 and the band starts in 2027.
+1. **Predict.** When did it really fall to 5.4 percent: at the end of 2013, within one year after it, or later?
+2. **Test.** Run the cell. On the line What happened, find the first month with 5.4 percent.
+3. **Explain.** The forecast is smooth, and the facts are not. Why?
 
-The band starts half a year before the first forecast year so that the forecast dot sits inside it.
+[**Finished early?** Write **without the program** in the place of with a small effect of the program. Which forecast was closer?]
 
-## Real GDP growth with IMF forecasts
+The office is the Congressional Budget Office. Its forecasts are for the fourth quarter of each year. This library has no forecasts of the IMF, so the class uses a forecast whose end we know. The text above the graph tells the largest miss: ask students to read the graph first. It also says that a miss of the forecast is no proof about the effect of the program.
 
-[How do the IMF's forecast lines differ in shape from the actual growth of the past 25 years?]
+The next slides give the answer. Collect predictions first.
 
-[Before you look: will the forecast years show recessions, booms, or something else?]
+## Unemployment fell to 5.4 percent in March 2015, more than a year later
 
-Collect guesses. Some students expect the IMF to forecast a recession somewhere; ask them which year and why.
+| Unemployment, end of the year, percent | 2009 | 2011 | 2013 | 2015 |
+|:------------------------------------------|:------:|:------:|:------:|:------:|
+| Forecast of February 2009 | 8.5 | 7.2 | [5.4] | 4.8 |
+| What happened | 9.9 | 8.6 | [6.9] | 5.0 |
 
-## Actual growth jumps around; the forecasts are smooth 
+[The last numbers of a table are the newest facts.]
+
+[In many tables, the last numbers are forecasts. A forecast is what a model assumes, and not an observation. Mark it, and say its date.]
+
+Compare with the predictions of the room. At the end of 2013, unemployment was 6.9 percent, 1.5 points above the forecast. It reached 5.4 percent in March 2015.
+
+Why is the forecast smooth? Nobody knows the date of the next shock, so a forecast shows a gradual return to normal.
+
+The end of the year is the average of October, November, and December. The forecast is the one with a small effect of the program. The one without the program said 5.5 percent for the end of 2013. In both cases unemployment was higher. This is no proof that the program helped or failed: nobody can see the same economy without it.
+
+## Actual growth jumps around; the forecasts are smooth
 
 [Data: International Monetary Fund, [World Economic Outlook database](https://www.imf.org/en/Publications/WEO/weo-database), `NGDP_RPCH` (real GDP, percent change), from the [IMF data portal](https://data.imf.org/) with `imfp`. Growth over the business cycle: Chapter 9 of Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)]
 
@@ -675,87 +729,107 @@ How to read it: real GDP growth in percent per year, 2000–2031, five countries
 
 Do live: isolate the United States and Germany to see 2009 and 2020; then look at China's forecast path.
 
-## Forecasts assume a gradual return to normal growth
+## A forecast assumes a slow return to normal growth
 
-- Actual growth jumps: the 2009 financial crisis and the 2020 pandemic stand out.
-- The forecast lines are **smooth**: the IMF assumes each economy returns gradually to its normal growth rate.
-- U.S. forecast: [2.29%] in 2027, easing to [1.76%] in 2031.
+| Growth of real GDP, percent a year | 2009 | 2020 | 2027, forecast | 2031, forecast |
+|:----------------------------|:---------:|:---------:|:------------:|:------------:|
+| United States | [−2.6] | −2.1 | 2.3 | 1.8 |
+| Germany | [−5.5] | −4.0 | 1.1 | 0.6 |
+| China | 9.4 | 2.3 | 4.0 | 3.3 |
+| India | 7.9 | [−5.8] | 7.0 | 6.8 |
 
-[A forecast is a model's assumption, not an observation. Shade it, and say which edition it comes from.]
+- The facts jump: the crisis of 2009 and the pandemic of 2020 stand out.
+- The forecasts are smooth, because nobody knows the date of the next crisis.
 
-"What to notice" of B.5. The numbers are the Step 4 output: 2.292985 in 2027 and 1.755 in 2031 for the United States.
+[Say which edition a forecast comes from: here, October 2026.]
 
-Recessions are almost never forecast five years out: no forecaster knows when the next one comes, so the central path is smooth. Compare the vintages in Step 1 to see how forecasts change from one edition to the next.
+The numbers are the ones of the graph. The IMF assumes that each economy goes back to its normal growth step by step. The old editions of Step 1 show how the forecasts change from one edition to the next.
 
-## Which country has the highest unemployment in the latest forecast year?
-
-[Download the WEO **unemployment rate** (indicator `LUR`) for the same five countries and draw it with `px.line`. Which country is highest in the last forecast year?]
-
-The "Your turn" of B.5. Hint: copy the Step 4 cell and replace "NGDP_RPCH" by "LUR". Some countries have no unemployment data in the WEO; their lines will be missing (an empty result for a valid code is a common surprise). To see the last year, use table[table["year"] == table["year"].max()].
-
-# One standard, one door 
+# One standard, one door
 
 [Act IV]
 
 ## SDMX: one standard, so one library speaks to many agencies
 
-- **SDMX** (Statistical Data and Metadata eXchange): a standard shared by central banks and statistical agencies.
-- `sdmx1` (imported as `sdmx`) speaks it: the same few lines work for the ECB, the IMF, the OECD, Eurostat…
-- Way 2 of the four: learn one library, reach many agencies.
+- **SDMX** is a standard for data, shared by central banks and statistical agencies.
+- The library `sdmx1` speaks it. You import it as `sdmx`.
+- This is way 2 of the four: learn one library, and reach many agencies.
 
-The list has 36 agency codes: among them the ECB, ESTAT (Eurostat), IMF, OECD, BIS, ILO, the World Bank (WB, WB_WDI), national statistical offices (INSEE for France, ISTAT for Italy, StatCan for Canada, ABS for Australia, INEGI for Mexico) and the Bundesbank (BBK).
+SDMX means Statistical Data and Metadata eXchange. The full list has 36 codes, and the slide shows 13 of them. ECB is the European Central Bank, ESTAT is Eurostat, and WB is the World Bank. National offices are there too: INSEE for France, ISTAT for Italy, ABS for Australia, INEGI for Mexico. BBK is the Bundesbank, the central bank of Germany.
 
-The output is wrapped here onto several lines to fit the slide; the notebook prints it as one long list.
-
-## In SDMX every series is a key: one code per dimension
+## In SDMX every series is a key: one code for each dimension
 
 [M] . [USD] . [EUR] . [SP00] . [A]
 
 | Dimension | Code | Meaning |
-|------------------------|:-----------:|------------------------------------------|
-| `FREQ` | `M` | monthly |
+|:------------------------|:-----------:|:-------------------------------|
+| `FREQ` | `M` | every month |
 | `CURRENCY` | `USD` | the U.S. dollar |
-| `CURRENCY_DENOM` | `EUR` | measured against the euro |
-| `EXR_TYPE` | `SP00` | spot rate |
-| `EXR_SUFFIX` | `A` | average over the period |
+| `CURRENCY_DENOM` | `EUR` | for one euro |
+| `EXR_TYPE` | `SP00` | the spot rate, the price of today |
+| `EXR_SUFFIX` | `A` | the average of the month |
 
-[Browse the series and their keys on the ECB Data Portal (dataset `EXR`).]
+[Which code do you change to get the yen?]
+
+[Only one: `USD` becomes `JPY`.]
 
 The ECB's exchange-rate dataset EXR has five dimensions. A key picks one code for each, in a fixed order. The full series name is EXR.M.USD.EUR.SP00.A.
 
-Note that SP00 ends with two zeros, not the letter O. Typing SPOO gives an empty result or an error: a classic.
+This is the core skill of SDMX: when you understand one key, the neighbor series are one code away. The British pound is GBP. The website of the European Central Bank shows the series and their keys (dataset EXR).
 
-## Which part of the key would you change for the yen?
-
-[You have the key for the monthly dollar–euro rate. Which one code would you change to get the **Japanese yen** against the euro, and to what?]
-
-[`CURRENCY`: change `USD` to `JPY`. Everything else stays: monthly, against the euro, spot rate, average.]
-
-This is the core skill of SDMX: once you understand one key, the neighbouring series are one code away. The British pound is GBP.
-
-It is also the "Try it" exercise of this section, a few slides on.
+SP00 ends with two zeros, and not with the letter O. With SPOO, the result is empty or an error.
 
 ## The ECB client downloads a key in four lines
 
+[In September 2026, one euro cost 1.15 dollars.]
+
 Line by line: a client for the ECB; the key as a dictionary of dimension: code; the data request with a start period; sdmx.to_pandas returns a pandas Series (one column with an index), and .reset_index() turns it into a table with one column per dimension plus a value column; TIME_PERIOD arrives as text, so pd.to_datetime makes it a date.
 
-September 2026: one euro bought 1.15 dollars.
+## Lowest and highest: a few lines of code find them
 
-## Lowest and highest: two lines of code find them 
+[How low and how high was the euro, in dollars, since 1999?]
 
-[Guess the range: how low and how high has the euro been, in dollars, since 1999?]
+[`idxmin` does not give the value. It gives the row where the value stands.]
 
-.min() and .max() give the values; .idxmin() and .idxmax() give the row where they occur, and .loc reads the date in that row.
+Many students expect a small range. The euro was well below one dollar in 2001, and far above it in 2008.
 
-Students usually guess a narrow range. The euro has been worth well below one dollar (0.85 in June 2001) and well above 1.5 (1.58 in July 2008).
+The code is written in a shorter way than in the appendix, and it prints the same two lines.
 
-## The euro in dollars
+## Turn the exchange rate around
 
-[Has one euro always been worth more than one dollar?]
+[Notebook question 5 · 3.5 minutes]
 
-A quick show of hands: yes or no. Many students have only known a euro above one dollar, except briefly in 2022.
+[In July 2008, one euro cost 1.58 dollars, the most since 1999. Another website shows the same data the other way: euros for one dollar.]
 
-## A euro has bought from 0.85 to 1.58 dollars since 1999 
+1. **Predict.** There, is July 2008 the highest point, the lowest point, or a point in the middle?
+2. **Test.** Run the cell. Then delete **1 /** in the third line, and run it again.
+3. **Explain.** A line goes up. What must you know before you say that the euro becomes stronger?
+
+[**Finished early?** Write **"Japan"** in the place of Euro area, with 1 / and without it. When was the yen strongest?]
+
+The library stores euros for one dollar, so 1 / euros is dollars for one euro. The function idxmax gives the month of the highest value. For Japan, students change the first line. The word euros is then only a name for yen.
+
+The next slides give the answer. Collect predictions first.
+
+## The highest point becomes the lowest one, because the quote is turned around
+
+| The same data | July 2008 | September 2026 | A line that goes up means |
+|:-----------------------------|:----------------:|:----------------:|:--------------------------|
+| dollars for one euro | [1.58], highest | 1.15 | a **stronger** euro |
+| euros for one dollar | [0.63], lowest | 0.87 | a **weaker** euro |
+
+- One number is 1 divided by the other. Both are correct.
+- Websites and newspapers do not all use the same direction.
+
+[Read the unit of an exchange rate as a sentence: "dollars for one euro".]
+
+Compare with the predictions of the room. Many say that July 2008 is the highest point in both. But 1 divided by the largest number is the smallest number.
+
+The euro was strongest in July 2008 and weakest in October 2000 in these data: 1.17 euros for one dollar, or 0.85 dollars for one euro. The series of the European Central Bank has 0.85 too, but in June 2001. In both sources, the two months are almost equal. It is a small example of Act VI: two good sources, two dates.
+
+The extra line of the question: the yen was strongest in October 2011, at about 77 yen for one dollar, and weakest in July 2026, at about 162. Chapter 20 is about exchange rates.
+
+## A euro has bought from 0.85 to 1.58 dollars since 1999
 
 [Data: European Central Bank, [ECB Data Portal](https://data.ecb.europa.eu/data/datasets/EXR), series `EXR.M.USD.EUR.SP00.A` (euro reference exchange rate, U.S. dollar, monthly average), downloaded with `sdmx1`. Exchange rates: Chapter 20 of Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)]
 
@@ -763,88 +837,75 @@ How to read it: U.S. dollars per euro, monthly average, since January 1999. A hi
 
 Do live: point at 2001 (below 0.9), 2008 (the peak), and 2022 (back near parity).
 
-## Exchange rates move a lot, and the quote direction matters
+September 2026 is at 1.15. Many students have only seen a euro above one dollar, except for a short time in 2022.
 
-- The euro has been worth well **below one dollar** ([0.85], June 2001) and well **above 1.5** ([1.58], July 2008).
-- September 2026: [1.15] dollars per euro.
-- A higher line is a **stronger euro**: the series is dollars *per euro*.
-
-[Check the quote: "dollars per euro" and "euros per dollar" move in opposite directions.]
-
-"What to notice" of B.6, plus a units warning. Many sources quote the dollar the other way (euros per dollar, or yen per dollar). Flipping a ratio flips the meaning of "up". Chapter 20 is about exchange rates.
-
-## Same code, another agency: Eurostat through `sdmx1`
-
-[Only the agency (`ESTAT`), the dataset and the key change. Here the key is one text: the codes in their fixed order, separated by dots; `+` asks for several codes.]
+## The same code reaches another agency: Eurostat through `sdmx1`
 
 [A] . [Y15-74] . [PC_ACT] . [T] . [ES+DE]
 
-[annual · ages 15–74 · percent of the labor force · total (both sexes) · Spain and Germany]
+[every year . ages 15 to 74 . percent of the labor force . men and women . Spain and Germany]
 
-This proves the point of SDMX: the code is the same as for the ECB. The dimensions of Eurostat's table une_rt_a (annual unemployment rates) are frequency, age, unit, sex and country, in that order.
+[Only three things change: the agency, the table, and the key.]
 
-The key can be a dictionary (as for the ECB) or one dotted text (as here). The text form is shorter but you must know the order of the dimensions.
+Here the key is one text: the codes in their fixed order, with dots between them, and + for several codes. This is shorter than the dictionary of the last example, but you must know the order of the dimensions: frequency, age, unit, sex, and country.
 
-## Spain's unemployment rate fell from 14.9% in 2021 to 10.5% in 2025
+The table is long, and Spain comes after Germany, so the last rows show Spain. Unemployment there was 14.9 percent in 2021 and 13.0 in 2022.
 
-- The last rows are Spain (`ES`): the rows of both countries are stacked in one long table.
-- Two-letter country codes at Eurostat, not three-letter ones.
+The codes of countries differ between sources: Spain is ES here, and ESP at the World Bank and the IMF.
 
-The table is long: Germany's rows come first, Spain's last, so .tail() shows Spain. To see Germany: unemployment[unemployment["geo"] == "DE"].
+## The library `eurostat`: ask for the dimensions first
 
-Country codes differ by source: Spain is ESP at the World Bank and the IMF, ES at Eurostat and the ECB. Greece is EL at Eurostat (not GR). Another reason to check codes.
+[Every table of Eurostat has a code. The table `une_rt_a` has the yearly unemployment rate.]
 
-## The yen or the pound against the euro
+[How many dimensions? Think of the key that you have just seen for this table.]
 
-[Change the ECB key to download the monthly exchange rate of the **Japanese yen** (`JPY`) or the **British pound** (`GBP`) against the euro since 1999, and draw it.]
+[The same five dimensions as in the key of `sdmx1`: it is the same table.]
 
-The "Your turn" of B.6. Hint: copy the ECB cell and change "CURRENCY": "USD" to "CURRENCY": "JPY". Then copy the chart cell, replacing usd by the name of the new table.
+This is way 1 for Eurostat: a library for one source. get_pars lists the dimensions, so we know what we can filter. Large tables have many dimensions, and it would be slow to download everything.
 
-The units change too: yen per euro is in the hundreds, pounds per euro below one. Update the axis label.
+## `filter_pars` keeps only the rows that you want
 
-## The `eurostat` package: ask for the dimensions, then filter
+- No filter for the country, so every country comes back, in a wide table.
+- Two letters for each country: `AT` is Austria, `EL` is Greece. `EU27_2020` is the European Union.
 
-[Every Eurostat table has a code, shown next to its name on the website: `une_rt_a` is the annual unemployment rate.]
+The filters: ages from 15 to 74, both sexes (T for total), and percent of the labor force (PC_ACT).
 
-[How many dimensions? Think of the SDMX key we just used for this same table.]
+The long name geo\\TIME_PERIOD says "countries down, time across". In Python, two backslashes in a text stand for one.
 
-[The same five dimensions as the SDMX key, now in lowercase: it is the same table through another door.]
+What does NaN mean? The next slide answers.
 
-Way 1 for Eurostat: a specialized library. get_pars lists the dimensions so that we know what to filter. Big Eurostat tables have many dimensions; downloading everything would be slow.
+## An empty cell is not a zero
 
-## `filter_pars` keeps only the rows you want
+Unemployment in Austria in 2003, at Eurostat: `NaN`
 
-The filters: all ages from 15 to 74, both sexes (T = total), the rate as a percent of the labor force (PC_ACT). There is no country filter, so every country comes back.
+[An empty cell means zero, so I fill it with 0.]
 
-The table is wide again: one column per year. The odd column name geo\TIME_PERIOD means "country down, time across"; the double backslash in the code is how Python writes one backslash.
+[`NaN` means "not a number": this table has no value for this year. A zero would say that everybody in Austria who looked for a job had one. Leave the cell empty, and say from which year your data start.]
 
-## Empty cells are normal: many series start later
+Students often worry about a column with NaN. It is normal: many series start later. In this table, the first five countries (Austria, Bosnia and Herzegovina, Belgium, Bulgaria, and Switzerland) have no value for 2003 to 2005.
 
-- `NaN` ("not a number") is how pandas marks a **missing value**.
-- In the first years, many countries have no data yet.
-- Country codes have two letters: `EL` is Greece; `EU27_2020` is the European Union; codes starting with `EA` are euro-area aggregates.
+A zero also changes every average that you compute afterwards. pandas leaves NaN out of an average, but it counts a zero.
 
-[Missing is not zero: never fill `NaN` with 0 in an economic series.]
+The table is the one of Eurostat for unemployment in Europe, one number for each country and year. The slides for home show its code.
 
-Students often panic at a column of NaN. The table above starts in 2003 and the first five countries (Austria, Bosnia and Herzegovina, Belgium, Bulgaria, Switzerland) have no value for 2003–2005 in this table version.
+## Names from a dictionary, and then the latest year
 
-Filling missing unemployment with zero would claim full employment: a real mistake seen in student projects.
+- `get_dic` returns pairs of a code and a name. `dict` makes a dictionary of them.
+- `sort_values` puts the countries in order. The sign `~` means "not".
 
-## Names from a dictionary, then the latest year
+A code that begins with EA is a group of countries of the euro area, and not a country.
 
-get_dic returns (code, name) pairs, and dict turns them into a dictionary for .map. The ~ means "not": keep the rows whose code does not start with EA.
+The appendix then prints the last five rows: Greece 8.9, Finland 9.7, Spain 10.5, North Macedonia 11.5, and Bosnia and Herzegovina 12.2 percent. The graph shows them, so ask for a guess first.
 
-The latest year is 2025: 34 countries plus the EU. The five highest rates: Greece 8.9, Finland 9.7, Spain 10.5, North Macedonia 11.5, Bosnia and Herzegovina 12.2 percent.
+## Where in Europe is unemployment highest?
 
-## Unemployment rates in Europe
+[Is the number of the European Union closer to the top or to the bottom of the list?]
 
-[Where in Europe is unemployment highest, and is the EU average closer to the top or the bottom?]
+[Name the two members of the European Union that you expect at the top.]
 
-[Name the two EU members you expect at the top.]
+Collect guesses. Finland surprises many.
 
-Collect guesses. Spain and Greece are the usual answers; Finland surprises most students.
-
-## Spain and Finland top the EU; the Western Balkans are higher still 
+## In the EU, Spain and Finland have the highest unemployment
 
 [Data: Eurostat, [table `une_rt_a`](https://ec.europa.eu/eurostat/databrowser/view/une_rt_a/default/table), ages 15–74, downloaded with the `eurostat` package. Unemployment: Chapter 7 of Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)]
 
@@ -852,69 +913,65 @@ How to read it: one bar per country, unemployment in percent of the labor force 
 
 Do live: find the EU bar and the countries around it; hover the top and the bottom.
 
-## Unemployment differs a lot, even inside one market and one currency
+## Unemployment differs a lot, even inside one market
 
-- Highest in the EU: **Spain** ([10.5%]) and **Finland** ([9.7%]); Greece is next ([8.9%]).
-- Outside the Union, North Macedonia ([11.5%]) and Bosnia and Herzegovina ([12.2%]) are higher still.
-- One common market, and for many one currency, yet very different labor markets.
+| Unemployment in 2025, percent | First | Next |
+|:--------------------------------|:------------------------|:----------------------|
+| Highest in the European Union | Spain [10.5] | Finland [9.7] |
+| Lowest in the European Union | Czechia 2.8 | Malta and Poland 3.1 |
+| The European Union | 6.0 | |
+| Outside the Union | Bosnia and Herzegovina [12.2] | North Macedonia 11.5 |
 
-[The `eurostat` package: a table code, a few filters, and names from a dictionary.]
+[One common market, and for many countries one currency, and still very different labor markets.]
 
-"What to notice" of B.7. Why rates differ so much is a Chapter 7 question: labor market institutions, unemployment insurance, employment protection, the structure of the economy.
-
-## Youth unemployment
-
-[Draw the unemployment rate of **youth** (ages 15 to 24) instead. Which countries are at the top?]
-
-The "Your turn" of B.7. Hint: change the age filter to "Y15-24" in the filters dictionary and run the cells of the section again. Do not forget to change the axis label of the chart.
-
-Youth rates are typically more than twice the overall rate.
+The numbers are the ones of the graph, for ages 15 to 74. Greece is third in the European Union, with 8.9 percent. Why the rates differ so much is a question of Chapter 7.
 
 ## DBnomics: one door to many providers
 
-- DBnomics **copies** the data of the IMF, OECD, Eurostat, ECB, BIS, national offices and more.
-- One search website and one Python library: way 3, a collection.
-- Every series has an address: **provider / dataset / series**, shown on its page.
+- DBnomics **copies** the data of the IMF, the OECD, Eurostat, the ECB, and many national offices.
+- One website for the search, and one library for Python. This is way 3, a collection.
+- Every series has an address with three parts: **provider / dataset / series**.
 
 The address reads: provider IMF, dataset WEO:latest, series USA.NGDP_RPCH.pcent_change, the same indicator code we downloaded with imfp in Act III.
 
 Find addresses by searching db.nomics.world; the address is shown on every series page.
 
-## The same IMF series, from DBnomics
+## DBnomics keeps a copy, and a copy can be old
 
-[Compare with Act III: `imfp` gave **2.29%** for 2027 and ran to 2031. DBnomics gives **1.98%** and stops in 2030. Why?]
+| Growth in the United States, forecast for | 2027 | Last year of the table |
+|:-----------------------------------------------|:---------:|:-----------------:|
+| from the IMF, with `imfp` | [2.29%] | 2031 |
+| from DBnomics, dataset "WEO latest" | [1.98%] | 2030 |
 
-The columns list is wrapped to fit. DBnomics returns many columns: the provider, dataset and series codes, names, and both the original period and a parsed date (period, as the first day of the year).
+- DBnomics **copies** the data of many agencies. This copy is most likely an older edition, an old **vintage**.
+- On the same day, U.S. unemployment ended in September 2026 at FRED, and in May 2026 in the copy.
 
-The comparison is a teaching moment the appendix only hints at. Same indicator, same country, same "latest" label, different numbers: imfp read the October 2026 WEO (update date 30 September 2026, forecasts to 2031); the DBnomics copy is most likely an earlier edition, with forecasts to 2030. Ask students to predict the reason before the next slide.
+[Look at the latest date of a copy. For the newest number, go to the source.]
 
-## DBnomics keeps a copy, and some copies lag by months
+Both downloads are from the same day, 17 October 2026. imfp read the October edition of the World Economic Outlook, with forecasts to 2031. The copy at DBnomics has forecasts to 2030, so it is most likely an earlier edition. For 2027 it has 1.983 percent, and the IMF has 2.293.
 
-- The difference is a **vintage**: the DBnomics copy of "WEO latest" is an older edition than the one `imfp` read from the IMF.
-- The same happens with any collection: it is only as fresh as its last copy.
-- Always look at the **latest date** of what you downloaded before you rely on it.
+DBnomics is excellent to explore, and for providers that are hard to reach in another way. But it is only as fresh as its last copy. Check it with code: us_growth["period"].max() gives the last year.
 
-[A collection is convenient, not authoritative. When the latest number matters, go to the original provider.]
+The second example is unemployment in the United States, in the OECD data at DBnomics. The appendix prints "Latest month: May 2026" for the OECD data at DBnomics. We do not know if the delay comes from DBnomics or from the OECD.
 
-This is the "Watch out" of B.8 made concrete. DBnomics is excellent for exploration and for providers that are hard to reach otherwise, but it is a copy.
+## Unemployment data of the OECD, through DBnomics
 
-Check with code: us_growth["period"].max() gives the last year; compare it with the original source.
+- The second form of `fetch_series`: the provider, the dataset, and a dictionary with codes.
+- FRED already had September 2026 on the same day.
 
-## The OECD's monthly unemployment rates, through DBnomics
+[This line prints the latest month of the whole table. One country can end earlier: here the United Kingdom ends in January 2026.]
 
-[FRED's U.S. unemployment rate ran to September 2026 in the same run. What will the latest month be here?]
+The dataset is called Key Economic Indicators. The codes: five countries, every month, unemployment.
 
-The second form of fetch_series: the provider, the dataset, and a dictionary with the codes of each dimension (here the OECD's Key Economic Indicators: five countries, monthly, unemployment).
+In the table, the United States goes to May 2026. Germany, France, and Japan end in April, and the United Kingdom in January. We do not know if the delay comes from DBnomics or from the OECD.
 
-May 2026 versus September 2026 at FRED: the DBnomics copy (or the OECD dataset itself) is four months behind. That is why the cell prints the latest month.
+## One pandemic, five countries: did unemployment jump by the same amount?
 
-## Unemployment in five rich economies
+[In 2020, unemployment went up in the United States, Japan, Germany, France, and the United Kingdom. By the same amount?]
 
-[When the pandemic hit in 2020, did unemployment jump by the same amount in the U.S., Japan, Germany, France and the U.K.?]
+Ask for a guess of the highest month in the United States and in Germany. Then show the graph.
 
-Ask for a guess of the U.S. peak and the German peak. Then show the chart.
-
-## In 2020 U.S. unemployment jumped far higher than in Europe or Japan 
+## In 2020 U.S. unemployment jumped far higher than in Europe or Japan
 
 [Data: OECD, [Key Economic Indicators](https://data-explorer.oecd.org/) (`DSD_KEI@DF_KEI`, measure `UNEMP`, monthly), through [DBnomics](https://db.nomics.world/OECD/DSD_KEI@DF_KEI). Unemployment across countries: Chapter 7 of Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)]
 
@@ -922,117 +979,150 @@ How to read it: monthly unemployment rates in percent since January 2000 for fiv
 
 Do live: zoom into 2020 and compare the U.S. spike with Germany and Japan.
 
-## Europe and Japan protected jobs; U.S. firms laid off and rehired
+## Europe and Japan protected jobs, and U.S. firms hired again later
 
-- The U.S. rate jumped **far higher** in 2020 than the others.
-- European countries and Japan protected jobs with **short-time work** schemes.
-- U.S. firms laid workers off and rehired them later.
+| Unemployment in 2020, percent | Before the pandemic | The highest month |
+|:----------------------------|:-------------------:|:------------------------:|
+| United States | 3.5 | [14.8], in April |
+| France | 7.8 | 9.1, in August |
+| United Kingdom | 3.9 | 5.3, in November |
+| Germany | 3.2 | 3.9, in August |
+| Japan | 2.4 | 3.1, in December |
 
-[The same shock, different institutions, different unemployment: one chart from one DBnomics call.]
+- European countries and Japan used **short-time work**: firms cut hours, the government pays a part of the wages, and people keep their jobs.
+- Firms in the United States laid workers off, and hired many of them again.
 
-"What to notice" of B.8. Short-time work (Kurzarbeit in Germany, chômage partiel in France) pays firms to cut hours instead of jobs. The deck of Chapter 10 comes back to it (jobs versus hours in the pandemic).
+Before the pandemic means the lower of January and February 2020. The numbers are the ones of the graph. Chapter 10 comes back to jobs and hours in the pandemic.
 
-## How fresh is the DBnomics copy of the BIS policy rates?
+## Three doors lead to the same table of Eurostat
 
-[Look up the U.S. series of central bank policy rates from the BIS on DBnomics, address `"BIS/WS_CBPOL/M.US"`. What is the latest month in the DBnomics copy? Try `"M.XM"` (euro area) and `"M.JP"` (Japan) too.]
+Table `une_rt_a`: unemployment in Europe, one number for each year
 
-The "Your turn" of B.8. Hint: rates = fetch_series("BIS/WS_CBPOL/M.US"), then rates[["period", "value"]].tail(). Compare the last date with today's date.
-
-The exercise trains the habit of the section: always check the latest date of a copy.
-
-## Three doors to the same Eurostat table 
+[freq . age . unit . sex . geo = every year . 15 to 74 . percent . total . country]
 
 | Door | Way | How you name the data |
 |----------------------|--------------|-----------------------------------------------------------|
-| `sdmx1` | 2: SDMX | `estat.data("une_rt_a", key="A.Y15-74.PC_ACT.T.ES+DE")` |
-| `eurostat` | 1: specialized | `get_data_df("une_rt_a", filter_pars={"age": "Y15-74", ...})` |
+| `sdmx1` | 2: standard | `estat.data("une_rt_a", key="A.Y15-74.PC_ACT.T.ES+DE")` |
+| `eurostat` | 1: library | `get_data_df("une_rt_a", filter_pars={"age": "Y15-74", ...})` |
 | `dbnomics` | 3: collection | `fetch_series("Eurostat", "une_rt_a", dimensions={"geo": ["ES", "DE"], ...})` |
 
-[Same table, three ways to name it. Learn the dimensions once, and every door opens.]
+[Learn the dimensions once, and every door opens.]
 
-A synthesis slide. The first two rows are the appendix's own code. The third is the general form of fetch_series used for the OECD, applied to Eurostat's provider on DBnomics, with the other dimensions age Y15-74, sex T and unit PC_ACT. The appendix does not run it; we tested it on 18 October 2026 and it returns the same two series (A.Y15-74.PC_ACT.T.ES and .DE).
+This slide puts the three tools of the act side by side. The first two rows are code of the appendix, without the first word of the library. The third row has the form that we used for the OECD. The appendix does not run it. It was tested on 18 October 2026, and it returns the same two series.
 
-What stays the same across doors: the table code une_rt_a and its five dimensions (freq, age, unit, sex, geo).
+What stays the same at every door: the code of the table, and its five dimensions.
 
-# Files on the web 
+# Files on the web
 
 [Act V]
 
 ## Some key datasets have no library: pandas reads their files
 
-| File type | pandas function | Example |
-|-----------------------------|----------------------------------------------|------------------------------------------|
-| CSV (`.csv`) | `pd.read_csv(address)` | FRED, Our World in Data, this book's files |
-| Excel (`.xlsx`) | `pd.read_excel(address, sheet_name=...)` | Maddison Project Database |
+| File | Function of pandas | Example |
+|:-----------------------|:------------------------------------|:-------------------------------------|
+| CSV (`.csv`) | `pd.read_csv(address)` | FRED, Our World in Data, this book |
+| Excel (`.xlsx`) | `pd.read_excel(address, ...)` | Maddison Project |
 | Stata (`.dta`) | `pd.read_stata(address)` | Penn World Table |
 
-[The only hard part is finding the address of the file.]
+[This is way 4. The only hard part is to find the address of the file.]
 
-Way 4. All three functions accept a web address as well as a file path. Stata is a statistics program popular with economists; its .dta files keep variable types and are compact.
+All three functions accept a web address as well as a file path. Stata is a statistics program popular with economists; its .dta files keep variable types and are compact.
 
-The next slides show three different tricks for finding an address: a data archive's API (Penn World Table), a fixed archive address (Maddison), and a chart address plus .csv (Our World in Data).
+The next slides show three ways to find an address: ask the archive of the data (Penn World Table), a fixed address in the archive (Maddison Project), and the address of a chart with .csv at the end (Our World in Data).
 
 ## The Penn World Table compares productivity across countries
 
-- Real GDP, employment, hours, capital and productivity, comparable across countries: [185] countries, 1950–2023.
-- The dataset of Chapters 3 to 6.
-- Stored at **DataverseNL**, a data archive. Each dataset has a permanent identifier (a **DOI**).
-- Dataverse has an API that lists the files of a dataset with their numbers.
+- It has real GDP, workers, hours, capital, and productivity for [185] countries, from 1950 to 2023.
+- The units are the same for all countries, so we can compare them. Chapters 3 to 6 use it a lot.
+- It is stored in a data archive, DataverseNL.
+- Each dataset there has a **DOI**, a permanent name. The files can move, and the DOI still works.
 
-The DOI of Penn World Table 11.0 is 10.34894/FABVLR. A DOI is a permanent address for a dataset or a paper: the files can move, the DOI still resolves.
+The DOI of the Penn World Table 11.0 is 10.34894/FABVLR. The paper is Feenstra, Inklaar, and Timmer (2015).
 
-Feenstra, Inklaar and Timmer (2015) is the reference paper of the Penn World Table.
+## Ask the archive for the list of its files
 
-## Ask the archive's API for the list of files
+- `requests` downloads anything from the web. Here it asks for the files of one DOI.
+- The answer is in the form **JSON**: lists inside lists. `.json()` reads it.
+- `pd.json_normalize` makes a flat table of it.
 
-- `requests` downloads anything from the web.
-- `.json()` reads the reply (nested lists and dictionaries).
-- `pd.json_normalize` flattens it into a table.
+The address asks for the files of the latest version of the dataset with this DOI. The list of files stands under the name "data". The columns get names with dots, such as dataFile.id.
 
-The API address asks for the files of the latest version of the dataset with this DOI. The reply is JSON; the list of files is under the key "data". json_normalize turns each file's nested description into columns with dotted names such as dataFile.id.
+## Twelve files, and the main one is `pwt110.dta`
 
-## Twelve files; the main one is `pwt110.dta`, number 554030
+[The code looks up the number of the file by its name. So it still works when the archive changes the numbers.]
 
-[The download address of a file is `https://dataverse.nl/api/access/datafile/` followed by its id.]
+The slide shows five of the twelve files. The Excel file works too, but the Stata file is smaller (3.7 MB against 5.8 MB) and faster. The list also has the user guide: read it before you use a variable.
 
-Trimmed: rows 6–8 (more detail files) are left out. The Excel version pwt110.xlsx works too (pd.read_excel with sheet_name="Data"), but the Stata file is smaller (3.7 MB against 5.8 MB) and faster.
+## One line reads the Penn World Table: 185 countries and 74 years
 
-The user guide is in the list too: read the documentation of a dataset before you use its variables.
+[185 countries, 1950 to 2023. How many rows?]
 
-## Look up the id, build the address, read the Stata file
+[13,690 rows: 185 × 74. A long table has one row for each country **and** year.]
 
-[How many rows? Think: 185 countries times the years from 1950 to 2023.]
+The number at the end of the address is the number of the file in the archive. The appendix looks it up by the name of the file, so its code also works when the archive changes the numbers.
 
-Looking up the id by file name, instead of typing 554030, keeps the code working if the archive renumbers the files in a new version.
+The numbers of the rows begin with 0, so the last one is 13,689. The table has 51 columns.
 
-The prediction: 185 × 74 years = 13,690. The table is long (one row per country-year), so the count is exact if every country has every year.
-
-## 13,690 rows: 185 countries × 74 years, in long format
-
-- `rgdpo`: real GDP (output side), **millions** of 2021 dollars at PPP.
-- `emp`: people employed, **millions**. `pop`: population, **millions**.
-
-185 × 74 = 13,690: one row for every country and year, so the table is already long and ready for Plotly.
-
-51 variables: the Penn World Table documentation explains each one. The units matter for the next step: both rgdpo and emp are in millions, so their ratio is dollars per worker.
+rgdpo is real GDP in millions of dollars of 2021 at PPP. emp is the number of people who work, in millions, and pop is the population, in millions. These are the 48,054 and the 16.069 of question 1.
 
 ## GDP per worker, relative to the United States
 
-$$\text{GDP per worker} = \frac{\texttt{rgdpo}}{\texttt{emp}} \qquad \text{relative to U.S.} = 100 \times \frac{\text{GDP per worker}_{i,t}}{\text{GDP per worker}_{US,t}}$$
+$$\text{GDP per worker} = \frac{\text{GDP}}{\text{workers}} \qquad\quad \text{relative} = 100 \times \frac{\text{GDP per worker of the country}}{\text{GDP per worker of the United States}}$$
 
-GDP per worker is a measure of labor productivity (Chapter 4). The trick: take the U.S. rows, rename the column, and merge them back by year, so every row can divide by the U.S. value of the same year.
+- GDP and workers are both in millions, so the ratio is in dollars for each worker.
+- We divide by the United States **of the same year**: 100 means as productive as the United States in that year.
 
-isin(...) keeps six countries; & combines two conditions (each in parentheses). The notebook ends the cell with fig.show(), trimmed here.
+GDP per worker is a measure of the productivity of labor (Chapter 4). The next slide, for home, has the code of the appendix. The class notebook makes a wide table, with one column for each country, and divides two columns.
 
-## Catching up with U.S. productivity
+GDP per worker is not income per person: people who do not work are not in it.
 
-[Which of these economies has closed the gap with U.S. GDP per worker since 1960, and has any fallen further behind?]
+## In code: give every row the United States of the same year
 
-[Korea, Germany, Mexico, Brazil, China, India: pick one climber and one faller.]
+- Take the rows of the United States, give the column a new name, and `merge` them back by year.
+- `isin` keeps six countries. The sign `&` means "and".
 
-Most students pick Korea and China as climbers. The faller is harder: Mexico and Brazil are the candidates.
+After the merge, every row has two numbers: its own GDP per worker, and the one of the United States in the same year. So one division is enough.
 
-## Korea climbed from under a tenth to over half of U.S. productivity 
+The class notebook does the same with a wide table, with one column for each country. The appendix also writes a title and the names of the axes.
+
+## South Korea went up. And Japan?
+
+[Notebook question 6 · 4 minutes]
+
+[GDP per worker in South Korea was 22 percent of the one in the United States in 1980, and 69 percent in 2023. Japan was at 59 percent in 1980.]
+
+1. **Predict.** Where was Japan in 2023: at about 85, about 70, or about 55 percent?
+2. **Test.** Run the cell. Then write **Japan** in the place of South Korea.
+3. **Explain.** Your number compares two countries. What can change it, even when nothing changes in Japan?
+
+[**Finished early?** Add 1990 and 1996 to the list of years. When was Japan closest to the United States?]
+
+These are the steps of the last slides: GDP divided by workers, then divided by the United States of the same year. The function pivot makes a wide table, with one column for each country. GDP and workers are both in millions, so the ratio is in dollars for each worker.
+
+The next slides give the answer. Collect predictions first.
+
+## Japan went from 59 to 81, and back to 54 percent
+
+| GDP per worker, United States = 100 | 1980 | 1996 | 2023 |
+|:------------------------------------------|:-------:|:-------:|:-------:|
+| Japan | 59 | [81] | [54] |
+| South Korea | 22 | 62 | 69 |
+
+- In Japan, GDP per worker rose from 45,700 dollars in 1980 to 80,500 in 1996.
+- In 2023 it was 81,000 dollars, almost the same as in 1996.
+- In the United States, it went from 77,700 to 99,300, and then to 149,400 dollars.
+
+[A relative number can fall while the country grows. Always read what stands below the line.]
+
+Compare with the predictions of the room. Few expect that Japan is lower in 2023 than in 1980.
+
+The numbers are the ones of the class notebook, from the Penn World Table 11.0, in dollars of 2021 at PPP. Between 1996 and 2023, GDP per worker in Japan was not constant: it rose to 91,700 dollars in 2007, and then it fell. In South Korea it went from 16,800 in 1980 to 102,400 in 2023.
+
+The extra line of the question: Japan has 73 percent in 1990 and 81 percent in 1996, its highest point.
+
+GDP per worker is not GDP per hour. If people work fewer hours, GDP per worker falls while GDP per hour may not. Chapters 4 to 6 ask why countries differ.
+
+## Korea climbed from under a tenth to over half of U.S. productivity
 
 [Data: Feenstra, Inklaar and Timmer (2015), [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/), `pwt110.dta` from [DataverseNL](https://dataverse.nl/dataset.xhtml?persistentId=doi:10.34894/FABVLR); GDP per worker is `rgdpo / emp`. Related to Chapters 3 and 4 of Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)]
 
@@ -1040,47 +1130,48 @@ How to read it: GDP per worker as a percent of the U.S. level in the same year (
 
 Do live: isolate Korea and Mexico; then China and India.
 
-## Korea and China caught up; Mexico fell behind
+What to notice: South Korea goes from 9 percent in 1960 to 69 percent in 2023. China is at 7 percent in 2000 and at 28 percent in 2023, so its climb starts late. Mexico moved the other way: 71 percent in 1980, and 29 percent in 2023. Germany is below its highest value too, 83 percent in 2008. Why one country catches up and another does not is the topic of Chapters 4 to 6.
 
-- **Korea**: less than a tenth of U.S. GDP per worker in 1960, well over half by the 2020s.
-- **China**'s climb starts later, around 2000.
-- **Mexico** moved the other way: relative to the United States, its workers produce much less today than in 1980.
+## South Korea and China caught up, and Mexico fell behind
 
-[One API call to find the file, one `read_stata` to load it: no library needed.]
+| GDP per worker, United States = 100 | 1960 | 1980 | 2000 | 2023 |
+|:--------------------------|:-------:|:-------:|:-------:|:-------:|
+| South Korea | 9 | 22 | 57 | [69] |
+| China | 2 | 3 | 7 | [28] |
+| India | 6 | 5 | 5 | 13 |
+| Germany | 45 | 64 | 76 | 74 |
+| Brazil | 16 | 22 | 24 | 27 |
+| Mexico | 60 | [71] | 40 | [29] |
 
-"What to notice" of B.9.1. Why Korea caught up and Mexico did not is the subject of Chapters 4 to 6 (capital, TFP, ideas, institutions).
+[One call finds the file, and one line reads it: no library for this source.]
 
-## The Maddison Project: GDP per person over two thousand years
+The numbers are the ones of the graph. The climb of China starts late, around 2000. Mexico moved the other way after 1981. Why one country catches up and another does not is the topic of Chapters 4 to 6.
 
-- One Excel file with several sheets: `Notes`, `Sources`, `GDPpc`, `Population`, `Full data`, …
-- The sheet `Full data` is already in **long** format.
-- Stored at DataverseNL too, so the same kind of address works.
+## The Maddison Project is one large Excel file
 
-sheet_name chooses the sheet. Without it, pandas reads the first sheet (Notes), which is text, not data: a common surprise.
+- 131,144 rows: 169 countries, from the year 1 to 2022. Few countries have the early years.
+- `gdppc` is GDP per person in dollars of 2011. `pop` is in **thousands**.
 
-Here the file id 421302 is typed directly; for the Penn World Table we looked it up. Both work; looking it up is more robust.
+[Without `sheet_name`, pandas reads the first sheet, and here this is a page of notes.]
 
-## 131,144 rows from the year 1 to 2022, and population in thousands
+An Excel file has several sheets: Notes, Sources, GDPpc, Population, Full data, and more. The sheet Full data is already a long table.
 
-[Zimbabwe, 2022: population **15204.66** here (thousands) but **16.07** in the Penn World Table (millions). Same country, same year, different units and estimates.]
+It stands in the same archive as the Penn World Table, so the same kind of address works. The file has about 5 MB.
 
-169 countries, from the year 1 (for a few countries) to 2022. gdppc is GDP per person in 2011 dollars.
+The last row has the 15,205 thousand people of question 1. The Penn World Table has 16.069 million for the same country and year. For a graph, dropna(subset=["gdppc"]) leaves out the rows without a value.
 
-The units comparison is from the two outputs on these slides: Maddison 15,204.66 thousand people in 2022; Penn World Table 16.069 million. Two lessons: the units differ by a factor of 1,000, and the estimates themselves differ (15.2 versus 16.1 million). That second lesson returns in Act VI.
+## Two centuries of GDP per person: choose five countries, and draw
 
-## Two centuries of GDP per person on a ratio scale
+- `dropna(subset=["gdppc"])` leaves out the rows without GDP per person. The early years have many gaps.
+- `log_y=True` is the ratio scale again: a straight line is constant growth.
 
-[`dropna(subset=["gdppc"])` drops only the rows where GDP per person is missing; the early years are patchy.]
+[Around 1820, was the United Kingdom twice as rich as India, or ten times?]
 
-Five countries since 1820, ratio scale. Before 1820 the estimates are sparse; dropping missing values avoids gaps that Plotly would draw as broken lines.
+Five countries since 1820. Without dropna, Plotly would break the lines at every empty year. The appendix also writes the names of the axes.
 
-## Two centuries of GDP per person
+Collect guesses for the last question before you show the graph.
 
-[In 1820, how far apart were Britain, the United States, Japan, China and India? Close together, or already far apart?]
-
-Ask for a ratio: was Britain twice as rich as India in 1820? Ten times? Then show the chart.
-
-## Around 1820 the five economies were much closer than today 
+## Around 1820 the five economies were much closer than today
 
 [Data: Bolt and van Zanden (2024), [Maddison Project Database 2023](https://www.rug.nl/ggdc/historicaldevelopment/maddison/releases/maddison-project-database-2023), `mpd2023_web.xlsx` from [DataverseNL](https://dataverse.nl/dataset.xhtml?persistentId=doi:10.34894/INZBF2). Inspired by the long-run growth facts of Chapter 3 of Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)]
 
@@ -1088,48 +1179,59 @@ How to read it: GDP per person in 2011 dollars on a ratio scale, 1820–2022, fi
 
 Do live: hover the 1820 values; then follow Japan's climb after 1950 and China's after 1980.
 
-## Britain and the U.S. pulled away first; Asia caught up later
+## The United Kingdom and the United States pulled away first
 
-- Around 1820 the five economies were **much closer** than today.
-- The United Kingdom and the United States pulled away first.
-- Japan caught up in the 20th century; China and India took off only in the last few decades.
+| GDP per person, dollars of 2011 | Around 1820 | 2022 | Times higher |
+|:-------------------------|:----------:|:----------:|:----------:|
+| United Kingdom | 3,306 | 38,407 | 12 |
+| United States | 2,674 | 58,487 | 22 |
+| Japan | 1,317 | 38,269 | 29 |
+| India | 937 | 7,766 | 8 |
+| China | 882 | 19,238 | 22 |
 
-[One Excel file, one sheet name: two thousand years of data in one line of pandas.]
+- Around 1820, the highest number was about 4 times the lowest. In 2022, it is about 8 times.
+- Japan caught up in the 20th century. China and India took off in the last few decades.
 
-"What to notice" of B.9.2. This is the Great Divergence and the later catch-up, the opening facts of Chapter 3.
+The United Kingdom was 3.5 times as rich as India around 1820. The number of India is for 1821. In 2022, the United States has the highest number of the five, and India has the lowest: 7.5 times. Chapter 3 begins with these facts.
 
-## Our World in Data: every chart has a CSV at its address + `.csv`
+## Our World in Data: write `.csv` after the address of a chart
 
-- Our World in Data (OWID) turns data from many sources into charts.
-- The chart at `ourworldindata.org/grapher/share-of-population-in-extreme-poverty` has its data at the same address plus `.csv`.
-- OWID asks programs to say who they are, with a **User-Agent** header (a short label sent with the request).
+- The website asks programs to say who they are, with a **User-Agent**: a short label.
+- The last years are empty. For Zimbabwe, the last value is 49.2% in 2019.
+- The table also has regions, such as "South Asia (WB)".
 
-storage_options passes the User-Agent to the web request. Without it, OWID sometimes refuses the download with an HTTP 403 Forbidden error (see the common-errors table in Act VI).
+Our World in Data makes charts from the data of many sources. Without the User-Agent, it sometimes refuses the download with the error 403 Forbidden.
 
-poverty.columns[3] takes the fourth column by position, because its name is long. That is convenient but fragile: if OWID adds a column, the position changes. Printing the name is the safety check.
+Data on poverty come from surveys of households, and surveys are rare, so the series have gaps. The line of poverty is 3 dollars a day, in prices of 2021. The backslash in the output says that the table goes on below.
 
-## The poverty column, and the empty years at the end
+## Take a column by its name, and not by its place
 
-- The poverty line: **\$3 a day**, in 2021 prices.
-- Zimbabwe's last survey value is 2019 (49.2%); later years are empty.
+[`poverty` is a table of the website Our World in Data, read from its CSV file.]
 
-[Picking a column by position (`columns[3]`) breaks if the file gains a column: print its name to check.]
+[The number that I need is in the fourth column. So I always take the fourth column.]
 
-Trimmed: the table also has Population and the OWID world region. Poverty data come from household surveys, which are infrequent, so country series have gaps. Regional series are filled in by World Bank estimates and projections.
+[The owner of a file can add a column. Then the fourth column holds something else, and your code runs without an error. Use the name, or print it.]
 
-## Five regions since 1990
+The table is the one of Our World in Data on extreme poverty. Python counts from 0, so columns[3] is the fourth column. The appendix takes it by its place, because its name is long: "Share of population in poverty ($3 a day)". Then it prints the name as a check.
 
-[The regions are rows of the same table: their names end in "(WB)", the World Bank's regions.]
+It is the same lesson as in question 1 and question 3: a wrong unit, a wrong country, or a wrong column gives a result, and not an error.
 
-OWID mixes countries and regions in the column Entity. The names must be typed exactly, including "(WB)". category_orders fixes the order of the legend.
+## Regions are rows of the same table
 
-## Extreme poverty by region
+- The column `Entity` holds countries **and** regions. The regions of the World Bank end with "(WB)".
+- Type each name exactly as in the table. A wrong name gives no error, only a missing line.
 
-[Where did extreme poverty fall most since 1990, and where do most of the world's extreme poor live today?]
+The table of Our World in Data mixes countries and regions in one column. If you take an average of the whole column, you count people twice.
 
-Collect guesses for both halves of the question.
+The appendix also fixes the order of the names in the legend.
 
-## East Asia's extreme poverty fell from a majority to almost nothing 
+## Where did extreme poverty fall most since 1990?
+
+[And where do most of the poorest people of the world live today?]
+
+Collect guesses for both questions. Extreme poverty means less than 3 dollars a day, in prices of 2021.
+
+## In East Asia, extreme poverty fell from a majority to almost nothing
 
 [Data: World Bank, [Poverty and Inequality Platform](https://pip.worldbank.org/), as processed by [Our World in Data](https://ourworldindata.org/grapher/share-of-population-in-extreme-poverty) (below \$3 a day, 2021 prices); recent years are World Bank projections from older surveys. Related to Chapter 3 of Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)]
 
@@ -1137,207 +1239,250 @@ How to read it: the percent of the population living below 3 dollars a day (2021
 
 Do live: hover East Asia in 1990 and today; then Sub-Saharan Africa.
 
-## Growth in China cut poverty; Sub-Saharan Africa now holds most of the poor
+## Growth in China cut poverty, and most of the poorest now live in Africa
 
-- Extreme poverty in **East Asia** fell from a majority of the population in 1990 to almost nothing, mostly because of growth in China.
-- **Sub-Saharan Africa** now holds most of the world's extreme poor.
-- The most recent years are World Bank **projections** from older household surveys.
+| People below 3 dollars a day, percent | 1990 | 2019 | 2025, projection |
+|:-----------------------------------|:-------:|:-------:|:-------:|
+| East Asia and the Pacific | [67] | 3 | [2] |
+| South Asia | 50 | 9 | 2 |
+| Sub-Saharan Africa | [62] | 44 | [44] |
+| Latin America and the Caribbean | 21 | 6 | 4 |
+| World | 43 | 11 | 10 |
 
-[A chart address plus `.csv` and a User-Agent: that is all OWID needs.]
+- The fall in East Asia comes mostly from growth in China.
+- The newest numbers are **projections** of the World Bank from older surveys.
 
-"What to notice" of B.9.3, with the projection caveat from the source note. Growth and poverty are discussed in Chapter 3.
+The numbers are the ones of the graph, below 3 dollars a day in prices of 2021. Sub-Saharan Africa now has most of the extreme poor of the world. Chapter 3 is about growth and poverty.
 
-## Every chapter of this book reads its data the same way
+## Every chapter of this book reads its data in the same way
 
-BOOK_DATA is the raw GitHub address set in the setup cell. On GitHub, the Raw button of a file gives its plain address, which starts with raw.githubusercontent.com. Each chapter folder has a README.md that says where every file comes from.
+- `BOOK_DATA` is the address of the data folder of the book on GitHub. The setup cell defines it.
+- On GitHub, the button *Raw* of a file gives its plain address.
 
-The values match FRED's UNRATE in Act II (4.2 in September 2026): the book's file is a prepared copy of the same series, starting in 1950.
+This is the U.S. unemployment rate of Chapter 7. The values are the ones of FRED in Act II: the file is a prepared copy of the same series, from 1950 on. Each folder has a file README.md that says where the data come from.
 
-## Human capital in Korea, India and the United States
-
-[Use the Penn World Table already in memory (`pwt`) to draw the **human capital index** `hc` for Korea, India and the United States since 1950.]
-
-The "Your turn" of B.9. Hint: select the countries with pwt[pwt["countrycode"].isin(["KOR", "IND", "USA"])], then px.line(table, x="year", y="hc", color="country").
-
-hc is based on years of schooling and the returns to education. Korea's rise is steep. No new download is needed: reuse the table in memory (a good habit, Act VI).
-
-# One number, many sources 
+# One number, many sources
 
 [Act VI]
 
-## How fast has U.S. income per person grown since 2000? Ask five sources 
+## Five sources, five units: we cannot compare the dollars
 
-| Source | Series | Unit |
-|---------------------------|------------------------------------|------------------------------------------|
-| **FRED** | `A939RX0Q048SBEA` | real GDP per capita, quarterly → averaged over each year |
-| **World Bank** | `NY.GDP.PCAP.KD` | constant 2015 dollars |
-| **IMF WEO** | `NGDPRPC` | GDP per capita, constant prices, national currency |
-| **Penn World Table** | `rgdpna / pop` | real GDP from the national accounts, per person |
-| **Maddison Project** | `gdppc` | 2011 dollars |
+| Real GDP per person, United States | Unit | 2000 | 2022 |
+|:-----------------------------|:---------------------------------|---------:|---------:|
+| FRED | dollars of 2017 | 49,915 | 66,037 |
+| World Bank | dollars of 2015 | 48,616 | 64,322 |
+| IMF | constant prices | 49,934 | 66,057 |
+| Penn World Table | dollars of 2021 | 55,171 | 71,080 |
+| Maddison Project | dollars of 2011 | 45,886 | 58,487 |
 
-[We already know how to reach every one of them. Now we put them in one table.]
+[The levels differ by thousands of dollars. But a **growth rate** has no dollars in it, so we can compare growth.]
 
-The payoff of the deck: every tool from Acts II–V in one comparison. The question is the hook's question.
+This is the question of the first slide. We know how to reach each of the five.
 
-Note the units column: five different units. Comparing the levels directly would be meaningless, which is why we will index them.
+The series are: FRED A939RX0Q048SBEA (quarterly, so we take the average of each year), World Bank NY.GDP.PCAP.KD, IMF NGDPRPC, Penn World Table rgdpna divided by pop, and Maddison Project gdppc.
 
-For the Penn World Table we use rgdpna (real GDP from the national accounts) rather than rgdpo, because it is the series meant for growth over time.
+For the Penn World Table we use rgdpna, real GDP from the national accounts, and not rgdpo, because it is the series for growth over time.
 
-## FRED is quarterly: average the four quarters of each year
+The last year with all five sources is 2022: the Maddison Project ends there, the Penn World Table ends in 2023, and FRED and the World Bank end in 2025. The IMF goes on with forecasts to 2031.
 
-[Why drop the current year before averaging?]
+## Each source has its own code for the same idea
 
-[In October 2026 only the first quarters of 2026 exist: their average is not an annual value comparable with the other sources.]
+| Source | Series | What it is |
+|:--------------------|:---------------------|:------------------------------------------------|
+| FRED | `A939RX0Q048SBEA` | real GDP per person, every quarter |
+| World Bank | `NY.GDP.PCAP.KD` | GDP per person, constant dollars of 2015 |
+| IMF | `NGDPRPC` | GDP per person, constant prices |
+| Penn World Table | `rgdpna / pop` | real GDP from the national accounts, for each person |
+| Maddison Project | `gdppc` | GDP per person, dollars of 2011 |
 
-.dt.year extracts the year from each date; groupby("year").mean() averages the quarters of each year; .rename("FRED") names the result after its source, so that it becomes a column name later.
+[We know how to reach every one of them. The next slides put them in one table.]
 
-The incomplete year is a frequency pitfall: averaging two quarters of a growing series would bias the 2026 value. The notebook keeps complete years only.
+For the Penn World Table we take rgdpna, and not the rgdpo of Act V. rgdpna is the series for growth over time in one country, and rgdpo is the one to compare countries.
 
-## The World Bank needs a transpose; the IMF needs numeric years
+## FRED has quarters: take the average of the four quarters of each year
 
-- The World Bank table is wide (one column per year): `.T` turns years into rows.
-- Each source becomes a pandas **Series** indexed by year and named after its source.
+[Why do we drop the current year before we take the average?]
 
-The goal of these cells: three Series with the same kind of index (the year as a number), so that pd.concat can match them.
+[In October 2026, only the first quarters of 2026 exist. Their average is no number for a whole year.]
 
-These are the same calls as in Act III, only for one country and a different indicator (NGDPRPC, real GDP per capita).
+The part .dt.year takes the year out of each date. groupby("year").mean() puts the quarters of each year together and takes their average. rename("FRED") names the result after its source, and this becomes the name of the column later.
 
-## The IMF column runs to 2031: forecasts are mixed in
+## The World Bank needs a turn, and the IMF needs years as numbers
 
-- FRED and the World Bank end in 2025; the IMF's last years are **forecasts** to 2031.
-- The levels differ too (\$70,020 versus \$67,946 in 2025): different base years.
+- The table of the World Bank is wide, with one column for each year. `.T` swaps rows and columns.
+- The goal: one column for each source, with the year as its **index**, the name of each row.
 
-The output, with the "dtype: float64" lines trimmed. FRED's values are chained 2017 dollars, the World Bank's constant 2015 dollars: same economy, different price base, so different levels.
+These are the calls of Act III, for one country and for real GDP per person. When every source has the same kind of index, pandas can match the years.
 
-The IMF column will be cut at the last year that all five sources share, so the forecasts drop out of the comparison automatically (next slides).
+## The column of the IMF goes to 2031: forecasts are inside
 
-## Penn World Table and Maddison: reuse the tables already in memory
+- FRED and the World Bank end in 2025. The last years of the IMF are **forecasts**.
+- In 2025, FRED has 70,020 and the World Bank 67,946: dollars of 2017 and dollars of 2015.
 
-[`pd.concat(..., axis=1)` matches the five Series on their year index, leaving `NaN` where a source has no value.]
+The last three years of each source. The forecasts leave the comparison by themselves: the last year with all five sources is 2022.
 
-.copy() avoids pandas' warning about modifying a slice. The PWT years arrive as floating-point numbers from the Stata file, so .astype(int) makes them integers like the other indexes. Without that, 2000.0 and 2000 would still match, but the table would print oddly.
+## `concat` puts the five columns side by side
 
-No download here: the Penn World Table and Maddison tables are already in memory, the polite way to use servers (good habit).
+- The Penn World Table and the Maddison Project are already in memory: no second download.
+- `pd.concat` matches the years. Where a source has no value, it writes `NaN`.
 
-## Five columns, five units: the levels cannot be compared directly
+The part axis=1 means side by side, and not one below the other. We use the two tables of Act V again. This is faster, and it is polite to the servers.
 
-[In 2000 the levels range from about \$45,900 (Maddison) to \$55,200 (Penn World Table).]
+The years of the Penn World Table arrive as numbers with a decimal point, so astype(int) makes whole numbers of them.
 
-Trimmed to a few years. The last year with all five sources is 2022: Maddison ends in 2022, the Penn World Table in 2023, the official sources in 2025, the IMF forecasts in 2031.
+## One table, five columns, and `NaN` where a source ends
 
-The level differences come from units (base years, PPP dollars) and from population estimates. They say nothing about growth. To compare growth, we index.
+[The last year with all five numbers is 2022. The levels differ from 45,886 to 55,171 dollars in 2000.]
 
-## Index each source to 2000 = 100, then compute average growth
+The slide shows some of the years. The Maddison Project ends in 2022, the Penn World Table in 2023, the official sources in 2025, and the forecasts of the IMF in 2031.
 
-$$\text{index}_t = 100 \times \frac{y_t}{y_{2000}} \qquad g = \left(\frac{y_{\text{end}}}{y_{2000}}\right)^{1/(\text{end} - 2000)} - 1$$
+The levels differ because the units differ. They say nothing about growth.
 
-- An index removes the units: every source starts at 100.
-- $g$ is the constant yearly growth rate that takes $y_{2000}$ to $y_{\text{end}}$.
+## The average growth rate of 22 years, in five steps
 
-sources.dropna() keeps the years with all five values; .index.max() is the last of them, 2022. Dividing a table by one row (sources.loc[2000]) divides each column by its own 2000 value.
+| Step | Reason |
+|:----------------------------------------------------|:------------------------------------------------|
+| $y_{2022} = y_{2000}\,(1+g)^{22}$ | the same rate $g$ in each of 22 years |
+| $(1+g)^{22} = y_{2022} / y_{2000}$ | divide by $y_{2000}$: the dollars cancel |
+| $1+g = (y_{2022} / y_{2000})^{1/22}$ | take the 22nd root |
+| $g = (y_{2022} / y_{2000})^{1/22} - 1$ | subtract 1 |
+| $g = (66{,}037 / 49{,}915)^{1/22} - 1 = 0.0128$ | FRED: 1.28 percent a year |
 
-The growth formula is the average annual growth rate of Chapter 3: the constant rate g such that y_2000 × (1 + g)^(end − 2000) = y_end.
+[In Python: `(66037 / 49915) ** (1 / 22) - 1`]
 
-## Will the five sources agree on the growth rate?
+y is real GDP per person. This is the average growth rate of Chapter 3: the constant rate that takes the first value to the last one.
 
-[Same country, same years, same concept. Will the five average growth rates for 2000–2022 be equal, almost equal, or clearly different? Which sources will agree?]
+Write the first line on the board, and let students do the second one. In the second line, both numbers have the same unit, so the unit disappears. This is why we can compare the growth of five sources with five units.
 
-Give students a minute to commit to an answer, ideally in writing. Then reveal the output. Hint for discussion: think of which sources copy the latest official U.S. numbers and which rebuild them every few years.
+66,037 divided by 49,915 is 1.323: 32 percent more income after 22 years. The two stars ** mean to the power of. The next slide, for home, does it for all five sources at once.
 
-## Three sources say 1.28% a year; the research datasets say less
+## In code: an index and the growth rate for all five sources at once
 
-- FRED, the World Bank and the IMF agree **exactly**: [1.28%]. All three copy the latest official U.S. numbers.
-- The Penn World Table ([1.16%]) and the Maddison Project ([1.11%]) show slower growth.
-- The gap: 0.17 percentage points a year, every year, for 22 years.
+$$\text{index}_t = 100 \times \frac{y_t}{y_{2000}}$$
 
-The numbers of the hook, now explained by the code that made them.
+- An **index** divides each source by its own value of 2000. Every line starts at 100, without a unit.
+- One line of code computes the growth of the five columns.
 
-The gap is in percentage points, not percent: 1.28 − 1.11 = 0.17 points. Over 22 years a small yearly gap adds up to a visible difference in the index, as the chart shows.
+y is real GDP per person. sources.dropna() keeps the years with all five numbers, and index.max() is the last of them, 2022. When Python divides the table by one row, it divides each column by its own number.
 
-## U.S. real GDP per person in five sources
+The next slide shows the output. The graph of the five sources shows the index.
 
-[Where in the 22 years do the five lines part ways: at once, slowly, or after one event?]
+## Three sources say 1.28% a year, and the two research datasets say less
 
-Ask students to look for the moment the Penn World Table and Maddison lines fall below the other three.
+- FRED, the World Bank, and the IMF copy the latest official numbers of the United States.
+- The other two are rebuilt every few years.
+- The gap is 0.17 percentage points a year. After 22 years, income is up by 32 percent in FRED, and by 27 percent in the Maddison Project.
 
-## The five sources tell the same story with different numbers 
+These are the numbers of the first slide, and now we know the code that made them. The first three agree to two decimals, and not exactly.
+
+The gap is in percentage points, not percent: 1.28 − 1.11 = 0.17 points. Over 22 years, a small gap adds up: with 2000 = 100, FRED has 132.3 in 2022, the Penn World Table 128.8, and the Maddison Project 127.5.
+
+## The five sources tell the same story with different numbers
 
 [Data: BEA through [FRED](https://fred.stlouisfed.org/series/A939RX0Q048SBEA) (`A939RX0Q048SBEA`); World Bank [WDI](https://data.worldbank.org/indicator/NY.GDP.PCAP.KD) (`NY.GDP.PCAP.KD`); IMF [WEO](https://www.imf.org/en/Publications/WEO/weo-database) (`NGDPRPC`); [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/) (`rgdpna`, `pop`); [Maddison Project Database 2023](https://www.rug.nl/ggdc/historicaldevelopment/maddison/releases/maddison-project-database-2023) (`gdppc`). Related to Chapters 2 and 3 of Jones (2024).]
 
+Ask students where the lines part: at once, slowly, or after one event? Do not name the years in which the gap grows most, because question 7 asks about this. In the year 2009 all five fall, so the story is the same in every source.
+
 How to read it: each source's U.S. real GDP per person as an index, 2000 = 100, 2000–2022. Hover to compare the five values in one year.
 
-Do live: hover 2009 (the dip of the Great Recession in every source) and 2022 (the spread at the end). FRED, the World Bank and the IMF lie on top of each other.
+Do live: point at 2009, the Great Recession, which is in every source. FRED, the World Bank, and the IMF lie on top of each other.
 
-## Why sources differ: vintages, population and prices
+## Three reasons why sources differ: vintages, population, and prices
 
-- **Vintages.** Each source copied the official U.S. numbers at a different time, and the BEA revises GDP every year. FRED updates within days; the Penn World Table and Maddison every few years.
-- **Population.** GDP per person divides by population, and the sources use different estimates (Census Bureau, United Nations, their own).
-- **Prices and methods.** Different base years and, for the Penn World Table and Maddison, their own international prices.
+- **Vintages.** Each source copied the official numbers on another day, and the BEA revises GDP every year. The two research datasets change only every few years.
+- **Population.** GDP per person divides by the population, and the sources use different estimates.
+- **Prices.** A new base year changes the level, but not the growth. The Maddison Project also has its own international prices: they can change growth a little.
 
-[Always say where a number comes from, and compare sources when a result matters.]
+[Two of them we saw: China in two editions, and Zimbabwe with two populations.]
 
 The three reasons of B.10, which are the three ideas of Act I in action: vintages (Idea 3), units and prices (Idea 2), and the exact series behind a name (Idea 1).
 
-The Zimbabwe population comparison of Act V is the same mechanism on a smaller scale: 15.2 million in Maddison against 16.1 million in the Penn World Table.
+FRED has a new number of the BEA within days. The estimates of the population come from the Census Bureau, the United Nations, or the source itself. For Zimbabwe in 2022, the Maddison Project has 15.2 million people, and the Penn World Table has 16.1 million.
+
+Go back to the five steps if a student asks about the base year: the dollars cancel, so a base year alone cannot explain the gap. The series of the Penn World Table here uses the prices of the United States, so for it the first two reasons matter most.
+
+## Another first year
+
+[Notebook question 7 · 4 minutes]
+
+[From 2000 to 2022, growth is 1.28 percent a year in FRED, and 1.11 percent in the Maddison Project: a gap of 0.17 points.]
+
+1. **Predict.** You start in 2010, and not in 2000. Is the gap smaller, the same, or larger?
+2. **Test.** Run the cell. Then change the line first = 2000 to **first = 2010**.
+3. **Explain.** The date of the copy, the population, or the prices: which reason fits what you see?
+
+[**Finished early?** Now take first = 2000 and **last = 2010**. What is the gap in these ten years?]
+
+The numbers are real GDP per person in the United States, from the table of the appendix. The line growth is the formula of the slide with the five steps. The two ** mean to the power of. The exponent changes by itself when students change the year.
+
+The next slides give the answer. Collect predictions first.
+
+## The gap is larger after 2010: 0.22 points a year, and not 0.17
+
+| Growth, percent a year | FRED | Maddison Project | Gap |
+|:---------------------------|:-----------:|:----------------:|:---------:|
+| 2000 to 2022 | 1.28 | 1.11 | 0.17 |
+| 2010 to 2022 | 1.66 | 1.44 | [0.22] |
+| 2000 to 2010 | 0.82 | 0.71 | [0.11] |
+
+- The sources agree more about older years, and less about new ones.
+- This fits the first reason: an old copy does not have the newest revisions.
+- But the table alone is no proof. Population and prices could play a part too.
+
+Compare with the predictions of the room. Many say smaller, because the period is shorter. But the gap is measured for each year, so a shorter period does not make it smaller.
+
+The Penn World Table shows the same: 0.75 percent a year from 2000 to 2010, and 1.50 percent from 2010 to 2022. FRED has 0.82 and 1.66, so this gap grows from 0.07 to 0.16 points.
+
+To test the first reason, you would compare an old copy of the FRED series with the new one. The class cannot do this today.
 
 ## Different sources do not mean one of them is wrong
 
-[The sources disagree, so one of them must have made a mistake.]
+[The sources disagree, so one of them must be wrong.]
 
-[All five can be right about what they measure. They copied the official data at different dates, divided by different population estimates and used different prices. The error would be to report a number without its source.]
+[All five can be right about what they measure. They have different dates, populations, and prices. The mistake is to give a number without its source.]
 
-The misconception of the act. Policy students in particular will meet conflicting numbers in reports and the press.
+Students of public policy will meet numbers that disagree in reports and in the press.
 
 The practical rule: pick the source that fits the question (official national accounts for recent U.S. growth; the Penn World Table for cross-country comparisons in PPP; Maddison for the very long run), say which one you used, and check whether the conclusion survives another source.
 
-## Does the gap shrink after 2010?
+## Five habits make a number trustworthy
 
-[Repeat the comparison for **2010 to the last common year**. Are the differences between the sources larger or smaller than for 2000 onwards?]
+1. **Save** what you download, with the date in the name: `fred.to_csv("us_2026-10-17.csv")`.
+2. **Write down** the source, the code, and the date next to every result.
+3. **Check** the unit and the latest date before you compute.
+4. **Keep keys secret**, in Colab Secrets.
+5. **Be polite** to the servers: download once, and use the table again.
 
-The "Your turn" of B.10. Hint: in the cell that computes index and growth, replace each 2000 by 2010. Remember the exponent: 1 / (END − 2010).
-
-A good extension: write a small function growth_between(start, end) so that any period is one call away.
-
-## Good habit: save what you download, with the date in the name
-
-[A Colab session is temporary: download the file from the *Files* icon, or save it to Google Drive.]
-
-Sources change, revise and sometimes move their files. A saved copy with the date in its name is your own vintage.
-
-index=False leaves out pandas' row numbers. The file appears under the Files icon in Colab's left sidebar and disappears when the session ends unless you download it or save it to Drive.
-
-## Five habits make a download trustworthy
-
-- **Save what you download**, with the date in the file name.
-- **Write down the source, the series code and the date** next to every result.
-- **Check the units and the latest date** before you compute anything: `.tail()` is your friend.
-- **Keep keys secret**: Colab Secrets, never the notebook.
-- **Be polite to the servers**: download once and reuse the table.
-
-The good-habits list of B.11. Every Sources note in the book (and every source line on these slides) follows the second habit: producer, series code, and the date of the download.
+These are the habits of Section B.11. The saved copy is your own vintage. Every Sources note in the book (and every source line on these slides) follows the second habit: producer, series code, and the date of the download.
 
 Citing data: name the producer (BLS, World Bank, IMF), the dataset and its edition (Penn World Table 11.0, Maddison Project Database 2023, WEO October 2026), the series code, and the download date. For research datasets, cite the paper too (Feenstra, Inklaar and Timmer 2015; Bolt and van Zanden 2024).
 
+## Save what you download, with the date in the name
+
+[A session of Colab is temporary. Download the file from the icon *Files* in the left bar, or save it in your Google Drive.]
+
+Sources change and revise their numbers, and sometimes they move their files. A saved copy with the date in its name is your own vintage. TODAY comes from the setup cell. With index=False, the file has no row numbers.
+
 ## Read the documentation before you trust a series
 
-- **FRED**: the notes under every series chart give the units, the frequency, the seasonal adjustment and the original producer.
-- **World Bank**: every indicator page has a definition, a source and its limitations.
-- **Penn World Table**: the user guide sits in the file list we downloaded (`pwt110_user_guide_to_data_files.pdf`).
-- **Maddison**: the `Notes` and `Sources` sheets of the Excel file.
-- **Eurostat, ECB, OECD**: the metadata page of each dataset explains every dimension code.
+| Source | Where to read |
+|:------------------------|:------------------------------------------------------------------------|
+| **FRED** | the notes below each chart: unit, frequency, seasonal adjustment, first producer |
+| **World Bank** | the page of each indicator: definition, source, limits |
+| **Penn World Table** | the user guide, in the list of files |
+| **Maddison Project** | the sheets `Notes` and `Sources` of the Excel file |
+| **Eurostat, ECB, OECD** | the page of each dataset: the meaning of every code |
 
-[Five minutes with the documentation saves an afternoon of wrong results.]
+[A few minutes of reading can save an afternoon of wrong results.]
 
-A habit the appendix implies in every section: read the units and the definitions where the producer writes them. The Penn World Table's user guide was in the Dataverse file list of Act V; Maddison's documentation is in the first two sheets of the workbook (which pandas would read by default if you forget sheet_name).
-
-Ask: where would you find out whether FRED's GDPC1 is annualized? (In the notes on its series page: it is a seasonally adjusted annual rate.)
+Ask: where can you find out if the real GDP of FRED (GDPC1) is the production of one quarter, or of a whole year at the speed of this quarter? In the notes on its page: it is an annual rate.
 
 ## Cite a dataset as carefully as a paper
 
-- **Who** produced it: the agency or the authors.
-- **What**: the dataset and its edition (Penn World Table 11.0; WEO, October 2026).
-- **Which series**: the code (`UNRATE`, `NY.GDP.PCAP.KD`).
-- **Where**: the link or the DOI. **When**: the download date.
+- **Who** made it: the agency or the authors.
+- **What**: the dataset and its edition, such as Penn World Table 11.0.
+- **Which series**: the code, such as `UNRATE`.
+- **Where** and **when**: the link or the DOI, and the date of the download.
 
 U.S. Bureau of Labor Statistics, Unemployment Rate [`UNRATE`], retrieved from FRED, Federal Reserve Bank of St. Louis, fred.stlouisfed.org/series/UNRATE, 17 October 2026.
 
@@ -1345,53 +1490,37 @@ The example follows the citation format that FRED itself suggests on every serie
 
 For research datasets, cite the paper as well: Feenstra, Inklaar and Timmer (2015) for the Penn World Table; Bolt and van Zanden (2024) for the Maddison Project. The source lines on every chart of this deck follow the same pattern.
 
-## When a download fails, fall back on a copy
+## When a download fails, use a copy
 
-[Servers are sometimes down, busy or changed. Wait a minute and run the cell again first.]
+- `try` runs the first block. If it stops with an error, `except` runs the second one.
+- Wait a minute first, and run the cell again. Servers are sometimes busy.
 
-Errors usually arrive as an HTTPError or a ConnectionError. The try/except pattern from the fredapi cell is reused: try the live source; if it fails, print the problem and read the book's prepared copy.
+In our run FRED answered, so only the first block ran. To see the second one, break the code on purpose: write read_fred("UNRATEX").
 
-In our run FRED answered, so only the first branch ran. To see the fallback, break the code on purpose (read_fred("UNRATEX")) and run it.
+## What went wrong here?
 
-## Predict the fix
+[Read the message. What is wrong, and how do you repair it?]
 
-[`read_fred("UNRATES")` stops with `HTTPError: HTTP Error 404: Not Found`. What went wrong, and how do you fix it?]
+[404 means that this address does not exist. The code is `UNRATE`, without the S. Copy a code from the website, and do not type it.]
 
-[A 404 means the address does not exist: here the series code is misspelled (`UNRATES`). Check the code on the FRED website and copy it exactly.]
+Let one student read the message aloud. The last line of an error in Python usually names the problem. The next slide has the other common errors.
 
-A quick debugging exercise before the table of common errors. Ask students to read the error message aloud: the last line of a Python error is the most useful one.
-
-Variants to try: a 403 (add a User-Agent), a ModuleNotFoundError (rerun the install cell).
-
-## Common errors, part 1: installing and addressing 
+## Common errors: read the last line of the message first
 
 | Error message | What it usually means | What to do |
-|------------------------------------------|---------------------------------------|----------------------------------------|
-| `ModuleNotFoundError: No module named 'wbgapi'` | the library is not installed in this session | run the `%pip install` cell again |
-| `HTTPError: HTTP Error 404: Not Found` | the web address or the series code is wrong | check the code on the source's website; copy it exactly |
-| `HTTPError: HTTP Error 403: Forbidden` | the server refused the program | add a User-Agent, as for Our World in Data |
-| `HTTPError: HTTP Error 429` or `503` | too many requests, or the server is busy | wait a minute and try again; download less often |
+|:------------------------------------------|:---------------------------------------|:----------------------------------------|
+| `ModuleNotFoundError` | the library is not installed in this session | run the cell with `%pip install` again |
+| `HTTP Error 404: Not Found` | the address or the code is wrong | copy the code from the website |
+| `HTTP Error 403: Forbidden` | the server refused the program | add a User-Agent |
+| `HTTP Error 429` or `503` | too many requests, or a busy server | wait a minute, and download less often |
+| `KeyError: 'value'` | no column has this name | print `table.columns` |
+| an empty table | no data for these codes | check each code, or use fewer filters |
+| `ValueError` in `pd.read_excel` | the sheet has another name | open the file, and check its sheets |
+| an error about a key | no key, or the notebook cannot see it | switch on *Notebook access* in Secrets |
 
-The first half of the appendix's table. The 429 is a rate limit: the server counts your requests and refuses when there are too many. Downloading once and reusing the table (the good habit) avoids it.
+A new session of Colab forgets every library, so ModuleNotFoundError is the most common first error. An empty table is the silent one: no message, and no data.
 
-A new Colab session forgets every installed library, so ModuleNotFoundError is the first error of almost every session that skips the install cell.
-
-## Common errors, part 2: inside the data 
-
-| Error message | What it usually means | What to do |
-|------------------------------------------|---------------------------------------|----------------------------------------|
-| `KeyError: 'value'` | a column name that does not exist | print `table.columns` and use the exact name |
-| an empty table | no data for this combination of codes | check each code of the key; try fewer filters |
-| `ValueError` in `pd.read_excel` | wrong sheet name | open the file and check the sheet names |
-| an API key error | no key, or a key not visible to the notebook | add it in Colab Secrets and switch on *Notebook access* |
-
-[Read the last line of the error first: it usually names the problem.]
-
-The second half of the table. The last row is ours, from the fredapi section: if the secret exists but Notebook access is off, userdata.get fails and the cell skips politely.
-
-Empty tables are the silent error: no message, just nothing. The causes in this deck: SPOO instead of SP00 in an SDMX key, LUR for a country with no unemployment data in the WEO, a Eurostat filter value that does not exist.
-
-## Cheat sheet: one call per source 
+## Cheat sheet: one call per source
 
 | Source | Library (way) | The call that downloads |
 |--------------------|--------------------------|--------------------------------------------------------------------|
@@ -1407,47 +1536,85 @@ Empty tables are the silent error: no message, just nothing. The causes in this 
 | Maddison | pandas (4) | `pd.read_excel(".../datafile/421302", sheet_name="Full data")` |
 | Our World in Data | pandas (4) | `pd.read_csv(chart_address + ".csv", storage_options={"User-Agent": ...})` |
 
-A slide to photograph or print. Every call is from this deck (the fredapi line is shortened: in the notebook the key comes from Colab Secrets, never typed).
+A slide to photograph or print. Every call is from the appendix. The line of fredapi is shorter here: the key comes from Colab Secrets, and nobody types it.
 
 The search functions are the other half of each library: wb.series.info and wb.economy.info, imfp.imf_get_codelists, sdmx.list_sources, eurostat.get_pars and get_dic, fredapi's search.
 
-## Where to learn more 
+## Eight exercises for home, one for each tool
 
-- **FRED**: the [FRED website](https://fred.stlouisfed.org/), [`fredapi`](https://github.com/mortada/fredapi), [`pandas-datareader`](https://pandas-datareader.readthedocs.io/en/latest/remote_data.html)
-- **World Bank**: the [`wbgapi` documentation](https://pypi.org/project/wbgapi/) and the [data catalog](https://datacatalog.worldbank.org/)
-- **IMF**: the [`imfp` documentation](https://promptlytechnologies.com/imfp/) and the [IMF data portal](https://data.imf.org/)
-- **SDMX**: the [`sdmx1` documentation](https://sdmx1.readthedocs.io/), with examples for each agency
-- **Eurostat**: the [`eurostat` package](https://pypi.org/project/eurostat/) and the [data browser](https://ec.europa.eu/eurostat/databrowser/)
-- **DBnomics**: the [website](https://db.nomics.world/) and its [Python client](https://git.nomics.world/dbnomics/dbnomics-python-client)
-- **Penn World Table** and **Maddison**: the [Groningen Growth and Development Centre](https://www.rug.nl/ggdc/)
-- **Our World in Data**: [how to download data](https://docs.owid.io/projects/etl/api/) from its charts
-- **Python for economists**: QuantEcon, [Python Programming for Economics and Finance](https://python-programming.quantecon.org/)
+| Section | Your turn |
+|:----------------------|:----------------------------------------------------------------------------------------------------|
+| B.3 FRED | Download the 10-year bond rate (`DGS10`) and the federal funds rate (`FEDFUNDS`). Which one is daily? |
+| B.4 World Bank | Find the code of the unemployment rate. Compare Spain, Germany, and South Africa since 2000. |
+| B.5 IMF | Draw unemployment (`LUR`) for five countries. Who is highest in the last year of the forecasts? |
+| B.6 SDMX | Change the key of the ECB, and draw the yen or the pound against the euro. |
+| B.7 Eurostat | Draw the unemployment of young people, from 15 to 24. Who is at the top? |
+| B.8 DBnomics | How old is the copy of the policy rate of the United States, `"BIS/WS_CBPOL/M.US"`? |
+| B.9 Files | Draw the index of human capital (`hc`) for South Korea, India, and the United States. |
+| B.10 Five sources | Repeat the comparison for the period from 2010 to the last common year. |
 
-The reading list of B.11, with the links. The documentation of each library has more examples than this appendix can show; sdmx1's has a page per agency.
+[They use live downloads, so open the notebook of Appendix B in Colab.]
+
+These are the "Your turn" boxes of the appendix. Each one has a hint there. Question 7 of the class has already answered the last one with a small table: at home, students do it with the live data.
+
+Hints. B.3: look at the dates, working days or the first day of each month. B.4: the search gives many indicators, and the estimate of the International Labour Organization is SL.UEM.TOTL.ZS. B.5: some countries have no unemployment data there. B.6: change CURRENCY, and the unit of the axis too. B.7: change the filter for the age to Y15-24. B.8: compare the last date with the date of today. B.9: the table is already in memory.
+
+## Two minutes about one country
+
+[Notebook question 8 · to present after class · 4 minutes]
+
+[How fast did income per person grow in one country since 2000? Ask two sources, and tell the class which number you would put in a report.]
+
+1. **Choose.** Take one country, and write what you expect: do the two sources agree, and by how much can they differ?
+2. **Look.** Write its name in the first line, and run the three cells one after another.
+3. **Prepare.** Keep one graph and two numbers. Write the source, the unit, and the years next to each number, and say which one you choose and why.
+
+Start it in class and let students finish at home. In the next class, three or four students present, two minutes each. It works for 161 countries. The class has already seen the United States. In this library, its numbers come from FRED and not from the Maddison Project, so ask for another country. The two sources agree for Bolivia and Japan, and they are far apart for China and Ireland.
+
+This question has no answer in the slides. Every student brings a different one.
+
+## Back to the United States: 1.28 or 1.11 percent?
+
+| We ask | FRED | Maddison Project |
+|:-----------------------------|:----------------------------|:----------------------------------|
+| Which growth, 2000 to 2022? | [1.28%] a year | [1.11%] a year |
+| Which unit? | dollars of 2017 | dollars of 2011 |
+| Which vintage? | October 2026 | the edition of 2023 |
+| Good for what? | recent years, one country | many countries, two thousand years |
+
+[For this question, report 1.28 percent, with its source, code, and date.]
+
+[We still do not know how much of the gap comes from each reason: vintage, population, or prices.]
+
+Return to the first slide, and to the websites on the board. Ask one student to explain the gap in three sentences: one about units, one about vintages, and one about the population.
+
+A model sentence for a report: real GDP per person in the United States grew by 1.28 percent a year from 2000 to 2022 (U.S. Bureau of Economic Analysis, through FRED, series A939RX0Q048SBEA, average of the quarters, downloaded on 17 October 2026).
+
+The rule: take the source that fits the question. Official numbers for recent growth in one country, the Penn World Table to compare countries, and the Maddison Project for the very long run. Then check if your conclusion holds with another source.
 
 ## What to remember from this appendix
 
-- **The map**: official collectors (FRED, World Bank, IMF, OECD, Eurostat, ECB, BIS) and research datasets (Penn World Table, Maddison, Our World in Data).
-- **Four ways in**: a specialized library, SDMX, a collection, or a file read straight from its address.
-- **Every series has a code**: find it first, then check the units and the latest date.
-- **Sources differ** because of vintages, population estimates and prices: 1.28% versus 1.11% a year.
-- **Record where and when** you got every number; keep keys secret; save a copy.
+- **Four ways in:** a library, a standard, a collection, or a file at an address.
+- **A code is exact.** A name can match four countries.
+- **Python knows no units.** Check the unit, the frequency, and the latest date.
+- **Sources differ** because of vintages, population, and prices: 1.28% or 1.11% a year.
+- **Record** where and when you got every number.
 
-One point per act, more or less: Act I (map and four ways), Acts II–V (codes, units, latest dates), Act VI (sources differ; habits).
+Let students say one point each before it appears. Ask for the question of the class that belongs to it: units are question 1, frequency is question 2, and codes are question 3.
 
 Every chapter of the book reads prepared copies of these data from its GitHub repository. With this appendix, students can go back to the original sources, update them, and extend any chapter to other countries and years.
 
-## 
+##
 
-Walk the six branches clockwise from the upper left, half a minute each: the map and the three ideas; FRED's three routes; the agency libraries; one standard and one door; files on the web; one number from many sources and the habits that make it trustworthy.
+Walk along the six branches, half a minute each: the map and the three ideas; the three routes of FRED; the agency libraries; one standard and one door; files on the web; one number from many sources.
 
-## Every number has a source, a code, units and a date: record all four, and Python can fetch it again in seconds 
+## Every number has a source, a code, a unit, and a date: record all four, and Python can fetch it again in seconds
 
 [Next: Appendix C. Math Review for Macroeconomics]
 
 The thesis of the appendix. The code is the easy part; the habits make the result trustworthy and reproducible.
 
-## Sources: data shown 
+## Sources: data shown
 
 - **U.S. unemployment and inflation.** U.S. Bureau of Labor Statistics through [FRED](https://fred.stlouisfed.org/): [`UNRATE`](https://fred.stlouisfed.org/series/UNRATE), [`CPIAUCSL`](https://fred.stlouisfed.org/series/CPIAUCSL); real GDP and consumption [`GDPC1`](https://fred.stlouisfed.org/series/GDPC1), [`PCECC96`](https://fred.stlouisfed.org/series/PCECC96) (BEA).
 - **GDP per person and life expectancy.** World Bank, [World Development Indicators](https://databank.worldbank.org/source/world-development-indicators): [`NY.GDP.PCAP.KD`](https://data.worldbank.org/indicator/NY.GDP.PCAP.KD), [`NY.GDP.PCAP.PP.KD`](https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.KD), [`SP.DYN.LE00.IN`](https://data.worldbank.org/indicator/SP.DYN.LE00.IN); [income classification](https://datahelpdesk.worldbank.org/knowledgebase/articles/906519); via `wbgapi`.
@@ -1457,13 +1624,25 @@ The thesis of the appendix. The code is the easy part; the habits make the resul
 - **Unemployment in five rich economies.** OECD, Key Economic Indicators `DSD_KEI@DF_KEI`, measure `UNEMP`, through [DBnomics](https://db.nomics.world/OECD/DSD_KEI@DF_KEI).
 - **Productivity.** Feenstra, R. C., R. Inklaar and M. P. Timmer (2015), "The Next Generation of the Penn World Table", *American Economic Review* 105(10); [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/), [doi:10.34894/FABVLR](https://doi.org/10.34894/FABVLR).
 - **Long-run GDP per person.** Bolt, J. and J. L. van Zanden (2024), [Maddison Project Database 2023](https://www.rug.nl/ggdc/historicaldevelopment/maddison/releases/maddison-project-database-2023), [doi:10.34894/INZBF2](https://doi.org/10.34894/INZBF2).
+- **Forecasts of 2009.** U.S. Congressional Budget Office, letter of February 11, 2009; `UNRATE` through FRED. **Income in China:** Penn World Table 10.0 ([doi:10.15141/S5Q94M](https://doi.org/10.15141/S5Q94M)) and 11.0.
 - **Extreme poverty.** World Bank, [Poverty and Inequality Platform](https://pip.worldbank.org/), as processed by [Our World in Data](https://ourworldindata.org/grapher/share-of-population-in-extreme-poverty).
 - **Five sources compared.** [`A939RX0Q048SBEA`](https://fred.stlouisfed.org/series/A939RX0Q048SBEA) (BEA via FRED), `NY.GDP.PCAP.KD`, `NGDPRPC`, PWT 11.0 `rgdpna`/`pop`, Maddison 2023 `gdppc`. All data downloaded on 17 October 2026.
 
-## Sources: tools and texts 
+## Sources: tools and texts
 
 - **Libraries.** [`pandas`](https://pandas.pydata.org/), [`plotly`](https://plotly.com/python/), [`pandas-datareader`](https://pandas-datareader.readthedocs.io/), [`fredapi`](https://github.com/mortada/fredapi), [`wbgapi`](https://pypi.org/project/wbgapi/), [`imfp`](https://promptlytechnologies.com/imfp/), [`sdmx1`](https://sdmx1.readthedocs.io/), [`eurostat`](https://pypi.org/project/eurostat/), [`dbnomics`](https://git.nomics.world/dbnomics/dbnomics-python-client), [`requests`](https://requests.readthedocs.io/).
 - **Data archives and standards.** [DataverseNL](https://dataverse.nl/) (Penn World Table and Maddison files); [SDMX](https://sdmx.org/) (Statistical Data and Metadata eXchange).
+- **Data websites.** [FRED](https://fred.stlouisfed.org/); World Bank [data catalog](https://datacatalog.worldbank.org/); [IMF data portal](https://data.imf.org/); Eurostat [data browser](https://ec.europa.eu/eurostat/databrowser/); [DBnomics](https://db.nomics.world/); [Groningen Growth and Development Centre](https://www.rug.nl/ggdc/); Our World in Data, [how to download data](https://docs.owid.io/projects/etl/api/).
 - **Further reading.** QuantEcon, [Python Programming for Economics and Finance](https://python-programming.quantecon.org/).
 - **Textbook.** Jones, C. I. (2024). [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612) W. W. Norton. The data topics are those of Chapters 2–4, 7–9, 12 and 20.
 - **Book appendix, with the code and every figure.** [Intermediate Macroeconomics: An Interactive Python Approach, Appendix B](https://quarcs-lab.github.io/macro102-site/notebooks/appB-accessing-macroeconomic-data-with-python.html).
+
+## Three questions that the book answers
+
+1. How different is unemployment in Spain, Germany, and South Africa? (Section B.4, Your turn)
+2. In which countries of Europe is unemployment of young people highest? (Section B.7, Your turn)
+3. Did South Korea or India build more human capital since 1950? (Section B.9, Your turn)
+
+[Read and run Appendix B online](https://quarcs-lab.github.io/macro102-site/notebooks/appB-accessing-macroeconomic-data-with-python.html). Each exercise has a hint.
+
+Leave this slide on the screen at the end. Students who want to go on choose one of the three questions. All three need a live download, so they are also a test of the tools of this class.

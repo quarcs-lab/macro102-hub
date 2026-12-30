@@ -2,39 +2,56 @@
 
 The deck: https://quarcs-lab.github.io/macro102-site/slides/appC/
 
-## A century at 3% instead of 1% leaves a country seven times richer
+## In 62 years, Botswana became 29 times as rich
 
-[19.2× vs 2.7×]
-[Income after 100 years of growth at 3% and at 1% a year]
+[728 → 21,097]
+[GDP per person in Botswana, in dollars of 2022, in 1960 and in 2022]
 
-[One line of algebra, $y_t = y_0(1+\bar{g})^t$, gives both numbers. This deck builds the small toolkit behind every model in the book, one method at a time.]
+[In 1960, an American had 32 times the income of a person in Botswana. In 2022, the factor was below 4. How fast did Botswana grow, and can it go on like this?]
 
-Open with the number. It comes from the appendix notebook (Section C.3): 1.01^100 = 2.7, 1.03^100 = 19.2. The ratio 19.2/2.7 is about 7.
+Ask the room: how many percent a year does a country need to become 29 times as rich in 62 years? 5, 20, or 45 percent? Let everybody write down a number. Most first guesses are far too high, because people think in straight lines. Leave the guesses on the board. The class comes back to this number before the end, with one tool from each act.
 
-The point of the hook: two numbers that look almost the same, 1 and 3 percent, become a huge gap once they compound. That is why macroeconomists care so much about growth rates, and why the math of growth (exponents, logs, growth rules) comes first in this deck.
+The data are GDP per person of the Maddison Project Database 2023, at international prices. The United States had 23,297 dollars in 1960 (32 times Botswana) and 75,459 in 2022 (3.6 times).
 
-Ask the room: who thinks 3 percent growth for a century makes a country three times as rich as 1 percent? Most first guesses are linear. The deck is about replacing that linear intuition with the right tools.
+This class describes the growth of Botswana with numbers. It does not say why it happened. The causes of growth are the topic of Chapters 4 to 6.
 
-How the deck is meant to be used: this is a toolkit appendix. Teach it in pieces, one act per class or one act before the chapter that needs it. Each act ends with a formula sheet.
+How the deck is meant to be used: the class version (key T) takes the main tool of each act. The other slides are a toolkit for home, or for the class before the chapter that needs a tool. Each act ends with a formula sheet.
 
 ## Six questions, six families of tools
 
-- **I. Reading and measuring change:** how do we read an equation and measure a change?
-- **II. Compound growth and logs:** how does growth compound?
-- **III. Growth rules and approximations:** when is "≈" good enough?
-- **IV. Derivatives and optimization:** how do firms and households choose?
-- **V. Equations and dynamics:** how do we solve a model and follow it over time?
-- **VI. Valuing the future and reading data:** what is the future worth today?
-
-[Each tool: intuition → formula → worked example, step by step → graph → your turn → where the book uses it.]
+- **I. Change:** what does a number about change really say?
+- **II. Compound growth and logs:** how does a small growth rate become a large difference?
+- **III. Growth rules:** how do growth rates combine, and when does the short way fail?
+- **IV. Derivatives:** what does one more unit bring?
+- **V. Dynamics:** where does a variable go, and how fast?
+- **VI. The future and the data:** what is a future payment worth today, and how do two series move together?
 
 These are the six acts of the deck and the six branches of the mind map on the title slide.
 
-The rhythm repeats for every tool. First the intuition in words. Then the formula. Then a worked example with real numbers, one step at a time (press the arrow for each step). Then a live graph from the book's appendix, with a PREDICT card before it. Then a YOUR TURN exercise: let students try for a minute or two before revealing the ANSWER. A small "USED IN" line names the chapters that use the tool.
+The rhythm repeats for every tool. First the intuition in words. Then the formula. Then a worked example with real numbers, one step at a time (press the arrow for each step). Then a live graph from the appendix, with a PREDICT card or a question of the class notebook before it. Then a YOUR TURN exercise: let students try for a minute or two before revealing the ANSWER. A small "USED IN" line names the chapters that use the tool.
 
 The cards: PREDICT (blue) asks for a guess before a graph; YOUR TURN (amber) is an exercise; ANSWER (green) is revealed on the next click; COMMON MISTAKE (red) and IN FACT (green) correct a typical error.
 
-Code appears on a few slides, always short, with the output the notebook printed. Students who want to run it open the appendix notebook in Colab.
+Code appears on a few slides, always short, with the output that the appendix printed. Students who want to run it open Appendix C in Colab.
+
+## Open your notebook
+
+1. Scan the code, or press the button in the online slides.
+2. Save a copy in your Drive, and run the first cell.
+3. On a [violet] slide, you work: predict, test, explain.
+4. After class, you present one question in two minutes.
+
+[[Open the class notebook in Colab](https://colab.research.google.com/github/quarcs-lab/macro102-site/blob/main/slides/appC/appC-class-notebook.ipynb)]
+
+[Keys: T class version or all slides, S notes and clock, B chalkboard, M menu]
+
+Let everybody open the notebook now, and go on when the first cell has run. It installs the library of the book, so do not leave it for the first question.
+
+The notebook has 8 questions. Each violet slide shows one of them with the same number and the same words. Walk through the room while students work, and collect two answers before you go on. Students write their prediction before they run the cell: a wrong prediction that they can explain is worth more than a right one that they cannot.
+
+In class, press T for the class version. It keeps the slides of the plan and leaves out the others.
+
+window.DECK_CLASS = {"page": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html", "minutes": 90, "notebook": "https://colab.research.google.com/github/quarcs-lab/macro102-site/blob/main/slides/appC/appC-class-notebook.ipynb", "sections": {"C.1": ["Notation, functions and equations", "c.1-notation-functions-and-equations"], "C.2": ["Percentages, ratios and index numbers", "c.2-percentages-ratios-and-index-numbers"], "C.3": ["Exponents and exponential growth", "c.3-exponents-and-exponential-growth"], "C.3.1": ["The Rule of 70", "c.3.1-the-rule-of-70"], "C.4": ["Logarithms", "c.4-logarithms"], "C.4.1": ["The ratio scale", "c.4.1-the-ratio-scale"], "C.5.1": ["The growth rules", "c.5.1-the-growth-rules"], "C.6.2": ["The Fisher equation when inflation is high", "c.6.2-the-fisher-equation-when-inflation-is-high"], "C.7": ["Derivatives and marginal thinking", "c.7-derivatives-and-marginal-thinking"], "C.7.1": ["Elasticities and returns to scale", "c.7.1-elasticities-and-returns-to-scale"], "C.7.2": ["Numerical derivatives", "c.7.2-numerical-derivatives"], "C.8": ["Optimization", "c.8-optimization"], "C.9.2": ["A nonlinear equation: the Solow steady state", "c.9.2-a-nonlinear-equation-the-solow-steady-state"], "C.10": ["Difference equations", "c.10-difference-equations-how-macro-variables-move-over-time"], "C.10.1": ["Stability and speed", "c.10.1-interactive-stability-and-speed"], "C.10.5": ["The public debt ratio", "c.10.5-example-4-the-public-debt-ratio"], "C.12": ["Present value and discounting", "c.12-present-value-and-discounting"], "C.12.3": ["Bonds, stocks and investment projects", "c.12.3-bonds-stocks-and-investment-projects"], "C.13": ["Describing macro data", "c.13-describing-macro-data-averages-volatility-trends-and-cycles"], "C.13.2": ["Correlation: the Phillips curve in the data", "c.13.2-correlation-the-phillips-curve-in-the-data"], "C.15": ["Concluding remarks", "c.15-concluding-remarks"]}};
 
 ## Three ways to solve one equation: compute, use letters, or search
 
@@ -42,7 +59,7 @@ Code appears on a few slides, always short, with the output the notebook printed
 
 [NumPy computes many numbers, SymPy does the algebra with letters, SciPy searches when there is no formula.]
 
-This is the appendix's opening example ("Three ways to do math in Python"), condensed into one cell; the outputs are the notebook's.
+This is the appendix's opening example ("Three ways to do math in Python"), condensed into one cell; the outputs are the ones of the appendix.
 
 1. NumPy computes income for every whole year from 0 to 50 and keeps the first year in which it is at least 2. It says year 36 because it only looks at whole years: after 35 years income is 1.9999, just short.
 2. SymPy treats g and t as letters and solves (1+g)^t = 2 for t. The answer is a formula, ln 2 / ln(1+g), which holds for every growth rate. Substituting g = 0.02 gives 35.00.
@@ -50,33 +67,40 @@ This is the appendix's opening example ("Three ways to do math in Python"), cond
 
 When to use which: NumPy when you want a table or a chart; SymPy when you want to see why a result holds or check a chapter's algebra; SciPy when there is no formula or it is too messy. Many slides below use one of the three.
 
-# Reading and measuring change 
+# Reading and measuring change
 
 [Act I]
 
-## A few marks tell you what kind of thing each symbol is
+## Five marks tell you what kind of thing a symbol is
+
+| Mark | Meaning | Example |
+|:------------------------------|:-------------------------------------------|:-------------------------------|
+| a bar: $\bar{s}$ | a **parameter**: the model takes it as given | the investment rate $\bar{s}$ |
+| a small $t$: $K_t$ | the value **in year** $t$ | capital $K_t$ |
+| $\Delta x_{t+1} = x_{t+1} - x_t$ | the **change** from one year to the next | $\Delta K_{t+1}$ |
+| $g_x$ | the **growth rate** of $x$ | $g_Y$, growth of GDP |
+| a star: $k^*$ | the **steady state**: the value where change stops | $k^*$ |
+
+[Know the marks, and an equation reads like a sentence.]
+
+This is the first half of the notation table of the appendix (Section C.1). Walk it from top to bottom, with one example each. The next slide, for home, has four more marks.
+
+The two marks that students mix up most: a bar means "given from outside the model" (a parameter or an exogenous variable), and a star means "the value where the model settles" (a steady state or an equilibrium). So s̄ is something that we choose when we run the model, and k* is something that the model tells us.
+
+Ask: in Y = A K^(1/3) L^(2/3), which letters are variables, and which one would carry a bar in a model? (Ā is a parameter in Chapter 4. K and L are inputs.)
+
+## Four more marks: a tilde, three lines, a Greek letter, and a sum
 
 | Mark | Meaning | Example in the book |
-|----------------------------|--------------------------------------------------|----------------------------------|
-| a bar: $\bar{s}$ | a **parameter**: the model takes it as given | investment rate $\bar{s}$ (Ch. 5) |
-| subscript $t$: $K_t$ | the value **in period** $t$ (a year) | capital $K_t$ |
-| $\Delta x_{t+1} \equiv x_{t+1} - x_t$ | the **change** from one period to the next | $\Delta K_{t+1}$ (Ch. 5) |
-| $g_x$ | the **growth rate** of $x$ | $g_Y$ (Ch. 6) |
-| a star: $k^*$ | a **steady state** or equilibrium value | $k^*$ (Ch. 5) |
-| a tilde: $\widetilde{Y}_t$ | **short-run output**: the % gap from potential | Ch. 9 |
+|:----------------------|:------------------------------------------------|:-----------------------------------------|
+| a tilde: $\widetilde{Y}_t$ | **short-run output**: the gap from potential, in percent | Ch. 9 |
 | $\equiv$ | "is defined as" | $\widetilde{Y}_t \equiv (Y_t - \bar{Y}_t)/\bar{Y}_t$ |
 | $\pi$ | the **inflation rate** (not 3.14159…) | Ch. 8 |
-| $\sum_{t=0}^{T}$ | the **sum** over periods 0 to $T$ | present values (Ch. 7) |
+| $\sum_{t=0}^{T}$ | the **sum** over the years 0 to $T$ | present values (Ch. 7) |
 
-[Know the marks and an equation reads like a sentence.]
+[In this book, $\pi$ is always inflation.]
 
-This is the appendix's notation table (Section C.1). Walk it top to bottom, with one example each.
-
-The two marks students mix up most: a bar means "given from outside the model" (a parameter or an exogenous variable), a star means "the value the model settles at" (a steady state or an equilibrium). So s̄ is something we choose when we run the model; k* is something the model tells us.
-
-π is the inflation rate in this book, never the number 3.14. The tilde marks short-run output, the percent gap between GDP and potential GDP. The triple bar ≡ means "is defined as": it is not something to prove, it is a naming convention.
-
-Ask: in Y = A K^(1/3) L^(2/3), which letters are variables and which would carry a bar in a model? (Ā is a parameter in Chapter 4; K and L are inputs.)
+The second half of the notation table (Section C.1). π is the inflation rate in this book, never the number 3.14. The tilde marks short-run output, the percent gap between GDP and potential GDP. The triple bar ≡ means "is defined as": it is nothing to prove, it is a naming convention.
 
 ## An equation is a sentence: output falls when the interest rate is high
 
@@ -128,7 +152,7 @@ Collect guesses. The answers: at R = 2, Ỹ = 1 − 0.5 × 0 = 1 (the demand sho
 
 A common slip: putting R on the horizontal axis. The book draws the IS curve with output horizontal and the interest rate vertical, so a higher rate is a point higher up and to the left.
 
-## Each point on the IS curve pairs a real rate with an output gap 
+## Each point on the IS curve pairs a real rate with an output gap
 
 [Model figure: the IS curve $\widetilde{Y}_t = \bar{a} - \bar{b}(R_t - \bar{r})$ with $\bar{a} = 1$, $\bar{b} = 0.5$, $\bar{r} = 2$; illustration of equation (11.14) in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)]
 
@@ -138,7 +162,7 @@ Point at: the curve slopes down; its slope is −1/b̄ in this diagram (each poi
 
 The code: sp.lambdify turned the SymPy formula into a NumPy function, and the chart plots x = IS_function(R_grid), y = R_grid.
 
-## A higher rate moves the economy down and to the left of the IS curve
+## A higher rate moves the economy up and to the left on the IS curve
 
 [The answer: $\widetilde{Y} = 1$ at $R = 2$, $0$ at $R = 4$, and $-1$ at $R = 6$. Each point of $R$ costs $\bar{b} = 0.5$ points of output.]
 
@@ -156,7 +180,7 @@ Extension question: what if the shock is negative, ā = −1? Then R = 2 − 2 =
 
 $$\text{percent change} = 100 \times \frac{x_1 - x_0}{x_0}$$
 
-[Unemployment rises from 4% to 5%:]
+[The unemployment rate rises from 4% to 5%:]
 
 $$\text{change in points: } 5 - 4 = \color{\mathbf{1}\textbf{ percentage point}}$$
 
@@ -172,13 +196,49 @@ Both numbers are correct. They answer different questions. Newspapers mix them u
 
 ## "Unemployment rose 1 percent" is the wrong way to say it
 
-[Unemployment went from 4% to 5%, so it rose by 1 percent.]
+[The unemployment rate went from 4% to 5%, so it rose by 1 percent.]
 
-[It rose by **1 percentage point**. In percent, it rose by **25 percent**: a quarter more people are out of work, relative to the labor force.]
+[It rose by **1 percentage point**. In percent, it rose by **25 percent**: of every 100 people in the labor force, 5 are now without work, and before there were 4.]
 
 This is the most common slip in macro writing. A central bank that raises its policy rate from 2 to 3 percent raised it by 1 percentage point (or 100 basis points), which is a 50 percent increase in the rate.
 
 Ask: a mortgage rate falls from 7 to 6 percent. How many points? How many percent? (1 point; about 14 percent.)
+
+## Where did unemployment rise more?
+
+[Notebook question 1 · 3.5 minutes]
+
+[In January 2007, the unemployment rate was 8.3 percent in Spain and 2.9 percent in Iceland. By December 2010, it was much higher in both countries.]
+
+1. **Predict.** Where was the rise larger: in Spain, in Iceland, or does it depend on how you measure it?
+2. **Test.** Run the cell: it gives the rise in points. Then change the last line to `100 * (after - before) / before`.
+3. **Explain.** A newspaper wants to name the country with the larger rise. What do you answer?
+
+[**Finished early?** Write **"Greece"** in the place of Iceland. Is it the same story?]
+
+The word before is the first month, January 2007, and after is the last month, December 2010. Students change only the last line. Help them with the brackets. Under the two numbers, the cell prints the word dtype. It says how the computer stores them, and nobody needs it.
+
+The next slides give the answer. Collect predictions first.
+
+## Spain had the larger rise in points, and Iceland in percent
+
+| Unemployment rate | January 2007 | December 2010 | Rise in points | Rise in percent |
+|:------------------|:------------:|:-------------:|:--------------:|:---------------:|
+| Spain | 8.3 | 20.4 | [12.1] | 146 |
+| Iceland | 2.9 | 8.8 | 5.9 | [203] |
+
+- **Points** say how many more people of every 100 in the labor force have no work.
+- **Percent** compares the rise with the start. A small start makes a large percent.
+
+[For a rate, give the points first.]
+
+Ask who chose Spain, who chose Iceland, and who said that it depends. All can defend their answer, and that is the lesson: a newspaper can name Spain or Iceland, and both are right, but they answer two different questions.
+
+For the labor market, the points matter more: in Spain, 12 more people of every 100 in the labor force had no work. In percent, Iceland looks worse only because it started with 2.9 percent.
+
+Finished early, Greece: from 8.4 to 14.9 percent, so 6.5 points and 77 percent. Here Spain has the larger rise in both ways.
+
+The data are the harmonised unemployment rates of the OECD, one number for each month.
 
 ## Points or percent? Practice both
 
@@ -216,7 +276,7 @@ The ratio is about 33.5, so prices rose about 33-fold in 112 years. Rebasing cha
 
 [Rebasing is a division by one number; inflation is `.pct_change()`, the percent change from the year before.]
 
-The appendix's cell, with tail(3) instead of tail() to fit the slide; the rows are the notebook's.
+The appendix's cell, with tail(3) instead of tail() to fit the slide; the rows are the ones of the appendix.
 
 .loc[condition, "column"] selects the rows where the condition is true, and .iloc[0] takes the first value. .pct_change() computes (x_t − x_{t−1})/x_{t−1} for every row; the first row has no year before it, so it gets NaN ("not a number").
 
@@ -230,7 +290,7 @@ Read the output: 2025 is now exactly 100; inflation was 4.1 percent in 2023, 3.0
 
 Ask students to commit to a decade for the peak and the trough. Common guesses: the 1970s for the peak, the 1930s for the trough. The chart corrects both.
 
-## U.S. prices have both soared and fallen since 1914 
+## U.S. prices have both soared and fallen since 1914
 
 [Data: [MeasuringWorth, Officer and Williamson, The Annual Consumer Price Index for the United States, 1774–Present](https://www.measuringworth.com/datasets/uscpi/). Chart inspired by Fig. 8.1 in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)]
 
@@ -248,7 +308,7 @@ Do live: hover the 1917 peak and the 1921 trough; then the early 1930s, then 194
 
 The predictions usually miss: the peak was not in the 1970s but during World War I. The 1970s and 1980 peaks were lower but longer.
 
-The 2022 value, 8.0 percent, is in the cpi.tail() output of the notebook (8.004576). The extremes are the chart title's numbers.
+The 2022 value, 8.0 percent, is in the cpi.tail() output of the appendix (8.004576). The extremes are the chart title's numbers.
 
 Chapter 8 explains the long-run cause of inflation (money growth) and Chapter 12 the short-run one (the Phillips curve).
 
@@ -305,7 +365,7 @@ Code for (a): 100 * cpi_2025 / cpi.loc[cpi["year"] == 1980, "cpi"].iloc[0].
 
 Point out in (b): 24 percent in six years is about 3.6 percent a year, the post-2021 inflation burst.
 
-## Act I formula sheet: reading and measuring change 
+## Act I formula sheet: reading and measuring change
 
 | Tool | Formula | Python | Used in |
 |------------------------|---------------------------------------------|----------------------------------|-----------|
@@ -317,11 +377,11 @@ Point out in (b): 24 percent in six years is about 3.6 percent a year, the post-
 | Annualize | $(1+m)^{12} - 1$, $(1+q)^4 - 1$ | `(1 + m) ** 12 - 1` | Ch. 8, 9, 12 |
 | Solve for a variable | isolate it, step by step | `sp.solve(eq, R)` | every chapter |
 
-A summary to photograph. The Python column is the pandas or SymPy line that does the job; the appendix notebook has each one in context.
+A summary to photograph. The Python column is the pandas or SymPy line that does the job; the appendix has each one in context.
 
 Before moving on, ask one quick question per row. E.g. "Inflation went from 3 to 2 percent: by how many points did it fall, by how many percent?" (1 point; 33 percent.)
 
-# Compound growth and logs 
+# Compound growth and logs
 
 [Act II]
 
@@ -364,6 +424,28 @@ Numbers to make it concrete: start at 100 with 10 percent growth. Year 1: 110 (+
 
 This is why a constant growth rate produces a curve that bends upward on a normal (linear) chart.
 
+## Botswana grew by 5.6 percent a year
+
+$$\bar{g} = \left(\frac{y_T}{y_0}\right)^{1/T} - 1 = \left(\frac{21{,}097}{728}\right)^{1/62} - 1 = \color{\mathbf{5.6\%}}$$
+
+| 1960 to 2022 | Growth a year | Income is |
+|:-------------------------|:---------------:|:---------------:|
+| Botswana | [5.6%] | [29 times] as large |
+| United States | 1.9% | 3.2 times as large |
+| Zambia | 1.3% | 2.2 times as large |
+
+[A few points more, for two generations, make another country.]
+
+Go back to the guesses on the board. The formula is the one of the slide before, solved for the growth rate: divide the last value by the first one, take the root for the number of years, and subtract one.
+
+The common mistake: 2,800 percent divided by 62 years gives 45 percent a year. This forgets that growth compounds: each year, income grows from a larger start.
+
+Zambia is a neighbor. In 1960, it was richer than Botswana: 1,974 against 728 dollars. In 2022, it had 4,312 dollars.
+
+The United States: 23,297 dollars in 1960 and 75,459 in 2022. All data are from the Maddison Project Database 2023.
+
+Act III calls this number the average annual growth rate, and compares it with two other ways to measure growth.
+
 ## Worked example: a century of growth at 1%, 2% and 3%
 
 [Raise $(1+\bar{g})$ to the power 100:]
@@ -374,13 +456,13 @@ $$1.01^{100} = 2.7 \qquad 1.02^{100} = 7.2 \qquad 1.03^{100} = \color{\mathbf{19
 
 $$(1.02)^{100} = 7.24 \qquad \text{vs.} \qquad e^{0.02 \times 100} = 7.39$$
 
-[Tripling the growth rate multiplies the century's gain by seven.]
+[Three times the growth rate gives seven times the income after a century.]
 
 The appendix's printed outputs: "1% a year for 100 years multiplies income by 2.7", "2% ... 7.2", "3% ... 19.2", and "(1.02)^100 = 7.24 versus e^(0.02 x 100) = 7.39".
 
 Why the continuous version is a bit higher: e^(gt) compounds continuously, every instant, not once a year. Section C.6 explains why the two are close for small g (ln(1+g) ≈ g), and Section C.11 uses continuous time.
 
-Ask: at 2 percent, how long does income take to double? Keep the answer for the Rule of 70 in two slides.
+Ask: at 2 percent, how long does income take to double? Keep the answer for the slide on the Rule of 70.
 
 ## Two economies, two growth rates
 
@@ -388,9 +470,9 @@ Ask: at 2 percent, how long does income take to double? Keep the answer for the 
 
 [Write down a number. Then predict: if B grew at 4% instead, roughly how many times its starting income would it reach?]
 
-Collect guesses. Many students say "three times richer", because 3 is three times 1. The answer is about 7 times (19.2 / 2.7).
+Collect guesses. Many students say "three times richer", because 3 is three times 1: they think in straight lines. The answer is about 7 times (19.2 / 2.7).
 
-## The faster economy pulls away more every year 
+## The faster economy pulls away more every year
 
 [Model figure: two incomes $y_t = (1+\bar{g})^t$ with $y_0 = 1$; illustration of the constant-growth rule, equation (3.7) in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)]
 
@@ -407,35 +489,76 @@ Point at the shape: B's line bends upward, ever more steeply. The vertical gap b
 ## Two points of growth make a sevenfold gap in a century
 
 - The answer: B ends at [19.2] times its start, A at [2.7]: B is about **7 times** richer, not 3.
-- At 4% a year, B reaches [50.5] times its start: one more point of growth multiplies the century's gain by 2.6.
+- At 4% a year, B reaches [50.5] times its start: one more point of growth gives 2.6 times the income.
 - With 1% growth, income less than triples in a century.
 
 [Small differences in growth rates become large differences in income.]
 
-The numbers are the slider titles of the live figure (computed in the notebook): 1% → 2.7, 1.5% → 4.4, 2% → 7.2, 2.5% → 11.8, 3% → 19.2, 3.5% → 31.2, 4% → 50.5.
+The numbers are the slider titles of the live figure (computed in the appendix): 1% → 2.7, 1.5% → 4.4, 2% → 7.2, 2.5% → 11.8, 3% → 19.2, 3.5% → 31.2, 4% → 50.5.
 
 50.5 / 19.2 = 2.6.
 
 This is the arithmetic behind Chapter 3's facts on rich and poor countries: a growth difference of 2 points a year, sustained for a century, opens a sevenfold gap between economies that started equal.
 
-## The Rule of 70: doubling time ≈ 70 divided by the growth rate in percent
+## A logarithm undoes an exponent
 
-[Step 1. Income doubles when $(1+g)^t = 2$. Take logs of both sides:]
-$$t\,\ln(1+g) = \ln 2$$
+$$x = e^{z} \iff \ln x = z \qquad\qquad e \approx 2.718$$
 
-[Step 2. Solve for $t$, then use $\ln(1+g) \approx g$ for a small $g$:]
-$$t = \frac{\ln 2}{\ln(1+g)} \approx \frac{0.693}{g} = \frac{69.3}{100\,g}$$
+| Rule | In words | Used for |
+|:---------------------------|:------------------------------------|:------------------------------------|
+| $\ln(xy) = \ln x + \ln y$ | a product becomes a sum | GDP = income per person × people |
+| $\ln(x/y) = \ln x - \ln y$ | a ratio becomes a difference | income per person = GDP / people |
+| $\ln(x^a) = a \ln x$ | an exponent comes down as a factor | growth over $t$ years |
 
-[Step 3. Write $G = 100\,g$, the growth rate in percent, and round 69.3 to 70:]
-$$t \approx \frac{70}{G} \qquad G = 2: \quad t \approx \frac{70}{2} = \color{\mathbf{35}} \text{ years (exact: 35.0)}$$
+[Logs turn multiplication into addition, and powers into multiplication.]
 
-[Ch. 3 (growth over the long run)]
+The natural log ln x is the power to which e must be raised to get x. The base-10 log works the same way with 10: log10(1000) = 3. Logs are defined only for positive numbers.
 
-Step 1 uses the power rule for logs, ln(x^a) = a ln x, from the next slides (a short preview). Step 2 uses the approximation ln(1 + g) ≈ g, which Act III studies.
+The three rules are the reason economists love logs: a model with products and powers, such as Y = A K^(1/3) L^(2/3), becomes a sum after taking logs. The growth rules of Act III follow from them.
 
-The exact doubling time at 2 percent is 35.00 years (the "three ways" slide). The rule gives 35.
+One more value to know: ln 1 = 0, because e to the power 0 is 1. And the log undoes the exponent in both directions: ln(e^z) = z and e^(ln x) = x.
 
-Why 70 and not 69.3? Act III shows that the next term of the approximation adds about 0.35 years, and 70 absorbs it at the growth rates that matter for income.
+## Python checks the log rules with letters and with numbers
+
+[The log and the exponent undo each other: $\ln e^{z} = z$ and $e^{\ln x} = x$. And $\ln 1 = 0$.]
+
+[SymPy writes the natural log as `log`; `np.log` is $\ln$ and `np.log10` the base-10 log.]
+
+The appendix's two cells, combined. SymPy needs the symbols declared positive: the log of a negative number is not defined, so the rules would not hold in general.
+
+The last line shows a floating-point rounding: exp(log(42)) gives 42.00000000000001, not exactly 42. Computers store most decimals approximately; the error is in the 15th digit and never matters for economics.
+
+## Practice: expand a log
+
+[Expand $\ln\!\left(\bar{A}\,K^{1/3}L^{2/3}\right)$ with the three rules. Then simplify $\bar{A}K^{1/3}L^{2/3}$ when $K = L$, and compute $8^{2/3}$.]
+
+[$\ln \bar{A} + \tfrac{1}{3}\ln K + \tfrac{2}{3}\ln L$ (product rule, then power rule). With $K = L$: $\bar{A}L^{1/3 + 2/3} = \bar{A}L$. And $8^{2/3} = (8^{1/3})^2 = 2^2 = 4$.]
+
+The appendix's SymPy cell shows the first step: sp.expand_log(sp.log(Abar * K ** Rational(1, 3))) prints "log(Abar) + log(K)/3".
+
+The value 8^(2/3) = 4 comes back in Act IV: the marginal product of capital at k = 8 is (1/3) × 8^(−2/3) = 1/12 = 0.083.
+
+The log form ln Y = ln Ā + (1/3) ln K + (2/3) ln L is what Chapter 4 uses to split income differences between countries into a part due to capital and a part due to productivity.
+
+## The Rule of 70, in five steps
+
+| Step | Reason |
+|:----------------------------------------|:------------------------------------------------|
+| $(1+g)^t = 2$ | income is twice its start |
+| $t\,\ln(1+g) = \ln 2$ | a log brings the exponent down |
+| $t = \ln 2\,/\,\ln(1+g)$ | divide by $\ln(1+g)$ |
+| $t \approx 0.70/g = 70/G$ | $\ln 2 \approx 0.70$, $\ln(1+g) \approx g$ if $g$ is small; $G$ is $g$ in percent |
+| $t \approx 70/5.6 = 12.5$ years | Botswana: $G = 5.6$ |
+
+[Botswana doubled its income almost five times: $2 \times 2 \times 2 \times 2 \times 2 = 32$.]
+
+Write the first line on the board, and let students do the second one with the third rule for logs. The fourth line uses ln(1 + g) ≈ g, which Act III studies. With g = 0.056, ln(1.056) = 0.054.
+
+ln 2 is 0.693, so we round a little: 69.3 becomes 70. At 2 percent, the rule gives 35 years, and the exact time is 35.00 years. Act III shows that the next term of the approximation adds about 0.35 years, and 70 absorbs it at the growth rates that matter for income.
+
+For Botswana, the exact doubling time with 5.58 percent is 12.8 years. In 62 years, income doubled 4.86 times, and 2 to the power 4.86 is 29. So "almost five times" is right, and 32 is a little too much.
+
+Used in Chapter 3 (growth over the long run).
 
 ## The Rule of 70 is excellent for the growth rates of GDP per person
 
@@ -462,53 +585,16 @@ Part (b) is the appendix's "Your turn" for Section C.3. In code: optimize.brentq
 
 A shortcut for (b): tenfold is a bit more than three doublings (2^3 = 8, 2^3.32 = 10), so about 3.32 × 35 = 116 years.
 
-## A logarithm undoes an exponent
-
-$$x = e^{z} \iff \ln x = z \qquad\qquad \ln e^{z} = z \qquad e^{\ln x} = x$$
-
-| Rule | In words | Used for |
-|--------------------------|----------------------------------------|----------------------------------------------|
-| $\ln(xy) = \ln x + \ln y$ | the log of a product is the sum of the logs | GDP growth = GDP per person + population growth |
-| $\ln(x/y) = \ln x - \ln y$ | the log of a ratio is the difference | growth of a ratio such as $Y/L$ |
-| $\ln(x^a) = a \ln x$ | an exponent comes down as a factor | growth of $K^{1/3}$ |
-| $\ln 1 = 0$ | | |
-
-[Logs turn multiplication into addition and powers into multiplication.]
-
-The natural log ln x is the power to which e must be raised to get x. The base-10 log works the same way with 10: log10(1000) = 3. Logs are defined only for positive numbers.
-
-The three rules are the reason economists love logs: a model with products and powers, such as Y = A K^(1/3) L^(2/3), becomes a sum after taking logs. The growth rules of Act III follow from them.
-
-## Python checks the log rules with letters and with numbers
-
-[SymPy writes the natural log as `log`; `np.log` is $\ln$ and `np.log10` the base-10 log.]
-
-The appendix's two cells, combined. SymPy needs the symbols declared positive: the log of a negative number is not defined, so the rules would not hold in general.
-
-The last line shows a floating-point rounding: exp(log(42)) gives 42.00000000000001, not exactly 42. Computers store most decimals approximately; the error is in the 15th digit and never matters for economics.
-
-## Practice: expand a log
-
-[Expand $\ln\!\left(\bar{A}\,K^{1/3}L^{2/3}\right)$ with the three rules. Then simplify $\bar{A}K^{1/3}L^{2/3}$ when $K = L$, and compute $8^{2/3}$.]
-
-[$\ln \bar{A} + \tfrac{1}{3}\ln K + \tfrac{2}{3}\ln L$ (product rule, then power rule). With $K = L$: $\bar{A}L^{1/3 + 2/3} = \bar{A}L$. And $8^{2/3} = (8^{1/3})^2 = 2^2 = 4$.]
-
-The appendix's SymPy cell shows the first step: sp.expand_log(sp.log(Abar * K ** Rational(1, 3))) prints "log(Abar) + log(K)/3".
-
-The value 8^(2/3) = 4 comes back in Act IV: the marginal product of capital at k = 8 is (1/3) × 8^(−2/3) = 1/12 = 0.083.
-
-The log form ln Y = ln Ā + (1/3) ln K + (2/3) ln L is what Chapter 4 uses to split income differences between countries into a part due to capital and a part due to productivity.
-
 ## On a ratio scale, constant growth is a straight line
 
-[Step 1. Take logs of $y_t = y_0(1+\bar{g})^t$ with the product and power rules:]
+[Take logs of $y_t = y_0(1+\bar{g})^t$ with the first and the third rule:]
 $$\ln y_t = \ln y_0 + t\,\ln(1+\bar{g})$$
 
-[Step 2. That is a straight line in $t$: intercept $\ln y_0$, slope $\ln(1+\bar{g}) \approx \bar{g}$.]
+[This is a straight line in $t$. Its slope is $\ln(1+\bar{g}) \approx \bar{g}$.]
 
-[Step 3. A ratio scale spaces the axis by logs: 5,000 → 10,000 is as far as 40,000 → 80,000 (both double).]
+[A **ratio scale** has the logs built in: from 5,000 to 10,000 is as far as from 40,000 to 80,000. Both double.]
 
-[The slope of a line on a ratio scale is the growth rate.]
+[On a ratio scale, the slope of the line is the growth rate.]
 
 [Ch. 3 (GDP per person over 150 years), Ch. 5, 6, 8]
 
@@ -518,17 +604,49 @@ So: a series that grows at a constant rate is a straight line; a series whose gr
 
 This is why the book plots GDP per person over long periods on a ratio scale (Chapter 3).
 
-## 150 years of U.S. income on two scales
+## Two periods of growth in Botswana
 
-[Does U.S. income look as if growth has sped up in recent decades? Predict what changes when you switch between a linear and a ratio scale.]
+[Notebook question 2 · 4 minutes]
 
-[On the linear scale, will the line look straight or curved? On the ratio scale? Which scale makes the Great Depression look bigger?]
+[From 1960 to 2022, income per person in Botswana rose from 728 to 21,097 dollars. Compare two periods: from 1970 to 1980, and from 2000 to 2010.]
 
-Let students commit. A useful hint: think of what a constant growth rate does on each scale (previous slide).
+1. **Predict.** In which period was growth faster, in percent a year: the first, the second, or about the same?
+2. **Test.** Run the first cell. In which period does the line rise more? Then run the second cell: a ratio scale.
+3. **Explain.** The two graphs have the same data. Which one answers the question, and why?
 
-## U.S. income grew at a nearly constant rate for 150 years 
+[**Finished early?** Write **"South Korea"** in both cells. Is it the same story?]
+
+Let students hold a pen on the screen, from the first year of a period to the last one, and compare the slopes. The line has a jump in 1989. It is in neither of the two periods. Quick students can put form="growth", by="decade" into the cell, and see the numbers.
+
+The next slides give the answer. Collect predictions first.
+
+## Botswana grew faster in the 1970s, but the dollars came later
+
+| | 1970 to 1980 | 2000 to 2010 |
+|:------------------------------------|:-------------:|:-------------:|
+| Income at the start, in dollars | 1,170 | 10,378 |
+| Dollars added in ten years | 1,859 | [5,807] |
+| Growth in percent a year | [10.0] | 4.5 |
+
+[The normal (**linear**) scale shows dollars. The **ratio scale** shows growth.]
+
+In the first graph, the line rises more in the second period, because three times as many dollars were added. But the country was already much richer: 5,807 dollars are only a little more than half of the income of 2000.
+
+On the ratio scale, the line is steeper in the first period: 1,170 dollars became 3,029 in ten years, and this is growth of 10 percent a year. The Rule of 70 says the same: with 10 percent, income doubles in 7 years.
+
+So a line that bends upward on a normal scale does not show that growth became faster.
+
+If a student asks about the jump in 1989 (29 percent in one year): it is in the data of the source, and it is in neither of the two periods.
+
+Finished early, South Korea: the same story. Growth was 7.4 percent a year from 1970 to 1980, and 3.2 percent from 2000 to 2010, but the second period added 10,876 dollars and the first one only 3,986.
+
+The data are from the Maddison Project Database 2023, in dollars of 2022.
+
+## U.S. income grew at a nearly constant rate for 150 years
 
 [Data: [BEA, Real GDP (`GDPCA`)](https://fred.stlouisfed.org/series/GDPCA), [population (`B230RC0A052NBEA`)](https://fred.stlouisfed.org/series/B230RC0A052NBEA) and [GDP deflator (`A191RD3A086NBEA`)](https://fred.stlouisfed.org/series/A191RD3A086NBEA), via FRED; before 1929, the [Maddison Project Database 2023](https://www.rug.nl/ggdc/historicaldevelopment/maddison/releases/maddison-project-database-2023) (Bolt and van Zanden 2024). Chart inspired by Figs. 3.2 and 3.5 in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)]
+
+Before you show it, ask: does it look as if growth became faster in the last decades? Which of the two scales makes the Great Depression look larger? The students know the two scales now from Botswana.
 
 How to read it: U.S. GDP per person in 2022 dollars, 1870–2025, starting on a ratio scale. The buttons at the bottom right switch between the ratio and the linear scale.
 
@@ -541,17 +659,17 @@ Do live:
 
 - On the ratio scale the line is nearly straight: growth averaged [1.9% a year] from 1870 to 2025.
 - On the linear scale the same steady growth bends upward, because each year adds more dollars.
-- The ratio scale shows the Great Depression as the deepest dip; on the linear scale 2008–09 looks as large, though it was much milder in percent.
+- The ratio scale shows the Great Depression as the deepest dip; on the linear scale 2008–09 looks almost as large, though it was much milder in percent.
 
 [To compare growth over time, use a ratio scale.]
 
 The 1.9 percent is the chart title's number, computed with the average-growth formula (y_T/y_0)^(1/T) − 1 (Act III): more precisely 1.88 percent.
 
-The notebook prose: "On the ratio scale, the dip of the Great Depression (1929–1933) stands out clearly, while on the linear scale it looks smaller than the 2008–2009 recession, which was much milder in percent."
+In dollars of 2022, income per person fell by 3,296 from 1929 to 1933, and by 2,771 from 2007 to 2009. On the linear scale the two dips look almost equal. In percent they are 29 and 4, and this is what the ratio scale shows.
 
 ## A curve that gets steeper on a linear chart does not mean faster growth
 
-[The line gets steeper after 1950, so U.S. growth has sped up.]
+[On a linear chart, the line of U.S. income per person is much steeper after 1950 than before. So growth has sped up.]
 
 [On a linear scale, **constant** growth already curves upward, because each year adds a fixed percent of a bigger number. Only the slope on a **ratio** scale measures the growth rate.]
 
@@ -561,13 +679,13 @@ A frequent mistake when reading GDP, stock prices or population charts. Ask stud
 
 [U.S. GDP per person grew at 1.88% a year from 1870 to 2025. Was growth faster or slower over 1950–2025? Use $\bar{g} = (y_T/y_0)^{1/T} - 1$ with $T = 75$.]
 
-[With the data in the appendix's file, $(y_{2025}/y_{1950})^{1/75} - 1 = 1.97\%$ a year: a little **faster** than the 1.88% of the whole period.]
+[With the data file of the appendix, $(y_{2025}/y_{1950})^{1/75} - 1 = 1.97\%$ a year: a little **faster** than the 1.88% of the whole period.]
 
 The appendix's "Your turn" for Section C.4. The answer uses its prepared file data/appC/fig3-2.csv: select the rows for 1950 and 2025 and apply the formula with T = 75.
 
 The two rates are close, which is the striking fact of Chapter 3: the U.S. growth rate has been remarkably stable for a century and a half.
 
-## Act II formula sheet: compound growth and logs 
+## Act II formula sheet: compound growth and logs
 
 | Tool | Formula | Python | Used in |
 |------------------------|---------------------------------------------|------------------------------------|-----------|
@@ -581,14 +699,14 @@ The two rates are close, which is the striking fact of Chapter 3: the U.S. growt
 
 The summary of Act II. Quick review questions: What does a straight line on a ratio scale mean? (Constant growth.) What is the doubling time at 7 percent? (About 10 years.) What is ln(1)? (Zero.)
 
-# Growth rules and approximations 
+# Growth rules and approximations
 
 [Act III]
 
 ## Three ways to measure growth give three slightly different numbers
 
 | Measure | Formula | In pandas | U.S. GDP per person, 1870–2025 |
-|-----------------------------|----------------------------------------|------------------------------|:------------------:|
+|--------------------------|----------------------------------|----------------------------|:------------------------:|
 | Year to year | $g_t = (y_t - y_{t-1})/y_{t-1}$ | `100 * y.pct_change()` | mean 1.99% |
 | Log difference | $\ln y_t - \ln y_{t-1}$ | `100 * np.log(y).diff()` | mean 1.86 log points |
 | Average annual growth | $\bar{g} = (y_T/y_0)^{1/T} - 1$ | `(yT / y0) ** (1 / T) - 1` | [1.88%] |
@@ -633,7 +751,7 @@ $$\text{ratio: } z = x/y \;\Rightarrow\; g_z \approx g_x - g_y$$
 
 $$\text{power: } z = x^a \;\Rightarrow\; g_z \approx a \cdot g_x$$
 
-[These three rules turn every growth question in the book into addition and multiplication.]
+[Growth rates are **added**, **subtracted**, or multiplied by a **number**. They are never multiplied with each other.]
 
 [Ch. 3 (rules), Ch. 4 and 6 (growth accounting), Ch. 8 (quantity theory)]
 
@@ -643,6 +761,23 @@ Examples to say aloud:
 - GDP = GDP per person × population: GDP growth ≈ per-person growth + population growth.
 - GDP per person = GDP / population: per-person growth ≈ GDP growth − population growth.
 - k^(1/3): its growth is one third of the growth of k.
+
+## In Botswana, income and population add up to the growth of GDP
+
+| 1970 to 2023 | Percent a year |
+|:-----------------------------------------------------|:----------------:|
+| GDP per person | 4.42 |
+| Population | 2.75 |
+| **Sum: the product rule** | [7.17] |
+| GDP in the data | [7.29] |
+
+[GDP = GDP per person × population. So the growth rates add up, almost.]
+
+Let students compute the sum before you show the third row.
+
+The difference is 0.12 points. It is the product of the two rates: 0.0442 × 0.0275 = 0.0012, or 0.12 percent. The rule leaves it out. The next slide, for home, shows why.
+
+These numbers are from the Penn World Table 11.0, at national prices, and they begin in 1970. The 5.6 percent of Act II are from another source and other years (1960 to 2022).
 
 ## Why "approximately": the product rule drops a tiny cross term
 
@@ -713,7 +848,7 @@ Part (a) is the Solow model's logic: with diminishing returns, output per person
 
 The hint is the cross term: it is large when both growth and inflation are large (in absolute value).
 
-## Nominal growth ≈ real growth + inflation, almost every year 
+## Nominal growth ≈ real growth + inflation, almost every year
 
 [Data: [BEA, Gross Domestic Product (`GDPA`)](https://fred.stlouisfed.org/series/GDPA) and [Real Gross Domestic Product (`GDPCA`)](https://fred.stlouisfed.org/series/GDPCA), via FRED. Chart inspired by the growth rules and Fig. 3.9 in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)]
 
@@ -735,9 +870,9 @@ In 1932 both real GDP and prices fell by large amounts, so the cross term (a pro
 
 ## The growth of a ratio is a difference, not a ratio
 
-[Debt grows 6% a year and GDP 4%, so the debt-to-GDP ratio grows by 6/4 = 1.5% a year.]
+[Debt grows by 6% a year and GDP by 4%. So the ratio of debt to GDP grows by 6/4 = 1.5% a year.]
 
-[The ratio rule says $g_{B/Y} \approx g_B - g_Y = 6 - 4 = 2\%$ a year. Growth rates of a ratio **subtract**; they are never divided.]
+[The ratio rule says $g_{B/Y} \approx g_B - g_Y = 6 - 4 = 2\%$ a year. The growth rates of a ratio are **subtracted**, never divided.]
 
 A common mistake with ratios: debt to GDP, GDP per person, real wages (wage / prices), the real exchange rate.
 
@@ -753,7 +888,7 @@ $$f(x) \approx f(x_0) + f'(x_0)\,(x - x_0)$$
 
 $$\ln(1+x) \approx x$$
 
-[More terms (SymPy's `series`): $\ln(1+x) = x - \dfrac{x^2}{2} + \dfrac{x^3}{3} - \dots$ At $x = 0.02$ the second term is only 0.0002.]
+[More terms (the command `series` of SymPy): $\ln(1+x) = x - \dfrac{x^2}{2} + \dfrac{x^3}{3} - \dots$ At $x = 0.02$ the second term is only 0.0002.]
 
 [Ch. 3, 9 (log approximations), Ch. 5 (linearizing near the steady state)]
 
@@ -767,7 +902,7 @@ The appendix's SymPy output: sp.series(sp.log(1 + x), x, 0, 4) gives x − x²/2
 
 ## Where the 70 comes from
 
-[Step 1. SymPy's series of the exact doubling time in $g$:]
+[Step 1. The series of the exact doubling time in $g$, from SymPy:]
 $$\frac{\ln 2}{\ln(1+g)} = \frac{\ln 2}{g} + \frac{\ln 2}{2} - \frac{g \ln 2}{12} + \dots$$
 
 [Step 2. Write the growth rate in percent, $G = 100\,g$:]
@@ -791,7 +926,7 @@ So the Rule of 70 is a Taylor approximation, plus a smart rounding.
 
 Ask for a rough percentage at each x. Hint: the second term of the series is x²/2.
 
-## The log approximation is close for small $x$ and drifts for large $x$ 
+## The log approximation is close for small $x$ and drifts for large $x$
 
 [Model figure: the curve $\ln(1+x)$, the line $x$ and the error at the chosen $x$; illustration of the approximation $\ln(1+x) \approx x$ used throughout Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)]
 
@@ -816,24 +951,56 @@ The table is the appendix's printed table (Section C.6, "How large is the error?
 
 Economists call 100 × Δln x a change in log points. For changes of a few percent, log points and percent are nearly the same number.
 
-## The Fisher equation $R \approx i - \pi$ breaks down at high inflation
+## The ratio rule gives the real interest rate
 
-$$1 + i = (1+R)(1+\pi) \;\Rightarrow\; R = \frac{1+i}{1+\pi} - 1 \;\approx\; i - \pi$$
+$$1 + R = \frac{1+i}{1+\pi} \qquad\Rightarrow\qquad R \approx i - \pi$$
 
-| Country, year | nominal rate $i$ | inflation $\pi$ | approximation $i - \pi$ | exact real rate |
-|---------------------------|:-----:|:-----:|:-----:|:-----:|
+- $i$ is the interest rate in money, and $\pi$ is **inflation**.
+- $R$ is the **real** interest rate: how much more a saver can buy after one year.
+- United States, 2024: $R \approx 5.0 - 3.0 = 2.0\%$. The exact rate is also about 2%.
+
+[At low inflation, the quick rule $i - \pi$ is good enough.]
+
+[Ch. 8 (the Fisher equation, 8.6), Ch. 12]
+
+One dollar that is lent at the rate i becomes 1 + i dollars. If prices rise by π, they buy (1 + i)/(1 + π) goods. This is a ratio, so the ratio rule subtracts: R ≈ i − π. This is equation (8.6) of the book, the Fisher equation.
+
+With the rounded numbers on the slide, the exact rate is 1.05/1.03 − 1 = 1.94 percent. The table of the appendix has 2.0, because it starts from rates with more decimals.
+
+Do not say yet what happens at high inflation. This is the next question of the notebook.
+
+## A saver in Argentina
+
+[Notebook question 3 · 3.5 minutes]
+
+[In 2024, the interest rate in Argentina was 55.7 percent, and prices rose by 219.9 percent. The quick rule gives a saver a real interest rate of −164.2 percent.]
+
+1. **Predict.** How much of its value did the money lose: about half, almost all, or more than all?
+2. **Test.** Run the cell. Then write the numbers of the United States: **i, pi = 5.0, 3.0**.
+3. **Explain.** Which of the two numbers do you trust in each country, and why?
+
+[**Finished early?** Write 95.8 and 133.5: Argentina in 2023. How large is the error?]
+
+In the cell, i is the interest rate and pi is inflation, both in percent. It is not the number 3.14. Hint for a quiet room: the saver lends 100 pesos and gets 155.7 pesos back. What cost 100 pesos before costs 319.9 pesos now.
+
+The next slides give the answer. Collect predictions first.
+
+## The saver in Argentina lost about half, not more than all
+
+| Country, year | $i$ | $\pi$ | Quick rule $i - \pi$ | Exact real rate |
+|:----------------------------|:-------:|:-------:|:-------------:|:-------------:|
 | United States, 2023 | 5.1 | 4.1 | 0.9 | 0.9 |
 | United States, 2024 | 5.0 | 3.0 | 2.0 | 2.0 |
 | Argentina, 2023 | 95.8 | 133.5 | −37.7 | −16.1 |
 | Argentina, 2024 | 55.7 | 219.9 | [−164.2] | [−51.3] |
 
-[A real rate below −100% is impossible: lenders would lose more than everything.]
+[A real rate below −100% is impossible: nobody can lose more than everything.]
 
-[Ch. 8 (equation 8.6), Ch. 12]
+The saver lends 100 pesos and gets 155.7 back. But goods that cost 100 pesos now cost 319.9 pesos. So the money buys 155.7/319.9 = 0.487 of what it bought before: a loss of 51.3 percent.
 
-The exact link: one dollar lent at the nominal rate i becomes 1 + i dollars, which buys (1 + i)/(1 + π) goods if prices rise by π. The ratio rule's approximation is R ≈ i − π, equation (8.6) of the book.
+Why the quick rule fails: it drops the product of two rates. With 2 and 3 percent, this product is tiny. With 220 percent, it is large.
 
-The table is the appendix's printed output (rates in percent, from its interest-rate panel). With U.S. inflation of a few percent, the two real rates differ by tenths of a point at most. In Argentina in 2024, with inflation above 200 percent, the approximation gives −164 percent, the exact formula −51 percent.
+The table is the printed output of the appendix (rates in percent, from its interest-rate panel). For the United States in 2023, 5.1 − 4.1 is 0.9 because of rounding. In the notebook, 5.0 and 3.0 give 1.9 for the exact rate, also because of rounding.
 
 ## The output gap in percent is close to a log difference
 
@@ -872,7 +1039,7 @@ Part (b) is the appendix's "Your turn" for Section C.6 (its hint: 1 + π = 2/1.0
 
 Lesson: at 5 percent the approximation is off by 0.06 points; at 100 percent money growth, by 2 points.
 
-## Act III formula sheet: growth rules and approximations 
+## Act III formula sheet: growth rules and approximations
 
 | Tool | Formula | Python | Used in |
 |------------------------|------------------------------------------------|------------------------------------|-----------|
@@ -889,13 +1056,65 @@ Lesson: at 5 percent the approximation is off by 0.06 points; at 100 percent mon
 
 The summary of Act III. Review questions: GDP grows 3 percent and population 1 percent: per-person growth? (2.) Money grows 10 percent and output 3: inflation? (About 7.) When does ln(1 + x) ≈ x fail? (When x is large, say above 0.1 to 0.25.)
 
-# Derivatives and optimization 
+# Derivatives and optimization
 
 [Act IV]
 
-## A derivative is a slope: the change in $f$ per unit change in $x$
+## A derivative is a slope: what one more unit brings
 
-$$f'(x) = \frac{df}{dx} = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h}$$
+$$f'(x) \approx \frac{f(x+h) - f(x)}{h} \qquad \text{for a very small } h$$
+
+- It says how much $f$ changes for one more unit of $x$.
+- Economists say **marginal**. The *marginal product of capital* is the extra output from one more unit of capital.
+- The slope can be different at each point of the curve.
+
+[A derivative answers the question: is one more worth it?]
+
+The derivative f'(x), also written df/dx, is the slope of a function at a point. Take two points on the curve that are close to each other, divide the rise by the step, and let the step h become smaller and smaller. The exact definition is the limit for h → 0.
+
+Draw a curve and two tangents on the board: one where the curve is steep, one where it is flat. Do not use the numbers of the next question.
+
+The rules to find a derivative without a computer are on a slide after the answer, for home.
+
+## One more machine in two countries
+
+[Notebook question 4 · 3.5 minutes]
+
+[Output per person is the cube root of capital per person. Country A has a capital of 1. Country B has 64, and 4 times the output. Both get one small new machine.]
+
+1. **Predict.** How many times as much does it bring in A as in B: 4, 16, or 64?
+2. **Test.** Run the cell: the slope in A. Then write **k = 64** for B. Divide the first number by the second.
+3. **Explain.** Why does the same machine bring so little in B?
+
+[**Finished early?** With k = 1, write h = 10. Why is the result smaller?]
+
+The number h is very small, so the result is the slope of the curve at k: the extra output for each unit of new capital. Check on the board that the cube root of 64 is 4, because 4 times 4 times 4 is 64.
+
+The next slides give the answer. Collect predictions first.
+
+## The same machine brings 16 times as much in the country with little capital
+
+| Capital per person, $k$ | 1 | 8 | 64 |
+|:--------------------------------------------|:---------:|:---------:|:---------:|
+| Output per person, $y = k^{1/3}$ | 1 | 2 | 4 |
+| Extra output for one more unit of capital | [0.333] | 0.083 | [0.021] |
+| Compared with $k = 1$ | 1 | 1/4 | [1/16] |
+
+[**Diminishing returns:** the curve still rises, but its slope falls.]
+
+The tempting answer is 4, because output is 4 times as large. The other one is 64, because capital is 64 times as large. The slope is (1/3) k^(−2/3), and 64^(2/3) = 4 × 4 = 16.
+
+The notebook prints 0.3332 and 0.0208, and the exact values are 1/3 = 0.3333 and 1/48 = 0.0208.
+
+Why so little in B: every worker there already has many machines. In A, a new machine replaces work by hand.
+
+Finished early: with h = 10 the result at k = 1 is 0.122 instead of 0.333. The machine is so large that the slope falls while we add it.
+
+This is the reason why capital alone cannot keep growth going, the topic of Chapter 5.
+
+## Five rules find almost every derivative of the book
+
+$$\text{exactly: } \; f'(x) = \frac{df}{dx} = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h}$$
 
 | Function | Derivative | Example in the book |
 |------------------------|------------------------|--------------------------------------------------|
@@ -905,13 +1124,11 @@ $$f'(x) = \frac{df}{dx} = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h}$$
 | $c \cdot f(x)$ | $c \cdot f'(x)$ | constants stay |
 | $f(g(x))$ | $f'(g(x))\,g'(x)$ | the **chain rule** |
 
-[Economists say **marginal**: the marginal product of capital is the extra output from one more unit of capital.]
+[The first rule does most of the work: production and utility are powers.]
 
-The derivative f'(x), also written df/dx, is the slope of a function at a point: how much f changes per unit change in x, for a very small change. The limit says: take the slope between x and x + h, and let h shrink.
+The rules table is the one of the appendix (Section C.7).
 
-The rules table is the appendix's (Section C.7). The power rule does most of the work in this book, because production and utility functions are powers.
-
-Chain rule example: d/dx ln(1 + x) = 1/(1 + x) × 1. We used it for the Taylor approximation in Act III.
+Chain rule example: d/dx ln(1 + x) = 1/(1 + x) × 1. Act III uses it for the approximation ln(1 + x) ≈ x.
 
 ## Worked example: the slope of $y = k^{1/3}$ at $k = 1$ and $k = 8$
 
@@ -963,17 +1180,11 @@ With h = 1 the slope is too small (0.080): the secant line reaches past the poin
 
 np.gradient does this for a whole grid at once: np.gradient(y_per_person(k_grid), k_grid) gives 0.08334 at k = 8 with steps of 0.1.
 
-## Tangents to the production function
-
-[Draw the tangent to $y = k^{1/3}$ at $k = 1$ and at $k = 8$. Which tangent is steeper, and by how many times?]
-
-[Use the worked example. Predict: the ratio of the two slopes, and where on the curve a tangent would be almost flat.]
-
-The worked example has both slopes: 0.333 and 0.083. Ask for the ratio before revealing the chart.
-
-## The marginal product falls as capital rises 
+## The marginal product falls as capital rises
 
 [Model figure: $y = k^{1/3}$ and its tangents at $k = 1$ and $k = 8$; illustration of the production function (5.6) and its marginal product, as in Chapters 4 and 5 of Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)]
+
+Before you show it, ask: which of the two tangents is steeper, and by how many times? The table of the answer to question 4 has both slopes.
 
 How to read it: capital per person k on the horizontal axis, output per person y on the vertical. The blue curve is y = k^(1/3). The dashed lines are the tangents at k = 1 (teal) and k = 8 (green); the legend prints their slopes.
 
@@ -1007,15 +1218,19 @@ Numerical check for (a): ((27.1)^(1/3) − 3)/0.1 = 0.03699.
 
 ## Each exponent of a Cobb-Douglas function is an elasticity
 
-$$\text{elasticity of } Y \text{ with respect to } K = \frac{\partial Y}{\partial K}\cdot\frac{K}{Y} = \frac{\%\,\Delta Y}{\%\,\Delta K}$$
+$$\text{elasticity of } Y \text{ with respect to } K = \frac{\%\,\Delta Y}{\%\,\Delta K} = \frac{\partial Y}{\partial K}\cdot\frac{K}{Y}$$
 
-[Step 1. Put in $MPK = \tfrac{1}{3}\,Y/K$:]
+[Take $Y = \bar{A}K^{1/3}L^{2/3}$: output from capital $K$, labor $L$, and productivity $\bar{A}$. The sign $\partial$ says: only $K$ changes.]
 
-$$\tfrac{1}{3}\,\frac{Y}{K}\cdot\frac{K}{Y} = \color{\mathbf{\tfrac{1}{3}}} \qquad \text{and likewise for labor: } \tfrac{2}{3}\,\frac{Y}{L}\cdot\frac{L}{Y} = \tfrac{2}{3}$$
+[Its marginal product of capital is $\partial Y/\partial K = \tfrac{1}{3}\,Y/K$, so:]
 
-[A 1% rise in capital raises output by 1/3 of a percent, whatever the levels.]
+$$\tfrac{1}{3}\,\frac{Y}{K}\cdot\frac{K}{Y} = \color{\mathbf{\tfrac{1}{3}}} \qquad \text{for labor: } \tfrac{2}{3}$$
+
+[One percent more capital raises output by one third of a percent, in a poor country and in a rich one.]
 
 [Ch. 4 (production), Ch. 6 (growth accounting), Ch. 16 (consumption)]
+
+This function is the production function of the book. It is called Cobb-Douglas: K is capital, L is labor, and Ā is productivity. The curly ∂ means: change K and keep L as it is. For labor, the same steps give 2/3.
 
 An elasticity is a ratio of percent changes: it does not depend on units. That is why economists like them: "a 1 percent rise in capital raises output by 0.33 percent" is true in dollars, euros or machines.
 
@@ -1028,10 +1243,10 @@ The power rule of growth rates (Act III) is the same fact in time: g_Y = (1/3) g
 [Step 1. Scale both inputs by $\lambda$:]
 $$F(\lambda K, \lambda L) = \bar{A}(\lambda K)^{1/3}(\lambda L)^{2/3} = \lambda^{1/3 + 2/3}\,\bar{A}K^{1/3}L^{2/3} = \lambda\,Y$$
 
-[Step 2. Pay each input its marginal product and add up (Euler's theorem):]
+[Step 2. Pay each input its marginal product and add up (the theorem of Euler):]
 $$K \cdot MPK + L \cdot MPL = \tfrac{1}{3}Y + \tfrac{2}{3}Y = Y$$
 
-[Step 3. With $r = MPK$ and $w = MPL$: capital's share $rK/Y = 1/3$, labor's share $wL/Y = 2/3$.]
+[Step 3. With $r = MPK$ and $w = MPL$: the share of capital is $rK/Y = 1/3$, and the share of labor is $wL/Y = 2/3$.]
 
 [Payments to capital and labor exhaust output exactly: nothing is left over as profit.]
 
@@ -1045,9 +1260,9 @@ This is why factor shares add up to one in Chapter 4: when firms pay r = MPK and
 
 ## Practice: elasticities and returns to scale
 
-[(a) $Y = K^{0.3}L^{0.7}$. What is the elasticity of output with respect to capital? Labor's share? What happens to $Y$ if both inputs double? (b) $Y = K^{0.5}L^{0.7}$: what happens to $Y$ when both inputs double?]
+[(a) $Y = K^{0.3}L^{0.7}$. What is the elasticity of output with respect to capital? What is the share of labor? What happens to $Y$ if both inputs double? (b) $Y = K^{0.5}L^{0.7}$: what happens to $Y$ when both inputs double?]
 
-[(a) 0.3; labor's share 0.7; output doubles (0.3 + 0.7 = 1). (b) $2^{0.5 + 0.7} = 2^{1.2} = 2.30$: output more than doubles, **increasing** returns to scale.]
+[(a) 0.3; the share of labor is 0.7; output doubles (0.3 + 0.7 = 1). (b) $2^{0.5 + 0.7} = 2^{1.2} = 2.30$: output more than doubles, **increasing** returns to scale.]
 
 In SymPy: sp.simplify(sp.diff(Y, K) * K / Y) gives 0.3, and Y.subs({K: 2*K, L: 2*L}, simultaneous=True) / Y gives 2^1.2.
 
@@ -1057,19 +1272,23 @@ Increasing returns to scale come back in Chapter 6: ideas are nonrival, so produ
 
 [In $Y = \bar{A}K^{1/3}L^{2/3}$, the marginal product of capital is 1/3.]
 
-[1/3 is the **elasticity** (and capital's share). The marginal product is $MPK = \tfrac{1}{3}\,Y/K$: it falls as capital rises, from 0.333 at $k = 1$ to 0.083 at $k = 8$.]
+[1/3 is the **elasticity**. The marginal product is $\tfrac{1}{3}\,Y/K$, and it falls when capital rises: from 0.333 at $k = 1$ to 0.021 at $k = 64$.]
 
 The confusion is natural because both numbers involve 1/3. One is a ratio of percent changes (unitless, constant); the other is a ratio of units (output per machine) that changes with K.
 
 Quick check: if MPK were the constant 1/3, there would be no diminishing returns and no Solow steady state.
 
+1/3 is also the share of capital in income, when capital is paid its marginal product (the slide on constant returns shows it, for home).
+
 ## At the top of a hill, the slope is zero
 
-$$\text{first-order condition: } f'(x^*) = 0 \qquad\qquad \text{second-order condition: } f''(x^*) < 0$$
+$$f'(x^*) = 0 \qquad \text{and} \qquad f''(x^*) < 0$$
 
-- Left of the peak the slope is positive; right of it, negative; at the peak, zero.
-- The second-order condition checks it is a **maximum**: the slope falls as you pass through $x^*$.
-- Recipe: differentiate, set to zero, solve for $x^*$, check the sign of $f''$.
+- Left of the top, one more unit helps. Right of the top, it hurts. At the top, it changes nothing.
+- $f'' < 0$ says that the slope falls, so $x^*$ is a **maximum** and not a minimum.
+- A firm hires until one more worker brings exactly the wage.
+
+[The best choice is where one more unit is no longer worth it.]
 
 [Ch. 4 (firms hire), Ch. 16 (households consume), Ch. 17 (firms invest)]
 
@@ -1077,11 +1296,13 @@ When a function has a maximum at x*, its slope there is zero. That is the first-
 
 Every optimization in the book follows this recipe: the firm's choice of workers (Chapter 4), of capital (Chapter 17) and the household's choice of consumption (Chapter 16).
 
+The first condition has the name first-order condition, and the second one second-order condition. The recipe: differentiate, set to zero, solve for x*, check the sign of f''. The slides after this one, for home, do it for a firm and for a household.
+
 ## Worked example: a firm hires until the marginal product equals the wage
 
 [$\bar{A} = 1$, $\bar{K} = 8$, so $\bar{K}^{1/3} = 2$. Profit is $\Pi(L) = 2L^{2/3} - wL$.]
 
-[Step 1. First-order condition, $MPL = w$:]
+[Step 1. **First-order condition:** the slope is zero, so $MPL = w$:]
 $$\Pi^{\,\prime}(L) = \tfrac{4}{3}\,L^{-1/3} - w = 0$$
 
 [Step 2. Solve for $L$: $L^{1/3} = \dfrac{4}{3w}$, so]
@@ -1100,7 +1321,7 @@ Step 3: with w = 2/3, L* = 8. The labor demand curve slopes down: a higher wage 
 
 ## SymPy and SciPy agree: hire 8 workers
 
-[SciPy's optimizers minimize, so maximize profit by minimizing **minus** the profit.]
+[The optimizers of SciPy minimize, so maximize profit by minimizing **minus** the profit.]
 
 The appendix's cells, combined (it defines minus_profit with def; the lambda is the same function).
 
@@ -1121,7 +1342,7 @@ $$\max_{c_{\text{today}},\,c_{\text{future}}} \; U = \ln c_{\text{today}} + \bet
 $$\text{subject to} \quad c_{\text{today}} + \frac{c_{\text{future}}}{1+R} = \bar{X}$$
 
 - $\beta$: patience; a smaller $\beta$ means the future counts for less.
-- $\bar{X}$: lifetime wealth, in today's dollars.
+- $\bar{X}$: lifetime wealth, in dollars of today.
 - Future consumption costs $1/(1+R)$ today: saving one dollar returns $1+R$.
 
 [Ch. 16 (equation 16.5, the two-period model)]
@@ -1170,7 +1391,7 @@ The appendix's SymPy output: c_today = X/(β + 1), c_future = Xβ(R + 1)/(β + 1
 
 μ is the marginal utility of one more dollar of wealth: the "shadow price" of the constraint.
 
-## The household's best choice
+## The best choice of the household
 
 [Lifetime wealth $\bar{X} = 100$, patience $\beta = 0.96$, interest rate $R = 5\%$. Does the household consume more or less than half of its wealth today?]
 
@@ -1178,9 +1399,9 @@ The appendix's SymPy output: c_today = X/(β + 1), c_future = Xβ(R + 1)/(β + 1
 
 Students should compute 100/1.96 before the reveal. Then: is the utility curve flat, rising, or hump-shaped along the budget line?
 
-## Lifetime utility peaks where its slope is zero 
+## Lifetime utility peaks where its slope is zero
 
-[Model figure: lifetime utility $\ln c_{\text{today}} + \beta \ln[(1+R)(\bar{X} - c_{\text{today}})]$ with $\bar{X} = 100$, $\beta = 0.96$, $R = 5\%$; illustration of the household's problem, equation (16.5) in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)]
+[Model figure: lifetime utility $\ln c_{\text{today}} + \beta \ln[(1+R)(\bar{X} - c_{\text{today}})]$ with $\bar{X} = 100$, $\beta = 0.96$, $R = 5\%$; illustration of the problem of the household, equation (16.5) in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)]
 
 How to read it: consumption today on the horizontal axis, lifetime utility on the vertical axis, moving along the budget line (more today means less in the future). The teal dashed line has slope zero at the peak; the teal dot is the best choice.
 
@@ -1207,11 +1428,13 @@ The exercise: with β = 1, c_future = (1 + R) × (100 − 50) = 52.5, and the Eu
 
 [A zero slope also marks a **minimum** or a flat point. Check the second derivative: for the firm, $\Pi^{\,\prime\prime}(8) = -1/36 < 0$, a maximum. And compare with the corners when the choice is bounded.]
 
+[The recipe: differentiate, set to zero (**first-order condition**), solve for $x^*$, and check that $f''(x^*) < 0$ (**second-order condition**).]
+
 Example: f(x) = x² has f'(0) = 0 at its minimum; f(x) = x³ has f'(0) = 0 at a flat point that is neither.
 
 In economics the objective functions (profit with diminishing returns, log utility) are usually concave, so the FOC does give the maximum. But check: a problem with increasing returns can have its FOC at a minimum of profit.
 
-## Act IV formula sheet: derivatives and optimization 
+## Act IV formula sheet: derivatives and optimization
 
 | Tool | Formula | Python | Used in |
 |------------------------|-----------------------------------------------|---------------------------------------------|-----------|
@@ -1228,7 +1451,7 @@ In economics the objective functions (profit with diminishing returns, log utili
 
 The summary of Act IV. Review: what is the MPL of Y = K^(1/3) L^(2/3) at K = L = 1? (2/3.) A firm's MPL is 5 and the wage is 4: hire more or fewer? (More, until MPL falls to 4.) If β(1 + R) > 1, does consumption rise or fall over time? (Rise.)
 
-# Equations and dynamics 
+# Equations and dynamics
 
 [Act V]
 
@@ -1259,7 +1482,7 @@ Each row of M holds the coefficients on (Ỹ, R, π); c holds everything that is
 
 ## NumPy solves the system in one line
 
-[A negative demand shock $\bar{a} = -2$; $\bar{b} = \bar{m} = \bar{\nu} = 0.5$; $\bar{r} = \bar{\pi} = 2$; last year's inflation 2; no price shock.]
+[A negative demand shock $\bar{a} = -2$; $\bar{b} = \bar{m} = \bar{\nu} = 0.5$; $\bar{r} = \bar{\pi} = 2$; inflation of last year 2; no price shock.]
 
 [The shock opens a gap of −1.8%, inflation falls below target, and the central bank cuts the real rate below $\bar{r}$.]
 
@@ -1333,7 +1556,9 @@ fsolve walks from k = 5 to the root; 7.999999999999998 is 8 up to floating-point
 
 Ask students to sketch the two curves first: a concave curve from the origin and a straight line from the origin.
 
-## The steady state is where investment meets depreciation 
+## The steady state is where investment meets depreciation
+
+[Each year, **investment** adds new capital, and **depreciation** is the capital that wears out.]
 
 [Model figure: $\bar{s}\bar{A}k^{1/3}$ and $\bar{d}k$ with $\bar{s} = 0.4$, $\bar{d} = 0.1$, $\bar{A} = 1$. Adapted from Fig. 5.1 in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)]
 
@@ -1356,14 +1581,14 @@ The Your-turn value 5.2 is the appendix's hint for Section C.11, (0.3/0.1)^(3/2)
 
 The stability argument on this slide is informal; the next slides make it precise with difference equations.
 
-## A difference equation says how today's value depends on yesterday's
+## A difference equation links the value of today to the value of yesterday
 
 $$x_{t+1} = a\,x_t + b$$
 
-[Step 1. The **steady state** repeats itself: $x^* = a\,x^* + b$, so]
-$$x^* = \frac{b}{1-a} \qquad (a \neq 1)$$
+[The **steady state** repeats itself, $x^* = a\,x^* + b$, so]
+$$x^* = \frac{b}{1-a}$$
 
-[Step 2. Subtract the two equations: the gap to the steady state is multiplied by $a$ each period:]
+[Subtract the two equations. In each period, the **gap** to the steady state is multiplied by $a$:]
 $$x_{t+1} - x^* = a\,(x_t - x^*) \;\Rightarrow\; x_t = x^* + a^t\,(x_0 - x^*)$$
 
 [Ch. 5 (capital), Ch. 7 (unemployment), Ch. 12–13 (inflation), Ch. 18 (public debt)]
@@ -1374,24 +1599,61 @@ Step 2: x_{t+1} − x* = a x_t + b − (a x* + b) = a (x_t − x*). Apply it t t
 
 SymPy's rsolve gives the same solution (appendix output): steady state −b/(a − 1), and x(t) = a^t (a x_0 + b − x_0)/(a − 1) − b/(a − 1), which simplifies to the formula on the slide.
 
+The steady state exists if a is not 1. With a = 1 and b = 0, the variable stays wherever it is.
+
+## Half of the way back
+
+[Notebook question 5 · 3 minutes]
+
+[After a crisis, unemployment in Islandia is 10 points above its normal rate. Each month, 90 percent of the gap of the month before is still there.]
+
+1. **Predict.** After how many months is the gap below 5 points: 5, 7, or 12?
+2. **Test.** Run the cell. Then write **a = 0.8**, and run it again.
+3. **Explain.** By how much does the gap fall in the first month, and in the last one? Why?
+
+[**Finished early?** Write a = 1.1, and then a = -0.5. What happens to the gap?]
+
+Each line shows the month and the gap in points. The loop repeats one step: the new gap is a times the old gap. Islandia is the imaginary country of the book.
+
+The next slides give the answer. Collect predictions first.
+
+## The gap is below one half after 7 months, not after 5
+
+$$a^t = 0.5 \quad\Rightarrow\quad \text{half-life} = \frac{\ln 0.5}{\ln a}$$
+
+| Part of the gap that stays, $a$ | 0.9 | 0.8 | 0.5 |
+|:-------------------------------------------|:---------:|:---------:|:---------:|
+| Half-life, in months | [6.6] | 3.1 | 1.0 |
+| Gap after 7 months, start 10 points | [4.8] | 2.1 | 0.1 |
+
+[The steps become smaller because the gap becomes smaller.]
+
+The tempting answer is 5 months: 1 point in each month. But the gap loses 10 percent of what is left: 1 point, then 0.9, then 0.81. After 6 months it is 5.3 points, and after 7 months 4.8.
+
+With a = 0.8, the gap is below 5 points after 4 months: 5.1 after 3 months and 4.1 after 4.
+
+The half-life is the time until one half of the gap is gone. It uses the third rule for logs, as in the Rule of 70: that one asks when something doubles, and this one asks when it halves.
+
+Finished early: with a = 1.1 the gap grows by 10 percent each month, to 31 points after 12 months. With a = −0.5, it changes its sign each month and shrinks. The next slide has all cases.
+
 ## Stability depends on $a$: the gap shrinks only if $\lvert a \rvert < 1$
 
-| Value of $a$ | What the gap $a^t(x_0 - x^*)$ does | Path |
-|---------------------------|-----------------------------------------------|---------------------------|
-| $0 < a < 1$ | shrinks, keeping its sign | smooth approach |
-| $a = 0$ | vanishes after one period | jumps to $x^*$ |
-| $-1 < a < 0$ | shrinks, switching sign each period | zigzag approach |
-| $\lvert a \rvert > 1$ | grows without limit | explodes |
+| Value of $a$ | The gap $a^t(x_0 - x^*)$ | The path |
+|:-------------------------|:---------------------------------------|:-----------------------------|
+| $0 < a < 1$ | shrinks, and keeps its sign | a smooth way back |
+| $a = 0$ | is gone after one period | a jump to $x^*$ |
+| $-1 < a < 0$ | shrinks, and changes its sign | a zigzag |
+| $\lvert a \rvert > 1$ | grows without limit | an explosion |
 
-$$\text{half-life} = \frac{\ln 0.5}{\ln \lvert a \rvert} \qquad a = 0.8: \;\; \frac{\ln 0.5}{\ln 0.8} = 3.1 \text{ periods}$$
-
-[The closer $\lvert a \rvert$ is to 1, the slower the approach.]
+[The closer $\lvert a \rvert$ is to 1, the slower the way back.]
 
 The half-life is the number of periods it takes to close half of the gap: solve |a|^t = 0.5 for t (logs again).
 
 a = 0.8: ln 0.5 = −0.693 and ln 0.8 = −0.223, so 3.1 periods. a = 0.5: exactly 1 period.
 
 A negative a makes the path overshoot: x jumps above x*, then below, and so on, while the gap still shrinks.
+
+The case a = 1 stands between them: the gap never closes, and never grows. A shock then stays forever. For a negative a, use the size of a in the formula of the half-life.
 
 ## A loop simulates any difference equation
 
@@ -1401,21 +1663,15 @@ The appendix's cell and output. Each step multiplies by a = 0.8 and adds b = 1. 
 
 path[-1] is the last element of the list: the current value.
 
-## Stability and speed
-
-[Three paths start at $x_0 = 0$ and head for $x^* = 1$, with $a = 0.9$, $a = 0.5$ and $a = -0.5$. Which is slowest? Which zigzags?]
-
-[Predict the half-life for each value of $a$, and what happens with $a = 0$.]
-
-Use the half-life formula. a = 0.9: ln 0.5/ln 0.9 ≈ 6.6. a = 0.5: 1. a = −0.5: also 1, but with a zigzag. a = 0: one step.
-
-## The value of $a$ sets both the speed and the shape of the path 
+## The value of $a$ sets both the speed and the shape of the path
 
 [Model figure: $x_{t+1} = a\,x_t + b$ from $x_0 = 0$, with $b = 1 - a$ so that $x^* = 1$; illustration of a first-order linear difference equation, the form of equations (5.7), (12.5) and (18.2) in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)]
 
+Before you show it, ask: three paths start at 0 and go to 1, with a = 0.9, a = 0.5, and a = −0.5. Which one is the slowest, and which one zigzags?
+
 How to read it: periods on the horizontal axis; the blue path of x; the gray dashed line at the steady state x* = 1. The slider sets a (with b = 1 − a, so the steady state stays at 1 and only the speed and the shape change). The title prints the half-life.
 
-Do live: a = 0.9 (slow, 6.6), 0.5 (fast, 1.0), 0 (one jump), −0.5 (zigzag), −0.8 (slow zigzag, 3.1). In the Colab notebook both a and b are live sliders.
+Do live: a = 0.9 (slow, 6.6), 0.5 (fast, 1.0), 0 (one jump), −0.5 (zigzag), −0.8 (slow zigzag, 3.1). In Appendix C in Colab, both a and b are live sliders.
 
 ## Half-lives from the slider: 6.6, 3.1, 1.0 and 0.6 periods
 
@@ -1435,7 +1691,7 @@ Teaching point for the rest of the book: the same math describes very different 
 
 [$x^* = 2/(1 - 0.9) = 20$; half-life $\ln 0.5/\ln 0.9 = 6.6$ periods; $x_{10} = 20 + 0.9^{10}(0 - 20) = 13.0$. With $a = 1.1$, $\lvert a \rvert > 1$: the path explodes.]
 
-Let students use the solution formula from two slides back. 0.9^10 = 0.349, so x_10 = 20 − 6.97 = 13.0.
+Let students use the solution formula of the slide on difference equations. 0.9^10 = 0.349, so x_10 = 20 − 6.97 = 13.0.
 
 With a = 1.1 the "steady state" b/(1 − a) = −20 exists but is unstable: any start other than −20 runs away from it.
 
@@ -1495,22 +1751,73 @@ Since 0 < a < 1, inflation falls smoothly toward the target; the half-life is ln
 
 ## The debt ratio is a difference equation too
 
-[Step 1. The budget constraint: debt grows with interest $i$ and the primary deficit $D_t$:]
+[Next year, the debt is the old debt with interest $i$, plus the **primary deficit** $D_t$ (spending without the interest, minus taxes):]
 $$B_{t+1} = (1+i)\,B_t + D_t$$
 
-[Step 2. Divide by next year's GDP, $Y_{t+1} = (1+g)\,Y_t$, with $b_t = B_t/Y_t$ and $d = D_t/Y_t$:]
+[Divide by GDP, which grows at the rate $g$. Then $b_t = B_t/Y_t$ is the debt ratio, and $d = D_t/Y_t$:]
 $$b_{t+1} = \frac{1+i}{1+g}\,b_t + \frac{d}{1+g}$$
 
-[Step 3. Linear with $a = (1+i)/(1+g)$: stable if $g > i$. The steady state solves $b(1+g) = (1+i)b + d$:]
-$$b^* = \frac{d}{g - i}$$
+[This is $x_{t+1} = a\,x_t + b$ again, with $a = \dfrac{1+i}{1+g}$.]
 
 [Ch. 18 (the government budget constraint, equation 18.2)]
 
 The primary deficit is spending other than interest minus taxes, D = G − T. g is the growth rate of nominal GDP.
 
-Step 3: when the economy grows faster than the interest rate (g > i), a  g, a > 1 and the ratio keeps rising unless the government runs primary surpluses.
+The primary deficit leaves out the interest on the debt. It is zero when taxes pay for all other spending.
 
-Units: with i, g and d in percent, b* = d/(g − i) is directly in percent of GDP when you write g − i as a decimal: 2.5 / 0.005 = 500 percent.
+Do not say yet for which i and g the ratio is stable. This is the next question of the notebook.
+
+## A budget without a deficit
+
+[Notebook question 6 · 4 minutes]
+
+[The government of Islandia owes 99.5 percent of GDP. It pays 3 percent of interest, and GDP grows by 4 percent. Now taxes pay for everything except the interest: the primary deficit is zero.]
+
+1. **Predict.** In 60 years, is the debt ratio still 99.5 percent, higher, or lower?
+2. **Test.** Move the slider **d** from 2 to 0. Then move **i** from 0.03 to 0.05.
+3. **Explain.** The budget is the same in both cases. What decides where the ratio goes?
+
+[**Finished early?** Leave **i** at 0.05. Which **d** keeps the ratio near 99.5?]
+
+The cell starts with a primary deficit of 2 percent of GDP, so students must move the slider d first. Collect predictions before anybody runs the cell. The rates are fractions on the page: 0.03 is 3 percent.
+
+The next slides give the answer. Collect predictions first.
+
+## Without a primary deficit, the debt ratio still moves
+
+[If taxes pay for all spending except the interest ($d = 0$), the debt ratio stays where it is.]
+
+[Each year, the ratio is multiplied by $(1+i)/(1+g)$. In Islandia, with $d = 0$ and $g = 4\%$:]
+
+| Interest rate $i$ | Debt ratio today | In 60 years |
+|:------------------------------|:------------------:|:------------------:|
+| 3%, below growth | 99.5 | [56] |
+| 5%, above growth | 99.5 | [177] |
+
+The answer to the question: the sign of i − g decides. With i = 3 percent, a = 1.03/1.04 is below 1, so the old debt melts, to 55.7 percent. With i = 5 percent, a = 1.05/1.04 is above 1, and the ratio reaches 176.7 percent.
+
+Finished early: with i = 5 percent, a primary surplus of about 1 percent of GDP (d = −1) keeps the ratio near 99.5: the graph shows 96 after 60 years. With the formula on the slides, the exact surplus is 0.995 percent. Chapter 18 and the library say 0.957, because they measure the deficit in percent of the GDP of the next year.
+
+The interest on the debt is not in the primary balance. If the interest rate is above the growth rate, interest payments make the debt grow faster than GDP even with a balanced primary budget: a > 1. If growth is faster, the economy "grows out of" its debt.
+
+In U.S. numbers (the slides after this one, for home), the ratio falls from 99.5 to 86 percent by 2055 with d = 0, i = 3.5 and g = 4 percent. This is the r − g debate of Chapter 18 (in nominal terms here, i − g).
+
+## With growth above the interest rate, the debt ratio settles at $d/(g-i)$
+
+[The steady state repeats itself: $b^*(1+g) = (1+i)\,b^* + d$. Solve for $b^*$:]
+
+$$b^* = \frac{d}{g - i}$$
+
+- If $g > i$, then $a < 1$: the ratio goes to $b^*$.
+- If $i > g$, then $a > 1$: the ratio runs away from $b^*$, unless the government keeps exactly the surplus that holds it there.
+
+[Ch. 18 (the government budget constraint, equation 18.2)]
+
+Units: with d in percent, and g − i as a decimal, b* is in percent of GDP: 2.5/0.005 = 500 percent.
+
+With d = 0 the steady state is zero: when growth is above the interest rate, a country without a primary deficit slowly grows out of its debt.
+
+The graph of the notebook starts with d = 2 and shows a steady state of 208 percent, and not 2/0.01 = 200. The library follows Chapter 18, which measures the deficit in percent of the GDP of the next year. This slide follows the appendix: in percent of the GDP of the same year. The difference is the factor 1 + g = 1.04.
 
 ## Simulating U.S. public debt
 
@@ -1520,7 +1827,7 @@ Units: with i, g and d in percent, b* = d/(g − i) is directly in percent of GD
 
 Students should compute b* = 2.5/(4 − 3.5) × 100 = 500 percent before the reveal, and guess how far the ratio gets in 30 years.
 
-## A deficit of 2.5% of GDP takes U.S. debt to 153% by 2055 
+## A deficit of 2.5% of GDP takes U.S. debt to 153% by 2055
 
 [Data: [U.S. Office of Management and Budget, Historical Tables, Table 7.1](https://www.whitehouse.gov/omb/information-resources/budget/historical-tables/). Simulation: the budget constraint, equation (18.2) in Jones (2024), with illustrative $i$, $g$ and $d$; the historical line is inspired by Fig. 18.2 in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)]
 
@@ -1540,16 +1847,6 @@ The 2055 values are the slider titles: d = −2: 32 percent; −1: 59; 0: 86; 1:
 The second answer is the appendix's "Your turn" for Example 4 (its hint: about half a percent of GDP).
 
 The gap between g and i matters as much as the deficit: with g − i = 0.5 points, every point of deficit adds 200 points to the steady state.
-
-## A balanced primary budget does not freeze the debt ratio
-
-[If taxes cover all spending except interest ($d = 0$), the debt-to-GDP ratio stays where it is.]
-
-[With $d = 0$ the ratio is multiplied by $(1+i)/(1+g)$ every year: it **falls** when $g > i$ (99.5% → 86% by 2055) and **grows without limit** when $i > g$.]
-
-The interest on the debt is not in the primary balance. If the interest rate is above the growth rate, interest payments make the debt grow faster than GDP even with a balanced primary budget: a > 1. If growth is faster, the economy "grows out of" its debt.
-
-This is the r − g debate of Chapter 18 (in nominal terms here, i − g).
 
 ## In continuous time, the growth rules are exact
 
@@ -1572,7 +1869,7 @@ The appendix's SymPy outputs (with growth_rate(z) = d/dt of expand_log(log z)):
 
 ## A differential equation links a variable to its own rate of change
 
-[Constant growth: SymPy's `dsolve` solves $\dot{y} = g\,y$ with $y(0) = y_0$:]
+[Constant growth: `dsolve` of SymPy solves $\dot{y} = g\,y$ with $y(0) = y_0$:]
 $$\dot{y} = g\,y \;\Rightarrow\; y(t) = y_0\,e^{gt}$$
 
 [The Solow model in continuous time has no simple formula; solve it numerically:]
@@ -1590,7 +1887,7 @@ solve_ivp ("solve an initial value problem") takes a function that returns k̇, 
 
 Hint: in the discrete version, the whole year's net investment is computed at the start-of-year capital, when the return on capital is still high.
 
-## Both versions of the Solow model reach $k^* = 8$ 
+## Both versions of the Solow model reach $k^* = 8$
 
 [Model figure: $k_{t+1} = k_t + 0.4\,k_t^{1/3} - 0.1\,k_t$ and $\dot{k} = 0.4\,k^{1/3} - 0.1\,k$ from $k_0 = 1$; illustration of the capital accumulation equation (5.7) in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612), and of its continuous-time version]
 
@@ -1613,14 +1910,14 @@ Why the discrete path is ahead: it adds a whole year of net investment at the ra
 
 The exercise is the appendix's "Your turn" for Section C.11; k(20) = 3.89 comes from running its solve_ivp call with 0.3 instead of 0.4.
 
-## Act V formula sheet: equations and dynamics 
+## Act V formula sheet: equations and dynamics
 
 | Tool | Formula | Python | Used in |
-|------------------------|-----------------------------------------------------|-----------------------------------------|-----------|
+|----------------------|-------------------------------------------------|---------------------------------------|----------------|
 | Linear system | $Mz = c$ | `np.linalg.solve(M, c)`, `sp.solve([...])` | Ch. 11–13 |
 | Root of an equation | $f(x) = 0$ | `optimize.brentq(f, lo, hi)`, `fsolve` | Ch. 5, 7 |
 | Solow steady state | $k^* = (\bar{s}\bar{A}/\bar{d})^{3/2}$ | `sp.solve(eq, k)` | Ch. 5 |
-| Difference equation | $x_{t+1} = ax_t + b$, $x^* = b/(1-a)$ | a `for` loop; `sp.rsolve` | Ch. 5, 7, 12, 13, 18 |
+| Difference equation | $x_{t+1} = ax_t + b$, $x^* = b/(1-a)$ | a `for` loop; `sp.rsolve` | Ch. 5 to 18 |
 | Solution and stability | $x_t = x^* + a^t(x_0 - x^*)$, stable if $\lvert a\rvert < 1$ | `simulate_linear(a, b, x0, T)` | Ch. 5, 7, 13 |
 | Half-life | $\ln 0.5/\ln\lvert a\rvert$ | `math.log(0.5) / math.log(abs(a))` | Ch. 5, 7 |
 | Natural rate | $u^* = \bar{s}/(\bar{s} + \bar{f})$ | `s / (s + f)` | Ch. 7 |
@@ -1630,7 +1927,7 @@ The exercise is the appendix's "Your turn" for Section C.11; k(20) = 3.89 comes 
 
 The summary of Act V. Review: x_{t+1} = 0.5x_t + 3: steady state? (6.) Half-life? (1 period.) Unemployment with s̄ = 0.02 and f̄ = 0.2: natural rate? (9.1 percent.) Debt with i > g and d = 0: rises or falls? (Rises.)
 
-# Valuing the future and reading data 
+# Valuing the future and reading data
 
 [Act VI]
 
@@ -1649,7 +1946,41 @@ $$pdv = \frac{100}{1.04^{10}} = \frac{100}{1.48} = \color{\mathbf{67.6}}$$
 
 The present discounted value of a payment X that arrives in T years. Ask first: would you rather have 100 dollars today or 100 dollars in ten years? Everybody says today. Why? Because 100 dollars today, saved at 4 percent, become 148 dollars in ten years.
 
-1.04^10 = 1.480, and 100/1.480 = 67.6. This is also the price of a 10-year zero-coupon bond paying 100 when the interest rate is 4 percent (the appendix's bond output, next slides).
+1.04^10 = 1.480, and 100/1.480 = 67.6. This is also the price of a 10-year zero-coupon bond paying 100 when the interest rate is 4 percent (the bond output of the appendix, on a slide after this one).
+
+## The short bond and the long bond
+
+[Notebook question 7 · 3.5 minutes]
+
+[A bond pays 100 dollars once, at the end. The interest rate rises from 2 to 6 percent. A bond that pays in 10 years then loses 32 percent of its value.]
+
+1. **Predict.** How much does a bond lose that pays in 30 years: about 30, 50, or 70 percent?
+2. **Test.** Run the cell. Then write **years = 30**, and run it again. What part of the price is lost?
+3. **Explain.** Both bonds pay 100 dollars. What do the 20 more years change, and why?
+
+[**Finished early?** Write years = 100. What is left of the price?]
+
+The first number of each line is the interest rate, and the second one is the price today. The loss in percent is one minus the second price divided by the first one.
+
+The next slides give the answer. Collect predictions first.
+
+## The bond of 30 years loses 68 percent, and the one of 10 years 32 percent
+
+| A bond that pays 100 dollars in | Price at 2% | Price at 6% | Loss |
+|:-----------------------------------|:-------------:|:-------------:|:-------------:|
+| 10 years | 82.0 | 55.8 | 32% |
+| 30 years | 55.2 | 17.4 | [68%] |
+
+- The price is the present value of the 100 dollars.
+- The interest rate counts once for each year, so a payment that is far away reacts more.
+
+[When interest rates rise, old bonds lose value, and long bonds lose the most.]
+
+The tempting answer is 30 percent, the same loss. Each year multiplies the price by 1.02/1.06 = 0.962, compared with the old price. After 10 years this is 0.68, and after 30 years 0.32.
+
+Finished early: a bond that pays in 100 years costs 13.8 dollars at 2 percent, and 0.3 dollars at 6 percent. It loses 98 percent.
+
+The same is true for houses, shares, and an education: their value lies far in the future, so it reacts strongly to interest rates. Chapters 12, 14, and 17 use this.
 
 ## A stream of equal payments is a geometric series with a closed form
 
@@ -1689,7 +2020,7 @@ The undiscounted total is 4.5 million; discounting removes almost half of it, be
 
 At R = 0 the answer is easy (2,000). Ask students to guess the other two before the reveal.
 
-## Higher interest rates shrink distant payments the most 
+## Higher interest rates shrink distant payments the most
 
 [Model figure: present values $100/(1+R)^j$ of 20 yearly payments of 100, $j = 0, \dots, 19$; illustration of the present discounted value of a stream of payments, equations (7.10)–(7.14) in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)]
 
@@ -1745,7 +2076,7 @@ Turned around: the dividend yield D/P equals R − g. A low earnings yield (a hi
 
 Hint: cheap stocks are those with high earnings relative to the price. Think of crises and bubbles.
 
-## Stocks are expensive: the earnings yield is far below its average 
+## Stocks are expensive: the earnings yield is far below its average
 
 [Data: [Robert Shiller, Online Data (`ie_data.xls`), cyclically adjusted price-earnings ratio of the S&P composite](http://www.econ.yale.edu/~shiller/data.htm). Chart inspired by Fig. 17.3 in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)]
 
@@ -1814,15 +2145,31 @@ The Great Moderation: real GDP growth became much less volatile after the mid-19
 
 ## Correlation measures how tightly two series move together
 
-$$\text{corr}(x, y) = \frac{\text{cov}(x, y)}{s_x\,s_y} \in [-1, 1] \qquad \text{least-squares slope} = \frac{\text{cov}(x, y)}{s_x^2}$$
+$$\text{corr}(x, y) = \frac{\text{cov}(x, y)}{s_x\,s_y} \qquad \text{always between } -1 \text{ and } 1$$
 
-[The Phillips curve $\Delta\pi_t = \bar{\nu}\,\widetilde{Y}_t$ predicts that inflation rises when output is above potential. Test it on U.S. data, 1950–2025:]
+- **1**: all points on a rising line. **0**: no line fits. **−1**: a falling line.
+- $s_x$ is the **standard deviation**: the typical distance of $x$ from its mean.
+- Example: does inflation rise when output is above its normal level, the **potential**?
 
-The correlation coefficient goes from −1 (exactly opposite) to +1 (exactly together); 0 means no linear relation. The least-squares line is the straight line that minimizes the sum of squared vertical distances to the points; np.polyfit(x, y, 1) returns its slope and intercept.
+[United States, 1950–2025: the correlation is [0.37]. They go together, but not tightly.]
 
-The appendix's cell and output. .merge(other, on="year") joins the output-gap table and the CPI table row by row on the year.
+[Ch. 9 and 12 (the Phillips curve)]
+
+The two series of the example: the output gap, which is GDP compared with its normal or potential level, in percent, and the change of inflation from one year to the next, in points. The next slide has the code, for home, and the live figure has one point for each year.
+
+The covariance, cov(x, y), is positive when x and y are above their means in the same years.
+
+The correlation coefficient goes from −1 (exactly opposite) to +1 (exactly together); 0 means no linear relation. The least-squares line is the straight line that minimizes the sum of squared vertical distances to the points.
 
 The fitted slope 0.34 is an estimate of ν̄, the slope of the Phillips curve (equation 12.6).
+
+## Python computes the correlation and the slope in two lines
+
+[The Phillips curve $\Delta\pi_t = \bar{\nu}\,\widetilde{Y}_t$ says that inflation rises when output is above potential. U.S. data, 1950–2025:]
+
+[The slope of the line is $\text{cov}(x, y)/s_x^2$: it has the units of the data.]
+
+The cell joins the table of the output gap with the table of prices, year by year (`merge`), and computes the change of inflation (`diff`). The command `corr` gives the correlation, and `np.polyfit(x, y, 1)` gives the slope and the intercept of the line of least squares.
 
 ## The Phillips curve in the data
 
@@ -1830,9 +2177,9 @@ The fitted slope 0.34 is an estimate of ν̄, the slope of the Phillips curve (e
 
 [Predict the sign of the fitted line, and whether the points will sit close to it or be widely spread.]
 
-The correlation of 0.37 on the previous slide is a hint: positive but far from 1.
+The correlation of 0.37 on the slide before is a hint: positive but far from 1.
 
-## Inflation tends to rise when output is above potential 
+## Inflation tends to rise when output is above potential
 
 [Data: [BEA, Real GDP (`GDPCA`)](https://fred.stlouisfed.org/series/GDPCA) and [CBO, Real Potential GDP (`GDPPOT`)](https://fred.stlouisfed.org/series/GDPPOT), via FRED; [MeasuringWorth, The Annual Consumer Price Index for the United States](https://www.measuringworth.com/datasets/uscpi/). Chart inspired by Fig. 9.6 in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612); our own chart, built from updated data.]
 
@@ -1855,9 +2202,9 @@ The exercise turns the estimated slope into a forecast. Remind students that a f
 
 ## A correlation is not a slope
 
-[The correlation is 0.37, so inflation rises 0.37 points for each point of output gap.]
+[The correlation is 0.37. So inflation rises by 0.37 points for each point of output above potential.]
 
-[The **slope** (0.34) says how much $y$ moves with $x$; the **correlation** (0.37) says how tightly the points cluster around the line. Measure inflation in tenths of a point and the slope becomes 3.4; the correlation stays 0.37.]
+[The **slope** of the line says how much: 0.34 points. The **correlation** says how close the points are to the line: 0.37. If we measure inflation in tenths of a point, the slope becomes 3.4, and the correlation stays 0.37.]
 
 The two numbers are close here by coincidence. The slope has units (points of inflation per point of output gap); the correlation has none.
 
@@ -1889,7 +2236,7 @@ Method 2: the HP filter, in statsmodels: cycle, trend = hpfilter(np.log(postwar[
 
 Hint: the HP trend follows the data. If output stays low for years, the trend bends down to meet it.
 
-## The two gaps move together but differ in size 
+## The two gaps move together but differ in size
 
 [Data: [BEA, Real GDP (`GDPCA`)](https://fred.stlouisfed.org/series/GDPCA) and [CBO, Real Potential GDP (`GDPPOT`)](https://fred.stlouisfed.org/series/GDPPOT), via FRED. Chart inspired by Fig. 9.3 in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)]
 
@@ -1909,11 +2256,11 @@ The appendix's "Your turn" for Section C.13. The values come from its hpfilter c
 
 The lesson for Chapters 9 and 13: whether the economy is "above potential" depends on how potential is measured. Policymakers argue about it in real time.
 
-## Act VI formula sheet: valuing the future and reading data 
+## Act VI formula sheet: valuing the future and reading data
 
 | Tool | Formula | Python | Used in |
 |------------------------|---------------------------------------------------|---------------------------------------------|-----------|
-| Present value | $X/(1+R)^T$ | `X / (1 + R) ** T` | Ch. 7, 16, 17, 18 |
+| Present value | $X/(1+R)^T$ | `X / (1 + R) ** T` | Ch. 7, 16–18 |
 | Geometric sum | $\sum_{j=0}^{n}a^j = \frac{1 - a^{n+1}}{1-a}$ | `sp.summation(a**j, (j, 0, n))` | Ch. 7 |
 | Perpetuity (from today) | $(1+R)/R$ | `(1 + R) / R` | Ch. 7, 17 |
 | Bond price | $100/(1+i)^{T}$ | `100 / (1 + i) ** T` | Ch. 12, 14 |
@@ -1926,30 +2273,73 @@ The lesson for Chapters 9 and 13: whether the economy is "above potential" depen
 
 The summary of Act VI. Review: the pdv of 1,000 in 2 years at 10 percent? (826.) A perpetuity of 1 from today at 4 percent? (26.) Correlation −0.9: tight or loose, and which direction? (Tight, opposite.)
 
+## Two minutes about one country
+
+[Notebook question 8 · to present after class · 4 minutes]
+
+[Choose a country. Use two tools of this class to describe its growth since 1960.]
+
+1. **Choose.** Take one country, and write what you expect: is its income twice, five times, or ten times the income of 1960?
+2. **Look.** Write its name in the first line, and run the three cells one after another.
+3. **Prepare.** Keep one graph and one number. Say which tool gives the number, and one thing that the number hides.
+
+Start it in class and let students finish at home. In the next class, three or four students present, two minutes each. The cells work for more than 160 countries. The data of some of them begin after 1960, and the first cell then counts the years by itself. The Rule of 70 is a good second tool: 70 divided by the growth rate.
+
+This question has no answer in the slides. Every student brings a different one.
+
+## Back to Botswana: one country, six tools
+
+| Act | What the tool says about Botswana |
+|:------------|:-----------------------------------------------------------------------------------|
+| I. Change | 29 times as rich is **+2,800 percent** |
+| II. Growth | 5.6 percent a year: income doubles in **13** years |
+| III. Rules | GDP +7.3 percent: income +4.4, population +2.7 |
+| IV. Slope | capital × 78, but GDP × 42: less output for each machine |
+| V. Dynamics | growth: 10 percent in the 1970s, **2.2** after 2010 |
+| VI. Data | yearly growth: mean 5.7, standard deviation 6.1 |
+
+[The tools say how fast. **Why** is for Chapters 4 to 6.]
+
+Return to the first slide and to the guesses on the board. Ask six students for one row each, before you show the table.
+
+I. From 728 to 21,097 dollars is a factor of 29.0, so a rise of 2,798 percent.
+
+II. The exact doubling time is 12.8 years.
+
+III. From 1970 to 2023 (Penn World Table 11.0): 4.42 and 2.75, together 7.17. GDP grew by 7.29 percent.
+
+IV. From 1970 to 2023, the capital stock grew from 2,533 to 197,000 million dollars, and GDP from 1,071 to 44,500 million (Penn World Table 11.0, national prices). Output for each unit of capital fell from 0.42 to 0.23. With the exponent of the book, the marginal product is one third of it. This fall is what diminishing returns predict, but capital was also added faster than workers and productivity. Until 1990, output for each unit of capital was even rising, to 0.60.
+
+V. Growth from one ten-year period to the next, from 1960 to 2020, percent a year: 4.9, 10.0, 8.4, 4.3, 4.5, 1.2. The last number ends in 2020, when income fell by 10 percent in one year. From 2010 to 2022 it is 2.2, so the slide shows this one. A country that comes closer to its steady state grows more slowly: the gap is smaller, so the step is smaller. The numbers after 1970 fit this story, the 1960s do not, and none of them proves it. So the answer to "can it go on like this?" is: it did not.
+
+VI. The mean of the 62 yearly growth rates is 5.7 percent, and the standard deviation is 6.1 points: the best year had +29 percent (1989), and the worst one −10 percent (2020). The mean is above the 5.6 percent of Act II, because ups and downs do not cancel (Act III).
+
+What the class cannot explain: why Botswana grew so much faster than Zambia, its neighbor.
+
 ## What to take away from the math review
 
-- **Measure change carefully**: percent vs. points, index numbers, real vs. nominal, annual rates.
-- **Growth compounds**: $y_t = y_0(1+\bar{g})^t$, the Rule of 70, logs and the ratio scale.
-- **Growth rules** turn products, ratios and powers into sums; approximations work for small rates and fail at extremes.
-- **Derivatives** give marginal products and elasticities; optima have a zero slope.
-- **Equations and difference equations** give equilibria and paths; stability needs $\lvert a \rvert < 1$.
-- **Present value** turns future payments into one number today; **statistics** test the models.
+- **Change:** say whether a number is in percent or in points.
+- **Growth compounds.** Use 70 divided by the growth rate, and a ratio scale.
+- **Growth rates add up**, but the quick rules fail when rates are large.
+- **A derivative** is what one more unit brings. At the best choice, it is zero.
+- **A gap** closes if $\lvert a \rvert < 1$, first fast and then slowly.
+- **A future payment** is worth less today, most of all if it is far away.
 
-One sentence per act. Ask students which act they found hardest, and point them to the matching section of the appendix notebook (C.1–C.13) to practice in Colab.
+One sentence per act. Ask students which act they found hardest, and point them to the matching section of the appendix (C.1–C.13) to practice in Colab.
 
 Every chapter of the book uses these tools. When an equation in a chapter looks hard, come back to the act that covers it.
 
-## 
+##
 
 The mind map again: six branches, one per act. Walk them in a minute each: reading and measuring change; compound growth and logs; growth rules and approximations; derivatives and optimization; equations and dynamics; valuing the future and reading data.
 
-## A handful of tools carries every model in the book: most describe growth and change, and their simple approximations hold for small rates but break at extremes 
+## A handful of tools carries every model in the book: most describe growth and change, and their simple approximations hold for small rates but break at extremes
 
 [Back to the chapters: every equation you meet uses one of these six acts]
 
-The thesis of the appendix. Close by asking students to name one tool they will use in the next chapter.
+The main message of the appendix. Close by asking students to name one tool they will use in the next chapter.
 
-## Sources: the live figures 
+## Sources: the live figures
 
 - **IS curve.** Illustration of the IS curve, equation (11.14) in Jones (2024).
 - **U.S. inflation since 1914.** Data: [MeasuringWorth, Officer and Williamson, The Annual Consumer Price Index for the United States, 1774–Present](https://www.measuringworth.com/datasets/uscpi/). Chart inspired by Fig. 8.1 in Jones (2024).
@@ -1958,7 +2348,7 @@ The thesis of the appendix. Close by asking students to name one tool they will 
 - **The product rule in U.S. data.** Data: BEA [`GDPA`](https://fred.stlouisfed.org/series/GDPA) and [`GDPCA`](https://fred.stlouisfed.org/series/GDPCA) via FRED. Chart inspired by the growth rules and Fig. 3.9 in Jones (2024).
 - **$\ln(1+x) \approx x$.** Illustration of the approximation used throughout Jones (2024).
 - **Tangents to $y = k^{1/3}$.** Illustration of the production function (5.6) and its marginal product, Chapters 4 and 5 of Jones (2024).
-- **The household's choice.** Illustration of the household's problem, equation (16.5) in Jones (2024).
+- **The choice of the household.** Illustration of the problem of the household, equation (16.5) in Jones (2024).
 - **Solow steady state.** Adapted from Fig. 5.1 in Jones (2024).
 - **Stability and speed.** Illustration of a first-order linear difference equation, the form of equations (5.7), (12.5) and (18.2) in Jones (2024).
 - **U.S. public debt.** Data: [U.S. Office of Management and Budget, Historical Tables, Table 7.1](https://www.whitehouse.gov/omb/information-resources/budget/historical-tables/). Simulation of equation (18.2); historical line inspired by Fig. 18.2 in Jones (2024).
@@ -1968,11 +2358,14 @@ The thesis of the appendix. Close by asking students to name one tool they will 
 - **Phillips curve scatter.** Data: BEA [`GDPCA`](https://fred.stlouisfed.org/series/GDPCA), CBO [`GDPPOT`](https://fred.stlouisfed.org/series/GDPPOT) via FRED; MeasuringWorth CPI. Chart inspired by Fig. 9.6 in Jones (2024).
 - **Two output gaps.** Data: BEA [`GDPCA`](https://fred.stlouisfed.org/series/GDPCA), CBO [`GDPPOT`](https://fred.stlouisfed.org/series/GDPPOT) via FRED. Chart inspired by Fig. 9.3 in Jones (2024).
 
-One line per live figure, in the order of the deck, with the producers and series codes of the appendix's source notes. The prepared data files are in data/appC/ of the book repository (see its README for the data notes).
+One line per live figure, in the order of the deck, with the producers and series codes of the source notes in the appendix. The prepared data files are in data/appC/ of the book repository (see its README for the data notes).
 
-## Sources: data, textbook and further reading 
+## Sources: data, textbook and further reading
 
-- **Other numbers on the slides** (Fisher table, output gaps, deflator, debt in 2025, GDP growth statistics): the appendix notebook's printed outputs, from the prepared files in [`data/appC/`](https://github.com/quarcs-lab/macro102-site/tree/main/data/appC) (BEA and CBO via FRED, MeasuringWorth, OMB, an interest-rate panel from the OECD, FRED (`TB3MS`), the World Bank and the Global Inflation Database; see the [data notes](https://github.com/quarcs-lab/macro102-site/blob/main/data/appC/README.md)).
+- **Other numbers on the slides** (Fisher table, output gaps, deflator, debt in 2025, GDP growth statistics): the printed outputs of the appendix, from the prepared files in [`data/appC/`](https://github.com/quarcs-lab/macro102-site/tree/main/data/appC) (BEA and CBO via FRED, MeasuringWorth, OMB, an interest-rate panel from the OECD, FRED (`TB3MS`), the World Bank and the Global Inflation Database; see the [data notes](https://github.com/quarcs-lab/macro102-site/blob/main/data/appC/README.md)).
+- **Botswana, Zambia, South Korea, and the United States, 1960 to 2022.** GDP per person: [Maddison Project Database 2023](https://www.rug.nl/ggdc/historicaldevelopment/maddison/releases/maddison-project-database-2023) (Bolt and van Zanden 2024). GDP, population, and capital of Botswana, 1970 to 2023: [Penn World Table, version 11.0](https://www.rug.nl/ggdc/productivity/pwt/) (Feenstra, Inklaar, and Timmer 2015). Both through the library `pymacro102` 0.8.0.
+- **Unemployment in Spain, Iceland, and Greece.** OECD Data Explorer, harmonised unemployment rates, via FRED, through `pymacro102`.
+- **Other tables of the class notebook** (machines, gaps, bonds, debt of Islandia): our own calculations with the formulas on the slides, and `pymacro102`.
 - **Textbook.** Jones, C. I. (2024). [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612) W. W. Norton.
 - **Book appendix.** [Intermediate Macroeconomics: An Interactive Python Approach, Appendix C: Math Review for Macroeconomics](https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html) (with the Colab notebook).
 - **SymPy.** The [SymPy tutorial](https://docs.sympy.org/latest/tutorials/intro-tutorial/index.html): solving, calculus, simplification.
@@ -1982,3 +2375,13 @@ One line per live figure, in the order of the deck, with the producers and serie
 - **QuantEcon.** [Python Programming for Economics and Finance](https://python-programming.quantecon.org/) and [A First Course in Quantitative Economics with Python](https://intro.quantecon.org/): difference equations, present values and the Solow model with code.
 
 The appendix's "Where to learn more" list, plus the data and the textbook. Students who want more practice should start with the QuantEcon lectures.
+
+## Three questions that the book answers
+
+1. What would 100 dollars of 1980 buy in 2025? (Your turn, Section C.2.3)
+2. At 2 percent growth, how many years does it take until income is ten times as large? (Your turn, Section C.3.2)
+3. Which primary balance keeps the debt ratio of the United States at its level of 2025? (Your turn, Section C.10.5)
+
+[Read and run Appendix C online](https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html). Each exercise has a hint.
+
+Leave this slide on the screen at the end. An appendix has no practice problems, but each section has an exercise with the name "Your turn" and a hint. Students who want to go on choose one of these three. The slides for home (key T) have exercises of the same kind.

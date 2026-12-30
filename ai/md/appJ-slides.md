@@ -27,7 +27,26 @@ Act I is accounting, then saving and investment, then debt. Act II looks at the 
 
 Two background facts from Chapter 20 that students need: the real exchange rate, and the policy trilemma.
 
-# Where foreign money comes from 
+## Open your notebook
+
+1. Scan the code, or press the button in the online slides.
+2. Save a copy in your Drive, and run the first cell.
+3. On a [violet] slide, you work: predict, test, explain.
+4. After class, you present one question in two minutes.
+
+[[Open the class notebook in Colab](https://colab.research.google.com/github/quarcs-lab/macro102-site/blob/main/slides/appJ/appJ-class-notebook.ipynb)]
+
+[Keys: T class version or all slides, S notes and clock, B chalkboard, M menu]
+
+Let everybody open the notebook now, and go on when the first cell has run. It installs the library of the book, so do not leave it for the first question.
+
+The notebook has 8 questions. Each violet slide shows one of them with the same number and the same words. Walk through the room while students work, and collect two answers before you go on. Students write their prediction before they run the cell: a wrong prediction that they can explain is worth more than a right one that they cannot.
+
+In class, press T for the class version. It keeps the slides of the plan and leaves out the others.
+
+window.DECK_CLASS = {"page": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html", "minutes": 90, "notebook": "https://colab.research.google.com/github/quarcs-lab/macro102-site/blob/main/slides/appJ/appJ-class-notebook.ipynb", "sections": {"J.1": ["Why can a country run out of foreign money?", "j.1-why-can-a-country-run-out-of-foreign-money"], "J.2": ["A first look at reserves", "j.2-setup-and-a-first-look-at-reserves"], "J.3": ["The accounts and their signs", "j.3-the-accounts-and-their-signs"], "J.4": ["What drives a current account deficit?", "j.4-what-drives-a-current-account-deficit"], "J.5": ["When is a deficit dangerous?", "j.5-when-is-a-deficit-dangerous"], "J.6": ["Two ways to quote an exchange rate", "j.6-two-ways-to-quote-an-exchange-rate"], "J.7": ["Reserves, money, and the exchange rate", "j.7-reserves-money-and-the-exchange-rate"], "J.8": ["From a free float to a common currency", "j.8-from-a-free-float-to-a-common-currency"], "J.9": ["Fixed or flexible?", "j.9-fixed-or-flexible"], "J.10": ["Go further", "j.10-go-further"]}};
+
+# Where foreign money comes from
 
 [Act I]
 
@@ -52,7 +71,7 @@ Ask for a show of hands: months, or years? Then ask for an example of each.
 
 The figure follows four countries before the end of a fixed or tightly managed rate: Mexico in 1994, Thailand in 1997, Argentina in January 2002, and Bolivia in 2026.
 
-## Mexico lost most of its reserves in one year, Bolivia in eleven 
+## Mexico lost most of its reserves in one year, Bolivia in eleven
 
 [Data: World Bank, World Development Indicators, reserves [without gold](https://data.worldbank.org/indicator/FI.RES.XGLD.CD) and [with gold](https://data.worldbank.org/indicator/FI.RES.TOTL.CD); the gold of Bolivia in 2025 is from the [Central Bank of Bolivia (2026b)](https://www.bcb.gob.bo/webdocs/11_comunicados/5feb26%20CP%205%20RI%20%282%29.pdf). Percent of the highest value in the period. Fig. 1 of Appendix J.]
 
@@ -128,11 +147,19 @@ People ask whether a balance of payments deficit is possible, since the accounts
 
 ## A foreign firm buys a factory
 
-[What changes in the accounts of a country when a foreign firm buys a factory there?]
+[Notebook question 1 · 3 minutes]
 
-[A firm from Mainland pays 50 million dollars for a factory in Islandia. Does the current account of Islandia change? Does the total of its financial account change? Write down two answers.]
+[A firm from Mainland pays 50 million dollars for a factory in Islandia.]
 
-Many students may say that the financial account rises by 50, because money came in. Let them commit before you show the table and the figure.
+1. **Predict.** Does the current account of Islandia change? Does the total of its financial account change?
+2. **Test.** The graph shows the first 5 transactions. Move the slider **transactions** from 5 to 6, the factory.
+3. **Explain.** Which sums stay the same, and why?
+
+[**Finished early?** Move the slider to 7, a loan that is forgiven, and then to 8, when the central bank buys euros. Which one changes the sums?]
+
+Many students may say that the financial account rises by 50, because money came in. Let them commit before anybody moves the slider.
+
+The next slides give the answer. Collect predictions first.
 
 ## Every transaction is written twice
 
@@ -158,7 +185,7 @@ Row 6 answers the first half of the question: the sale does not touch the curren
 
 Row 8 moves a foreign asset from a private bank to the central bank. Both are residents, so strictly it is a change of owner. We include it because it changes reserves.
 
-## The two sides are equal after every transaction 
+## The two sides are equal after every transaction
 
 [The accounts of Islandia, an imaginary country, with our own numbers. Fig. 2 of Appendix J.]
 
@@ -180,13 +207,21 @@ Exercise for the room: Harbor Boatworks buys a crane from Mainland for 30 millio
 
 ## The year in which Mexico could not pay
 
-[Can a country export more than it imports and still have a current account deficit?]
+[Notebook question 2 · 4 minutes]
+
+[In 1982 Mexico sold more goods and services to other countries than it bought from them.]
+
+1. **Predict.** Did Mexico still have a current account deficit? Write yes or no, and a reason.
+2. **Test.** Run the cell. Add goods, services, income, and transfers.
+3. **Explain.** Which item turns the surplus of trade into a deficit? Reserves fell by more than the deficit. Where could the rest have gone?
+
+[**Finished early?** Write another country and another year in the cell. What paid for its deficit?]
 
 On August 12, 1982, Mexico told its creditors that it could not pay the principal of its debts (Boughton 2001, p. 290). The debt crisis of Latin America had begun.
 
-Ask for a yes or no, and for a reason. The current account counts more than trade.
+The next slides give the answer. Collect predictions first.
 
-## Mexico in 1982: a trade surplus and a current account deficit 
+## Mexico in 1982: a trade surplus and a current account deficit
 
 [Data: World Bank, [World Development Indicators](https://data.worldbank.org/indicator/BN.CAB.XOKA.CD), balance of payments items of Mexico, 1982. The World Bank reports no capital account for that year. Fig. 3 of Appendix J.]
 
@@ -248,13 +283,21 @@ The trade side is a straight line: CA = z-bar − c-bar (RER − 100). With z-ba
 
 ## A tax cut that households spend
 
-[The government of Islandia cuts taxes by 3 percent of GDP, and households spend all of it. What happens to the current account?]
+[Notebook question 3 · 4 minutes]
 
-[The current account starts at −1 percent of GDP, and $RER = 100$. Where do both end? Does the currency gain or lose value in real terms?]
+[The government of Islandia cuts taxes by 3 percent of GDP, and households spend all of it.]
+
+1. **Predict.** The current account starts at −1 percent of GDP, and the real exchange rate at 100. Where do both end?
+2. **Test.** Move the slider **deficit** from 0 to 3.
+3. **Explain.** Nobody taxed the exporters. Why do they sell less?
+
+[**Finished early?** Which change of the budget brings the current account to zero?]
 
 Let students use the numbers of the two previous slides. Saving falls by 3 and investment does not move.
 
-## One shock moves both diagrams at once 
+The next slides give the answer. Collect predictions first.
+
+## One shock moves both diagrams at once
 
 [Model of equations (2) and (3) of Appendix J, with our own numbers. The two diagrams are standard; De Gregorio (2007, chapters 7 and 8) develops both. Fig. 4 of Appendix J.]
 
@@ -331,6 +374,21 @@ If growth is faster than interest, even a small trade deficit is possible.
 
 The exchange rate adds a second trap. The debt is usually in foreign money, and GDP is earned in home money. If the currency loses 28 percent of its value, a debt of 40 percent of GDP becomes 40/0.72 = 56 percent at once.
 
+## The surplus that keeps a debt constant, in four steps
+
+| Step | Reason |
+|:----------------------------------------------|:------------------------------------------------------|
+| $d = \dfrac{1+r}{1+g}\,d - tb$ | the debt ratio stays the same, so $d_{t+1} = d_t = d$ |
+| $tb = \left(\dfrac{1+r}{1+g} - 1\right) d$ | $tb$ goes to the left side, and $d$ to the right |
+| $tb = \dfrac{r-g}{1+g}\,d$ | $1$ is the same as $\dfrac{1+g}{1+g}$ |
+| $tb = \dfrac{0.07-0.02}{1.02} \times 40 = 2.0$ | the numbers of Islandia, in percent of GDP |
+
+[Growth pays for a part of the interest. The trade surplus must pay for the rest.]
+
+Write the first line on the board and let students do the second one. Most mistakes come from the third line: write 1 as a fraction with the same denominator.
+
+If g is larger than r, the result is negative. The country can then have a small trade deficit every year, and its debt ratio still does not grow.
+
 ## A high debt is a promise that investors may doubt
 
 Trade surplus, in percent of GDP, that keeps the debt ratio constant when the economy grows by 2 percent a year:
@@ -367,15 +425,23 @@ A result above 100 percent means that even full renewal is not enough. The count
 
 A country with much short-term debt and few reserves resembles a bank. The bank is safe while depositors believe that it is safe. Appendix K turns this into a small game.
 
-## One year before a crisis
+## Debts that are due within a year
 
-[One year before Latin America and East Asia fell into crisis, how large were the debts due within a year, compared with reserves?]
+[Notebook question 4 · 4 minutes]
 
-Latin America fell into crisis in 1982 and East Asia in 1997. The figure shows 1981 and 1996.
+[Nine countries of Latin America and East Asia fell into crisis in 1982 or in 1997.]
 
-Ask students which countries they expect to stand above 100 percent.
+1. **Predict.** One year before, in how many of the nine were the debts due within a year larger than the reserves?
+2. **Test.** Run the cell and count the bars above 100, first without gold and then with gold.
+3. **Explain.** For which country does gold change the answer? Which countries passed the test and still had a crisis?
 
-## Debt above reserves in seven of nine countries, or six with gold 
+[**Finished early?** Write a country between the brackets, as in **("Peru")**. In which years was it above 100?]
+
+Latin America fell into crisis in 1982 and East Asia in 1997. The figure shows 1981 and 1996. Ask which countries students expect above 100 percent.
+
+The next slides give the answer. Collect predictions first.
+
+## Debt above reserves in seven of nine countries, or six with gold
 
 [Data for 1981: World Bank, [short-term external debt](https://data.worldbank.org/indicator/DT.DOD.DSTC.CD) and reserves. Data for 1996: Corsetti, Pesenti, and Roubini (1998), [Table 36](https://ideas.repec.org/p/bdi/wptemi/td_343_98.html), short-term debt to foreign banks; gold added with the World Bank series. Fig. 5 of Appendix J.]
 
@@ -410,7 +476,7 @@ This is a check-your-understanding question of the appendix.
 
 A second question for the minister: in which money is the debt? If it is in foreign money, a fall in the currency makes it larger at once.
 
-# How a central bank holds a rate 
+# How a central bank holds a rate
 
 [Act II]
 
@@ -461,15 +527,21 @@ Ask the room to convert a rise of 100 percent in the price of the dollar. The cu
 
 ## Foreign demand for boats falls
 
-[Mainland falls into a recession and orders fewer boats from Islandia. What happens to the dollar of Islandia?]
+[Notebook question 5 · 4 minutes]
 
-[Demand for dollars falls by 20 million a day. What happens if the central bank does nothing? What must it do to hold the rate at 0.92 euros, and how long do reserves of 1,840 million euros last?]
+[Mainland orders fewer boats, so demand for the dollar of Islandia falls by 20 million a day.]
 
-Buyers of dollars are Mainlanders who want boats, holidays, or bonds of Islandia. Sellers are islanders who want foreign goods, trips, or deposits.
+1. **Predict.** One dollar costs 0.92 euros. With a flexible rate, what adjusts? With a fixed rate, how many days do reserves of 1,840 million euros last?
+2. **Test.** Run the cell. Then move the slider **fall** to 10 and to 40.
+3. **Explain.** Who feels the recession of Mainland with a flexible rate, and what hides it for a while with a fixed one?
 
-Give students one minute for the division: 20 million dollars a day times 0.92.
+[**Finished early?** The bank wants to lose at most 460 million euros. For how many days can it hold the rate?]
 
-## Either the price adjusts, or the reserves do 
+Buyers of dollars are Mainlanders who want boats, holidays, or bonds of Islandia. Give students one minute for the division: 20 million dollars a day times 0.92.
+
+The next slides give the answer. Collect predictions first.
+
+## Either the price adjusts, or the reserves do
 
 [Demand and supply with our own numbers. The starting rate of 0.92 euros per dollar is the one of Chapter 20. Fig. 6 of Appendix J.]
 
@@ -536,13 +608,21 @@ The central bank of Thailand lent to weak finance companies while it defended th
 
 ## Credit that grows every year
 
-[Money stays at 100 and domestic credit grows. How long can the peg last?]
+[Notebook question 6 · 4 minutes]
 
-[Credit starts at 40 and reserves at 60. Credit grows by 15 percent a year. After about how many years are the reserves gone: 4, 6, 10, or 15?]
+[Islandia has a fixed rate. Money stays at 100. Credit starts at 40 and grows by 15 percent a year, and reserves start at 60.]
+
+1. **Predict.** After about how many years are the reserves gone: 4, 6, 10, or 15?
+2. **Test.** Run the cell. Then move the slider **g_DC** to 0.05 and to 0.25.
+3. **Explain.** Does slower credit save the fixed rate, or does it only move the date?
+
+[**Finished early?** The reserves should last ten years. How fast may credit grow?]
 
 A quick way to think: credit must grow from 40 to 100, a factor of 2.5.
 
-## Credit pushes reserves out, slowly at first and then faster 
+The next slides give the answer. Collect predictions first.
+
+## Credit pushes reserves out, slowly at first and then faster
 
 [Equation (7) of Appendix J with our own numbers. Fig. 7 of Appendix J.]
 
@@ -569,7 +649,7 @@ A check question: output grows by 3 percent a year, and people want 3 percent mo
 
 The last bullet is the bridge to Appendix K: investors do not wait until the last euro.
 
-# Fixed or flexible 
+# Fixed or flexible
 
 [Act III]
 
@@ -601,7 +681,7 @@ The last takeaway is the trilemma of Chapter 20. Controls on financial flows loo
 
 The four countries are Japan, Hong Kong, Bolivia, and Ecuador. Ask students to sketch what each line should look like before you show the data.
 
-## A float moves every year, a peg hardly at all, and a crawl slides 
+## A float moves every year, a peg hardly at all, and a crawl slides
 
 [Data: International Monetary Fund, [Exchange Rates dataset](https://data.imf.org/), end of year, inverted. Ecuador adopted the dollar in 2000 at [25,000 sucres per dollar](https://www.imf.org/external/np/sec/pr/2000/pr0032.htm). Fig. 8 of Appendix J.]
 
@@ -705,6 +785,32 @@ The symbols: k is the output gain that the central bank would like, w-bar is the
 
 A picture: Ulysses asked his crew to tie him to the mast. The rope saves the ship while the sirens sing. It becomes a problem if the ship hits a rock and the captain cannot move.
 
+## A peg does not repair a budget
+
+[A fixed rate forces the government to be careful, so its budget will soon be in order.]
+
+[Bolivia had a budget deficit in every year from 2014 to 2025, with a fixed rate. The promise lasts only if the budget changes too.]
+
+The number is from Section K.20 of the next appendix. Argentina is a second example: it had a currency board, and still a weak budget in the years before 2001.
+
+Ask the room: who pays when the budget has a deficit and nobody lends? If the answer is the central bank, credit grows, and the figure with the green and gray bars says what happens next.
+
+## Which regime loses less?
+
+[Notebook question 7 · 4 minutes]
+
+[Bad harvests hit Islandia. A regime loses when inflation is high, and when output is far from its goal.]
+
+1. **Predict.** For a small shock of 1 percent, which regime loses less, fixed or flexible? And for a large one of 6 percent?
+2. **Test.** Move the slider **shock** from 1 to 6.
+3. **Explain.** At which size do the two regimes lose the same? Why does the answer change there?
+
+[**Finished early?** People trust the central bank more: move **k** from 4 to 2. Which regime is better now?]
+
+The temptation to surprise people with inflation costs the same at every size of the shock. The answer to a shock is worth more when the shock is large.
+
+The next slides give the answer. Collect predictions first.
+
 ## The peg wins if home shocks are small, and the float wins if they are large
 
 | Typical shock, percent of output | Float: loss | Peg: loss | Better |
@@ -752,6 +858,36 @@ A good exercise: students choose a country and check the four conditions with da
 
 The limits of this lecture: it has no model of output yet. Appendix K adds it and tests which regime protects output from which shock.
 
+## Two minutes about one country
+
+[Notebook question 8 · to present after class · 4 minutes]
+
+[Tell the story of the foreign money of one country, with one graph and one number.]
+
+1. **Choose.** Take one country, and write what you expect: has it more or less foreign money than ten years ago?
+2. **Look.** Write its name in the first line, and run the three cells one after another.
+3. **Prepare.** Keep one graph. Write the fact, the number, and what you do not know yet.
+
+Start it in class and let students finish at home. In the next class, three or four students present, two minutes each. For rich countries the third graph does not exist, because the World Bank reports short-term debt only for low- and middle-income countries. Students then use the first two.
+
+This question has no answer in the slides. Every student brings a different one.
+
+## Back to Bolivia: the three parts of this lecture meet in one country
+
+- **Payments:** gas production fell by [54 percent] between 2014 and 2025, so less foreign money came in.
+- **The exchange rate:** the central bank paid a growing part of the budget. New credit left as reserves.
+- **The regime:** the rate stood still from 2011. On June 29, 2026, the boliviano lost [28 percent] of its value.
+
+[Ten years of falling reserves, and then one day. The accounts showed the drain long before the exchange rate did.]
+
+[Numbers of gas and credit: Section K.20 of Appendix K.]
+
+Return to the number of the first slide, minus 96 percent. Ask one student to explain it now with the three acts, in three sentences.
+
+Net credit of the central bank to the public sector grew by almost 30 percent a year from 2019. The sources are in Appendix K: Hausmann and others (2026) for gas, and Visión 360 (2025) for credit.
+
+Then ask what the lecture cannot explain yet: why the end came in 2026 and not in 2023, when the dollars were almost gone. Appendix K takes up this question.
+
 ## What to remember from this appendix
 
 - Every payment has two sides, so **a deficit is always paid**: by borrowing, by selling assets, or with reserves.
@@ -764,11 +900,11 @@ One minute for each point. Ask students which one surprised them most.
 
 A last check: in this book, does E rise or fall in a crisis? It falls.
 
-## 
+##
 
 Walk through the three parts in one minute each: where foreign money comes from, how a central bank holds a rate, and fixed or flexible. The next slide gives the main message in one sentence.
 
-## Either the exchange rate takes a shock, or the reserves do, and after them output 
+## Either the exchange rate takes a shock, or the reserves do, and after them output
 
 [Next: Appendix K, the Mundell-Fleming model and exchange rate crises]
 
@@ -776,7 +912,7 @@ The thesis of the lecture. The accounts show how a deficit is paid. The balance 
 
 Appendix K builds a model of output, the interest rate, and the exchange rate, and uses it to read crises from Mexico in 1982 to Bolivia in 2026.
 
-## Sources: figures and data 
+## Sources: figures and data
 
 - **Reserves (Fig. 1).** World Bank, World Development Indicators, [total reserves minus gold (`FI.RES.XGLD.CD`)](https://data.worldbank.org/indicator/FI.RES.XGLD.CD) and [total reserves with gold (`FI.RES.TOTL.CD`)](https://data.worldbank.org/indicator/FI.RES.TOTL.CD). The gold of Bolivia in 2025: [Central Bank of Bolivia (2026b)](https://www.bcb.gob.bo/webdocs/11_comunicados/5feb26%20CP%205%20RI%20%282%29.pdf). The tonnes of gold: [Central Bank of Bolivia (2026c)](https://www.bcb.gob.bo/webdocs/rendimiento_ingresion_inversion/INFORME%20RIN%20sep-dic%2025.pdf).
 - **The ledger (Fig. 2), saving and investment (Fig. 4), the market for the dollar (Fig. 6), credit and reserves (Fig. 7).** Models with our own numbers for Islandia, an imaginary country.
@@ -786,7 +922,7 @@ Appendix K builds a model of output, the interest rate, and the exchange rate, a
 - **The rate of Bolivia in June 2026.** [Central Bank of Bolivia (2026a)](https://www.bcb.gob.bo/webdocs/conf-prensa/archivos/PP%20CONFERENCIA%2030%20JULIO.pdf), press conference of July 30, 2026.
 - **Book appendix.** [Intermediate Macroeconomics: An Interactive Python Approach, Appendix J: Balance of Payments and Exchange Rates](https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html).
 
-## Sources: research cited 
+## Sources: research cited
 
 - Barro, R. J., and Gordon, D. B. (1983). A positive theory of monetary policy in a natural rate model. *Journal of Political Economy* 91(4), 589–610. [doi:10.1086/261167](https://doi.org/10.1086/261167)
 - Bleaney, M., and Francisco, M. (2007). Exchange rate regimes, inflation and growth in developing countries. *The B.E. Journal of Macroeconomics* 7(1), article 18. [doi:10.2202/1935-1690.1546](https://doi.org/10.2202/1935-1690.1546)
@@ -802,3 +938,13 @@ Appendix K builds a model of output, the interest rate, and the exchange rate, a
 - Mundell, R. A. (1961). [A theory of optimum currency areas](https://www.aeaweb.org/aer/top20/51.4.657-665.pdf). *American Economic Review* 51(4), 657–665.
 - Schuler, K. (2005). [Ignorance and influence: U.S. economists on Argentina's depression of 1998–2002](https://econjwatch.org/file_download/373/ejw_ap2_aug05_schuler.pdf). *Econ Journal Watch*, August 2005, appendix 2.
 - **The main textbook of the book.** Jones, C. I. (2024). [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612) W. W. Norton.
+
+## Three questions that the book answers
+
+1. A country earns more abroad than it spends, and its reserves still fall. How can this happen? (Practice problem 1)
+2. How much of the money that Mexico lost in 1982 left without a record? (Practice problem 2)
+3. A gas boom lasts two years, but the government thinks that it lasts forever. Where does the mistake become visible? (Practice problem 3)
+
+[Read and run Appendix J online](https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html). Each problem has a hint and a solution.
+
+Leave this slide on the screen while students pack. The notebook question for the next class: two minutes about one country.
