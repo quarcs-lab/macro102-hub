@@ -9,8 +9,8 @@
   },
   {
    "path": "ai/chunks.json",
-   "bytes": 5228150,
-   "sha256": "6b90df899d1326e4b1782ede23b6e77655c262135fb8ee4ec7507b0b45b22e5b"
+   "bytes": 5228379,
+   "sha256": "e9bb1dda5267acb0c91116fcb541b9d34b2d1b3ab7ca505e89e39867714c75ba"
   },
   {
    "path": "ai/concepts.json",
@@ -1839,8 +1839,8 @@
   },
   {
    "path": "ai/macro102-knowledge-pack.zip",
-   "bytes": 5231496,
-   "sha256": "73baf0ae584f9df835545bcbe64e21af480fc2018cef0b915c7f0de18c7326af"
+   "bytes": 5231563,
+   "sha256": "59e5358595af5d15162a730df323ea5d797583f6d449291991378b12a8195b65"
   },
   {
    "path": "ai/md/appA-code.md",
@@ -2039,8 +2039,8 @@
   },
   {
    "path": "ai/md/appK.md",
-   "bytes": 164059,
-   "sha256": "fc266687658a52230cf7ebead618c3303108e8ec78f357e7651ef021b0959da8"
+   "bytes": 164287,
+   "sha256": "37338e31271fcbeeb2e1c637012aa35d99392d64a94592b96a0df4adc0185caa"
   },
   {
    "path": "ai/md/apps-bolivia-data.md",
@@ -3229,8 +3229,8 @@
   },
   {
    "path": "llms-full.txt",
-   "bytes": 4110558,
-   "sha256": "e7c244f4d6b625c02a123e511144b29935ace23bf4dcbeba3c49364fea814e02"
+   "bytes": 4110786,
+   "sha256": "2f7e7b5c34e1b526a4b1397cb035fba12ef8bed2bb849305ae19c11d1b04b117"
   }
  ]
 }

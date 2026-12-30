@@ -1403,7 +1403,8 @@ feedback_figure()
 **What to notice.**
 
 - With debt of 60 percent of GDP and a small shock, there are three outcomes. In the calm one $E$ falls by 2 percent and output by 0.2. In the crisis $E$ falls by 26 percent and output by 8.8.
-- Most of the crisis comes from expensive credit. Of the fall of 8.8 percent, 6.4 come from the higher premium and 2.4 from the larger debt.
+- Two losses make the crisis. The larger debt lowers output by 9.4 percent, and the higher premium on loans lowers it by 6.4. Exporters gain from the weaker currency and give back 6.9. After rounding, output falls by 8.8 percent.
+- Fear is behind both losses. The premium of 8 points explains 24 of the 26 percent that $E$ falls, and the outside shock explains only 2.
 - The outcome in the middle is a border and not a resting point. If the fall is a little larger than 13.6 percent, fear pushes the economy to the crisis.
 - With debt of 20 percent the orange line stays below the dashed one after the first crossing. No panic is possible.
 
