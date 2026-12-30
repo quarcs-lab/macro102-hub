@@ -186,8 +186,8 @@ Others present each chapter in a different form, so you can look, watch, listen 
   [Japanese](https://quarcs-lab.github.io/macro102-hub/podcasts-ja.html), each episode has its own study page, with the
   script, its English translation, vocabulary and exercises.
 - **Lecture slides.** Every chapter and appendix has a lecture deck, made with AI assistance from the chapter
-  itself, with live charts you can hover over and play with. Every chapter also has an interactive version of the
-  deck, with polls, short quizzes and other activities to answer from your phone or computer.
+  itself, with live charts you can hover over and play with. Every deck also has a class notebook in Colab, with
+  questions to work on during the class.
 - **Quizzes.** Every chapter has a quiz on its concepts and models, written with AI assistance. The practice set
   explains each answer at once. The exam set has new questions, and a score of 80 percent earns a certificate.
 
@@ -196,7 +196,7 @@ it writes, run it, and compare the result with what you know. Treat it as a fast
 as an oracle.
 
 **How AI helped build this book.** I wrote this book with the help of AI tools, and I want to be open about it.
-Claude (Anthropic) helped me write the code, the text, the lecture slides, the interactive slides, the quizzes, and
+Claude (Anthropic) helped me write the code, the text, the lecture slides, the quizzes, and
 the scripts of the podcasts and the videos. Codex (OpenAI) drew the mind maps. Gemini (Google) is the assistant built
 into Colab, where every notebook runs, and its text-to-speech voices read the podcasts and the videos. I checked every
 result in the chapters: the code is run and tested, the numbers are computed from the data, and every figure names its
@@ -226,7 +226,7 @@ sources.
 > - **Listen AI Podcast:** open the podcast player of the chapter.
 > - **Data Apps** and **Model Apps:** code-free pages with the interactive data charts and the interactive model
 >   figures of the chapter. A few chapters have no Model Apps.
-> - **Lecture Slides** and **Interactive Slides:** the lecture deck with live charts, and its version with activities.
+> - **Lecture Slides:** the lecture deck with live charts, and a button to its class notebook.
 > - **Quiz:** a practice set and an exam set.
 > - **PWT**, **WEO** and **GMD Snapshots:** the three snapshot pages, in the chapters that use them.
 > - **日本語 Podcast:** the Japanese episode and its study page.
@@ -372,7 +372,7 @@ help you with a "Your turn" task. Ask the *AI Gemini Notebook* about the ideas o
 cites. Then check the answer.
 
 **Study the slides.** *Lecture Slides* opens the deck of the chapter, a compact review of its facts and models with
-live charts. *Interactive Slides* adds polls and other activities, for a class or for your own review.
+live charts. Its first slide has a button to the class notebook, with questions for a class or for your own review.
 
 **Explore without code.** *Data Apps* opens a page with all the interactive data charts of the chapter, and *Model Apps*,
 when the chapter has one, does the same for its model figures. The PWT, WEO and GMD Snapshots let you look up any other

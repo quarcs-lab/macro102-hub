@@ -51,6 +51,12 @@ for lang in ('','es/','ja/'):
  assert page_.count('class="chapter-card resource"')==32 and page_.count('data-map-title=')==sum('mindmap' in r for r in resources) and page_.count('class="question-selector"')==6,lang
  assert f'<html lang="{lang[:2] or "en"}">' in page_,lang
 home=(R/'index.html').read_text()
+# One slides button per card, in the three languages: the class version of the deck. No link to AhaSlides (user decision, 2026-12-31).
+for lang in ('','es/','ja/'):
+ page_=(R/lang/'index.html').read_text()
+ assert sorted(re.findall(r'act-slides" href="([^"]+)"',page_))==sorted(r['slides']+'?core' for r in resources),lang+' slides buttons'
+for f in list(files)+[R/'llms.txt',R/'llms-full.txt',R/'ai/book.json',R/'ai/chunks.json',R/'data/resources.json']:
+ if 'ahaslides.com/' in f.read_text():errors.append(f'{f.name}: a link to AhaSlides')
 assert 'class="hero-art"' not in home
 editorial=json.loads((R/'data/curriculum.json').read_text())
 for resource in resources:
@@ -60,7 +66,6 @@ for resource in resources:
   assert resource.get(kind) or kind=='mindmap' and resource['id'] in NEW,f"{resource['id']} {kind}"
   if resource.get(kind): assert resource[kind] in home,f"{resource['id']} {kind}"
  if resource.get('quiz'): assert resource['quiz'] in home,resource['id']+' quiz'
- if resource.get('ahaslides'): assert resource['ahaslides'] in home,resource['id']+' interactive slides'
  assert editorial[resource['id']]['question'] and editorial[resource['id']]['introduction']
 
 for episode in config['episodes']:
