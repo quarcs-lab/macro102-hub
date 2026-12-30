@@ -1,21 +1,28 @@
 {
  "about": "Written by scripts/refresh_pymacro102.py. Do not edit.",
- "version": "0.8.0",
- "commit": "5c933334d215aa62b8cd9e60739d0cff89d6b7b8",
+ "version": "0.9.0",
+ "commit": "96014c1de2daa80f2bf4c7bae5a892a0435840e5",
  "names": [
   "as_ad",
   "augmented_solow",
+  "balance_of_payments",
   "bathtub",
   "business_cycle",
   "consumption",
   "convergence",
   "country_profile",
+  "currency_market",
   "currency_peg",
+  "current_account",
   "data",
+  "debt_in_foreign_money",
+  "debt_run",
+  "defend_or_quit",
   "deflationary_spiral",
   "development_accounting",
   "dsge",
   "exchange_rate",
+  "exchange_rate_regime",
   "facts",
   "fisher",
   "foreign_debt",
@@ -26,23 +33,30 @@
   "institutions",
   "investment",
   "is_curve",
+  "is_lm",
   "is_mp",
   "labor_market",
   "learn",
+  "mundell_fleming",
   "okun_law",
   "open_economy",
+  "overshooting",
   "phillips_curve",
   "production",
   "purchasing_power",
   "quantity_theory",
   "relationship",
+  "required_depreciation",
+  "reserves_and_credit",
   "romer",
   "save",
   "saving_and_investment",
   "seigniorage",
   "solow",
   "solow_romer",
+  "speculative_attack",
   "stock_price",
+  "sudden_stop",
   "table",
   "taylor_rule",
   "trade"
@@ -50,14 +64,21 @@
  "learn": [
   "as_ad",
   "augmented_solow",
+  "balance_of_payments",
   "bathtub",
   "consumption",
   "convergence",
+  "currency_market",
   "currency_peg",
+  "current_account",
+  "debt_in_foreign_money",
+  "debt_run",
+  "defend_or_quit",
   "deflationary_spiral",
   "development_accounting",
   "dsge",
   "exchange_rate",
+  "exchange_rate_regime",
   "fisher",
   "foreign_debt",
   "gdp_expenditure",
@@ -67,21 +88,28 @@
   "institutions",
   "investment",
   "is_curve",
+  "is_lm",
   "is_mp",
   "labor_market",
   "model",
+  "mundell_fleming",
   "okun_law",
   "open_economy",
+  "overshooting",
   "phillips_curve",
   "production",
   "purchasing_power",
   "quantity_theory",
+  "required_depreciation",
+  "reserves_and_credit",
   "romer",
   "saving_and_investment",
   "seigniorage",
   "solow",
   "solow_romer",
+  "speculative_attack",
   "stock_price",
+  "sudden_stop",
   "taylor_rule",
   "trade"
  ],
@@ -364,6 +392,32 @@
      "Y_tilde": "-0.125"
     }
    }
+  },
+  "currency-crisis": {
+   "file": "assets/pymacro102/currency-crisis.html",
+   "title": "A speculative attack on the currency of Islandia",
+   "height": 819,
+   "before": {
+    "M": "100",
+    "DC": "40",
+    "g_DC": "0.15",
+    "ψ": "2",
+    "T_end": "6.11",
+    "T": "4.11",
+    "lost": "25.9",
+    "shadow": "185"
+   },
+   "now": {
+    "M": "100",
+    "DC": "40",
+    "g_DC": "0.25",
+    "ψ": "2",
+    "T_end": "3.67",
+    "T": "1.67",
+    "lost": "39.3",
+    "shadow": "152"
+   },
+   "text": "The attack comes after 1.7 years, and not after 3.7, when credit alone would have used up the reserves. On that day, people buy the last 39.3 of the reserves at once."
   }
  },
  "predict": "You predicted y = 3 in the steady state. The model finds y = 2.45 in the steady state. This year, y is 2.",
@@ -478,9 +532,20 @@
      "japan0": "23.8",
      "japan1": "50.4"
     }
+   },
+   "figure-crisis": {
+    "file": "assets/pymacro102/figure-crisis.html",
+    "title": "Mexico 1994",
+    "height": 899,
+    "values": {
+     "ca": "4.4",
+     "budget": "1.5",
+     "debt": "144",
+     "fall": "52"
+    }
    }
   },
-  "book": 136,
+  "book": 146,
   "topics": {
    "Income and growth": [
     {
@@ -1097,7 +1162,8 @@
      "title": "Exchange rates",
      "question": "How many yen, euros, or bolivianos does one dollar cost?",
      "places": [
-      "20"
+      "20",
+      "J"
      ]
     },
     {
@@ -1114,6 +1180,39 @@
      "question": "Which currencies look too expensive, and which ones too cheap?",
      "places": [
       "20"
+     ]
+    },
+    {
+     "name": "balance_of_payments",
+     "title": "The balance of payments",
+     "question": "Where did the foreign money of a country come from, and where did it go?",
+     "places": [
+      "J"
+     ]
+    },
+    {
+     "name": "currency_crises",
+     "title": "Currency crises",
+     "question": "Which numbers were bad before a currency crisis, and which ones only after it?",
+     "places": [
+      "K"
+     ]
+    },
+    {
+     "name": "international_reserves",
+     "title": "International reserves",
+     "question": "How much foreign money does a central bank have, and for how long is it enough?",
+     "places": [
+      "J",
+      "K"
+     ]
+    },
+    {
+     "name": "short_term_debt_and_reserves",
+     "title": "Short-term debt and reserves",
+     "question": "Could a country pay its short-term debts if no lender stayed?",
+     "places": [
+      "J"
      ]
     }
    ]
@@ -1255,6 +1354,22 @@
   "augmented_solow": [
    "`s_K`, the investment rate, `n`, the growth of the population, and `s_H`, the share of the people of working age in secondary school",
    "the prediction with and without human capital, beside the income in the data"
+  ],
+  "current_account": [
+   "`S_bar` and `I_bar`, saving and investment at an interest rate of zero, and `z`, the current account at a real exchange rate of 100, for one year",
+   "saving minus investment, the current account, and the budget balance over the years"
+  ],
+  "debt_run": [
+   "`FX`, reserves, `STD`, short-term foreign debt, and `CA`, the current account, for one year",
+   "none. `pm.facts.short_term_debt_and_reserves()` shows the years and other countries"
+  ],
+  "sudden_stop": [
+   "`s`, the rise of the current account in one year",
+   "the current account and the growth of real GDP"
+  ],
+  "required_depreciation": [
+   "`omega`, the share of traded goods that people pay with their own income, for five countries in 1998",
+   "none. The five countries stand in the graph of the model"
   ]
  },
  "models": {
@@ -1262,8 +1377,7 @@
    "diagram",
    "path",
    "loop",
-   "interest rate",
-   "data"
+   "interest rate"
   ],
   "augmented_solow": [
    "path",
@@ -1271,11 +1385,13 @@
    "speed",
    "data"
   ],
+  "balance_of_payments": [
+   "ledger"
+  ],
   "bathtub": [
    "flows",
    "path",
-   "natural rate",
-   "data"
+   "natural rate"
   ],
   "consumption": [
    "budget",
@@ -1289,14 +1405,31 @@
    "dispersion",
    "data"
   ],
+  "currency_market": [
+   "market",
+   "reserves"
+  ],
   "currency_peg": [
    "interest rate",
-   "price level",
+   "price level"
+  ],
+  "current_account": [
+   "diagram",
    "data"
   ],
+  "debt_in_foreign_money": [
+   "feedback",
+   "debt"
+  ],
+  "debt_run": [
+   "renewal",
+   "run"
+  ],
+  "defend_or_quit": [
+   "zones"
+  ],
   "deflationary_spiral": [
-   "path",
-   "data"
+   "path"
   ],
   "development_accounting": [
    "parts",
@@ -1305,14 +1438,16 @@
   ],
   "dsge": [
    "diagram",
-   "impulse response",
-   "data"
+   "impulse response"
   ],
   "exchange_rate": [
    "interest rate",
    "path",
-   "long run",
-   "data"
+   "long run"
+  ],
+  "exchange_rate_regime": [
+   "losses",
+   "turning point"
   ],
   "fisher": [
    "real rate",
@@ -1322,7 +1457,7 @@
   "foreign_debt": [
    "path",
    "dynamics",
-   "data"
+   "required surplus"
   ],
   "gdp_expenditure": [
    "parts",
@@ -1330,13 +1465,11 @@
   ],
   "government_debt": [
    "path",
-   "dynamics",
-   "data"
+   "dynamics"
   ],
   "growth": [
    "path",
-   "doubling time",
-   "data"
+   "doubling time"
   ],
   "growth_accounting": [
    "contributions",
@@ -1351,23 +1484,32 @@
   "investment": [
    "diagram",
    "investment rate",
-   "tobin q",
-   "data"
+   "tobin q"
   ],
   "is_curve": [
    "diagram",
    "multiplier",
    "data"
   ],
-  "is_mp": [
+  "is_lm": [
    "diagram",
-   "data"
+   "goods market",
+   "money market"
+  ],
+  "is_mp": [
+   "diagram"
   ],
   "labor_market": [
    "diagram",
    "tax",
    "tax revenue",
    "data"
+  ],
+  "mundell_fleming": [
+   "diagram",
+   "external balance",
+   "mobility",
+   "rules"
   ],
   "okun_law": [
    "diagram",
@@ -1383,8 +1525,11 @@
    "loop",
    "interest rate",
    "is curve",
-   "net exports",
-   "data"
+   "net exports"
+  ],
+  "overshooting": [
+   "path",
+   "speed of prices"
   ],
   "phillips_curve": [
    "diagram",
@@ -1411,8 +1556,15 @@
   "quantity_theory": [
    "inflation",
    "price level",
-   "countries",
-   "data"
+   "countries"
+  ],
+  "required_depreciation": [
+   "diagram"
+  ],
+  "reserves_and_credit": [
+   "balance sheet",
+   "path",
+   "years left"
   ],
   "romer": [
    "path",
@@ -1443,12 +1595,21 @@
   "solow_romer": [
    "path",
    "growth",
-   "capital output",
-   "data"
+   "capital output"
+  ],
+  "speculative_attack": [
+   "attack",
+   "reserves",
+   "exchange rate",
+   "date"
   ],
   "stock_price": [
    "price",
-   "price earnings",
+   "price earnings"
+  ],
+  "sudden_stop": [
+   "rules",
+   "openness",
    "data"
   ],
   "taylor_rule": [
@@ -1666,6 +1827,74 @@
       "open_economy",
       "is_mp",
       "purchasing_power"
+     ]
+    }
+   ]
+  },
+  {
+   "group": "Exchange rates and crises",
+   "words": "Where does foreign money come from, and why do fixed exchange rates break?",
+   "lessons": [
+    {
+     "name": "where-did-the-dollars-go",
+     "title": "Where did the dollars go?",
+     "card": "A country sells more than it buys, and its foreign money still disappears. Follow each dollar through the accounts.",
+     "models": [
+      "balance_of_payments",
+      "current_account",
+      "foreign_debt"
+     ]
+    },
+    {
+     "name": "how-long-can-a-central-bank-keep-its-promise",
+     "title": "How long can a central bank keep its promise?",
+     "card": "A fixed exchange rate is a promise. Calculate the day on which it breaks, and find out why it breaks earlier.",
+     "models": [
+      "currency_market",
+      "reserves_and_credit",
+      "speculative_attack"
+     ]
+    },
+    {
+     "name": "who-pays-for-a-tax-cut-when-money-crosses-borders",
+     "title": "Who pays for a tax cut when money crosses borders?",
+     "card": "One tax cut in three countries: it works, it works very well, or it does nothing at all.",
+     "models": [
+      "is_lm",
+      "mundell_fleming",
+      "overshooting",
+      "exchange_rate_regime"
+     ]
+    },
+    {
+     "name": "can-fear-alone-break-a-currency",
+     "title": "Can fear alone break a currency?",
+     "card": "Two countries with the same numbers. One has a crisis, and the other one does not. The difference is what people believe.",
+     "models": [
+      "defend_or_quit",
+      "debt_run"
+     ]
+    },
+    {
+     "name": "is-a-weaker-currency-good-news",
+     "title": "Is a weaker currency good news?",
+     "card": "Exporters say yes, and firms with debts in dollars say no. Who is right depends on one number.",
+     "models": [
+      "mundell_fleming",
+      "sudden_stop",
+      "required_depreciation",
+      "debt_in_foreign_money"
+     ]
+    },
+    {
+     "name": "which-crisis-was-it",
+     "title": "Which crisis was it?",
+     "card": "Four models and real numbers. Play the doctor: read the numbers of a country, and find the disease.",
+     "models": [
+      "speculative_attack",
+      "defend_or_quit",
+      "sudden_stop",
+      "debt_in_foreign_money"
      ]
     }
    ]

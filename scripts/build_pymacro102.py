@@ -158,7 +158,7 @@ for i, c in enumerate(PM['changes']):
 predict = ('<div class="ai-card pm-predict"><h3>Put your prediction beside the model</h3><p class="ai-note"><code>.predict()</code> asks you to commit to an answer first. Here, the investment rate rises to 60 percent, and a student expects an output per person of 3.</p>'
            + pm_code('Your prediction', PM['predict']['code']) + f'<p class="pm-said">{esc(PMLIB["predict"])}</p></div>')
 body += pm_section('change', '04', 'CHANGE ONE THING', 'Trace a change from before to after.',
-                   '<code>.change()</code> makes a copy of the economy with one new parameter and keeps the old one in the graph. The first four changes move the Solow model, and the last two move the short run. Choose one, predict, and follow the steps.', tabs + '</div>' + panels + predict)
+                   '<code>.change()</code> makes a copy of the economy with one new parameter and keeps the old one in the graph. The first four changes move the Solow model, the next two move the short run, and the last one ends a fixed exchange rate. Choose one, predict, and follow the steps.', tabs + '</div>' + panels + predict)
 
 # ---------------------------------------------------------------- 05 a real country in the model
 pm_ticks = lambda x: re.sub(r'`([^`]+)`', r'<code>\1</code>', esc(x, quote=False))
@@ -223,7 +223,9 @@ def pm_with_data(name, m):
     """The example with a real country, and the words of the library: which numbers the data set, and what the graph shows."""
     sets, shows = PMLIB['glance'][name]
     sets = f'Numbers from the data: {sets}.' if not sets.startswith('none, ') else f'No number of the model comes from the data, {sets[6:]}.'
-    return '<h4>With real data</h4>' + pm_code('A real country', m['real'], 'the model beside the data') + f'<p class="ai-note">The graph shows {pm_ticks(shows)}. {pm_ticks(sets)}</p>'
+    beside = 'data' in PMLIB['models'][name]   # a few models take their numbers from the data and have no graph of the data
+    shows = f'The graph shows {shows}.' if beside else re.sub(r'^none\. ', '', shows) + '.'
+    return '<h4>With real data</h4>' + pm_code('A real country', m['real'], 'the model beside the data' if beside else 'the model with real numbers') + f'<p class="ai-note">{pm_ticks(shows)} {pm_ticks(sets)}</p>'
 def pm_row(name, m):
     ch, place = byid[m['chapter']], pm_place(m['chapter'])
     items = ''.join(f'<li><code>{esc(".plot()" if i == 0 else f".plot({chr(34)}{g}{chr(34)})")}</code><span>{esc(m["graphs"][g])}</span></li>' for i, g in enumerate(PMLIB['models'][name]) if g in m['graphs'])
@@ -247,6 +249,11 @@ for g in parts:
     places = list(dict.fromkeys(m['chapter'] for _, m in here))
     first, last = (pm_place(p).split()[1] for p in (places[0], places[-1]))
     span = f'{first} {"to" if len(places) > 2 else "and"} {last}' if len(places) > 1 else first
+    if places[0].startswith('app'):   # not every appendix has a model: D to G, J, and K
+        letters = [pm_place(p).split()[1] for p in places]; run = 1
+        while run < len(letters) and ord(letters[run]) == ord(letters[run - 1]) + 1: run += 1
+        rest = letters[run:]
+        span = ', '.join([f'{letters[0]} to {letters[run - 1]}' if run > 2 else ', '.join(letters[:run]), *rest[:-1]]) + (f', and {rest[-1]}' if rest else '')
     if places[0].startswith('ch'): span = ('Chapters ' if len(places) > 1 else 'Chapter ') + span
     cards += (f'<section class="pm-part" data-part="{esc(g)}" aria-label="{esc(g)}"><h3>{esc(g)} <small>{span}</small></h3>' + ''.join(pm_row(n, m) for n, m in here) + '</section>')
 cards += '<p class="pm-none" hidden>No model has these words. Try a shorter word, such as <b>tax</b> or <b>debt</b>.</p>'
