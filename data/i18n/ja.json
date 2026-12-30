@@ -165,12 +165,14 @@
   "enlarge": "{label}のマインドマップを拡大",
   "map_alt": "{label}「{title}」のマインドマップ",
   "map_caption": "章のマップを見る",
+  "figure_caption": "付録の図を見る",
+  "figure_alt": "{label}「{title}」の図",
   "chapter_label": "第{n}章",
   "appendix_label": "付録{n}"
  },
- "appendices_summary_html": "<strong>九つの付録</strong><small>Python、データ、数学の道具、研究への発展</small>",
+ "appendices_summary_html": "<strong>十一の付録</strong><small>Python、データ、数学の道具、研究への発展</small>",
  "empty": "一致する章や付録はありません。別の検索語やテーマを試してください。",
- "curriculum_credit": "すべての章と付録に、マインドマップと講義スライドがあります。全21章にAIで生成したポッドキャストがあります。日本語で利用できるのは、このページ、AI Geminiノートブックのページ、マクロ・ダイジェストの要約、そして全21章の<a href=\"podcasts-ja.html\">日本語版AIポッドキャスト</a>で、上のカードからも聴けます。各章、アプリ、動画は英語です。",
+ "curriculum_credit": "すべての章と付録A～Iに、マインドマップと講義スライドがあります。全21章にAIで生成したポッドキャストがあります。日本語で利用できるのは、このページ、AI Geminiノートブックのページ、マクロ・ダイジェストの要約、そして全21章の<a href=\"podcasts-ja.html\">日本語版AIポッドキャスト</a>で、上のカードからも聴けます。各章、アプリ、動画は英語です。",
  "listen": "ポッドキャストを<wbr>聴く",
  "groups": {
   "Foundations": "基礎",
@@ -210,7 +212,9 @@
   "appF": "拡張ソロー成長モデル",
   "appG": "成長と制度",
   "appH": "PythonによるDSGEモデル分析",
-  "appI": "Smets–WoutersのDSGEモデル"
+  "appI": "Smets–WoutersのDSGEモデル",
+  "appJ": "国際収支と為替レート",
+  "appK": "マンデル＝フレミング・モデルと通貨危機"
  },
  "curriculum": {
   "ch01": {
@@ -332,6 +336,14 @@
   "appI": {
    "question": "推定された経済は、ショックにどう反応するのでしょうか？",
    "introduction": "PythonでSmets–Woutersモデルを扱いましょう。インパルス応答を計算し直し、賃金の硬直性、価格の硬直性、金融政策の役割を探ります。"
+  },
+  "appJ": {
+   "question": "国はなぜ外貨を使い果たすことがあるのでしょうか？",
+   "introduction": "国際収支表を読み、中央銀行が固定為替レートをどう守るのかを見ましょう。実際の国の債務と外貨準備を確かめ、固定相場と変動相場を比べます。"
+  },
+  "appK": {
+   "question": "固定為替レートは、なぜ危機で終わることがあるのでしょうか？",
+   "introduction": "マンデル＝フレミング・モデルをPythonで一歩ずつ組み立てましょう。一度に一か所だけ変えて四つの型の危機を導き、1982年のメキシコから2026年のボリビアまで、十の実例を読み解きます。"
   }
  },
  "player": {
@@ -398,5 +410,5 @@
    "of": "$1 / $2"
   }
  },
- "source_sha256": "e36a44a22cd2acd7533cddc4a1f152200547280e0773444f244bea5ee60f5407"
+ "source_sha256": "1b810b9876a73d202e0e61a55086e9a55e03e5994519e78c08c61d3c93ede425"
 }

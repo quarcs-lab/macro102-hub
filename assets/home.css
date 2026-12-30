@@ -43,6 +43,7 @@ main{overflow:clip}
 .chapter-card:nth-child(3n+2) .chapter-number{color:var(--lavender)}.chapter-card:nth-child(3n) .chapter-number{color:var(--green)}
 .chapter-story h3{font-size:30px;line-height:1.24;font-weight:500;letter-spacing:-.04em;margin:0 0 16px;max-width:480px;min-height:75px}.chapter-story>p{font-size:15px;line-height:1.9;color:var(--muted);margin-bottom:24px;min-height:75px;max-width:510px}
 .chapter-thumb{position:relative;display:block;width:100%;aspect-ratio:3/2;padding:0;border:1px solid var(--line);background:#0e1729;border-radius:8px;cursor:zoom-in;margin:0 0 23px;overflow:hidden}.chapter-thumb img{display:block;width:100%;height:100%;object-fit:contain;transition:transform .3s}.chapter-thumb:hover img{transform:scale(1.025)}
+.chapter-thumb.no-map{cursor:pointer}
 .art-caption{position:absolute;left:0;bottom:0;right:0;padding:30px 15px 12px;color:#e2e8f0;background:linear-gradient(transparent,rgba(9,17,32,.95));font-size:13px;display:flex;justify-content:space-between}
 /* The chapter buttons, in three rows: read or run the chapter; watch or listen (the two largest); the study tools,
    as a row of small app tiles. --hue is a button's color: blue for the book, coral for the video, violet for the

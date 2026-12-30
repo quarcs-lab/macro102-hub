@@ -30,7 +30,8 @@ for f,doc in pages.items():
   if not dest.is_file():errors.append(f'{f.name}: missing {link}')
   elif u.fragment and dest in pages and urllib.parse.unquote(u.fragment) not in pages[dest].ids:errors.append(f'{f.name}: broken anchor {link}')
 resources=json.loads((R/'data/resources.json').read_text());config=json.loads((R/'player-config.json').read_text())
-assert len(resources)==30
+assert len(resources)==32
+NEW={'appJ','appK'}   # new appendices: their mind maps and slides come later, so the card shows a figure
 assert sum(ep['id'].startswith('podcast-ch') for ep in config['episodes'])==21
 ja_catalog=json.loads((R/'data/podcasts-ja.json').read_text())
 ja_episodes=[item for item in ja_catalog['episodes'] if item.get('status') in ('publicly_verified','website_ready_spotify_pending')]
@@ -47,15 +48,17 @@ assert 'audio-player/podcast-player.js' in japanese_page
 for lang in ('','es/','ja/'):
  assert pages[(R/lang/'index.html').resolve()].audios==21,lang
  page_=(R/lang/'index.html').read_text()
- assert page_.count('class="chapter-card resource"')==30 and page_.count('data-map-title=')==30 and page_.count('class="question-selector"')==6,lang
+ assert page_.count('class="chapter-card resource"')==32 and page_.count('data-map-title=')==sum('mindmap' in r for r in resources) and page_.count('class="question-selector"')==6,lang
  assert f'<html lang="{lang[:2] or "en"}">' in page_,lang
 home=(R/'index.html').read_text()
 assert 'class="hero-art"' not in home
 editorial=json.loads((R/'data/curriculum.json').read_text())
 for resource in resources:
  assert resource['id'] in editorial
- assert resource.get('mindmap') and resource.get('slides') and resource.get('preview'),resource['id']
- assert resource['slides'] in home and resource['mindmap'] in home,resource['id']
+ assert resource.get('preview') and (R/resource['preview']).is_file(),resource['id']
+ for kind in ('mindmap','slides'):
+  assert resource.get(kind) or resource['id'] in NEW,f"{resource['id']} {kind}"
+  if resource.get(kind): assert resource[kind] in home,f"{resource['id']} {kind}"
  if resource.get('quiz'): assert resource['quiz'] in home,resource['id']+' quiz'
  if resource.get('ahaslides'): assert resource['ahaslides'] in home,resource['id']+' interactive slides'
  assert editorial[resource['id']]['question'] and editorial[resource['id']]['introduction']
@@ -214,7 +217,7 @@ for f in [*R.glob('*.html'),*(R/l/n for l in ('es','ja') for n in ('index.html',
  if not nav or not re.search(r'href="(\.\./)?figure-apps\.html"[^<]*>[^<]*</a><a href="(\.\./)?pymacro102\.html"',nav.group(0)):errors.append(f'{f.name}: the menu lacks the Python Library page after Model Apps')
  if not nav or not re.search(r'href="https://quarcs-lab\.github\.io/macro102-site/[^"]*"[^<]*>[^<]*</a><a href="https://quarcs-lab\.github\.io/pymacro102/"',nav.group(0)):errors.append(f'{f.name}: the menu lacks the Python library website after Book')
 if a.remote:
- urls={r[key] for r in resources for key in ('book','slides','mindmap')}|{app['url'] for r in resources for app in r['apps'].values()}|{ep['audio_sources'][0]['src'] for ep in config['episodes']}
+ urls={r[key] for r in resources for key in ('book','slides','mindmap') if r.get(key)}|{app['url'] for r in resources for app in r['apps'].values()}|{ep['audio_sources'][0]['src'] for ep in config['episodes']}
  def check(url):
   try:
    req=urllib.request.Request(url,method='HEAD',headers={'User-Agent':'macro102-hub-link-check/1.0'})

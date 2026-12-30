@@ -115,6 +115,10 @@ those in Jones (2024):
   instrument to estimate the effect of institutions on income, with pyfixest and linearmodels.
 - **The short run:** the IS curve, monetary policy, the Phillips curve and the AS/AD framework.
 - **Applications:** consumption, investment, government budgets, trade and exchange rates.
+  [Appendix J](https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html) reads the balance of payments and compares
+  exchange rate regimes. [Appendix K](https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html)
+  builds the Mundell–Fleming model step by step and uses it to explain ten currency crises, from Mexico in 1982 to
+  Bolivia in 2026.
 - **The frontier:** the dynamic stochastic general equilibrium (DSGE) models of Chapter 15, which central banks use
   for policy analysis and forecasting. [Appendix H](https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html) shows how to
   write them, solve them with rational expectations and estimate them, with Snowdrop, a free Python package
@@ -169,7 +173,7 @@ Some answer your questions:
 
 Others present each chapter in a different form, so you can look, watch, listen or practice:
 
-- **AI-drawn mind maps.** Every chapter and appendix opens with a mind map: a hand-drawn visual summary of its
+- **AI-drawn mind maps.** Every chapter and Appendices A–I open with a mind map: a hand-drawn visual summary of its
   questions, its facts and its models. The maps were drawn with AI image generation, and I checked every label,
   equation and number on them against the chapter. Look at the map before you start a chapter, and come back to it
   when you finish.
@@ -181,7 +185,7 @@ Others present each chapter in a different form, so you can look, watch, listen 
   [Spotify](https://open.spotify.com/show/5MpdN8gos8te393uEr4ooK). In
   [Japanese](https://quarcs-lab.github.io/macro102-hub/podcasts-ja.html), each episode has its own study page, with the
   script, its English translation, vocabulary and exercises.
-- **Lecture slides.** Every chapter and appendix has a lecture deck, made with AI assistance from the chapter
+- **Lecture slides.** Every chapter and Appendices A–I have a lecture deck, made with AI assistance from the chapter
   itself, with live charts you can hover over and play with. Every chapter also has an interactive version of the
   deck, with polls, short quizzes and other activities to answer from your phone or computer.
 - **Quizzes.** Every chapter has a quiz on its concepts and models, written with AI assistance. The practice set
@@ -227,7 +231,7 @@ sources.
 > - **PWT**, **WEO** and **GMD Snapshots:** the three snapshot pages, in the chapters that use them.
 > - **日本語 Podcast:** the Japanese episode and its study page.
 >
-> The appendices have two buttons: the notebook and the lecture slides.
+> The appendices have two buttons: the notebook and, for Appendices A–I, the lecture slides.
 
 ## The cycle of the book
 
@@ -301,10 +305,11 @@ chapters are grouped into four parts, as in the sidebar:
   curve, monetary policy and the Phillips curve, the AS/AD framework, financial crises and DSGE models.
 - **Applications (Chapters 16–21):** consumption, investment, the government, international trade and exchange
   rates, and parting thoughts on what macroeconomics has learned and what remains open.
-- **Appendices A–I:** first the tools (A–C): Colab and Python, live access to macroeconomic data and a math
+- **Appendices A–K:** first the tools (A–C): Colab and Python, live access to macroeconomic data and a math
   review. Then economic growth (D–G): growth and development accounting, growth and convergence across
-  countries, the augmented Solow growth model, and growth and institutions. Last, DSGE models (H–I): DSGE modeling with Python, and the
-  Smets–Wouters model of Chapter 15 solved in Python.
+  countries, the augmented Solow growth model, and growth and institutions. Next, DSGE models (H–I): DSGE modeling with Python, and the
+  Smets–Wouters model of Chapter 15 solved in Python. Last, the open economy (J–K): the balance of payments and exchange
+  rates, and the Mundell–Fleming model with its exchange rate crises.
 
 Every chapter has the same structure:
 
@@ -419,6 +424,8 @@ A low score is useful: it tells you which section to read again.
 | G | [Growth and Institutions](https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html) | [![Open AI Notebook](https://img.shields.io/badge/Open-AI_Notebook-2980b9?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/quarcs-lab/macro102-site/blob/main/notebooks/appG-growth-and-institutions.ipynb) |
 | H | [DSGE Modeling with Python](https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html) | [![Open AI Notebook](https://img.shields.io/badge/Open-AI_Notebook-2980b9?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/quarcs-lab/macro102-site/blob/main/notebooks/appH-dsge-modeling-with-python.ipynb) |
 | I | [The DSGE Model of Smets and Wouters](https://quarcs-lab.github.io/macro102-site/notebooks/appI-the-dsge-model-of-smets-and-wouters.html) | [![Open AI Notebook](https://img.shields.io/badge/Open-AI_Notebook-2980b9?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/quarcs-lab/macro102-site/blob/main/notebooks/appI-the-dsge-model-of-smets-and-wouters.ipynb) |
+| J | [Balance of Payments and Exchange Rates](https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html) | [![Open AI Notebook](https://img.shields.io/badge/Open-AI_Notebook-2980b9?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/quarcs-lab/macro102-site/blob/main/notebooks/appJ-balance-of-payments-and-exchange-rates.ipynb) |
+| K | [The Mundell-Fleming Model and Exchange Rate Crises](https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html) | [![Open AI Notebook](https://img.shields.io/badge/Open-AI_Notebook-2980b9?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/quarcs-lab/macro102-site/blob/main/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.ipynb) |
 
 ## Acknowledgments
 

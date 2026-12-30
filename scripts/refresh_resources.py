@@ -11,10 +11,10 @@ def group(n):
 resources=[]; episodes=[]
 podcasts=json.loads((book/'podcasts/podcasts.json').read_text())
 for f in sorted((book/'src').glob('*.qmd')):
- if not re.match(r'(ch\d\d|app[A-I])-',f.stem): continue
+ if not re.match(r'(ch\d\d|app[A-K])-',f.stem): continue
  slug=f.stem; text=f.read_text(); chapter=slug.startswith('ch'); ident=slug[:4]; n=int(slug[2:4]) if chapter else None
  title=re.search(r'^# (.+)',text,re.M).group(1)
- title=re.sub(r'^(?:\d+\.|Appendix [A-I][.:]?|[A-I]\.)\s*','',title)
+ title=re.sub(r'^(?:\d+\.|Appendix [A-K][.:]?|[A-K]\.)\s*','',title)
  title=re.sub(r'\s*\{.*\}$','',title)
  image=re.search(r'<img src="([^"]+)"',text)
  preview=None
@@ -34,7 +34,8 @@ for f in sorted((book/'src').glob('*.qmd')):
    heads=[h for h in heads if h and not h.lower().startswith(('table of','on this','navigation'))]
    apps[kind]={'url':BASE+path,'topics':heads[:5]}
  resources.append({'id':ident,'slug':slug,'title':title,'label':f'Chapter {n:02}' if chapter else f'Appendix {ident[-1]}','group':group(n) if chapter else 'Appendices','book':BASE+f'notebooks/{slug}.html','colab':f'https://colab.research.google.com/github/quarcs-lab/macro102-site/blob/main/notebooks/{slug}.ipynb','preview':preview,'apps':apps})
- resources[-1]['mindmap']=image.group(1)
+ if image: resources[-1]['mindmap']=image.group(1)
+ elif (ROOT/f'assets/previews/{ident}.jpg').is_file(): resources[-1]['preview']=f'assets/previews/{ident}.jpg'   # no mind map yet: the card shows a figure
  slide=re.search(r'\]\((https://quarcs-lab.github.io/macro102-site/slides/[^)]+)\)',text)
  if slide: resources[-1]['slides']=slide[1]
  # the chapter quiz (/write-quiz of the macro102 repo), linked from the chapter's "Open Quiz" badge

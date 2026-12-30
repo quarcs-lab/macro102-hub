@@ -183,6 +183,17 @@
   ]
  },
  {
+  "term": "$\\bar{a}$, $u$",
+  "meaning": "other changes in demand at home, and in the demand for money",
+  "where": [
+   {
+    "chapter": "appK",
+    "section": "Notation",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html"
+   }
+  ]
+ },
+ {
   "term": "$\\bar{a}, \\bar{b}, \\bar{a}_{nx}, \\bar{b}_{nx}, \\bar{m}, \\bar{\\nu}, \\bar{\\pi}$",
   "meaning": "IS, policy-rule and Phillips-curve parameters",
   "where": [
@@ -276,6 +287,28 @@
   ]
  },
  {
+  "term": "$\\bar{b}_i$, $\\bar{b}_e$, $\\bar{b}_y$, $\\bar{\\psi}$",
+  "meaning": "reactions of investment, trade, imports, and money demand",
+  "where": [
+   {
+    "chapter": "appK",
+    "section": "Notation",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html"
+   }
+  ]
+ },
+ {
+  "term": "$\\bar{b}_k$, $i^w$, $f$, $e^e$",
+  "meaning": "capital mobility, foreign rate, risk premium, expected change in $E$",
+  "where": [
+   {
+    "chapter": "appK",
+    "section": "Notation",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html"
+   }
+  ]
+ },
+ {
   "term": "$\\bar{d}$",
   "meaning": "depreciation rate: the share of capital that wears out each year",
   "where": [
@@ -354,6 +387,17 @@
     "chapter": "ch08",
     "section": "Notation",
     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch08-inflation.html#model-overview"
+   }
+  ]
+ },
+ {
+  "term": "$\\bar{h}$, $\\bar{\\varphi}$, $\\bar{f}$, $z$",
+  "meaning": "cushion, reaction and maximum of the premium, outside shock to $E$",
+  "where": [
+   {
+    "chapter": "appK",
+    "section": "Notation",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html"
    }
   ]
  },
@@ -787,6 +831,17 @@
   ]
  },
  {
+  "term": "$\\delta$, $\\bar{q}$",
+  "meaning": "devaluation that people fear, and the cost of quitting",
+  "where": [
+   {
+    "chapter": "appK",
+    "section": "Notation",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html"
+   }
+  ]
+ },
+ {
   "term": "$\\Delta\\pi_t$",
   "meaning": "the change in inflation, $\\pi_t - \\pi_{t-1}$",
   "where": [
@@ -1042,6 +1097,17 @@
   ]
  },
  {
+  "term": "$\\tilde{Y}$, $i$, $e$, $m$",
+  "meaning": "changes in output, the interest rate, the exchange rate $E$, and money",
+  "where": [
+   {
+    "chapter": "appK",
+    "section": "Notation",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html"
+   }
+  ]
+ },
+ {
   "term": "$\\tilde{Y}^*, \\pi^*$",
   "meaning": "a star marks the steady state",
   "where": [
@@ -1276,6 +1342,39 @@
   ]
  },
  {
+  "term": "$CA$, $KA$, $FA$, $EO$",
+  "meaning": "current account, capital account, financial account, errors and omissions",
+  "where": [
+   {
+    "chapter": "appJ",
+    "section": "Notation",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html"
+   }
+  ]
+ },
+ {
+  "term": "$D$, $d$, $tb$, $r$, $g$",
+  "meaning": "foreign debt, its ratio to GDP, trade balance to GDP, interest rate, growth rate",
+  "where": [
+   {
+    "chapter": "appJ",
+    "section": "Notation",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html"
+   }
+  ]
+ },
+ {
+  "term": "$d$, $d^*$, $\\bar{\\beta}$",
+  "meaning": "debt in foreign money, its critical value, spending lost for each percent of loss",
+  "where": [
+   {
+    "chapter": "appK",
+    "section": "Notation",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html"
+   }
+  ]
+ },
+ {
   "term": "$e$",
   "meaning": "exchange rate: units of the home currency per dollar",
   "where": [
@@ -1283,6 +1382,17 @@
     "chapter": "ch02",
     "section": "Notation",
     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch02-measuring-the-macroeconomy.html#model-overview"
+   }
+  ]
+ },
+ {
+  "term": "$E$, $E_{fix}$, $v$",
+  "meaning": "euros per dollar, its promised value on a peg, and a fall as a share",
+  "where": [
+   {
+    "chapter": "appJ",
+    "section": "Notation",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html"
    }
   ]
  },
@@ -1342,6 +1452,17 @@
   ]
  },
  {
+  "term": "$E_{fix}$, $E^s$",
+  "meaning": "the promised exchange rate, and the shadow rate",
+  "where": [
+   {
+    "chapter": "appK",
+    "section": "Notation",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html"
+   }
+  ]
+ },
+ {
   "term": "$EX, IM, NX$",
   "meaning": "exports, imports and net exports (the trade balance)",
   "where": [
@@ -1360,6 +1481,17 @@
     "chapter": "ch11",
     "section": "Notation",
     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch11-the-is-curve.html#model-overview"
+   }
+  ]
+ },
+ {
+  "term": "$f$",
+  "meaning": "risk premium; in Chapter 19 the letter $f$ was a stock of foreign assets",
+  "where": [
+   {
+    "chapter": "appJ",
+    "section": "Notation",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html"
    }
   ]
  },
@@ -1404,6 +1536,28 @@
     "chapter": "ch16",
     "section": "Notation",
     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch16-consumption.html#model-overview"
+   }
+  ]
+ },
+ {
+  "term": "$FX$, $\\Delta FX$",
+  "meaning": "reserves in foreign money, and their change; in the data, with or without gold",
+  "where": [
+   {
+    "chapter": "appJ",
+    "section": "Notation",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html"
+   }
+  ]
+ },
+ {
+  "term": "$FX$, $CA$, $STD$",
+  "meaning": "reserves, current account, and short-term debt, as in Appendix J",
+  "where": [
+   {
+    "chapter": "appK",
+    "section": "Notation",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html"
    }
   ]
  },
@@ -1727,6 +1881,28 @@
   ]
  },
  {
+  "term": "$M$, $DC$, $g_{DC}$",
+  "meaning": "money, domestic credit, and the growth rate of credit",
+  "where": [
+   {
+    "chapter": "appJ",
+    "section": "Notation",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html"
+   }
+  ]
+ },
+ {
+  "term": "$M$, $DC$, $g_{DC}$, $T$",
+  "meaning": "money, domestic credit and its growth rate, date of the attack",
+  "where": [
+   {
+    "chapter": "appK",
+    "section": "Notation",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html"
+   }
+  ]
+ },
+ {
   "term": "$M^d$, $M^s$, $m_0$",
   "meaning": "money demanded, money supplied, and the position of money demand (last block)",
   "where": [
@@ -1767,6 +1943,17 @@
     "chapter": "ch04",
     "section": "Notation",
     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch04-a-model-of-production.html#model-overview"
+   }
+  ]
+ },
+ {
+  "term": "$n$",
+  "meaning": "years until $E$ returns, or until prices adjust",
+  "where": [
+   {
+    "chapter": "appK",
+    "section": "Notation",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html"
    }
   ]
  },
@@ -2054,6 +2241,17 @@
   ]
  },
  {
+  "term": "$RER$, $\\bar{z}$, $\\bar{c}$",
+  "meaning": "real exchange rate; position and slope of the trade line",
+  "where": [
+   {
+    "chapter": "appJ",
+    "section": "Notation",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html"
+   }
+  ]
+ },
+ {
   "term": "$S$",
   "meaning": "domestic saving, private plus government",
   "where": [
@@ -2065,6 +2263,28 @@
   ]
  },
  {
+  "term": "$s$, $\\omega$, $x$",
+  "meaning": "loans that stop, share of traded goods paid with own income, rise in their price",
+  "where": [
+   {
+    "chapter": "appK",
+    "section": "Notation",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html"
+   }
+  ]
+ },
+ {
+  "term": "$S$, $I$, $R$, $\\bar{R}^w$",
+  "meaning": "national saving, investment, real interest rate at home and abroad",
+  "where": [
+   {
+    "chapter": "appJ",
+    "section": "Notation",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html"
+   }
+  ]
+ },
+ {
   "term": "$s_{i,t}$",
   "meaning": "share of good $i$ in spending in year $t$",
   "where": [
@@ -2072,6 +2292,17 @@
     "chapter": "ch02",
     "section": "Notation",
     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch02-measuring-the-macroeconomy.html#model-overview"
+   }
+  ]
+ },
+ {
+  "term": "$STD$, $x$",
+  "meaning": "short-term debt, and the share that lenders renew",
+  "where": [
+   {
+    "chapter": "appJ",
+    "section": "Notation",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html"
    }
   ]
  },
@@ -3028,6 +3259,11 @@
     "chapter": "ch20",
     "section": "Fig. 1: The U.S. exchange rate versus the yen and the euro",
     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch20-exchange-rates-and-international-finance.html#fig.-1-the-u.s.-exchange-rate-versus-the-yen-and-the-euro"
+   },
+   {
+    "chapter": "appJ",
+    "section": "The book quotes the price of home money",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.6.1-the-book-quotes-the-price-of-home-money"
    }
   ]
  },
@@ -3273,6 +3509,16 @@
     "chapter": "ch16",
     "section": "Fig. 2: The desire to smooth consumption",
     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch16-consumption.html#fig.-2-the-desire-to-smooth-consumption"
+   }
+  ]
+ },
+ {
+  "term": "balance of payments",
+  "where": [
+   {
+    "chapter": "appJ",
+    "section": "Concluding remarks",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.11-concluding-remarks"
    }
   ]
  },
@@ -3667,6 +3913,16 @@
   ]
  },
  {
+  "term": "Capital account",
+  "where": [
+   {
+    "chapter": "appJ",
+    "section": "The three accounts",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.3.1-the-three-accounts"
+   }
+  ]
+ },
+ {
   "term": "Capital accumulation",
   "where": [
    {
@@ -3703,6 +3959,16 @@
     "chapter": "ch05",
     "section": "The basic Solow model",
     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch05-the-solow-growth-model.html#the-basic-solow-model"
+   }
+  ]
+ },
+ {
+  "term": "capital flight",
+  "where": [
+   {
+    "chapter": "appJ",
+    "section": "Fig. 3: The balance of payments of Mexico in 1982",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#fig.-3-the-balance-of-payments-of-mexico-in-1982"
    }
   ]
  },
@@ -3858,6 +4124,11 @@
     "chapter": "ch17",
     "section": "Fig. 2: An increase in the corporate income tax",
     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch17-investment.html#fig.-2-an-increase-in-the-corporate-income-tax"
+   },
+   {
+    "chapter": "appK",
+    "section": "Fig. 16: Mexico and Chile in the debt crisis",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-16-mexico-and-chile-in-the-debt-crisis"
    }
   ]
  },
@@ -4507,6 +4778,16 @@
   ]
  },
  {
+  "term": "cover",
+  "where": [
+   {
+    "chapter": "appK",
+    "section": "Why do all lenders leave at once?",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#k.14.2-why-do-all-lenders-leave-at-once"
+   }
+  ]
+ },
+ {
   "term": "credibility",
   "where": [
    {
@@ -4573,6 +4854,11 @@
     "chapter": "ch18",
     "section": "The arithmetic of rising health spending",
     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch18-the-government-and-the-macroeconomy.html#the-arithmetic-of-rising-health-spending"
+   },
+   {
+    "chapter": "appK",
+    "section": "Fig. 3: Output and the interest rate at home",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-3-output-and-the-interest-rate-at-home"
    }
   ]
  },
@@ -4608,6 +4894,16 @@
     "chapter": "ch20",
     "section": "Fig. 7: The policy trilemma in open economies",
     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch20-exchange-rates-and-international-finance.html#fig.-7-the-policy-trilemma-in-open-economies"
+   },
+   {
+    "chapter": "appJ",
+    "section": "The main regimes",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.8.1-the-main-regimes"
+   },
+   {
+    "chapter": "appK",
+    "section": "Argentina from 1991 to 2002",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#k.19-argentina-from-1991-to-2002"
    }
   ]
  },
@@ -4618,6 +4914,11 @@
     "chapter": "ch19",
     "section": "Net foreign assets and the intertemporal budget constraint",
     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch19-international-trade.html#net-foreign-assets-and-the-intertemporal-budget-constraint"
+   },
+   {
+    "chapter": "appJ",
+    "section": "The three accounts",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.3.1-the-three-accounts"
    }
   ]
  },
@@ -4792,6 +5093,16 @@
   ]
  },
  {
+  "term": "defend or quit",
+  "where": [
+   {
+    "chapter": "appK",
+    "section": "The diagnosis",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#k.21.2-the-diagnosis"
+   }
+  ]
+ },
+ {
   "term": "deficit",
   "where": [
    {
@@ -4918,6 +5229,11 @@
     "chapter": "ch21",
     "section": "Short run: the IS curve, the MP curve and the Phillips curve",
     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch21-parting-thoughts.html#short-run-the-is-curve-the-mp-curve-and-the-phillips-curve"
+   },
+   {
+    "chapter": "appK",
+    "section": "Fig. 8: Which regime protects output?",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-8-which-regime-protects-output"
    }
   ]
  },
@@ -5023,6 +5339,11 @@
     "chapter": "ch20",
     "section": "Fig. 1: The U.S. exchange rate versus the yen and the euro",
     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch20-exchange-rates-and-international-finance.html#fig.-1-the-u.s.-exchange-rate-versus-the-yen-and-the-euro"
+   },
+   {
+    "chapter": "appJ",
+    "section": "The book quotes the price of home money",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.6.1-the-book-quotes-the-price-of-home-money"
    }
   ]
  },
@@ -5083,6 +5404,21 @@
     "chapter": "ch09",
     "section": "Trend and cycle: potential output and short-run output",
     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch09-an-introduction-to-the-short-run.html#trend-and-cycle-potential-output-and-short-run-output"
+   }
+  ]
+ },
+ {
+  "term": "devaluation",
+  "where": [
+   {
+    "chapter": "appJ",
+    "section": "The book quotes the price of home money",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.6.1-the-book-quotes-the-price-of-home-money"
+   },
+   {
+    "chapter": "appK",
+    "section": "A fixed exchange rate",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#k.7-a-fixed-exchange-rate"
    }
   ]
  },
@@ -5347,12 +5683,32 @@
   ]
  },
  {
+  "term": "Dollarization",
+  "where": [
+   {
+    "chapter": "appJ",
+    "section": "The main regimes",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.8.1-the-main-regimes"
+   }
+  ]
+ },
+ {
   "term": "domestic absorption",
   "where": [
    {
     "chapter": "ch19",
     "section": "The trade balance and the national income identity",
     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch19-international-trade.html#the-trade-balance-and-the-national-income-identity"
+   }
+  ]
+ },
+ {
+  "term": "domestic credit",
+  "where": [
+   {
+    "chapter": "appJ",
+    "section": "The balance sheet of a central bank",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.7.1-the-balance-sheet-of-a-central-bank"
    }
   ]
  },
@@ -5488,6 +5844,26 @@
     "chapter": "ch05",
     "section": "Fig. 12: The Solow diagram after an earthquake",
     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch05-the-solow-growth-model.html#fig.-12-the-solow-diagram-after-an-earthquake"
+   }
+  ]
+ },
+ {
+  "term": "East Asia",
+  "where": [
+   {
+    "chapter": "appK",
+    "section": "Concluding remarks",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#k.23-concluding-remarks"
+   }
+  ]
+ },
+ {
+  "term": "Ecuador",
+  "where": [
+   {
+    "chapter": "appJ",
+    "section": "Fig. 8: Four currencies under four regimes",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#fig.-8-four-currencies-under-four-regimes"
    }
   ]
  },
@@ -5867,6 +6243,16 @@
   ]
  },
  {
+  "term": "errors and omissions",
+  "where": [
+   {
+    "chapter": "appJ",
+    "section": "The accounts always balance",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.3.2-the-accounts-always-balance"
+   }
+  ]
+ },
+ {
   "term": "estimate",
   "where": [
    {
@@ -6197,6 +6583,26 @@
   ]
  },
  {
+  "term": "external balance",
+  "where": [
+   {
+    "chapter": "appK",
+    "section": "Key result",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#model-overview"
+   }
+  ]
+ },
+ {
+  "term": "external balance curve",
+  "where": [
+   {
+    "chapter": "appK",
+    "section": "External balance and the mobility of capital",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#k.6-external-balance-and-the-mobility-of-capital"
+   }
+  ]
+ },
+ {
   "term": "extractive",
   "where": [
    {
@@ -6268,6 +6674,16 @@
     "chapter": "ch10",
     "section": "Short-run output and the cost of a slump",
     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch10-the-great-recession-and-the-covid-19-pandemic-a-first-look.html#short-run-output-and-the-cost-of-a-slump"
+   }
+  ]
+ },
+ {
+  "term": "fear of floating",
+  "where": [
+   {
+    "chapter": "appJ",
+    "section": "What governments say and what they do",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.8.2-what-governments-say-and-what-they-do"
    }
   ]
  },
@@ -6353,6 +6769,16 @@
     "chapter": "ch02",
     "section": "Production, expenditure and income",
     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch02-measuring-the-macroeconomy.html#production-expenditure-and-income"
+   }
+  ]
+ },
+ {
+  "term": "Financial account",
+  "where": [
+   {
+    "chapter": "appJ",
+    "section": "The three accounts",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.3.1-the-three-accounts"
    }
   ]
  },
@@ -6517,6 +6943,41 @@
   ]
  },
  {
+  "term": "fixed exchange rate",
+  "where": [
+   {
+    "chapter": "appK",
+    "section": "Concluding remarks",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#k.23-concluding-remarks"
+   }
+  ]
+ },
+ {
+  "term": "fixed or flexible rate",
+  "where": [
+   {
+    "chapter": "appJ",
+    "section": "Concluding remarks",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.11-concluding-remarks"
+   }
+  ]
+ },
+ {
+  "term": "fixed rate",
+  "where": [
+   {
+    "chapter": "appJ",
+    "section": "The balance sheet of a central bank",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.7.1-the-balance-sheet-of-a-central-bank"
+   },
+   {
+    "chapter": "appJ",
+    "section": "The arguments and their conditions",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.9.1-the-arguments-and-their-conditions"
+   }
+  ]
+ },
+ {
   "term": "flat ridge",
   "where": [
    {
@@ -6538,6 +6999,21 @@
     "chapter": "ch15",
     "section": "Real business cycles: the Solow model with TFP shocks",
     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch15-dsge-models-the-frontier-of-business-cycle-research.html#real-business-cycles-the-solow-model-with-tfp-shocks"
+   }
+  ]
+ },
+ {
+  "term": "flexible rate",
+  "where": [
+   {
+    "chapter": "appJ",
+    "section": "The arguments and their conditions",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.9.1-the-arguments-and-their-conditions"
+   },
+   {
+    "chapter": "appK",
+    "section": "Concluding remarks",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#k.23-concluding-remarks"
    }
   ]
  },
@@ -6568,6 +7044,16 @@
     "chapter": "ch20",
     "section": "Fig. 7: The policy trilemma in open economies",
     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch20-exchange-rates-and-international-finance.html#fig.-7-the-policy-trilemma-in-open-economies"
+   }
+  ]
+ },
+ {
+  "term": "floating rate",
+  "where": [
+   {
+    "chapter": "appJ",
+    "section": "The balance sheet of a central bank",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.7.1-the-balance-sheet-of-a-central-bank"
    }
   ]
  },
@@ -6608,6 +7094,26 @@
     "chapter": "appB",
     "section": "B.5 IMF: `imfp`",
     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appB-accessing-macroeconomic-data-with-python.html#b.5-imf-imfp"
+   }
+  ]
+ },
+ {
+  "term": "foreign",
+  "where": [
+   {
+    "chapter": "appJ",
+    "section": "Why can a country run out of foreign money?",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.1-why-can-a-country-run-out-of-foreign-money"
+   },
+   {
+    "chapter": "appJ",
+    "section": "The book quotes the price of home money",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.6.1-the-book-quotes-the-price-of-home-money"
+   },
+   {
+    "chapter": "appK",
+    "section": "Why learn a classical model?",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#k.1-why-learn-a-classical-model"
    }
   ]
  },
@@ -7557,6 +8063,16 @@
   ]
  },
  {
+  "term": "Hong Kong",
+  "where": [
+   {
+    "chapter": "appJ",
+    "section": "Fig. 8: Four currencies under four regimes",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#fig.-8-four-currencies-under-four-regimes"
+   }
+  ]
+ },
+ {
   "term": "horizontal",
   "where": [
    {
@@ -7982,6 +8498,16 @@
   ]
  },
  {
+  "term": "Indonesia",
+  "where": [
+   {
+    "chapter": "appK",
+    "section": "Fig. 18: Five economies in one crisis",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-18-five-economies-in-one-crisis"
+   }
+  ]
+ },
+ {
   "term": "Inflation",
   "where": [
    {
@@ -7998,6 +8524,11 @@
     "chapter": "ch08",
     "section": "Seigniorage and the fiscal causes of high inflation",
     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch08-inflation.html#seigniorage-and-the-fiscal-causes-of-high-inflation"
+   },
+   {
+    "chapter": "appJ",
+    "section": "The arguments and their conditions",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.9.1-the-arguments-and-their-conditions"
    }
   ]
  },
@@ -8247,6 +8778,16 @@
   ]
  },
  {
+  "term": "interest parity",
+  "where": [
+   {
+    "chapter": "appK",
+    "section": "Key result",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#model-overview"
+   }
+  ]
+ },
+ {
   "term": "interest rate spread",
   "where": [
    {
@@ -8283,6 +8824,16 @@
     "chapter": "ch02",
     "section": "Production, expenditure and income",
     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch02-measuring-the-macroeconomy.html#production-expenditure-and-income"
+   }
+  ]
+ },
+ {
+  "term": "international reserves",
+  "where": [
+   {
+    "chapter": "appJ",
+    "section": "Why can a country run out of foreign money?",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.1-why-can-a-country-run-out-of-foreign-money"
    }
   ]
  },
@@ -8792,6 +9343,16 @@
   ]
  },
  {
+  "term": "known)",
+  "where": [
+   {
+    "chapter": "appK",
+    "section": "Four shocks under three rules",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#k.9.1-four-shocks-under-three-rules"
+   }
+  ]
+ },
+ {
   "term": "labor demand curve",
   "where": [
    {
@@ -8987,6 +9548,21 @@
   ]
  },
  {
+  "term": "lending stops",
+  "where": [
+   {
+    "chapter": "appK",
+    "section": "The diagnosis",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#k.21.2-the-diagnosis"
+   },
+   {
+    "chapter": "appK",
+    "section": "Concluding remarks",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#k.23-concluding-remarks"
+   }
+  ]
+ },
+ {
   "term": "level effect",
   "where": [
    {
@@ -9177,6 +9753,16 @@
   ]
  },
  {
+  "term": "liquidity",
+  "where": [
+   {
+    "chapter": "appJ",
+    "section": "When is a deficit dangerous?",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.5-when-is-a-deficit-dangerous"
+   }
+  ]
+ },
+ {
   "term": "liquidity crisis",
   "where": [
    {
@@ -9223,6 +9809,16 @@
     "chapter": "ch21",
     "section": "The government and the open economy",
     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch21-parting-thoughts.html#the-government-and-the-open-economy"
+   }
+  ]
+ },
+ {
+  "term": "LM curve",
+  "where": [
+   {
+    "chapter": "appK",
+    "section": "The money market",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#k.4-the-money-market"
    }
   ]
  },
@@ -9522,6 +10118,16 @@
   ]
  },
  {
+  "term": "Marshall-Lerner condition",
+  "where": [
+   {
+    "chapter": "appK",
+    "section": "The goods market",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#k.3-the-goods-market"
+   }
+  ]
+ },
+ {
   "term": "matrix form",
   "where": [
    {
@@ -9612,6 +10218,16 @@
   ]
  },
  {
+  "term": "minus",
+  "where": [
+   {
+    "chapter": "appJ",
+    "section": "The three accounts",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.3.1-the-three-accounts"
+   }
+  ]
+ },
+ {
   "term": "misallocation",
   "where": [
    {
@@ -9642,12 +10258,32 @@
   ]
  },
  {
+  "term": "Modern models",
+  "where": [
+   {
+    "chapter": "appK",
+    "section": "Go further",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#k.22-go-further"
+   }
+  ]
+ },
+ {
   "term": "monetary base",
   "where": [
    {
     "chapter": "ch08",
     "section": "Fig. 3: Money growth and inflation in the United States",
     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch08-inflation.html#fig.-3-money-growth-and-inflation-in-the-united-states"
+   }
+  ]
+ },
+ {
+  "term": "Monetary policy",
+  "where": [
+   {
+    "chapter": "appJ",
+    "section": "The arguments and their conditions",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.9.1-the-arguments-and-their-conditions"
    }
   ]
  },
@@ -9678,6 +10314,36 @@
     "chapter": "appI",
     "section": "Policy: a Taylor rule with an output gap",
     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appI-the-dsge-model-of-smets-and-wouters.html#i.3.6-policy-a-taylor-rule-with-an-output-gap"
+   }
+  ]
+ },
+ {
+  "term": "Money demand",
+  "where": [
+   {
+    "chapter": "appK",
+    "section": "Fig. 8: Which regime protects output?",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-8-which-regime-protects-output"
+   }
+  ]
+ },
+ {
+  "term": "money has two sources",
+  "where": [
+   {
+    "chapter": "appJ",
+    "section": "Key result",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#model-overview"
+   }
+  ]
+ },
+ {
+  "term": "More data",
+  "where": [
+   {
+    "chapter": "appJ",
+    "section": "Go further",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.10-go-further"
    }
   ]
  },
@@ -10277,6 +10943,16 @@
   ]
  },
  {
+  "term": "nonresidents",
+  "where": [
+   {
+    "chapter": "appJ",
+    "section": "The three accounts",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.3.1-the-three-accounts"
+   }
+  ]
+ },
+ {
   "term": "nonrival",
   "where": [
    {
@@ -10487,6 +11163,16 @@
   ]
  },
  {
+  "term": "one fall, two percentages",
+  "where": [
+   {
+    "chapter": "appJ",
+    "section": "Key result",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#model-overview"
+   }
+  ]
+ },
+ {
   "term": "one-time loss of capital",
   "where": [
    {
@@ -10538,6 +11224,16 @@
     "chapter": "ch15",
     "section": "Fig. 7: A monetary expansion with sticky wages",
     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch15-dsge-models-the-frontier-of-business-cycle-research.html#fig.-7-a-monetary-expansion-with-sticky-wages"
+   }
+  ]
+ },
+ {
+  "term": "optimum currency areas",
+  "where": [
+   {
+    "chapter": "appJ",
+    "section": "Who gains from a common currency?",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.8.3-who-gains-from-a-common-currency"
    }
   ]
  },
@@ -10647,12 +11343,67 @@
   ]
  },
  {
+  "term": "output when firms owe foreign money",
+  "where": [
+   {
+    "chapter": "appK",
+    "section": "Key result",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#model-overview"
+   }
+  ]
+ },
+ {
+  "term": "output with a fixed exchange rate",
+  "where": [
+   {
+    "chapter": "appK",
+    "section": "Key result",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#model-overview"
+   }
+  ]
+ },
+ {
+  "term": "output with a flexible exchange rate and fixed money",
+  "where": [
+   {
+    "chapter": "appK",
+    "section": "Key result",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#model-overview"
+   }
+  ]
+ },
+ {
   "term": "over the coming year",
   "where": [
    {
     "chapter": "ch12",
     "section": "The full short-run model: IS, MP and the Phillips curve together",
     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch12-monetary-policy-and-the-phillips-curve.html#the-full-short-run-model-is-mp-and-the-phillips-curve-together"
+   }
+  ]
+ },
+ {
+  "term": "overshoot",
+  "where": [
+   {
+    "chapter": "appK",
+    "section": "Concluding remarks",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#k.23-concluding-remarks"
+   }
+  ]
+ },
+ {
+  "term": "overshooting",
+  "where": [
+   {
+    "chapter": "appK",
+    "section": "What people expect",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#k.10-what-people-expect"
+   },
+   {
+    "chapter": "appK",
+    "section": "Key result",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#model-overview"
    }
   ]
  },
@@ -10678,6 +11429,16 @@
     "chapter": "appA",
     "section": "Where to learn more",
     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appA-google-colab-and-ai-powered-python.html#a.8.2-where-to-learn-more"
+   }
+  ]
+ },
+ {
+  "term": "parallel market",
+  "where": [
+   {
+    "chapter": "appK",
+    "section": "Fig. 20: Reserves and the end of the peg",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-20-reserves-and-the-end-of-the-peg"
    }
   ]
  },
@@ -12147,6 +12908,16 @@
   ]
  },
  {
+  "term": "quits",
+  "where": [
+   {
+    "chapter": "appK",
+    "section": "Concluding remarks",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#k.23-concluding-remarks"
+   }
+  ]
+ },
+ {
   "term": "random walk",
   "where": [
    {
@@ -12297,6 +13068,16 @@
   ]
  },
  {
+  "term": "real appreciation",
+  "where": [
+   {
+    "chapter": "appJ",
+    "section": "The real exchange rate closes the gap",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.4.2-the-real-exchange-rate-closes-the-gap"
+   }
+  ]
+ },
+ {
   "term": "real business cycle",
   "where": [
    {
@@ -12322,6 +13103,16 @@
   ]
  },
  {
+  "term": "real depreciation",
+  "where": [
+   {
+    "chapter": "appJ",
+    "section": "The real exchange rate closes the gap",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.4.2-the-real-exchange-rate-closes-the-gap"
+   }
+  ]
+ },
+ {
   "term": "real exchange rate",
   "where": [
    {
@@ -12333,6 +13124,11 @@
     "chapter": "ch20",
     "section": "Concluding remarks",
     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch20-exchange-rates-and-international-finance.html#concluding-remarks"
+   },
+   {
+    "chapter": "appJ",
+    "section": "Concluding remarks",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.11-concluding-remarks"
    }
   ]
  },
@@ -12463,6 +13259,16 @@
     "chapter": "appG",
     "section": "An instrument",
     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#g.3.3-an-instrument"
+   }
+  ]
+ },
+ {
+  "term": "regime",
+  "where": [
+   {
+    "chapter": "appK",
+    "section": "The complete model in one function",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#k.6.1-the-complete-model-in-one-function"
    }
   ]
  },
@@ -12607,6 +13413,16 @@
   ]
  },
  {
+  "term": "reserves run out",
+  "where": [
+   {
+    "chapter": "appK",
+    "section": "The diagnosis",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#k.21.2-the-diagnosis"
+   }
+  ]
+ },
+ {
   "term": "residential",
   "where": [
    {
@@ -12623,6 +13439,16 @@
     "chapter": "ch17",
     "section": "Fig. 4: Components of private investment (as a share of GDP)",
     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch17-investment.html#fig.-4-components-of-private-investment-as-a-share-of-gdp"
+   }
+  ]
+ },
+ {
+  "term": "residents",
+  "where": [
+   {
+    "chapter": "appJ",
+    "section": "The three accounts",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.3.1-the-three-accounts"
    }
   ]
  },
@@ -12658,6 +13484,16 @@
     "chapter": "appH",
     "section": "The model",
     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#h.8.1-the-model"
+   }
+  ]
+ },
+ {
+  "term": "revaluation",
+  "where": [
+   {
+    "chapter": "appJ",
+    "section": "The book quotes the price of home money",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.6.1-the-book-quotes-the-price-of-home-money"
    }
   ]
  },
@@ -12778,6 +13614,11 @@
     "chapter": "appI",
     "section": "I.9 A financial friction shock",
     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appI-the-dsge-model-of-smets-and-wouters.html#i.9-a-financial-friction-shock"
+   },
+   {
+    "chapter": "appJ",
+    "section": "Saving, investment, and the world interest rate",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.4.1-saving-investment-and-the-world-interest-rate"
    }
   ]
  },
@@ -12913,6 +13754,16 @@
     "chapter": "appG",
     "section": "Simulation: when OLS fails and IV works",
     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#g.4-simulation-when-ols-fails-and-iv-works"
+   }
+  ]
+ },
+ {
+  "term": "saving and investment",
+  "where": [
+   {
+    "chapter": "appJ",
+    "section": "Concluding remarks",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.11-concluding-remarks"
    }
   ]
  },
@@ -13068,6 +13919,16 @@
     "chapter": "appI",
     "section": "I.1 From Chapter 15 to an estimated model",
     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appI-the-dsge-model-of-smets-and-wouters.html#i.1-from-chapter-15-to-an-estimated-model"
+   }
+  ]
+ },
+ {
+  "term": "shadow exchange rate",
+  "where": [
+   {
+    "chapter": "appK",
+    "section": "Reserves run out",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#k.12-reserves-run-out"
    }
   ]
  },
@@ -13448,6 +14309,16 @@
     "chapter": "appH",
     "section": "The ingredients",
     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#h.1.1-the-ingredients"
+   }
+  ]
+ },
+ {
+  "term": "solvency",
+  "where": [
+   {
+    "chapter": "appJ",
+    "section": "When is a deficit dangerous?",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.5-when-is-a-deficit-dangerous"
    }
   ]
  },
@@ -14118,6 +14989,101 @@
     "chapter": "appI",
     "section": "I.12 The file's own numbers, and the corrected equation",
     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appI-the-dsge-model-of-smets-and-wouters.html#i.12-the-files-own-numbers-and-the-corrected-equation"
+   },
+   {
+    "chapter": "appJ",
+    "section": "Fig. 2: The ledger of Islandia, one transaction at a time",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#fig.-2-the-ledger-of-islandia-one-transaction-at-a-time"
+   },
+   {
+    "chapter": "appJ",
+    "section": "Fig. 4: Saving, investment, and the real exchange rate",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#fig.-4-saving-investment-and-the-real-exchange-rate"
+   },
+   {
+    "chapter": "appJ",
+    "section": "Fig. 6: The market for the dollar of Islandia",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#fig.-6-the-market-for-the-dollar-of-islandia"
+   },
+   {
+    "chapter": "appJ",
+    "section": "Fig. 7: Domestic credit pushes reserves out",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#fig.-7-domestic-credit-pushes-reserves-out"
+   },
+   {
+    "chapter": "appK",
+    "section": "Fig. 1: The goods market curve",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-1-the-goods-market-curve"
+   },
+   {
+    "chapter": "appK",
+    "section": "Fig. 2: The money market curve",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-2-the-money-market-curve"
+   },
+   {
+    "chapter": "appK",
+    "section": "Fig. 3: Output and the interest rate at home",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-3-output-and-the-interest-rate-at-home"
+   },
+   {
+    "chapter": "appK",
+    "section": "Fig. 4: External balance and the width of the canal",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-4-external-balance-and-the-width-of-the-canal"
+   },
+   {
+    "chapter": "appK",
+    "section": "Fig. 5: Fiscal policy and a devaluation with a fixed rate",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-5-fiscal-policy-and-a-devaluation-with-a-fixed-rate"
+   },
+   {
+    "chapter": "appK",
+    "section": "Fig. 6: Monetary and fiscal policy with a flexible rate",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-6-monetary-and-fiscal-policy-with-a-flexible-rate"
+   },
+   {
+    "chapter": "appK",
+    "section": "Fig. 7: Policy at every degree of capital mobility",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-7-policy-at-every-degree-of-capital-mobility"
+   },
+   {
+    "chapter": "appK",
+    "section": "Fig. 8: Which regime protects output?",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-8-which-regime-protects-output"
+   },
+   {
+    "chapter": "appK",
+    "section": "Fig. 9: The exchange rate overshoots",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-9-the-exchange-rate-overshoots"
+   },
+   {
+    "chapter": "appK",
+    "section": "Fig. 10: The attack comes before the reserves are gone",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-10-the-attack-comes-before-the-reserves-are-gone"
+   },
+   {
+    "chapter": "appK",
+    "section": "Fig. 11: Safe, fragile, and doomed",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-11-safe-fragile-and-doomed"
+   },
+   {
+    "chapter": "appK",
+    "section": "Fig. 12: The same stop under three rules",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-12-the-same-stop-under-three-rules"
+   },
+   {
+    "chapter": "appK",
+    "section": "Fig. 13: Five countries of Latin America after 1998",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-13-five-countries-of-latin-america-after-1998"
+   },
+   {
+    "chapter": "appK",
+    "section": "Fig. 14: When fear feeds itself",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-14-when-fear-feeds-itself"
+   },
+   {
+    "chapter": "appK",
+    "section": "Fig. 15: The same shock with little and with much debt",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-15-the-same-shock-with-little-and-with-much-debt"
    }
   ]
  },
@@ -14138,6 +15104,16 @@
     "chapter": "ch17",
     "section": "Fig. 2: An increase in the corporate income tax",
     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch17-investment.html#fig.-2-an-increase-in-the-corporate-income-tax"
+   }
+  ]
+ },
+ {
+  "term": "South Korea",
+  "where": [
+   {
+    "chapter": "appK",
+    "section": "Fig. 18: Five economies in one crisis",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-18-five-economies-in-one-crisis"
    }
   ]
  },
@@ -14477,6 +15453,16 @@
   ]
  },
  {
+  "term": "sterilization",
+  "where": [
+   {
+    "chapter": "appJ",
+    "section": "The balance sheet of a central bank",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.7.1-the-balance-sheet-of-a-central-bank"
+   }
+  ]
+ },
+ {
   "term": "sticky",
   "where": [
    {
@@ -14648,6 +15634,16 @@
     "chapter": "appD",
     "section": "Concluding remarks",
     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appD-growth-and-development-accounting.html#d.13-concluding-remarks"
+   }
+  ]
+ },
+ {
+  "term": "sudden stop",
+  "where": [
+   {
+    "chapter": "appK",
+    "section": "Lending stops",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#k.14-lending-stops"
    }
   ]
  },
@@ -14957,6 +15953,16 @@
   ]
  },
  {
+  "term": "terms of trade",
+  "where": [
+   {
+    "chapter": "appJ",
+    "section": "The real exchange rate closes the gap",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.4.2-the-real-exchange-rate-closes-the-gap"
+   }
+  ]
+ },
+ {
   "term": "Test overidentification",
   "where": [
    {
@@ -15018,6 +16024,16 @@
     "chapter": "appD",
     "section": "Fig. 6: The three terms, relative to the United States",
     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appD-growth-and-development-accounting.html#fig.-6-the-three-terms-relative-to-the-united-states"
+   }
+  ]
+ },
+ {
+  "term": "Thailand",
+  "where": [
+   {
+    "chapter": "appK",
+    "section": "Fig. 18: Five economies in one crisis",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-18-five-economies-in-one-crisis"
    }
   ]
  },
@@ -15092,6 +16108,16 @@
   ]
  },
  {
+  "term": "the balance of payments",
+  "where": [
+   {
+    "chapter": "appJ",
+    "section": "Key result",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#model-overview"
+   }
+  ]
+ },
+ {
   "term": "the balance sheet and leverage",
   "where": [
    {
@@ -15148,6 +16174,16 @@
     "chapter": "ch14",
     "section": "Key result",
     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch14-financial-crises-and-the-short-run-model.html#model-overview"
+   }
+  ]
+ },
+ {
+  "term": "The budget",
+  "where": [
+   {
+    "chapter": "appK",
+    "section": "Fig. 20: Reserves and the end of the peg",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-20-reserves-and-the-end-of-the-peg"
    }
   ]
  },
@@ -15222,12 +16258,32 @@
   ]
  },
  {
+  "term": "The credit",
+  "where": [
+   {
+    "chapter": "appK",
+    "section": "Fig. 20: Reserves and the end of the peg",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-20-reserves-and-the-end-of-the-peg"
+   }
+  ]
+ },
+ {
   "term": "the cumulative loss of output",
   "where": [
    {
     "chapter": "ch10",
     "section": "Key result",
     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch10-the-great-recession-and-the-covid-19-pandemic-a-first-look.html#model-overview"
+   }
+  ]
+ },
+ {
+  "term": "the current account is saving minus investment",
+  "where": [
+   {
+    "chapter": "appJ",
+    "section": "Key result",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#model-overview"
    }
   ]
  },
@@ -15248,6 +16304,16 @@
     "chapter": "appE",
     "section": "Where to learn more",
     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appE-growth-and-convergence-across-countries.html#e.13.2-where-to-learn-more"
+   }
+  ]
+ },
+ {
+  "term": "the date of the attack",
+  "where": [
+   {
+    "chapter": "appK",
+    "section": "Key result",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#model-overview"
    }
   ]
  },
@@ -15312,6 +16378,16 @@
   ]
  },
  {
+  "term": "the exchange rate when people expect it to return",
+  "where": [
+   {
+    "chapter": "appK",
+    "section": "Key result",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#model-overview"
+   }
+  ]
+ },
+ {
   "term": "the Fisher equation",
   "where": [
    {
@@ -15368,6 +16444,16 @@
     "chapter": "ch09",
     "section": "Key result",
     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch09-an-introduction-to-the-short-run.html#model-overview"
+   }
+  ]
+ },
+ {
+  "term": "the goods market of an open economy",
+  "where": [
+   {
+    "chapter": "appK",
+    "section": "Key result",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#model-overview"
    }
   ]
  },
@@ -15687,6 +16773,16 @@
   ]
  },
  {
+  "term": "the money market",
+  "where": [
+   {
+    "chapter": "appK",
+    "section": "Key result",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#model-overview"
+   }
+  ]
+ },
+ {
   "term": "The multiplier",
   "where": [
    {
@@ -15793,6 +16889,16 @@
     "chapter": "ch10",
     "section": "Key result",
     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch10-the-great-recession-and-the-covid-19-pandemic-a-first-look.html#model-overview"
+   }
+  ]
+ },
+ {
+  "term": "The Philippines",
+  "where": [
+   {
+    "chapter": "appK",
+    "section": "Fig. 18: Five economies in one crisis",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-18-five-economies-in-one-crisis"
    }
   ]
  },
@@ -15927,6 +17033,26 @@
   ]
  },
  {
+  "term": "the real depreciation that a stop requires",
+  "where": [
+   {
+    "chapter": "appK",
+    "section": "Key result",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#model-overview"
+   }
+  ]
+ },
+ {
+  "term": "the real exchange rate that agrees with saving and investment",
+  "where": [
+   {
+    "chapter": "appJ",
+    "section": "Key result",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#model-overview"
+   }
+  ]
+ },
+ {
   "term": "the recipe and the price of a disinflation",
   "where": [
    {
@@ -15963,6 +17089,16 @@
     "chapter": "ch18",
     "section": "Key result",
     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch18-the-government-and-the-macroeconomy.html#model-overview"
+   }
+  ]
+ },
+ {
+  "term": "the share of short-term debt that must be renewed",
+  "where": [
+   {
+    "chapter": "appJ",
+    "section": "Key result",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#model-overview"
    }
   ]
  },
@@ -16122,6 +17258,16 @@
   ]
  },
  {
+  "term": "the trade surplus that keeps the debt ratio constant",
+  "where": [
+   {
+    "chapter": "appJ",
+    "section": "Key result",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#model-overview"
+   }
+  ]
+ },
+ {
   "term": "The trilemma",
   "where": [
    {
@@ -16218,6 +17364,16 @@
     "chapter": "ch12",
     "section": "Key result",
     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch12-monetary-policy-and-the-phillips-curve.html#model-overview"
+   }
+  ]
+ },
+ {
+  "term": "three zones",
+  "where": [
+   {
+    "chapter": "appK",
+    "section": "Key result",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#model-overview"
    }
   ]
  },
@@ -16438,6 +17594,11 @@
     "chapter": "ch19",
     "section": "Concluding remarks",
     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch19-international-trade.html#concluding-remarks"
+   },
+   {
+    "chapter": "appJ",
+    "section": "Saving, investment, and the world interest rate",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.4.1-saving-investment-and-the-world-interest-rate"
    }
   ]
  },
@@ -16448,6 +17609,16 @@
     "chapter": "appE",
     "section": "E.13 Discussion and summary",
     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appE-growth-and-convergence-across-countries.html#e.13-discussion-and-summary"
+   }
+  ]
+ },
+ {
+  "term": "two ways to close the gap",
+  "where": [
+   {
+    "chapter": "appK",
+    "section": "Key result",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#model-overview"
    }
   ]
  },
@@ -16917,6 +18088,16 @@
   ]
  },
  {
+  "term": "Weak budgets",
+  "where": [
+   {
+    "chapter": "appK",
+    "section": "Fig. 19: Ten years of one to one",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-19-ten-years-of-one-to-one"
+   }
+  ]
+ },
+ {
   "term": "weak identification",
   "where": [
    {
@@ -16987,6 +18168,16 @@
   ]
  },
  {
+  "term": "when a run is possible",
+  "where": [
+   {
+    "chapter": "appK",
+    "section": "Key result",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#model-overview"
+   }
+  ]
+ },
+ {
   "term": "which way the arrow points",
   "where": [
    {
@@ -17027,12 +18218,32 @@
   ]
  },
  {
+  "term": "With gold",
+  "where": [
+   {
+    "chapter": "appK",
+    "section": "Fig. 20: Reserves and the end of the peg",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-20-reserves-and-the-end-of-the-peg"
+   }
+  ]
+ },
+ {
   "term": "with the same steady state",
   "where": [
    {
     "chapter": "appF",
     "section": "F.10 Convergence: the theory and its speed",
     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appF-augmented-solow-growth-model.html#f.10-convergence-the-theory-and-its-speed"
+   }
+  ]
+ },
+ {
+  "term": "Without gold",
+  "where": [
+   {
+    "chapter": "appK",
+    "section": "Fig. 20: Reserves and the end of the peg",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-20-reserves-and-the-end-of-the-peg"
    }
   ]
  },
@@ -17087,12 +18298,32 @@
   ]
  },
  {
+  "term": "You leave",
+  "where": [
+   {
+    "chapter": "appK",
+    "section": "Why do all lenders leave at once?",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#k.14.2-why-do-all-lenders-leave-at-once"
+   }
+  ]
+ },
+ {
   "term": "you ran",
   "where": [
    {
     "chapter": "appA",
     "section": "The order of cells matters",
     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appA-google-colab-and-ai-powered-python.html#a.3.1-the-order-of-cells-matters"
+   }
+  ]
+ },
+ {
+  "term": "You renew",
+  "where": [
+   {
+    "chapter": "appK",
+    "section": "Why do all lenders leave at once?",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#k.14.2-why-do-all-lenders-leave-at-once"
    }
   ]
  },

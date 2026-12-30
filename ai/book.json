@@ -71,7 +71,9 @@
     "appF",
     "appG",
     "appH",
-    "appI"
+    "appI",
+    "appJ",
+    "appK"
    ]
   }
  ],
@@ -14757,6 +14759,8 @@
      "ch19"
     ],
     "related": [
+     "appJ",
+     "appK",
      "ch08",
      "ch18"
     ]
@@ -19647,6 +19651,1639 @@
     "chapter text": "https://quarcs-lab.github.io/macro102-hub/ai/md/appI.md"
    },
    "introduction": "Work with the Smets–Wouters model in Python. Recompute impulse responses and explore the roles of sticky wages, sticky prices, and monetary policy."
+  },
+  {
+   "id": "appJ",
+   "stem": "appJ-balance-of-payments-and-exchange-rates",
+   "title": "J. Balance of Payments and Exchange Rates",
+   "part": "Appendices",
+   "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html",
+   "markdown": "https://quarcs-lab.github.io/macro102-hub/ai/md/appJ.md",
+   "resources": {
+    "chapter page": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html",
+    "AI Notebook": "https://colab.research.google.com/github/quarcs-lab/macro102-site/blob/main/notebooks/appJ-balance-of-payments-and-exchange-rates.ipynb"
+   },
+   "learning_goals": [
+    "record any international transaction with two entries, and read a real balance of payments table;",
+    "derive the current account from saving and investment, and find the real exchange rate that goes with it;",
+    "test whether foreign debt is sustainable and whether reserves can cover the debt that falls due;",
+    "translate between the two ways of quoting an exchange rate without mistakes;",
+    "explain how a central bank defends a fixed exchange rate, and why new credit drains its reserves;",
+    "compare fixed and flexible exchange rates, and state the condition behind each argument;",
+    "write short Python functions for each of these tools, and read reserves and exchange rate data."
+   ],
+   "question": "How does a country pay for what it buys abroad?",
+   "answer": "A country that spends more abroad than it earns must borrow, sell assets, or use its reserves. The balance of payments shows which of the three it does.",
+   "notation": [
+    {
+     "symbol": "$CA$, $KA$, $FA$, $EO$",
+     "meaning": "current account, capital account, financial account, errors and omissions",
+     "type": "J.3"
+    },
+    {
+     "symbol": "$FX$, $\\Delta FX$",
+     "meaning": "reserves in foreign money, and their change; in the data, with or without gold",
+     "type": "J.3, J.7"
+    },
+    {
+     "symbol": "$S$, $I$, $R$, $\\bar{R}^w$",
+     "meaning": "national saving, investment, real interest rate at home and abroad",
+     "type": "J.4"
+    },
+    {
+     "symbol": "$f$",
+     "meaning": "risk premium; in Chapter 19 the letter $f$ was a stock of foreign assets",
+     "type": "J.4"
+    },
+    {
+     "symbol": "$RER$, $\\bar{z}$, $\\bar{c}$",
+     "meaning": "real exchange rate; position and slope of the trade line",
+     "type": "J.4"
+    },
+    {
+     "symbol": "$D$, $d$, $tb$, $r$, $g$",
+     "meaning": "foreign debt, its ratio to GDP, trade balance to GDP, interest rate, growth rate",
+     "type": "J.5"
+    },
+    {
+     "symbol": "$STD$, $x$",
+     "meaning": "short-term debt, and the share that lenders renew",
+     "type": "J.5"
+    },
+    {
+     "symbol": "$E$, $E_{fix}$, $v$",
+     "meaning": "euros per dollar, its promised value on a peg, and a fall as a share",
+     "type": "J.6, J.7"
+    },
+    {
+     "symbol": "$M$, $DC$, $g_{DC}$",
+     "meaning": "money, domestic credit, and the growth rate of credit",
+     "type": "J.7"
+    }
+   ],
+   "hub_question": "Why can a country run out of foreign money?",
+   "key_results": [
+    {
+     "title": "the balance of payments",
+     "body": "$$CA + KA + EO = FA \\tag{1}$$\n\nHere $EO$ stands for **errors and omissions**, the gap that appears because no statistical office sees every transaction. In a perfect record $EO = 0$.\n\n**Islandia in numbers.** $55 + 5 + 0 = 60$. Islandia earned 60 million more than it spent, counting transfers. Its foreign assets minus its foreign debts rose by 60 million.",
+     "equations": [
+      "CA + KA + EO = FA \\tag{1}"
+     ]
+    },
+    {
+     "title": "the current account is saving minus investment",
+     "body": "$$CA = S(R) - I(R), \\qquad R = \\bar{R}^w + f \\tag{2}$$\n\nA country has a deficit when it invests more than it saves at the interest rate that the world asks from it.\n\n**Islandia in numbers.** Let $S = 20 + R$ and $I = 26 - 1.5R$, in percent of GDP, with a world rate of 2 percent and no premium. These numbers are new and serve only this section. Then $S = 22$, $I = 23$, and the current account is −1 percent of GDP.\n\nA larger budget deficit lowers national saving, unless households save all of the money that they receive. Suppose that the government of Islandia cuts taxes by 3 percent of GDP and households spend all of it. Saving falls from 22 to 19, investment does not change, and the current account goes from −1 to −4 percent.\nThis link between the two deficits is the **twin deficits** of Chapter 19. A boom in investment has the same effect on the current account, but it leaves a factory behind.\n\nA higher risk premium works in the opposite direction. With $f = 2$, the interest rate is 4 percent, saving rises to 24, and investment falls to 20. The current account turns to +4 percent of GDP. The surplus is not good news here: it appears because foreigners lend less, and firms at home invest less.\n\nThis result needs care. In Chapter 20 a higher interest rate at home made the currency stronger. There the central bank raised the rate, and foreign lenders earned more than elsewhere. Here lenders ask for more because they are afraid, and the extra return only pays them for the risk. The cause of the higher rate decides the direction of the currency, as the next section shows.",
+     "equations": [
+      "CA = S(R) - I(R), \\qquad R = \\bar{R}^w + f \\tag{2}"
+     ]
+    },
+    {
+     "title": "the real exchange rate that agrees with saving and investment",
+     "body": "$$RER = 100 + \\frac{\\bar{z} - \\left[S(R) - I(R)\\right]}{\\bar{c}} \\tag{3}$$\n\nAnything that lowers saving minus investment raises the real exchange rate.\n\n**Islandia in numbers.** With $\\bar{z} = -1$ and $\\bar{c} = 0.25$, the base case has $CA = -1$ and $RER = 100$. After the tax cut, $CA = -4$, so $RER = 100 + 3/0.25 = 112$: a real appreciation of 12 percent.\n\nNotice the order of events. The tax cut raises spending in Islandia, part of the new spending falls on homes and services that cannot be imported, and their prices rise. Higher prices at home are a real appreciation. With a flexible exchange rate a rise in $E$ gives the same result faster. Exports then fall and imports grow until the trade side shows the deficit that saving and investment require.",
+     "equations": [
+      "RER = 100 + \\frac{\\bar{z} - \\left[S(R) - I(R)\\right]}{\\bar{c}} \\tag{3}"
+     ]
+    },
+    {
+     "title": "the trade surplus that keeps the debt ratio constant",
+     "body": "$$tb = \\frac{r - g}{1 + g}\\,d \\tag{4}$$\n\nIf the interest rate exceeds the growth rate, a country needs a trade surplus in every year to keep its debt ratio constant. The surplus grows with the debt and with the gap between the two rates. If growth is faster than interest, as in the example of Chapter 19, even a small trade deficit is possible.\n\n**Islandia in numbers.** With $r = 7$ percent, $g = 2$ percent, and debt of 40 percent of GDP, the surplus is $0.05/1.02 \\times 40 = 2.0$ percent of GDP. If the interest rate jumps to 12 percent, it is 3.9 percent.\n\nEquation (4) is the external cousin of the debt equation of [Chapter 18](https://quarcs-lab.github.io/macro102-site/notebooks/ch18-the-government-and-the-macroeconomy.html), where a primary surplus plays the role of the trade surplus. It explains why lenders worry about growth as much as about debt.\nIt also contains a trap. When lenders become nervous they raise $r$, and the higher rate makes the debt harder to carry. The fear feeds on itself.\n\nThe exchange rate adds a second trap. The debt is usually in foreign money, and GDP is earned in home money. If the currency loses 28 percent of its value, a debt of 40 percent of GDP becomes a debt of $40/0.72 = 56$ percent at once. This jump is at the center of Section K.15.\n\n```python\ndef required_surplus(debt, r, g):\n    \"\"\"Equation (4): the trade surplus (percent of GDP) that keeps the debt ratio constant.\"\"\"\n    return (r - g) / (1 + g) * debt",
+     "equations": [
+      "tb = \\frac{r - g}{1 + g}\\,d \\tag{4}"
+     ]
+    },
+    {
+     "title": "the share of short-term debt that must be renewed",
+     "body": "$$x_{min} = \\max\\left\\{0,\\; 1 - \\frac{FX + CA}{STD}\\right\\} \\tag{5}$$\n\nIf reserves plus the current account cover the short-term debt, the country does not depend on the renewal of these loans. If they do not, it needs the confidence of its lenders. A result above 100 percent means that even full renewal is not enough, and the country needs new loans.\n\n**Islandia in numbers.** In billions of euros, with $FX = 15$, $STD = 30$, and $CA = 0$, lenders must renew half of the debt. If the current account is also −3 billion, they must renew 60 percent.",
+     "equations": [
+      "x_{min} = \\max\\left\\{0,\\; 1 - \\frac{FX + CA}{STD}\\right\\} \\tag{5}"
+     ]
+    },
+    {
+     "title": "one fall, two percentages",
+     "body": "If $E$ falls by a share $v$, the price of foreign money rises by the share\n\n$$\\frac{v}{1-v} \\tag{6}$$\n\nThe two percentages are close for small changes and far apart for large ones.\n\n**Bolivia in numbers.** On June 29, 2026, Bolivia gave up its fixed rate. The official price of the dollar went from 6.96 to 9.73 bolivianos per dollar ([Central Bank of Bolivia 2026a](https://www.bcb.gob.bo/webdocs/conf-prensa/archivos/PP%20CONFERENCIA%2030%20JULIO.pdf)). The price of the dollar rose by 40 percent. The value of the boliviano fell from 14.4 to 10.3 cents, which is 28 percent.\n\n| $E$ falls by | The price of foreign money rises by |\n|---|---|\n| 5 percent | 5.3 percent |\n| 10 percent | 11 percent |\n| 25 percent | 33 percent |\n| 50 percent | 100 percent |\n| 70 percent | 233 percent |",
+     "equations": [
+      "\\frac{v}{1-v} \\tag{6}"
+     ]
+    },
+    {
+     "title": "money has two sources",
+     "body": "$$M = DC + \\frac{FX}{E} \\tag{7}$$\n\nA central bank creates money when it lends at home, and when it buys foreign money.\n\n**Islandia in numbers.** Domestic credit is 40 and reserves are worth 60, so money is 100. The reserves back 60 percent of the money.",
+     "equations": [
+      "M = DC + \\frac{FX}{E} \\tag{7}"
+     ]
+    }
+   ],
+   "check_questions": [
+    {
+     "question": "Islandia has a current account of −30 million dollars, no capital account, and no errors. Foreigners lend it 20 million. What happens to its reserves?",
+     "answer": "By equation (1), $FA = -30$. New loans of 20 count as −20 in $FA$. The remaining −10 must be reserves, so the Bank of Islandia loses 10 million."
+    },
+    {
+     "question": "Can a country have a trade surplus and a current account deficit in the same year?",
+     "answer": "Yes. Mexico did in 1982. The current account also counts interest, profits, and transfers, and large interest payments can exceed the surplus in trade.\n\nThe accounts tell us *how* a deficit is paid. They do not tell us *why* it appears. The next section turns to that question."
+    },
+    {
+     "question": "A country has a deficit of 5 percent of GDP. Its government proposes a tax on imports to close it. What does equation (2) say?",
+     "answer": "The tax closes the deficit only if it changes saving or investment. If it does not, the real exchange rate rises until exports have fallen as much as imports, and the deficit stays at 5 percent. A tax also brings revenue. If the government saves it, the deficit becomes smaller, and the reason is the saving and not the tax."
+    },
+    {
+     "question": "A country exports gas, and gas prices double for one year. Should it expect a larger or a smaller current account?",
+     "answer": "Larger. The gain is temporary, so people save most of it, and saving minus investment rises. If the gain were permanent, consumption would rise with it and the current account would change little."
+    },
+    {
+     "question": "Two countries have the same foreign debt, 50 percent of GDP. One grows at 1 percent and the other at 5 percent. Both pay 6 percent. Which surplus does each one need?",
+     "answer": "By equation (4), the first needs $0.05/1.01 \\times 50 = 2.5$ percent of GDP and the second needs $0.01/1.05 \\times 50 = 0.5$ percent. Growth does most of the work in the second country."
+    },
+    {
+     "question": "A finance minister says: \"Our debt is only 30 percent of GDP, so we are safe.\" Which question would you ask?",
+     "answer": "Ask how much of the debt falls due within a year, and how large reserves are. A small debt with a short maturity can be more dangerous than a large one that falls due over thirty years.\n\nSo far the central bank has only appeared as an owner of reserves. In practice it uses them to influence the exchange rate. To see how, we need to be precise about what an exchange rate is."
+    },
+    {
+     "question": "Output of Islandia grows by 3 percent a year, and people want 3 percent more money each year. How fast can domestic credit grow without a loss of reserves?",
+     "answer": "New money of 3 a year (out of 100) is demanded. If credit supplies all of it, credit may rise by 3 a year, which is $3/40 = 7.5$ percent in the first year. Any faster growth drains reserves."
+    },
+    {
+     "question": "Foreigners buy bonds of Islandia, and the bank buys euros worth 10 million dollars to hold the peg. On the same day it sells 10 million dollars of government bonds to the public. What happens to $M$, $DC$, and reserves?",
+     "answer": "Reserves rise by 10, domestic credit falls by 10, and money does not change. The bank has sterilized the inflow: only the backing of the money is different."
+    },
+    {
+     "question": "A country announces a free float. Over five years its exchange rate moves by less than 1 percent a year, while its reserves rise and fall by a third. Which regime does it have?",
+     "answer": "It has a peg in practice. On a true float the exchange rate would take the shocks and reserves would hardly move."
+    },
+    {
+     "question": "Why can a currency board not suffer the slow drain of Fig. 7?",
+     "answer": "The drain needs growing domestic credit. The law of a strict board forbids it, since money can be issued only against reserves. The board can still fail for other reasons, as Argentina showed in 2001."
+    },
+    {
+     "question": "A country has had inflation below 3 percent for twenty years and exports copper, whose price is very volatile. Which rows of the table are the most important for it?",
+     "answer": "The first row matters little, since the country already has an anchor. The rows on demand and export shocks and on monetary policy matter a lot, and both favor a flexible rate."
+    },
+    {
+     "question": "A government says that a peg will end inflation, and it plans to finance a large deficit with credit from the central bank. What is missing in the argument?",
+     "answer": "The condition in the first row. By equation (7), the credit drains reserves, so the peg cannot last and the anchor does not hold."
+    }
+   ],
+   "summary": [
+    "The **balance of payments** records every transaction twice. The current account, the capital account, and the errors therefore add up to the financial account, equation (1). A deficit is always paid by borrowing, by selling assets, or by losing reserves.",
+    "A deficit comes from **saving and investment**, equation (2), and the **real exchange rate** moves until trade agrees, equation (3). A budget deficit and an investment boom both cause a real appreciation. A rise in the risk premium does the opposite.",
+    "A deficit is dangerous when debt grows faster than income year after year, equation (4). It is also dangerous when the debt that falls due exceeds reserves and the current account, equation (5). Seven of our nine countries failed the second test one year before a wave of crises, or six if gold counts as reserves.",
+    "This book quotes the value of the home currency, $E$. If $E$ falls by half, the price of the dollar doubles, equation (6).",
+    "**Money has two sources**, equation (7). On a peg, new domestic credit leaves as reserves, one for one, if the demand for money does not change.",
+    "Every argument for a **fixed or flexible rate** has a condition. Appendix K puts these arguments into a model and shows what happens when a condition fails."
+   ],
+   "sections": [
+    {
+     "id": "learning-goals",
+     "title": "Learning goals",
+     "level": 2,
+     "parent": "",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#learning-goals",
+     "kind": "goals"
+    },
+    {
+     "id": "a-map-of-the-appendix",
+     "title": "A map of the appendix",
+     "level": 3,
+     "parent": "Learning goals",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#a-map-of-the-appendix",
+     "kind": "text"
+    },
+    {
+     "id": "why-can-a-country-run-out-of-foreign-money",
+     "title": "Why can a country run out of foreign money?",
+     "level": 2,
+     "parent": "",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.1-why-can-a-country-run-out-of-foreign-money",
+     "kind": "text"
+    },
+    {
+     "id": "setup-and-a-first-look-at-reserves",
+     "title": "Setup and a first look at reserves",
+     "level": 2,
+     "parent": "",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.2-setup-and-a-first-look-at-reserves",
+     "kind": "text"
+    },
+    {
+     "id": "fig.-1-reserves-before-four-countries-gave-up-their-exchange-rate",
+     "title": "Fig. 1: Reserves before four countries gave up their exchange rate",
+     "level": 3,
+     "parent": "Setup and a first look at reserves",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#fig.-1-reserves-before-four-countries-gave-up-their-exchange-rate",
+     "kind": "figure"
+    },
+    {
+     "id": "the-accounts-and-their-signs",
+     "title": "The accounts and their signs",
+     "level": 2,
+     "parent": "",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.3-the-accounts-and-their-signs",
+     "kind": "text"
+    },
+    {
+     "id": "the-three-accounts",
+     "title": "The three accounts",
+     "level": 3,
+     "parent": "The accounts and their signs",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.3.1-the-three-accounts",
+     "kind": "text"
+    },
+    {
+     "id": "the-accounts-always-balance",
+     "title": "The accounts always balance",
+     "level": 3,
+     "parent": "The accounts and their signs",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.3.2-the-accounts-always-balance",
+     "kind": "text"
+    },
+    {
+     "id": "fig.-2-the-ledger-of-islandia-one-transaction-at-a-time",
+     "title": "Fig. 2: The ledger of Islandia, one transaction at a time",
+     "level": 3,
+     "parent": "The accounts and their signs",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#fig.-2-the-ledger-of-islandia-one-transaction-at-a-time",
+     "kind": "figure"
+    },
+    {
+     "id": "a-real-table-mexico-in-1982",
+     "title": "A real table: Mexico in 1982",
+     "level": 3,
+     "parent": "The accounts and their signs",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.3.3-a-real-table-mexico-in-1982",
+     "kind": "text"
+    },
+    {
+     "id": "fig.-3-the-balance-of-payments-of-mexico-in-1982",
+     "title": "Fig. 3: The balance of payments of Mexico in 1982",
+     "level": 3,
+     "parent": "The accounts and their signs",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#fig.-3-the-balance-of-payments-of-mexico-in-1982",
+     "kind": "figure"
+    },
+    {
+     "id": "what-drives-a-current-account-deficit",
+     "title": "What drives a current account deficit?",
+     "level": 2,
+     "parent": "",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.4-what-drives-a-current-account-deficit",
+     "kind": "text"
+    },
+    {
+     "id": "saving-investment-and-the-world-interest-rate",
+     "title": "Saving, investment, and the world interest rate",
+     "level": 3,
+     "parent": "What drives a current account deficit?",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.4.1-saving-investment-and-the-world-interest-rate",
+     "kind": "text"
+    },
+    {
+     "id": "the-real-exchange-rate-closes-the-gap",
+     "title": "The real exchange rate closes the gap",
+     "level": 3,
+     "parent": "What drives a current account deficit?",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.4.2-the-real-exchange-rate-closes-the-gap",
+     "kind": "text"
+    },
+    {
+     "id": "fig.-4-saving-investment-and-the-real-exchange-rate",
+     "title": "Fig. 4: Saving, investment, and the real exchange rate",
+     "level": 3,
+     "parent": "What drives a current account deficit?",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#fig.-4-saving-investment-and-the-real-exchange-rate",
+     "kind": "figure"
+    },
+    {
+     "id": "when-is-a-deficit-dangerous",
+     "title": "When is a deficit dangerous?",
+     "level": 2,
+     "parent": "",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.5-when-is-a-deficit-dangerous",
+     "kind": "text"
+    },
+    {
+     "id": "flows-stocks-and-the-surplus-that-debt-requires",
+     "title": "Flows, stocks, and the surplus that debt requires",
+     "level": 3,
+     "parent": "When is a deficit dangerous?",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.5.1-flows-stocks-and-the-surplus-that-debt-requires",
+     "kind": "text"
+    },
+    {
+     "id": "short-term-debt-and-reserves",
+     "title": "Short-term debt and reserves",
+     "level": 3,
+     "parent": "When is a deficit dangerous?",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.5.2-short-term-debt-and-reserves",
+     "kind": "text"
+    },
+    {
+     "id": "fig.-5-short-term-debt-against-reserves-before-two-waves-of-crises",
+     "title": "Fig. 5: Short-term debt against reserves before two waves of crises",
+     "level": 3,
+     "parent": "When is a deficit dangerous?",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#fig.-5-short-term-debt-against-reserves-before-two-waves-of-crises",
+     "kind": "figure"
+    },
+    {
+     "id": "two-ways-to-quote-an-exchange-rate",
+     "title": "Two ways to quote an exchange rate",
+     "level": 2,
+     "parent": "",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.6-two-ways-to-quote-an-exchange-rate",
+     "kind": "text"
+    },
+    {
+     "id": "the-book-quotes-the-price-of-home-money",
+     "title": "The book quotes the price of home money",
+     "level": 3,
+     "parent": "Two ways to quote an exchange rate",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.6.1-the-book-quotes-the-price-of-home-money",
+     "kind": "text"
+    },
+    {
+     "id": "the-market-for-the-home-currency",
+     "title": "The market for the home currency",
+     "level": 3,
+     "parent": "Two ways to quote an exchange rate",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.6.2-the-market-for-the-home-currency",
+     "kind": "text"
+    },
+    {
+     "id": "fig.-6-the-market-for-the-dollar-of-islandia",
+     "title": "Fig. 6: The market for the dollar of Islandia",
+     "level": 3,
+     "parent": "Two ways to quote an exchange rate",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#fig.-6-the-market-for-the-dollar-of-islandia",
+     "kind": "figure"
+    },
+    {
+     "id": "reserves-money-and-the-exchange-rate",
+     "title": "Reserves, money, and the exchange rate",
+     "level": 2,
+     "parent": "",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.7-reserves-money-and-the-exchange-rate",
+     "kind": "text"
+    },
+    {
+     "id": "the-balance-sheet-of-a-central-bank",
+     "title": "The balance sheet of a central bank",
+     "level": 3,
+     "parent": "Reserves, money, and the exchange rate",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.7.1-the-balance-sheet-of-a-central-bank",
+     "kind": "text"
+    },
+    {
+     "id": "fig.-7-domestic-credit-pushes-reserves-out",
+     "title": "Fig. 7: Domestic credit pushes reserves out",
+     "level": 3,
+     "parent": "Reserves, money, and the exchange rate",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#fig.-7-domestic-credit-pushes-reserves-out",
+     "kind": "figure"
+    },
+    {
+     "id": "from-a-free-float-to-a-common-currency",
+     "title": "From a free float to a common currency",
+     "level": 2,
+     "parent": "",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.8-from-a-free-float-to-a-common-currency",
+     "kind": "text"
+    },
+    {
+     "id": "the-main-regimes",
+     "title": "The main regimes",
+     "level": 3,
+     "parent": "From a free float to a common currency",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.8.1-the-main-regimes",
+     "kind": "text"
+    },
+    {
+     "id": "fig.-8-four-currencies-under-four-regimes",
+     "title": "Fig. 8: Four currencies under four regimes",
+     "level": 3,
+     "parent": "From a free float to a common currency",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#fig.-8-four-currencies-under-four-regimes",
+     "kind": "figure"
+    },
+    {
+     "id": "what-governments-say-and-what-they-do",
+     "title": "What governments say and what they do",
+     "level": 3,
+     "parent": "From a free float to a common currency",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.8.2-what-governments-say-and-what-they-do",
+     "kind": "text"
+    },
+    {
+     "id": "who-gains-from-a-common-currency",
+     "title": "Who gains from a common currency?",
+     "level": 3,
+     "parent": "From a free float to a common currency",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.8.3-who-gains-from-a-common-currency",
+     "kind": "text"
+    },
+    {
+     "id": "fixed-or-flexible",
+     "title": "Fixed or flexible?",
+     "level": 2,
+     "parent": "",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.9-fixed-or-flexible",
+     "kind": "text"
+    },
+    {
+     "id": "the-arguments-and-their-conditions",
+     "title": "The arguments and their conditions",
+     "level": 3,
+     "parent": "Fixed or flexible?",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.9.1-the-arguments-and-their-conditions",
+     "kind": "text"
+    },
+    {
+     "id": "the-anchor-argument",
+     "title": "The anchor argument",
+     "level": 3,
+     "parent": "Fixed or flexible?",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.9.2-the-anchor-argument",
+     "kind": "text"
+    },
+    {
+     "id": "go-further",
+     "title": "Go further",
+     "level": 2,
+     "parent": "",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.10-go-further",
+     "kind": "text"
+    },
+    {
+     "id": "common-errors-and-how-to-fix-them",
+     "title": "Common errors and how to fix them",
+     "level": 3,
+     "parent": "Go further",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.10.1-common-errors-and-how-to-fix-them",
+     "kind": "text"
+    },
+    {
+     "id": "practice-problems",
+     "title": "Practice problems",
+     "level": 2,
+     "parent": "",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#practice-problems",
+     "kind": "practice"
+    },
+    {
+     "id": "concluding-remarks",
+     "title": "Concluding remarks",
+     "level": 2,
+     "parent": "",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.11-concluding-remarks",
+     "kind": "summary"
+    },
+    {
+     "id": "references",
+     "title": "References",
+     "level": 3,
+     "parent": "Concluding remarks",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#j.11.1-references",
+     "kind": "text"
+    }
+   ],
+   "figures": [
+    {
+     "title": "Fig. 1: Reserves before four countries gave up their exchange rate",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#fig.-1-reserves-before-four-countries-gave-up-their-exchange-rate",
+     "goal": "Compare how fast reserves disappeared before four famous changes of regime.",
+     "section": "Setup and a first look at reserves"
+    },
+    {
+     "title": "Fig. 2: The ledger of Islandia, one transaction at a time",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#fig.-2-the-ledger-of-islandia-one-transaction-at-a-time",
+     "goal": "See that each transaction moves both sides of the balance of payments by the same amount.",
+     "section": "The accounts and their signs"
+    },
+    {
+     "title": "Fig. 3: The balance of payments of Mexico in 1982",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#fig.-3-the-balance-of-payments-of-mexico-in-1982",
+     "goal": "Read a real balance of payments, item by item, in the year of a crisis.",
+     "section": "The accounts and their signs"
+    },
+    {
+     "title": "Fig. 4: Saving, investment, and the real exchange rate",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#fig.-4-saving-investment-and-the-real-exchange-rate",
+     "goal": "Follow one shock through both diagrams at once.",
+     "section": "What drives a current account deficit?"
+    },
+    {
+     "title": "Fig. 5: Short-term debt against reserves before two waves of crises",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#fig.-5-short-term-debt-against-reserves-before-two-waves-of-crises",
+     "goal": "Apply equation (5) to nine countries, one year before Latin America (1982) and East Asia (1997) fell into crisis. We use both measures of reserves from Fig. 1.",
+     "section": "When is a deficit dangerous?"
+    },
+    {
+     "title": "Fig. 6: The market for the dollar of Islandia",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#fig.-6-the-market-for-the-dollar-of-islandia",
+     "goal": "Compare what a fall in foreign demand does to the exchange rate and to reserves.",
+     "section": "Two ways to quote an exchange rate"
+    },
+    {
+     "title": "Fig. 7: Domestic credit pushes reserves out",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#fig.-7-domestic-credit-pushes-reserves-out",
+     "goal": "See how fast reserves disappear when credit grows and money does not.",
+     "section": "Reserves, money, and the exchange rate"
+    },
+    {
+     "title": "Fig. 8: Four currencies under four regimes",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#fig.-8-four-currencies-under-four-regimes",
+     "goal": "See what each regime looks like in the data.",
+     "section": "From a free float to a common currency"
+    }
+   ],
+   "data_sources": [
+    {
+     "figure": "Fig. 1: Reserves before four countries gave up their exchange rate",
+     "section": "Setup and a first look at reserves",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#fig.-1-reserves-before-four-countries-gave-up-their-exchange-rate",
+     "note": "Data: World Bank, World Development Indicators, [total reserves minus gold (`FI.RES.XGLD.CD`)](https://data.worldbank.org/indicator/FI.RES.XGLD.CD) and [total reserves with gold (`FI.RES.TOTL.CD`)](https://data.worldbank.org/indicator/FI.RES.TOTL.CD), read on December 30, 2026. The World Bank series with gold misses the gold of Bolivia in 2025, so that value comes from the central bank ([Central Bank of Bolivia 2026b](https://www.bcb.gob.bo/webdocs/11_comunicados/5feb26%20CP%205%20RI%20%282%29.pdf)).",
+     "files": []
+    },
+    {
+     "figure": "Fig. 3: The balance of payments of Mexico in 1982",
+     "section": "The accounts and their signs",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#fig.-3-the-balance-of-payments-of-mexico-in-1982",
+     "note": "Data: [World Bank, World Development Indicators](https://data.worldbank.org/indicator/BN.CAB.XOKA.CD), series `BN.GSR.MRCH.CD`, `BN.GSR.GNFS.CD`, `BN.GSR.FCTY.CD`, `BN.TRF.CURR.CD`, `BN.KLT.DINV.CD`, `BN.FIN.TOTL.CD`, `BN.RES.INCL.CD`, and `BN.KAC.EOMS.CD`.",
+     "files": []
+    },
+    {
+     "figure": "Fig. 5: Short-term debt against reserves before two waves of crises",
+     "section": "When is a deficit dangerous?",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#fig.-5-short-term-debt-against-reserves-before-two-waves-of-crises",
+     "note": "Data for 1981: [World Bank, World Development Indicators](https://data.worldbank.org/indicator/DT.DOD.DSTC.CD), short-term external debt (`DT.DOD.DSTC.CD`) and total reserves without and with gold (`FI.RES.XGLD.CD`, `FI.RES.TOTL.CD`). Data for 1996: Corsetti, Pesenti, and Roubini (1998), [Table 36](https://ideas.repec.org/p/bdi/wptemi/td_343_98.html), short-term debt to foreign banks. We read their ratio as one without gold and add the gold ourselves, with the World Bank series.",
+     "files": []
+    },
+    {
+     "figure": "Fig. 8: Four currencies under four regimes",
+     "section": "From a free float to a common currency",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html#fig.-8-four-currencies-under-four-regimes",
+     "note": "Data: [International Monetary Fund, Exchange Rates dataset](https://data.imf.org/), national currency per dollar at the end of the year, inverted. Ecuador adopted the dollar in 2000 at [25,000 sucres per dollar](https://www.imf.org/external/np/sec/pr/2000/pr0032.htm), and we keep that rate afterwards.",
+     "files": []
+    }
+   ],
+   "data_files": [
+    {
+     "path": "data/appJ/mexico_1982.csv",
+     "csv": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/appJ/mexico_1982.csv",
+     "github": "https://github.com/quarcs-lab/macro102-site/blob/main/data/appJ/mexico_1982.csv"
+    },
+    {
+     "path": "data/appJ/regimes_fx.csv",
+     "csv": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/appJ/regimes_fx.csv",
+     "github": "https://github.com/quarcs-lab/macro102-site/blob/main/data/appJ/regimes_fx.csv"
+    },
+    {
+     "path": "data/appJ/reserves.csv",
+     "csv": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/appJ/reserves.csv",
+     "github": "https://github.com/quarcs-lab/macro102-site/blob/main/data/appJ/reserves.csv"
+    },
+    {
+     "path": "data/appJ/short_term_debt.csv",
+     "csv": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/appJ/short_term_debt.csv",
+     "github": "https://github.com/quarcs-lab/macro102-site/blob/main/data/appJ/short_term_debt.csv"
+    }
+   ],
+   "data_readme": "https://github.com/quarcs-lab/macro102-site/blob/main/data/appJ/README.md",
+   "topics": {
+    "models": [
+     "the balance of payments accounts",
+     "the current account as saving minus investment",
+     "foreign debt sustainability",
+     "the balance sheet of the central bank",
+     "sterilized intervention",
+     "exchange rate regimes"
+    ],
+    "keywords": [
+     "balance of payments",
+     "current account",
+     "financial account",
+     "international reserves",
+     "gold reserves",
+     "current account deficit",
+     "foreign debt",
+     "external debt",
+     "short-term debt",
+     "sterilization",
+     "sterilized intervention",
+     "fixed exchange rate",
+     "flexible exchange rate",
+     "crawling peg",
+     "currency board",
+     "dollarization",
+     "currency union",
+     "original sin",
+     "fear of floating",
+     "Bolivia"
+    ],
+    "questions": [
+     "How do I read a balance of payments?",
+     "When is a current account deficit dangerous?",
+     "Should a country fix its exchange rate or let it float?"
+    ],
+    "prerequisites": [
+     "ch19",
+     "ch20"
+    ],
+    "related": [
+     "appK",
+     "ch18",
+     "ch08"
+    ]
+   },
+   "materials": {
+    "code": "https://quarcs-lab.github.io/macro102-hub/ai/md/appJ-code.md",
+    "chapter text": "https://quarcs-lab.github.io/macro102-hub/ai/md/appJ.md"
+   },
+   "introduction": "Read a balance of payments, and see how a central bank defends a fixed exchange rate. Test the debt and the reserves of real countries, and compare fixed and flexible rates."
+  },
+  {
+   "id": "appK",
+   "stem": "appK-the-mundell-fleming-model-and-exchange-rate-crises",
+   "title": "K. The Mundell-Fleming Model and Exchange Rate Crises",
+   "part": "Appendices",
+   "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html",
+   "markdown": "https://quarcs-lab.github.io/macro102-hub/ai/md/appK.md",
+   "resources": {
+    "chapter page": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html",
+    "AI Notebook": "https://colab.research.google.com/github/quarcs-lab/macro102-site/blob/main/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.ipynb"
+   },
+   "learning_goals": [
+    "derive the goods market curve, the money market curve, and the external balance curve;",
+    "solve the model with a fixed and with a flexible exchange rate, by algebra and in Python;",
+    "say which policy works in each regime, and which regime protects output from which shock;",
+    "compute the date of an attack on a fixed exchange rate;",
+    "explain why a fixed rate can fall although reserves are large, and why lending can stop in one day;",
+    "judge when a weaker currency helps an economy and when it hurts;",
+    "diagnose a crisis from data, and say what remains uncertain."
+   ],
+   "question": "Why do some countries recover after a devaluation while others collapse?",
+   "answer": "The result depends on what breaks: the reserves, the belief in the peg, the supply of foreign loans, or the balance sheets of firms.",
+   "notation": [
+    {
+     "symbol": "$\\tilde{Y}$, $i$, $e$, $m$",
+     "meaning": "changes in output, the interest rate, the exchange rate $E$, and money",
+     "type": "K.3, K.4"
+    },
+    {
+     "symbol": "$\\bar{a}$, $u$",
+     "meaning": "other changes in demand at home, and in the demand for money",
+     "type": "K.3, K.4"
+    },
+    {
+     "symbol": "$\\bar{b}_i$, $\\bar{b}_e$, $\\bar{b}_y$, $\\bar{\\psi}$",
+     "meaning": "reactions of investment, trade, imports, and money demand",
+     "type": "K.3, K.4"
+    },
+    {
+     "symbol": "$\\bar{b}_k$, $i^w$, $f$, $e^e$",
+     "meaning": "capital mobility, foreign rate, risk premium, expected change in $E$",
+     "type": "K.6"
+    },
+    {
+     "symbol": "$n$",
+     "meaning": "years until $E$ returns, or until prices adjust",
+     "type": "K.9, K.10"
+    },
+    {
+     "symbol": "$M$, $DC$, $g_{DC}$, $T$",
+     "meaning": "money, domestic credit and its growth rate, date of the attack",
+     "type": "K.12"
+    },
+    {
+     "symbol": "$E_{fix}$, $E^s$",
+     "meaning": "the promised exchange rate, and the shadow rate",
+     "type": "K.12"
+    },
+    {
+     "symbol": "$\\delta$, $\\bar{q}$",
+     "meaning": "devaluation that people fear, and the cost of quitting",
+     "type": "K.13"
+    },
+    {
+     "symbol": "$s$, $\\omega$, $x$",
+     "meaning": "loans that stop, share of traded goods paid with own income, rise in their price",
+     "type": "K.14"
+    },
+    {
+     "symbol": "$FX$, $CA$, $STD$",
+     "meaning": "reserves, current account, and short-term debt, as in Appendix J",
+     "type": "K.14"
+    },
+    {
+     "symbol": "$d$, $d^*$, $\\bar{\\beta}$",
+     "meaning": "debt in foreign money, its critical value, spending lost for each percent of loss",
+     "type": "K.15"
+    },
+    {
+     "symbol": "$\\bar{h}$, $\\bar{\\varphi}$, $\\bar{f}$, $z$",
+     "meaning": "cushion, reaction and maximum of the premium, outside shock to $E$",
+     "type": "K.15"
+    }
+   ],
+   "hub_question": "Why do some fixed exchange rates end in a crisis?",
+   "key_results": [
+    {
+     "title": "the goods market of an open economy",
+     "body": "$$\\tilde{Y} = \\frac{\\bar{a} - \\bar{b}_i\\,i - \\bar{b}_e\\,e}{1 + \\bar{b}_y} \\tag{1}$$\n\nOutput rises when demand rises, when the interest rate falls, and when the currency loses value.\n\n**Islandia in numbers.** We use $\\bar{b}_i = 1$, $\\bar{b}_e = 1/3$, and $\\bar{b}_y = 0.25$. A demand boom of 4 percent raises output by $4/1.25 = 3.2$ percent. A depreciation of 10 percent ($e = -10$) raises it by $3.33/1.25 = 2.7$ percent.\n\nTwo of these numbers come from Chapter 20. There, investment and net exports each fall by 1 percent of output when the interest rate rises by 1 point. The interest rate moves the currency, and the currency moves trade. Chapter 20 used a return after five years. We use three years, so one point moves the currency by 3 percent, and each percent must move trade by one third.\n\nThis reaction is strong. In an international study, a depreciation of 10 percent raises net exports by 1.5 percent of GDP on average (Leigh and others 2015). Countries differ a lot. Our number gives 3.3. With a weaker reaction the currency must move more, and foreign debts become dangerous sooner. The number for imports is an illustration of our own.",
+     "equations": [
+      "\\tilde{Y} = \\frac{\\bar{a} - \\bar{b}_i\\,i - \\bar{b}_e\\,e}{1 + \\bar{b}_y} \\tag{1}"
+     ]
+    },
+    {
+     "title": "the money market",
+     "body": "$$i = \\frac{\\tilde{Y} - m + u}{\\bar{\\psi}} \\tag{2}$$\n\nThe interest rate rises when output needs more money, and it falls when the central bank supplies more.\n\n**Islandia in numbers.** With $\\bar{\\psi} = 2$, output 4 percent higher and unchanged money raise the interest rate by 2 points. Four percent more money at unchanged output lowers it by 2 points.\n\nEconomists call this line the **LM curve**. The letters stand for liquidity and money. The curve slopes up for one reason: a growing economy asks for more money, and with a fixed supply the price of money must rise.",
+     "equations": [
+      "i = \\frac{\\tilde{Y} - m + u}{\\bar{\\psi}} \\tag{2}"
+     ]
+    },
+    {
+     "title": "external balance",
+     "body": "$$\\Delta FX = \\underbrace{-\\bar{b}_e\\,e - \\bar{b}_y\\,\\tilde{Y}}_{\\text{net exports}} + \\underbrace{\\bar{b}_k\\,(i - i^w - f + e^e)}_{\\text{foreign lending}} \\tag{3}$$\n\nReserves are constant when foreign lending pays for the trade deficit exactly.\n\n**Islandia in numbers.** Output rises by 4 percent, so imports rise by 1 percent of output. If $\\bar{b}_k = 0.5$, the interest rate must rise by 2 points to attract the money. If $\\bar{b}_k = 5$, it must rise by only 0.2 points.\n\nSet $\\Delta FX = 0$ and draw the interest rate against output. The slope is $\\bar{b}_y/\\bar{b}_k$. This is the **external balance curve**, which older books call the BP curve. Points above it bring in more foreign money than the country needs, and points below it bring in less.\n\n**Step 3: perfect mobility.** Suppose that lenders react very strongly, so that $\\bar{b}_k$ is very large. The smallest gap in returns would then attract an endless flow of money. The gap must disappear, and the curve becomes a flat line.",
+     "equations": [
+      "\\Delta FX = \\underbrace{-\\bar{b}_e\\,e - \\bar{b}_y\\,\\tilde{Y}}_{\\text{net exports}} + \\underbrace{\\bar{b}_k\\,(i - i^w - f + e^e)}_{\\text{foreign lending}} \\tag{3}"
+     ]
+    },
+    {
+     "title": "interest parity",
+     "body": "$$i = i^w + f - e^e \\tag{4}$$\n\nWith perfect mobility the home interest rate equals the foreign rate, plus the risk premium, minus the gain that people expect on the home currency.\n\nThe equation holds for levels and for changes.\n\n**Islandia in numbers.** Take levels. The foreign rate is 4 percent and the premium is 1 point. If people expect the dollar to lose 5 percent ($e^e = -5$), Islandia must pay $4 + 1 + 5 = 10$ percent.\n\nEquation (4) is the interest parity of Chapter 20, equation (7) there, written in percent and with a risk premium. The last term is the most dangerous one. When people expect a depreciation, the interest rate rises today, before anything else has happened.",
+     "equations": [
+      "i = i^w + f - e^e \\tag{4}"
+     ]
+    },
+    {
+     "title": "output with a fixed exchange rate",
+     "body": "$$\\tilde{Y} = \\frac{\\bar{a} - \\bar{b}_i\\,(i^w + f - e^e) - \\bar{b}_e\\,e}{1 + \\bar{b}_y} \\tag{5}$$\n\nDemand moves output with its full strength. The quantity of money does not appear in the formula.\n\n**Islandia in numbers.** A demand boom of 4 percent raises output by 3.2 percent. A rise of 2 points in the foreign rate lowers it by 1.6 percent. A devaluation of 10 percent raises it by 2.7 percent.\n\n**Step 3: money adjusts.** The public chooses how much money it holds, as we saw in Section J.7. With output 3.2 percent higher and an unchanged interest rate, people want 3.2 percent more money. They sell euros to the bank to get it, and reserves rise.",
+     "equations": [
+      "\\tilde{Y} = \\frac{\\bar{a} - \\bar{b}_i\\,(i^w + f - e^e) - \\bar{b}_e\\,e}{1 + \\bar{b}_y} \\tag{5}"
+     ]
+    },
+    {
+     "title": "output with a flexible exchange rate and fixed money",
+     "body": "$$\\tilde{Y} = m - u + \\bar{\\psi}\\,(i^w + f - e^e) \\tag{6}$$\n\nMoney moves output with its full strength. The demand for goods does not appear in the formula.\n\n**Islandia in numbers.** Four percent more money raises output by 4 percent. A demand boom of 4 percent does not change output at all.\n\n**Step 3: the exchange rate closes the goods market.** Equation (1) now decides $e$. After 4 percent more money, demand must rise by 5 percent, so $E$ must fall by 15 percent. After the tax cut, $E$ rises by 12 percent, and net exports fall by as much as the tax cut added.",
+     "equations": [
+      "\\tilde{Y} = m - u + \\bar{\\psi}\\,(i^w + f - e^e) \\tag{6}"
+     ]
+    },
+    {
+     "title": "the exchange rate when people expect it to return",
+     "body": "$$e = n\\,(i - i^w - f) \\tag{7}$$\n\nA central bank that raises its interest rate above the foreign one makes the currency stronger. A higher premium makes it weaker.\n\n**Islandia in numbers.** With $n = 3$, a cut of 2 points in the interest rate lowers $E$ by 6 percent.\n\nEquation (7) is equation (8) of Chapter 20 in our notation. The new rule changes one result of Section K.8. There people expected the new exchange rate to last, the currency absorbed a fall in demand completely, and output did not move. Here they expect the currency to come back, so it moves less, and output takes a part of the shock. The rule fits shocks that last about as long as $n$.\n\nThe bank that protects output can now choose its rate. Set $\\tilde{Y} = 0$ in equation (1), use (7) for $e$, and solve for $i$. After a fall in demand of 4 percent, the bank cuts by 2 points and the currency loses 6 percent.\n\n```python\ndef steady_rate(demand=0.0, foreign_rate=0.0, premium=0.0):\n    \"\"\"The interest rate that keeps output constant, from equations (1) and (7).\"\"\"\n    return (demand + B_E * N_YEARS * (foreign_rate + premium)) / (B_I + B_E * N_YEARS)\n\nSHOCKS = {\"demand -4\": dict(demand=-4), \"foreign rate +2\": dict(foreign_rate=2),\n          \"lending boom\": dict(premium=-2), \"money demand +4\": dict(panic=4)}\nrows = []\nfor name, shock in SHOCKS.items():\n    fixed = mundell_fleming(\"fixed\", **shock)\n    money = mundell_fleming(\"flexible\", returns=True, **shock)\n    known = {k: v for k, v in shock.items() if k != \"panic\"}       # a panic does not call for a new rate\n    bank = mundell_fleming(\"flexible\", returns=True, bank_rate=steady_rate(**known), **shock)\n    rows.append([name, fixed[\"output\"], money[\"output\"], bank[\"output\"], bank[\"E\"]])\ncolumns = [\"shock\", \"fixed rate\", \"flexible, fixed money\", \"flexible, bank moves its rate\", \"E in the last case\"]\nregimes = pd.DataFrame(rows, columns=columns)\nregimes.set_index(\"shock\").round(1) + 0.0\n```",
+     "equations": [
+      "e = n\\,(i - i^w - f) \\tag{7}"
+     ]
+    },
+    {
+     "title": "overshooting",
+     "body": "$$e_{today} = -\\,m\\left(1 + \\frac{n}{\\bar{\\psi}}\\right) \\tag{8}$$\n\nThe currency falls on the first day by more than it will fall in the end. The excess is larger when prices are slow and when people hardly react to the interest rate.\n\n**Islandia in numbers.** Money rises by 4 percent, with $n = 3$ and $\\bar{\\psi} = 2$. The dollar falls by 10 percent at once. It then gains 2 percent in each of three years, and it ends 4 percent lower.",
+     "equations": [
+      "e_{today} = -\\,m\\left(1 + \\frac{n}{\\bar{\\psi}}\\right) \\tag{8}"
+     ]
+    },
+    {
+     "title": "the date of the attack",
+     "body": "$$T = \\frac{1}{g_{DC}}\\,\\ln\\!\\left(\\frac{M}{DC_0}\\right) - \\bar{\\psi} \\tag{9}$$\n\nThe first term is the time that reserves would last without an attack. The attack comes $\\bar{\\psi}$ years earlier. If the result is negative, the peg is already too weak, and it ends today.\n\n**Islandia in numbers.** Money is 100, credit is 40, and it grows by 15 percent a year. The reserves of 60 would last $\\ln(2.5)/0.15 = 6.1$ years. The attack comes after 4.1 years, and it takes the last 26 units in one day. (The growth rate is measured continuously, in logarithms.)",
+     "equations": [
+      "T = \\frac{1}{g_{DC}}\\,\\ln\\!\\left(\\frac{M}{DC_0}\\right) - \\bar{\\psi} \\tag{9}"
+     ]
+    },
+    {
+     "title": "three zones",
+     "body": "$$\\begin{array}{ll} \\text{safe:} & \\bar{a} > -(1+\\bar{b}_y)\\,\\bar{q} + \\bar{b}_i\\,\\delta \\\\ \\text{fragile:} & \\text{in between} \\\\ \\text{doomed:} & \\bar{a} < -(1+\\bar{b}_y)\\,\\bar{q} \\end{array} \\tag{11}$$\n\nIn the fragile zone the government keeps the peg if people trust it, and gives it up if they do not. Both beliefs about the end of the peg are correct after the fact.\n\n**Islandia in numbers.** With $\\bar{q} = 5$ and $\\delta = 5$, the peg is safe while demand is above −1.25 percent. It is doomed below −6.25. Between the two, everything depends on what people believe.\n\n**Step 3: the belief comes true.** Take demand of −3 percent. If people trust the peg, output is −2.4 percent, and the government keeps its promise. If they fear a devaluation, output is −6.4 percent. The government quits, and the fear about the end of the peg was right. (We do not ask whether people were also right about the size of the fall.) The same economy has two outcomes, and no number in its accounts tells you which one will come.",
+     "equations": [
+      "\\begin{array}{ll} \\text{safe:} & \\bar{a} > -(1+\\bar{b}_y)\\,\\bar{q} + \\bar{b}_i\\,\\delta \\\\ \\text{fragile:} & \\text{in between} \\\\ \\text{doomed:} & \\bar{a} < -(1+\\bar{b}_y)\\,\\bar{q} \\end{array} \\tag{11}"
+     ]
+    },
+    {
+     "title": "two ways to close the gap",
+     "body": "$$-\\bar{b}_e\\,e - \\bar{b}_y\\,\\tilde{Y} = s \\tag{12}$$\n\nEither the currency loses value, or output falls until people can no longer afford imports.\n\n**Islandia in numbers.** Lending of 3 percent of output ends. The currency alone would close the gap with a fall of 9 percent. Output alone would close it with a fall of 12 percent.\n\n**Step 2: with a fixed rate, output does all the work.** Set $e = 0$ in equation (12):\n\n$$\\tilde{Y} = -\\frac{s}{\\bar{b}_y}. \\tag{13}$$\n\nA stop of 3 percent becomes a slump of 12 percent. To reach it, the interest rate must rise by 15 points, because investment has to fall enough to cut imports. The import share is small, so an enormous amount of spending must disappear. The central bank must also shrink money by 42 percent. Few governments would accept this, and most pegs end first.\n\nThree choices make this number so large: no reserves, lenders who do not react at all to the interest rate, and a small import share. If lenders react a little, with $\\bar{b}_k = 0.5$, the fall is 3.4 percent. If imports react twice as strongly to output, with $\\bar{b}_y = 0.5$, it is 6 percent. Use the sign and the ranking of the regimes, and not the 12 percent.\n\n**Step 3: with a flexible rate, the currency does the work.** The dollar loses about 11 percent and net exports rise. In this version of the model output even rises by 2 to 3 percent, because exporters find new buyers. This is a strange result, and we return to it below. It is also the reason why the currency falls by more than the 9 percent of the example: with higher output, imports grow as well.",
+     "equations": [
+      "-\\bar{b}_e\\,e - \\bar{b}_y\\,\\tilde{Y} = s \\tag{12}",
+      "\\tilde{Y} = -\\frac{s}{\\bar{b}_y}. \\tag{13}"
+     ]
+    },
+    {
+     "title": "the real depreciation that a stop requires",
+     "body": "$$\\begin{aligned} \\text{fall in } RER &= \\frac{x}{1 + x} \\\\[4pt] x &= \\frac{1 - \\omega}{0.4} \\end{aligned} \\tag{14}$$\n\nA country that pays for few of its own traded goods needs a larger real depreciation. The share $\\omega$ is high in a country that trades much, and also in one with a small deficit and small foreign debts.\n\n**Argentina in numbers.** With $\\omega = 0.66$, $x = 0.85$ and the real exchange rate must fall by 46 percent. Chile, with $\\omega = 0.81$, needs 32 percent.",
+     "equations": [
+      "\\begin{aligned} \\text{fall in } RER &= \\frac{x}{1 + x} \\\\[4pt] x &= \\frac{1 - \\omega}{0.4} \\end{aligned} \\tag{14}"
+     ]
+    },
+    {
+     "title": "when a run is possible",
+     "body": "Two outcomes are possible if the cover is between these limits:\n\n$$0.10 < \\frac{FX + CA}{STD} < 1 \\tag{15}$$\n\nIf the country can pay all its short-term debt, a run cannot start. If it cannot, calm and panic are both possible, and nothing in the accounts decides between them. The cover is the inverse of the ratio of Fig. 5 in Appendix J.\n\n**East Asia in numbers.** We use the data of Corsetti, Pesenti, and Roubini (1998, Table 36). At the end of 1996, reserves covered 47 percent of the short-term bank debt of South Korea and 59 percent of that of Thailand. In Malaysia they covered all of it twice. If gold counts, the first two shares are 47 and 61 percent, so the measure hardly matters here. These numbers leave out the current account, which was negative in all three countries.\n\nThis is the logic of a bank run (Diamond and Dybvig 1983). Chang and Velasco (2001) applied it to the banks of a country that borrows abroad. In both cases the lenders are rational, and the result is bad for all of them. A bank panic under a peg is especially hard to stop, because the central bank cannot create foreign money.\n\nThe game also shows a cheap protection. A country can hold more reserves in money that it can use on the same day, borrow for longer periods, or arrange a credit line. If the cover is above one, the protection is never used.",
+     "equations": [
+      "0.10 < \\frac{FX + CA}{STD} < 1 \\tag{15}"
+     ]
+    },
+    {
+     "title": "output when firms owe foreign money",
+     "body": "$$\\tilde{Y} = \\frac{-\\bar{b}_i\\,(i + f) - (\\bar{b}_e - \\bar{\\beta}\\,d)\\,e}{1 + \\bar{b}_y} \\tag{16}$$\n\nA fall in $E$ raises output only if the gain of exporters is larger than the loss of debtors:\n\n$$d < d^* = \\frac{\\bar{b}_e}{\\bar{\\beta}}. \\tag{17}$$\n\n**Islandia in numbers.** With $\\bar{b}_e = 1/3$ and $\\bar{\\beta} = 0.75$, the critical debt is $0.333/0.75 = 44$ percent of GDP. Below it a fall in the home currency helps, and above it a fall hurts, **as long as the premium does not move**.\n\nThe condition at the end is important. When losses pass the cushion, the premium rises with every further fall in $E$. Put equation (18), below, into equation (16), and the limit drops to $\\bar{b}_e/(\\bar{\\beta} + \\bar{b}_i\\bar{\\varphi}) = 0.333/1.5 = 22$ percent of GDP. Between 22 and 44 percent, a small depreciation helps and a large one can hurt.\n\n**Step 2: the premium.** Firms with losses are bad borrowers, so lenders ask for more:\n\n$$f = \\bar{\\varphi}\\,\\max(0,\\; -d\\,e - \\bar{h}) \\leq \\bar{f} \\tag{18}$$\n\n**Step 3: the circle closes.** A higher premium lowers $E$ through equation (7). A lower $E$ means larger losses, and larger losses mean a higher premium. The shock feeds itself. We write $z$ for an outside shock that lowers $E$ by $z$ percent, and we set the foreign rate at its starting value. Equation (7) becomes\n\n$$e = n\\,(i - f) - z.$$\n\nHow strong is the circle? A fall of 1 percent creates losses of $d$, a premium of $\\bar{\\varphi}\\,d$, and a further fall of $n\\,\\bar{\\varphi}\\,d$ percent. If this number is below one, each round is weaker than the one before, and the process ends soon. If it is above one and the losses exceed the cushion, the fall ends only when the premium reaches its maximum. With $n = 3$ and $\\bar{\\varphi} = 0.75$ the limit is a debt of $1/2.25 = 44$ percent of GDP. It equals the critical debt of equation (17) only by an accident of our numbers.",
+     "equations": [
+      "\\tilde{Y} = \\frac{-\\bar{b}_i\\,(i + f) - (\\bar{b}_e - \\bar{\\beta}\\,d)\\,e}{1 + \\bar{b}_y} \\tag{16}",
+      "d < d^* = \\frac{\\bar{b}_e}{\\bar{\\beta}}. \\tag{17}",
+      "f = \\bar{\\varphi}\\,\\max(0,\\; -d\\,e - \\bar{h}) \\leq \\bar{f} \\tag{18}",
+      "e = n\\,(i - f) - z."
+     ]
+    }
+   ],
+   "check_questions": [
+    {
+     "question": "Why does the multiplier fall when imports react more strongly to output?",
+     "answer": "A larger $\\bar{b}_y$ sends more of each new dollar of demand abroad. The denominator of equation (1) grows, and output at home rises less. Small open economies therefore have small multipliers."
+    },
+    {
+     "question": "A new payment app lowers the demand for money by 3 percent. What happens to output if the central bank fixes money, and if it fixes its interest rate?",
+     "answer": "With fixed money, the interest rate falls and output rises by $1.5/1.75 = 0.9$ percent. With a fixed interest rate, the bank withdraws the money that nobody wants and output does not change. The app matters only in the first case."
+    },
+    {
+     "question": "Two politicians disagree. One says that a fiscal expansion always creates jobs, and the other says that it never does. Who is right in this model?",
+     "answer": "Both, in different regimes. With free capital and a fixed rate, the expansion works with its full strength. With a flexible rate and fixed money, the currency gains value and cancels it."
+    },
+    {
+     "question": "Why does the interest rate return to the same value in both figures?",
+     "answer": "With perfect mobility the external balance curve is flat. Any other interest rate would bring in or push out an endless flow of money. Quantities or the exchange rate must therefore adjust, and the interest rate cannot."
+    },
+    {
+     "question": "Why does the currency gain value after the first day, although money has increased?",
+     "answer": "The home interest rate is lower than abroad for some years. Investors accept this only if the currency gains value in the same years. The gain is possible because the currency fell too far on the first day."
+    },
+    {
+     "question": "A central bank wants less volatility in the exchange rate. Can it get it by making prices more rigid?",
+     "answer": "No, the opposite is true. In equation (8) a larger $n$ means a larger fall on the first day. More flexible prices would reduce the overshooting."
+    },
+    {
+     "question": "Newspapers blame speculators for the end of a peg. What does this model say about them?",
+     "answer": "They choose the day and not the outcome. The peg was condemned by the growth of credit. Without speculators it would have ended $\\bar{\\psi}$ years later."
+    },
+    {
+     "question": "The government hides the fall of its reserves. Does this help?",
+     "answer": "It can delay the attack for a while, since nobody can compute the date. It also makes the end more violent. When the truth appears, the shadow rate may already be far below the peg, and then the exchange rate jumps."
+    },
+    {
+     "question": "How can you tell a crisis of the first type from one of the second type in the data?",
+     "answer": "Look at the years before the attack. In the first type, domestic credit grows and reserves fall for years. In the second, reserves may be stable until the last weeks, and the country has a recession or high unemployment."
+    },
+    {
+     "question": "Why does the interest rate rise when people expect a devaluation, although the central bank has done nothing?",
+     "answer": "By equation (4), investors ask for compensation for the loss that they expect. If the bank refuses to pay it, they sell the currency and the bank loses reserves. The bank must choose between a high rate and a loss of reserves."
+    },
+    {
+     "question": "Why is \"lenders are nervous\" not a complete explanation of a sudden stop?",
+     "answer": "Lenders are sometimes nervous about every country. A run succeeds only where the cover is below one. (A currency can also fall for other reasons, as Malaysia shows in Section K.18.) The debt structure decides who is vulnerable, and nervous lenders decide the date."
+    },
+    {
+     "question": "In this section a flexible rate raises output after a stop. Do you believe it?",
+     "answer": "You should doubt it. Chari, Kehoe, and McGrattan (2005) find the same result in a modern model: a sudden stop alone does not lower output. Since real stops come with deep recessions, something is missing. The next section adds it."
+    },
+    {
+     "question": "A firm owes foreign money and also sells its product for foreign money. Is it part of $d$?",
+     "answer": "No. Its income rises together with its debt when the home currency falls, so it has no loss. The dangerous debt belongs to firms with income in home money, such as builders, shops, and electric companies."
+    },
+    {
+     "question": "Why did a long and stable peg make this crisis more likely?",
+     "answer": "While the peg lasts, a loan in foreign money looks cheap and safe. The foreign interest rate is lower, and the exchange rate does not move. Firms borrow abroad and buy no insurance. The debt $d$ grows exactly in the years of calm."
+    },
+    {
+     "question": "A newspaper writes that the end of the peg in June 2026 caused the crisis of Bolivia. Do you agree?",
+     "answer": "No. The end of the peg was a late step. The causes are in the years before: less income from gas, a deficit paid by the central bank, and falling reserves. For most people the price of the dollar had already risen in the parallel market."
+    },
+    {
+     "question": "Why did reserves fall slowly for years, and why was there no attack as in Fig. 10?",
+     "answer": "Until 2022 the fall looks like the slow drain of Fig. 10, with or without gold. At first gas brought in less foreign money, and later the credit of the central bank pushed reserves out. Dollars were still sold at the official rate. Early in 2023, when an attack would have taken the rest, the central bank limited its sales. Controls replaced the sudden loss with a long scarcity. The cost did not disappear: people paid it in waiting lines and in the parallel price."
+    }
+   ],
+   "summary": [
+    "Two markets decide output and the interest rate, equations (1) and (2). External balance, equation (3), adds the rest of the world.",
+    "With free capital, equation (4) fixes the interest rate. A **fixed exchange rate** then gives power to fiscal policy, equation (5), and a **flexible rate** gives it to monetary policy, equation (6).",
+    "The best regime depends on the shock. A flexible rate with an active central bank protects output best, as long as debts in foreign money are small.",
+    "Exchange rates **overshoot** because prices are slow, equation (8).",
+    "A peg can end in four ways. **Reserves run out** at a date that equation (9) gives. The government **quits** when the defense costs too much, equation (11). **Lending stops**, and the currency or output must close the gap, equation (12). **Debts in foreign money** turn a depreciation into a recession, equations (17) and (18).",
+    "Real cases mix the four. In **East Asia** and **Argentina** lending stopped and dollar debts did the damage. In **Bolivia** the reserves first replaced the lost income from gas. Then the money printed for the budget pushed them out, until almost no foreign money was left. Its gold bought some time and not a solution.",
+    "A good diagnosis names the part that broke, shows the number that proves it, and says what is still unknown."
+   ],
+   "sections": [
+    {
+     "id": "learning-goals",
+     "title": "Learning goals",
+     "level": 2,
+     "parent": "",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#learning-goals",
+     "kind": "goals"
+    },
+    {
+     "id": "a-map-of-the-appendix",
+     "title": "A map of the appendix",
+     "level": 3,
+     "parent": "Learning goals",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#a-map-of-the-appendix",
+     "kind": "text"
+    },
+    {
+     "id": "why-learn-a-classical-model",
+     "title": "Why learn a classical model?",
+     "level": 2,
+     "parent": "",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#k.1-why-learn-a-classical-model",
+     "kind": "text"
+    },
+    {
+     "id": "setup",
+     "title": "Setup",
+     "level": 2,
+     "parent": "",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#k.2-setup",
+     "kind": "text"
+    },
+    {
+     "id": "the-goods-market",
+     "title": "The goods market",
+     "level": 2,
+     "parent": "",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#k.3-the-goods-market",
+     "kind": "text"
+    },
+    {
+     "id": "fig.-1-the-goods-market-curve",
+     "title": "Fig. 1: The goods market curve",
+     "level": 3,
+     "parent": "The goods market",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-1-the-goods-market-curve",
+     "kind": "figure"
+    },
+    {
+     "id": "the-money-market",
+     "title": "The money market",
+     "level": 2,
+     "parent": "",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#k.4-the-money-market",
+     "kind": "text"
+    },
+    {
+     "id": "fig.-2-the-money-market-curve",
+     "title": "Fig. 2: The money market curve",
+     "level": 3,
+     "parent": "The money market",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-2-the-money-market-curve",
+     "kind": "figure"
+    },
+    {
+     "id": "output-and-the-interest-rate",
+     "title": "Output and the interest rate",
+     "level": 2,
+     "parent": "",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#k.5-output-and-the-interest-rate",
+     "kind": "text"
+    },
+    {
+     "id": "fig.-3-output-and-the-interest-rate-at-home",
+     "title": "Fig. 3: Output and the interest rate at home",
+     "level": 3,
+     "parent": "Output and the interest rate",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-3-output-and-the-interest-rate-at-home",
+     "kind": "figure"
+    },
+    {
+     "id": "external-balance-and-the-mobility-of-capital",
+     "title": "External balance and the mobility of capital",
+     "level": 2,
+     "parent": "",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#k.6-external-balance-and-the-mobility-of-capital",
+     "kind": "text"
+    },
+    {
+     "id": "fig.-4-external-balance-and-the-width-of-the-canal",
+     "title": "Fig. 4: External balance and the width of the canal",
+     "level": 3,
+     "parent": "External balance and the mobility of capital",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-4-external-balance-and-the-width-of-the-canal",
+     "kind": "figure"
+    },
+    {
+     "id": "the-complete-model-in-one-function",
+     "title": "The complete model in one function",
+     "level": 3,
+     "parent": "External balance and the mobility of capital",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#k.6.1-the-complete-model-in-one-function",
+     "kind": "text"
+    },
+    {
+     "id": "a-fixed-exchange-rate",
+     "title": "A fixed exchange rate",
+     "level": 2,
+     "parent": "",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#k.7-a-fixed-exchange-rate",
+     "kind": "text"
+    },
+    {
+     "id": "fig.-5-fiscal-policy-and-a-devaluation-with-a-fixed-rate",
+     "title": "Fig. 5: Fiscal policy and a devaluation with a fixed rate",
+     "level": 3,
+     "parent": "A fixed exchange rate",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-5-fiscal-policy-and-a-devaluation-with-a-fixed-rate",
+     "kind": "figure"
+    },
+    {
+     "id": "a-flexible-exchange-rate",
+     "title": "A flexible exchange rate",
+     "level": 2,
+     "parent": "",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#k.8-a-flexible-exchange-rate",
+     "kind": "text"
+    },
+    {
+     "id": "fig.-6-monetary-and-fiscal-policy-with-a-flexible-rate",
+     "title": "Fig. 6: Monetary and fiscal policy with a flexible rate",
+     "level": 3,
+     "parent": "A flexible exchange rate",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-6-monetary-and-fiscal-policy-with-a-flexible-rate",
+     "kind": "figure"
+    },
+    {
+     "id": "which-policy-which-shock-which-regime",
+     "title": "Which policy, which shock, which regime?",
+     "level": 2,
+     "parent": "",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#k.9-which-policy-which-shock-which-regime",
+     "kind": "text"
+    },
+    {
+     "id": "fig.-7-policy-at-every-degree-of-capital-mobility",
+     "title": "Fig. 7: Policy at every degree of capital mobility",
+     "level": 3,
+     "parent": "Which policy, which shock, which regime?",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-7-policy-at-every-degree-of-capital-mobility",
+     "kind": "figure"
+    },
+    {
+     "id": "four-shocks-under-three-rules",
+     "title": "Four shocks under three rules",
+     "level": 3,
+     "parent": "Which policy, which shock, which regime?",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#k.9.1-four-shocks-under-three-rules",
+     "kind": "text"
+    },
+    {
+     "id": "fig.-8-which-regime-protects-output",
+     "title": "Fig. 8: Which regime protects output?",
+     "level": 3,
+     "parent": "Which policy, which shock, which regime?",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-8-which-regime-protects-output",
+     "kind": "figure"
+    },
+    {
+     "id": "the-trilemma-as-a-result-and-back-to-the-arguments",
+     "title": "The trilemma as a result, and back to the arguments",
+     "level": 3,
+     "parent": "Which policy, which shock, which regime?",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#k.9.2-the-trilemma-as-a-result-and-back-to-the-arguments",
+     "kind": "text"
+    },
+    {
+     "id": "what-people-expect",
+     "title": "What people expect",
+     "level": 2,
+     "parent": "",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#k.10-what-people-expect",
+     "kind": "text"
+    },
+    {
+     "id": "fig.-9-the-exchange-rate-overshoots",
+     "title": "Fig. 9: The exchange rate overshoots",
+     "level": 3,
+     "parent": "What people expect",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-9-the-exchange-rate-overshoots",
+     "kind": "figure"
+    },
+    {
+     "id": "one-model-four-changes",
+     "title": "One model, four changes",
+     "level": 2,
+     "parent": "",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#k.11-one-model-four-changes",
+     "kind": "text"
+    },
+    {
+     "id": "reserves-run-out",
+     "title": "Reserves run out",
+     "level": 2,
+     "parent": "",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#k.12-reserves-run-out",
+     "kind": "text"
+    },
+    {
+     "id": "fig.-10-the-attack-comes-before-the-reserves-are-gone",
+     "title": "Fig. 10: The attack comes before the reserves are gone",
+     "level": 3,
+     "parent": "Reserves run out",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-10-the-attack-comes-before-the-reserves-are-gone",
+     "kind": "figure"
+    },
+    {
+     "id": "defend-or-quit",
+     "title": "Defend or quit",
+     "level": 2,
+     "parent": "",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#k.13-defend-or-quit",
+     "kind": "text"
+    },
+    {
+     "id": "fig.-11-safe-fragile-and-doomed",
+     "title": "Fig. 11: Safe, fragile, and doomed",
+     "level": 3,
+     "parent": "Defend or quit",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-11-safe-fragile-and-doomed",
+     "kind": "figure"
+    },
+    {
+     "id": "lending-stops",
+     "title": "Lending stops",
+     "level": 2,
+     "parent": "",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#k.14-lending-stops",
+     "kind": "text"
+    },
+    {
+     "id": "fig.-12-the-same-stop-under-three-rules",
+     "title": "Fig. 12: The same stop under three rules",
+     "level": 3,
+     "parent": "Lending stops",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-12-the-same-stop-under-three-rules",
+     "kind": "figure"
+    },
+    {
+     "id": "why-closed-economies-need-larger-falls",
+     "title": "Why closed economies need larger falls",
+     "level": 3,
+     "parent": "Lending stops",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#k.14.1-why-closed-economies-need-larger-falls",
+     "kind": "text"
+    },
+    {
+     "id": "fig.-13-five-countries-of-latin-america-after-1998",
+     "title": "Fig. 13: Five countries of Latin America after 1998",
+     "level": 3,
+     "parent": "Lending stops",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-13-five-countries-of-latin-america-after-1998",
+     "kind": "figure"
+    },
+    {
+     "id": "why-do-all-lenders-leave-at-once",
+     "title": "Why do all lenders leave at once?",
+     "level": 3,
+     "parent": "Lending stops",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#k.14.2-why-do-all-lenders-leave-at-once",
+     "kind": "text"
+    },
+    {
+     "id": "debts-in-foreign-money",
+     "title": "Debts in foreign money",
+     "level": 2,
+     "parent": "",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#k.15-debts-in-foreign-money",
+     "kind": "text"
+    },
+    {
+     "id": "fig.-14-when-fear-feeds-itself",
+     "title": "Fig. 14: When fear feeds itself",
+     "level": 3,
+     "parent": "Debts in foreign money",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-14-when-fear-feeds-itself",
+     "kind": "figure"
+    },
+    {
+     "id": "fig.-15-the-same-shock-with-little-and-with-much-debt",
+     "title": "Fig. 15: The same shock with little and with much debt",
+     "level": 3,
+     "parent": "Debts in foreign money",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-15-the-same-shock-with-little-and-with-much-debt",
+     "kind": "figure"
+    },
+    {
+     "id": "latin-america-in-1982",
+     "title": "Latin America in 1982",
+     "level": 2,
+     "parent": "",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#k.16-latin-america-in-1982",
+     "kind": "text"
+    },
+    {
+     "id": "fig.-16-mexico-and-chile-in-the-debt-crisis",
+     "title": "Fig. 16: Mexico and Chile in the debt crisis",
+     "level": 3,
+     "parent": "Latin America in 1982",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-16-mexico-and-chile-in-the-debt-crisis",
+     "kind": "figure"
+    },
+    {
+     "id": "mexico-in-1994",
+     "title": "Mexico in 1994",
+     "level": 2,
+     "parent": "",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#k.17-mexico-in-1994",
+     "kind": "text"
+    },
+    {
+     "id": "fig.-17-mexico-before-and-after-december-1994",
+     "title": "Fig. 17: Mexico before and after December 1994",
+     "level": 3,
+     "parent": "Mexico in 1994",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-17-mexico-before-and-after-december-1994",
+     "kind": "figure"
+    },
+    {
+     "id": "east-asia-in-1997",
+     "title": "East Asia in 1997",
+     "level": 2,
+     "parent": "",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#k.18-east-asia-in-1997",
+     "kind": "text"
+    },
+    {
+     "id": "fig.-18-five-economies-in-one-crisis",
+     "title": "Fig. 18: Five economies in one crisis",
+     "level": 3,
+     "parent": "East Asia in 1997",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-18-five-economies-in-one-crisis",
+     "kind": "figure"
+    },
+    {
+     "id": "argentina-from-1991-to-2002",
+     "title": "Argentina from 1991 to 2002",
+     "level": 2,
+     "parent": "",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#k.19-argentina-from-1991-to-2002",
+     "kind": "text"
+    },
+    {
+     "id": "fig.-19-ten-years-of-one-to-one",
+     "title": "Fig. 19: Ten years of one to one",
+     "level": 3,
+     "parent": "Argentina from 1991 to 2002",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-19-ten-years-of-one-to-one",
+     "kind": "figure"
+    },
+    {
+     "id": "bolivia-from-2014-to-2026-an-open-case",
+     "title": "Bolivia from 2014 to 2026, an open case",
+     "level": 2,
+     "parent": "",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#k.20-bolivia-from-2014-to-2026-an-open-case",
+     "kind": "text"
+    },
+    {
+     "id": "fig.-20-reserves-and-the-end-of-the-peg",
+     "title": "Fig. 20: Reserves and the end of the peg",
+     "level": 3,
+     "parent": "Bolivia from 2014 to 2026, an open case",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-20-reserves-and-the-end-of-the-peg",
+     "kind": "figure"
+    },
+    {
+     "id": "what-do-crises-teach",
+     "title": "What do crises teach?",
+     "level": 2,
+     "parent": "",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#k.21-what-do-crises-teach",
+     "kind": "text"
+    },
+    {
+     "id": "one-table-for-ten-crises",
+     "title": "One table for ten crises",
+     "level": 3,
+     "parent": "What do crises teach?",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#k.21.1-one-table-for-ten-crises",
+     "kind": "text"
+    },
+    {
+     "id": "fig.-21-ten-crises-in-one-figure",
+     "title": "Fig. 21: Ten crises in one figure",
+     "level": 3,
+     "parent": "What do crises teach?",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-21-ten-crises-in-one-figure",
+     "kind": "figure"
+    },
+    {
+     "id": "the-diagnosis",
+     "title": "The diagnosis",
+     "level": 3,
+     "parent": "What do crises teach?",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#k.21.2-the-diagnosis",
+     "kind": "text"
+    },
+    {
+     "id": "go-further",
+     "title": "Go further",
+     "level": 2,
+     "parent": "",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#k.22-go-further",
+     "kind": "text"
+    },
+    {
+     "id": "common-errors-and-how-to-fix-them",
+     "title": "Common errors and how to fix them",
+     "level": 3,
+     "parent": "Go further",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#k.22.1-common-errors-and-how-to-fix-them",
+     "kind": "text"
+    },
+    {
+     "id": "practice-problems",
+     "title": "Practice problems",
+     "level": 2,
+     "parent": "",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#practice-problems",
+     "kind": "practice"
+    },
+    {
+     "id": "concluding-remarks",
+     "title": "Concluding remarks",
+     "level": 2,
+     "parent": "",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#k.23-concluding-remarks",
+     "kind": "summary"
+    },
+    {
+     "id": "references",
+     "title": "References",
+     "level": 3,
+     "parent": "Concluding remarks",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#k.23.1-references",
+     "kind": "text"
+    }
+   ],
+   "figures": [
+    {
+     "title": "Fig. 1: The goods market curve",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-1-the-goods-market-curve",
+     "goal": "See that the interest rate moves you along the curve, while demand and the currency move the curve itself.",
+     "section": "The goods market"
+    },
+    {
+     "title": "Fig. 2: The money market curve",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-2-the-money-market-curve",
+     "goal": "Compare a central bank that fixes the quantity of money with a central bank that fixes the interest rate.",
+     "section": "The money market"
+    },
+    {
+     "title": "Fig. 3: Output and the interest rate at home",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-3-output-and-the-interest-rate-at-home",
+     "goal": "Move demand and money, and compare the two ways to run a central bank.",
+     "section": "Output and the interest rate"
+    },
+    {
+     "title": "Fig. 4: External balance and the width of the canal",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-4-external-balance-and-the-width-of-the-canal",
+     "goal": "See how capital mobility changes the slope of the external balance curve.",
+     "section": "External balance and the mobility of capital"
+    },
+    {
+     "title": "Fig. 5: Fiscal policy and a devaluation with a fixed rate",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-5-fiscal-policy-and-a-devaluation-with-a-fixed-rate",
+     "goal": "Follow the money market curve as it moves without any decision of the central bank.",
+     "section": "A fixed exchange rate"
+    },
+    {
+     "title": "Fig. 6: Monetary and fiscal policy with a flexible rate",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-6-monetary-and-fiscal-policy-with-a-flexible-rate",
+     "goal": "Follow the goods market curve as it moves without any decision of the government.",
+     "section": "A flexible exchange rate"
+    },
+    {
+     "title": "Fig. 7: Policy at every degree of capital mobility",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-7-policy-at-every-degree-of-capital-mobility",
+     "goal": "Find out how much the results depend on perfect mobility.",
+     "section": "Which policy, which shock, which regime?"
+    },
+    {
+     "title": "Fig. 8: Which regime protects output?",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-8-which-regime-protects-output",
+     "goal": "Compare the fall in output for the same shock under three rules.",
+     "section": "Which policy, which shock, which regime?"
+    },
+    {
+     "title": "Fig. 9: The exchange rate overshoots",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-9-the-exchange-rate-overshoots",
+     "goal": "Follow the exchange rate from the day of the announcement to the new normal.",
+     "section": "What people expect"
+    },
+    {
+     "title": "Fig. 10: The attack comes before the reserves are gone",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-10-the-attack-comes-before-the-reserves-are-gone",
+     "goal": "Find the day on which reserves jump to zero, and see that the exchange rate does not jump.",
+     "section": "Reserves run out"
+    },
+    {
+     "title": "Fig. 11: Safe, fragile, and doomed",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-11-safe-fragile-and-doomed",
+     "goal": "Find the zone in which beliefs decide.",
+     "section": "Defend or quit"
+    },
+    {
+     "title": "Fig. 12: The same stop under three rules",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-12-the-same-stop-under-three-rules",
+     "goal": "Compare how much output and the currency move when lending ends.",
+     "section": "Lending stops"
+    },
+    {
+     "title": "Fig. 13: Five countries of Latin America after 1998",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-13-five-countries-of-latin-america-after-1998",
+     "goal": "Rebuild a table of a famous paper with one line of code.",
+     "section": "Lending stops"
+    },
+    {
+     "title": "Fig. 14: When fear feeds itself",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-14-when-fear-feeds-itself",
+     "goal": "Find all the exchange rates that are consistent with the fear that they create.",
+     "section": "Debts in foreign money"
+    },
+    {
+     "title": "Fig. 15: The same shock with little and with much debt",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-15-the-same-shock-with-little-and-with-much-debt",
+     "goal": "See how a depreciation changes from a help into a harm as debt grows.",
+     "section": "Debts in foreign money"
+    },
+    {
+     "title": "Fig. 16: Mexico and Chile in the debt crisis",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-16-mexico-and-chile-in-the-debt-crisis",
+     "goal": "Compare a country with a budget deficit and a country with a surplus in the same crisis.",
+     "section": "Latin America in 1982"
+    },
+    {
+     "title": "Fig. 17: Mexico before and after December 1994",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-17-mexico-before-and-after-december-1994",
+     "goal": "Find the weak point in a country with a small budget deficit.",
+     "section": "Mexico in 1994"
+    },
+    {
+     "title": "Fig. 18: Five economies in one crisis",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-18-five-economies-in-one-crisis",
+     "goal": "Look for what the five countries shared, and for what they did not.",
+     "section": "East Asia in 1997"
+    },
+    {
+     "title": "Fig. 19: Ten years of one to one",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-19-ten-years-of-one-to-one",
+     "goal": "Follow the success and the collapse of a very strong peg.",
+     "section": "Argentina from 1991 to 2002"
+    },
+    {
+     "title": "Fig. 20: Reserves and the end of the peg",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-20-reserves-and-the-end-of-the-peg",
+     "goal": "Forecast the end of a peg with the data of its first years, and compare it with what happened. We make the forecast twice, without and with gold.",
+     "section": "Bolivia from 2014 to 2026, an open case"
+    },
+    {
+     "title": "Fig. 21: Ten crises in one figure",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-21-ten-crises-in-one-figure",
+     "goal": "Practice the diagnosis. Choose a case, cover the title, and say which model fits before you read the table below.",
+     "section": "What do crises teach?"
+    }
+   ],
+   "data_sources": [
+    {
+     "figure": "Fig. 16: Mexico and Chile in the debt crisis",
+     "section": "Latin America in 1982",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-16-mexico-and-chile-in-the-debt-crisis",
+     "note": "Data: World Bank ([current account](https://data.worldbank.org/indicator/BN.CAB.XOKA.GD.ZS), reserves [without gold](https://data.worldbank.org/indicator/FI.RES.XGLD.CD) and [with gold](https://data.worldbank.org/indicator/FI.RES.TOTL.CD), and short-term debt of Latin America); Corsetti, Pesenti, and Roubini (1998, Table 36, short-term debt to banks of East Asia in 1996); [Global Macro Database](https://www.globalmacrodata.com/) (growth, budget, and yearly average exchange rates). The World Bank does not report the gold of Chile from 1983 to 1985, so the yellow part is missing in those years. Prepared file: [`data/appK/crises.csv`](https://github.com/quarcs-lab/macro102-site/blob/main/data/appK/crises.csv) (see the [data notes](https://github.com/quarcs-lab/macro102-site/blob/main/data/appK/README.md)).",
+     "files": [
+      {
+       "path": "data/appK/README.md",
+       "csv": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/appK/README.md",
+       "github": "https://github.com/quarcs-lab/macro102-site/blob/main/data/appK/README.md"
+      },
+      {
+       "path": "data/appK/crises.csv",
+       "csv": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/appK/crises.csv",
+       "github": "https://github.com/quarcs-lab/macro102-site/blob/main/data/appK/crises.csv"
+      }
+     ]
+    },
+    {
+     "figure": "Fig. 17: Mexico before and after December 1994",
+     "section": "Mexico in 1994",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-17-mexico-before-and-after-december-1994",
+     "note": "The same as in Fig. 16.",
+     "files": []
+    },
+    {
+     "figure": "Fig. 18: Five economies in one crisis",
+     "section": "East Asia in 1997",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-18-five-economies-in-one-crisis",
+     "note": "The same as in Fig. 16.",
+     "files": []
+    },
+    {
+     "figure": "Fig. 19: Ten years of one to one",
+     "section": "Argentina from 1991 to 2002",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-19-ten-years-of-one-to-one",
+     "note": "The same as in Fig. 16.",
+     "files": []
+    },
+    {
+     "figure": "Fig. 20: Reserves and the end of the peg",
+     "section": "Bolivia from 2014 to 2026, an open case",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-20-reserves-and-the-end-of-the-peg",
+     "note": "Data: World Bank (reserves [without gold](https://data.worldbank.org/indicator/FI.RES.XGLD.CD) and [with gold](https://data.worldbank.org/indicator/FI.RES.TOTL.CD), to 2025; the gold of 2025 is from the Central Bank of Bolivia 2026b); International Monetary Fund, Exchange Rates dataset (official rate, monthly average, to October 2026). Before June 2026 the file has the middle of the buying and selling rates, 6.91. Prepared files: [`data/appK/crises.csv`](https://github.com/quarcs-lab/macro102-site/blob/main/data/appK/crises.csv) and [`data/appK/bolivia_rate.csv`](https://github.com/quarcs-lab/macro102-site/blob/main/data/appK/bolivia_rate.csv).",
+     "files": [
+      {
+       "path": "data/appK/bolivia_rate.csv",
+       "csv": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/appK/bolivia_rate.csv",
+       "github": "https://github.com/quarcs-lab/macro102-site/blob/main/data/appK/bolivia_rate.csv"
+      },
+      {
+       "path": "data/appK/crises.csv",
+       "csv": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/appK/crises.csv",
+       "github": "https://github.com/quarcs-lab/macro102-site/blob/main/data/appK/crises.csv"
+      }
+     ]
+    },
+    {
+     "figure": "Fig. 21: Ten crises in one figure",
+     "section": "What do crises teach?",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html#fig.-21-ten-crises-in-one-figure",
+     "note": "The same as in Fig. 16. The exchange rate of Bolivia ends in 2025 in this file, so its line is still flat.",
+     "files": []
+    }
+   ],
+   "data_files": [
+    {
+     "path": "data/appK/bolivia_rate.csv",
+     "csv": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/appK/bolivia_rate.csv",
+     "github": "https://github.com/quarcs-lab/macro102-site/blob/main/data/appK/bolivia_rate.csv"
+    },
+    {
+     "path": "data/appK/crises.csv",
+     "csv": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/appK/crises.csv",
+     "github": "https://github.com/quarcs-lab/macro102-site/blob/main/data/appK/crises.csv"
+    },
+    {
+     "path": "data/appK/short_term_debt.csv",
+     "csv": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/appK/short_term_debt.csv",
+     "github": "https://github.com/quarcs-lab/macro102-site/blob/main/data/appK/short_term_debt.csv"
+    },
+    {
+     "path": "data/appK/world_bank.csv",
+     "csv": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/appK/world_bank.csv",
+     "github": "https://github.com/quarcs-lab/macro102-site/blob/main/data/appK/world_bank.csv"
+    }
+   ],
+   "data_readme": "https://github.com/quarcs-lab/macro102-site/blob/main/data/appK/README.md",
+   "topics": {
+    "models": [
+     "the IS-LM model",
+     "the Mundell-Fleming model",
+     "the attack on reserves (first generation)",
+     "the choice to defend a peg (second generation)",
+     "the sudden stop",
+     "balance sheet effects of a depreciation"
+    ],
+    "keywords": [
+     "Mundell-Fleming",
+     "IS-LM",
+     "currency crisis",
+     "exchange rate crisis",
+     "balance of payments crisis",
+     "speculative attack",
+     "sudden stop",
+     "twin crises",
+     "capital mobility",
+     "capital controls",
+     "devaluation",
+     "Latin American debt crisis",
+     "1982 debt crisis",
+     "Tequila crisis",
+     "Mexico 1994",
+     "Asian financial crisis",
+     "Thailand 1997",
+     "Argentina convertibility",
+     "Bolivia 2026",
+     "foreign currency debt"
+    ],
+    "questions": [
+     "Why do fixed exchange rates collapse?",
+     "Does fiscal policy work better with a fixed or a flexible exchange rate?",
+     "What caused the Asian financial crisis?",
+     "Why can a devaluation cause a recession?"
+    ],
+    "prerequisites": [
+     "ch11",
+     "ch12",
+     "ch20",
+     "appJ"
+    ],
+    "related": [
+     "ch14",
+     "ch13"
+    ]
+   },
+   "materials": {
+    "code": "https://quarcs-lab.github.io/macro102-hub/ai/md/appK-code.md",
+    "chapter text": "https://quarcs-lab.github.io/macro102-hub/ai/md/appK.md"
+   },
+   "introduction": "Build the Mundell–Fleming model step by step in Python. Change one part at a time to obtain four types of crisis, then read ten real cases, from Mexico in 1982 to Bolivia in 2026."
   }
  ],
  "preface": "https://quarcs-lab.github.io/macro102-hub/ai/md/preface.md",
@@ -19670,7 +21307,7 @@
  },
  "data": {
   "catalog": "https://quarcs-lab.github.io/macro102-hub/ai/data.json",
-  "files": 355,
+  "files": 367,
   "repository": "https://github.com/quarcs-lab/macro102-site/tree/main/data"
  },
  "not_included": "The text, scans, transcriptions, audio and translations of Jones (2024), Macroeconomics: copyrighted, not ours to share."
