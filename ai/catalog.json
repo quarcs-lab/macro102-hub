@@ -9,8 +9,8 @@
   },
   {
    "path": "ai/chunks.json",
-   "bytes": 5228347,
-   "sha256": "3c9d8c0c17c6f8dba5738ef7eba7f1090eaac018442c7f76008f1a60ee0daf35"
+   "bytes": 5229585,
+   "sha256": "003282607d0cf233c4729d7013f6ec31fa111aa7fc5c9a5dcbcccc52418d1a4f"
   },
   {
    "path": "ai/concepts.json",
@@ -1839,8 +1839,8 @@
   },
   {
    "path": "ai/macro102-knowledge-pack.zip",
-   "bytes": 5279330,
-   "sha256": "ab4bd8d68e2b0c8f15311bf9276af61424fb1f298bc24ea6c074c642f7eb3141"
+   "bytes": 5279881,
+   "sha256": "28455cceda67f95977182af8b6946638fb1ebfa216a29ff076ff0837df078db2"
   },
   {
    "path": "ai/md/appA-code.md",
@@ -1899,8 +1899,8 @@
   },
   {
    "path": "ai/md/appC.md",
-   "bytes": 89982,
-   "sha256": "62affc0d2dd3eaa7474577825cb81d34f677057036770f00ef28626ab97540c1"
+   "bytes": 90208,
+   "sha256": "8fe67df83681dfc015c1087373e0239982dde845e3c81711b9ad11b126407480"
   },
   {
    "path": "ai/md/appD-code.md",
@@ -1919,8 +1919,8 @@
   },
   {
    "path": "ai/md/appD.md",
-   "bytes": 63830,
-   "sha256": "8bdfde64c57ec2e4923e5e5e700ada3db31cac4d009caaf33ac201aa6650aff0"
+   "bytes": 63988,
+   "sha256": "c26444a76ebaa77e989cf99ffb262391538ab7d3e2512bdaa3e40671736d9863"
   },
   {
    "path": "ai/md/appE-code.md",
@@ -1939,8 +1939,8 @@
   },
   {
    "path": "ai/md/appE.md",
-   "bytes": 62371,
-   "sha256": "fbb4a6aaa287dec4ad44a8a17044b0e106b570078eec1a078fbc31bfcd9bd8cc"
+   "bytes": 62447,
+   "sha256": "f9a2bb077d763d29bb132f165670f4d263609faadca8dd072fe2ef071ba4e52b"
   },
   {
    "path": "ai/md/appF-code.md",
@@ -1959,8 +1959,8 @@
   },
   {
    "path": "ai/md/appF.md",
-   "bytes": 85411,
-   "sha256": "7330fb1a80ae36958dfdd235583c9675cd69a698728eaf5d6ce8d5cf7290093e"
+   "bytes": 85425,
+   "sha256": "285896a2204a27880cb7786352412c5db498d309c35968f49be14a8246922dc0"
   },
   {
    "path": "ai/md/appG-code.md",
@@ -1979,8 +1979,8 @@
   },
   {
    "path": "ai/md/appG.md",
-   "bytes": 71810,
-   "sha256": "274113989c0e1a0de5434d9c10c540dda284c2a08af07bc9342d90cdd622c4ee"
+   "bytes": 71911,
+   "sha256": "4fd57dd7e98d0541efdd336a9b27f56c73949047405ccd6a6d9d5b23ac7da061"
   },
   {
    "path": "ai/md/appH-code.md",
@@ -1999,8 +1999,8 @@
   },
   {
    "path": "ai/md/appH.md",
-   "bytes": 106915,
-   "sha256": "cee85e4af5e5ca18a4bec65e28623db2c06e614ba3de1d2a25d5a47f84b5f1e4"
+   "bytes": 106917,
+   "sha256": "ce5fcb6dc38cb1109337612201d2f7f5e7c91029dad522d737bc5d4ca66b73fb"
   },
   {
    "path": "ai/md/appI-code.md",
@@ -2019,8 +2019,8 @@
   },
   {
    "path": "ai/md/appI.md",
-   "bytes": 76549,
-   "sha256": "242de0c8467b19286e141bcad30e30afe89685262a3451164395857630b5b59e"
+   "bytes": 76788,
+   "sha256": "8f432275390aec9fc8f51884e7d194e3c75351d308f8e2a337ccac5f042bcca3"
   },
   {
    "path": "ai/md/appJ-code.md",
@@ -2094,8 +2094,8 @@
   },
   {
    "path": "ai/md/ch01-notebook.md",
-   "bytes": 170924,
-   "sha256": "6df57bfd93b7ce26c5210cdcb9eccf97531ad27fcb6a0987cd6c4b093813641b"
+   "bytes": 171049,
+   "sha256": "474e9acbb8cbb450bfb99a7ba5ff5a190bb322bd912698127c48e39148752543"
   },
   {
    "path": "ai/md/ch01-podcast-ja.md",
@@ -2119,8 +2119,8 @@
   },
   {
    "path": "ai/md/ch01.md",
-   "bytes": 125904,
-   "sha256": "91b0b39c324433e80c022df3d4ad98602f5b736dbde6ad5ae108b284101c2cfb"
+   "bytes": 126029,
+   "sha256": "35e30853a7ed4bdb9f01495393f7207fc72835c3155ebc42204487d545106fb4"
   },
   {
    "path": "ai/md/ch02-activities.md",
@@ -2344,8 +2344,8 @@
   },
   {
    "path": "ai/md/ch06-notebook.md",
-   "bytes": 195188,
-   "sha256": "0b4b22a2f8e455c86a19b15b6048ec4a481d3872c7000bbfdc5064f5bac3f419"
+   "bytes": 195388,
+   "sha256": "fe29413556eda9db18c8d17acfb676e08babb242a9261583d59dab1c129cf51f"
   },
   {
    "path": "ai/md/ch06-podcast-ja.md",
@@ -2369,8 +2369,8 @@
   },
   {
    "path": "ai/md/ch06.md",
-   "bytes": 148185,
-   "sha256": "9a2ce0459517f0d1610549082da8c900cf416df73e27336e8b17ba2ee8f25fc6"
+   "bytes": 148385,
+   "sha256": "1f6f15f2b7cc0d124aebb944f09ad798fe014d84f636dd7438b4ae04edef796e"
   },
   {
    "path": "ai/md/ch07-activities.md",
@@ -2494,8 +2494,8 @@
   },
   {
    "path": "ai/md/ch09-notebook.md",
-   "bytes": 206789,
-   "sha256": "f963b8f04bd87fa4ec5a786ecf5314bdf61e539e2d789c6daa49a2fbd6aeb9b4"
+   "bytes": 206792,
+   "sha256": "001e46f78fb06d1ddaf7b147292f98fe9c54768221bc9fca552a144128626cce"
   },
   {
    "path": "ai/md/ch09-podcast-ja.md",
@@ -2519,8 +2519,8 @@
   },
   {
    "path": "ai/md/ch09.md",
-   "bytes": 150572,
-   "sha256": "a50920c19bf10983b6fe93fe4cb9ea85f1b0a2b85a058bd59828d34cff621839"
+   "bytes": 150575,
+   "sha256": "38a3863b760694110bb330a43a38b0bca444d74131fae8dc021155bc6e330b70"
   },
   {
    "path": "ai/md/ch10-activities.md",
@@ -2594,8 +2594,8 @@
   },
   {
    "path": "ai/md/ch11-notebook.md",
-   "bytes": 160223,
-   "sha256": "9f4ed3bb237771fb54f0911af5434f337e6f46eb798017222325231c61922a53"
+   "bytes": 160222,
+   "sha256": "a3ed40357267ef69b8554ffff0f89a70d5baa81eb976874a5bc6eee1a0f63e1d"
   },
   {
    "path": "ai/md/ch11-podcast-ja.md",
@@ -2619,8 +2619,8 @@
   },
   {
    "path": "ai/md/ch11.md",
-   "bytes": 124137,
-   "sha256": "b5321ebaec423586c2648cfea2aad529ea8c2155de86b24abf236c209c6ca089"
+   "bytes": 124136,
+   "sha256": "9e8175e1251618797c931937e6e91426f7d01ef1249b147b92c1449b6fc7e9e4"
   },
   {
    "path": "ai/md/ch12-activities.md",
@@ -2644,8 +2644,8 @@
   },
   {
    "path": "ai/md/ch12-notebook.md",
-   "bytes": 287581,
-   "sha256": "bb975fe6b052497273b706eaeb904d660ed8185f8baf431cf669f76edbd49fad"
+   "bytes": 287654,
+   "sha256": "177966e5499a93ce1575910dbdedd728749015675398c5dcf18ad95853a5040d"
   },
   {
    "path": "ai/md/ch12-podcast-ja.md",
@@ -2669,8 +2669,8 @@
   },
   {
    "path": "ai/md/ch12.md",
-   "bytes": 183787,
-   "sha256": "5e46bc4410d7ddc9db7d597abc8c2f7907617fe4d4dfbb08fbba1dfea154d718"
+   "bytes": 183860,
+   "sha256": "78b361715cddbc57c972e8fe18814b753f8231a967d82229b654b37f7380a098"
   },
   {
    "path": "ai/md/ch13-activities.md",
@@ -2794,8 +2794,8 @@
   },
   {
    "path": "ai/md/ch15-notebook.md",
-   "bytes": 176129,
-   "sha256": "1d787d0e3973d2957bf35ed7c19c834ee40b0053ad1f29cccfed2605f43dd616"
+   "bytes": 176139,
+   "sha256": "77c291a8e32c5f6441e54dc99e56a7dfe9c38a7aaff910d23ab960aa54331aab"
   },
   {
    "path": "ai/md/ch15-podcast-ja.md",
@@ -2819,8 +2819,8 @@
   },
   {
    "path": "ai/md/ch15.md",
-   "bytes": 137398,
-   "sha256": "cbf92287d1ce0e71542f81d8bfdc6953732ba2dbe592a34a3952b3a4d4f17634"
+   "bytes": 137408,
+   "sha256": "2f1b5e2cabfd5a31e1953fe464a1dae5a792f044a419ff7d437644f6c7336838"
   },
   {
    "path": "ai/md/ch16-activities.md",
@@ -3239,8 +3239,8 @@
   },
   {
    "path": "llms-full.txt",
-   "bytes": 4110786,
-   "sha256": "2f7e7b5c34e1b526a4b1397cb035fba12ef8bed2bb849305ae19c11d1b04b117"
+   "bytes": 4112012,
+   "sha256": "faed671d567e75098d08af9caeb5540612d262299b804ba4cbee32767d24fd3f"
   }
  ]
 }

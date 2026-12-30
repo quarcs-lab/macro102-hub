@@ -1008,7 +1008,8 @@ for key, value in result.items():
 ```
 
 **What to notice.** Inputs explain only about 16 percent of the variance of log output per worker across 143
-economies in 2023. The other 84 percent is TFP.
+economies in 2023. The other 84 percent needs differences in TFP. The variance of the TFP term alone is about 61
+percent. The rest is a covariance: economies with a higher TFP also tend to have more inputs.
 
 This is lower than the success of about 0.3 to 0.4 that Caselli (2005) reports with the form of Chapter 4,
 $y^{KH} = k^{\alpha} h^{1-\alpha}$. That form credits physical capital for the capital that TFP itself
@@ -1190,7 +1191,7 @@ the United States, and with it the TFP term, so its TFP share rises slightly.
 | a panel is missing in Fig. 4 | the economy lacks hours or human capital for the chosen labour measure | switch the labour measure back to persons engaged |
 | `IndexError: single positional indexer is out-of-bounds` | the United States has no data in that year or variant | choose a year with U.S. data; every year from 1970 works |
 | a growth rate of hundreds of percent | a break in a series (a war, a new country, a currency reform) | look at the levels with `pwt[pwt["iso3"] == code]` |
-| shares above 1 or below 0 | an economy richer than the United States, or labour shares near 0 | read Section D.11 before interpreting them |
+| a success of the inputs above 1 | labour shares near 0, which make the capital term very large | read Section D.11 before interpreting it |
 | Venezuela looks a hundred times poorer than its neighbours | PWT prices broke during hyperinflation | the notebook drops Venezuela from development accounting |
 
 ## Concluding remarks

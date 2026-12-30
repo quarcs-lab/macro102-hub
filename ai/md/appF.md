@@ -56,8 +56,8 @@ have higher incomes, and by as much as the model says?**
 MRW ran this test on 98 countries in 1985. They found three things, which this appendix reproduces:
 
 1. **The signs are right, the sizes are not.** Countries that invest more are richer, and countries with fast
-   population growth are poorer. But the effects in the data are about twice as large as the textbook model
-   predicts with a capital share of one third.
+   population growth are poorer. But the effects in the data are about three to four times as large as the
+   textbook model predicts with a capital share of one third.
 2. **Human capital fixes the sizes.** When workers' skills are counted as a second kind of capital, the model
    predicts larger effects, and it explains about 80 percent of the differences in income across countries.
 3. **Convergence is conditional.** Poor countries do not grow faster than rich ones in general. But they do once

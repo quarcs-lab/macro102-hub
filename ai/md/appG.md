@@ -1244,8 +1244,9 @@ ols_gap = ols_models[1].coef()["avexpr"] * (chl - nga)
 print(f"OLS: log income gap {ols_gap:.2f}, a factor of {np.exp(ols_gap):.1f}")
 ```
 
-If Nigeria had Chile's institutions, the IV estimate predicts that it would be about 8 to 9 times as rich, close to
-the actual gap between the two countries. OLS would predict a factor of about 3.
+If Nigeria had the institutions of Chile, the IV estimate predicts that it would be about 8 to 9 times as rich. The
+actual gap is larger: in 1995 Chile was about 12.5 times as rich as Nigeria. So the estimate accounts for about 85
+percent of the gap in logs. OLS would predict a factor of about 3.
 
 **Why is IV larger than OLS?** Section G.3 gave two biases that push OLS up (omitted variables and reverse
 causality) and one that pulls it down (measurement error). IV is larger, so the downward pull must be the

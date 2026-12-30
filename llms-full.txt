@@ -86,7 +86,7 @@ Islandia keeps statistics like any real country. Almost every number in this cha
 - **Deficits.** With $Y$ for GDP, both deficits of Fig. 5 are measured as shares of GDP:
   $$\text{budget deficit} = \frac{\text{government spending} - \text{government revenue}}{Y}, \qquad \text{trade deficit} = \frac{\text{imports} - \text{exports}}{Y}.$$
   A negative deficit is a surplus.
-- **Potential output.** $Y^{pot}_t$ is what the economy would produce if all prices could adjust freely and all workers and machines were fully used. Actual output $Y_t$ moves around it (Fig. 7).
+- **Potential output.** $Y^{pot}_t$ is what the economy would produce if all prices could adjust freely and all workers and machines were in normal use. Actual output $Y_t$ moves around it (Fig. 7).
 
 #### Deriving the key relations
 
@@ -245,7 +245,7 @@ With $y_T/y_0 = 10$ and $T = 100$, equation (4) gives $g = 10^{1/100} - 1 \appro
 
 $$\ln\frac{y_{1,t}}{y_{2,t}} = \ln\frac{y_{1,0}}{y_{2,0}} + t\left[\ln(1+g_1) - \ln(1+g_2)\right] \approx \ln\frac{y_{1,0}}{y_{2,0}} + t\,(g_1 - g_2).$$
 
-A gap of only half a percentage point, kept up for 150 years, changes relative income by $0.005 \times 150 = 0.75$ in logs, a factor of $e^{0.75} \approx 2.1$. That is about what happened between the United States and Argentina (Fig. 7).
+A gap of only half a percentage point, kept up for 150 years, changes relative income by $0.005 \times 150 = 0.75$ in logs, a factor of $e^{0.75} \approx 2.1$. In the Maddison data of Fig. 1, the gap between the United States and Argentina was smaller, about 0.3 points a year from 1870 to 2022. It still changed their relative income by a factor of about 1.6.
 
 **How the growth rate moves the outcomes.** The log form gives the effect of the growth rate on the level after $T$ years: $d\ln y_T/dg = T/(1+g) \approx T$. One extra point of growth for 100 years adds about $100 \times 0.01 = 1$ to $\ln y_{100}$, which multiplies the final level by about $e \approx 2.7$. The table shows the same effect exactly, from equations (3) and (5):
 
@@ -1343,8 +1343,8 @@ One chart organizes the whole textbook: the steady rise of U.S. income per perso
 short-run fluctuations, and the question of what comes next.
 
 The file has two columns. `gdppc_actual` is real GDP per person. `gdppc_potential` is **potential
-output**: what GDP per person would be if prices were fully flexible and all resources were fully
-employed. From 1949 on, potential output comes from the Congressional Budget Office (CBO); before
+output**: what GDP per person would be if prices were fully flexible and all resources were in normal
+use. From 1949 on, potential output comes from the Congressional Budget Office (CBO); before
 1949 it is a smooth statistical trend of the actual series, so the early years should be read with care.
 
 ```python
@@ -11348,7 +11348,9 @@ for name in ["United States", "Japan", "Germany", "Italy", "China", "India"]:
 
 - Add **Japan**: its 10-year growth fell from 8.6 percent a year in 1970 to 1.0 percent in 2000. Japan's
   slowdown came decades before the American one and was much deeper.
-- Every G7 country grew more slowly in 2009–2023 than in 1960–2006; Italy's GDP per person even shrank.
+- In every G7 country, average 10-year growth was lower in 2009–2023 than in 1960–2006. In Italy it was even
+  slightly negative, because most of these 10-year windows include the fall in output between 2007 and 2013. From
+  2009 to 2023 itself, GDP per person in Italy grew by about 0.5 percent a year.
 - Add **China** and **India**: they grew faster after 2009 than before. Countries far below the frontier can
   grow fast for decades by catching up, a theme of Chapters 5 and 6.
 
@@ -19193,7 +19195,7 @@ Chart: inspired by Fig. 9.4 in Jones (2024), [*Macroeconomics*, 6th ed.](https:/
   with a few negative months in 2025–26.
 - Choose Germany: in the second quarter of 2020 its employment fell by only 1.2 percent, against 12.7 percent in the
   United States (household survey) and 11.5 percent in Canada. German firms kept their workers on short-time work
-  (*Kurzarbeit*), with the government paying part of the wages, so output fell but jobs did not.
+  (*Kurzarbeit*), with the government paying part of the wages, so output fell much more than jobs.
 
 #### Key numbers: jobs lost in recessions
 
@@ -23779,7 +23781,7 @@ This is the **national income identity**. Add $IM_t$ to both sides and it reads 
 
 $$C_t = \bar{a}_c\bar{Y}_t, \qquad G_t = \bar{a}_g\bar{Y}_t, \qquad EX_t = \bar{a}_{ex}\bar{Y}_t, \qquad IM_t = \bar{a}_{im}\bar{Y}_t.$$
 
-Potential output $\bar{Y}_t$ is what Islandia would make with all its workers and tools fully employed. The long-run model of [Chapters 5](https://quarcs-lab.github.io/macro102-site/notebooks/ch05-the-solow-growth-model.html) and [6](https://quarcs-lab.github.io/macro102-site/notebooks/ch06-growth-and-ideas.html) pins it down, so here it is given. Tying consumption to $\bar{Y}_t$, and not to actual output $Y_t$, is a real assumption about behavior:
+Potential output $\bar{Y}_t$ is what Islandia would make with all its workers and tools in normal use. The long-run model of [Chapters 5](https://quarcs-lab.github.io/macro102-site/notebooks/ch05-the-solow-growth-model.html) and [6](https://quarcs-lab.github.io/macro102-site/notebooks/ch06-growth-and-ideas.html) pins it down, so here it is given. Tying consumption to $\bar{Y}_t$, and not to actual output $Y_t$, is a real assumption about behavior:
 
 - potential output moves slowly, so when a slump pulls $Y_t$ down, $\bar{Y}_t$ barely changes;
 - so islanders keep spending much as before, for instance by drawing on their savings.
@@ -26800,8 +26802,8 @@ Chart: inspired by Fig. 12.9 in Jones (2024), [*Macroeconomics*, 6th ed.](https:
 - In 2021–2022 inflation returned (8.0 percent in 2022), while the real interest rate was deeply negative: monetary
   policy was very loose (Fig. 15).
 - Choose Türkiye: in 2022 inflation reached 72 percent while the policy rate averaged 12.6 percent, a real interest rate
-  of about −60 percent. Only after the central bank raised its rate to about 49 percent in 2024 did inflation start to
-  fall (35 percent in 2025).
+  of about −60 percent. Inflation slowed to 54 percent in 2023, but it rose again to 59 percent in 2024. It fell to 35
+  percent in 2025, after the central bank had raised its rate to about 49 percent on average in 2024.
 
 **Your turn.** In which year since 1960 was the real interest rate lowest, and in which was it highest? Use `idxmin`
 and `idxmax` on the column `real_rate`.
@@ -35791,8 +35793,8 @@ Use `equilibrium(c=0.5)` and `equilibrium(c=0.58)`, and compare the rise in empl
 #### Textbook Fig. 15.12: government purchases in the Smets–Wouters model
 
 Textbook Fig. 15.12 is not recomputed in this notebook. It shows the responses of GDP, consumption, hours
-worked and inflation over five years to a temporary 1 percent rise in government purchases that decays slowly,
-in the Smets–Wouters (2007) model ([doi:10.1257/aer.97.3.586](https://doi.org/10.1257/aer.97.3.586)). Like all
+worked and inflation over five years to a temporary rise in government purchases of 1 percent of GDP that decays
+slowly, in the Smets–Wouters (2007) model ([doi:10.1257/aer.97.3.586](https://doi.org/10.1257/aer.97.3.586)). Like all
 the impulse responses of the chapter, its curves are the solution of a large estimated model, not data, so we do
 not redraw them by eye. The textbook reads them as the labor market above predicts: hours worked and GDP rise,
 consumption falls, and inflation barely moves. GDP rises by about 1 percent in the short run, a **multiplier**
@@ -53506,8 +53508,9 @@ Figs. 3.2 and 3.5 in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.
 
 - Click **Linear scale**: the early decades look flat and the recent ones steep, as if growth had sped up. On the
   **ratio scale** the line is nearly straight: growth has been roughly constant for 150 years.
-- On the ratio scale, the dip of the Great Depression (1929–1933) stands out clearly, while on the linear scale it
-  looks smaller than the 2008–2009 recession, which was much milder in percent.
+- On the ratio scale, the dip of the Great Depression (1929–1933) stands out clearly. On the linear scale it looks
+  similar to the 2008–2009 recession, because the two falls in dollars are close: about 3,300 and 2,800 dollars. In
+  percent they are very different: 29 and 4 percent.
 
 **Your turn.** Compute the average annual growth rate of GDP per person from 1950 to 2025 with the same formula.
 Is it faster or slower than over 1870–2025?
@@ -53949,8 +53952,9 @@ utility_fig
 **What to notice.**
 
 - The curve is flat at its peak, where the tangent is horizontal. That is the first-order condition at work.
-- The household consumes a little more than half today ($100/1.96=51.0$): with $\beta=0.96$ it is slightly
-  impatient, and the 5 percent interest rate is not quite enough to make up for it.
+- The household consumes a little more than half today ($100/1.96=51.0$), because with $\beta=0.96$ it is slightly
+  impatient. With log utility, the interest rate does not change this choice. It raises consumption in the future,
+  which is slightly higher than today: $c_{\text{future}}/c_{\text{today}}=0.96\times1.05=1.008$.
 
 **Your turn.** Check the household's answer with SciPy: use `optimize.minimize_scalar` on minus the utility along
 the budget line, with $\bar{X}=100$, $\beta=0.96$ and $R=0.05$, searching between 1 and 99.
@@ -55692,7 +55696,8 @@ for key, value in result.items():
 ```
 
 **What to notice.** Inputs explain only about 16 percent of the variance of log output per worker across 143
-economies in 2023. The other 84 percent is TFP.
+economies in 2023. The other 84 percent needs differences in TFP. The variance of the TFP term alone is about 61
+percent. The rest is a covariance: economies with a higher TFP also tend to have more inputs.
 
 This is lower than the success of about 0.3 to 0.4 that Caselli (2005) reports with the form of Chapter 4,
 $y^{KH} = k^{\alpha} h^{1-\alpha}$. That form credits physical capital for the capital that TFP itself
@@ -55874,7 +55879,7 @@ the United States, and with it the TFP term, so its TFP share rises slightly.
 | a panel is missing in Fig. 4 | the economy lacks hours or human capital for the chosen labour measure | switch the labour measure back to persons engaged |
 | `IndexError: single positional indexer is out-of-bounds` | the United States has no data in that year or variant | choose a year with U.S. data; every year from 1970 works |
 | a growth rate of hundreds of percent | a break in a series (a war, a new country, a currency reform) | look at the levels with `pwt[pwt["iso3"] == code]` |
-| shares above 1 or below 0 | an economy richer than the United States, or labour shares near 0 | read Section D.11 before interpreting them |
+| a success of the inputs above 1 | labour shares near 0, which make the capital term very large | read Section D.11 before interpreting it |
 | Venezuela looks a hundred times poorer than its neighbours | PWT prices broke during hyperinflation | the notebook drops Venezuela from development accounting |
 
 ## Concluding remarks
@@ -56667,8 +56672,9 @@ Prepared file: [`data/appE/pwt100_convergence.csv`](https://github.com/quarcs-la
 **What to notice.**
 
 - The slope λ is the mirror image of the speed β: when one is above zero, the other is below.
-- For start years up to the late 1980s, the band contains zero: no significant convergence. From the late 1990s
-  on, the whole band lies above zero for the speed.
+- For start years before 2000, the band contains zero: no significant convergence. The whole band lies above zero
+  for the speed only for start years from 2000 to 2008. The year 2003 is an exception, because its band just
+  includes zero.
 - The speed peaks for windows that start in 2008, at about 0.5 percent a year (half-life about 130 years), and
   falls for later starts, whose windows are short and noisy.
 - The OLS-route and NLS lines are identical. Only their bands differ slightly.
@@ -57089,8 +57095,8 @@ have higher incomes, and by as much as the model says?**
 MRW ran this test on 98 countries in 1985. They found three things, which this appendix reproduces:
 
 1. **The signs are right, the sizes are not.** Countries that invest more are richer, and countries with fast
-   population growth are poorer. But the effects in the data are about twice as large as the textbook model
-   predicts with a capital share of one third.
+   population growth are poorer. But the effects in the data are about three to four times as large as the
+   textbook model predicts with a capital share of one third.
 2. **Human capital fixes the sizes.** When workers' skills are counted as a second kind of capital, the model
    predicts larger effects, and it explains about 80 percent of the differences in income across countries.
 3. **Convergence is conditional.** Poor countries do not grow faster than rich ones in general. But they do once
@@ -59807,8 +59813,9 @@ ols_gap = ols_models[1].coef()["avexpr"] * (chl - nga)
 print(f"OLS: log income gap {ols_gap:.2f}, a factor of {np.exp(ols_gap):.1f}")
 ```
 
-If Nigeria had Chile's institutions, the IV estimate predicts that it would be about 8 to 9 times as rich, close to
-the actual gap between the two countries. OLS would predict a factor of about 3.
+If Nigeria had the institutions of Chile, the IV estimate predicts that it would be about 8 to 9 times as rich. The
+actual gap is larger: in 1995 Chile was about 12.5 times as rich as Nigeria. So the estimate accounts for about 85
+percent of the gap in logs. OLS would predict a factor of about 3.
 
 **Why is IV larger than OLS?** Section G.3 gave two biases that push OLS up (omitted variables and reverse
 causality) and one that pulls it down (measurement error). IV is larger, so the downward pull must be the
@@ -61674,7 +61681,7 @@ summary.round(4)
 
 - **Where the data are informative**, the three columns agree and the posterior is much narrower than the prior.
   The policy responses $\rho_\pi$ and $\rho_g$ barely move. For the shock standard deviations and the persistence
-  parameters, the posterior standard error is a fifth of the prior standard deviation or less.
+  parameters, the posterior standard error is a quarter of the prior standard deviation or less.
 - **Where the likelihood is flat, the prior decides.** For $\alpha_x$ the posterior is hardly narrower than the prior
   (the ratio is close to one): the data say almost nothing about it. The file's tight normal prior around 0.2 pulls
   $\omega$ from 0.06 up to about 0.15. The conventional beta prior has the same mean but is five times wider, and
@@ -62127,7 +62134,9 @@ $\varepsilon^r_t$ is the **monetary policy shock**: a rate change that the rule 
 **The flexible-price economy.** To compute $y^p_t$, the file contains a second copy of the real side of the model:
 equations (I.1)–(I.6) for variables with an `f` at the end (`yf`, `cf`, `labf`, `wf`, ...), with marginal cost
 fixed ($\alpha r^k + (1-\alpha) w = \varepsilon^a$), the real wage equal to the MRS, and a real interest rate `rrf`
-in place of $r_t - E_t\pi_{t+1}$. Both economies face the same shocks. The flexible economy still has habits,
+in place of $r_t - E_t\pi_{t+1}$. The shocks to technology, government purchases and investment move both
+economies. The two markup shocks and the monetary policy shock move only the sticky one. The risk premium shock changes
+the real interest rate `rrf` of the flexible economy, but not its GDP or its hours. The flexible economy still has habits,
 adjustment costs and variable utilization: it removes the *nominal* frictions only. That makes it a ready-made
 experiment, which we use in Section I.11.
 
