@@ -659,7 +659,7 @@ This chapter explained the investment rate that the Solow model took as given, a
 - **Fig. 4, U.S. investment.** BEA, NIPA Tables 1.1.5 and 1.1.10, via FRED ([`GPDIA`](https://fred.stlouisfed.org/series/GPDIA), [`PNFIA`](https://fred.stlouisfed.org/series/PNFIA), [`PRFIA`](https://fred.stlouisfed.org/series/PRFIA), [`CBIA`](https://fred.stlouisfed.org/series/CBIA), [`GDPA`](https://fred.stlouisfed.org/series/GDPA), [`A006RE1Q156NBEA`](https://fred.stlouisfed.org/series/A006RE1Q156NBEA), [`A011RE1Q156NBEA`](https://fred.stlouisfed.org/series/A011RE1Q156NBEA)); [NBER business cycle dates](https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions) ([`USREC`](https://fred.stlouisfed.org/series/USREC)). Inspired by Fig. 17.4 in Jones (2024).
 - **Fig. 4b, 35 countries.** OECD, National Accounts at a Glance (`DSD_NAAG@DF_NAAG_III`, `DSD_NAAG@DF_NAAG_III_GFCF`) and national accounts Table 1 (`DSD_NAMAIN10@DF_TABLE1_EXPENDITURE`), via the [OECD Data Explorer](https://data-explorer.oecd.org/). Inspired by Fig. 17.4 in Jones (2024).
 - **Textbook.** Jones, C. I. (2024). [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612) W. W. Norton.
-- **Book chapter, with the data, code and every figure.** [Data Science and Macroeconomic Models, Chapter 17](https://quarcs-lab.github.io/macro102-site/notebooks/ch17-investment.html).
+- **Book chapter, with the data, code and every figure.** [Intermediate Macroeconomics: An Interactive Data Science Approach, Chapter 17](https://quarcs-lab.github.io/macro102-site/notebooks/ch17-investment.html).
 
 ## Sources: research cited 
 

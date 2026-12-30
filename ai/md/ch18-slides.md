@@ -744,7 +744,7 @@ This chapter used accounting relations, not a behavioral model, and they hold wh
 - **Fig. 5, investment and deficits.** BEA via FRED: [`GPDI`](https://fred.stlouisfed.org/series/GPDI), [`FGDEF`](https://fred.stlouisfed.org/series/FGDEF), [`GDP`](https://fred.stlouisfed.org/series/GDP); OECD national accounts for 36 countries. Inspired by Fig. 18.5 in Jones (2024).
 - **Figs. 6 and 7, projections.** OMB Historical Tables; Congressional Budget Office, [*The Long-Term Budget Outlook: 2026 to 2056*](https://www.cbo.gov/data/budget-economic-data) (February 2026); CBO (2002), Long-Range Fiscal Policy Brief No. 1, projections for 1950–2075 (the textbook's markers). Inspired by Figs. 18.6 and 18.7 in Jones (2024).
 - **Fig. 8, health spending.** OECD Health Statistics, System of Health Accounts (`DSD_SHA@DF_SHA`), via the [OECD Data Explorer](https://data-explorer.oecd.org/). Inspired by Fig. 18.8 in Jones (2024).
-- **Textbook.** Jones, C. I. (2024). [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612) W. W. Norton. **Book chapter**, with the data, code and derivations: [Data Science and Macroeconomic Models, Chapter 18](https://quarcs-lab.github.io/macro102-site/notebooks/ch18-the-government-and-the-macroeconomy.html).
+- **Textbook.** Jones, C. I. (2024). [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612) W. W. Norton. **Book chapter**, with the data, code and derivations: [Intermediate Macroeconomics: An Interactive Data Science Approach, Chapter 18](https://quarcs-lab.github.io/macro102-site/notebooks/ch18-the-government-and-the-macroeconomy.html).
 
 ## Sources: research cited 
 

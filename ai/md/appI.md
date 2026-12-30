@@ -1,4 +1,4 @@
-<!-- I. The DSGE Model of Smets and Wouters — from "Data Science and Macroeconomic Models" by Carlos Mendez, https://quarcs-lab.github.io/macro102-site/ (CC BY-NC 4.0). Web page: https://quarcs-lab.github.io/macro102-site/notebooks/appI-the-dsge-model-of-smets-and-wouters.html -->
+<!-- I. The DSGE Model of Smets and Wouters — from "Intermediate Macroeconomics: An Interactive Data Science Approach" by Carlos Mendez, https://quarcs-lab.github.io/macro102-site/ (CC BY-NC 4.0). Web page: https://quarcs-lab.github.io/macro102-site/notebooks/appI-the-dsge-model-of-smets-and-wouters.html -->
 
 # I. The DSGE Model of Smets and Wouters
 

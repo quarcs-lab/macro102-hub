@@ -920,7 +920,7 @@ This chapter completed the short-run model: the MP curve, the IS curve and the P
 - **Fig. 17, income and consumption.** BEA, real disposable personal income ([`DSPIC96`](https://fred.stlouisfed.org/series/DSPIC96)) and real consumption ([`PCEC96`](https://fred.stlouisfed.org/series/PCEC96)), via FRED; OECD household dashboard (`DSD_HHDASH@DF_HHDASH_INDIC`). Inspired by Fig. 12.17 in Jones (2024).
 - **Models, Figs. 1, 4, 5, 7, 8, 10, 12, 13, 19, 20 and 21.** The MP curve, the IS/MP diagram, the Phillips curve, the money market and the Great Inflation exercise follow Sections 12.2 to 12.7 of Jones (2024) and are adapted from Figs. 12.1, 12.4, 12.5, 12.7, 12.8, 12.10, 12.12, 12.13, 12.19, 12.20 and 12.21; the numerical baseline, the disinflation-cost and rule derivations are the book chapter's own.
 - **Textbook.** Jones, C. I. (2024). [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612) W. W. Norton.
-- **Book chapter, with the data, code and every figure.** [Data Science and Macroeconomic Models, Chapter 12](https://quarcs-lab.github.io/macro102-site/notebooks/ch12-monetary-policy-and-the-phillips-curve.html).
+- **Book chapter, with the data, code and every figure.** [Intermediate Macroeconomics: An Interactive Data Science Approach, Chapter 12](https://quarcs-lab.github.io/macro102-site/notebooks/ch12-monetary-policy-and-the-phillips-curve.html).
 
 ## Sources: research cited 
 

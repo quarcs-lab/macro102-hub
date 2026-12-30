@@ -850,7 +850,7 @@ Chapter 9 starts the short run, where prices adjust slowly, money is no longer n
 - **Figs. 6 and 7, high inflation and hyperinflation.** World Bank WDI via FRED ([`FPCPITOTLZGARG`](https://fred.stlouisfed.org/series/FPCPITOTLZGARG), [`FPCPITOTLZGBRA`](https://fred.stlouisfed.org/series/FPCPITOTLZGBRA), [`FPCPITOTLZGRUS`](https://fred.stlouisfed.org/series/FPCPITOTLZGRUS), [`FPCPITOTLZGMEX`](https://fred.stlouisfed.org/series/FPCPITOTLZGMEX), [`FPCPITOTLZGNGA`](https://fred.stlouisfed.org/series/FPCPITOTLZGNGA), [`FPCPITOTLZGVEN`](https://fred.stlouisfed.org/series/FPCPITOTLZGVEN)) and the Global Inflation Database. Inspired by Figs. 8.6 and 8.7 in Jones (2024).
 - **Models.** The quantity theory, the Fisher equation, the costs of inflation and the government budget constraint follow Sections 8.2 to 8.5 of Jones (2024); the who-gains block and the seigniorage formulas are the book chapter's own.
 - **Textbook.** Jones, C. I. (2024). [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612) W. W. Norton.
-- **Book chapter, with the data, code and every figure.** [Data Science and Macroeconomic Models, Chapter 8](https://quarcs-lab.github.io/macro102-site/notebooks/ch08-inflation.html).
+- **Book chapter, with the data, code and every figure.** [Intermediate Macroeconomics: An Interactive Data Science Approach, Chapter 8](https://quarcs-lab.github.io/macro102-site/notebooks/ch08-inflation.html).
 
 ## Sources: research cited 
 

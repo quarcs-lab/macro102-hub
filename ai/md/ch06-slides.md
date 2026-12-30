@@ -808,4 +808,4 @@ Chapter 7 turns to the labor market: why wages rise with productivity, and why s
 - **Population and ideas.** Kremer, M. (1993), *Quarterly Journal of Economics* 108(3); Jones, C. I. (2022), *American Economic Review* 112(11).
 - **The model.** Romer, P. (1990), *Journal of Political Economy* 98(5).
 - **Textbook.** Jones, C. I. (2024). [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612) W. W. Norton.
-- **Book chapter, with the data, code and every figure.** [Data Science and Macroeconomic Models, Chapter 6](https://quarcs-lab.github.io/macro102-site/notebooks/ch06-growth-and-ideas.html).
+- **Book chapter, with the data, code and every figure.** [Intermediate Macroeconomics: An Interactive Data Science Approach, Chapter 6](https://quarcs-lab.github.io/macro102-site/notebooks/ch06-growth-and-ideas.html).

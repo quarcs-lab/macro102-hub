@@ -782,7 +782,7 @@ This chapter turned consumption from a fixed share of income into a choice over 
 - **Fig. 3, household debt.** Federal Reserve Board, Financial Accounts of the United States (Z.1, table B.101), [`CMDEBT`](https://fred.stlouisfed.org/series/CMDEBT); BEA, [`GDP`](https://fred.stlouisfed.org/series/GDP), via FRED; BIS total credit statistics ([`WS_TC`](https://data.bis.org/topics/TOTAL_CREDIT)) for 43 countries. Inspired by Fig. 16.3 in Jones (2024).
 - **Fig. 4, saving.** BEA, Personal Saving Rate ([`PSAVERT`](https://fred.stlouisfed.org/series/PSAVERT)), via FRED; OECD, National Accounts at a Glance (`DSD_NAAG@DF_NAAG_V`, `B8NS1M`), [OECD Data Explorer](https://data-explorer.oecd.org/), for 35 countries. Inspired by Fig. 16.4 in Jones (2024).
 - **Fig. 5, wealth.** Federal Reserve Board, [`HNONWPDPI`](https://fred.stlouisfed.org/series/HNONWPDPI), via FRED; OECD household balance sheets (`LES1M_BF90_POP`, `LES1M_N111N_POP`, `LES1M_N211N_POP`, `B6GS1M_POP`) for 26 countries. Inspired by Figs. 16.4 and 16.5 in Jones (2024).
-- **Textbook.** Jones, C. I. (2024). [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612) W. W. Norton. **Book chapter**, with the data, code, derivations and every figure: [Data Science and Macroeconomic Models, Chapter 16](https://quarcs-lab.github.io/macro102-site/notebooks/ch16-consumption.html).
+- **Textbook.** Jones, C. I. (2024). [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612) W. W. Norton. **Book chapter**, with the data, code, derivations and every figure: [Intermediate Macroeconomics: An Interactive Data Science Approach, Chapter 16](https://quarcs-lab.github.io/macro102-site/notebooks/ch16-consumption.html).
 
 ## Sources: research cited 
 

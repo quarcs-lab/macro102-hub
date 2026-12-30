@@ -1,7 +1,7 @@
 
 # Preface {.unnumbered}
 
-**Welcome to *Data Science and Macroeconomic Models*!** This is an interactive, AI-powered Python book on
+**Welcome to *Intermediate Macroeconomics: An Interactive Data Science Approach*!** This is an interactive, AI-powered Python book on
 intermediate macroeconomics. It brings real economic data and macroeconomic models together, with Python code you
 can run and change and an AI assistant to help you along the way. Its aim is that you *do* macroeconomics, not only
 read about it: you find the big facts in the data yourself, and then you build, operate and question the models
@@ -205,8 +205,8 @@ sources.
 > - **The website**, <https://quarcs-lab.github.io/macro102-site/>: every chapter, with its interactive figures and
 >   model sliders, and the PWT, WEO and GMD Snapshots in the sidebar.
 > - **The companion site**, <https://quarcs-lab.github.io/macro102-hub/>: the whole book at a glance (its home page
->   also in Spanish and Japanese). It gathers the videos, the podcasts, the quizzes and all the Data Apps and Model Apps
->   (called Figure Apps there), with the Macro Digest and the Macro Tracker.
+>   also in Spanish and Japanese). It gathers the videos, the podcasts, the quizzes and all the Data Apps and Model
+>   Apps, with the Macro Digest and the Macro Tracker.
 > - **The AI tools:** the [AI Gemini Notebook](https://quarcs-lab.github.io/macro102-hub/tutors.html), and the
 >   [For AI](https://quarcs-lab.github.io/macro102-hub/for-ai.html) page with the online connector, a local MCP
 >   server, `llms.txt` and a knowledge pack.

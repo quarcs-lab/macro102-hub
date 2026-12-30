@@ -409,7 +409,7 @@ def main():
     for path in sorted((book / 'src').glob('*.qmd'), key=lambda q: order.index(q.stem.split('-')[0])):
         ch, md, chunks, concepts = parse_chapter(path, podcasts, curriculum, topics.get('chapters', {}))
         cid = ch['id']
-        header = (f'<!-- {ch["title"]} — from "Data Science and Macroeconomic Models" by Carlos Mendez, '
+        header = (f'<!-- {ch["title"]} — from "Intermediate Macroeconomics: An Interactive Data Science Approach" by Carlos Mendez, '
                   f'{BOOK} (CC BY-NC 4.0). Web page: {ch["url"]} -->\n\n')
         (out / 'md' / f'{cid}.md').write_text(header + md)
         full.append(f'\n\n---\n\n<!-- source: {ch["url"]} -->\n\n' + md)
@@ -465,8 +465,8 @@ def main():
                 {'chapter': ch['id'], 'section': 'Notation', 'url': overview})
     concepts = sorted(merged.values(), key=lambda e: e['term'].lower())
     book_json = {
-        'title': 'Data Science and Macroeconomic Models',
-        'subtitle': 'An AI-powered Python companion to intermediate macroeconomics',
+        'title': 'Intermediate Macroeconomics',
+        'subtitle': 'An Interactive Data Science Approach',
         'author': 'Carlos Mendez', 'license': 'CC BY-NC 4.0', 'url': BOOK, 'hub': HUB, 'built': date.today().isoformat(),
         'follows': 'Charles I. Jones, Macroeconomics, 6th edition (2024); the companion is original text, not affiliated with the textbook',
         'islandia': topics.get('islandia', ''),

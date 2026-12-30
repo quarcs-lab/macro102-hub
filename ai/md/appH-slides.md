@@ -2119,7 +2119,7 @@ The thesis of the appendix and of the mind map. The habit that runs through it: 
 - **Estimates and priors charts.** Our maximum likelihood and posterior-mode estimates with Snowdrop; Ireland (2004), Table 1; priors from Snowdrop's `pdf`; Appendix H, Sections H.11–H.12.
 - **Live mini-models (six).** Built for this deck from equations (H.1)–(H.4), (H.7)–(H.10), (H.17)–(H.22) and (H.30) of Appendix H, with the notebook's parameters and random seeds; they reproduce the notebook's printed numbers.
 - **Software.** Snowdrop, commit 47a63b2 of 3 October 2026, [github.com/gumilevskij/Framework](https://github.com/gumilevskij/Framework) (GNU GPL); model files `JLMP98.yaml`, `RBC.yaml`, `RBC1.yaml`, `Ireland2004.yaml`.
-- **Book appendix.** [Data Science and Macroeconomic Models, Appendix H: DSGE Modeling with Python](https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html).
+- **Book appendix.** [Intermediate Macroeconomics: An Interactive Data Science Approach, Appendix H: DSGE Modeling with Python](https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html).
 
 ## Sources: research cited (A–H) 
 

@@ -33,8 +33,8 @@ def style(html):
         html = html.replace('</head>', head, 1)
     # the site bar: the logo and Home (both open the home page; Home stays on phones), the digests, the tracker, the book and
     # a theme button. Replaces a bar the page already has, or adds one.
-    bar = ('<div class="sitebar"><div class="in"><a class="brand" href="../../index.html" aria-label="Data Science &amp; Macroeconomics, home page">'
-           '<span class="brand-mark" aria-hidden="true">m<span>↗</span></span><span class="brand-name">Data Science <span class="brand-second">&amp; Macroeconomics</span></span></a>'
+    bar = ('<div class="sitebar"><div class="in"><a class="brand" href="../../index.html" aria-label="Intermediate Macroeconomics, home page">'
+           '<span class="brand-mark" aria-hidden="true">m<span>↗</span></span><span class="brand-name">Intermediate <span class="brand-second">Macroeconomics</span></span></a>'
            '<nav aria-label="Book website"><a href="../../index.html">Home</a><a class="nav-book" href="https://quarcs-lab.github.io/macro102-site/">Book</a>'
            '<a href="../../digest.html">All digests</a><a href="../../tracker.html">Macro Tracker</a>'
            '<button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch theme" title="Switch theme">☼</button></nav></div></div>')

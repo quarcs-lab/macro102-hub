@@ -1974,7 +1974,7 @@ One line per live figure, in the order of the deck, with the producers and serie
 
 - **Other numbers on the slides** (Fisher table, output gaps, deflator, debt in 2025, GDP growth statistics): the appendix notebook's printed outputs, from the prepared files in [`data/appC/`](https://github.com/quarcs-lab/macro102-site/tree/main/data/appC) (BEA and CBO via FRED, MeasuringWorth, OMB, an interest-rate panel from the OECD, FRED (`TB3MS`), the World Bank and the Global Inflation Database; see the [data notes](https://github.com/quarcs-lab/macro102-site/blob/main/data/appC/README.md)).
 - **Textbook.** Jones, C. I. (2024). [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612) W. W. Norton.
-- **Book appendix.** [Data Science and Macroeconomic Models, Appendix C: Math Review for Macroeconomics](https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html) (with the Colab notebook).
+- **Book appendix.** [Intermediate Macroeconomics: An Interactive Data Science Approach, Appendix C: Math Review for Macroeconomics](https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html) (with the Colab notebook).
 - **SymPy.** The [SymPy tutorial](https://docs.sympy.org/latest/tutorials/intro-tutorial/index.html): solving, calculus, simplification.
 - **SciPy.** The [SciPy user guide](https://docs.scipy.org/doc/scipy/tutorial/index.html): optimization and integration.
 - **NumPy.** [NumPy: the absolute basics for beginners](https://numpy.org/doc/stable/user/absolute_beginners.html).
