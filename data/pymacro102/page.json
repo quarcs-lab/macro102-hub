@@ -1,5 +1,5 @@
 {
- "about": "The words and the code examples of pymacro102.html (scripts/build_pymacro102.py). scripts/refresh_pymacro102.py runs every example with the library and writes library.json and assets/pymacro102/*.html. A word in {braces} is a number that the library calculated: {now.R} is R after a change, {before.R} is R before it, {2.π} is inflation in year 2, and |abs leaves out the minus sign. Each entry of \"models\" is the card of one function: its chapter, its chapter notebook, a change to try, words for the search, a line for each graph, and \"real\", an example with a real country. What the graph \"data\" of a model shows comes from the library. \"real\" at the top is the section on real data: its \"values\" are calculations of the library, and said(\"...\") takes a number from the words below the graph. \"studies\" are the functions for data analysis.",
+ "about": "The words and the code examples of pymacro102.html (scripts/build_pymacro102.py). scripts/refresh_pymacro102.py runs every example with the library and writes library.json and assets/pymacro102/*.html. A word in {braces} is a number that the library calculated: {now.R} is R after a change, {before.R} is R before it, {2.π} is inflation in year 2, and |abs leaves out the minus sign. Each entry of \"models\" is the card of one function: its chapter, its chapter notebook, a change to try, words for the search, a line for each graph, and \"real\", an example with a real country. What the graph \"data\" of a model shows comes from the library. \"real\" at the top is the section on real data: its \"values\" are calculations of the library, said(\"...\") takes a number from the words below the graph, and \"digits\" is one number for all of them, or one for each. \"studies\" are the functions for data analysis.",
  "first": {"id": "first-graph", "code": "import pymacro102 as pm\n\npm.solow(k0=2.7).plot()"},
  "simulate": {"code": "islandia = pm.solow(k0=2.7)\n\nislandia.plot()     # the graph with sliders\nislandia.table()    # every number, with its meaning"},
  "learn": {"code": "mine = pm.learn.solow(\"\"\"\n    s = 0.4               # investment rate\n    d = 0.1               # depreciation rate\n    A = 1                 # productivity\n    k0 = 2.7              # capital per person in year 0\n    y = A k^(1/3)         # output per person\n    Δk = s y - d k        # net investment\n    k* = (s A / d)^(3/2)  # capital per person in the steady state\n\"\"\")\n\nmine.steps()    # each equation with its numbers\nmine.check()    # does the library agree with each line?\nmine.plot()     # the graph of your own equations"},
@@ -29,7 +29,12 @@
    "title": "The price of oil adds 2 points to inflation, for one year",
    "ask": "Is inflation 4 percent in this year? And is it back at 2 percent in the next one?",
    "answer": "Two times no. In year 1, inflation is {1.π} percent, because the central bank raises its interest rate and the recession takes a part of the inflation away. In year 2, the shock is over, but people still expect the inflation of last year. So inflation is {2.π} percent, and the way back to the target takes several years.",
-   "years": [0, 1, 2, 3, 4], "rows": [["π", "inflation (percent)"], ["Y_tilde", "short-run output (percent)"]]}
+   "years": [0, 1, 2, 3, 4], "rows": [["π", "inflation (percent)"], ["Y_tilde", "short-run output (percent)"]]},
+  {"id": "currency-crisis", "tab": "Currency crisis", "model": "speculative_attack", "change": "g_DC=0.25",
+   "title": "The central bank lends its government more and more",
+   "ask": "The exchange rate is fixed. Credit to the government now grows by 25 percent a year, and not by 15, and it uses up the reserves of foreign money. Do people wait until the last reserves are gone?",
+   "answer": "No. Without an attack, the reserves would last {now.T_end} years. But everybody can calculate this date, and nobody wants to be the last one. So after {now.T} years, people buy the remaining reserves on one day, and the fixed rate ends. Before the change, this day came after {before.T} years. Now it comes earlier, and more reserves leave on it.",
+   "rows": [["T_end", "end of the reserves without an attack (years)"], ["T", "date of the attack (years)"], ["lost", "reserves that leave on this day"]]}
  ],
  "predict": {"code": "pm.solow().predict(s=0.6, y=3, after=\"steady state\")"},
  "real": {
@@ -91,7 +96,17 @@
     "answer": "In April 2000, a Big Mac in Japan cost {japan0} percent more than in the United States. In July 2026, it cost {japan1} percent less, so by this measure the yen is undervalued against the dollar. In Switzerland, it cost more in both years. Be careful: a Big Mac also needs local workers and a local shop, so it is usually cheaper in poor countries. With measure=\"adjusted\", the index takes the income of a country into account.",
     "digits": 1,
     "values": {"japan0": "float(said(r'April 2000 to July 2026.*Japan: from ([\\d.]+) percent'))", "japan1": "float(said(r'Japan: from [\\d.]+ percent to −([\\d.]+) percent'))"},
-    "check": "(lambda t: t['Switzerland'].dropna().iloc[0] > 0 and t['Switzerland'].dropna().iloc[-1] > 0)(pm.facts.big_mac_index(['Switzerland', 'Japan', 'Brazil']).data)"}
+    "check": "(lambda t: t['Switzerland'].dropna().iloc[0] > 0 and t['Switzerland'].dropna().iloc[-1] > 0)(pm.facts.big_mac_index(['Switzerland', 'Japan', 'Brazil']).data)"},
+   {"id": "figure-crisis",
+    "tab": "A currency crisis",
+    "title": "The crisis of Mexico in 1994",
+    "place": "Appendix K",
+    "code": "pm.facts.currency_crises(\"Mexico\", year=1994).plot()",
+    "ask": "Which numbers of Mexico were bad before the crisis, and which ones only after it? Look at the current account, the government budget, and the reserves.",
+    "answer": "In 1993, the current account had a deficit of {ca} percent of GDP, and the budget deficit was only {budget} percent. At the end of that year, the short-term foreign debt was {debt} percent of the reserves, so Mexico could pay it only if its lenders stayed. From 1993 to 1995, the peso lost {fall} percent of its value in US dollars. The recession came after the crisis, and not before it.",
+    "digits": {"ca": 1, "budget": 1, "debt": 0, "fall": 0},
+    "check": "(lambda v: v.data.growth.loc[1995] < 0 < v.data.growth.loc[1990:1994].min())(pm.facts.currency_crises('Mexico', year=1994))",
+    "values": {"ca": "float(said(r'current account was −([\\d.]+) percent'))", "budget": "float(said(r'budget balance was −([\\d.]+) percent'))", "debt": "float(said(r'debt was ([\\d.]+) percent of reserves without gold'))", "fall": "float(said(r'currency lost ([\\d.]+) percent'))"}}
   ],
   "ways": [
    ["pm.facts.inflation(\"OECD\", country=\"Japan\").plot()", "A group of countries, with one of them in color. Other groups are \"South Asia\", \"low income\", and \"all\"."],
@@ -381,7 +396,8 @@
    "real": "pm.foreign_debt(country=\"United States\").plot(\"data\")",
    "graphs": {
     "path": "Net foreign assets over the years",
-    "dynamics": "The change of net foreign assets"
+    "dynamics": "The change of net foreign assets",
+    "required surplus": "The trade surplus that a foreign debt requires"
    }},
   "exchange_rate": {"chapter": "ch20", "notebook": "ch20-exchange-rates-and-international-finance", "title": "The exchange rate",
    "question": "What sets the price of one currency in terms of another one?",
@@ -480,6 +496,138 @@
     "islands": "Institutions and income on 64 islands: the regression and the truth",
     "instrument": "What an instrument does",
     "bias": "The size of the mistake of the simple regression"
+   }},
+  "balance_of_payments": {"chapter": "appJ", "notebook": "appJ-balance-of-payments-and-exchange-rates", "title": "The balance of payments",
+   "question": "Where does the foreign money of a country come from, and where does it go?",
+   "idea": "Each sale to another country has two sides: something is sold, and something is received for it. So the current account and the capital account together are always equal to the financial account.",
+   "change": "factory=0", "ask": "A foreign firm does not buy the factory in Islandia. Does the current account change?",
+   "words": "current account capital account financial account reserves transfers remittances errors and omissions ledger",
+   "graphs": {
+    "ledger": "The eight transactions of Islandia, on both sides of the balance"
+   }},
+  "current_account": {"chapter": "appJ", "notebook": "appJ-balance-of-payments-and-exchange-rates", "title": "The current account and the real exchange rate",
+   "question": "Why does a country with a budget deficit borrow abroad?",
+   "idea": "The current account is saving minus investment, and the interest rate comes from abroad. When saving falls, the country borrows the rest from other countries, and its goods become more expensive.",
+   "change": "deficit=3", "ask": "A tax cut raises the budget deficit by 3 percent of GDP. Does the current account fall by 3 percent of GDP, or by less?",
+   "words": "saving investment twin deficits real exchange rate risk premium terms of trade small open economy real data",
+   "real": "pm.current_account(country=\"Mexico\").plot(\"data\")",
+   "graphs": {
+    "diagram": "Saving, investment, and the real exchange rate"
+   }},
+  "debt_run": {"chapter": "appJ", "notebook": "appJ-balance-of-payments-and-exchange-rates", "title": "A run on short-term debt",
+   "question": "When can the fear of lenders alone stop a country from paying?",
+   "idea": "A country with much short-term debt needs lenders who renew it every year. When its reserves are smaller than this debt, each lender watches the others, and all of them may leave at once.",
+   "change": "CA=-6", "ask": "The current account falls to a deficit of 6 billion dollars. Do lenders have to renew a larger or a smaller share of the debt?",
+   "words": "short-term debt reserves rollover liquidity crisis lenders panic real data",
+   "real": "pm.debt_run(country=\"Bolivia\").plot()",
+   "graphs": {
+    "renewal": "The share of the debt that lenders have to renew",
+    "run": "Leave or renew? What each lender gets"
+   }},
+  "currency_market": {"chapter": "appJ", "notebook": "appJ-balance-of-payments-and-exchange-rates", "title": "The market for a currency",
+   "question": "What does a central bank do when nobody wants its currency?",
+   "idea": "When demand for a currency falls, something has to move. With a flexible rate, it is the price of the currency. With a fixed rate, it is the reserves of the central bank.",
+   "change": "fall=10", "ask": "Demand falls by 10 million dollars a day, and not by 20. Do the reserves last twice as long?",
+   "words": "demand supply fixed flexible exchange rate intervention reserves depreciation",
+   "graphs": {
+    "market": "Demand and supply, with a fixed and with a flexible rate",
+    "reserves": "The reserves, day by day"
+   }},
+  "reserves_and_credit": {"chapter": "appJ", "notebook": "appJ-balance-of-payments-and-exchange-rates", "title": "Reserves and domestic credit",
+   "question": "Why do reserves disappear when a central bank lends to its government?",
+   "idea": "With a fixed exchange rate, people decide how much money they want to hold. When the central bank creates more money through credit, they exchange the rest for foreign money, and the reserves fall.",
+   "change": "g_DC=0.3", "ask": "Credit to the government grows twice as fast. Do the reserves last half as long?",
+   "words": "central bank balance sheet domestic credit budget deficit money fixed exchange rate reserves",
+   "graphs": {
+    "balance sheet": "Credit and reserves, year by year",
+    "path": "The reserves over the years",
+    "years left": "The years that are left, for every growth rate of credit"
+   }},
+  "exchange_rate_regime": {"chapter": "appJ", "notebook": "appJ-balance-of-payments-and-exchange-rates", "title": "A fixed or a flexible exchange rate?",
+   "question": "When is it better to give up a monetary policy of your own?",
+   "idea": "A flexible rate lets the central bank answer shocks at home, but people expect inflation when they do not trust the bank. A fixed rate brings the inflation of the partner country, and larger recessions.",
+   "change": "partner=3", "ask": "The partner country has much larger inflation shocks. Is a fixed rate to its currency still the better choice?",
+   "words": "fixed flexible exchange rate credibility inflation bias time inconsistency anchor dollarization peg regime",
+   "graphs": {
+    "losses": "The loss with each regime, for every size of the shocks",
+    "turning point": "Where the two regimes are equal"
+   }},
+  "is_lm": {"chapter": "appK", "notebook": "appK-the-mundell-fleming-model-and-exchange-rate-crises", "title": "The IS-LM model",
+   "question": "What stops a boom when the central bank does nothing?",
+   "idea": "A higher interest rate lowers investment, and a higher output needs more money. When the quantity of money is fixed, a boom raises the interest rate, and this takes away a part of the boom.",
+   "change": "a=4", "ask": "Demand rises by 4 percent, and the quantity of money stays the same. Does output rise as much as with a fixed interest rate?",
+   "words": "IS LM goods market money market crowding out fiscal policy monetary policy Hicks",
+   "graphs": {
+    "diagram": "The IS curve and the LM curve",
+    "goods market": "The goods market alone",
+    "money market": "The money market alone"
+   }},
+  "mundell_fleming": {"chapter": "appK", "notebook": "appK-the-mundell-fleming-model-and-exchange-rate-crises", "title": "The Mundell-Fleming model",
+   "question": "Why does the same policy work in one country and fail in another?",
+   "idea": "Money moves freely between countries, so the interest rate has to be equal to the one abroad. With a fixed exchange rate, a tax cut works, and monetary policy does not. With a flexible rate, it is the other way around.",
+   "start": "\"flexible\"", "change": "a=4", "ask": "The government cuts taxes, and the exchange rate is flexible. Does output rise?",
+   "words": "IS LM BP capital mobility fixed flexible exchange rate trilemma fiscal policy monetary policy devaluation",
+   "graphs": {
+    "diagram": "IS, LM, and the external balance",
+    "external balance": "The external balance for every mobility of capital",
+    "mobility": "Fiscal and monetary policy between a closed and an open economy",
+    "rules": "Four shocks and three rules of the central bank"
+   }},
+  "overshooting": {"chapter": "appK", "notebook": "appK-the-mundell-fleming-model-and-exchange-rate-crises", "title": "Overshooting of the exchange rate",
+   "question": "Why does a currency fall by more than prices ever rise?",
+   "idea": "Prices in shops need years to adjust, and the exchange rate needs seconds. So after an increase of money, the currency first falls too far, and then it slowly becomes stronger again.",
+   "change": "n=5", "ask": "Prices need five years to adjust, and not three. Does the currency lose more in the end, or only on the first day?",
+   "words": "Dornbusch exchange rate volatility sticky prices interest parity money depreciation",
+   "graphs": {
+    "path": "The exchange rate and prices over the years",
+    "speed of prices": "The fall on the first day, for every speed of prices"
+   }},
+  "speculative_attack": {"chapter": "appK", "notebook": "appK-the-mundell-fleming-model-and-exchange-rate-crises", "title": "Crisis 1: a speculative attack",
+   "question": "Why do reserves disappear in one day, before they are gone?",
+   "idea": "Credit to the government uses up the reserves year after year, and everybody can see it. People do not wait until the end. They buy the remaining reserves on one day, and the fixed rate is gone.",
+   "change": "psi=4", "ask": "People react twice as strongly when the currency begins to lose value. Does the attack come earlier or later?",
+   "words": "currency crisis first generation Krugman Flood Garber shadow exchange rate fixed rate budget deficit reserves",
+   "graphs": {
+    "attack": "The reserves and the exchange rate around the attack",
+    "reserves": "The reserves alone",
+    "exchange rate": "The fixed rate and its shadow rate",
+    "date": "The date of the attack for every growth rate of credit"
+   }},
+  "defend_or_quit": {"chapter": "appK", "notebook": "appK-the-mundell-fleming-model-and-exchange-rate-crises", "title": "Crisis 2: defend or quit",
+   "question": "Can fear alone end a fixed exchange rate?",
+   "idea": "A high interest rate defends the fixed rate, but it lowers output. When people fear a devaluation, the defense becomes more expensive, and the government may give up. Then the fear was right.",
+   "change": "a=-1", "ask": "The recession is smaller: demand is 1 percent below normal, and not 3. Can fear still end the fixed rate?",
+   "words": "currency crisis second generation Obstfeld self-fulfilling expectations devaluation multiple equilibria beliefs",
+   "graphs": {
+    "zones": "Three zones: safe, fragile, and doomed"
+   }},
+  "sudden_stop": {"chapter": "appK", "notebook": "appK-the-mundell-fleming-model-and-exchange-rate-crises", "title": "Crisis 3: a sudden stop",
+   "question": "What happens when foreign lenders leave from one day to the next?",
+   "idea": "Without new loans, the deficit in the current account has to disappear at once. With a fixed rate, only a deep recession can do this. With a flexible rate, a weaker currency can do it.",
+   "change": "s=6", "ask": "Foreign loans of 6 percent of output end, and not of 3. How much deeper is the recession with a fixed rate?",
+   "words": "currency crisis capital flows current account reversal Calvo recession lenders openness real data",
+   "real": "pm.sudden_stop(country=\"Mexico\", year=1995).plot(\"data\")",
+   "graphs": {
+    "rules": "One stop and three rules of the central bank",
+    "openness": "The recession for every share of imports"
+   }},
+  "required_depreciation": {"chapter": "appK", "notebook": "appK-the-mundell-fleming-model-and-exchange-rate-crises", "title": "How far does a currency have to fall?",
+   "question": "Why would the same stop hurt Argentina more than Chile?",
+   "idea": "When foreign lending stops, people have to buy fewer traded goods. The larger the part that lenders paid, the more expensive these goods have to become, so the real exchange rate falls further.",
+   "change": "omega=0.9", "ask": "People pay 90 percent of their traded goods with their own income, and not 66 percent. Does the real exchange rate fall by more or by less?",
+   "words": "sudden stop real exchange rate traded goods nontraded Calvo Izquierdo Talvi Argentina Chile real data",
+   "real": "pm.required_depreciation(country=\"Chile\").plot()",
+   "graphs": {
+    "diagram": "The real depreciation for every share, and five countries in 1998"
+   }},
+  "debt_in_foreign_money": {"chapter": "appK", "notebook": "appK-the-mundell-fleming-model-and-exchange-rate-crises", "title": "Crisis 4: debts in foreign money",
+   "question": "When does a weaker currency hurt a country?",
+   "idea": "Firms and banks that owe dollars become poorer when the currency falls. Lenders then ask for a higher premium, and the currency falls further. So the same country can be calm, or in a crisis.",
+   "change": "h=6", "ask": "Firms can carry losses of 6 percent of GDP before lenders notice, and not of 3. Is the crisis still possible?",
+   "words": "currency crisis third generation balance sheet currency mismatch Asia 1997 dollar debt risk premium",
+   "graphs": {
+    "feedback": "The fall that feeds itself: a calm outcome and a crisis",
+    "debt": "When a weaker currency begins to hurt"
    }}
  },
  "commands": [

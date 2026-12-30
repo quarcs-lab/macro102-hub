@@ -4,6 +4,9 @@
     python3 scripts/refresh_pymacro102.py --library ../pymacro102
     python3 scripts/build_site.py && python3 scripts/check_site.py
 
+Some functions of pm.facts read files of the book from the internet. When GitHub answers "too many requests", give the script a copy
+of the folder data/ of macro102-site: PYMACRO102_DATA=file:///path/to/macro102-site/data/ python3 scripts/refresh_pymacro102.py ...
+
 It reads data/pymacro102/page.json (the words and the code, written by hand) and writes
   data/pymacro102/library.json   the version, the names, the numbers, and the lessons of the library
   assets/pymacro102/*.html       the live graphs, exactly as pm.save() writes them
@@ -63,7 +66,7 @@ def beside(graphs):
             found = re.search(pattern, words)
             if not found: raise SystemExit(f'{g["id"]}: the words below the graph no longer say "{pattern}"')
             return found[1]
-        out[g['id']] = {**graph(value, g['id']), 'values': {k: f"{eval(v, {'pm': pm, 'said': said, 'float': float}):.{g['digits']}f}" for k, v in g['values'].items()}}
+        out[g['id']] = {**graph(value, g['id']), 'values': {k: f"{eval(v, {'pm': pm, 'said': said, 'float': float}):.{g['digits'] if isinstance(g['digits'], int) else g['digits'][k]}f}" for k, v in g['values'].items()}}
         if 'check' in g and not eval(g['check'], {'pm': pm}): problems.append(f'{g["id"]}: the sentence of the page is no longer true ({g["check"]})')
     return out
 
@@ -160,7 +163,7 @@ for n in found:
     if not hasattr(pm.learn, n): problems.append(f'pm.learn.{n}() does not exist')
     for f in [f"notebooks/{card['notebook']}.ipynb", f'notebooks/reference/{n}.ipynb', f'notebooks/reference/learn-{n}.ipynb']:
         if not (LIB / f).is_file(): problems.append(f'pm.{n}(): {f} is not in the library')
-    library['models'][n] = graphs + ['data'] * (n in GLANCE)
+    library['models'][n] = graphs + ['data'] * ('data' in type(getattr(pm, n)()).graphs)   # a few models take numbers from the data and have no such graph
 # the lessons of the library's website: the title, the words of the card, and the models of each one
 import importlib.util
 spec = importlib.util.spec_from_file_location('pm_lessons', LIB / 'tools/lessons.py')

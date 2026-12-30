@@ -423,9 +423,10 @@
       if (free) html = html.replace(/ = \u27e6![^\u27e7]+\u27e7$/, "");   // the equation of a whole line: letters on the axes stay letters
       const v = this.state.year === null ? this.engine.run(this.state.now) : this.engine.path(this.state.now, this.state.year)[this.state.year];
       const changed = this.moved("any");
-      return html.replace(/\u27e6(!?)(.+?)\u27e7/g, (_, last, i) => {
+      return html.replace(/\u27e6(!?)(.+?)\u27e7/g, (_, last, letter) => {
+        const [i, never] = letter.split("|");
         if (free && (free.includes(i) || !(i in this.state.now))) return "<i>" + i + "</i>";
-        const s = show(v[i]);
+        const s = never && !Number.isFinite(v[i]) ? never : show(v[i]);   // reserves that nobody uses last for ever: \u221e
         return "<b" + (changed.includes(i) ? ' class="moved ' + (this.kinds[i] || "") + '"' : "") + ">" + (s[0] === "\u2212" && !last ? "(" + s + ")" : s) + "</b>";
       });
     }
