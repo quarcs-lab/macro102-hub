@@ -4,13 +4,13 @@
  "files": [
   {
    "path": "ai/book.json",
-   "bytes": 1242232,
-   "sha256": "af36f3517033252a1075e4628dc7e1a84eea3f5e1ec91fd5868409094c4b8f77"
+   "bytes": 1240741,
+   "sha256": "cf84d9b74b0b2acabee5b618d110d4a22a6de19a603239f3004e92bee4d9d299"
   },
   {
    "path": "ai/chunks.json",
-   "bytes": 5229585,
-   "sha256": "003282607d0cf233c4729d7013f6ec31fa111aa7fc5c9a5dcbcccc52418d1a4f"
+   "bytes": 5229496,
+   "sha256": "c084cd55295b6df290c3c50078851264221f6575b9932e8109840bd1f2eca220"
   },
   {
    "path": "ai/concepts.json",
@@ -1839,8 +1839,8 @@
   },
   {
    "path": "ai/macro102-knowledge-pack.zip",
-   "bytes": 5476243,
-   "sha256": "e0b590869d0272883d72fab0823dcd6643fc2a0cbb63ed892d306205162e78fc"
+   "bytes": 5476218,
+   "sha256": "df38e0feb178a9a09ca24ee4b9095d427b09df4969d7e570cdcfc71955e6398f"
   },
   {
    "path": "ai/md/appA-code.md",
@@ -3124,8 +3124,8 @@
   },
   {
    "path": "ai/md/preface.md",
-   "bytes": 42534,
-   "sha256": "5acef63c76ed1ac56be26636023fddb3efc88177650b1c39d9380d6d4e35bea1"
+   "bytes": 42445,
+   "sha256": "0c2a78f288ed316826104e33b0d394de3722b8a97b8f88d1f8eac54dabe7847d"
   },
   {
    "path": "ai/quiz/ch01.json",

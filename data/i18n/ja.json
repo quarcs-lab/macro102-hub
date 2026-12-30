@@ -155,7 +155,6 @@
   "open_notebook": "AIノートブックを開く",
   "slides": "スライド",
   "quiz": "クイズ",
-  "interactive_slides": "インタラクティブ<wbr>スライド",
   "video": "動画解説",
   "minutes": "{n}分・英語",
   "minutes_own": "{n}分・日本語",
@@ -410,5 +409,5 @@
    "of": "$1 / $2"
   }
  },
- "source_sha256": "fe6717547057969ea2b52361861719b570d71683c5a66bb7de5bc7d436056b51"
+ "source_sha256": "447fbac4f42b0b0cf3a1e14c8532b2467cd5fd411adc9e9560057174d0193e8e"
 }

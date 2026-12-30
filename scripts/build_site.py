@@ -194,8 +194,9 @@ def home(lang):
    controls=re.search(r'data-podcast-toggle aria-expanded="false" aria-controls="[^"]+"',player).group(0)
    media+=f'<button type="button" class="chapter-action act-media act-podcast" {controls}><span class="act-chip">{icon("podcast")}</span><span class="act-text">{S["listen"]}<small>{length}</small></span><span class="act-mark">{icon("open")}</span></button>'
   tools=[action(kind,kind,K[key],r['apps'][app]['url']) for app,kind,key in [('data','data','data_apps'),('model','figure','figure_apps')] if app in r['apps']]
-  if r.get('slides'): tools.append(action('slides','slides',K['slides'],r['slides']))
-  if r.get('ahaslides'): tools.append(action('live','live',K['interactive_slides'],r['ahaslides']))   # the AhaSlides deck (/write-ahaslides)
+  # one slides button (user decision, 2026-12-31): the class version of the deck (?core); its title slide has the buttons to the
+  # class notebook and to the full deck. The hub does not link to AhaSlides.
+  if r.get('slides'): tools.append(action('slides','slides',K['slides'],r['slides']+'?core'))
   if r.get('quiz'): tools.append(action('quiz','quiz',K['quiz'],r['quiz']))   # the chapter quiz (/write-quiz)
   links=f'<div class="chapter-actions"><div class="act-row">{main}</div>'+(f'<div class="act-row">{media}</div>' if media else '')+(f'<div class="act-tools act-tools-{len(tools)}">{"".join(tools)}</div>' if tools else '')+'</div>'
   if player:
