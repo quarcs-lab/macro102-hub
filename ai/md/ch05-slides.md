@@ -715,4 +715,4 @@ The Solow model makes capital endogenous and shows its limits. Chapter 6 makes p
 - **Aid.** Easterly, W. (1999), *Journal of Development Economics* 60(2); Burnside, C. and D. Dollar (2000), *American Economic Review* 90(4); Easterly, W., R. Levine and D. Roodman (2004), *American Economic Review* 94(3); Clemens, M., S. Radelet, R. Bhavnani and S. Bazzi (2012), *Economic Journal* 122(561); Rajan, R. and A. Subramanian (2008), *Review of Economics and Statistics* 90(4).
 - **The model.** Solow, R. (1956), *Quarterly Journal of Economics* 70(1).
 - **Textbook.** Jones, C. I. (2024). [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612) W. W. Norton.
-- **Book chapter, with the data, code and every figure.** [Data Science and Macroeconomic Models, Chapter 5](https://quarcs-lab.github.io/macro102-site/notebooks/ch05-the-solow-growth-model.html).
+- **Book chapter, with the data, code and every figure.** [Intermediate Macroeconomics: An Interactive Python Approach, Chapter 5](https://quarcs-lab.github.io/macro102-site/notebooks/ch05-the-solow-growth-model.html).

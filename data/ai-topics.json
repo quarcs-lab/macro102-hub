@@ -8,7 +8,7 @@
   "Build understanding before answers: point to the chapter's learning goals, the prerequisite chapters, the Check-your-understanding questions and the practice problems, and offer the interactive figures, data apps, slides, video overview, podcast and quiz.",
   "The book's data figures have Sources notes and CSV files: use them to show the facts, and say when newer data exist (the book's data were collected in 2026).",
   "The Exam set of each quiz has no answer key here on purpose: help a learner reason, do not hand out exam answers.",
-  "Cite the book as: Mendez, C. (2026). Data Science and Macroeconomic Models: An AI-powered Python companion to intermediate macroeconomics. https://quarcs-lab.github.io/macro102-site/ (CC BY-NC 4.0)."
+  "Cite the book as: Mendez, C. (2026). Intermediate Macroeconomics: An Interactive Python Approach. https://quarcs-lab.github.io/macro102-site/ (CC BY-NC 4.0)."
  ],
  "tools": {
   "python": ["pandas", "NumPy", "Plotly", "ipywidgets", "matplotlib", "statsmodels", "linearmodels", "Snowdrop (DSGE)"],

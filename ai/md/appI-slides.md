@@ -1464,7 +1464,7 @@ The thesis of the appendix and of the mind map. The Smets–Wouters model joins 
 - **Parameters.** The posterior mode of Smets and Wouters (2007, Table 1), from the mode file of Pfeifer's replication ([github.com/JohannesPfeifer/DSGE_mod](https://github.com/JohannesPfeifer/DSGE_mod)).
 - **Model file.** `supplements/models/COVID19/sw_model.yaml` in Snowdrop, with the equation-(8) factor restored (Del Negro and Schorfheide, 2012).
 - **Software.** Snowdrop, commit 47a63b2 of 3 October 2026, [github.com/gumilevskij/Framework](https://github.com/gumilevskij/Framework) (GNU GPL).
-- **Book appendix.** [Data Science and Macroeconomic Models, Appendix I: The DSGE Model of Smets and Wouters](https://quarcs-lab.github.io/macro102-site/notebooks/appI-the-dsge-model-of-smets-and-wouters.html).
+- **Book appendix.** [Intermediate Macroeconomics: An Interactive Python Approach, Appendix I: The DSGE Model of Smets and Wouters](https://quarcs-lab.github.io/macro102-site/notebooks/appI-the-dsge-model-of-smets-and-wouters.html).
 
 ## Sources: research cited 
 

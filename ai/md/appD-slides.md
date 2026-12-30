@@ -473,7 +473,7 @@ The thesis of the appendix and of the mind map. Accounting splits output into wh
 - **Growth accounting method.** The [Growth Atlas](https://growthatlas.org/#/method), PWT growth accounting 1990–2023; our numbers reproduce it.
 - **Development accounting method.** Caunedo, J. (2021), [STEG Lecture 2: income accounting](https://github.com/julicaunedo/STEG_Lecture2), Stata code, translated to Python.
 - **Live charts (eight).** Built for this deck with the notebook's own functions (`growth_accounting`, `dev_accounting`, `relative_to_us`, `success`); each menu offers every economy with data.
-- **Book appendix.** [Data Science and Macroeconomic Models, Appendix D: Growth and Development Accounting](https://quarcs-lab.github.io/macro102-site/notebooks/appD-growth-and-development-accounting.html).
+- **Book appendix.** [Intermediate Macroeconomics: An Interactive Python Approach, Appendix D: Growth and Development Accounting](https://quarcs-lab.github.io/macro102-site/notebooks/appD-growth-and-development-accounting.html).
 
 ## Sources: research cited 
 

@@ -671,4 +671,4 @@ The production model takes capital as given. The Solow model of Chapter 5 explai
 - **Reform.** Lau, L., Y. Qian and G. Roland (2000), *Journal of Political Economy* 108(1); Roland, G. (2000), *Transition and Economics*, MIT Press; Sachs, J. and W. T. Woo (1994), *Economic Policy* 9(18); Shleifer, A. and D. Treisman (2005), *Journal of Economic Perspectives* 19(1); Stiglitz, J. (2002), *Globalization and Its Discontents*, Norton.
 - **The residual.** Abramovitz, M. (1956), *American Economic Review* 46(2).
 - **Textbook.** Jones, C. I. (2024). [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612) W. W. Norton.
-- **Book chapter, with the data, code and every figure.** [Data Science and Macroeconomic Models, Chapter 4](https://quarcs-lab.github.io/macro102-site/notebooks/ch04-a-model-of-production.html).
+- **Book chapter, with the data, code and every figure.** [Intermediate Macroeconomics: An Interactive Python Approach, Chapter 4](https://quarcs-lab.github.io/macro102-site/notebooks/ch04-a-model-of-production.html).

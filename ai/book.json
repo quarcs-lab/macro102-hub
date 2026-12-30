@@ -1,11 +1,11 @@
 {
- "title": "Data Science and Macroeconomic Models",
- "subtitle": "An AI-powered Python companion to intermediate macroeconomics",
+ "title": "Intermediate Macroeconomics",
+ "subtitle": "An Interactive Python Approach",
  "author": "Carlos Mendez",
  "license": "CC BY-NC 4.0",
  "url": "https://quarcs-lab.github.io/macro102-site/",
  "hub": "https://quarcs-lab.github.io/macro102-hub/",
- "built": "2026-12-24",
+ "built": "2026-12-30",
  "follows": "Charles I. Jones, Macroeconomics, 6th edition (2024); the companion is original text, not affiliated with the textbook",
  "islandia": "Islandia is the book's running example: a small imaginary island country that every chapter follows through its model. Mainland is its trading partner (Chapters 19-20), and the Bank of Islandia is its central bank (Chapters 12-14). Numbers about Islandia are illustrations of a model, not data about a real country.",
  "how_to_use": [
@@ -16,7 +16,7 @@
   "Build understanding before answers: point to the chapter's learning goals, the prerequisite chapters, the Check-your-understanding questions and the practice problems, and offer the interactive figures, data apps, slides, video overview, podcast and quiz.",
   "The book's data figures have Sources notes and CSV files: use them to show the facts, and say when newer data exist (the book's data were collected in 2026).",
   "The Exam set of each quiz has no answer key here on purpose: help a learner reason, do not hand out exam answers.",
-  "Cite the book as: Mendez, C. (2026). Data Science and Macroeconomic Models: An AI-powered Python companion to intermediate macroeconomics. https://quarcs-lab.github.io/macro102-site/ (CC BY-NC 4.0)."
+  "Cite the book as: Mendez, C. (2026). Intermediate Macroeconomics: An Interactive Python Approach. https://quarcs-lab.github.io/macro102-site/ (CC BY-NC 4.0)."
  ],
  "parts": [
   {

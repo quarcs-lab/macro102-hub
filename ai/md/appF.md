@@ -1,4 +1,4 @@
-<!-- F. Augmented Solow Growth Model — from "Data Science and Macroeconomic Models" by Carlos Mendez, https://quarcs-lab.github.io/macro102-site/ (CC BY-NC 4.0). Web page: https://quarcs-lab.github.io/macro102-site/notebooks/appF-augmented-solow-growth-model.html -->
+<!-- F. Augmented Solow Growth Model — from "Intermediate Macroeconomics: An Interactive Python Approach" by Carlos Mendez, https://quarcs-lab.github.io/macro102-site/ (CC BY-NC 4.0). Web page: https://quarcs-lab.github.io/macro102-site/notebooks/appF-augmented-solow-growth-model.html -->
 
 # F. Augmented Solow Growth Model
 

@@ -512,6 +512,6 @@ One line per group of live figures, in deck order. All charts are the appendix n
 - Patel, D., J. Sandefur and A. Subramanian (2021). [The New Era of Unconditional Convergence](https://doi.org/10.1016/j.jdeveco.2021.102687). *Journal of Development Economics* 152.
 - Becker, S. O., P. H. Egger and M. von Ehrlich (2010). [Going NUTS](https://doi.org/10.1016/j.jpubeco.2010.06.006). *Journal of Public Economics* 94; (2013) [Absorptive Capacity](https://doi.org/10.1257/pol.5.4.29). *AEJ: Economic Policy* 5(4).
 - Feenstra, R. C., R. Inklaar and M. P. Timmer (2015). [The Next Generation of the Penn World Table](https://doi.org/10.1257/aer.20130954). *American Economic Review* 105(10).
-- **Book appendix.** [Data Science and Macroeconomic Models, Appendix E](https://quarcs-lab.github.io/macro102-site/notebooks/appE-growth-and-convergence-across-countries.html) (with the Colab notebook). Textbook: Jones, C. I. (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612), Chapter 5.
+- **Book appendix.** [Intermediate Macroeconomics: An Interactive Python Approach, Appendix E](https://quarcs-lab.github.io/macro102-site/notebooks/appE-growth-and-convergence-across-countries.html) (with the Colab notebook). Textbook: Jones, C. I. (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612), Chapter 5.
 
 Every study cited on the slides and in the notes, with links. Students who want more should start with Barro and Sala-i-Martin (1992) and Mankiw, Romer and Weil (1992); Appendix F follows the latter.

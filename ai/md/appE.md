@@ -1,4 +1,4 @@
-<!-- E. Growth and Convergence Across Countries — from "Data Science and Macroeconomic Models" by Carlos Mendez, https://quarcs-lab.github.io/macro102-site/ (CC BY-NC 4.0). Web page: https://quarcs-lab.github.io/macro102-site/notebooks/appE-growth-and-convergence-across-countries.html -->
+<!-- E. Growth and Convergence Across Countries — from "Intermediate Macroeconomics: An Interactive Python Approach" by Carlos Mendez, https://quarcs-lab.github.io/macro102-site/ (CC BY-NC 4.0). Web page: https://quarcs-lab.github.io/macro102-site/notebooks/appE-growth-and-convergence-across-countries.html -->
 
 # E. Growth and Convergence Across Countries
 

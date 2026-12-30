@@ -64,7 +64,7 @@ for item in sorted(japanese['episodes'],key=lambda item:item['chapter']):
   'return_url':f'podcasts-ja.html#chapter-{item["chapter"]}',
   'image':{'src':item['artwork'],'alt':f'第{item["chapter"]}章のマインドマップ'},
   'note':'AI-generated Japanese narration. Transcript timing is approximate.'})
-config={'site_title':'Data Science & Macroeconomics','integration_page':'podcasts.html','launch_label':'Listen AI Podcast','narration_label':'AI podcast','episodes':episodes}
+config={'site_title':'Intermediate Macroeconomics','integration_page':'podcasts.html','launch_label':'Listen AI Podcast','narration_label':'AI podcast','episodes':episodes}
 (ROOT/'player-config.json').write_text(json.dumps(config,indent=2)+'\n')
 subprocess.run([sys.executable,str(a.player_skill/'scripts/build_player.py'),'--config',str(ROOT/'player-config.json'),'--root',str(ROOT),'--check'],check=True)
 subprocess.run([sys.executable,str(a.player_skill/'scripts/build_player.py'),'--config',str(ROOT/'player-config.json'),'--root',str(ROOT)],check=True)

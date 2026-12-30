@@ -806,7 +806,7 @@ This chapter took consumption as given and let it carry the future into today's 
 - **Figs. 2 to 8, the labor market with shocks, sticky wages and sticky prices.** Our own model figures with illustrative values; adapted from Figs. 15.2 to 15.8 in Jones (2024).
 - **Figs. 9 and 10, good news.** Adapted from Figs. 15.14 and 15.15 in Jones (2024), the worked solution to its Exercise 1.
 - **Impulse responses.** Smets, F. and R. Wouters (2007), a Bayesian estimated DSGE model of the U.S. economy, *American Economic Review* 97(3), as reported in Figs. 15.9 to 15.13 of Jones (2024).
-- **Textbook.** Jones, C. I. (2024). [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612) W. W. Norton. **Book chapter**, with the data, code and every figure: [Data Science and Macroeconomic Models, Chapter 15](https://quarcs-lab.github.io/macro102-site/notebooks/ch15-dsge-models-the-frontier-of-business-cycle-research.html).
+- **Textbook.** Jones, C. I. (2024). [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612) W. W. Norton. **Book chapter**, with the data, code and every figure: [Intermediate Macroeconomics: An Interactive Python Approach, Chapter 15](https://quarcs-lab.github.io/macro102-site/notebooks/ch15-dsge-models-the-frontier-of-business-cycle-research.html).
 
 ## Sources: research cited 
 

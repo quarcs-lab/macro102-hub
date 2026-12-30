@@ -1,4 +1,4 @@
-<!-- G. Growth and Institutions — from "Data Science and Macroeconomic Models" by Carlos Mendez, https://quarcs-lab.github.io/macro102-site/ (CC BY-NC 4.0). Web page: https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html -->
+<!-- G. Growth and Institutions — from "Intermediate Macroeconomics: An Interactive Python Approach" by Carlos Mendez, https://quarcs-lab.github.io/macro102-site/ (CC BY-NC 4.0). Web page: https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html -->
 
 # G. Growth and Institutions
 

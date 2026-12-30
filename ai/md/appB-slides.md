@@ -1466,4 +1466,4 @@ The thesis of the appendix. The code is the easy part; the habits make the resul
 - **Data archives and standards.** [DataverseNL](https://dataverse.nl/) (Penn World Table and Maddison files); [SDMX](https://sdmx.org/) (Statistical Data and Metadata eXchange).
 - **Further reading.** QuantEcon, [Python Programming for Economics and Finance](https://python-programming.quantecon.org/).
 - **Textbook.** Jones, C. I. (2024). [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612) W. W. Norton. The data topics are those of Chapters 2–4, 7–9, 12 and 20.
-- **Book appendix, with the code and every figure.** [Data Science and Macroeconomic Models, Appendix B](https://quarcs-lab.github.io/macro102-site/notebooks/appB-accessing-macroeconomic-data-with-python.html).
+- **Book appendix, with the code and every figure.** [Intermediate Macroeconomics: An Interactive Python Approach, Appendix B](https://quarcs-lab.github.io/macro102-site/notebooks/appB-accessing-macroeconomic-data-with-python.html).
