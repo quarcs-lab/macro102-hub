@@ -4,13 +4,13 @@
  "files": [
   {
    "path": "ai/book.json",
-   "bytes": 1241548,
-   "sha256": "69ddb000ff51ba3297d38c50f5d92e934faa98ff47495b3d5cb83abdf71a9b8d"
+   "bytes": 1242232,
+   "sha256": "af36f3517033252a1075e4628dc7e1a84eea3f5e1ec91fd5868409094c4b8f77"
   },
   {
    "path": "ai/chunks.json",
-   "bytes": 5228379,
-   "sha256": "e9bb1dda5267acb0c91116fcb541b9d34b2d1b3ab7ca505e89e39867714c75ba"
+   "bytes": 5228347,
+   "sha256": "3c9d8c0c17c6f8dba5738ef7eba7f1090eaac018442c7f76008f1a60ee0daf35"
   },
   {
    "path": "ai/concepts.json",
@@ -1839,8 +1839,8 @@
   },
   {
    "path": "ai/macro102-knowledge-pack.zip",
-   "bytes": 5231563,
-   "sha256": "59e5358595af5d15162a730df323ea5d797583f6d449291991378b12a8195b65"
+   "bytes": 5279330,
+   "sha256": "ab4bd8d68e2b0c8f15311bf9276af61424fb1f298bc24ea6c074c642f7eb3141"
   },
   {
    "path": "ai/md/appA-code.md",
@@ -2028,6 +2028,11 @@
    "sha256": "420673ed2c622ce3e832bce89c014a6a28156b6068445749ccf662dbf578e508"
   },
   {
+   "path": "ai/md/appJ-slides.md",
+   "bytes": 51867,
+   "sha256": "9ed73ef1d18f68b504fd656f604a3643d9178c91c841b74ac6c03fada5383311"
+  },
+  {
    "path": "ai/md/appJ.md",
    "bytes": 90438,
    "sha256": "c26288c541c2e2a472c7ead9b84d903884b3cef4b3e0754881d8f93f4906f6b6"
@@ -2036,6 +2041,11 @@
    "path": "ai/md/appK-code.md",
    "bytes": 48275,
    "sha256": "3ff8050657d70063bf2709aeaf4a1e59ead08041eb6d548cacfe53b11064b33c"
+  },
+  {
+   "path": "ai/md/appK-slides.md",
+   "bytes": 84308,
+   "sha256": "d1172abdea13722154bb8f302df0630a9e41c9064414005e56684b2ebd25614b"
   },
   {
    "path": "ai/md/appK.md",
@@ -3114,8 +3124,8 @@
   },
   {
    "path": "ai/md/preface.md",
-   "bytes": 42566,
-   "sha256": "15ec531fa0ed9eee1686c9b67d1f20b60d081f85e069f47dbe3f4e838be870a1"
+   "bytes": 42534,
+   "sha256": "5acef63c76ed1ac56be26636023fddb3efc88177650b1c39d9380d6d4e35bea1"
   },
   {
    "path": "ai/quiz/ch01.json",
@@ -3224,8 +3234,8 @@
   },
   {
    "path": "llms.txt",
-   "bytes": 35387,
-   "sha256": "56ee0b80960fb68c00a26c9ae8b2e048206b5aa75bf8b1c84cccdbd22d46070f"
+   "bytes": 35551,
+   "sha256": "44a40ff3ecaafa6a44d884cb4b7a3d1411e2c0087c7bfd131b5323aeec5fb6fd"
   },
   {
    "path": "llms-full.txt",

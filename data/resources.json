@@ -931,7 +931,8 @@
     "book": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html",
     "colab": "https://colab.research.google.com/github/quarcs-lab/macro102-site/blob/main/notebooks/appJ-balance-of-payments-and-exchange-rates.ipynb",
     "preview": "assets/previews/appJ.jpg",
-    "apps": {}
+    "apps": {},
+    "slides": "https://quarcs-lab.github.io/macro102-site/slides/appJ/"
   },
   {
     "id": "appK",
@@ -942,6 +943,7 @@
     "book": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html",
     "colab": "https://colab.research.google.com/github/quarcs-lab/macro102-site/blob/main/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.ipynb",
     "preview": "assets/previews/appK.jpg",
-    "apps": {}
+    "apps": {},
+    "slides": "https://quarcs-lab.github.io/macro102-site/slides/appK/"
   }
 ]

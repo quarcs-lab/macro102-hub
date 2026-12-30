@@ -171,7 +171,7 @@
  },
  "appendices_summary_html": "<strong>Once apéndices</strong><small>Python, datos, herramientas matemáticas y extensiones de investigación</small>",
  "empty": "Ningún capítulo o apéndice coincide. Prueba otra búsqueda u otro tema.",
- "curriculum_credit": "Cada capítulo y los apéndices A a I tienen un mapa mental y diapositivas de clase. Los 21 capítulos tienen pódcasts generados con IA. Están traducidas esta página, la del cuaderno de IA Gemini y la síntesis de cada caso del Resumen macro; los capítulos, las apps, los videos y los pódcasts están en inglés.",
+ "curriculum_credit": "Cada capítulo y cada apéndice tiene diapositivas de clase. Cada capítulo y los apéndices A a I tienen además un mapa mental. Los 21 capítulos tienen pódcasts generados con IA. Están traducidas esta página, la del cuaderno de IA Gemini y la síntesis de cada caso del Resumen macro; los capítulos, las apps, los videos y los pódcasts están en inglés.",
  "listen": "Escucha el pódcast",
  "groups": {
   "Foundations": "Fundamentos",
@@ -405,5 +405,5 @@
    "of": "$1 de $2"
   }
  },
- "source_sha256": "1b810b9876a73d202e0e61a55086e9a55e03e5994519e78c08c61d3c93ede425"
+ "source_sha256": "fe6717547057969ea2b52361861719b570d71683c5a66bb7de5bc7d436056b51"
 }

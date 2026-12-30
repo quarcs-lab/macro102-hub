@@ -19661,7 +19661,8 @@
    "markdown": "https://quarcs-lab.github.io/macro102-hub/ai/md/appJ.md",
    "resources": {
     "chapter page": "https://quarcs-lab.github.io/macro102-site/notebooks/appJ-balance-of-payments-and-exchange-rates.html",
-    "AI Notebook": "https://colab.research.google.com/github/quarcs-lab/macro102-site/blob/main/notebooks/appJ-balance-of-payments-and-exchange-rates.ipynb"
+    "AI Notebook": "https://colab.research.google.com/github/quarcs-lab/macro102-site/blob/main/notebooks/appJ-balance-of-payments-and-exchange-rates.ipynb",
+    "Lecture Slides": "https://quarcs-lab.github.io/macro102-site/slides/appJ/"
    },
    "learning_goals": [
     "record any international transaction with two entries, and read a real balance of payments table;",
@@ -20294,8 +20295,13 @@
      "ch08"
     ]
    },
+   "slides": {
+    "deck": "https://quarcs-lab.github.io/macro102-site/slides/appJ/",
+    "markdown": "https://quarcs-lab.github.io/macro102-hub/ai/md/appJ-slides.md"
+   },
    "materials": {
     "code": "https://quarcs-lab.github.io/macro102-hub/ai/md/appJ-code.md",
+    "lecture slides": "https://quarcs-lab.github.io/macro102-hub/ai/md/appJ-slides.md",
     "chapter text": "https://quarcs-lab.github.io/macro102-hub/ai/md/appJ.md"
    },
    "introduction": "Read a balance of payments, and see how a central bank defends a fixed exchange rate. Test the debt and the reserves of real countries, and compare fixed and flexible rates."
@@ -20309,7 +20315,8 @@
    "markdown": "https://quarcs-lab.github.io/macro102-hub/ai/md/appK.md",
    "resources": {
     "chapter page": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html",
-    "AI Notebook": "https://colab.research.google.com/github/quarcs-lab/macro102-site/blob/main/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.ipynb"
+    "AI Notebook": "https://colab.research.google.com/github/quarcs-lab/macro102-site/blob/main/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.ipynb",
+    "Lecture Slides": "https://quarcs-lab.github.io/macro102-site/slides/appK/"
    },
    "learning_goals": [
     "derive the goods market curve, the money market curve, and the external balance curve;",
@@ -21279,8 +21286,13 @@
      "ch13"
     ]
    },
+   "slides": {
+    "deck": "https://quarcs-lab.github.io/macro102-site/slides/appK/",
+    "markdown": "https://quarcs-lab.github.io/macro102-hub/ai/md/appK-slides.md"
+   },
    "materials": {
     "code": "https://quarcs-lab.github.io/macro102-hub/ai/md/appK-code.md",
+    "lecture slides": "https://quarcs-lab.github.io/macro102-hub/ai/md/appK-slides.md",
     "chapter text": "https://quarcs-lab.github.io/macro102-hub/ai/md/appK.md"
    },
    "introduction": "Build the Mundell–Fleming model step by step in Python. Change one part at a time to obtain four types of crisis, then read ten real cases, from Mexico in 1982 to Bolivia in 2026."

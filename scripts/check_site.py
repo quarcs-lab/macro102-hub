@@ -31,7 +31,7 @@ for f,doc in pages.items():
   elif u.fragment and dest in pages and urllib.parse.unquote(u.fragment) not in pages[dest].ids:errors.append(f'{f.name}: broken anchor {link}')
 resources=json.loads((R/'data/resources.json').read_text());config=json.loads((R/'player-config.json').read_text())
 assert len(resources)==32
-NEW={'appJ','appK'}   # new appendices: their mind maps and slides come later, so the card shows a figure
+NEW={'appJ','appK'}   # new appendices without a mind map yet: the card shows a figure
 assert sum(ep['id'].startswith('podcast-ch') for ep in config['episodes'])==21
 ja_catalog=json.loads((R/'data/podcasts-ja.json').read_text())
 ja_episodes=[item for item in ja_catalog['episodes'] if item.get('status') in ('publicly_verified','website_ready_spotify_pending')]
@@ -57,7 +57,7 @@ for resource in resources:
  assert resource['id'] in editorial
  assert resource.get('preview') and (R/resource['preview']).is_file(),resource['id']
  for kind in ('mindmap','slides'):
-  assert resource.get(kind) or resource['id'] in NEW,f"{resource['id']} {kind}"
+  assert resource.get(kind) or kind=='mindmap' and resource['id'] in NEW,f"{resource['id']} {kind}"
   if resource.get(kind): assert resource[kind] in home,f"{resource['id']} {kind}"
  if resource.get('quiz'): assert resource['quiz'] in home,resource['id']+' quiz'
  if resource.get('ahaslides'): assert resource['ahaslides'] in home,resource['id']+' interactive slides'
