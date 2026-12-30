@@ -1,7 +1,7 @@
 
 # Preface {.unnumbered}
 
-**Welcome to *Intermediate Macroeconomics: An Interactive Data Science Approach*!** This is an interactive, AI-powered Python book on
+**Welcome to *Intermediate Macroeconomics: An Interactive Python Approach*!** This is an interactive, AI-powered Python book on
 intermediate macroeconomics. It brings real economic data and macroeconomic models together, with Python code you
 can run and change and an AI assistant to help you along the way. Its aim is that you *do* macroeconomics, not only
 read about it: you find the big facts in the data yourself, and then you build, operate and question the models

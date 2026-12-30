@@ -30,7 +30,7 @@ def landing(request):
     url = str(request.base_url).rstrip("/") + "/mcp"
     return HTMLResponse(f"""<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>macro102 MCP server</title><body style="font:16px/1.5 system-ui;max-width:42rem;margin:3rem auto;padding:0 1rem">
-<h1>macro102 MCP server</h1><p>The book <i>Intermediate Macroeconomics: An Interactive Data Science Approach</i> as a learning filter for AI
+<h1>macro102 MCP server</h1><p>The book <i>Intermediate Macroeconomics: An Interactive Python Approach</i> as a learning filter for AI
 assistants. This is a remote MCP server (version {__version__}); its address is</p>
 <pre style="background:#eee;padding:.6rem;overflow:auto">{url}</pre>
 <p>Add it as a custom connector in claude.ai (Settings → Connectors), ChatGPT, or any MCP client. How to use it:

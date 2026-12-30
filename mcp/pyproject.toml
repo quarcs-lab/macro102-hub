@@ -1,7 +1,7 @@
 [project]
 name = "macro102-mcp"
 version = "1.2.2"
-description = "A local MCP server for the book Intermediate Macroeconomics: An Interactive Data Science Approach, by Carlos Mendez: the book as a learning filter for AI assistants"
+description = "A local MCP server for the book Intermediate Macroeconomics: An Interactive Python Approach, by Carlos Mendez: the book as a learning filter for AI assistants"
 readme = "README.md"
 requires-python = ">=3.11"
 authors = [{ name = "Carlos Mendez" }]

@@ -26,7 +26,7 @@ REMOTE = 'https://macro102-mcp.vercel.app/mcp'
 claude_code = f'claude mcp add macro102 -- uvx --from {WHEEL_URL} macro102-mcp'
 desktop = json.dumps({'mcpServers': {'macro102': {'command': 'uvx', 'args': ['--from', WHEEL_URL, 'macro102-mcp']}}}, indent=2)
 vscode = json.dumps({'servers': {'macro102': {'type': 'stdio', 'command': 'uvx', 'args': ['--from', WHEEL_URL, 'macro102-mcp']}}}, indent=2)
-custom = ('You are a study partner for the book "Intermediate Macroeconomics: An Interactive Data Science Approach" '
+custom = ('You are a study partner for the book "Intermediate Macroeconomics: An Interactive Python Approach" '
           'by Carlos Mendez (https://quarcs-lab.github.io/macro102-site/). Its text is in the '
           f'attached knowledge files (or at {HUB}llms-full.txt).\n\n'
           + '\n'.join(f'- {r}' for r in AI_BOOK['how_to_use'])
@@ -95,7 +95,7 @@ def details(title, sub, inner, did):
 body = ('<section class="ai-hero"><div class="shell ai-hero-grid"><div class="ai-hero-copy">'
         '<p class="eyebrow">For AI · MCP connector · llms.txt · knowledge pack</p>'
         '<h1>Ask any AI.<br><span>Learn through the book.</span></h1>'
-        '<p class="ai-hero-lead">Connect ChatGPT, Claude or any AI assistant to <em>Intermediate Macroeconomics: An Interactive Data Science Approach</em>. '
+        '<p class="ai-hero-lead">Connect ChatGPT, Claude or any AI assistant to <em>Intermediate Macroeconomics: An Interactive Python Approach</em>. '
         'Your questions are answered through the book’s chapters, models and data first, and news and web results are '
         'then sorted into that frame, so everything new lands in a structure you already know.</p>'
         '<div class="ai-hero-actions"><a class="button primary" href="#online">Connect in one minute <span aria-hidden="true">→</span></a>'
@@ -291,7 +291,7 @@ body += section('developers', '06', 'FOR DEVELOPERS', 'Everything, open to any t
                 'The details behind the connector: the tools, the files and the code. Open a panel to see it.', dev)
 
 # ------------------------------------------------------------------------------------------------ cite
-cite = ('Mendez, C. (2026). Intermediate Macroeconomics: An Interactive Data Science Approach. '
+cite = ('Mendez, C. (2026). Intermediate Macroeconomics: An Interactive Python Approach. '
         'https://quarcs-lab.github.io/macro102-site/')
 body += section('cite', '07', 'CITE AND REUSE', 'Credit the book.',
                 'The book, its code and these files are CC BY-NC 4.0: free to use, share and adapt for non-commercial purposes, '

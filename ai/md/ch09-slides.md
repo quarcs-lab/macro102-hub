@@ -812,7 +812,7 @@ This chapter set up the short-run frameworks: the gap, the Phillips curve and Ok
 - **Fig. 8, Okun's law.** BLS, unemployment rate ([`UNRATE`](https://fred.stlouisfed.org/series/UNRATE)); CBO, noncyclical rate of unemployment ([`NROUST`](https://fred.stlouisfed.org/series/NROUST)), via FRED; OECD unemployment rate (`UNR`), with our own Hodrick–Prescott trend. Inspired by Fig. 9.8 in Jones (2024).
 - **Models, Figs. 1, 6 and 9.** Short-run output, the Phillips curve and Okun's law follow Sections 9.2 to 9.4 of Jones (2024); the illustrative baseline, the running-total and disinflation-cost derivations and the simulated inflation path are the book chapter's own.
 - **Textbook.** Jones, C. I. (2024). [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612) W. W. Norton.
-- **Book chapter, with the data, code and every figure.** [Intermediate Macroeconomics: An Interactive Data Science Approach, Chapter 9](https://quarcs-lab.github.io/macro102-site/notebooks/ch09-an-introduction-to-the-short-run.html).
+- **Book chapter, with the data, code and every figure.** [Intermediate Macroeconomics: An Interactive Python Approach, Chapter 9](https://quarcs-lab.github.io/macro102-site/notebooks/ch09-an-introduction-to-the-short-run.html).
 
 ## Sources: research cited 
 

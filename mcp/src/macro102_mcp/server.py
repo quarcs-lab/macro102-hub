@@ -1,4 +1,4 @@
-"""The macro102 MCP server (stdio): the book Intermediate Macroeconomics: An Interactive Data Science Approach as a learning filter.
+"""The macro102 MCP server (stdio): the book Intermediate Macroeconomics: An Interactive Python Approach as a learning filter.
 
 Tools in four groups: the learning filter (frame a question or a piece of outside information with the book's models),
 reading the book, practising, and the book's resources (data, slides, podcasts, apps). Every answer links the book's
@@ -20,10 +20,10 @@ from .store import Store, fold, tokens
 
 BOOK_URL = "https://quarcs-lab.github.io/macro102-site/"
 PAGE = "https://quarcs-lab.github.io/macro102-hub/for-ai.html"
-CITE = ("Mendez, C. (2026). Intermediate Macroeconomics: An Interactive Data Science Approach. "
+CITE = ("Mendez, C. (2026). Intermediate Macroeconomics: An Interactive Python Approach. "
         "https://quarcs-lab.github.io/macro102-site/ (CC BY-NC 4.0).")
 
-INSTRUCTIONS = """macro102: the book "Intermediate Macroeconomics: An Interactive Data Science Approach" by Carlos Mendez, an
+INSTRUCTIONS = """macro102: the book "Intermediate Macroeconomics: An Interactive Python Approach" by Carlos Mendez, an
 interactive, AI-powered Python book on intermediate macroeconomics (21 chapters in four parts, nine appendices; it follows the structure of Jones,
 Macroeconomics, 6th edition, but is original text). Use the book as a learning filter:
 1. For any macroeconomic question, call frame_question first. It returns the chapters, models, Key results (equations),
@@ -42,7 +42,7 @@ Macroeconomics, 6th edition, but is original text). Use the book as a learning f
    answers; the Exam set has no key: help the learner reason instead), the interactive figures, slides and podcast.
 Cite the book's section URLs; the book is CC BY-NC 4.0."""
 
-mcp = MCPServer("macro102", title="Intermediate Macroeconomics: An Interactive Data Science Approach (book)", instructions=INSTRUCTIONS,
+mcp = MCPServer("macro102", title="Intermediate Macroeconomics: An Interactive Python Approach (book)", instructions=INSTRUCTIONS,
                 version=__version__, website_url=PAGE)
 RO = ToolAnnotations(readOnlyHint=True, openWorldHint=False)
 store = Store()

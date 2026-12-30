@@ -1,4 +1,4 @@
-<!-- A. Google Colab and AI-powered Python — from "Intermediate Macroeconomics: An Interactive Data Science Approach" by Carlos Mendez, https://quarcs-lab.github.io/macro102-site/ (CC BY-NC 4.0). Web page: https://quarcs-lab.github.io/macro102-site/notebooks/appA-google-colab-and-ai-powered-python.html -->
+<!-- A. Google Colab and AI-powered Python — from "Intermediate Macroeconomics: An Interactive Python Approach" by Carlos Mendez, https://quarcs-lab.github.io/macro102-site/ (CC BY-NC 4.0). Web page: https://quarcs-lab.github.io/macro102-site/notebooks/appA-google-colab-and-ai-powered-python.html -->
 
 # A. Google Colab and AI-powered Python
 

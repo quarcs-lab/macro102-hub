@@ -1034,7 +1034,7 @@ Chapter 8 completes the long run with inflation: why prices rise, and why rapid 
 - **Fig. 8, the college premium.** [Economic Policy Institute, State of Working America Data Library](https://data.epi.org/); [OECD, Education at a Glance](https://data-explorer.oecd.org/). Inspired by Fig. 7.8 in Jones (2024).
 - **Figs. 10 to 12, manufacturing and inequality.** U.S. BLS, [`MANEMP`](https://fred.stlouisfed.org/series/MANEMP), via FRED; [ILOSTAT](https://ilostat.ilo.org/data/); [World Inequality Database](https://wid.world/data/), via [Our World in Data](https://ourworldindata.org/economic-inequality); Piketty, T. and E. Saez (2003), *Quarterly Journal of Economics* 118(1); Piketty, T., E. Saez and G. Zucman (2018), *Quarterly Journal of Economics* 133(2), [doi:10.1093/qje/qjx043](https://doi.org/10.1093/qje/qjx043). Inspired by Figs. 7.10 to 7.12 in Jones (2024).
 - **Textbook.** Jones, C. I. (2024). [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612) W. W. Norton.
-- **Book chapter, with the data, code and every figure.** [Intermediate Macroeconomics: An Interactive Data Science Approach, Chapter 7](https://quarcs-lab.github.io/macro102-site/notebooks/ch07-the-labor-market-wages-and-unemployment.html).
+- **Book chapter, with the data, code and every figure.** [Intermediate Macroeconomics: An Interactive Python Approach, Chapter 7](https://quarcs-lab.github.io/macro102-site/notebooks/ch07-the-labor-market-wages-and-unemployment.html).
 
 ## Sources: research cited 
 

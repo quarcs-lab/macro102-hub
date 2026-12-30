@@ -1,4 +1,4 @@
-<!-- C. Math Review for Macroeconomics — from "Intermediate Macroeconomics: An Interactive Data Science Approach" by Carlos Mendez, https://quarcs-lab.github.io/macro102-site/ (CC BY-NC 4.0). Web page: https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html -->
+<!-- C. Math Review for Macroeconomics — from "Intermediate Macroeconomics: An Interactive Python Approach" by Carlos Mendez, https://quarcs-lab.github.io/macro102-site/ (CC BY-NC 4.0). Web page: https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html -->
 
 # C. Math Review for Macroeconomics
 

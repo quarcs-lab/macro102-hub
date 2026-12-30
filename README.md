@@ -1,6 +1,6 @@
 # Intermediate Macroeconomics
 
-A public resource hub for Carlos Mendez’s *Intermediate Macroeconomics: An Interactive Data Science Approach*.
+A public resource hub for Carlos Mendez’s *Intermediate Macroeconomics: An Interactive Python Approach*.
 
 - Website: https://quarcs-lab.github.io/macro102-hub/
 - Book: https://quarcs-lab.github.io/macro102-site/

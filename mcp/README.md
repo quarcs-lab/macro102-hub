@@ -1,7 +1,7 @@
 # macro102 MCP server
 
 A local [Model Context Protocol](https://modelcontextprotocol.io) server for the book
-[*Intermediate Macroeconomics: An Interactive Data Science Approach*](https://quarcs-lab.github.io/macro102-site/)
+[*Intermediate Macroeconomics: An Interactive Python Approach*](https://quarcs-lab.github.io/macro102-site/)
 by Carlos Mendez. It turns the book into a **learning filter** for AI assistants (Claude Code, Claude Desktop, Cursor,
 VS Code and other MCP clients): ask a macroeconomics question, and the assistant first finds the chapters, models, Key
 results, notation and sections that fit, answers through the book, and then files outside information (web search,

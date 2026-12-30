@@ -746,7 +746,7 @@ Chapter 12 explains how the central bank sets the real interest rate, the MP cur
 - **Fig. 6, the 2009 forecasts.** BLS, Current Population Survey, unemployment rate ([`UNRATE`](https://fred.stlouisfed.org/series/UNRATE)), via FRED; [Congressional Budget Office, letter to Senator Judd Gregg, 11 February 2009, Table 1](https://www.cbo.gov/publication/20474). Inspired by Fig. 11.6 in Jones (2024).
 - **The 2022–23 puzzle.** Federal Reserve statements of [16 March 2022](https://www.federalreserve.gov/newsevents/pressreleases/monetary20220316a.htm) and [26 July 2023](https://www.federalreserve.gov/newsevents/pressreleases/monetary20230726a.htm); 10-year inflation-indexed Treasury yield ([`DFII10`](https://fred.stlouisfed.org/series/DFII10)), via FRED.
 - **Textbook.** Jones, C. I. (2024). [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612) W. W. Norton.
-- **Book chapter, with the data, code and every figure.** [Intermediate Macroeconomics: An Interactive Data Science Approach, Chapter 11](https://quarcs-lab.github.io/macro102-site/notebooks/ch11-the-is-curve.html).
+- **Book chapter, with the data, code and every figure.** [Intermediate Macroeconomics: An Interactive Python Approach, Chapter 11](https://quarcs-lab.github.io/macro102-site/notebooks/ch11-the-is-curve.html).
 
 ## Sources: research cited 
 

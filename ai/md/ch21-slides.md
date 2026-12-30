@@ -420,7 +420,7 @@ This is the last chapter. Reopen any notebook, change a parameter and ask your o
 - **Development accounting.** [Penn World Table 11.0](https://doi.org/10.34894/FABVLR), with capital per person by perpetual inventory (the book's Chapter 4 files).
 - **Money and inflation.** World Bank WDI [`FM.LBL.BMNY.ZG`](https://data.worldbank.org/indicator/FM.LBL.BMNY.ZG) and [`FP.CPI.TOTL.ZG`](https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG), gaps filled from the World Bank's Global Inflation Database (Ha, Kose and Ohnsorge) (the book's Chapter 8 file).
 - **Productivity.** BLS, [Total factor productivity and related measures for major industries](https://www.bls.gov/productivity/tables/total-factor-productivity-major-sectors-historical.xlsx), release of March 19, 2026 (the book's Chapter 6 file).
-- **Textbook.** Jones, C. I. (2024). [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612) W. W. Norton. **Book chapter**, with the data, code, every figure and the twenty key results: [Intermediate Macroeconomics: An Interactive Data Science Approach, Chapter 21](https://quarcs-lab.github.io/macro102-site/notebooks/ch21-parting-thoughts.html).
+- **Textbook.** Jones, C. I. (2024). [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612) W. W. Norton. **Book chapter**, with the data, code, every figure and the twenty key results: [Intermediate Macroeconomics: An Interactive Python Approach, Chapter 21](https://quarcs-lab.github.io/macro102-site/notebooks/ch21-parting-thoughts.html).
 
 ## Sources: research cited 
 
