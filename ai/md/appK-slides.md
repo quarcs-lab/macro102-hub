@@ -24,9 +24,28 @@ The four acts follow Parts A to D of the appendix.
 
 Acts I and II build the model of Mundell and Fleming. Act III changes one part of it at a time. Act IV reads real cases with the four types of crisis.
 
-The deck is long. For one class of 90 minutes, use Acts I and II, and give Acts III and IV a class of their own.
+The deck is made for two classes of 90 minutes: Acts I and II, and then Acts III and IV. Press T for the class version.
 
-# Two markets at home 
+## Open your notebook
+
+1. Scan the code, or press the button in the online slides.
+2. Save a copy in your Drive, and run the first cell.
+3. On a [violet] slide, you work: predict, test, explain.
+4. After class, you present one question in two minutes.
+
+[[Open the class notebook in Colab](https://colab.research.google.com/github/quarcs-lab/macro102-site/blob/main/slides/appK/appK-class-notebook.ipynb)]
+
+[Keys: T class version or all slides, S notes and clock, B chalkboard, M menu]
+
+Let everybody open the notebook now, and go on when the first cell has run. It installs the library of the book, so do not leave it for the first question.
+
+The notebook has 14 questions. Each violet slide shows one of them with the same number and the same words. Walk through the room while students work, and collect two answers before you go on. Students write their prediction before they run the cell: a wrong prediction that they can explain is worth more than a right one that they cannot.
+
+In class, press T for the class version. It keeps the slides of the plan and leaves out the others.
+
+window.DECK_CLASS = {"page": "https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html", "minutes": 90, "notebook": "https://colab.research.google.com/github/quarcs-lab/macro102-site/blob/main/slides/appK/appK-class-notebook.ipynb", "sections": {"K.1": ["Why learn a classical model?", "k.1-why-learn-a-classical-model"], "K.3": ["The goods market", "k.3-the-goods-market"], "K.4": ["The money market", "k.4-the-money-market"], "K.5": ["Output and the interest rate", "k.5-output-and-the-interest-rate"], "K.6": ["External balance", "k.6-external-balance-and-the-mobility-of-capital"], "K.7": ["A fixed exchange rate", "k.7-a-fixed-exchange-rate"], "K.8": ["A flexible exchange rate", "k.8-a-flexible-exchange-rate"], "K.9": ["Which policy, which shock, which regime?", "k.9-which-policy-which-shock-which-regime"], "K.10": ["What people expect", "k.10-what-people-expect"], "K.11": ["One model, four changes", "k.11-one-model-four-changes"], "K.12": ["Reserves run out", "k.12-reserves-run-out"], "K.13": ["Defend or quit", "k.13-defend-or-quit"], "K.14": ["Lending stops", "k.14-lending-stops"], "K.15": ["Debts in foreign money", "k.15-debts-in-foreign-money"], "K.16": ["Latin America in 1982", "k.16-latin-america-in-1982"], "K.17": ["Mexico in 1994", "k.17-mexico-in-1994"], "K.18": ["East Asia in 1997", "k.18-east-asia-in-1997"], "K.19": ["Argentina from 1991 to 2002", "k.19-argentina-from-1991-to-2002"], "K.20": ["Bolivia from 2014 to 2026", "k.20-bolivia-from-2014-to-2026-an-open-case"], "K.21": ["What do crises teach?", "k.21-what-do-crises-teach"]}};
+
+# Two markets at home
 
 [Act I]
 
@@ -65,15 +84,23 @@ The denominator comes from imports. A part of each new dollar of demand goes abr
 
 The sign of e needs a condition. A weaker currency makes each imported good dearer, so quantities must react enough to win. This is the Marshall-Lerner condition.
 
-## When the currency falls
+## The currency loses 10 percent
 
-[The dollar of Islandia loses 10 percent of its value. How much does output change if the interest rate stays the same?]
+[Notebook question 1 · 3 minutes]
 
-[Use the equation with $e = -10$. Which way does the curve move, and by how much?]
+[The dollar of Islandia loses 10 percent of its value, and the interest rate stays the same.]
 
-The arithmetic: 10 times one third is 3.33, and 3.33 divided by 1.25 is 2.7.
+1. **Predict.** In which direction does the curve move? How much does output change: 2.7, 3.3, or 10 percent?
+2. **Test.** Move the slider **e** from 0 to −10, and then to 10.
+3. **Explain.** Who buys more, and who buys less, when home money becomes cheaper?
 
-## The exchange rate moves the goods market curve 
+[**Finished early?** About which fall in demand, **a**, hurts output as much as **e** = 10?]
+
+The arithmetic for the board: 10 times one third is 3.33, and 3.33 divided by 1.25 is 2.7.
+
+The next slides give the answer. Collect predictions first.
+
+## The exchange rate moves the goods market curve
 
 [Equation (1) of Appendix K with the numbers of Islandia. Fig. 1 of Appendix K.]
 
@@ -97,6 +124,16 @@ With a weaker reaction of trade, the currency must move more, and foreign debts 
 
 Exercise: taxes rise and demand falls by 2 percent of output. Which change in E keeps output constant? It must fall by 6 percent, because −2 − e/3 = 0.
 
+## A change of the interest rate does not move the goods market curve
+
+[The interest rate falls, so the curve of the goods market moves to the right.]
+
+[The economy moves **along** the curve. The curve itself moves only when demand, $\bar{a}$, or the exchange rate, $e$, changes.]
+
+A test for any curve: the variable on an axis never moves the curve. Here the interest rate is on the vertical axis.
+
+Ask the same question for the money market, which comes next. Which variables move that curve? (Money and the demand for money, and not output.)
+
 ## The money market: a growing economy asks for more money
 
 $$i = \frac{\widetilde{Y} - m + u}{\bar{\psi}}$$
@@ -118,7 +155,7 @@ A picture: a town with a fixed number of coins. When business is good, every sho
 
 Take a quick vote. The answer is no, and the figure shows why: the two rules are two different lines.
 
-## Fixed money gives a rising line, and a fixed rate gives a flat one 
+## Fixed money gives a rising line, and a fixed rate gives a flat one
 
 [Equation (2) of Appendix K with the numbers of Islandia. Fig. 2 of Appendix K.]
 
@@ -144,13 +181,21 @@ We use both rules in this lecture. Fixed money makes the results of Mundell and 
 
 ## Demand rises at home
 
-[The government cuts taxes, and demand rises by 4 percent of output. How much of it becomes output?]
+[Notebook question 2 · 4 minutes]
 
-[For the moment the exchange rate does not move. How much does output rise if the central bank fixes money? How much if it fixes its interest rate?]
+[The government cuts taxes, and demand rises by 4 percent of output. The exchange rate does not move.]
+
+1. **Predict.** Does output rise more when the central bank fixes the quantity of money, or when it fixes its interest rate?
+2. **Test.** Run both cells, and move **a** to 4 in each graph.
+3. **Explain.** What eats a part of the boom in the first graph, and not in the second?
+
+[**Finished early?** Keep **a** at 4 in the first graph. How much money, **m**, brings the interest rate back to zero?]
 
 Students know one answer already: with a fixed interest rate it is 3.2 percent. Ask whether fixed money gives more or less.
 
-## With fixed money, a higher interest rate eats part of the boom 
+The next slides give the answer. Collect predictions first.
+
+## With fixed money, a higher interest rate eats part of the boom
 
 [Equations (1) and (2) of Appendix K with the numbers of Islandia. Fig. 3 of Appendix K.]
 
@@ -178,7 +223,21 @@ With a fixed rate the bank creates the money that the boom needs, 3.2 percent mo
 
 Four percent more money, with no change in demand, raises output by 1.1 percent and lowers the rate by 1.4 points. Here money works only through the interest rate. In an open economy it finds a second way, through the currency.
 
-# The open economy 
+## The boom with fixed money, in five steps
+
+| Step | Reason |
+|:---------------------------------------------------|:-------------------------------------------------|
+| $(1+\bar{b}_y)\,\widetilde{Y} = \bar{a} - \bar{b}_i\,i$ | the goods market, with $e = 0$ |
+| $i = \dfrac{\widetilde{Y}}{\bar{\psi}}$ | the money market, with $m = u = 0$ |
+| $(1+\bar{b}_y)\,\widetilde{Y} = \bar{a} - \dfrac{\bar{b}_i}{\bar{\psi}}\,\widetilde{Y}$ | put the second line into the first |
+| $\widetilde{Y} = \dfrac{\bar{a}}{1+\bar{b}_y+\bar{b}_i/\bar{\psi}}$ | bring $\widetilde{Y}$ to the left side |
+| $\widetilde{Y} = \dfrac{4}{1.25+0.5} = 2.3$ | the numbers of Islandia |
+
+Write the first two lines on the board and let students do the third one.
+
+The new term in the denominator, 0.5, is the brake of the money market. If people react strongly to the interest rate, ψ is large, the brake is weak, and the result comes close to 3.2.
+
+# The open economy
 
 [Act II]
 
@@ -200,15 +259,21 @@ In modern models lenders adjust the stock of their loans once, and then the flow
 
 ## How wide is the canal between two lakes?
 
-[Output rises by 4 percent, so the country imports more. How much must the interest rate rise to attract the foreign money that pays for it?]
+[Notebook question 3 · 4 minutes]
 
-[Imports rise by 1 percent of output. Compute the change in the interest rate for a low mobility of 0.5 and for a high mobility of 5.]
+[Interest rates are the levels of two lakes, and capital mobility is the width of the canal. Output rises by 4 percent, so foreign money must pay for more imports.]
 
-The picture of the title: money is water, and interest rates are the levels of two lakes. If a wide canal joins them, the levels must be equal. If a dam stands between them, each lake keeps its own level. Capital mobility is the width of the canal.
+1. **Predict.** Lenders react little (a mobility of 0.5), or they react a lot (5). In which case must the interest rate rise more?
+2. **Test.** Move the slider **b_k** from 0.5 to 5, and then to 10.
+3. **Explain.** What happens to the line, and what does it mean for a country that lenders trust?
 
-The arithmetic: 0.25 times 4 is 1. Then divide by the mobility: 2 points, and 0.2 points.
+[**Finished early?** Keep **b_k** at 5, and move the premium, **f**, to 2. What does the country pay now?]
 
-## The more mobile capital is, the flatter the line 
+The picture: money is water, and interest rates are the levels of two lakes. If a wide canal joins them, the levels must be equal. If a dam stands between them, each lake keeps its own level. Capital mobility is the width of the canal.
+
+The next slides give the answer. Collect predictions first.
+
+## The more mobile capital is, the flatter the line
 
 [Equation (3) of Appendix K with the numbers of Islandia. Fig. 4 of Appendix K.]
 
@@ -263,32 +328,23 @@ The three equations have more letters than equations, so something must come fro
 
 On a peg, people exchange as much money as they want at the promised rate. So the public decides the quantity of money, as in Appendix J.
 
-## A fixed rate: demand moves output with its full strength
+## Two policies on a fixed rate
 
-$$\widetilde{Y} = \frac{\bar{a} - \bar{b}_i\,(i^w + f - e^e) - \bar{b}_e\,e}{1 + \bar{b}_y}$$
+[Notebook question 4 · 4 minutes]
 
-- A demand boom of 4 percent: output [+3.2] percent.
-- A rise of 2 points in the foreign rate: output [−1.6] percent.
-- A devaluation of 10 percent: output [+2.7] percent.
-- The quantity of money does not appear in the formula.
+[Islandia has a fixed exchange rate, and money crosses the border freely.]
 
-[On a peg with free capital, the central bank gives up its interest rate.]
+1. **Predict.** Which policy raises output: a tax cut, more money, both, or none?
+2. **Test.** Move the slider **a** to 4. Then look for a slider for the quantity of money.
+3. **Explain.** Which curve follows the other? Why does the graph have no slider for money?
 
-Equation (5) of the appendix. The interest rate comes from parity, and the goods market then decides output.
-
-On a normal day e is zero. We keep it in the formula for the day of a devaluation.
-
-All results assume that the bank does not sterilize. With free capital, each new dollar leaves at once.
-
-## Two policies on a peg
-
-[The country has a fixed rate and free capital. Which policy works: a tax cut, or more money?]
-
-[Output rises by 3.2 percent after a tax cut of 4 percent of output. What happens to money and to reserves? And what happens to all three after 4 percent more money, created by lending to the government?]
+[**Finished early?** Demand falls: move **a** to −4. Which change of the exchange rate, **e**, brings output back to normal?]
 
 Remind students of the rule from Appendix J: on a peg, every dollar of new credit leaves as a dollar of reserves.
 
-## On a peg, money follows the economy 
+The next slides give the answer. Collect predictions first.
+
+## On a peg, money follows the economy
 
 [Equations (1) to (3) of Appendix K with the numbers of Islandia. The diagram is standard; De Gregorio (2007, chapter 20) discusses the same cases. Fig. 5 of Appendix K.]
 
@@ -312,6 +368,33 @@ A negative shock runs everything backward. Money and reserves fall, and the cent
 
 Exercise: demand falls by 4 percent. A devaluation of 12 percent brings output back to zero, because −4 − e/3 = 0.
 
+## A fixed rate: demand moves output with its full strength
+
+$$\widetilde{Y} = \frac{\bar{a} - \bar{b}_i\,(i^w + f - e^e) - \bar{b}_e\,e}{1 + \bar{b}_y}$$
+
+- A demand boom of 4 percent: output [+3.2] percent.
+- A rise of 2 points in the foreign rate: output [−1.6] percent.
+- A devaluation of 10 percent: output [+2.7] percent.
+- The quantity of money does not appear in the formula.
+
+[On a peg with free capital, the central bank gives up its interest rate.]
+
+Equation (5) of the appendix. The interest rate comes from parity, and the goods market then decides output.
+
+On a normal day e is zero. We keep it in the formula for the day of a devaluation.
+
+All results assume that the bank does not sterilize. With free capital, each new dollar leaves at once.
+
+## A fixed rate takes the interest rate away from the central bank
+
+[The country has a fixed exchange rate, and its central bank can still lower the interest rate in a recession.]
+
+[With free capital, lenders leave as soon as the rate is below $i^w + f - e^e$. Reserves fall until the rate is back.]
+
+This is the trilemma of Chapter 20 in one sentence. A country can have two of three things: a fixed rate, free capital, and its own interest rate.
+
+Ask for the exception: controls on capital flows. The figure on mobility shows what they can do and what they cannot do.
+
 ## A flexible rate: money moves output with its full strength
 
 $$\widetilde{Y} = m - u + \bar{\psi}\,(i^w + f - e^e)$$
@@ -330,13 +413,21 @@ The goods market then decides the exchange rate.
 
 ## More money with a flexible rate
 
-[The central bank creates 4 percent more money, and the exchange rate is free. What does the currency do?]
+[Notebook question 5 · 4 minutes]
 
-[Output rises by 4 percent. Only the currency can bring the demand for it. By how much must $E$ fall: 4, 10, or 15 percent?]
+[The central bank creates 4 percent more money, and the exchange rate is free.]
+
+1. **Predict.** Output rises by 4 percent, and only the currency can bring the demand for it. How much must it lose: 4, 10, or 15 percent?
+2. **Test.** Move the slider **m** to 4. Then bring it back to 0, and move **a** to 4.
+3. **Explain.** Which policy moves output now? Who pays for the tax cut?
+
+[**Finished early?** Keep **a** at 4, and find the **m** that keeps the exchange rate where it was.]
 
 A hint for the arithmetic: demand must rise by 4 times 1.25 = 5 percent of output, and each percent of depreciation gives one third.
 
-## With a flexible rate, the currency moves the goods market 
+The next slides give the answer. Collect predictions first.
+
+## With a flexible rate, the currency moves the goods market
 
 [Equations (1) to (3) of Appendix K with the numbers of Islandia. Fig. 6 of Appendix K.]
 
@@ -381,7 +472,7 @@ The result depends on free capital. The next figure shows what happens when capi
 
 A hint: with closed borders, a trade deficit cannot be financed by lenders. On a peg it drains money.
 
-## The effect of a tax cut depends on the regime and on mobility 
+## The effect of a tax cut depends on the regime and on mobility
 
 [The model of equations (1) to (3) of Appendix K, after all flows of money have ended and without sterilization. Demand or money rises by 4 percent. Fig. 7 of Appendix K.]
 
@@ -421,15 +512,21 @@ It changes one earlier result. When people expected the new rate to last, the cu
 
 ## Which regime protects output?
 
-[A country cannot choose its shocks, but it can choose its regime. Which one keeps output steadier?]
+[Notebook question 6 · 4 minutes]
 
-[Four shocks: demand falls by 4 percent, the foreign rate rises by 2 points, lenders become optimistic, and the demand for money rises by 4 percent. For which one is a fixed rate better than fixed money?]
+[Four shocks hit Islandia: less demand, a higher interest rate abroad, a lending boom, and a higher demand for money. People expect the exchange rate to return after three years.]
 
-The figure compares three rules: a fixed rate, a flexible rate with fixed money, and a flexible rate with a bank that moves its interest rate to protect output.
+1. **Predict.** For which shock is a fixed exchange rate better than a flexible rate with a fixed quantity of money?
+2. **Test.** Run the cell, and compare the three rules for each shock.
+3. **Explain.** Why does the third rule have no bars? What must the central bank know to follow it?
 
-In the lending boom, the risk premium falls by 2 points.
+[**Finished early?** Move **i_w**, the interest rate abroad, to 3. Which rule turns this bad news into good news? Do you believe it?]
 
-## A flexible rate protects output if the bank moves its interest rate 
+The figure compares a fixed rate, a flexible rate with fixed money, and a flexible rate with a bank that moves its interest rate to protect output. In the lending boom, the risk premium falls by 2 points.
+
+The next slides give the answer. Collect predictions first.
+
+## A flexible rate protects output if the bank moves its interest rate
 
 [The model of equations (1) to (3) and (7) of Appendix K, with the numbers of Islandia. The third rule has no bars, because output does not move. Fig. 8 of Appendix K.]
 
@@ -466,27 +563,23 @@ The mechanism behind the odd number: a higher interest rate makes people hold le
 
 De Gregorio (2007, chapter 20) gives the last three reasons in the reply: a recession abroad, central banks that resist the fall, and debts in foreign money.
 
-## If prices are slow, the first day is special
-
-$$e_{today} = -\,m\left(1 + \frac{n}{\bar{\psi}}\right)$$
-
-- Money rises. Prices do not move for $n$ years, so the interest rate falls first.
-- Nobody holds bonds that pay less, unless the currency is about to **gain** value.
-- It can gain only if it first falls below its final level.
-
-[Exchange rates move a lot because prices in the shops move so little.]
-
-Equation (8) of the appendix. The idea is from Dornbusch (1976). Output stays at its normal level in this version.
-
 ## The day after the announcement
 
-[The central bank announces 4 percent more money. In the end, prices will be 4 percent higher and $E$ 4 percent lower. What happens to $E$ on the first day?]
+[Notebook question 7 · 4 minutes]
 
-[Prices stay fixed for three years. Sketch the path of $E$ from today until year six.]
+[The central bank announces 4 percent more money. Prices need three years to follow. In the end, the currency has lost 4 percent.]
 
-Give students one minute for the sketch. Ask two of them to draw it on the board.
+1. **Predict.** How far does the currency fall on the first day: 2, 4, or 10 percent?
+2. **Test.** Run the cell. Then move the slider **n**, the years that prices need, to 1 and to 5.
+3. **Explain.** Why does the currency move more when the prices in the shops move less?
 
-## The slow price does nothing, and the fast price does too much 
+[**Finished early?** With which **n** is the first fall exactly 4 percent?]
+
+Ask for a sketch before anybody runs the cell. Two students can draw theirs on the board.
+
+The next slides give the answer. Collect predictions first.
+
+## The slow price does nothing, and the fast price does too much
 
 [Equation (8) of Appendix K with the numbers of Islandia, after Dornbusch (1976). Fig. 9 of Appendix K.]
 
@@ -512,14 +605,40 @@ Check question: can a central bank make the exchange rate calmer by making price
 
 The three steps in numbers, for 4 percent more money, n = 3, and ψ = 2. The interest rate falls by 2 points. The currency must gain 2 percent a year for three years. It ends 4 percent lower. So it must fall by 10 percent on the first day.
 
-# Four crises 
+## If prices are slow, the first day is special
+
+$$e_{today} = -\,m\left(1 + \frac{n}{\bar{\psi}}\right)$$
+
+- Money rises. Prices do not move for $n$ years, so the interest rate falls first.
+- Nobody holds bonds that pay less, unless the currency is about to **gain** value.
+- It can gain only if it first falls below its final level.
+
+[Exchange rates move a lot because prices in the shops move so little.]
+
+Equation (8) of the appendix. The idea is from Dornbusch (1976). Output stays at its normal level in this version.
+
+## Advice for one country
+
+[Notebook question 8 · to present after class · 4 minutes]
+
+[A president asks you: fixed or flexible? Choose a real country, and the shock that it fears most.]
+
+1. **Choose.** Which shock is it: demand (**a**), the interest rate abroad (**i_w**), the lenders (**f**), or the demand for money (**u**)? Which rule do you expect to win?
+2. **Look.** Run the cell, move the slider of your shock, and read its three bars.
+3. **Prepare.** Write the advice in one sentence, with one number, and the condition under which it is wrong.
+
+Start it in class and let students finish at home. At the beginning of the second class, three students present, two minutes each. Ask the others for the condition under which the advice is wrong. A good one is debt in foreign money, which this model does not have.
+
+This question has no answer in the slides. Every student brings a different one.
+
+# Four crises
 
 [Act III]
 
 ## One model, four changes: ask which part breaks
 
 | Crisis | Change in the model | What breaks | Warning sign |
-|-----------------------------|--------------------------------------|--------------------------|--------------------------------|
+|------------------------------|----------------------------------|-----------------------------|-----------------------------------|
 | **1. Reserves run out** | credit grows without end | the stock of reserves | a deficit paid by the central bank |
 | **2. Defend or quit** | people expect a devaluation | the will to defend the rate | a deep recession |
 | **3. Lending stops** | foreign loans end | the supply of loans | short debt above reserves |
@@ -538,9 +657,8 @@ A practical use: when students read about a new crisis in the news, they can ask
 $$T = \frac{1}{g_{DC}}\,\ln\!\left(\frac{M}{DC_0}\right) - \bar{\psi}$$
 
 - Domestic credit $DC$ grows at the rate $g_{DC}$, so reserves fall every year.
-- The first term is the time that reserves would last **without** an attack.
-- On the day of the float, people expect inflation and want less money. They all sell on the same day.
-- So the attack comes $\bar{\psi}$ years earlier.
+- The first term: how long reserves last **without** an attack.
+- On the day of the float, people want less money, and all sell. So the attack comes $\bar{\psi}$ years earlier.
 
 [The peg ends when reserves equal the money that people are about to return, not when they are zero.]
 
@@ -564,13 +682,35 @@ Each year credit grows, and the shadow rate falls. If the exchange rate jumped o
 
 ## The date of the attack
 
-[Everybody can see reserves fall. Why does the end come in a single day?]
+[Notebook question 9 · 4 minutes]
 
-[Money is 100 and credit is 40. Credit grows by 15 percent a year, and reserves would last 6.1 years. In which year does the attack come, and how much leaves on that day?]
+[Islandia has money of 100, credit of 40, and credit that grows by 15 percent a year. Its reserves would last 6.1 years.]
 
-Give students the value ψ = 2. The date is 6.1 minus 2.
+1. **Predict.** With ψ = 2, does the end come after 2.1, 4.1, or 6.1 years? How many of the 60 units leave on that day: none, 26, or all?
+2. **Test.** Run the cell. Then move the slider **g_DC** to 0.10 and to 0.25.
+3. **Explain.** Which line jumps on the day of the attack, and which one does not? Why?
 
-## The attack comes before the reserves are gone 
+[**Finished early?** A foreign loan raises reserves from 60 to 70, so credit, **DC**, is only 30. How much time does it buy?]
+
+The rule on the slides before gives the date. Let students use it before they run the cell.
+
+The next slides give the answer. Collect predictions first.
+
+## The date of the attack, in five steps
+
+| Step | Reason |
+|:---------------------------------------------------|:-------------------------------------------------|
+| $DC_T = M\,e^{-\bar{\psi}\,g_{DC}}$ | after the attack, credit is all the money that people still want |
+| $DC_0\,e^{\,g_{DC}\,T} = M\,e^{-\bar{\psi}\,g_{DC}}$ | credit grows at the rate $g_{DC}$ |
+| $\ln DC_0 + g_{DC}\,T = \ln M - \bar{\psi}\,g_{DC}$ | take logarithms on both sides |
+| $T = \dfrac{1}{g_{DC}}\,\ln\dfrac{M}{DC_0} - \bar{\psi}$ | solve for $T$ |
+| $T = 6.1 - \bar{\psi}$, with $\bar{\psi} = 2$ | the numbers of Islandia |
+
+The first line is the idea of the model, and the rest is algebra. After the attack no reserves are left, so money equals credit. People want less money than before, because they now expect inflation at the rate of credit growth.
+
+Show this slide after students have written their prediction. Let them finish the last line: 6.1 − 2 = 4.1.
+
+## The attack comes before the reserves are gone
 
 [Equations (9) and (10) of Appendix K with the numbers of Islandia, after Krugman (1979) and Flood and Garber (1984). Fig. 10 of Appendix K.]
 
@@ -583,19 +723,27 @@ Point at: on the left there is a jump, and on the right there is none. The sudde
 ## Speculators choose the day, not the outcome
 
 - The prediction: after [4.1 years], and [26] of the 100 units of money leave in one day.
+- The reserves jump on that day, and the exchange rate does not. A jump would be a sure profit, so somebody would act earlier.
 - With credit growth of 25 percent, the attack comes after only 1.7 years.
 - A loan that raises reserves from 60 to 70 moves the date from 4.1 to 6.0 years.
-- If the deficit stays the same, the loan buys only about eight months.
 
 [Reserves, loans, and controls buy time. The remedy is in the budget.]
 
 With credit growth of 10 percent, the attack comes after 7.2 years and 18 units leave in a day. With 25 percent it comes after 1.7 years and 39 units leave.
 
-Why eight months: with less credit at the start, growth of 15 percent means a smaller deficit. If the central bank must pay for the same deficit, credit grows faster, and the attack comes after about 4.8 years.
+The loan of 10 units buys almost two years. If the deficit stays the same, it buys only about eight months. With less credit at the start, growth of 15 percent means a smaller deficit. If the central bank must pay for the same deficit, credit grows faster, and the attack comes after about 4.8 years.
 
 What the model cannot explain: it has no recession, and the government watches and does nothing. Obstfeld (1986) showed that a peg with healthy accounts can also fall, if people expect the central bank to print more money after an attack.
 
 A picture: a ferry company has 60 tickets and gives away a few every year. Everybody knows that 26 of the 100 islanders will want to leave on the day on which the ferry stops. If they wait until one ticket is left, 25 of them stay behind. So all 26 go to the harbor on the day on which exactly 26 tickets are left.
+
+## Large reserves do not prove that a peg is safe
+
+[The central bank still has 26 of its 60 units of reserves, so the fixed rate is safe for some years.]
+
+[In crisis 1 the attack comes exactly at this point. The 26 units that are left all leave on one day.]
+
+Two questions are more useful than the size of the stock. How fast does credit grow? And how much of the reserves is promised to others, as in Thailand in 1997?
 
 ## Crisis 2: a government can decide that the peg is not worth its cost
 
@@ -625,13 +773,21 @@ A picture: a rumor says that a theater will close. People stop buying season tic
 
 ## The same economy, with trust and with fear
 
-[Demand is 3 percent below normal. Does the peg survive?]
+[Notebook question 10 · 4 minutes]
 
-[The government quits if output falls by more than 5 percent. Compute output if people trust the peg, and output if they fear a loss of 5 percent.]
+[Demand is 3 percent below normal. The government gives up its fixed rate if output falls by more than 5 percent.]
 
-With trust: −3/1.25 = −2.4. With fear: (−3 − 5)/1.25 = −6.4.
+1. **Predict.** Does the fixed rate survive if people trust it? And if they fear a loss of 5 percent?
+2. **Test.** Run the cell. Then move **delta**, the loss that people fear, to 0 and to 8.
+3. **Explain.** When does the same economy have two possible futures?
 
-## Between safe and doomed lies a zone where beliefs decide 
+[**Finished early?** Move **a** to −7. Can trust still save the fixed rate?]
+
+For the board: with trust, −3/1.25 = −2.4. With fear, (−3 − 5)/1.25 = −6.4.
+
+The next slides give the answer. Collect predictions first.
+
+## Between safe and doomed lies a zone where beliefs decide
 
 [Equation (11) of Appendix K with the numbers of Islandia. The idea is from Obstfeld (1996). Fig. 11 of Appendix K.]
 
@@ -683,13 +839,21 @@ Mexico is the example. In 1992 and 1993, foreign loans paid for its deficit. In 
 
 ## Three percent of output stops arriving
 
-[Foreign lending of 3 percent of output ends in one day. What is the cost with a fixed rate, and with a flexible one?]
+[Notebook question 11 · 4 minutes]
 
-[Imports fall by 0.25 for each percent of output. How far must output fall if the exchange rate cannot move?]
+[Foreigners lent Islandia 3 percent of its output each year. One morning they stop.]
+
+1. **Predict.** Which regime has the deeper recession, fixed or flexible? How deep: 3, 6, or 12 percent?
+2. **Test.** Run the cell. Then move **b_y**, the reaction of imports to output, to 0.5.
+3. **Explain.** Which two ways does a country have to live without the loans? Which one is closed on a fixed rate?
+
+[**Finished early?** A few lenders stay: move **b_k** to 1. How deep is the recession now?]
 
 3 divided by 0.25 is 12. Ask students whether they believe the number. The discussion comes after the figure.
 
-## The regime that promised stability has the deepest recession 
+The next slides give the answer. Collect predictions first.
+
+## The regime that promised stability has the deepest recession
 
 [Equations (1), (2), and (12) of Appendix K with the numbers of Islandia. Fig. 12 of Appendix K.]
 
@@ -732,7 +896,7 @@ The conversion x/(1+x) is ours. It turns the rise in the relative price of trade
 
 Let students compute one of the two. For Argentina, x = 0.34/0.4 = 0.85, and 0.85/1.85 = 0.46.
 
-## Countries that pay for less need a larger depreciation 
+## Countries that pay for less need a larger depreciation
 
 [Equation (14) of Appendix K; the points are the published values of [Calvo, Izquierdo, and Talvi (2003)](https://doi.org/10.3386/w9828). Fig. 13 of Appendix K.]
 
@@ -809,8 +973,8 @@ A firm that owes foreign money and also sells its product for foreign money is n
 
 ## A depreciation can hurt from a debt of 22 percent of GDP
 
-| | Critical debt | Islandia, share of GDP |
-|-------------------------------------------|:------------------------:|:-----------:|
+| | Critical debt | In Islandia |
+|----------------------------------------------------|:----------------------------:|:------------------:|
 | while the risk premium does not move | $\bar{b}_e\,/\,\bar{\beta}$ | [44%] |
 | once the premium rises with each fall in $E$ | $\bar{b}_e\,/\,(\bar{\beta} + \bar{b}_i\,\bar{\varphi})$ | [22%] |
 
@@ -842,13 +1006,21 @@ The central bank sets its interest rate in this section, and people expect E to 
 
 ## A small shock in a country with large debts
 
-[A shock lowers $E$ by 2 percent. Firms owe foreign money equal to 60 percent of GDP. How far does the currency fall in the end?]
+[Notebook question 12 · 4 minutes]
 
-[Is there one answer, or are there several?]
+[A shock takes 2 percent from the currency. Firms owe foreign money equal to 60 percent of GDP.]
+
+1. **Predict.** How far does the currency fall in the end? Is there one answer, or are there several?
+2. **Test.** Run the cell. Then move **d**, the debt, to 0.2, and bring it back to 0.6.
+3. **Explain.** Where do the two lines meet? What must people believe to end at each point?
+
+[**Finished early?** Keep **d** at 0.6 and raise **i**, the interest rate of the central bank. When does the crisis disappear?]
 
 Let students vote for one or for several. Then ask what would make a second answer possible.
 
-## With large debts, one small shock has three possible outcomes 
+The next slides give the answer. Collect predictions first.
+
+## With large debts, one small shock has two resting points and a border between them
 
 [Equations (7), (16), and (18) of Appendix K with the numbers of Islandia. Krugman (1999) and Aghion, Bacchetta, and Banerjee (2000) study related circles. Fig. 14 of Appendix K.]
 
@@ -883,7 +1055,7 @@ Do not present the sizes as a forecast for a real country. The parameters show h
 
 Ask for a sketch: debt on the horizontal axis, output after a shock on the vertical axis.
 
-## With little debt a weaker currency helps; with much debt it hurts 
+## With little debt a weaker currency helps; with much debt it hurts
 
 [The model of the previous figure. If several outcomes are possible, the line shows the worst one. Fig. 15 of Appendix K.]
 
@@ -931,7 +1103,7 @@ One warning for the last cell: a rate of 8 points can break firms and banks that
 
 Frankel (2005) looks at currency crashes in developing countries and names the balance sheet effect as the main reason for the recessions. He does not choose a regime. His advice is to adjust early, not to replace the money that leaves with short-term dollar debt, and to trade more with the world.
 
-# Five cases 
+# Five cases
 
 [Act IV]
 
@@ -955,7 +1127,7 @@ The debt crisis of Latin America began in August 1982.
 
 Ask students which of the four crises needs a budget deficit. Only the first one does.
 
-## Two budgets, one crisis 
+## Two budgets, one crisis
 
 [Data: World Bank (current account, reserves, short-term debt) and the [Global Macro Database](https://www.globalmacrodata.com/) (growth, budget, exchange rates). The gold of Chile is missing from 1983 to 1985. Fig. 16 of Appendix K.]
 
@@ -993,7 +1165,7 @@ Bolivia entered the same years with a budget deficit between 9 and 18 percent of
 
 A trade agreement with the United States and Canada had begun, and foreign money arrived in large amounts. In December 1994 the peso collapsed within a few days.
 
-## A small budget deficit, and debts that were due at once 
+## A small budget deficit, and debts that were due at once
 
 [Data: World Bank and the [Global Macro Database](https://www.globalmacrodata.com/). Fig. 17 of Appendix K.]
 
@@ -1026,7 +1198,7 @@ The five countries are Thailand, South Korea, Indonesia, Malaysia, and the Phili
 
 There were warnings. Speculators attacked the baht from 1996, and the International Monetary Fund had told the government that a crisis was likely (Fischer 1997).
 
-## Five budget surpluses did not prevent one crisis 
+## Five budget surpluses did not prevent one crisis
 
 [Data: World Bank; the [Global Macro Database](https://www.globalmacrodata.com/); Corsetti, Pesenti, and Roubini (1998, Table 36) for short-term debt to banks in 1996. Fig. 18 of Appendix K.]
 
@@ -1072,7 +1244,7 @@ After the crisis many countries bought their own insurance. The reserves of Sout
 
 Argentina had a history of very high inflation. In April 1991 a law fixed the exchange rate to the dollar, and from 1992 one new peso was one dollar. This currency board was one of the strongest promises that a country can make without giving up its money.
 
-## Ten calm years for the peso, and four years of falling output 
+## Ten calm years for the peso, and four years of falling output
 
 [Data: World Bank and the [Global Macro Database](https://www.globalmacrodata.com/). Fig. 19 of Appendix K.]
 
@@ -1099,17 +1271,23 @@ The end came as a run. In 2001 people took their deposits out of the banks, and 
 
 Three explanations: a sudden stop in a closed economy (Calvo, Izquierdo, and Talvi 2003), weak budgets (IEO 2004), and a fragile combination of policies (Perry and Servén 2003). They differ on the first cause and can be combined for the rest.
 
-## Bolivia from 2014 to 2026: an open case
+## Could you have forecast the end?
 
-[Bolivia fixed its rate in 2011. With the data of 2014 to 2019, could you have forecast the end of the peg?]
+[Notebook question 13 · 4 minutes]
 
-[Without gold, reserves fell by about 1.7 billion dollars a year from a level of 13.5. In which year do they reach zero? Did the peg end in that year?]
+[Bolivia fixed its exchange rate in 2011. It is now 2019. Its reserves without gold fell from 13.5 billion dollars in 2014 to 4.4 billion.]
 
-Date this slide when you use it. The case describes the situation on December 30, 2026, and it is still moving.
+1. **Predict.** In which year do the reserves reach zero, if they go on falling as they did from 2014 to 2019?
+2. **Test.** Run the first cell, the world of 2019. Then run the second one, what really happened.
+3. **Explain.** What did the line get right? The fixed rate ended in June 2026. What did the line not see?
 
-The arithmetic: 13.5 divided by 1.7 is 7.9 years after the end of 2014.
+[**Finished early?** Write **"with gold"** in place of **"without gold"**. How much does the date move?]
 
-## The reserves announced the shortage of dollars, not the date of the float 
+Date this slide when you use it. The case describes the situation on December 30, 2026, and it is still moving. For the board: 13.5 divided by 1.7 is 7.9 years after the end of 2014.
+
+The next slides give the answer. Collect predictions first.
+
+## The reserves announced the shortage of dollars, not the date of the float
 
 [Data: World Bank (reserves, to 2025; the gold of 2025 from the [Central Bank of Bolivia 2026b](https://www.bcb.gob.bo/webdocs/11_comunicados/5feb26%20CP%205%20RI%20%282%29.pdf)); International Monetary Fund, Exchange Rates dataset (monthly, to October 2026). Fig. 20 of Appendix K.]
 
@@ -1186,7 +1364,7 @@ Work in pairs. Give each pair one case from the slider of the next figure. They 
 
 An example for Thailand: banks and firms had short-term debts in dollars above the reserves of the country. Lenders stopped renewing them in 1997, after the central bank had promised most of its reserves. The third model explains the stop, and the fourth explains why output fell by 7.6 percent.
 
-## Reserves and growth often look calm until the year of the crisis 
+## Reserves and growth often look calm until the year of the crisis
 
 [Data: World Bank; the [Global Macro Database](https://www.globalmacrodata.com/); Corsetti, Pesenti, and Roubini (1998). The exchange rate of Bolivia ends in 2025 in this file. Fig. 21 of Appendix K.]
 
@@ -1266,7 +1444,34 @@ A country does not need all of these with the same urgency. This is another reas
 
 Controls on capital flows are the most debated tool. In our model they give the central bank some power over its interest rate. They also protect bad policies, as the long scarcity of dollars in Bolivia shows. They buy time, and the question is always what the time is used for.
 
-Return to the hook. Why did the United Kingdom grow and Thailand collapse? The United Kingdom had the second crisis, and a weaker currency was a relief. Thailand had the third and the fourth: its lenders left, and its firms owed dollars.
+## Which crisis was it?
+
+[Notebook question 14 · to present after class · 5 minutes]
+
+[Four things can break: the reserves, the will of the government, the lending, or the balance sheets of firms and banks.]
+
+1. **Choose.** Take a country and a year that the slides did not discuss, such as Turkey in 2018, Ghana in 2022, or Sweden in 1992. What do you expect?
+2. **Look.** Write the country and the year in the cell, and run it.
+3. **Prepare.** Keep the graph. Write which part broke, the number that shows it, and what you do not know yet.
+
+Work in pairs. An example for Thailand: banks and firms had short-term debts in dollars above the reserves of the country. Lenders stopped renewing them in 1997, after the central bank had promised most of its reserves. The third crisis explains the stop, and the fourth one explains why output fell by 7.6 percent. In the next class, three or four pairs present, two minutes each.
+
+This question has no answer in the slides. Every student brings a different one.
+
+## Back to the two countries of the first slide
+
+| | United Kingdom, 1992 | Thailand, 1997 |
+|--------------------------|--------------------------------------|--------------------------------------|
+| Before the end | output fell by 1.4 percent in 1991 | short-term debt of 169 percent of reserves |
+| What broke | the will to defend the rate | the lending, and the firms with debts |
+| The weaker currency was | a relief for exporters | a heavier debt for firms |
+| Output one year later | [+2.3 percent] | [−7.6 percent] |
+
+[The same event, the end of a peg, is a cure in one country and a disaster in another. The balance sheet decides.]
+
+Return to the three answers on the board from the beginning of the first class. Which of them survives?
+
+With gold, the short-term debt of Thailand was 165 percent of reserves. The United Kingdom had the second crisis. Thailand had the third and the fourth: its lenders left, and its firms owed dollars.
 
 ## What to remember from this appendix
 
@@ -1278,11 +1483,11 @@ Return to the hook. Why did the United Kingdom grow and Thailand collapse? The U
 
 One minute for each point. Then ask students to look at their three answers from the beginning of the lecture.
 
-## 
+##
 
 Walk through the four parts in one minute each: two markets at home, the open economy, four crises, and five cases. The next slide gives the main message in one sentence.
 
-## First ask what broke: the reserves, the will, the lending, or the balance sheets. Then choose the policy 
+## First ask what broke: the reserves, the will, the lending, or the balance sheets. Then choose the policy
 
 [Open the Appendix K notebook in Colab and test every crisis yourself]
 
@@ -1290,7 +1495,7 @@ The thesis of the lecture. There is no single cause of crises, and no single cur
 
 For the next class: students choose one country and one year from the data of the appendix, write a diagnosis in one page, and name the number that supports it.
 
-## Sources: figures and data 
+## Sources: figures and data
 
 - **Model figures (Figs. 1 to 12, 14, and 15).** The model of Appendix K with the numbers of Islandia, an imaginary country. The diagrams of Mundell and Fleming are standard; De Gregorio (2007, chapter 20) discusses the same cases.
 - **Five countries of Latin America (Fig. 13).** The published values of Calvo, Izquierdo, and Talvi (2003).
@@ -1299,7 +1504,7 @@ For the next class: students choose one country and one year from the data of th
 - **Bolivia, text.** ASFI (2026), [report on the financial system](https://asfi.gob.bo/sites/default/files/2026-02/Evaluaci%C3%B3n%20del%20Sistema%20Financiero%20a%20Diciembre%20de%202025.pdf); [Law 1503 of 2023](https://www.lexivox.org/norms/BO-L-N1503.xhtml); Central Bank of Bolivia (2023), [gold operations](https://www.bcb.gob.bo/webdocs/rendimiento_ingresion_inversion/INFORME%20ORO%20may-ago%2023.pdf), and (2026a), [press conference](https://www.bcb.gob.bo/webdocs/conf-prensa/archivos/PP%20CONFERENCIA%2030%20JULIO.pdf); El Deber (2026), [December 27](https://eldeber.com.bo/economia/maximos-septiembre-caida-diciembre-asi-movio-dolar-2026_1798412183); El Día (2026), [December 3](https://www.eldia.com.bo/2026-12-03/economia/bolivia-registra-inflacion-de-110-en-noviembre-y-la-acumulada-en-2026-llega-a-720-.html); Hausmann and others (2026), [Growth Lab Working Paper 260](https://growthlab.hks.harvard.edu/wp-content/uploads/2026/05/2026-04-glwp-260-bolivia-economic-pivot-summary-english.pdf); International Monetary Fund (2026), [Press Release 26/317](https://www.imf.org/en/news/articles/2026/10/02/pr26317-bolivia-imf-approves-36-month-eff-arrangement); NPR (2023), [March 21](https://www.npr.org/2023/03/21/1164917054/bolivias-banking-issues-are-not-tied-to-recent-u-s-or-swiss-turmoil); Visión 360 (2025), quoted in [eju.tv](https://eju.tv/?p=4700549).
 - **Book appendix.** [Intermediate Macroeconomics: An Interactive Python Approach, Appendix K: The Mundell-Fleming Model and Exchange Rate Crises](https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html).
 
-## Sources: the models 
+## Sources: the models
 
 - Aghion, P., Bacchetta, P., and Banerjee, A. (2000). A simple model of monetary policy and currency crises. *European Economic Review* 44(4–6), 728–738.
 - Boughton, J. M. (2003). On the origins of the Fleming-Mundell model. *IMF Staff Papers* 50(1), 1–9.
@@ -1319,7 +1524,7 @@ For the next class: students choose one country and one year from the data of th
 - Obstfeld, M., and Rogoff, K. (1995). Exchange rate dynamics redux. *Journal of Political Economy* 103(3), 624–660.
 - Poole, W. (1970). Optimal choice of monetary policy instruments in a simple stochastic macro model. *Quarterly Journal of Economics* 84(2), 197–216.
 
-## Sources: evidence and cases 
+## Sources: evidence and cases
 
 - Almeida, V., Esquivel, C., Kehoe, T. J., and Nicolini, J. P. (2026). Default and interest rate shocks: renegotiation matters. *American Economic Review* 116(12), 4603–4634. [doi:10.1257/aer.20241072](https://doi.org/10.1257/aer.20241072)
 - Bank of England (1992). Operation of monetary policy. *Quarterly Bulletin*, 1992 Q4.
@@ -1338,3 +1543,13 @@ For the next class: students choose one country and one year from the data of th
 - Rogoff, K. (2002). [Dornbusch's overshooting model after twenty-five years](https://www.imf.org/external/np/speeches/2001/112901.htm). *IMF Staff Papers* 49 (Special Issue), 1–34.
 - Sachs, J., Tornell, A., and Velasco, A. (1996a). The collapse of the Mexican peso. *Economic Policy* 11(22), 13–63; (1996b). The Mexican peso crisis: sudden death or death foretold? *Journal of International Economics* 41(3–4), 265–283.
 - **The main textbook of the book.** Jones, C. I. (2024). [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612) W. W. Norton.
+
+## Three questions that the book answers
+
+1. A government raises taxes. Who loses with a fixed rate, and who loses with a flexible one? (Practice problem 1)
+2. At one degree of capital mobility, the regime makes no difference. Why exactly there? (Practice problem 2)
+3. Two countries lose their loans on the same day. One pays for 90 percent of its traded goods itself, and the other for 50. How far must each real exchange rate fall? (Practice problem 5)
+
+[Read and run Appendix K online](https://quarcs-lab.github.io/macro102-site/notebooks/appK-the-mundell-fleming-model-and-exchange-rate-crises.html). Each problem has a hint and a solution.
+
+Leave this slide on the screen while students pack. The notebook question for the next class: which crisis was it?
