@@ -101,7 +101,7 @@ async def test_all_materials(mcp_call):
     assert {"text", "code", "notebook", "mindmap", "activities", "quiz", "podcast", "podcast-ja", "lesson-ja", "slides"} <= set(r["chapters"][0]["materials"])
     assert "Jones" in r["not_included"]
     r = await mcp_call("read_material", chapter="ch05", material="code", section="Fig. 1")
-    assert "kind: drawing" in r["text"] and "def solow_diagram" in r["text"]
+    assert "pm.solow(k0=2.7).plot()" in r["text"] and "def " not in r["text"]      # the chapter calls the library
     r = await mcp_call("read_material", chapter="ch05", material="notebook", max_chars=5000)
     assert r["next_offset"] == 5000 and r["length"] > 5000
     r = await mcp_call("read_material", chapter="ch12", material="podcast-ja")
