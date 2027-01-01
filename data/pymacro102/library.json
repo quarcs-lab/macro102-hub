@@ -1,7 +1,7 @@
 {
  "about": "Written by scripts/refresh_pymacro102.py. Do not edit.",
- "version": "0.9.0",
- "commit": "96014c1de2daa80f2bf4c7bae5a892a0435840e5",
+ "version": "0.9.1",
+ "commit": "35b26f7e6fdd4399a02db7740b5f5223bbe8eeba",
  "names": [
   "as_ad",
   "augmented_solow",
@@ -899,7 +899,7 @@
     },
     {
      "name": "interest_rate_spreads",
-     "title": "The extra interest of risky borrowers",
+     "title": "The extra interest that companies and banks pay",
      "question": "How afraid are lenders?",
      "places": [
       "10",
