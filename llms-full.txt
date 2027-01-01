@@ -32097,9 +32097,9 @@ We first measure the financial friction in the data, then add it to the IS/MP an
 borrow.
 
 The U.S. government almost surely repays its debt, so its 10-year bonds (*Treasuries*) are the safe benchmark. Companies
-with a "BAA" rating are solid but not risk-free, so investors ask for a higher yield on their bonds. The difference
-between the two yields, the **spread**, is a measure of the risk premium $\bar{f}$ in equation (1). In normal times
-it is about 2 percentage points.
+with a credit rating of A or better are very solid but not risk-free, so investors ask for a higher yield on their bonds.
+The difference between the two yields, the **spread**, is a measure of the risk premium $\bar{f}$ in equation (1). In
+normal times it is about 1 percentage point.
 
 ```python
 # Load the data of Fig. 1: one row per month, the two yields and their spread
@@ -32107,16 +32107,16 @@ spread = pd.read_csv(DATA_URL + "fig14-1.csv", parse_dates=["date"])
 spread.head()
 ```
 
-Each row is a month. `baa_yield` and `treasury_10y` are the two yields in percent, and `spread` is their difference in
-percentage points. Before plotting we give the columns readable names, because the names appear in the legend.
+Each row is a month. `corporate_yield` and `treasury_10y` are the two yields in percent, and `spread` is their difference
+in percentage points. Before plotting we give the columns readable names, because the names appear in the legend.
 
 The cell below also finds the month with the largest spread, which the chart labels.
 
 ```python
-# Step 1: readable names for the columns baa_yield, treasury_10y and spread;
-# they appear in the legend
+# Step 1: readable names for the columns corporate_yield, treasury_10y and
+# spread; they appear in the legend
 names = {
-    "baa_yield": "BAA corporate bond yield",
+    "corporate_yield": "Corporate bond yield",
     "treasury_10y": "10-year Treasury yield",
     "spread": "Spread",
 }
@@ -32125,26 +32125,28 @@ names = {
 peak = spread.loc[spread.spread.idxmax()]
 ```
 
-**Sources.** Data: [Moody's, Seasoned Baa Corporate Bond Yield (`BAA`), via FRED](https://fred.stlouisfed.org/series/BAA);
+**Sources.** Data: [U.S. Department of the Treasury, 10-Year High Quality Market Corporate Bond Par Yield (`HQMCB10YRP`), via FRED](https://fred.stlouisfed.org/series/HQMCB10YRP);
 [Board of Governors of the Federal Reserve System, 10-Year Treasury Constant Maturity Rate (`GS10`, H.15 release), via FRED](https://fred.stlouisfed.org/series/GS10).
-The spread, BAA minus GS10, is our own calculation.
+The spread, HQMCB10YRP minus GS10, is our own calculation.
 Prepared file: [`data/ch14/fig14-1.csv`](https://github.com/quarcs-lab/macro102-site/blob/main/data/ch14/fig14-1.csv)
 (see the [data notes](https://github.com/quarcs-lab/macro102-site/blob/main/data/ch14/README.md)).
 Chart: inspired by Fig. 14.1 in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)
 
 **What to notice.**
 
-- The spread averaged about 2 points from 1996 to 2007, then jumped to 6 points in December 2008, three times its usual
-  size.
-- In 2007–2008 the Treasury yield **fell**, as the Fed cut rates and investors fled to safety, but the BAA yield **rose**.
-  Lower policy rates did not reach the companies that borrow.
-- Smaller spikes come with other moments of stress: 2002, after the 2001 recession and the dot-com crash; the oil-price
-  collapse of early 2016; and the Covid-19 shock of spring 2020.
+- The spread averaged about 1 point from 1996 to 2007, then jumped to 4.8 points in October 2008, more than four times
+  its usual size.
+- In 2007–2008 the Treasury yield **fell**, as the Fed cut rates and investors fled to safety, but the corporate yield
+  **rose**. Lower policy rates did not reach the companies that borrow.
+- Smaller spikes come with other moments of stress: the end of the dot-com boom in 2000; the debt crisis of the euro area
+  in late 2011; and the Covid-19 shock of spring 2020.
+- These are bonds of very solid companies. Companies with a lower rating pay more, and the textbook shows that their
+  spread passed 6 points in December 2008. The podcast and the mind map of this chapter quote that other measure.
 
 #### Beyond the United States: government bond spreads in the euro area
 
-Moody's BAA index covers U.S. companies, and long, free series of corporate bond yields exist only for the United
-States: indexes for other countries are sold by private data firms. But the euro area offers a clean risk premium
+The corporate bond yield of Fig. 1 covers the U.S. market, and long, free series of corporate bond yields exist only for
+the United States: indexes for other countries are sold by private data firms. But the euro area offers a clean risk premium
 of another kind. Its governments all borrow in euros, so when Italy pays more than Germany on a 10-year bond, the
 difference cannot come from the currency: it is the premium investors ask for the risk of default. The textbook
 notes that during the European debt crisis the rates on the debt of Greece, Ireland, Italy and Spain rose "as high
@@ -32224,14 +32226,14 @@ print(f"Largest spread: {peak.spread:.2f} points in {peak.date:%B %Y}")
 for year in [2006, 2008]:
     print(
         f"{year}: 10-year Treasury {by_year.treasury_10y[year]:.2f}%, "
-        f"BAA {by_year.baa_yield[year]:.2f}%"
+        f"corporate bonds {by_year.corporate_yield[year]:.2f}%"
     )
 ```
 
-From 2006 to 2008 the average Treasury yield fell by more than a point, while the average BAA yield rose by about one
+From 2006 to 2008 the average Treasury yield fell by more than a point, while the average corporate yield rose by one
 point.
 
-**Your turn.** Find the largest spread of 2020 and the month it happened. How does it compare with December 2008?
+**Your turn.** Find the largest spread of 2020 and the month it happened. How does it compare with October 2008?
 
 **Hint.**
 
@@ -33806,10 +33808,10 @@ $C$ and then of $D$.
 ## Concluding remarks
 
 - A **financial friction** $\bar{f}$ sits between the fed funds rate and the rate at which firms and households borrow,
-  $R = R^{ff} + \bar{f}$ (equation 1). In 2008 the spread of corporate over Treasury bonds tripled, so the Fed's cuts
-  did not lower borrowing costs. In the new AD curve, equation (4), the friction acts like a negative demand shock,
-  $\bar{a} - \bar{b}\bar{f}$: output falls at first, and inflation drifts down to the lower long-run rate of
-  equation (6), closing a fixed share of the gap each year (equation 7).
+  $R = R^{ff} + \bar{f}$ (equation 1). In 2008 the spread of corporate over Treasury bonds rose to more than four times
+  its usual size, so the Fed's cuts did not lower borrowing costs. In the new AD curve, equation (4), the friction acts
+  like a negative demand shock, $\bar{a} - \bar{b}\bar{f}$: output falls at first, and inflation drifts down to the
+  lower long-run rate of equation (6), closing a fixed share of the gap each year (equation 7).
 - At the **zero lower bound** the nominal rate cannot be cut further, which caps reachable output (equation 10), and
   **deflation** then raises the real interest rate (the Fisher equation, equation 8). A recession lowers inflation,
   deflation deepens the recession: a **deflationary spiral**, equation (11), as in the Great Depression.
@@ -34334,8 +34336,8 @@ union, no single ECB rate could have suited both countries.
 **Problem 8 (Basic): How much output did the bank rescue buy?** In October 2008 Congress authorized \$700 billion
 for the [Troubled Asset Relief Program](https://home.treasury.gov/data/troubled-asset-relief-program) (TARP), and
 about \$250 billion of it was committed to programs that stabilized banks. In the model, a successful rescue lowers the
-financial friction $\bar{f}$. Measure $\bar{f}$ as the BAA spread of Fig. 1 minus its 1996–2007 average of 2.16
-points: that gives 3.85 points in December 2008 and 0.62 points in December 2009.
+financial friction $\bar{f}$. Measure $\bar{f}$ as the spread of Fig. 1 minus its 1996–2007 average of 1.07
+points: that gives 3.76 points in October 2008 and 0.53 points in December 2009.
 
 (a) Keep the housing shock at $\bar{a}' = -2$ and the Fed's cut of Fig. 2. Set the friction slider below to each
 month's value, rounded to the nearest half point, and read output at $D$.
@@ -34356,7 +34358,7 @@ output. In code, the Fed's rate after its cut is `R_BAR + A_HOUSING / B_BAR`.
 
 **Solution.**
 
-**(a)** At $\bar{f} = 4$ (December 2008) the title shows $R = 4.0$ percent and output at $D$ of −4.0 percent. At
+**(a)** At $\bar{f} = 4$ (October 2008) the title shows $R = 4.0$ percent and output at $D$ of −4.0 percent. At
 $\bar{f} = 0.5$ (December 2009) it shows $R = 0.5$ percent and output at $D$ of −0.5 percent.
 
 **(b)** With the Fed's rate fixed at $R^{ff} = \bar{r} + \bar{a}'/\bar{b} = 0$ percent, output at $D$ is
@@ -34367,17 +34369,17 @@ so every point taken off the premium adds $\bar{b} = 1$ point of output. With th
 
 ```python
 R_ff = R_BAR + A_HOUSING / B_BAR                 # the Fed's cut of Fig. 2: 0 percent
-for month, f in [("December 2008", 3.85), ("December 2009", 0.62)]:
+for month, f in [("October 2008", 3.76), ("December 2009", 0.53)]:
     print(f"{month}: f = {f:.2f}, output at D = {is_output(borrowing_rate(R_ff, f), A_HOUSING):.2f}%")
 ```
 
 ```
-December 2008: f = 3.85, output at D = -3.85%
-December 2009: f = 0.62, output at D = -0.62%
+October 2008: f = 3.76, output at D = -3.76%
+December 2009: f = 0.53, output at D = -0.53%
 ```
 
-Output at $D$ rises by $3.85 - 0.62 = 3.23$ points (3.5 points with the rounded slider values), exactly the fall of
-the spread from 6.01 to 2.78 points in our data.
+Output at $D$ rises by $3.76 - 0.53 = 3.23$ points (3.5 points with the rounded slider values), exactly the fall of
+the spread from 4.83 to 1.60 points in our data.
 
 *Policy answer.* In this diagram, lowering the friction is worth as much as cutting the Fed's rate by the same
 amount, and in 2009 the Fed's rate could not go much lower. But the model cannot say how much of the fall in the spread

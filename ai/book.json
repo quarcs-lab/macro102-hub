@@ -5,7 +5,7 @@
  "license": "CC BY-NC 4.0",
  "url": "https://quarcs-lab.github.io/macro102-site/",
  "hub": "https://quarcs-lab.github.io/macro102-hub/",
- "built": "2026-12-30",
+ "built": "2027-01-01",
  "follows": "Charles I. Jones, Macroeconomics, 6th edition (2024); the companion is original text, not affiliated with the textbook",
  "islandia": "Islandia is the book's running example: a small imaginary island country that every chapter follows through its model. Mainland is its trading partner (Chapters 19-20), and the Bank of Islandia is its central bank (Chapters 12-14). Numbers about Islandia are illustrations of a model, not data about a real country.",
  "how_to_use": [
@@ -9897,7 +9897,7 @@
     }
    ],
    "summary": [
-    "A **financial friction** $\\bar{f}$ sits between the fed funds rate and the rate at which firms and households borrow, $R = R^{ff} + \\bar{f}$ (equation 1). In 2008 the spread of corporate over Treasury bonds tripled, so the Fed's cuts did not lower borrowing costs. In the new AD curve, equation (4), the friction acts like a negative demand shock, $\\bar{a} - \\bar{b}\\bar{f}$: output falls at first, and inflation drifts down to the lower long-run rate of equation (6), closing a fixed share of the gap each year (equation 7).",
+    "A **financial friction** $\\bar{f}$ sits between the fed funds rate and the rate at which firms and households borrow, $R = R^{ff} + \\bar{f}$ (equation 1). In 2008 the spread of corporate over Treasury bonds rose to more than four times its usual size, so the Fed's cuts did not lower borrowing costs. In the new AD curve, equation (4), the friction acts like a negative demand shock, $\\bar{a} - \\bar{b}\\bar{f}$: output falls at first, and inflation drifts down to the lower long-run rate of equation (6), closing a fixed share of the gap each year (equation 7).",
     "At the **zero lower bound** the nominal rate cannot be cut further, which caps reachable output (equation 10), and **deflation** then raises the real interest rate (the Fisher equation, equation 8). A recession lowers inflation, deflation deepens the recession: a **deflationary spiral**, equation (11), as in the Great Depression.",
     "Leverage turns small falls in asset prices into large losses of net worth (equation 12), which is why higher capital requirements are the core of financial reform.",
     "The Fed answered the crisis with zero rates, a fivefold and later tenfold larger balance sheet (**quantitative easing**) and **forward guidance**; money growth stayed high, unlike in the 1930s.",
@@ -10271,7 +10271,7 @@
      "figure": "Fig. 1: The spread between corporate bonds and 10-year Treasuries",
      "section": "Financial frictions in the short-run model",
      "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch14-financial-crises-and-the-short-run-model.html#fig.-1-the-spread-between-corporate-bonds-and-10-year-treasuries",
-     "note": "Data: [Moody's, Seasoned Baa Corporate Bond Yield (`BAA`), via FRED](https://fred.stlouisfed.org/series/BAA);",
+     "note": "Data: [U.S. Department of the Treasury, 10-Year High Quality Market Corporate Bond Par Yield (`HQMCB10YRP`), via FRED](https://fred.stlouisfed.org/series/HQMCB10YRP);",
      "files": []
     },
     {
