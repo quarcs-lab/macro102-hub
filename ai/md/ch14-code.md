@@ -932,10 +932,10 @@ spread.head()
 
 ```python
 # kind: model
-# Step 1: readable names for the columns baa_yield, treasury_10y and spread;
-# they appear in the legend
+# Step 1: readable names for the columns corporate_yield, treasury_10y and
+# spread; they appear in the legend
 names = {
-    "baa_yield": "BAA corporate bond yield",
+    "corporate_yield": "Corporate bond yield",
     "treasury_10y": "10-year Treasury yield",
     "spread": "Spread",
 }
@@ -967,7 +967,7 @@ fig.add_annotation(
     x=peak.date,
     y=peak.spread,
     text=f"Spread: {peak.spread:.1f} points ({peak.date:%b %Y})",
-    ax=120,
+    ax=140,
     ay=-50,
     font=dict(size=13),
 )
@@ -1128,7 +1128,7 @@ print(f"Largest spread: {peak.spread:.2f} points in {peak.date:%B %Y}")
 for year in [2006, 2008]:
     print(
         f"{year}: 10-year Treasury {by_year.treasury_10y[year]:.2f}%, "
-        f"BAA {by_year.baa_yield[year]:.2f}%"
+        f"corporate bonds {by_year.corporate_yield[year]:.2f}%"
     )
 ```
 
@@ -3918,7 +3918,7 @@ interact(housing_crisis, a_new=fixed(-2.0),
 ```python
 # kind: model
 R_ff = R_BAR + A_HOUSING / B_BAR                 # the Fed's cut of Fig. 2: 0 percent
-for month, f in [("December 2008", 3.85), ("December 2009", 0.62)]:
+for month, f in [("October 2008", 3.76), ("December 2009", 0.53)]:
     print(f"{month}: f = {f:.2f}, output at D = {is_output(borrowing_rate(R_ff, f), A_HOUSING):.2f}%")
 ```
 

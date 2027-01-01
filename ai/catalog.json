@@ -1,16 +1,16 @@
 {
- "version": "2026-12-30",
+ "version": "2027-01-01",
  "base": "https://quarcs-lab.github.io/macro102-hub/",
  "files": [
   {
    "path": "ai/book.json",
-   "bytes": 1240741,
-   "sha256": "cf84d9b74b0b2acabee5b618d110d4a22a6de19a603239f3004e92bee4d9d299"
+   "bytes": 1240834,
+   "sha256": "eb47dfe12405dc85ce10e90b35178ed7238723ad276188f43525c000158813eb"
   },
   {
    "path": "ai/chunks.json",
-   "bytes": 5229496,
-   "sha256": "c084cd55295b6df290c3c50078851264221f6575b9932e8109840bd1f2eca220"
+   "bytes": 5229895,
+   "sha256": "55345cce75c1c488e2679d0d943b517785436f9130dcf1e49305c1874ea86a24"
   },
   {
    "path": "ai/concepts.json",
@@ -19,8 +19,8 @@
   },
   {
    "path": "ai/data.json",
-   "bytes": 105380,
-   "sha256": "efbb891866403aa8770e440c4a53c22021efb83df95f3c8f3c1339d982b06e42"
+   "bytes": 105386,
+   "sha256": "3acd3a9f0c2bcb4d69bfb0919f53e0082da645f6334499c9e93988bf9d7ad25a"
   },
   {
    "path": "ai/img/ch01/ch01-fig01-income.webp",
@@ -1214,8 +1214,8 @@
   },
   {
    "path": "ai/img/ch14/ch14-fig01-us-corporate-treasury-spread.webp",
-   "bytes": 72056,
-   "sha256": "c376d9e1906c2a5bb4894aa784311f4a47c78d95b1838206e7e8d34bdb259036"
+   "bytes": 71046,
+   "sha256": "82384a330c41b6219b0210c677301da9196eb966685f80dd15d482abb641803d"
   },
   {
    "path": "ai/img/ch14/ch14-fig02-housing-bust-financial-crisis.webp",
@@ -1839,8 +1839,8 @@
   },
   {
    "path": "ai/macro102-knowledge-pack.zip",
-   "bytes": 5476218,
-   "sha256": "df38e0feb178a9a09ca24ee4b9095d427b09df4969d7e570cdcfc71955e6398f"
+   "bytes": 5476643,
+   "sha256": "a6074e28a31a1736b849af4abb2d0efa3f7a9a6e3627a367c330fffbc9289b2e"
   },
   {
    "path": "ai/md/appA-code.md",
@@ -2729,8 +2729,8 @@
   },
   {
    "path": "ai/md/ch14-code.md",
-   "bytes": 141321,
-   "sha256": "4f0bf8ceb3d77656c87ba9405ee1c65ff688c187df0c5dd6e47345e951218a48"
+   "bytes": 141346,
+   "sha256": "da88cf9890b485c808af556f2e80807faee64a2b427733a9ecf7b71b93f3b629"
   },
   {
    "path": "ai/md/ch14-lesson-ja.md",
@@ -2744,8 +2744,8 @@
   },
   {
    "path": "ai/md/ch14-notebook.md",
-   "bytes": 272572,
-   "sha256": "9fa1b2c5da5e5d95295e7a28ac17cc80c98d97645132e6eaa5babf6e041fad91"
+   "bytes": 272996,
+   "sha256": "d0bc6cd453a1dd1b1f026920452ef6082b5b07482588e1c20d613a7f657ac31e"
   },
   {
    "path": "ai/md/ch14-podcast-ja.md",
@@ -2764,13 +2764,13 @@
   },
   {
    "path": "ai/md/ch14-slides.md",
-   "bytes": 89725,
-   "sha256": "daee63e3a8d086861274a76894c8449e249949255ecd0e2cb8016d1ed58f8bcc"
+   "bytes": 90126,
+   "sha256": "a38682a04a3be1f86cf5a8c7e3511539a98ae2b4d0fa6efaa8c3de86974d91e9"
   },
   {
    "path": "ai/md/ch14.md",
-   "bytes": 190515,
-   "sha256": "ea59bf54c14a56d7290901228272f4f4b4833a44812e703784fd3aaae67881ef"
+   "bytes": 190914,
+   "sha256": "5161076645b9c67947bcf4034636ada6f6d080ebf635c07e51899711a2396b5e"
   },
   {
    "path": "ai/md/ch15-activities.md",
@@ -3239,8 +3239,8 @@
   },
   {
    "path": "llms-full.txt",
-   "bytes": 4112012,
-   "sha256": "faed671d567e75098d08af9caeb5540612d262299b804ba4cbee32767d24fd3f"
+   "bytes": 4112411,
+   "sha256": "cc5af30fde39c9480273d8f510dcb010eecd848b17bdce1da081b2fcfa9ccf9e"
   }
  ]
 }

@@ -4,8 +4,8 @@ The deck: https://quarcs-lab.github.io/macro102-site/slides/ch14/
 
 ## In 2008 the Fed cut its rate toward zero, and companies paid more to borrow
 
-[7.45%]
-[The average interest rate on solid (BAA-rated) bonds of U.S. companies in 2008, up from 6.48% in 2006]
+[6.69%]
+[The average interest rate on bonds of very solid U.S. companies in 2008, up from 5.69% in 2006]
 
 [The Fed, the central bank of the United States, pushed its own rate down. The rate that companies pay went up. How can that happen, and what does it do to output and prices?]
 
@@ -13,7 +13,7 @@ Ask the room: you run a firm in late 2008, and you want to build a new plant. Wh
 
 Collect two or three explanations for the higher rate, and leave them on the board. The class comes back to this number before the end, with one explanation from each act.
 
-The number is an annual average of the BAA yield of Moody's (the key numbers of Fig. 1 in the book chapter). BAA is a grade for solid companies that are not free of risk. Over the same two years, the rate on government bonds of ten years fell from 4.79 to 3.67 percent.
+The number is an annual average of the corporate bond yield of the U.S. Treasury (the key numbers of Fig. 1 in the book chapter). It covers companies with a rating of A or better: they are very solid, but not free of risk. Over the same two years, the rate on government bonds of ten years fell from 4.79 to 3.67 percent.
 
 Chapters 11 to 13 assumed that the Fed sets the real interest rate at which firms and households borrow. This chapter drops that assumption. Between the Fed's rate and the rate on a loan sits a premium for the risk of not being repaid, and in a financial crisis it jumps.
 
@@ -54,16 +54,16 @@ window.DECK_CLASS = {"page": "https://quarcs-lab.github.io/macro102-site/noteboo
 
 [Act I]
 
-## The spread is a risk premium, and in 2008 it more than doubled
+## The spread is a risk premium, and in 2008 it more than tripled
 
 | Average of the year | 2006 | 2008 |
 |:------------------------------------|:------:|:------:|
-| Companies (BAA bonds) pay | 6.48% | [7.45%] |
+| Companies (rated A or better) pay | 5.69% | [6.69%] |
 | The government pays (bonds of ten years) | 4.79% | 3.67% |
-| **Spread:** the difference, in points | 1.69 | [3.78] |
+| **Spread:** the difference, in points | 0.90 | [3.02] |
 
 - The spread is a **risk premium**. Lenders ask for it because a company may not pay back.
-- From 1996 to 2007 it was 2.16 points on average. In December 2008 it was [6.01].
+- From 1996 to 2007 it was 1.07 points on average. In October 2008 it was [4.83].
 
 [The cuts of the Fed did not reach the companies that invest.]
 
@@ -71,7 +71,9 @@ Numbers: Fig. 1 of the book chapter (annual averages for 2006 and 2008; monthly 
 
 Two names for one thing: risk premium, and financial friction. The spread is our measure of f̄ in Act II: the extra interest a lender asks a risky borrower to pay. In calm times it is small and stable. In a crisis it jumps, because lenders fear default and because they want safe assets that they can sell fast.
 
-Contrast with Chapter 10, which used the TED spread, a 3-month rate between banks. This one is a 10-year rate for non-financial companies, closer to the rate that matters for building a factory.
+Contrast with Chapter 10, which used the TED spread, a 3-month rate between banks. This one is a 10-year rate for companies, closer to the rate that matters for building a factory.
+
+The mind map and the podcast quote another measure, for companies with the lower rating BAA: 2.16 points on average, and 6.01 points in December 2008. Riskier companies pay more, and the story is the same.
 
 Ask: why does the Treasury yield fall in a panic? (Demand for the safest asset rises, so its price rises and its yield falls.)
 
@@ -79,24 +81,24 @@ Ask: why does the Treasury yield fall in a panic? (Demand for the safest asset r
 
 [Notebook question 1 · 4 minutes]
 
-[In December 2008, U.S. companies paid 6 points more interest than the government. In the spring of 2020, output fell even more than in 2009.]
+[In October 2008, U.S. companies paid 4.8 points more interest than the government. In the spring of 2020, output fell even more than in 2009.]
 
-1. **Predict.** How high was this premium in 2020: about 2, 3.5, or 8 points? For how many months was it above 2.5?
-2. **Test.** Run the cell. Point at the highest month of 2020, and count the months above 2.5.
+1. **Predict.** How high was this premium in 2020: about 1, 2, or 6 points? For how many months was it above 1.5?
+2. **Test.** Run the cell. Point at the highest month of 2020, and count the months above 1.5.
 3. **Explain.** Why were lenders less afraid in 2020?
 
-[**Finished early?** Write **"2007-01"** and **"2010-12"** in the place of the two months. How many months in a row was it above 2.5 then?]
+[**Finished early?** Write **"2007-01"** and **"2010-12"** in the place of the two months. How many months in a row was it above 1.5 then?]
 
 The text above the graph names the highest number, so students write their prediction before they run the cell. Output: in Chapter 9, the lowest quarter was 8.8 percent below potential in 2020, and 5.0 percent in 2009.
 
 The next slides give the answer. Collect predictions first.
 
-## In 2020 the premium peaked at 3.5 points
+## In 2020 the premium peaked at 2 points
 
 | | From the end of 2007 | Spring 2020 |
 |:----------------------------------|:------:|:------:|
-| Highest premium | 6.0 points | [3.5 points] |
-| Months in a row above 2.5 points | 28 | [8] |
+| Highest premium | 4.8 points | [2.0 points] |
+| Months in a row above 1.5 points | 26 | [4] |
 | Lowest output | 5.0% below potential | 8.8% below potential |
 
 - The shock was a disease, and not bad loans.
@@ -104,25 +106,25 @@ The next slides give the answer. Collect predictions first.
 
 [A deep recession is not always a financial crisis.]
 
-Compare with the predictions of the room. Many students say 8 points, because output fell more in 2020. The premium shows the difference between a deep recession and a financial crisis.
+Compare with the predictions of the room. Many students say 6 points, because output fell more in 2020. The premium shows the difference between a deep recession and a financial crisis.
 
-The numbers are monthly, from the graph of the class notebook (the data of Fig. 1). The premium was 2.11 points in February 2020, 3.42 in March, 3.47 in April, 2.65 in October, and 2.43 in November. In the crisis of 2008 it was above 2.5 points from December 2007 to March 2010, 28 months in a row. It went above 2.5 again in May 2010, so the true difference is even larger. The rate of the Fed was 1.58 percent in February 2020 and 0.05 percent in April. The numbers for output come from Chapter 9 (the second quarter of 2009, and the second quarter of 2020).
+The numbers are monthly, from the graph of the class notebook (the data of Fig. 1). The premium was 1.01 points in February 2020, 2.00 in March, 2.03 in April, 1.84 in May, 1.54 in June, and 1.36 in July. In the crisis of 2008 it was above 1.5 points from November 2007 to December 2009, 26 months in a row. It went above 1.5 again in February 2010 and in May 2010, so the true difference is even larger. The rate of the Fed was 1.58 percent in February 2020 and 0.05 percent in April. The numbers for output come from Chapter 9 (the second quarter of 2009, and the second quarter of 2020).
 
 Be careful with the reason. The graph shows that lenders were less afraid; it does not prove why. The purchases of the Fed (Act III) and the relief programs of the government came fast, and all this happened together.
 
-Finished early: 28 months in a row, from December 2007 to March 2010. It was above 3.5 points in 11 of them, from September 2008 to July 2009.
+Finished early: 26 months in a row, from November 2007 to December 2009. It was above 3 points in 9 of them, from September 2008 to May 2009.
 
 ## The government borrowed more cheaply, companies more dearly
 
-[Data: Moody's BAA corporate bond yield ([`BAA`](https://fred.stlouisfed.org/series/BAA)); Federal Reserve Board, 10-year Treasury constant maturity ([`GS10`](https://fred.stlouisfed.org/series/GS10)), via FRED; the spread is our calculation. Chart inspired by Fig. 14.1 in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)]
+[Data: U.S. Treasury, 10-year high quality market corporate bond par yield ([`HQMCB10YRP`](https://fred.stlouisfed.org/series/HQMCB10YRP)); Federal Reserve Board, 10-year Treasury constant maturity ([`GS10`](https://fred.stlouisfed.org/series/GS10)), via FRED; the spread is our calculation. Chart inspired by Fig. 14.1 in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)]
 
-How to read it: monthly yields in percent. A yield is the interest rate that a bond pays at its price of today. The top line is the yield on BAA-rated corporate bonds (investment grade, but not risk-free), the middle line the 10-year Treasury yield, and the bottom line their difference, the spread, in percentage points. The hover box shows all three for one month. Click a line in the legend to hide it.
+How to read it: monthly yields in percent. A yield is the interest rate that a bond pays at its price of today. The top line is the yield on corporate bonds with a rating of A or better (very solid, but not risk-free), the middle line the 10-year Treasury yield, and the bottom line their difference, the spread, in percentage points. The hover box shows all three for one month. Click a line in the legend to hide it.
 
 Do live:
 
-1. Hover over 2006, then over December 2008: the spread jumps to about 6 points.
+1. Hover over 2006, then over October 2008: the spread jumps to about 5 points.
 2. Hide the spread and look at the two yields in 2007–2008: they move in opposite directions.
-3. Point at the smaller spikes: 2002 after the dot-com crash, early 2016 with the oil-price collapse, spring 2020, the case of question 1.
+3. Point at the smaller spikes: the end of 2000 after the dot-com boom, late 2011 with the debt crisis of the euro area, spring 2020, the case of question 1.
 
 The euro-area version of this chart is in the book chapter: government bond spreads over Germany, which exploded in 2010–2012 (Greece 27.4 points in February 2012). Chapter 20 returns to that crisis.
 
@@ -132,7 +134,7 @@ The euro-area version of this chart is in the book chapter: government bond spre
 
 [Companies pay a risk premium on top. In 2008 the premium rose by 2.1 points, and the rate on government bonds fell by only 1.1. So the rate for companies went [up].]
 
-The numbers are in the table of the slide on the spread: 3.78 minus 1.69, and 4.79 minus 3.67.
+The numbers are in the table of the slide on the spread: 3.02 minus 0.90, and 4.79 minus 3.67.
 
 A common mistake in the news and among students: equating the central bank's rate with "the" interest rate.
 
@@ -280,9 +282,9 @@ $$R_t = R^{ff}_t + \bar{f}$$
 
 [The central bank sets the first part. Lenders set the second one.]
 
-The new assumption: the Fed sets the real fed funds rate R^ff, and lenders add a premium f̄ ≥ 0 for the risk of not being repaid. In calm times f̄ is close to zero (the textbook's normalization); Fig. 1 measured it as the BAA spread.
+The new assumption: the Fed sets the real fed funds rate R^ff, and lenders add a premium f̄ ≥ 0 for the risk of not being repaid. In calm times f̄ is close to zero (the textbook's normalization); Fig. 1 measured it as the spread of corporate bonds.
 
-In the data the premium is never zero: its usual level is about 2 points, and r̄ can include it.
+In the data the premium is never zero: its usual level is about 1 point, and r̄ can include it.
 
 The IS curve in words: when a loan costs more than r̄, firms invest less, and output falls below potential. One point more costs b̄ = 1 percent of output. Do not put the premium into the IS curve yet: question 3 of the notebook does it with numbers.
 
@@ -1058,27 +1060,27 @@ Start it in class and let students finish at home. In the next class, three or f
 
 This question has no answer in the slides. Every student brings a different one.
 
-## Back to 2008: each act explains a piece of the 7.45 percent
+## Back to 2008: each act explains a piece of the 6.69 percent
 
-- **The data:** companies paid the rate of the government, 3.67%, plus a premium of [3.78 points]. Lenders were afraid.
+- **The data:** companies paid the rate of the government, 3.67%, plus a premium of [3.02 points]. Lenders were afraid.
 - **The model:** with our numbers, each point of premium costs [1 percent] of output. The Fed needed a rate below zero.
-- **Policy:** the Fed bought bonds and made promises. In December 2009, the premium was down to [2.78 points].
+- **Policy:** the Fed bought bonds and made promises. In December 2009, the premium was down to [1.60 points].
 
 [One piece is missing: the model says that inflation falls much more than it did.]
 
 Return to the number of the first slide, and to the explanations on the board. Ask one student to answer with the three acts, in three sentences.
 
-Act I: 3.67 + 3.78 = 7.45 percent, the averages of 2008.
+Act I: 3.67 + 3.02 = 6.69 percent, the averages of 2008.
 
-Act II: the premium rose by 2.1 points from 2006 to 2008, and by 3.85 points from its usual level to December 2008. With b̄ = 1, this is 3.85 percent of output. In the data, output was 4.7 percent below potential in 2009. The value of b̄ is an example of the book, so do not read the two numbers as a test.
+Act II: the premium rose by 2.1 points from 2006 to 2008, and by 3.76 points from its usual level to October 2008. With b̄ = 1, this is 3.76 percent of output. In the data, output was 4.7 percent below potential in 2009. The value of b̄ is an example of the book, so do not read the two numbers as a test.
 
-Act III: the premium fell from 6.01 points in December 2008 to 2.78 in December 2009. The model cannot say how much of this comes from the rescue of the banks, from the loans and the purchases of the Fed, or from the recovery itself (practice problem 8 of the chapter).
+Act III: the premium fell from 4.83 points in October 2008 to 1.60 in December 2009. The model cannot say how much of this comes from the rescue of the banks, from the loans and the purchases of the Fed, or from the recovery itself (practice problem 8 of the chapter).
 
 What the class cannot explain: with adaptive expectations, inflation should have fallen for years. The slide with the skeptic gives the debate.
 
 ## What to remember from this chapter
 
-- **Firms pay** $R = R^{ff} + \bar{f}$. In 2008 the premium more than doubled, and the cuts of the Fed did not reach them.
+- **Firms pay** $R = R^{ff} + \bar{f}$. In 2008 the premium more than tripled, and the cuts of the Fed did not reach them.
 - **A higher premium** works like a fall in demand: a recession first, and lower inflation in the end.
 - **At a rate of zero,** falling prices raise the real rate. A slump can then feed itself.
 - **Policy** still has roads out: banks, bonds, promises, spending, and a target that people believe.
@@ -1101,7 +1103,7 @@ The next chapter looks at the modern models of business cycles, built from the d
 
 ## Sources: data and figures
 
-- **Fig. 1, the spread.** Moody's ([`BAA`](https://fred.stlouisfed.org/series/BAA)); Federal Reserve Board ([`GS10`](https://fred.stlouisfed.org/series/GS10)), via FRED. Inspired by Fig. 14.1 in Jones (2024).
+- **Fig. 1, the spread.** U.S. Department of the Treasury ([`HQMCB10YRP`](https://fred.stlouisfed.org/series/HQMCB10YRP)); Federal Reserve Board ([`GS10`](https://fred.stlouisfed.org/series/GS10)), via FRED. Inspired by Fig. 14.1 in Jones (2024).
 - **Fig. 4, the Taylor rule.** Federal Reserve Board ([`FEDFUNDS`](https://fred.stlouisfed.org/series/FEDFUNDS)); BEA ([`PCEPILFE`](https://fred.stlouisfed.org/series/PCEPILFE), [`GDPC1`](https://fred.stlouisfed.org/series/GDPC1)); CBO ([`GDPPOT`](https://fred.stlouisfed.org/series/GDPPOT)); NBER ([`USREC`](https://fred.stlouisfed.org/series/USREC)), via FRED. Inspired by Fig. 14.4 in Jones (2024).
 - **Fig. 5, potential GDP.** BEA ([`GDPC1`](https://fred.stlouisfed.org/series/GDPC1)); CBO ([`GDPPOT`](https://fred.stlouisfed.org/series/GDPPOT)), latest and June 2007 vintage ([ALFRED](https://alfred.stlouisfed.org/series?seid=GDPPOT)). Inspired by Fig. 14.5 in Jones (2024).
 - **Fig. 6, money.** Federal Reserve Board, H.6 ([`CURRSL`](https://fred.stlouisfed.org/series/CURRSL), [`M1SL`](https://fred.stlouisfed.org/series/M1SL), [`M2SL`](https://fred.stlouisfed.org/series/M2SL)), via FRED. Inspired by Fig. 14.6 in Jones (2024).

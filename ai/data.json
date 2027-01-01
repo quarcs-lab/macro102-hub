@@ -3005,7 +3005,7 @@
    "path": "data/ch14/README.md",
    "folder": "ch14",
    "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch14/README.md",
-   "bytes": 13760
+   "bytes": 14656
   },
   {
    "path": "data/ch14/bolivia.csv",
@@ -3057,10 +3057,10 @@
    "path": "data/ch14/fig14-1.csv",
    "folder": "ch14",
    "url": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch14/fig14-1.csv",
-   "bytes": 9479,
+   "bytes": 9572,
    "columns": [
     "date",
-    "baa_yield",
+    "corporate_yield",
     "treasury_10y",
     "spread"
    ],
