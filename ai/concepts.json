@@ -2848,16 +2848,6 @@
   ]
  },
  {
-  "term": "(1 - alpha) / dilution)",
-  "where": [
-   {
-    "chapter": "appF",
-    "section": "F.4 The textbook Solow model: from the steady state to a regression",
-    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appF-augmented-solow-growth-model.html#f.4-the-textbook-solow-model-from-the-steady-state-to-a-regression"
-   }
-  ]
- },
- {
   "term": ") and",
   "where": [
    {
@@ -3649,16 +3639,6 @@
     "chapter": "ch02",
     "section": "Real GDP: quantity indexes and chain weighting",
     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch02-measuring-the-macroeconomy.html#real-gdp-quantity-indexes-and-chain-weighting"
-   }
-  ]
- },
- {
-  "term": "beta / dilution)",
-  "where": [
-   {
-    "chapter": "appF",
-    "section": "F.4 The textbook Solow model: from the steady state to a regression",
-    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appF-augmented-solow-growth-model.html#f.4-the-textbook-solow-model-from-the-steady-state-to-a-regression"
    }
   ]
  },
@@ -5838,16 +5818,6 @@
   ]
  },
  {
-  "term": "Earthquake!",
-  "where": [
-   {
-    "chapter": "ch05",
-    "section": "Fig. 12: The Solow diagram after an earthquake",
-    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch05-the-solow-growth-model.html#fig.-12-the-solow-diagram-after-an-earthquake"
-   }
-  ]
- },
- {
   "term": "East Asia",
   "where": [
    {
@@ -6067,13 +6037,13 @@
    },
    {
     "chapter": "appG",
-    "section": "Tools for regressions",
-    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#g.2.1-tools-for-regressions"
+    "section": "Why a simple regression can mislead",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#g.3.2-why-a-simple-regression-can-mislead"
    },
    {
     "chapter": "appG",
-    "section": "Why a simple regression can mislead",
-    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#g.3.2-why-a-simple-regression-can-mislead"
+    "section": "With pyfixest and linearmodels",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#g.8.2-with-pyfixest-and-linearmodels"
    }
   ]
  },
@@ -6452,8 +6422,8 @@
    },
    {
     "chapter": "appG",
-    "section": "Tools for regressions",
-    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#g.2.1-tools-for-regressions"
+    "section": "With pyfixest and linearmodels",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#g.8.2-with-pyfixest-and-linearmodels"
    },
    {
     "chapter": "appH",
@@ -8703,16 +8673,6 @@
   ]
  },
  {
-  "term": "inside",
-  "where": [
-   {
-    "chapter": "appE",
-    "section": "E.7 Estimating the speed directly: nonlinear least squares",
-    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appE-growth-and-convergence-across-countries.html#e.7-estimating-the-speed-directly-nonlinear-least-squares"
-   }
-  ]
- },
- {
   "term": "insolvent",
   "where": [
    {
@@ -9737,8 +9697,8 @@
   "where": [
    {
     "chapter": "appG",
-    "section": "Setup",
-    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#g.2-setup"
+    "section": "With pyfixest and linearmodels",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#g.8.2-with-pyfixest-and-linearmodels"
    }
   ]
  },
@@ -9869,6 +9829,11 @@
     "chapter": "appC",
     "section": "C.4 Logarithms",
     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#c.4-logarithms"
+   },
+   {
+    "chapter": "appF",
+    "section": "Fig. 4: Moving to a new steady state",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appF-augmented-solow-growth-model.html#fig.-4-moving-to-a-new-steady-state"
    }
   ]
  },
@@ -10174,16 +10139,6 @@
     "chapter": "appC",
     "section": "Averages and volatility",
     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appC-math-review-for-macroeconomics.html#c.13.1-averages-and-volatility"
-   }
-  ]
- },
- {
-  "term": "methods",
-  "where": [
-   {
-    "chapter": "appG",
-    "section": "Tools for regressions",
-    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#g.2.1-tools-for-regressions"
    }
   ]
  },
@@ -11418,6 +11373,16 @@
   ]
  },
  {
+  "term": "paired test",
+  "where": [
+   {
+    "chapter": "appE",
+    "section": "E.9 σ-convergence: are incomes becoming more equal?",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appE-growth-and-convergence-across-countries.html#e.9-σ-convergence-are-incomes-becoming-more-equal"
+   }
+  ]
+ },
+ {
   "term": "pandas",
   "where": [
    {
@@ -11824,16 +11789,6 @@
     "chapter": "appH",
     "section": "The model, read as economics",
     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appH-dsge-modeling-with-python.html#h.7.1-the-model-read-as-economics"
-   }
-  ]
- },
- {
-  "term": "play button",
-  "where": [
-   {
-    "chapter": "ch05",
-    "section": "Fig. 8: Growth rates in the OECD",
-    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch05-the-solow-growth-model.html#fig.-8-growth-rates-in-the-oecd"
    }
   ]
  },
@@ -12497,8 +12452,8 @@
   "where": [
    {
     "chapter": "appG",
-    "section": "Setup",
-    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#g.2-setup"
+    "section": "With pyfixest and linearmodels",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#g.8.2-with-pyfixest-and-linearmodels"
    }
   ]
  },
@@ -12617,43 +12572,8 @@
    },
    {
     "chapter": "appD",
-    "section": "Choose your countries",
-    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appD-growth-and-development-accounting.html#d.2.1-choose-your-countries"
-   },
-   {
-    "chapter": "appD",
     "section": "Download the official file",
     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appD-growth-and-development-accounting.html#d.3.1-download-the-official-file"
-   },
-   {
-    "chapter": "appD",
-    "section": "Fig. 1: Which data exist, and when?",
-    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appD-growth-and-development-accounting.html#fig.-1-which-data-exist-and-when"
-   },
-   {
-    "chapter": "appD",
-    "section": "Fig. 2: A first look at your countries",
-    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appD-growth-and-development-accounting.html#fig.-2-a-first-look-at-your-countries"
-   },
-   {
-    "chapter": "appD",
-    "section": "A function for any economy and any labour measure",
-    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appD-growth-and-development-accounting.html#d.5.1-a-function-for-any-economy-and-any-labour-measure"
-   },
-   {
-    "chapter": "appD",
-    "section": "Fig. 3: The growth accounting of one economy",
-    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appD-growth-and-development-accounting.html#fig.-3-the-growth-accounting-of-one-economy"
-   },
-   {
-    "chapter": "appD",
-    "section": "The growth accounting by decade",
-    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appD-growth-and-development-accounting.html#d.7.1-the-growth-accounting-by-decade"
-   },
-   {
-    "chapter": "appE",
-    "section": "The model in code",
-    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appE-growth-and-convergence-across-countries.html#e.2.4-the-model-in-code"
    },
    {
     "chapter": "appE",
@@ -12667,28 +12587,13 @@
    },
    {
     "chapter": "appE",
-    "section": "E.5 A structural break at 2000",
-    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appE-growth-and-convergence-across-countries.html#e.5-a-structural-break-at-2000"
-   },
-   {
-    "chapter": "appE",
     "section": "E.7 Estimating the speed directly: nonlinear least squares",
     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appE-growth-and-convergence-across-countries.html#e.7-estimating-the-speed-directly-nonlinear-least-squares"
    },
    {
-    "chapter": "appE",
-    "section": "E.8 Rolling windows: when did convergence start?",
-    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appE-growth-and-convergence-across-countries.html#e.8-rolling-windows-when-did-convergence-start"
-   },
-   {
-    "chapter": "appE",
-    "section": "E.12 Convergence heatmaps: every start and end year",
-    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appE-growth-and-convergence-across-countries.html#e.12-convergence-heatmaps-every-start-and-end-year"
-   },
-   {
     "chapter": "appF",
-    "section": "Tools for regressions",
-    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appF-augmented-solow-growth-model.html#f.2.1-tools-for-regressions"
+    "section": "The variables of the model",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appF-augmented-solow-growth-model.html#f.3.1-the-variables-of-the-model"
    },
    {
     "chapter": "appF",
@@ -12697,18 +12602,8 @@
    },
    {
     "chapter": "appF",
-    "section": "F.4 The textbook Solow model: from the steady state to a regression",
-    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appF-augmented-solow-growth-model.html#f.4-the-textbook-solow-model-from-the-steady-state-to-a-regression"
-   },
-   {
-    "chapter": "appF",
     "section": "Unrestricted regressions",
     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appF-augmented-solow-growth-model.html#f.5.1-unrestricted-regressions"
-   },
-   {
-    "chapter": "appF",
-    "section": "Fig. 3: How much do the two models explain?",
-    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appF-augmented-solow-growth-model.html#fig.-3-how-much-do-the-two-models-explain"
    },
    {
     "chapter": "appF",
@@ -12722,28 +12617,18 @@
    },
    {
     "chapter": "appF",
-    "section": "Fig. 8: MRW's data and today's data, for the same countries",
-    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appF-augmented-solow-growth-model.html#fig.-8-mrws-data-and-todays-data-for-the-same-countries"
-   },
-   {
-    "chapter": "appF",
     "section": "The regressions again",
     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appF-augmented-solow-growth-model.html#f.13.3-the-regressions-again"
    },
    {
     "chapter": "appG",
-    "section": "Tools for regressions",
-    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#g.2.1-tools-for-regressions"
+    "section": "Fig. 2: Institutions and income across countries",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#fig.-2-institutions-and-income-across-countries"
    },
    {
     "chapter": "appG",
-    "section": "The model in code",
-    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#g.3.4-the-model-in-code"
-   },
-   {
-    "chapter": "appG",
-    "section": "Fig. 3: The first stage: settler mortality and institutions",
-    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#fig.-3-the-first-stage-settler-mortality-and-institutions"
+    "section": "With pyfixest and linearmodels",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#g.8.2-with-pyfixest-and-linearmodels"
    },
    {
     "chapter": "appH",
@@ -13637,8 +13522,8 @@
   "where": [
    {
     "chapter": "appG",
-    "section": "Tools for regressions",
-    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#g.2.1-tools-for-regressions"
+    "section": "The naive OLS benchmark",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#g.6-the-naive-ols-benchmark"
    }
   ]
  },
@@ -15379,6 +15264,11 @@
     "chapter": "appF",
     "section": "F.2 Setup",
     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appF-augmented-solow-growth-model.html#f.2-setup"
+   },
+   {
+    "chapter": "appG",
+    "section": "Setup",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#g.2-setup"
    }
   ]
  },
@@ -17827,8 +17717,8 @@
   "where": [
    {
     "chapter": "appE",
-    "section": "E.4 β-convergence: do poor countries grow faster?",
-    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appE-growth-and-convergence-across-countries.html#e.4-β-convergence-do-poor-countries-grow-faster"
+    "section": "E.6 From the slope to the speed: the OLS route",
+    "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appE-growth-and-convergence-across-countries.html#e.6-from-the-slope-to-the-speed-the-ols-route"
    }
   ]
  },

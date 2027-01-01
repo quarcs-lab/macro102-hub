@@ -12,9 +12,9 @@ Source: [6. Growth and Ideas](https://quarcs-lab.github.io/macro102-site/noteboo
   - [Growth accounting](#growth-accounting)
 - [Model in code](#model-in-code)
   - [Setup](#setup)
-  - [The model as functions](#the-model-as-functions)
+  - [Type the two models](#type-the-two-models)
+  - [The models in one line](#the-models-in-one-line)
   - [Checking the key results](#checking-the-key-results)
-  - [Drawing and data tools](#drawing-and-data-tools)
 - [Why ideas are different](#why-ideas-are-different)
   - [Fig. 1: A fixed cost leads to increasing returns](#fig-1-a-fixed-cost-leads-to-increasing-returns)
 - [The Romer model: growth from ideas](#the-romer-model-growth-from-ideas)
@@ -39,7 +39,7 @@ Source: [6. Growth and Ideas](https://quarcs-lab.github.io/macro102-site/noteboo
 
 Chapter mind map: Mind map of Chapter 6: Growth and Ideas. The original overview image is reproduced locally.
 
-[Open AI Notebook](https://colab.research.google.com/github/quarcs-lab/macro102-site/blob/main/notebooks/ch06-growth-and-ideas.ipynb) [Open Lecture Slides](https://quarcs-lab.github.io/macro102-site/slides/ch06/) [Open Data Apps](https://quarcs-lab.github.io/macro102-site/apps/ch06-data-apps.html) [Open Model Apps](https://quarcs-lab.github.io/macro102-site/apps/ch06-model-apps.html)
+[Open AI Notebook](https://colab.research.google.com/github/quarcs-lab/macro102-site/blob/main/notebooks/ch06-growth-and-ideas.ipynb) [Open Lecture Slides](https://quarcs-lab.github.io/macro102-site/slides/ch06/) [Open Video Overview](https://quarcs-lab.github.io/macro102-hub/videos.html#chapter-6) [Open AI Podcast](https://quarcs-lab.github.io/macro102-hub/podcasts.html#chapter-6) [Open Data Apps](https://quarcs-lab.github.io/macro102-site/apps/ch06-data-apps.html) [Open Model Apps](https://quarcs-lab.github.io/macro102-site/apps/ch06-model-apps.html) [Open Quiz](https://quarcs-lab.github.io/macro102-site/quizzes/ch06.html) [Open AI Gemini Notebook](https://quarcs-lab.github.io/macro102-hub/tutors.html) [Open Japanese Podcast](https://quarcs-lab.github.io/macro102-site/podcasts/ja/study/chapter-06.html) [Open PWT Snapshots](https://quarcs-lab.github.io/macro102-site/apps/pwt-snapshots.html) [Open GMD Snapshots](https://quarcs-lab.github.io/macro102-site/apps/gmd-snapshots.html)
 
 ## Learning goals
 
@@ -55,11 +55,9 @@ engine: new **ideas**. By the end of the chapter you will be able to:
 - derive the combined model's growth rate $\tfrac{3}{2}\gamma\bar{n}$, its capital-output ratio and its level, and
   derive the **growth-accounting** decomposition;
 - read long-run data on commodity prices, U.S. growth and growth accounting;
-- simulate a model year by year with a `for` loop, draw ratio-scale charts in Plotly, and compute
-  growth rates over periods with pandas;
-- go beyond the textbook's data: compare 40 commodities and 185 countries with a picker of your own.
-
-Controls mentioned in this section are available in the linked online notebook or website; this Markdown contains static views.
+- type both models as equations in Python, and run an experiment with one line of code, with **pymacro102**, the Python
+  library of this book;
+- go beyond the textbook's data: compare any of 40 commodities and 185 countries.
 
 ## Model overview
 
@@ -79,7 +77,7 @@ In [Chapter 5](https://quarcs-lab.github.io/macro102-site/notebooks/ch05-the-sol
 2. [The Romer model](#the-romer-model): the [assumptions](#assumptions-1), the [solution](#solving-the-model-1) for the stock of ideas and long-run growth, and [what the model predicts](#what-the-model-predicts-1) when research changes.
 3. [Combining Solow and Romer](#combining-solow-and-romer): capital comes back and amplifies the growth that ideas create.
 4. [Growth accounting](#growth-accounting): splitting measured growth into capital, labor composition and productivity.
-5. [Model in code](#model-in-code): the key results as Python functions, checked with numbers.
+5. [Model in code](#model-in-code): the same equations in Python, checked with numbers. Every later section uses them in one line.
 
 **Notation.** A bar over a letter marks a **parameter**, a number we choose from outside the model; the exponent $\gamma$ (gamma) is a parameter too, written without a bar. Letters without a bar are **endogenous variables**, which the model determines. In the code we write `z`, `l`, `n`, `gamma`, `s` and `d`.
 
@@ -133,7 +131,7 @@ The logic needs nothing beyond nonrivalry. If copying the objects already double
 
 **Key result: increasing returns**
 
-$$(\lambda A)(\lambda K)^{1/3}(\lambda L)^{2/3} = \lambda^2\,Y {}\tag{1}$$
+$$(\lambda A)(\lambda K)^{1/3}(\lambda L)^{2/3} = \lambda^2\,Y \tag{1}$$
 
 Once ideas count as an input, scaling every input by $\lambda$ multiplies output by $\lambda^2$.
 
@@ -504,7 +502,7 @@ $$\underbrace{g_{Yt}-g_{Lt}}_{\text{output per hour}} = \underbrace{\tfrac{1}{3}
 
 **Key result: growth accounting**
 
-$$g_{Yt}-g_{Lt} = \tfrac{1}{3}(g_{Kt}-g_{Lt}) + \tfrac{2}{3}(g_{L_yt}-g_{Lt}) + g_{At} \tag{10}$$
+$$g_{Yt}-g_{Lt} = \tfrac{1}{3}(g_{Kt}-g_{Lt}) + \tfrac{2}{3}(g_{L_yt}-g_{Lt}) + g_{At} {}\tag{10}$$
 
 Growth of output per hour splits into three parts: more capital per hour, a better-skilled workforce, and TFP growth.
 
@@ -547,196 +545,178 @@ TFP is the growth left unexplained by measured inputs, and much of what capital 
 
 ## Model in code
 
-Now we turn the Key results into Python. The section has four parts: the setup (folded, because it is the
-same in every chapter), the model as functions, numerical checks of the Key results, and the drawing and data
-tools that the figures use (folded too). Run its cells once, in order. Every later section of the notebook
-reuses them.
+The models of this chapter are ready to use in [pymacro102](https://quarcs-lab.github.io/pymacro102/), the Python library of this book. You do not
+have to write their functions, and you do not have to read them. This chapter only calls them, and it says in a
+sentence or two what each one does.
+
+The first time that a function appears, its name is a link to its own page in the documentation. There you find
+all its options, with examples and live graphs. Read the page when you want to do more than the chapter does, and then come back.
 
 ### Setup
 
-Run the setup cells once, before anything else. They load the Python libraries, give every chart the same look,
-store the address of the chapter's data and define four helpers that only the book website needs. You can use
-the notebook without reading them; open the box if you are curious.
-
-**Show the setup code**
-
-The first cell loads the libraries and sets the look of the charts. Its comments explain each step.
+Run this cell once, before anything else. It installs the library and loads it with the short name `pm`.
 
 ```python
-# Text after a "#" is a comment: Python ignores it, it is there for human readers.
+%pip install -q "git+https://github.com/quarcs-lab/pymacro102@da913d0ebaf4a6d0906b6f71d6a6af66a7dc2011"
 
-# Step 1: load the libraries. `import` loads a library, a toolbox written by
-# other people, and `as np` gives it a short nickname, so the code stays short.
-import numpy as np                              # numbers and arrays
-import pandas as pd                             # data tables
-import plotly.express as px                     # quick charts from data tables
-import plotly.graph_objects as go               # charts built piece by piece
-import plotly.io as pio                         # settings shared by every chart
-from plotly.subplots import make_subplots       # several panels in one figure
-# sliders, buttons and menus for the interactive figures
-
-# Step 2: one light blue/green look for every chart
-BLUE, TEAL, GREEN, GRAY = "#16528c", "#008070", "#7fb23a", "#8a96a3"
-pio.templates.default = "plotly_white"
-# the same chart size in Colab and on the website
-px.defaults.color_discrete_sequence = [BLUE, TEAL, GREEN, "#5aa0d8", "#0b4f47"]
-
-# Step 3, Colab only: let Plotly charts appear inside the interactive widgets.
-# `try` runs the indented lines; if the import fails (we are not in Colab),
-# `except` skips them.
-try:
-    import google.colab
-    google.colab.output.enable_custom_widget_manager()
-except ImportError:
-    pass                                        # not running in Colab: nothing to do
-
-# Step 4: the data files of this chapter live in the book's GitHub repository
-DATA_URL = "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch06/"
+import numpy as np              # numbers
+import pandas as pd             # data tables
+import pymacro102 as pm         # the models, the data and the figures of this book
 ```
 
-The website cannot run Python, so each interactive figure also gets a version with a precomputed slider. The next
-helper builds those versions. Run it and move on.
+### Type the two models
 
-Controls mentioned in this section are available in the linked online notebook or website; this Markdown contains static views.
-
-`region_groups` lists the countries shown together in a regional view, allowing teaching code to assign different colors to neighboring lines. Region menus, legend resets and interactive controls remain available in the online chapter.
-
-```python
-def region_groups(regions, shown):
-    """The views of `region_menu`, for `group_colors`.
-
-    Arguments
-        regions : maps each country to its region
-        shown   : the countries drawn in every view
-    Returns
-        a list of views: `shown` alone, then `shown` plus each region's countries
-    """
-    # the first view, then one view per region, A to Z
-    groups = [list(shown)]
-    for region in sorted(set(regions.values())):
-        groups.append(list(shown) + [n for n in regions if regions[n] == region])
-    return groups
-```
-
-### The model as functions
-
-The Key results rest on two pieces of the model: production with objects and ideas, equation (1), and the
-Romer model's five equations, simulated one year at a time. We write each one as a Python *function*: a named
-recipe that takes inputs and gives back a result. The first function is total output, which shows why ideas
-bring increasing returns.
+Python can read the Romer model almost as we write it on paper. The function [`pm.learn.romer`](https://quarcs-lab.github.io/pymacro102/reference/learn-romer.html)
+takes the model as text: first the numbers of Islandia, and then the equations. A space means "times", `^` means "to the power of",
+and `Δ` means "change". The command [`check`](https://quarcs-lab.github.io/pymacro102/reference/command-check.html) then compares your equations with the model of the book.
 
 ```python
-# `def` creates a function. Its inputs are the arguments in parentheses.
-# The text in triple quotes describes the function.
-def output_with_ideas(K, L, A):
-    """Total output, produced with objects (capital and labor) and ideas.
+islandia = pm.learn.romer("""
+gamma = 0.6             # how much ideas matter
+z  = 1                  # research productivity
+l  = 0.1                # research share
+n  = 0.05               # population growth rate
+N0 = 1                  # population in year 0
+A0 = 2                  # stock of ideas in year 0
 
-    Equation (1):  Y = A K^(1/3) L^(2/3); scaling K, L and A by the same factor
-    scales Y by that factor squared
-
-    Arguments
-        K : capital
-        L : labor
-        A : the stock of ideas
-    Returns
-        total output, Y
-    """
-    # `return` gives back the result; `**` means "to the power of"
-    return A * K ** (1 / 3) * L ** (2 / 3)
-```
-
-To draw the experiments of the chapter, we let a computer apply the five equations one year at a time.
-`simulate_romer` starts on the BGP in 2025, with the stock of ideas of equation (3), and changes $\bar{z}$ and
-$\bar{\ell}$ in `change_year` (2050 unless we say otherwise). It returns output per person and, for comparison,
-the BGP level of equation (4) for the parameters in force in each year. Both are scaled so that $y_{2025} = 1$:
-every number on the charts is a multiple of output per person in 2025.
-
-```python
-# `gamma=0.6` gives gamma a default value, used whenever we do not pass one.
-def simulate_romer(z_old=1.0, z_new=1.0, l_old=0.1, l_new=0.1, gamma=0.6, n=0.05,
-                   change_year=2050, first_year=2025, last_year=2100):
-    """The Romer model, year by year; z and l change to z_new and l_new in change_year.
-
-    Equations (2) to (6): y = A^gamma (1 - l), new A = A + z l N, new N = (1 + n) N;
-    the BGP level is equation (4), y* = (1 - l) (z l N / n)^gamma
-
-    Arguments
-        z_old, z_new : research productivity, z-bar, before and from change_year
-        l_old, l_new : research share, l-bar, before and from change_year
-        gamma        : the strength of ideas in production, gamma
-        n            : population growth rate, n-bar
-        change_year  : the year in which z and l change
-        first_year, last_year : the first and last years of the simulation
-    Returns
-        the years, output per person y and its BGP level (both with y = 1 in first_year)
-    """
-    # Step 1: the years, and the starting point on the BGP.
-    # `np.arange(2025, 2101)` gives the years 2025, 2026, ..., 2100.
-    years = np.arange(first_year, last_year + 1)
-    N = 1.0                                         # population in the first year
-    A = z_old * l_old * N / n                       # BGP stock of ideas, equation (3)
-    y_path, bgp_path = [], []
-    # Step 2: one year at a time. The `for` loop runs its indented lines once per
-    # year; `if ... else` chooses the old or the new parameters.
-    for year in years:
-        if year < change_year:
-            z, l = z_old, l_old
-        else:
-            z, l = z_new, l_new
-        # `.append(...)` adds a number to the end of a list
-        y_path.append(A ** gamma * (1 - l))                  # y, equation (2)
-        bgp_path.append((1 - l) * (z * l * N / n) ** gamma)  # BGP level, equation (4)
-        A = A + z * l * N                           # new ideas from the researchers
-        N = N * (1 + n)                             # population growth
-    # Step 3: scale both paths so that y = 1 in the first year
-    scale = 1 / y_path[0]
-    return years, scale * np.array(y_path), scale * np.array(bgp_path)
-```
-
-### Checking the key results
-
-The formulas came from algebra. Now we check them with numbers, one Key result at a time. First, equation (1):
-doubling objects alone doubles output, but doubling objects and ideas together quadruples it. The last line
-counts how many ideas a few words can hold.
-
-```python
-# Output at K = L = A = 1, the base for the ratios below
-base = output_with_ideas(K=1, L=1, A=1)
-
-# An f-string, f"... {value:.2f}", puts a value into the text;
-# ":.2f" means "two decimals".
-print(f"Double K and L only:       output x {output_with_ideas(K=2, L=2, A=1) / base:.2f}")
-print(f"Double K, L and A:         output x {output_with_ideas(K=2, L=2, A=2) / base:.2f}")
-print(f"Triple K, L and A:         output x {output_with_ideas(K=3, L=3, A=3) / base:.2f}   (equation 1: 3^2 = 9)")
-# How many 100-word paragraphs can be written with 20,000 words?
-# 20,000^100 = 10^(100 log10 20,000); `np.log10` is the logarithm with base 10
-print(f"Possible idea paragraphs:  10 to the power {100 * np.log10(20000):.1f}")
+y  = A^gamma (1 - l)    # equation (2): output per person
+ΔA = z l N              # new ideas: each researcher finds z of them
+ΔN = n N                # new people
+""")
+islandia.check()
 ```
 
 **Saved notebook output**
 
 ```text
-Double K and L only:       output x 2.00
-Double K, L and A:         output x 4.00
-Triple K, L and A:         output x 9.00   (equation 1: 3^2 = 9)
-Possible idea paragraphs:  10 to the power 430.1
+✓ y = 1.36. Your equation is right, also with other numbers.
+✓ ΔA = 0.1. Your equation is right, also with other numbers.
+✓ ΔN = 0.05. Your equation is right, also with other numbers.
+```
+
+The command [`steps`](https://quarcs-lab.github.io/pymacro102/reference/command-steps.html) puts the numbers into your equations, one line for each. The stock of ideas
+grows from 2 by 0.1, which is 5 percent, as fast as the population. So Islandia is on its balanced growth path.
+
+```python
+islandia.steps()
+```
+
+**Saved notebook output**
+
+```text
+y = A^γ × (1 − l) = 2^0.6 × (1 − 0.1) = 1.36   # equation (2): output per person
+ΔA = z l N = 1 × 0.1 × 1 = 0.1                 # new ideas: each researcher finds z of them
+ΔN = n N = 0.05 × 1 = 0.05                     # new people
+```
+
+Now capital comes back. The function [`pm.learn.solow_romer`](https://quarcs-lab.github.io/pymacro102/reference/learn-solow_romer.html) takes the combined model in
+the same way. Production gets capital, and the equation for `ΔK` is the one of the Solow model. The two equations for ideas and
+people do not change. The numbers are those of Fig. 8.
+
+```python
+combined = pm.learn.solow_romer("""
+gamma = 2/3             # how much ideas matter
+z  = 1                  # research productivity
+l  = 0.1                # research share
+n  = 0.03               # population growth rate
+s  = 0.05               # investment rate
+d  = 0.02               # depreciation rate
+N0 = 1                  # population in year 0
+A0 = 10/3               # stock of ideas in year 0
+K0 = 1.46               # capital in year 0
+
+Y  = A^gamma K^(1/3) ((1 - l) N)^(2/3)    # output
+ΔK = s Y - d K          # the change in capital
+ΔA = z l N              # new ideas
+ΔN = n N                # new people
+""")
+combined.check()
+```
+
+**Saved notebook output**
+
+```text
+✓ Y = 2.36. Your equation is right, also with other numbers.
+✓ ΔK = 0.0888. Your equation is right, also with other numbers.
+✓ ΔA = 0.1. Your equation is right, also with other numbers.
+✓ ΔN = 0.03. Your equation is right, also with other numbers.
+```
+
+**Your turn.** In the Romer model, write `y = (A / N)^gamma (1 - l)`, as if ideas were shared out like tools, and run the
+cell again. What does `check` tell you? Explain in one sentence why the whole stock of ideas counts.
+
+### The models in one line
+
+You do not need to type the equations every time. The function [`pm.romer`](https://quarcs-lab.github.io/pymacro102/reference/romer.html) opens the Romer model in one
+line, with the values of Islandia. Without a start for the stock of ideas, the economy begins on its balanced growth path. The command
+[`table`](https://quarcs-lab.github.io/pymacro102/reference/command-table.html) shows all its numbers, with equations (3), (4) and (5) at the end.
+
+```python
+pm.romer().table()
+```
+
+**Saved notebook output**
+
+Table: Islandia
+
+| Symbol | Meaning | Value |
+| --- | --- | --- |
+| z | research productivity | 1 |
+| l | research share | 0.1 |
+| γ | importance of ideas | 0.6 |
+| n | population growth rate | 0.05 |
+| N | population | 1 |
+| A | stock of ideas | 2 |
+| L\_a | researchers | 0.1 |
+| L\_y | workers who produce output | 0.9 |
+| Y | output | 1.36 |
+| y | output per person | 1.36 |
+| ΔA | new ideas in one year | 0.1 |
+| ΔN | new people in one year | 0.05 |
+| g\_A | growth rate of ideas | 0.05 |
+| g\_y | growth rate of output per person until the next year | 0.0297 |
+| A\* | stock of ideas on the balanced growth path | 2 |
+| y\* | output per person on the balanced growth path | 1.36 |
+| g\_y\* | growth rate on the balanced growth path | 0.03 |
+
+To change a parameter, write it in the parentheses, such as `pm.romer(gamma=0.7)`. To take a single number, write its
+letter in square brackets, such as `pm.romer()["y*"]`. The function [`pm.solow_romer`](https://quarcs-lab.github.io/pymacro102/reference/solow_romer.html) opens the
+combined model in the same way, with the values of Fig. 8.
+
+### Checking the key results
+
+The formulas came from algebra. Now we check them with numbers, one Key result at a time. First, equation (1):
+doubling objects alone doubles output, but doubling objects and ideas together quadruples it. The last line
+counts how many ideas a few words can hold: the number of paragraphs of 100 words that 20,000 words allow.
+
+```python
+for K, L, A in [(1, 1, 1), (2, 2, 1), (2, 2, 2), (3, 3, 3)]:
+    print(f"K = {K}, L = {L}, A = {A}:   Y = {A * K ** (1 / 3) * L ** (2 / 3):.2f}")
+print(f"Possible idea paragraphs: 10 to the power {100 * np.log10(20000):.1f}")
+```
+
+**Saved notebook output**
+
+```text
+K = 1, L = 1, A = 1:   Y = 1.00
+K = 2, L = 2, A = 1:   Y = 2.00
+K = 2, L = 2, A = 2:   Y = 4.00
+K = 3, L = 3, A = 3:   Y = 9.00
+Possible idea paragraphs: 10 to the power 430.1
 ```
 
 **Check 1: the fixed cost.** With $\bar{F} = 2{,}500$ million dollars and $c = \$10$ a dose, output per dollar
-should rise with spending, and the break-even price should be $c + \bar{F}/Y$.
+should rise with spending, and the break-even price should be $c + \bar{F}/Y$. The function
+[`pm.fixed_cost`](https://quarcs-lab.github.io/pymacro102/reference/fixed_cost.html) is production with a fixed cost, $Y = b\,(X - \bar{F})$. Here `b` is the
+output for each dollar after the fixed cost is paid, $1/c = 0.1$ doses. `Y` is output, `AP` is the average product $Y/X$, and `profit` is the
+revenue at the price `p` minus all the spending.
 
 ```python
-# Check 1: output per dollar and profit at two levels of research spending X
-F, c = 2500, 10                                  # millions of dollars, dollars per dose
-# `for X in (3600, 7200):` runs the indented lines once for each number,
-# first with X = 3600 and then with X = 7200 (spending in millions of dollars)
-for X in (3600, 7200):
-    Y = (X - F) / c                              # millions of doses
-    profit_at_cost = c * Y - X                   # profit when p = marginal cost c
-    print(f"X = {X}: {Y:.0f} million doses, {1000 * Y / X:.1f} million per billion dollars, "
-          f"profit at p = c: {profit_at_cost:.0f} million")
-# break-even price: marginal cost plus the fixed cost per dose
-print(f"Break-even price at X = 7200: {c + F / ((7200 - F) / c):.2f} dollars a dose")
+for X in (3600, 7200):                                       # spending, in millions of dollars
+    firm = pm.fixed_cost(F=2500, b=0.1, X=X, p=10)           # a price equal to the marginal cost
+    print(f"X = {X}: {firm['Y']:.0f} million doses, {1000 * firm['AP']:.1f} million per billion dollars, "
+          f"profit at p = c: {firm['profit']:.0f} million")
+print(f"Break-even price at X = 7200: {10 + 2500 / firm['Y']:.2f} dollars a dose")
 ```
 
 **Saved notebook output**
@@ -749,145 +729,104 @@ Break-even price at X = 7200: 15.32 dollars a dose
 
 **Check 2: the long-run growth rate.** With yearly steps, output per person on the BGP grows by the factor
 $(1+\bar{n})^{\gamma}$ each year, very close to $1 + \gamma\bar{n}$ from equation (5). It should be the same in
-the first year and in the last one.
+the first year and in the last one. The command [`simulate`](https://quarcs-lab.github.io/pymacro102/reference/command-simulate.html) applies the equations of the
+model one year at a time.
 
 ```python
-# Step 1: simulate the BGP with gamma = 0.7 and n = 5%
-years, y, y_bgp = simulate_romer(gamma=0.7, n=0.05)
-# Step 2: growth in the first and last years ([-1] is the last element),
-# the exact yearly factor, and equation (5)
-print(f"Simulated growth of y in 2026:  {100 * (y[1] / y[0] - 1):.2f}% a year")
-print(f"Simulated growth of y in 2100:  {100 * (y[-1] / y[-2] - 1):.2f}% a year")
-print(f"Exact yearly factor (1+n)^gamma: {100 * (1.05 ** 0.7 - 1):.2f}% a year")
-print(f"Equation (5), gamma * n:        {100 * 0.7 * 0.05:.2f}% a year")
-print(f"Two textbook cases: gamma = 2, n = 1%: {2 * 1}%;  gamma = 1/2, n = 4%: {0.5 * 4:.0f}%")
+y = pm.romer(gamma=0.7, n=0.05).simulate(years=75).data.y
+print(f"Simulated growth of y: {100 * (y[1] / y[0] - 1):.2f}% in the first year, {100 * (y[75] / y[74] - 1):.2f}% in the last year")
+print(f"Exact factor (1 + n)^gamma: {100 * (1.05 ** 0.7 - 1):.2f}%,  equation (5), gamma * n: {100 * 0.7 * 0.05:.2f}%")
 ```
 
 **Saved notebook output**
 
 ```text
-Simulated growth of y in 2026:  3.47% a year
-Simulated growth of y in 2100:  3.47% a year
-Exact yearly factor (1+n)^gamma: 3.47% a year
-Equation (5), gamma * n:        3.50% a year
-Two textbook cases: gamma = 2, n = 1%: 2%;  gamma = 1/2, n = 4%: 2%
+Simulated growth of y: 3.47% in the first year, 3.47% in the last year
+Exact factor (1 + n)^gamma: 3.47%,  equation (5), gamma * n: 3.50%
 ```
 
-**Check 3: transition dynamics and level effects.** After $\bar{z}$ rises from 1 to 8 in 2050, equation (6)
+Equation (5) also gives the two cases of the textbook. Growth is 2 percent with $\gamma = 2$ and $\bar{n} = 1$ percent, and
+it is 2 percent again with $\gamma = 1/2$ and $\bar{n} = 4$ percent.
+
+**Check 3: transition dynamics and level effects.** After $\bar{z}$ rises from 1 to 8, equation (6)
 predicts growth of $(1 + 0.05\times8)^{0.6} - 1$ in the first year, and equation (4) a new BGP $8^{0.6}$ times
-the old one. After $\bar{\ell}$ rises from 0.03 to 0.35, equation (2) predicts an impact factor $0.65/0.97$. In
-the arrays, `y[25]` is 2050 and `y[26]` is 2051.
+the old one. After $\bar{\ell}$ rises from 0.03 to 0.35, equation (2) predicts an impact factor $0.65/0.97$. The command
+[`change`](https://quarcs-lab.github.io/pymacro102/reference/command-change.html) runs these experiments. Islandia starts on its old BGP, and the parameter changes in
+year 0. The letter `g_y` is the growth rate of output per person until the next year.
 
 ```python
-# Step 1: a rise in z from 1 to 8 in 2050, against no change at all
-years, y, y_bgp = simulate_romer(z_new=8.0)
-years, y_old, y_old_bgp = simulate_romer()
-print(f"Rise in z, growth in 2051: {100 * (y[26] / y[25] - 1):.2f}% (simulated), "
-      f"{100 * (1.4 ** 0.6 - 1):.2f}% (equation 6)")
-print(f"Rise in z, new BGP / old:  {y_bgp[-1] / y_old[-1]:.3f} (simulated), {8 ** 0.6:.3f} (equation 4)")
-# Step 2: a rise in l from 0.03 to 0.35 in 2050, against l = 0.03 throughout
-years, y, y_bgp = simulate_romer(l_old=0.03, l_new=0.35)
-years, y_old, y_old_bgp = simulate_romer(l_old=0.03, l_new=0.03)
-print(f"Rise in l, impact in 2050: {y[25] / y_old[25]:.3f} (simulated), {0.65 / 0.97:.3f} (equation 2)")
-# the ratio of the two BGP levels, equation (4)
-formula = (0.65 * 0.35 ** 0.6) / (0.97 * 0.03 ** 0.6)
-print(f"Rise in l, new BGP / old:  {y_bgp[-1] / y_old[-1]:.3f} (simulated), {formula:.3f} (equation 4)")
+before, after = pm.romer(), pm.romer().change(z=8)
+print(f"Rise in z, first-year growth: {after['g_y']:.2%} (simulated), {1.4 ** 0.6 - 1:.2%} (equation 6)")
+print(f"Rise in z, new BGP / old:     {after['y*'] / before['y*']:.3f} (model), {8 ** 0.6:.3f} (equation 4)")
+before, after = pm.romer(l=0.03), pm.romer(l=0.03).change(l=0.35)
+formula = (0.65 * 0.35 ** 0.6) / (0.97 * 0.03 ** 0.6)                            # equation (4)
+print(f"Rise in l, impact in year 0:  {after['y'] / before['y']:.3f} (model), {0.65 / 0.97:.3f} (equation 2)")
+print(f"Rise in l, new BGP / old:     {after['y*'] / before['y*']:.3f} (model), {formula:.3f} (equation 4)")
 ```
 
 **Saved notebook output**
 
 ```text
-Rise in z, growth in 2051: 22.37% (simulated), 22.37% (equation 6)
-Rise in z, new BGP / old:  3.482 (simulated), 3.482 (equation 4)
-Rise in l, impact in 2050: 0.670 (simulated), 0.670 (equation 2)
-Rise in l, new BGP / old:  2.926 (simulated), 2.926 (equation 4)
+Rise in z, first-year growth: 22.37% (simulated), 22.37% (equation 6)
+Rise in z, new BGP / old:     3.482 (model), 3.482 (equation 4)
+Rise in l, impact in year 0:  0.670 (model), 0.670 (equation 2)
+Rise in l, new BGP / old:     2.926 (model), 2.926 (equation 4)
 ```
 
 **Check 4: the elasticities and the best research share.** Raise $\bar{z}$ by 1 percent and the BGP level should
 rise by about $\gamma = 0.6$ percent. The research-share part of equation (4), $(1-\bar{\ell})\bar{\ell}^{\gamma}$,
-should peak at $\bar{\ell} = \gamma/(1+\gamma) = 0.375$.
+should peak at $\bar{\ell} = \gamma/(1+\gamma) = 0.375$. We try 981 shares, from 0.01 to 0.99, and take the best one.
 
 ```python
-# Step 1: the BGP level with z 1% higher, relative to no change
-years, y, y_bgp = simulate_romer(z_old=1.0, z_new=1.01)
-years, y_old, y_old_bgp = simulate_romer()
-print(f"1% higher z: BGP level changes by {100 * (y_bgp[-1] / y_old[-1] - 1):+.3f}%   (elasticity gamma = 0.6)")
-# Step 2: the research-share part of equation (4) on a fine grid of shares.
-# `np.linspace(0.01, 0.99, 981)` gives 981 evenly spaced shares, 0.001 apart.
+print(f"1% higher z: BGP level changes by {100 * (pm.romer(z=1.01)['y*'] / pm.romer()['y*'] - 1):+.3f}%")
 shares = np.linspace(0.01, 0.99, 981)
 level = (1 - shares) * shares ** 0.6
-# `np.argmax(level)` is the position of the largest value; `shares[...]` picks
-# the share at that position
-print(f"Best research share: {shares[np.argmax(level)]:.3f}   (formula gamma / (1 + gamma) = {0.6 / 1.6:.3f})")
+print(f"Best research share: {shares[level.argmax()]:.3f}   (formula: {0.6 / 1.6:.3f})")
 ```
 
 **Saved notebook output**
 
 ```text
-1% higher z: BGP level changes by +0.599%   (elasticity gamma = 0.6)
-Best research share: 0.375   (formula gamma / (1 + gamma) = 0.375)
+1% higher z: BGP level changes by +0.599%
+Best research share: 0.375   (formula: 0.375)
 ```
 
 **Check 5: the combined model converges to its BGP.** We start with ideas on their BGP but with very little
 capital, apply the six equations for 300 years, and compare with equations (7), (8) and (9). The values are
-those of Fig. 8.
+those of Fig. 8. In the table, `y*` is the level of equation (9) and `KY` is the capital-output ratio.
 
 ```python
-# Step 1: the parameters of Fig. 8. One line gives several variables their
-# values, in order: gamma = 2/3, n = 0.03, and so on.
-gamma, n, d, s, z, l = 2 / 3, 0.03, 0.02, 0.05, 1.0, 0.1
-g_y = (1 + n) ** (1.5 * gamma) - 1               # equation (7) in yearly steps
-g_Y = (1 + g_y) * (1 + n) - 1                    # growth of total output
-N, A, K = 1.0, z * l / n, 0.01                   # ideas on the BGP, K far below it
-# Step 2: apply the six equations once a year. `range(301)` counts 0, 1, ..., 300,
-# and `if year in (0, 50, 100, 300)` is true only in those years.
-for year in range(301):
-    Y = A ** gamma * K ** (1 / 3) * ((1 - l) * N) ** (2 / 3)
-    y_star = (s / (g_Y + d)) ** 0.5 * A ** (1.5 * gamma) * (1 - l)       # equation (9)
-    if year in (0, 50, 100, 300):
-        print(f"Year {year:3d}: y / y* = {Y / N / y_star:.3f},  K/Y = {K / Y:.3f}")
-    y_before = Y / N
-    K = K + s * Y - d * K                        # investment minus depreciation
-    A = A + z * l * N                            # new ideas from the researchers
-    N = N * (1 + n)                              # population growth
-# Step 3: compare the end point with equations (8) and (7)
-y_next = A ** gamma * K ** (1 / 3) * ((1 - l) * N) ** (2 / 3) / N
-print(f"Equation (8): K*/Y* = {s / (g_Y + d):.3f}")
-print(f"Growth of y after 300 years: {100 * (y_next / y_before - 1):.3f}%  (equation 7: {100 * g_y:.3f}%)")
+pm.solow_romer(K0=0.01).simulate(years=300).table("y", "y*", "KY", "g_y", every=50)
 ```
 
 **Saved notebook output**
 
-```text
-Year   0: y / y* = 0.190,  K/Y = 0.022
-Year  50: y / y* = 0.962,  K/Y = 0.572
-Year 100: y / y* = 0.997,  K/Y = 0.615
-Year 300: y / y* = 1.000,  K/Y = 0.618
-Equation (8): K*/Y* = 0.618
-Growth of y after 300 years: 3.000%  (equation 7: 3.000%)
-```
+Table: Islandia, 300 years
 
-**Check 6: the first year after a rise in the investment rate.** Start on the BGP with $\bar{s} = 0.05$, raise it
-to 0.6, and apply the equations once. The transition formula for $g_{Kt}$ predicts about 95 percent growth of
-capital.
+| Year | y (output per person) | y\* (output per person on the balanced growth path) | KY (capital-output ratio) | g\_y (growth rate of output per person until the next year) |
+| --- | --- | --- | --- | --- |
+| 0 | 0.45 | 2.36 | 0.022 | 0.491 |
+| 50 | 9.95 | 10.34 | 0.572 | 0.032 |
+| 100 | 45.20 | 45.33 | 0.615 | 0.030 |
+| 150 | 198.67 | 198.71 | 0.618 | 0.030 |
+| 200 | 871.10 | 871.12 | 0.618 | 0.030 |
+| 250 | 3,818.89 | 3,818.90 | 0.618 | 0.030 |
+| 300 | 16,741.69 | 16,741.69 | 0.618 | 0.030 |
+
+The table shows one year of 50. With every=1, it shows all of them.
+
+After 50 years output per person is 4 percent below its BGP, and after 300 years the two are equal. The capital-output ratio reaches
+$0.05/0.0809 \approx 0.618$, as in equation (8), and growth settles at the 3 percent of equation (7).
+
+**Check 6: the first year after a rise in the investment rate.** Start on the BGP with $\bar{s} = 0.05$ and raise it
+to 0.6. The transition formula for $g_{Kt}$ predicts about 95 percent growth of capital.
 
 ```python
-# Step 1: start on the old BGP, with s = 0.05
-K_over_Y = 0.05 / (g_Y + d)                      # old BGP K/Y, equation (8)
-ratio = (0.6 / (g_Y + d)) / K_over_Y             # new BGP ratio over the actual ratio
-N, A = 1.0, z * l / n
-Y = A ** gamma * ((1 - l) * N) ** (2 / 3)        # output with K = 1 ...
-K = (K_over_Y * Y) ** 1.5                        # ... rescaled: K/Y on the old BGP
-Y = A ** gamma * K ** (1 / 3) * ((1 - l) * N) ** (2 / 3)
-# Step 2: one year with s = 0.6
-K_next = K + 0.6 * Y - d * K
-A_next, N_next = A + z * l * N, N * (1 + n)
-Y_next = A_next ** gamma * K_next ** (1 / 3) * ((1 - l) * N_next) ** (2 / 3)
-# Step 3: compare with equation (8) and the transition formula
-print(f"K/Y before the change: {K / Y:.4f}   (equation 8: {K_over_Y:.4f})")
-print(f"Growth of K: {100 * (K_next / K - 1):.1f}% (simulated), {100 * ((g_Y + d) * ratio - d):.1f}% (formula)")
-print(f"Growth of y: {100 * ((Y_next / N_next) / (Y / N) - 1):.1f}%")
-print(f"Long-run level effect: {(0.6 / 0.05) ** 0.5:.2f}")
+before, after = pm.solow_romer(), pm.solow_romer().change(s=0.6)
+print(f"K/Y before the change: {before['KY']:.4f}   (equation 8: {0.05 / (0.0609 + 0.02):.4f})")
+print(f"Growth of K: {after['ΔK'] / after['K']:.1%} (simulated), {0.0809 * 12 - 0.02:.1%} (formula)")
+print(f"Growth of y: {after['g_y']:.1%}")
+print(f"Long-run level effect: {after['y*'] / before['y*']:.2f}   (equation 9: {(0.6 / 0.05) ** 0.5:.2f})")
 ```
 
 **Saved notebook output**
@@ -896,24 +835,20 @@ print(f"Long-run level effect: {(0.6 / 0.05) ** 0.5:.2f}")
 K/Y before the change: 0.6180   (equation 8: 0.6180)
 Growth of K: 95.1% (simulated), 95.1% (formula)
 Growth of y: 26.2%
-Long-run level effect: 3.46
+Long-run level effect: 3.46   (equation 9: 3.46)
 ```
 
 **Check 7: growth accounting.** Plug the worked example into equation (10) and confirm that the contributions add
 up. Then check the BGP claim: with $\gamma = 1$, capital per hour accounts for one third of growth.
 
 ```python
-# Step 1: the worked example of equation (10), in percent a year
-output_per_hour, capital_per_hour, composition = 2.0, 2.4, 0.2
-tfp = output_per_hour - capital_per_hour / 3 - composition           # the residual
-print(f"TFP growth: {tfp:.1f} points, {100 * tfp / output_per_hour:.0f}% of growth")
+output_per_hour, capital_per_hour, composition = 2.0, 2.4, 0.2                   # percent a year
+tfp = output_per_hour - capital_per_hour / 3 - composition                       # the residual
+print(f"TFP growth: {tfp:.1f} points, {tfp / output_per_hour:.0%} of growth")
 print(f"Sum of the three contributions: {capital_per_hour / 3 + composition + tfp:.1f}% = output per hour")
-# Step 2: the BGP of the combined model with gamma = 1
-g_A = 1.0                                         # TFP growth on a BGP, percent a year
-g_y_bgp = 1.5 * g_A                               # equation (7) with gamma = 1
-capital_part = g_y_bgp / 3                        # capital per hour grows as fast as y
-print(f"BGP: output per hour {g_y_bgp:.1f}%, credited to capital {capital_part:.1f}, "
-      f"residual {g_y_bgp - capital_part:.1f} = TFP growth {g_A:.1f}")
+
+g_y = 1.5 * 1.0                                 # equation (7) with gamma = 1 and TFP growth of 1 percent
+print(f"BGP: output per hour {g_y:.1f}%, credited to capital {g_y / 3:.1f}, residual {g_y - g_y / 3:.1f} = TFP growth")
 ```
 
 **Saved notebook output**
@@ -921,179 +856,7 @@ print(f"BGP: output per hour {g_y_bgp:.1f}%, credited to capital {capital_part:.
 ```text
 TFP growth: 1.0 points, 50% of growth
 Sum of the three contributions: 2.0% = output per hour
-BGP: output per hour 1.5%, credited to capital 0.5, residual 1.0 = TFP growth 1.0
-```
-
-### Drawing and data tools
-
-Figs. 2, 3, 4 and 8 share the same axes and the same way of drawing an experiment, and Figs. 5 and 6 give every
-commodity or country a fixed color. Run these tools and move on, or open the box to see how they work.
-
-**Show the drawing and data tools**
-
-Figs. 2, 3, 4 and 8 all plot output per person over time, so they share the same axes. On a **ratio scale** (a
-logarithmic axis), equal distances mean equal *percentage* changes, so a variable that grows at a constant rate
-is a straight line. `vertical_axis` sets up the axes and `add_label` writes a label at the end of a line.
-
-```python
-# Step 1: the fixed ranges and ticks of the vertical axis
-Y_LOW, Y_HIGH = 0.4, 64                  # y as a multiple of its 2025 level
-# ratio scale: each tick twice the one below, from 1, the 2025 level;
-# no label at the bottom corner
-TICKS = [1, 2, 4, 8, 16, 32, 64]
-LINEAR_TICKS = [10, 20, 30, 40, 50, 60]  # linear scale: none at the corner
-
-
-def vertical_axis(fig, scale):
-    """Output per person on a ratio (log) or linear vertical axis, with fixed ranges.
-
-    Arguments
-        fig   : the figure to set up
-        scale : "ratio" or "linear"
-    """
-    # Step 2: on a log axis Plotly wants the limits as powers of ten, hence
-    # `np.log10`; `tickvals` sets the numbers printed on the axis
-    if scale == "ratio":
-        fig.update_yaxes(type="log", range=[np.log10(Y_LOW), np.log10(Y_HIGH)], tickvals=TICKS)
-    else:
-        fig.update_yaxes(type="linear", range=[0, Y_HIGH], tickvals=LINEAR_TICKS)
-    # Step 3: the axis titles, and the years on the horizontal axis
-    fig.update_yaxes(title_text=f"Output per person, y ({scale} scale, 2025 = 1)")
-    fig.update_xaxes(title_text="Year", range=[2025, 2125], tickvals=[2025, 2050, 2075, 2100, 2125])
-
-
-def add_label(fig, x, y, text):
-    """Write a label just to the right of the point (x, y).
-
-    Arguments
-        fig  : the figure to draw on
-        x, y : the point, e.g. the last year of a line and its value
-        text : the label
-    """
-    # a trace with `mode="text"` writes words at a point of the chart
-    fig.add_trace(go.Scatter(x=[x], y=[y], mode="text", text=[text], textposition="middle right",
-                             cliponaxis=False, hoverinfo="skip"))
-```
-
-`experiment_chart` draws one experiment: the path of output per person, the old and the new BGPs after 2050,
-and a bar for the level effect between them.
-
-```python
-def experiment_chart(years, y, y_old, y_new, scale):
-    """Figs. 3, 4 and 8: the path of y, the old and new BGPs after 2050 and the level effect.
-
-    Arguments
-        years : the years of the simulation
-        y     : output per person
-        y_old : the old BGP (the path without the change)
-        y_new : the new BGP
-        scale : "ratio" or "linear"
-    Returns
-        the Plotly figure
-    """
-    # Step 1: the two BGPs from 2050 on, the path of y and the level-effect bar
-    after = years >= 2050                                  # True for 2050 and later
-    fig = go.Figure()
-    fig.add_trace(go.Scatter(x=years[after], y=y_old[after], name="Old BGP",
-                             line=dict(color=GRAY, width=3, dash="dash")))
-    fig.add_trace(go.Scatter(x=years[after], y=y_new[after], name="New BGP",
-                             line=dict(color=GREEN, width=3, dash="dash")))
-    fig.add_trace(go.Scatter(x=years, y=y, name="Output per person, y", line=dict(color=BLUE, width=3)))
-    fig.add_trace(go.Scatter(x=[2103, 2103], y=[y_old[-1], y_new[-1]], name="Level effect",
-                             mode="lines+markers", line=dict(color="black", width=2)))
-    # Step 2: the distance between the two BGPs, as a share of the axis
-    if scale == "ratio":
-        gap = abs(np.log10(y_new[-1] / y_old[-1])) / np.log10(Y_HIGH / Y_LOW)
-        middle = (y_old[-1] * y_new[-1]) ** 0.5
-    else:
-        gap = abs(y_new[-1] - y_old[-1]) / Y_HIGH
-        middle = (y_old[-1] + y_new[-1]) / 2
-    # Step 3: the labels at the right end, only those that do not overlap
-    add_label(fig, 2105, y_old[-1], "Old BGP")
-    if gap > 0.06:                      # else it would overlap the Old BGP label
-        add_label(fig, 2105, y_new[-1], "New BGP")
-    if gap > 0.2:                       # enough room between the two labels
-        add_label(fig, 2105, middle, "Level effect")
-    vertical_axis(fig, scale)
-    fig.update_layout(showlegend=False)
-    return fig
-```
-
-Figs. 5 and 6 let you add commodities or countries to a chart. A line should keep its color when you add or
-remove others, so we give every name one fixed color, once. Two lines that can appear together (in the same menu
-view) should not share a color, so each name takes the first color that its neighbors do not use.
-
-Controls mentioned in this section are available in the linked online notebook or website; this Markdown contains static views.
-
-```python
-# Step 1: `PALETTE` starts as Plotly's 24 dark colors; the loop appends the colors
-# of a second palette that are dark enough to read on white (not in `LIGHT`)
-LIGHT = {"#F7E1A0", "#E2E2E2", "#FBE426", "#16FF32", "#1CFFCE", "#2ED9FF"}
-PALETTE = list(px.colors.qualitative.Dark24)
-for color in px.colors.qualitative.Alphabet:
-    if color not in LIGHT:
-        PALETTE.append(color)                       # 24 + 20 = 44 distinct colors
-# Step 2: this blue is close to the U.S. navy: move it to the end, so it is used last
-PALETTE.remove("#2E91E5")
-PALETTE.append("#2E91E5")
-
-
-def first_free(used, taken):
-    """The first PALETTE color not in `used`, if possible one that no name has `taken` yet.
-
-    Arguments
-        used  : the colors of the names shown together with this one
-        taken : the colors that any name has already
-    Returns
-        a color, e.g. "#2E91E5"
-    """
-    # Step 1: the first color that is free; `return` leaves as soon as it finds one
-    for color in PALETTE:
-        if color not in used and color not in taken:
-            return color
-    # Step 2: every color is used next to this name: share the least-used one
-    # (`.count`), from the end of the palette (far from the default view)
-    best = PALETTE[0]
-    for color in PALETTE:
-        if used.count(color) <= used.count(best):
-            best = color
-    return best
-```
-
-`group_colors` gives the colors, name by name, so that the names of a group never share one when the palette
-allows it.
-
-```python
-def group_colors(names, groups, fixed=None):
-    """Give each name a color that no other name in its groups uses, as far as the palette allows.
-
-    Arguments
-        names  : every country (or commodity)
-        groups : the lists of names shown together (the menu views)
-        fixed  : {name: color} for the textbook's countries, so the default view keeps
-                 the book's colors (None for none)
-    Returns
-        a dictionary {name: color}
-    """
-    # Step 1: start from the fixed colors. `fixed or {}` is `fixed` when it is given
-    # and an empty dictionary when it is None; `dict(...)` copies it, so the
-    # original stays unchanged.
-    colors = dict(fixed or {})
-    for name in names:
-        # `continue` skips to the next name: this one has its color already
-        if name in colors:
-            continue
-        # Step 2: `used` collects the colors of every name that shares a group
-        # with `name`
-        used = []
-        for group in groups:
-            if name in group:
-                for other in group:
-                    if other in colors:
-                        used.append(colors[other])
-        # Step 3: the first color that none of them uses
-        colors[name] = first_free(used, list(colors.values()))
-    return colors
+BGP: output per hour 1.5%, credited to capital 0.5, residual 1.0 = TFP growth
 ```
 
 ## Why ideas are different
@@ -1116,175 +879,27 @@ which **rises** with the scale of production $X$.
 
 In the chart, $X$ is in billions of dollars and $Y$ in millions of doses, so $Y = 100\,(X - \bar{F})$.
 
-```python
-def doses(X, F=0.0):
-    """Antibiotic doses from spending X, with a fixed cost of research F (Fig. 1).
-
-    Y = (X - F) / 10 doses for X dollars. In the chart's units (X in billions of
-    dollars, Y in millions of doses) this is Y = 100 (X - F), and zero until F is paid.
-
-    Arguments
-        X : spending, in billions of dollars (a number or an array)
-        F : fixed cost of research, F-bar, in billions of dollars (0: none)
-    Returns
-        the number of doses, in millions
-    """
-    # `np.maximum(X - F, 0)` takes, for each number, the larger of X - F and 0:
-    # output is zero until the fixed cost is covered
-    return 100 * np.maximum(X - F, 0)
-```
-
-`fixed_cost_point` computes the numbers that the figure reports: the average product $Y/X$ at the two
-scales, which is the slope of each dashed ray in panel (b), and the output gain from doubling $X$.
+The command [`plot`](https://quarcs-lab.github.io/pymacro102/reference/command-plot.html) draws output against spending. In the code, `b` is the
+100 of this equation. The slopes of the two dotted lines are the
+average product at half of the spending and at all of it. Move the sliders and watch the two slopes.
 
 ```python
-def fixed_cost_point(F, X):
-    """The average product at two scales, and the output gain from doubling X (Fig. 1).
-
-    Average product Y/X = (1/10) (1 - F/X); here doses(X, F) / X, in millions of doses
-    per billion dollars: the slope of a ray from the origin to the point (X, Y).
-
-    Arguments
-        F : fixed cost of research, F-bar, in billions of dollars
-        X : the larger scale of production, in billions of dollars
-    Returns
-        half     : the smaller scale, X / 2
-        ray_half : the average product at X / 2
-        ray_full : the average product at X
-        gain     : how much output grows from X / 2 to X, as text for the title
-    """
-    half = X / 2                       # the smaller of the two scales we compare
-    # Step 1: the average product, output divided by spending, at both scales
-    ray_half = doses(half, F) / half
-    ray_full = doses(X, F) / X
-    # Step 2: the output gain. `elif` ("else if") adds a second test: Python runs
-    # the first branch whose test is true
-    if doses(half, F) > 0:
-        gain = f"×{doses(X, F) / doses(half, F):.2f}"
-    elif doses(X, F) > 0:
-        gain = "from zero"
-    else:
-        gain = "still zero"            # all the spending goes to research
-    return half, ray_half, ray_full, gain
+pm.fixed_cost(F=2.5, b=100, X=7.2).plot()
 ```
 
-```python
-def fixed_cost_layout(fig, F, X, half, ray_half, ray_full, gain):
-    """The ray slopes, the axes and the title of Fig. 1.
+![Output with a fixed cost of 2.5: twice the input, 7.2 and not 3.6, gives 4.27 times the output, so there are increasing returns.](https://quarcs-lab.github.io/macro102-hub/ai/img/ch06/ch06-fig01-increasing-returns-with-a-fixed-cost.webp)
 
-    Arguments
-        fig                : the two-panel figure of fixed_cost
-        F                  : fixed cost of research, F-bar, in billions of dollars
-        X, half            : the two scales of production
-        ray_half, ray_full : the average product at the two scales
-        gain               : the output gain in panel (b), as text
-    """
-    # Step 1: the slopes of the two rays, written in panel (b) (`xref="x2"` and
-    # `yref="y2"` are the axes of the second panel)
-    if F > 0:
-        fig.add_annotation(
-            x=2.6,
-            y=620,
-            xref="x2",
-            yref="y2",
-            showarrow=False,
-            font=dict(size=13),
-            text=(
-                f"Ray slopes, doses per billion dollars:<br>{ray_half:.0f} at "
-                f"X = {half:.1f}, {ray_full:.0f} at X = {X:.1f}"
-            ),
-        )
-    # Step 2: the axes, with the same vertical scale in both panels, so that (b)
-    # never leaves the chart
-    fig.update_xaxes(
-        title_text="Input, X (billions of dollars)",
-        range=[0, 10],
-        tickvals=[2, 4, 6, 8, 10],     # no label at the bottom-left corner
-    )
-    fig.update_yaxes(range=[0, 1000])
-    # Step 3: the title reports the output gain in both panels
-    fig.update_layout(
-        title=(
-            f"Doubling X from {half:.1f} to {X:.1f} billion: "
-            f"output ×2 in (a), {gain} in (b)"
-        ),
-        yaxis=dict(title="Output, Y (millions of doses)"),
-        showlegend=False,
-    )
-```
-
-```python
-def fixed_cost(F=2.5, X=7.2):
-    """Constant returns (a), and the same technology with a fixed cost F (b).
-
-    Draws Fig. 1 (adapted from Fig. 6.1 in Jones): a dot at two scales of production
-    in panel (a), and in panel (b) a dashed ray to each scale, whose slope is the
-    average product Y/X.
-
-    Arguments
-        F : fixed cost of research, F-bar, in billions of dollars
-        X : the larger scale of production, in billions of dollars
-    Returns
-        a Plotly figure
-    """
-    # Step 1: the numbers of the figure (fixed_cost_point)
-    half, ray_half, ray_full, gain = fixed_cost_point(F, X)
-    x = np.linspace(0, 10, 201)        # spending from 0 to 10 billion dollars
-
-    # Step 2: `make_subplots(rows=1, cols=2)` makes two panels side by side, and
-    # `row=..., col=...` tells `add_trace` which panel to draw in
-    fig = make_subplots(
-        rows=1,
-        cols=2,
-        subplot_titles=(
-            "(a) Constant returns: Y = X/10",
-            f"(b) Fixed cost F̄ = {F} billion",
-        ),
-    )
-    # the production function without (a) and with (b) the fixed cost
-    curve_a = go.Scatter(x=x, y=doses(x), line=dict(color=TEAL, width=3))
-    fig.add_trace(curve_a, row=1, col=1)
-    curve_b = go.Scatter(x=x, y=doses(x, F), line=dict(color=GREEN, width=3))
-    fig.add_trace(curve_b, row=1, col=2)
-
-    # Step 3: at both scales, a dot in (a) and a ray from the origin in (b)
-    for scale in [half, X]:
-        dot = go.Scatter(
-            x=[scale],
-            y=[doses(scale)],
-            marker=dict(color="black", size=10),
-        )
-        fig.add_trace(dot, row=1, col=1)
-        ray = go.Scatter(
-            x=[0, scale],
-            y=[0, doses(scale, F)],
-            mode="lines+markers",
-            marker=dict(color="black", size=[0, 10]),   # a dot at the far end only
-            line=dict(color="black", dash="dash"),
-        )
-        fig.add_trace(ray, row=1, col=2)
-    fixed_cost_layout(fig, F, X, half, ray_half, ray_full, gain)
-    return fig
-```
-
-Now the interactive version. Move the sliders and compare the two panels.
-
-![Static view: Doubling X from 3.6 to 7.2 billion: output ×2 in (a), ×4.27 in (b)](https://quarcs-lab.github.io/macro102-hub/ai/img/ch06/ch06-fig01-fixed-cost-increasing-returns.webp)
-
-Static view: Doubling X from 3.6 to 7.2 billion: output ×2 in (a), ×4.27 in (b). Horizontal axis: Input, X (billions of dollars); Vertical axis: Output, Y (millions of doses); Horizontal axis: Input, X (billions of dollars). The image preserves the saved/default curves, scales, labels and annotations; controls are available only in the online notebook or website.
-
-[Online chapter and interactive activities](https://quarcs-lab.github.io/macro102-site/notebooks/ch06-growth-and-ideas.html)
+Static view: Output with a fixed cost. An input of 3.6 gives an output of 110. Twice the input, 7.2, gives an output of 470, which is 4.27 times as much. Output for each unit of input rises from 30.56 to 65.28, so there are increasing returns to scale. Move F to zero. How many times as large is output then, with twice the input? Horizontal axis: Input, X. Vertical axis: Output, Y. The slopes of the two dotted lines are the average products at X/2 and at X. The [page on the web](https://quarcs-lab.github.io/macro102-site/notebooks/ch06-growth-and-ideas.html#fig.-1-a-fixed-cost-leads-to-increasing-returns) has live sliders for F (fixed cost, the input before the first unit of output), b (output for each unit of input above the fixed cost), and X (input, all the spending of the firm).
 
 **Source.** Adapted from Fig. 6.1 in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)
 
 **What to notice.**
 
-- In panel (a) both black dots lie on a straight line through the origin: doubling the input exactly doubles
-  the doses. That is constant returns to scale.
-- In panel (b) the first \$2.5 billion produce nothing. Doubling the input from 3.6 to 7.2 billion
-  multiplies output by more than four, and the dashed ray to the larger scale is steeper: the
+- The first \$2.5 billion produce nothing. Doubling the input from 3.6 to 7.2 billion
+  multiplies output by more than four, and the dotted line to the larger scale is steeper: the
   average product rises with scale.
-- Set $\bar{F} = 0$ and panel (b) becomes panel (a). The increasing returns come only from the fixed cost.
+- Set $\bar{F} = 0$. Now output is a straight line through the origin, and doubling the input exactly doubles
+  the doses. That is constant returns to scale. The increasing returns come only from the fixed cost.
 
 #### Key numbers: pricing at marginal cost
 
@@ -1292,22 +907,16 @@ If the firm had to sell each dose at its marginal cost of \$10, the revenue woul
 production cost of the doses, and nothing would be left to pay for the research.
 
 ```python
-# Pricing at marginal cost: spend 2.5 billion on research and 2.5 on production
-X = 5.0                            # total spending, billions of dollars
-Y = doses(X, F=2.5)                # millions of doses
-revenue = Y * 10 / 1000            # billions of dollars at a price of $10 a dose
-print(f"Spending {X} billion gives {Y:.0f} million doses")
-# profit: revenue minus all the spending, research included
-print(
-    f"Revenue at marginal cost: {revenue:.1f} billion; "
-    f"profit: {revenue - X:.1f} billion"
-)
+doses = pm.fixed_cost(F=2.5, b=100, X=5)["Y"]           # 2.5 billion on research, and 2.5 billion on production
+revenue = doses * 10 / 1000                             # billions of dollars, at a price of $10 a dose
+print(f"Spending 5 billion gives {doses:.0f} million doses")
+print(f"Revenue at marginal cost: {revenue:.1f} billion; profit: {revenue - 5:.1f} billion")
 ```
 
 **Saved notebook output**
 
 ```text
-Spending 5.0 billion gives 250 million doses
+Spending 5 billion gives 250 million doses
 Revenue at marginal cost: 2.5 billion; profit: -2.5 billion
 ```
 
@@ -1315,8 +924,8 @@ The firm loses exactly the research cost. This is why new ideas need a gap betwe
 cost (from patents, for example), or another way of paying for research, such as public funding or prizes.
 
 **Your turn.** At what price per dose would the firm in the cell above just break even? Compute it in the
-empty cell below. Then keep $X = 7.2$ and set $\bar{F}$ to 1.0 and then to 3.5. How does the output gain
-in the title of panel (b) change, and why?
+empty cell below. Then keep $X = 7.2$ in the graph and set $\bar{F}$ to 1.0 and then to 3.5. How does the output gain
+from twice the input, in the sentence above the graph, change, and why?
 
 **Hint**
 
@@ -1328,6 +937,8 @@ cost, the less output it produces.
 
 We first draw the balanced growth path of the Romer model and then run two experiments: more productive researchers and more of them.
 
+**Explore the long record.** Open the [GMD Snapshots](https://quarcs-lab.github.io/macro102-site/apps/gmd-snapshots.html#c=USA&y=1800-2031&p=gdppc) to see the steady growth of US real GDP per capita since 1800 (a nearly straight line on a ratio scale), or any other country.
+
 ### Fig. 2: The balanced growth path in the Romer model
 
 **Goal.** See that the Romer model produces **sustained** growth in output per person, at the rate
@@ -1338,86 +949,24 @@ every new idea raises the income of *everyone*. So as long as the population gro
 grows too, at a constant rate.
 
 On a **ratio scale** a variable that grows at a constant rate is a straight line, and the slope of the
-line is the growth rate. The chart uses `vertical_axis` and `add_label` from "Model in code".
-
-`romer_growth` simulates the balanced growth path and computes its growth rate, the number in the title.
+line is the growth rate. The graph starts on this scale, and you can switch it off under the graph.
 
 ```python
-def romer_growth(gamma, n):
-    """The balanced growth path of the Romer model, and its growth rate (Fig. 2).
-
-    Equation (5): g_y* = gamma n-bar; simulate_romer gives the path year by year.
-
-    Arguments
-        gamma : the importance of ideas, gamma
-        n     : population growth rate, n-bar
-    Returns
-        years  : the years 2025-2100
-        y      : output per person in each year (2025 = 1)
-        growth : the growth rate of y, in percent a year
-    """
-    years, y, y_bgp = simulate_romer(gamma=gamma, n=n)
-    # growth from the first year to the second: on the BGP it is the same every year
-    growth = 100 * (y[1] / y[0] - 1)
-    return years, y, growth
+pm.romer(gamma=0.7).plot()
 ```
 
-```python
-def romer_bgp(gamma=0.7, n=0.05, scale="ratio"):
-    """Output per person on the balanced growth path of the Romer model (2025 = 1).
+![Output per person in the Romer model on a ratio scale: a straight line, so growth is constant.](https://quarcs-lab.github.io/macro102-hub/ai/img/ch06/ch06-fig02-balanced-growth-path-in-the-romer-model.webp)
 
-    Draws Fig. 2 (adapted from Fig. 6.2 in Jones).
-
-    Arguments
-        gamma : the importance of ideas, gamma
-        n     : population growth rate, n-bar
-        scale : "ratio" or "linear", the vertical scale
-    Returns
-        a Plotly figure
-    """
-    # Step 1: the path and its growth rate (romer_growth)
-    years, y, growth = romer_growth(gamma, n)
-
-    # Step 2: `go.Figure()` starts an empty chart, and `add_trace` adds a line
-    fig = go.Figure()
-    fig.add_trace(
-        go.Scatter(
-            x=years,
-            y=y,
-            name="Output per person, y",
-            line=dict(color=BLUE, width=3),
-        )
-    )
-    # a label at the end of the line, and the axes (tools from "Model in code")
-    add_label(fig, 2101, y[-1], "Constant growth")
-    vertical_axis(fig, scale)
-
-    # Step 3: the title reports the growth rate, gamma*n and y in 2100
-    fig.update_layout(
-        title=(
-            f"Constant growth of {growth:.2f}% a year "
-            f"(γ·n = {100 * gamma * n:.2f}%); "
-            f"y in 2100 = {y[-1]:.1f} × its 2025 level"
-        ),
-        showlegend=False,
-    )
-    return fig
-```
-
-![Static view: Constant growth of 3.47% a year (γ·n = 3.50%); y in 2100 = 13.0 × its 2025 level](https://quarcs-lab.github.io/macro102-hub/ai/img/ch06/ch06-fig02-romer-balanced-growth.webp)
-
-Static view: Constant growth of 3.47% a year (γ·n = 3.50%); y in 2100 = 13.0 × its 2025 level. Horizontal axis: Year; Vertical axis: Output per person, y (ratio scale, 2025 = 1) (log scale). Visible series: Output per person, y. The image preserves the saved/default curves, scales, labels and annotations; controls are available only in the online notebook or website.
-
-[Online chapter and interactive activities](https://quarcs-lab.github.io/macro102-site/notebooks/ch06-growth-and-ideas.html)
+Static view: Output per person in Islandia. From year 0 to year 1, output per person grows by 3.47 percent. On the balanced growth path, it grows by 3.47 percent a year (γ n = 3.5 percent is the approximation for small rates). Move z, and then n. Which one changes the level of the path, and which one changes its slope? Horizontal axis: Year. Vertical axis: Output per person, y (ratio scale). The economy is on its balanced growth path. The [page on the web](https://quarcs-lab.github.io/macro102-site/notebooks/ch06-growth-and-ideas.html#fig.-2-the-balanced-growth-path-in-the-romer-model) has live sliders for z (research productivity), l (research share), gamma (importance of ideas), n (population growth rate), and A0 (stock of ideas in year 0) and a switch to a ratio scale.
 
 **Source.** Adapted from Fig. 6.2 in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)
 
 **What to notice.**
 
 - On the ratio scale the path is a straight line: output per person grows at the same rate every year.
-  With $\gamma = 0.7$ and $\bar{n} = 0.05$ it grows about 3.5 percent a year, and by 2100 it is almost 13 times
-  its 2025 level.
-- Switch to the linear scale: the same path now curves upward, because a constant *percentage*
+  With $\gamma = 0.7$ and $\bar{n} = 0.05$ it grows about 3.5 percent a year, and after 75 years it is almost 13 times
+  its level in year 0.
+- Switch off the ratio scale: the same path now curves upward, because a constant *percentage*
   growth adds more and more *dollars* each year.
 - Growth rises with both $\gamma$ (how important ideas are) and $\bar{n}$ (how fast the number of
   researchers grows). With $\bar{n} = 0$ there would be no long-run growth at all.
@@ -1431,111 +980,49 @@ You need $\gamma \times \bar{n} \approx 0.02$. Try $\bar{n} = 0.04$ first, then 
 
 ### Fig. 3: A rise in research productivity
 
-**Goal.** Run the first experiment: in 2050, research productivity $\bar{z}$ rises permanently, for
+**Goal.** Run the first experiment: in year 0, research productivity $\bar{z}$ rises permanently, for
 example because artificial intelligence makes it easier to find new ideas.
 
 **Step 1: the long run.** The growth rate $g_y^* = \gamma\bar{n}$ does not depend on $\bar{z}$, so long-run
 growth is unchanged. But the BGP level in equation (4) is proportional to $\bar{z}^{\gamma}$, so the new BGP
 is higher by the factor $(\bar{z}'/\bar{z})^{\gamma}$: a **level effect**.
 
-**Step 2: the transition.** In 2050 the stock of ideas has not changed yet, so the economy is
+**Step 2: the transition.** In year 0 the stock of ideas has not changed yet, so the economy is
 suddenly *below* its new BGP. By the **principle of transition dynamics**, it grows fast at first,
 and then more and more slowly as it gets close to the new path.
 
-We reuse `simulate_romer`. The old BGP is simply a simulation in which nothing changes, and
-`experiment_chart` from "Model in code" draws the three paths.
-
-`z_experiment` runs the experiment and computes the numbers in the title: the level effect and three
-growth rates.
+In the graph, the solid line is output per person, and the dashed line is the economy without the change, which stays on the
+old BGP. The dotted line is the new BGP. Press **Step by step** under the graph to follow the experiment one step at a time.
 
 ```python
-def z_experiment(z_new):
-    """The experiment of Fig. 3: research productivity rises from 1 to z_new in 2050.
-
-    The Romer model with and without the change (simulate_romer). By equation (4),
-    the new BGP is higher than the old one by the factor (z_new / z)^gamma.
-
-    Arguments
-        z_new : new research productivity, z-bar'
-    Returns
-        years  : the years 2025-2100
-        y      : output per person with the change
-        y_old  : output per person without it, the old BGP
-        y_bgp  : the new BGP
-        level  : the new BGP over the old one, the level effect
-        growth : the growth of y in 2051, in 2100 and on the old BGP, in percent
-    """
-    # Step 1: the economy with the change, and the old BGP: a simulation in which
-    # nothing changes
-    years, y, y_bgp = simulate_romer(z_new=z_new)
-    years, y_old, y_old_bgp = simulate_romer()
-    # Step 2: the level effect in the last year, 2100
-    level = y_bgp[-1] / y_old[-1]
-    # Step 3: growth rates; y[25] is 2050, y[26] is 2051 and y[-1] is 2100
-    growth = (
-        100 * (y[26] / y[25] - 1),     # just after the change
-        100 * (y[-1] / y[-2] - 1),     # in 2100
-        100 * (y[1] / y[0] - 1),       # on the old BGP, before the change
-    )
-    return years, y, y_old, y_bgp, level, growth
+pm.romer().change(z=8).plot()
 ```
 
-```python
-def rise_in_z(z_new=8.0, scale="ratio"):
-    """Output per person when research productivity rises from 1 to z_new in 2050.
+![Research productivity rises from 1 to 8: output grows fast at first and then follows a higher path that is parallel to the old one.](https://quarcs-lab.github.io/macro102-hub/ai/img/ch06/ch06-fig03-rise-in-research-productivity.webp)
 
-    Draws Fig. 3 (adapted from Fig. 6.3 in Jones).
-
-    Arguments
-        z_new : new research productivity, z-bar'
-        scale : "ratio" or "linear", the vertical scale
-    Returns
-        a Plotly figure
-    """
-    # Step 1: the experiment (z_experiment)
-    years, y, y_old, y_bgp, level, growth = z_experiment(z_new)
-    growth_2051, growth_2100, growth_bgp = growth
-    # Step 2: the path between the two BGPs (experiment_chart, from "Model in
-    # code"), and a title with the level effect and the growth rates
-    fig = experiment_chart(years, y, y_old, y_bgp, scale)
-    fig.update_layout(
-        title=(
-            f"New BGP ×{level:.2f} the old | growth {growth_2051:.1f}% in 2051, "
-            f"{growth_2100:.1f}% in 2100 (BGP: {growth_bgp:.1f}%)"
-        )
-    )
-    return fig
-```
-
-![Static view: New BGP ×3.48 the old | growth 22.4% in 2051, 3.2% in 2100 (BGP: 3.0%)](https://quarcs-lab.github.io/macro102-hub/ai/img/ch06/ch06-fig03-research-productivity-increase.webp)
-
-Static view: New BGP ×3.48 the old | growth 22.4% in 2051, 3.2% in 2100 (BGP: 3.0%). Horizontal axis: Year; Vertical axis: Output per person, y (ratio scale, 2025 = 1) (log scale). Visible series: Old BGP, New BGP, Output per person, y, Level effect. The image preserves the saved/default curves, scales, labels and annotations; controls are available only in the online notebook or website.
-
-[Online chapter and interactive activities](https://quarcs-lab.github.io/macro102-site/notebooks/ch06-growth-and-ideas.html)
+Static view: Output per person in Islandia. From year 0 to year 1, output per person grows by 22.37 percent. On the balanced growth path, it grows by 2.97 percent a year (γ n = 3 percent is the approximation for small rates). With z = 8 instead of 1, output per person after 75 years is 42.1, and not 12.26. Horizontal axis: Year. Vertical axis: Output per person, y (ratio scale). A dotted line shows the balanced growth path. Solid lines show the economy after the change, and dashed lines show it without the change. The [page on the web](https://quarcs-lab.github.io/macro102-site/notebooks/ch06-growth-and-ideas.html#fig.-3-a-rise-in-research-productivity) has live sliders for z (research productivity), l (research share), gamma (importance of ideas), n (population growth rate), and A0 (stock of ideas in year 0) and a switch to a ratio scale.
 
 **Source.** Adapted from Fig. 6.3 in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)
 
 **What to notice.**
 
 - With $\gamma = 0.6$, an eightfold rise in $\bar{z}$ lifts the BGP by $8^{0.6} \approx 3.48$. Output per person
-  jumps onto a steep path: growth is about 22 percent in 2051, then it falls back toward the old
+  jumps onto a steep path: growth is about 22 percent in the first year, then it falls back toward the old
   3 percent as the economy approaches the new BGP.
 - The change has a permanent effect on the **level** of income but not on its long-run **growth rate**.
-- Set $\bar{z}' = 0.5$: research becomes less productive, growth slows for a while, and the economy
+- Move $\bar{z}$ below 1, for example to 0.6: research becomes less productive, growth slows for a while, and the economy
   settles on a lower BGP.
 
-**Your turn.** Suppose research productivity falls by 10 percent (set $\bar{z}' = 0.9$ in the empty
-cell below, since the slider moves in steps of 0.5). By what percentage is the new BGP below the old one?
+**Your turn.** Suppose research productivity falls by 10 percent. Draw it in the empty cell below with
+`pm.romer().change(z=0.9).plot()`. By what percentage is the new BGP below the old one?
 
 **Hint**
 
-Call `rise_in_z(z_new=0.9)` to see the chart, and compare the level effect in its title with $0.9^{0.6}$.
-
-Controls mentioned in this section are available in the linked online notebook or website; this Markdown contains static views.
+Divide `pm.romer(z=0.9)["y*"]` by `pm.romer()["y*"]`, and compare the result with $0.9^{0.6}$.
 
 ### Fig. 4: A rise in the research share
 
-**Goal.** Run the second experiment: in 2050 the economy permanently puts a larger share
+**Goal.** Run the second experiment: in year 0 the economy permanently puts a larger share
 $\bar{\ell}$ of its people into research.
 
 **Step 1: the long run.** Again $g_y^* = \gamma\bar{n}$ does not change. The BGP level, equation (4), can be
@@ -1543,73 +1030,17 @@ written $y_t^* = (1-\bar{\ell})\,\bar{\ell}^{\gamma}\,(\bar{z}N_t/\bar{n})^{\gam
 more researchers mean more ideas ($\bar{\ell}^{\gamma}$), but fewer workers making goods ($1-\bar{\ell}$).
 For a research share that is not too large, the first effect wins and the new BGP is higher.
 
-**Step 2: the transition.** In 2050 the stock of ideas is still the same, but fewer people produce
+**Step 2: the transition.** In year 0 the stock of ideas is still the same, but fewer people produce
 goods. So output per person **falls** on impact. After that, the economy is far below its new BGP
 and grows fast to catch up.
 
-`l_experiment` runs the experiment and computes the numbers in the title: the change on impact, the level
-effect and the growth rate in 2051.
-
 ```python
-def l_experiment(l_new):
-    """The experiment of Fig. 4: the research share rises from 0.03 to l_new in 2050.
-
-    The Romer model with and without the change (simulate_romer). By equation (4),
-    the new BGP is higher than the old one by (1 - l') l'^gamma / ((1 - l) l^gamma).
-
-    Arguments
-        l_new : new research share, l-bar'
-    Returns
-        years       : the years 2025-2100
-        y           : output per person with the change
-        y_old       : output per person without it, the old BGP
-        y_bgp       : the new BGP
-        level       : the new BGP over the old one, the level effect
-        impact      : the change of y in 2050 compared with the old path, in percent
-        growth_2051 : the growth of y in 2051, in percent
-    """
-    # Step 1: the economy with the change, and the old BGP (no change)
-    years, y, y_bgp = simulate_romer(l_old=0.03, l_new=l_new)
-    years, y_old, y_old_bgp = simulate_romer(l_old=0.03, l_new=0.03)
-    # Step 2: the level effect in 2100, and the change on impact in 2050 (y[25])
-    level = y_bgp[-1] / y_old[-1]
-    impact = 100 * (y[25] / y_old[25] - 1)
-    # Step 3: growth in 2051 (y[26]), the first year after the change
-    growth_2051 = 100 * (y[26] / y[25] - 1)
-    return years, y, y_old, y_bgp, level, impact, growth_2051
+pm.romer(l=0.03).change(l=0.35).plot()
 ```
 
-```python
-def rise_in_l(l_new=0.35, scale="ratio"):
-    """Output per person when the research share rises from 0.03 to l_new in 2050.
+![The share of researchers rises from 0.03 to 0.35: output per person is lower at the very start and much higher later.](https://quarcs-lab.github.io/macro102-hub/ai/img/ch06/ch06-fig04-rise-in-the-research-share.webp)
 
-    Draws Fig. 4 (adapted from Fig. 6.4 in Jones).
-
-    Arguments
-        l_new : new research share, l-bar'
-        scale : "ratio" or "linear", the vertical scale
-    Returns
-        a Plotly figure
-    """
-    # Step 1: the experiment (l_experiment)
-    years, y, y_old, y_bgp, level, impact, growth_2051 = l_experiment(l_new)
-    # Step 2: the path between the two BGPs (experiment_chart), and a title with
-    # the impact, the level effect and the growth in 2051
-    fig = experiment_chart(years, y, y_old, y_bgp, scale)
-    fig.update_layout(
-        title=(
-            f"Impact in 2050: {impact:+.1f}% | new BGP ×{level:.2f} the old | "
-            f"growth in 2051: {growth_2051:.1f}%"
-        )
-    )
-    return fig
-```
-
-![Static view: Impact in 2050: -33.0% | new BGP ×2.93 the old | growth in 2051: 31.7%](https://quarcs-lab.github.io/macro102-hub/ai/img/ch06/ch06-fig04-research-share-increase.webp)
-
-Static view: Impact in 2050: -33.0% | new BGP ×2.93 the old | growth in 2051: 31.7%. Horizontal axis: Year; Vertical axis: Output per person, y (ratio scale, 2025 = 1) (log scale). Visible series: Old BGP, New BGP, Output per person, y, Level effect. The image preserves the saved/default curves, scales, labels and annotations; controls are available only in the online notebook or website.
-
-[Online chapter and interactive activities](https://quarcs-lab.github.io/macro102-site/notebooks/ch06-growth-and-ideas.html)
+Static view: Output per person in Islandia. From year 0 to year 1, output per person grows by 31.75 percent. On the balanced growth path, it grows by 2.97 percent a year (γ n = 3 percent is the approximation for small rates). With l = 0.35 instead of 0.03, output per person after 75 years is 18.5, and not 6.41. Horizontal axis: Year. Vertical axis: Output per person, y (ratio scale). A dotted line shows the balanced growth path. Solid lines show the economy after the change, and dashed lines show it without the change. The [page on the web](https://quarcs-lab.github.io/macro102-site/notebooks/ch06-growth-and-ideas.html#fig.-4-a-rise-in-the-research-share) has live sliders for z (research productivity), l (research share), gamma (importance of ideas), n (population growth rate), and A0 (stock of ideas in year 0) and a switch to a ratio scale.
 
 **Source.** Adapted from Fig. 6.4 in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)
 
@@ -1618,69 +1049,48 @@ Static view: Impact in 2050: -33.0% | new BGP ×2.93 the old | growth in 2051: 3
 - When $\bar{\ell}$ rises from 0.03 to 0.35, output per person first falls by 33 percent: many workers have
   left goods production, and their new ideas have not arrived yet.
 - Then output grows very fast, and in the long run the new BGP is about 2.9 times the old one.
-- Move $\bar{\ell}'$ to 0.65 or 0.75. The impact drop is deeper and the level effect *smaller*: too many
+- Move the research share to 0.65 or 0.75. The impact drop is deeper and the level effect *smaller*: too many
   researchers leave too few workers to use the ideas.
 
 #### Key numbers: the best research share
 
 The level effect $\dfrac{(1-\bar{\ell}')\,\bar{\ell}'^{\,\gamma}}{(1-\bar{\ell})\,\bar{\ell}^{\gamma}}$ is
 **hump shaped** in the new share $\bar{\ell}'$. The table computes it for several shares, starting
-from $\bar{\ell} = 0.03$ with $\gamma = 0.6$.
+from $\bar{\ell} = 0.03$ with $\gamma = 0.6$. When a parameter of `table` is a list, the table has one row for each value.
 
 ```python
-def bgp_level(l, gamma=0.6):
-    """The part of the BGP level that depends on the research share.
-
-    Equation (4): y* is proportional to (1 - l) l^gamma.
-
-    Arguments
-        l     : the research share, l-bar
-        gamma : the importance of ideas, gamma
-    Returns
-        (1 - l) l^gamma
-    """
-    return (1 - l) * l ** gamma
-
-
-# Step 1: the level effect of each new share, against the old share 0.03.
-# `rows = []` starts an empty list, and the loop appends one [share, ratio] pair
-rows = []
-for l_new in [0.03, 0.1, 0.2, 0.3, 0.35, 0.4, 0.5, 0.65, 0.8]:
-    rows.append([l_new, bgp_level(l_new) / bgp_level(0.03)])
-print(f"The level effect is largest at l = gamma / (1 + gamma) = {0.6 / 1.6:.3f}")
-# Step 2: `pd.DataFrame(rows, columns=[...])` turns the list of rows into a table,
-# and `.round(2)` keeps two decimals
-pd.DataFrame(rows, columns=["new research share", "new BGP / old BGP"]).round(2)
+levels = pm.romer(l=0.03).table("y*", l=[0.03, 0.10, 0.20, 0.30, 0.35, 0.40, 0.50, 0.65, 0.80]).data
+(levels / levels.loc[0.03]).round(2)
 ```
 
 **Saved notebook output**
 
-```text
-The level effect is largest at l = gamma / (1 + gamma) = 0.375
-```
+| l | y\* |
+| --- | --- |
+| 0.03 | 1.00 |
+| 0.10 | 1.91 |
+| 0.20 | 2.57 |
+| 0.30 | 2.87 |
+| 0.35 | 2.93 |
+| 0.40 | 2.93 |
+| 0.50 | 2.79 |
+| 0.65 | 2.28 |
+| 0.80 | 1.48 |
 
-| Index | new research share | new BGP / old BGP |
-| --- | --- | --- |
-| 0 | 0.03 | 1.00 |
-| 1 | 0.10 | 1.91 |
-| 2 | 0.20 | 2.57 |
-| 3 | 0.30 | 2.87 |
-| 4 | 0.35 | 2.93 |
-| 5 | 0.40 | 2.93 |
-| 6 | 0.50 | 2.79 |
-| 7 | 0.65 | 2.28 |
-| 8 | 0.80 | 1.48 |
+The level effect is largest at $\bar{\ell}' = \gamma/(1+\gamma) = 0.375$. To see the whole hump, draw `pm.romer(l=0.03).plot("research share")`.
 
 **Your turn.** Suppose that, with $\gamma = 2/3$, the research share falls from
-0.10 to 0.05. Use `bgp_level` with `gamma=2/3` to find how much poorer the economy is on its new BGP.
+0.10 to 0.05. Use `pm.romer` with `gamma=2/3` to find how much poorer the economy is on its new BGP.
 
 **Hint**
 
-Compute `bgp_level(0.05, gamma=2/3) / bgp_level(0.10, gamma=2/3)`. A result below 1 means a lower BGP.
+Compute `pm.romer(l=0.05, gamma=2/3)["y*"] / pm.romer(l=0.10, gamma=2/3)["y*"]`. A result below 1 means a lower BGP.
 
 ## Ideas and growth in the data
 
 Two long time series put the theory to work: a century of commodity prices, and the growth rate of U.S. GDP per person decade by decade.
+
+**Explore any country.** Open the [PWT Snapshots](https://quarcs-lab.github.io/macro102-site/apps/pwt-snapshots.html#c=USA,JPN,DEU,GBR&b=LEV&p=tfp) to follow TFP over time in the United States, Japan, Germany and the United Kingdom, or any other country.
 
 ### Fig. 5: The real price of industrial commodities
 
@@ -1692,67 +1102,19 @@ them rose enormously. Simple supply and demand would predict rising prices. The 
 another possibility: new ideas, such as new ways to find, extract and use resources, can expand
 supply faster than demand.
 
-```python
-# Load the data of Fig. 5. `pd.read_csv` reads a data file into a DataFrame, a
-# table with named columns; `.head()` shows its first five rows, always a good
-# first look at new data.
-prices = pd.read_csv(DATA_URL + "fig6-5.csv")
-prices.head()
-```
-
-**Saved notebook output**
-
-| Index | year | commodity\_index | aluminum\_real\_1900\_100 | coal\_real\_1900\_100 | copper\_real\_1900\_100 | lead\_real\_1900\_100 | iron\_ore\_real\_1900\_100 | zinc\_real\_1900\_100 | extended\_with\_world\_bank |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 1900 | 100.0000 | 100.0000 | 100.0000 | 100.0000 | 100.0000 | 100.0000 | 100.0000 | 0 |
-| 1 | 1901 | 92.3121 | 99.6936 | 99.7363 | 98.2953 | 97.8871 | 70.6218 | 91.5872 | 0 |
-| 2 | 1902 | 89.3555 | 98.4982 | 105.1100 | 66.4937 | 90.9035 | 75.5896 | 107.6060 | 0 |
-| 3 | 1903 | 93.8080 | 96.3043 | 113.7790 | 78.0370 | 92.5919 | 76.3423 | 112.7430 | 0 |
-| 4 | 1904 | 87.8967 | 100.9570 | 99.7638 | 74.6883 | 93.0258 | 62.2125 | 105.9230 | 0 |
-
-Each row is a year. The six `..._real_1900_100` columns are real prices (divided by the U.S. consumer price
-index) of aluminum, coal, copper, lead, iron ore and zinc, each set to 100 in 1900. `commodity_index`
-combines them with equal weights, and `extended_with_world_bank` marks the years 2021–2025, which were
-added from a second source (World Bank prices). The textbook uses proprietary data, so our index differs
-somewhat in levels but has the same ups and downs.
+The function [`pm.facts.commodity_prices`](https://quarcs-lab.github.io/pymacro102/facts/commodity_prices.html) draws real prices since 1900. Without a name, it
+shows an index of six industrial commodities: aluminum, coal, copper, lead, iron ore and zinc. Each price is divided by the U.S.
+consumer price index and set to 100 in 1900, and the index combines the six with equal weights. The years 2021–2025 were added from
+a second source (World Bank prices). The textbook uses proprietary data, so our index differs somewhat in levels but has the same
+ups and downs.
 
 ```python
-# The index, with the years as labels: `prices.set_index("year")` makes the years
-# the row labels, so that `index[2000]` picks the value for 2000
-index = prices.set_index("year").commodity_index
+pm.facts.commodity_prices().plot()
 ```
 
-```python
-# Step 1: `px.line` draws a line chart straight from the table: `x` and `y` name
-# its columns, and `labels` gives them readable names on the axes
-fig = px.line(
-    prices,
-    x="year",
-    y="commodity_index",
-    labels={
-        "year": "Year",
-        "commodity_index": "Equally weighted price index (1900 = 100)",
-    },
-    title=(
-        f"Real commodity prices fell from 100 in 1900 to {index[2000]:.0f} in 2000, "
-        f"then rose to {index[2011]:.0f} in 2011"
-    ),
-)
-fig.update_traces(line=dict(color=TEAL, width=3))
-# Step 2: `add_hline` draws a horizontal line: here at 100 (1900) and at 20
-fig.add_hline(y=100, line_dash="dash", line_color=GRAY)
-fig.add_hline(y=20, line_dash="dash", line_color=GRAY)
-# Step 3: fixed axes, with no label at the bottom-left corner
-fig.update_layout(yaxis_range=[0, 140], xaxis_range=[1900, 2026])
-fig.update_yaxes(tickvals=[20, 40, 60, 80, 100, 120, 140])
-fig.show()
-```
+![The real price of industrial commodities from 1900 to 2025, with 1900 as 100: it is 58.9 in 2025, after large ups and downs.](https://quarcs-lab.github.io/macro102-hub/ai/img/ch06/ch06-fig05-real-price-of-industrial-commodities.webp)
 
-![Static view: Real commodity prices fell from 100 in 1900 to 35 in 2000, then rose to 84 in 2011](https://quarcs-lab.github.io/macro102-hub/ai/img/ch06/ch06-fig05-industrial-commodity-price-index.webp)
-
-Static view: Real commodity prices fell from 100 in 1900 to 35 in 2000, then rose to 84 in 2011. Horizontal axis: Year; Vertical axis: Equally weighted price index (1900 = 100). The image preserves the saved/default curves, scales, labels and annotations; controls are available only in the online notebook or website.
-
-[Online chapter and interactive activities](https://quarcs-lab.github.io/macro102-site/notebooks/ch06-growth-and-ideas.html)
+Static view: Real price of industrial commodities in the world market. The world market: from 100 in 1900 to 58.9 in 2025. The largest number is 124.1 in 1916 and the smallest number is 30.1 in 2002. The numbers are an index, with 1900 = 100. This index is the geometric mean of six metals and fuels: aluminum, coal, copper, lead, iron ore, and zinc. A real price is the price in dollars, divided by the consumer prices of the United States. Did commodities become scarce and expensive, or did new ideas make them cheaper? Horizontal axis: Year. Vertical axis: 1900 = 100. On the [page on the web](https://quarcs-lab.github.io/macro102-site/notebooks/ch06-growth-and-ideas.html#fig.-5-the-real-price-of-industrial-commodities) this graph is live: it shows the numbers when you point at a line.
 
 **Sources.** Data: Jacks (2019), ["From Boom to Bust: A Typology of Real Commodity Prices in the Long Run"](https://doi.org/10.1007/s11698-018-0173-5), *Cliometrica* 13(2), data file "Real commodity prices, 1850–2020" ([archived copy of the author's data page](https://web.archive.org/web/20221007161341/http://www.sfu.ca/~djacks/data/boombust/)), for 1900–2020; extended to 2025 with the [World Bank, Commodity Price Data (The Pink Sheet)](https://www.worldbank.org/en/research/commodity-markets), deflated by the [U.S. Bureau of Labor Statistics, Consumer Price Index for All Urban Consumers (`CPIAUCSL`), via FRED](https://fred.stlouisfed.org/series/CPIAUCSL). The textbook's figure uses proprietary Global Financial Data, so our index is built from these open sources instead.
 Prepared file: [`data/ch06/fig6-5.csv`](https://github.com/quarcs-lab/macro102-site/blob/main/data/ch06/fig6-5.csv) (see the [data notes](https://github.com/quarcs-lab/macro102-site/blob/main/data/ch06/README.md)).
@@ -1767,27 +1129,25 @@ Chart: inspired by Fig. 6.5 in Jones (2024), [*Macroeconomics*, 6th ed.](https:/
 
 #### Key numbers: the fall and the rise
 
+The `.data` of a figure is the table behind it, with one row for each year.
+
 ```python
-# The fall and the rise of the index. `.idxmin()` gives the year of the lowest
-# value, and `.min()` the value itself
-print(f"Peak during World War I, 1916:  {index[1916]:.1f}")
-print(f"Lowest value, {index.idxmin()}:            {index.min():.1f}")
-print(
-    f"Fall from 1900 to 2000:         factor {index[1900] / index[2000]:.1f} "
-    f"(textbook: almost 5)"
-)
-print(f"Rise from 2000 to 2011:         factor {index[2011] / index[2000]:.2f}")
-print(f"Latest year, 2025:              {index[2025]:.1f}")
+index = pm.facts.commodity_prices().data["the world market"]
+print(f"Peak during World War I, 1916: {index[1916]:.1f}")
+print(f"Lowest value, {index.idxmin()}: {index.min():.1f}")
+print(f"Fall from 1900 to 2000: factor {index[1900] / index[2000]:.1f} (textbook: almost 5)")
+print(f"Rise from 2000 to 2011: factor {index[2011] / index[2000]:.2f}")
+print(f"Latest year, 2025: {index[2025]:.1f}")
 ```
 
 **Saved notebook output**
 
 ```text
-Peak during World War I, 1916:  124.1
-Lowest value, 2002:            30.1
-Fall from 1900 to 2000:         factor 2.9 (textbook: almost 5)
-Rise from 2000 to 2011:         factor 2.43
-Latest year, 2025:              58.9
+Peak during World War I, 1916: 124.1
+Lowest value, 2002: 30.1
+Fall from 1900 to 2000: factor 2.9 (textbook: almost 5)
+Rise from 2000 to 2011: factor 2.43
+Latest year, 2025: 58.9
 ```
 
 With our data, prices fell by a factor of about 3 between 1900 and 2000, rather than the textbook's
@@ -1802,140 +1162,54 @@ whose price shoots up would dominate it. The index here is a **geometric mean**:
 the index, and compare it with a simple (arithmetic) mean.
 
 ```python
-# Step 1: the six price columns; `prices[COMMODITIES]` keeps only these columns
-COMMODITIES = [
-    "aluminum_real_1900_100",
-    "coal_real_1900_100",
-    "copper_real_1900_100",
-    "lead_real_1900_100",
-    "iron_ore_real_1900_100",
-    "zinc_real_1900_100",
-]
-# Step 2: the index rebuilt two ways. `.mean(axis=1)` averages across the columns
-# of each row (one average per year); the geometric mean averages the logs, and
-# `np.exp` turns the result back into a price
-check = pd.DataFrame(
-    {
-        "year": prices.year,
-        "index in the file": prices.commodity_index,
-        "geometric mean": np.exp(np.log(prices[COMMODITIES]).mean(axis=1)),
-        "arithmetic mean": prices[COMMODITIES].mean(axis=1),
-    }
-)
-# Step 3: a few years; `.isin([...])` keeps the listed years
-check[check.year.isin([1900, 1950, 2000, 2022, 2025])].round(1)
+six = ["aluminum", "coal", "copper", "lead", "iron ore", "zinc"]
+prices = pm.facts.commodity_prices(six).data
+means = pd.DataFrame({"index": index, "geometric mean": np.exp(np.log(prices).mean(axis=1)), "arithmetic mean": prices.mean(axis=1)})
+means.loc[[1900, 1950, 2000, 2022, 2025]].round(1)
 ```
 
 **Saved notebook output**
 
-| Index | year | index in the file | geometric mean | arithmetic mean |
-| --- | --- | --- | --- | --- |
-| 0 | 1900 | 100.0 | 100.0 | 100.0 |
-| 50 | 1950 | 68.0 | 68.0 | 83.4 |
-| 100 | 2000 | 34.5 | 34.5 | 46.3 |
-| 122 | 2022 | 83.8 | 83.8 | 190.8 |
-| 125 | 2025 | 58.9 | 58.9 | 85.9 |
+| year | index | geometric mean | arithmetic mean |
+| --- | --- | --- | --- |
+| 1900 | 100.0 | 100.0 | 100.0 |
+| 1950 | 68.0 | 68.0 | 83.4 |
+| 2000 | 34.5 | 34.5 | 46.3 |
+| 2022 | 83.8 | 83.8 | 190.8 |
+| 2025 | 58.9 | 58.9 | 85.9 |
 
 The geometric mean reproduces the index exactly. The arithmetic mean is much higher in 2022 because of
-a single commodity. The chart below shows which one. It uses a ratio scale, because the six prices
-differ a lot. Click a name in the legend to hide or show that line.
-
-First we stack the seven price columns into one long table, with one row per series and year and a readable
-name for each series.
+a single commodity. The chart below shows which one. It uses a ratio scale (`form="log"`), because the six prices
+differ a lot.
 
 ```python
-# Step 1: readable names for the index and the six prices
-NAMES = {
-    "commodity_index": "Index",
-    "aluminum_real_1900_100": "Aluminum",
-    "coal_real_1900_100": "Coal",
-    "copper_real_1900_100": "Copper",
-    "lead_real_1900_100": "Lead",
-    "iron_ore_real_1900_100": "Iron ore",
-    "zinc_real_1900_100": "Zinc",
-}
-# Step 2: `.melt(id_vars="year")` turns the price columns into rows: the old
-# column names go into a new column (`var_name`) and the numbers into another
-# (`value_name`)
-long = prices.melt(
-    id_vars="year",
-    value_vars=list(NAMES),
-    var_name="series",
-    value_name="price",
-)
-# `.map(NAMES)` replaces each column name with its readable name, using the
-# dictionary NAMES
-long["commodity"] = long.series.map(NAMES)
+pm.facts.commodity_prices(["industrial commodities", *six], form="log").plot()
 ```
 
-```python
-# Step 1: one line per commodity, on a ratio scale (`log_y=True`)
-fig = px.line(
-    long,
-    x="year",
-    y="price",
-    color="commodity",
-    log_y=True,
-    color_discrete_sequence=[
-        "black", "#5aa0d8", "#7fb23a", "#e0a33b", "#b04a5a", "#16528c", "#008070",
-    ],
-    labels={
-        "year": "Year",
-        "price": "Real price (1900 = 100, ratio scale)",
-        "commodity": "Commodity",
-    },
-    title="Aluminum became far cheaper; coal spiked in 2022",
-)
-# Step 2: thin lines, and a thick black line for the index (`selector` picks the
-# line named "Index")
-fig.update_traces(line=dict(width=1.5))
-fig.update_traces(line=dict(color="black", width=4), selector=dict(name="Index"))
-# Step 3: the ticks and the range of the ratio scale, with no corner label
-fig.update_yaxes(
-    tickvals=[10, 20, 50, 100, 200, 500, 1000],
-    range=[np.log10(4), np.log10(1000)],
-)
-fig.show()
-```
+![The index and its six commodities on a ratio scale: aluminum falls to 8, and coal is the only one that is above 100 in 2025.](https://quarcs-lab.github.io/macro102-hub/ai/img/ch06/ch06-fig05-b-six-commodities-and-their-index.webp)
 
-![Static view: Aluminum became far cheaper; coal spiked in 2022](https://quarcs-lab.github.io/macro102-hub/ai/img/ch06/ch06-fig05-six-commodity-prices.webp)
-
-Static view: Aluminum became far cheaper; coal spiked in 2022. Horizontal axis: Year; Vertical axis: Real price (1900 = 100, ratio scale) (log scale). Visible series: Index, Aluminum, Coal, Copper, Lead, Iron ore, Zinc. The image preserves the saved/default curves, scales, labels and annotations; controls are available only in the online notebook or website.
-
-[Online chapter and interactive activities](https://quarcs-lab.github.io/macro102-site/notebooks/ch06-growth-and-ideas.html)
+Static view: Real prices of industrial commodities, aluminum, coal, copper, lead, iron ore, and zinc in the world market. The world market, 1900 to 2025. Real price of industrial commodities: from 100 in 1900 to 58.9 in 2025. Real price of aluminum: from 100 in 1900 to 8 in 2025. Real price of coal: from 100 in 1900 to 226.8 in 2025. Real price of copper: from 100 in 1900 to 72.8 in 2025. Real price of lead: from 100 in 1900 to 53.2 in 2025. Real price of iron ore: from 100 in 1900 to 73.6 in 2025. The numbers are an index, with 1900 = 100. This index is the geometric mean of six metals and fuels: aluminum, coal, copper, lead, iron ore, and zinc. A real price is the price in dollars, divided by the consumer prices of the United States. Did commodities become scarce and expensive, or did new ideas make them cheaper? Horizontal axis: Year. Vertical axis: 1900 = 100, ratio scale. Lines: Real price of industrial commodities, Real price of aluminum, Real price of coal, Real price of copper, Real price of lead, Real price of iron ore, and Real price of zinc. On the [page on the web](https://quarcs-lab.github.io/macro102-site/notebooks/ch06-growth-and-ideas.html#inside-the-index-six-commodities) this graph is live: it shows the numbers when you point at a line.
 
 **Sources.** Data: Jacks (2019), ["From Boom to Bust: A Typology of Real Commodity Prices in the Long Run"](https://doi.org/10.1007/s11698-018-0173-5), *Cliometrica* 13(2), data file "Real commodity prices, 1850–2020" ([archived copy of the author's data page](https://web.archive.org/web/20221007161341/http://www.sfu.ca/~djacks/data/boombust/)), for 1900–2020; extended to 2025 with the [World Bank, Commodity Price Data (The Pink Sheet)](https://www.worldbank.org/en/research/commodity-markets), deflated by the [U.S. Bureau of Labor Statistics, Consumer Price Index for All Urban Consumers (`CPIAUCSL`), via FRED](https://fred.stlouisfed.org/series/CPIAUCSL).
 Prepared file: [`data/ch06/fig6-5.csv`](https://github.com/quarcs-lab/macro102-site/blob/main/data/ch06/fig6-5.csv) (see the [data notes](https://github.com/quarcs-lab/macro102-site/blob/main/data/ch06/README.md)).
 Chart: inspired by Fig. 6.5 in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)
 
-The cell below lists the six real prices in 2025, and the price of coal in 2022.
+The cell below lists the six real prices in 2022 and in 2025.
 
 ```python
-# The six real prices in the latest year; `.loc[2025, COMMODITIES]` picks the row
-# of 2025 and the six price columns
-latest = prices.set_index("year").loc[2025, COMMODITIES]
-print("Real prices in 2025 (1900 = 100):")
-print(latest.round(1))
-# coal in 2022, the year of its spike; `round(x, 1)` keeps one decimal
-print(
-    "Coal in 2022:",
-    round(prices.set_index("year").loc[2022, "coal_real_1900_100"], 1),
-)
+prices.loc[[2022, 2025]].T.round(1)
 ```
 
 **Saved notebook output**
 
-```text
-Real prices in 2025 (1900 = 100):
-aluminum_real_1900_100      8.0
-coal_real_1900_100        226.8
-copper_real_1900_100       72.8
-lead_real_1900_100         53.2
-iron_ore_real_1900_100     73.6
-zinc_real_1900_100         81.2
-Name: 2025, dtype: float64
-Coal in 2022: 794.1
-```
+| year | 2022 | 2025 |
+| --- | --- | --- |
+| Real price of aluminum | 9.0 | 8.0 |
+| Real price of coal | 794.1 | 226.8 |
+| Real price of copper | 71.0 | 72.8 |
+| Real price of lead | 64.2 | 53.2 |
+| Real price of iron ore | 98.0 | 73.6 |
+| Real price of zinc | 108.5 | 81.2 |
 
 **What to notice.**
 
@@ -1948,161 +1222,36 @@ Coal in 2022: 794.1
 #### Beyond the six: 40 commodities
 
 The textbook picks six industrial commodities. Our source, Jacks (2019), covers 40: metals, energy,
-grains, "softs" such as coffee and cotton, animal products and minerals. A wider file holds all of them, in
-the same units.
+grains, "softs" such as coffee and cotton, animal products and minerals. The same function draws any of them. Write their names in the
+list. When it does not know a name, such as `"bananas"`, its answer lists all 40.
 
 ```python
-# Load the wider file: the real prices of 40 commodities, one row per commodity
-# and year
-commodities = pd.read_csv(DATA_URL + "commodity_prices.csv")
-commodities.head()
+pm.facts.commodity_prices(["rubber", "aluminum", "copper", "tin", "petroleum", "gold"], form="log").plot()
 ```
 
-**Saved notebook output**
+![The real prices of six other commodities on a ratio scale: rubber and aluminum become much cheaper, and petroleum, gold, and tin more expensive.](https://quarcs-lab.github.io/macro102-hub/ai/img/ch06/ch06-fig05-c-rubber-aluminum-copper-tin-petroleum-gold.webp)
 
-| Index | commodity | group | year | real\_price\_1900\_100 | extended\_with\_world\_bank |
-| --- | --- | --- | --- | --- | --- |
-| 0 | Beef | Animal products | 1900 | 100.000 | 0 |
-| 1 | Beef | Animal products | 1901 | 98.786 | 0 |
-| 2 | Beef | Animal products | 1902 | 97.602 | 0 |
-| 3 | Beef | Animal products | 1903 | 90.868 | 0 |
-| 4 | Beef | Animal products | 1904 | 94.322 | 0 |
-
-The file is *long*: one row per commodity and year. `group` is the commodity's group, and
-`extended_with_world_bank` again marks the years after 2020 added from World Bank prices. Ten commodities
-(hides, pork, rye, chromium, manganese, steel, bauxite, sulfur, cottonseed and wool) have no matching World
-Bank price, so they stop in 2020. **Always check where each series ends before you compare "latest" values.**
-
-`commodity_data` keeps the rows of the chosen commodities and counts how many of them cost less in their
-latest year than in 1900.
-
-```python
-# The commodities of the list, A to Z, and the textbook's six (the default choice)
-ALL_COMMODITIES = sorted(commodities.commodity.unique())
-SIX = ("Aluminum", "Coal", "Copper", "Iron ore", "Lead", "Zinc")
-
-
-def commodity_data(names):
-    """The rows of the chosen commodities, and how many became cheaper (Fig. 5).
-
-    Arguments
-        names : the commodities to keep
-    Returns
-        chosen  : their rows of `commodities`, one per commodity and year
-        latest  : the latest row of each commodity
-        cheaper : how many of them cost less in their latest year than in 1900
-    """
-    # Step 1: `.isin(names)` keeps the rows whose commodity is in `names`
-    chosen = commodities[commodities.commodity.isin(names)]
-    # Step 2: `.groupby("commodity").last()` keeps the last row of each commodity,
-    # its latest year; a price below 100 is below its 1900 level
-    latest = chosen.groupby("commodity").last()
-    cheaper = (latest.real_price_1900_100 < 100).sum()
-    return chosen, latest, cheaper
-```
-
-```python
-# `group_colors` (from "Model in code") gives each commodity one color, different
-# from the others in the two website views: the textbook's six, and all 40
-COMMODITY_COLORS = group_colors(ALL_COMMODITIES, [SIX, ALL_COMMODITIES])
-```
-
-```python
-def commodity_chart(names=SIX):
-    """Real prices of any of the 40 commodities (1900 = 100, ratio scale).
-
-    Draws Fig. 5, extended (inspired by Fig. 6.5 in Jones).
-
-    Arguments
-        names : the commodities to draw
-    Returns
-        a Plotly figure
-    """
-    # Step 1: the data (commodity_data); a chart with only a title when nothing
-    # is chosen
-    chosen, latest, cheaper = commodity_data(names)
-    if len(chosen) == 0:
-        return go.Figure(layout=dict(title="Pick at least one commodity"))
-    # Step 2: the title; with a single commodity, its latest price
-    title = (
-        f"{cheaper} of these {len(latest)} commodities cost less in their latest "
-        "year than in 1900"
-    )
-    if len(latest) == 1:
-        price, year = latest.real_price_1900_100.iloc[0], latest.year.iloc[0]
-        title = f"{names[0]}: {price:.0f} in {year} (1900 = 100)"
-    # Step 3: one line per commodity, on a ratio scale; `color_discrete_map` gives
-    # each line its fixed color from COMMODITY_COLORS
-    fig = px.line(
-        chosen,
-        x="year",
-        y="real_price_1900_100",
-        color="commodity",
-        log_y=True,
-        hover_name="commodity",
-        color_discrete_map=COMMODITY_COLORS,
-        title=title,
-        labels={
-            "year": "Year",
-            "real_price_1900_100": "Real price (1900 = 100, ratio scale)",
-            "commodity": "Commodity",
-        },
-    )
-    # Step 4: the vertical axis runs between whole powers of ten (`np.floor`
-    # rounds down, `np.ceil` rounds up), with a dashed line at the 1900 level
-    low = 10 ** np.floor(np.log10(chosen.real_price_1900_100.min()))
-    high = 10 ** np.ceil(np.log10(chosen.real_price_1900_100.max()))
-    fig.add_hline(y=100, line_dash="dash", line_color=GRAY)
-    fig.update_yaxes(
-        range=[np.log10(low), np.log10(high)],
-        tickvals=[1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000],
-    )
-    fig.update_xaxes(
-        range=[1900, 2026],
-        tickvals=[1920, 1940, 1960, 1980, 2000, 2020],     # no corner label
-    )
-    return fig
-```
-
-In Colab, pick commodities in the list below. On the website, the chart holds all 40 commodities. The textbook's
-six are shown; **click a name in the legend to add it**, and double-click a name to show it alone.
-
-![Static view: 28 of the 40 commodities cost less in their latest year than in 1900](https://quarcs-lab.github.io/macro102-hub/ai/img/ch06/ch06-fig05-extended-commodity-prices.webp)
-
-Static view: 28 of the 40 commodities cost less in their latest year than in 1900. Horizontal axis: Year; Vertical axis: Real price (1900 = 100, ratio scale) (log scale). Visible series: Coal, Aluminum, Copper, Lead, Zinc, Iron ore. The image preserves the saved/default curves, scales, labels and annotations; controls are available only in the online notebook or website.
-
-[Online chapter and interactive activities](https://quarcs-lab.github.io/macro102-site/notebooks/ch06-growth-and-ideas.html)
+Static view: Real prices of rubber, aluminum, copper, tin, petroleum, and gold in the world market. The world market, 1900 to 2025. Real price of rubber: from 100 in 1900 to 4.6 in 2025. Real price of aluminum: from 100 in 1900 to 8 in 2025. Real price of copper: from 100 in 1900 to 72.8 in 2025. Real price of tin: from 100 in 1900 to 145.3 in 2025. Real price of petroleum: from 100 in 1900 to 296.5 in 2025. Real price of gold: from 100 in 1900 to 421 in 2025. The numbers are an index, with 1900 = 100. A real price is the price in dollars, divided by the consumer prices of the United States. Did commodities become scarce and expensive, or did new ideas make them cheaper? Horizontal axis: Year. Vertical axis: 1900 = 100, ratio scale. Lines: Real price of rubber, Real price of aluminum, Real price of copper, Real price of tin, Real price of petroleum, and Real price of gold. On the [page on the web](https://quarcs-lab.github.io/macro102-site/notebooks/ch06-growth-and-ideas.html#beyond-the-six-40-commodities) this graph is live: it shows the numbers when you point at a line.
 
 **Sources.** Data: Jacks (2019), ["From Boom to Bust: A Typology of Real Commodity Prices in the Long Run"](https://doi.org/10.1007/s11698-018-0173-5), *Cliometrica* 13(2), data file "Real commodity prices, 1850–2020" ([archived copy of the author's data page](https://web.archive.org/web/20221007161341/http://www.sfu.ca/~djacks/data/boombust/)), for 1900–2020; extended to 2025 with the [World Bank, Commodity Price Data (The Pink Sheet)](https://www.worldbank.org/en/research/commodity-markets), deflated by the [U.S. Bureau of Labor Statistics, Consumer Price Index for All Urban Consumers (`CPIAUCSL`), via FRED](https://fred.stlouisfed.org/series/CPIAUCSL); the World Bank extension covers 30 of the 40 commodities.
 Prepared file: [`data/ch06/commodity_prices.csv`](https://github.com/quarcs-lab/macro102-site/blob/main/data/ch06/commodity_prices.csv) (see the [data notes](https://github.com/quarcs-lab/macro102-site/blob/main/data/ch06/README.md)).
 Chart: inspired by Fig. 6.5 in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)
 
-The next cell computes the numbers behind the notes below: the Simon-Ehrlich bet, and the commodities
-that cost more than in 1900.
+For the numbers behind the notes below we need all 40 prices at once, so we read the file itself. It has one row per commodity and
+year, and `group` is the group of the commodity. Ten commodities
+(hides, pork, rye, chromium, manganese, steel, bauxite, sulfur, cottonseed and wool) have no matching World
+Bank price, so they stop in 2020. **Always check where each series ends before you compare "latest" values.** The cell computes the
+change of four metal prices from 1980 to 1990, and the commodities that cost more in their latest year than in 1900.
 
 ```python
-# Step 1: the Simon-Ehrlich bet, the change of four metal prices from 1980 to 1990,
-# in percent. `.pivot` makes one column per commodity, with the years as labels
-change = commodities.pivot(
-    index="year",
-    columns="commodity",
-    values="real_price_1900_100",
-)
-bet = change.loc[[1980, 1990], ["Chromium", "Copper", "Nickel", "Tin"]]
-print((100 * (bet.loc[1990] / bet.loc[1980] - 1)).round(1))
-# Step 2: how many of the 40 are cheaper than in 1900 (`last_rows` comes from the
-# website cell), and the latest prices of the others, from low to high
-print(
-    "Cheaper than in 1900:",
-    (last_rows.real_price_1900_100 < 100).sum(),
-    "of",
-    len(last_rows),
-)
-print(
-    last_rows[last_rows.real_price_1900_100 > 100]
-    .real_price_1900_100.sort_values()
-    .round(1)
-)
+DATA_URL = "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch06/"     # the data files of this chapter
+commodities = pd.read_csv(DATA_URL + "commodity_prices.csv")
+table = commodities.pivot(index="year", columns="commodity", values="real_price_1900_100")  # one column for each commodity
+print((100 * (table.loc[1990] / table.loc[1980] - 1))[["Chromium", "Copper", "Nickel", "Tin"]].round(1))
+
+latest = table.ffill().loc[2025]                        # the last price of each commodity
+print("Cheaper than in 1900:", (latest < 100).sum(), "of", len(latest))
+print(latest[latest > 100].sort_values().round(1))
 ```
 
 **Saved notebook output**
@@ -2128,7 +1277,7 @@ Coal           226.8
 Beef           231.9
 Petroleum      296.5
 Gold           421.0
-Name: real_price_1900_100, dtype: float64
+Name: 2025, dtype: float64
 ```
 
 **What to notice.**
@@ -2146,7 +1295,7 @@ Name: real_price_1900_100, dtype: float64
 
 **Hint**
 
-`prices.set_index("year").copper_real_1900_100` gives the copper column with years as labels. Then use
+`pm.facts.commodity_prices("copper").data["the world market"]` gives the price of copper with years as labels. Then use
 `.idxmin()` for the year and `.min()` for the value, as in the key-numbers cell above.
 
 ### Fig. 6: A slowdown in U.S. economic growth?
@@ -2158,98 +1307,19 @@ growth over the *preceding* ten years. In year $t$, with $y$ the real GDP per pe
 
 $$\text{average growth} = 100 \times \frac{\ln y_t - \ln y_{t-10}}{10}\ \text{percent a year}.$$
 
-We load real GDP per person for every year since 1929 and the dates of the U.S. recessions.
+The function [`pm.facts.income_per_person`](https://quarcs-lab.github.io/pymacro102/facts/income_per_person.html) draws income per person. With `form="growth"` and
+`average=10`, each point is the growth of the ten years that end there. The gray areas are the U.S. recessions. The library uses the
+compound growth rate, $(y_t/y_{t-10})^{1/10} - 1$. For the United States it differs from the formula above by at most 0.06 points,
+and the difference is larger for countries that grew very fast.
 
 ```python
-# Load real GDP per person for every year, and the dates of the U.S. recessions;
-# `.tail()` shows the last five rows
-gdp = pd.read_csv(DATA_URL + "us_gdp_pc.csv")
-recessions = pd.read_csv(DATA_URL + "recessions.csv")
-gdp.tail()
+slowdown = pm.facts.income_per_person("United States", start=1960, form="growth", average=10)
+slowdown.plot()
 ```
 
-**Saved notebook output**
+![The growth rate of income per person in the United States over the last ten years of each date: above 3 percent around 1970, and between 0.7 and 2 percent since 2009.](https://quarcs-lab.github.io/macro102-hub/ai/img/ch06/ch06-fig06-growth-slowdown-in-the-united-states.webp)
 
-| Index | year | gdp\_pc |
-| --- | --- | --- |
-| 92 | 2021 | 64829.5 |
-| 93 | 2022 | 66037.8 |
-| 94 | 2023 | 67413.3 |
-| 95 | 2024 | 68789.3 |
-| 96 | 2025 | 70021.1 |
-
-`gdp_pc` is real GDP per person in dollars of 2017. In `recessions`, `peak_year` and `trough_year` give the
-start and end of each recession as decimal years (1960.25 is April 1960).
-
-`slowdown_data` computes the average growth over the preceding `window` years, and its mean before and
-after the Great Recession.
-
-```python
-def slowdown_data(window):
-    """Average growth of U.S. GDP per person over the preceding years (Fig. 6).
-
-    average growth = 100 (ln y_t - ln y_(t - window)) / window, percent a year
-
-    Arguments
-        window : the number of years in the average
-    Returns
-        table  : one row per year from 1960, with the average growth in `growth`
-        before : its mean over 1960-2006
-        since  : its mean from 2009 on
-    """
-    # Step 1: `gdp.copy()` makes a copy of the table, so that adding a column here
-    # leaves `gdp` itself unchanged
-    table = gdp.copy()
-    # Step 2: `.shift(window)` moves a column down by `window` rows, so in each row
-    # it gives the value from `window` years earlier; `np.log` is the natural log
-    table["growth"] = (
-        100 * (np.log(table.gdp_pc) - np.log(table.gdp_pc.shift(window))) / window
-    )
-    table = table[table.year >= 1960]
-    # Step 3: the mean before the Great Recession, and since its end
-    before = table[table.year <= 2006].growth.mean()
-    since = table[table.year >= 2009].growth.mean()
-    return table, before, since
-```
-
-```python
-def slowdown_chart(window=10):
-    """Average annual growth of U.S. GDP per person over the preceding years.
-
-    Draws Fig. 6 (inspired by Fig. 6.6 in Jones), with the recessions shaded.
-
-    Arguments
-        window : the number of years in the average
-    Returns
-        a Plotly figure
-    """
-    # Step 1: the data (slowdown_data)
-    table, before, since = slowdown_data(window)
-    # Step 2: the line of average growth, with both means in the title
-    fig = px.line(
-        table,
-        x="year",
-        y="growth",
-        labels={"year": "Year", "growth": f"{window}-year average growth (%)"},
-        title=(
-            f"{window}-year average growth of GDP per person: {before:.1f}% in "
-            f"1960–2006, {since:.1f}% since 2009"
-        ),
-    )
-    fig.update_traces(line=dict(color=BLUE, width=3))
-    # Step 3: a band for each recession. The `for` loop with `zip` hands over one
-    # (start, end) pair at a time, and `fig.add_vrect` shades the band between them
-    for start, end in zip(recessions.peak_year, recessions.trough_year):
-        fig.add_vrect(x0=start, x1=end, fillcolor=BLUE, opacity=0.12, line_width=0)
-    fig.update_layout(yaxis_range=[-0.5, 4.5], xaxis_range=[1959, 2026])
-    return fig
-```
-
-![Static view: 10-year average growth of GDP per person: 2.2% in 1960–2006, 1.2% since 2009](https://quarcs-lab.github.io/macro102-hub/ai/img/ch06/ch06-fig06-us-growth-slowdown.webp)
-
-Static view: 10-year average growth of GDP per person: 2.2% in 1960–2006, 1.2% since 2009. Horizontal axis: Year; Vertical axis: 10-year average growth (%). The image preserves the saved/default curves, scales, labels and annotations; controls are available only in the online notebook or website.
-
-[Online chapter and interactive activities](https://quarcs-lab.github.io/macro102-site/notebooks/ch06-growth-and-ideas.html)
+Static view: Growth of income per person in the United States. The United States: from 1.8 percent to 1.8 percent, 1960 to 2025. The largest number is 3.4 percent in 1968 and the smallest number is 0.7 percent in 2016. Each number is the yearly rate of growth of the 10 years that end there. Gray areas are recessions. Income is measured as GDP per person. When did income fall, and when did it grow fast? Horizontal axis: Year. Vertical axis: Growth (percent a year). On the [page on the web](https://quarcs-lab.github.io/macro102-site/notebooks/ch06-growth-and-ideas.html#fig.-6-a-slowdown-in-u.s.-economic-growth) this graph is live: it shows the numbers when you point at a line.
 
 **Sources.** Data: [U.S. Bureau of Economic Analysis, Real Gross Domestic Product (`GDPCA`), via FRED](https://fred.stlouisfed.org/series/GDPCA) and [U.S. Bureau of Economic Analysis, Population (`B230RC0A052NBEA`), via FRED](https://fred.stlouisfed.org/series/B230RC0A052NBEA); recessions from the [NBER based Recession Indicators (`USREC`), via FRED](https://fred.stlouisfed.org/series/USREC), which follow the [NBER Business Cycle Dating Committee](https://www.nber.org/research/business-cycle-dating).
 Prepared files: [`data/ch06/us_gdp_pc.csv`](https://github.com/quarcs-lab/macro102-site/blob/main/data/ch06/us_gdp_pc.csv), [`data/ch06/recessions.csv`](https://github.com/quarcs-lab/macro102-site/blob/main/data/ch06/recessions.csv) (see the [data notes](https://github.com/quarcs-lab/macro102-site/blob/main/data/ch06/README.md)).
@@ -2261,36 +1331,26 @@ Chart: inspired by Fig. 6.6 in Jones (2024), [*Macroeconomics*, 6th ed.](https:/
   stable mean of 2.2 percent. After the Great Recession of 2007–2009 it fell below 1 percent.
 - The textbook's data end in 2018. With seven more years, the 10-year average has recovered to about
   1.8 percent, still below the pre-2007 mean.
-- Shorter windows (5 years) show more ups and downs; longer windows (20 years) smooth them away.
+- Write `average=5` or `average=20` in the code. Shorter windows (5 years) show more ups and downs; longer windows (20 years)
+  smooth them away.
 
 #### Key numbers: the slowdown and growth accounting (Table 6.2)
 
 ```python
-# The 10-year averages of the textbook's figure, with the years as labels;
-# `.loc[1960:2006]` picks the years 1960 to 2006
-ten = pd.read_csv(DATA_URL + "fig6-6.csv").set_index("year").gdp_pc_growth_10yr
-print(
-    f"Mean 1960-2006: {ten.loc[1960:2006].mean():.2f}%   (range "
-    f"{ten.loc[1960:2006].min():.2f} to {ten.loc[1960:2006].max():.2f})"
-)
-print(
-    f"Mean 2009-2018: {ten.loc[2009:2018].mean():.2f}%   "
-    f"(lowest: {ten.min():.2f} in {ten.idxmin()})"
-)
-print(
-    f"1983: {ten[1983]:.2f}%   1985: {ten[1985]:.2f}%   "
-    "(the quick rebound after 1982)"
-)
-print(f"2019-2025:", ten.loc[2019:2025].round(2).tolist())
+ten = slowdown.data["United States"]
+print(f"Mean 1960-2006: {ten.loc[1960:2006].mean():.2f}%   (range {ten.loc[1960:2006].min():.2f} to {ten.loc[1960:2006].max():.2f})")
+print(f"Mean 2009-2018: {ten.loc[2009:2018].mean():.2f}%   (lowest: {ten.min():.2f} in {ten.idxmin()})")
+print(f"1983: {ten[1983]:.2f}%   1985: {ten[1985]:.2f}%   (the quick rebound after 1982)")
+print("2019-2025:", ten.loc[2019:2025].round(2).tolist())
 ```
 
 **Saved notebook output**
 
 ```text
-Mean 1960-2006: 2.18%   (range 1.24 to 3.36)
+Mean 1960-2006: 2.21%   (range 1.25 to 3.41)
 Mean 2009-2018: 0.87%   (lowest: 0.70 in 2016)
-1983: 1.24%   1985: 2.43%   (the quick rebound after 1982)
-2019-2025: [1.64, 1.2, 1.72, 1.75, 1.82, 1.86, 1.82]
+1983: 1.25%   1985: 2.46%   (the quick rebound after 1982)
+2019-2025: [1.65, 1.21, 1.73, 1.77, 1.84, 1.87, 1.84]
 ```
 
 What is behind the slowdown? **Growth accounting** splits the growth of output per hour into three parts,
@@ -2302,39 +1362,10 @@ The Bureau of Labor Statistics publishes an index for each of the four terms. Th
 index between years $a$ and $b$ is $100 \times \ln(X_b/X_a)/(b-a)$.
 
 ```python
-# The four indexes of the BLS, one row per year
 accounts = pd.read_csv(DATA_URL + "growth_accounting.csv").set_index("year")
-
-
-def period_growth(start, end):
-    """Average annual growth of every index from start to end (Table 6.2).
-
-    100 ln(X_end / X_start) / (end - start), in percent a year (log points)
-
-    Arguments
-        start, end : the first and the last year
-    Returns
-        one growth rate per index: output per hour, K/L, labor composition and TFP
-    """
-    # `.loc[end]` picks the row of one year. Dividing two rows divides them column
-    # by column, so one line gives the growth of all four indexes
-    return 100 * np.log(accounts.loc[end] / accounts.loc[start]) / (end - start)
-
-
-# Table 6.2: one column per period, then a dictionary of columns becomes a table
-columns = {}
-for start, end in [
-    (1948, 2021), (1948, 1973), (1973, 1995),
-    (1995, 2003), (2003, 2021), (2003, 2025),
-]:
-    columns[f"{start}–{end}"] = period_growth(start, end)
-table62 = pd.DataFrame(columns)
-table62.index = [
-    "Output per hour, Y/L",
-    "Contribution of K/L",
-    "Labor composition",
-    "Contribution of TFP, A",
-]
+accounts.columns = ["Output per hour, Y/L", "Contribution of K/L", "Labor composition", "Contribution of TFP, A"]
+periods = [(1948, 2021), (1948, 1973), (1973, 1995), (1995, 2003), (2003, 2021), (2003, 2025)]
+table62 = pd.DataFrame({f"{a}–{b}": 100 * np.log(accounts.loc[b] / accounts.loc[a]) / (b - a) for a, b in periods})
 table62.round(1)
 ```
 
@@ -2347,59 +1378,15 @@ table62.round(1)
 | Labor composition | 0.2 | 0.2 | 0.2 | 0.3 | 0.3 | 0.3 |
 | Contribution of TFP, A | 1.3 | 2.1 | 0.5 | 1.5 | 0.8 | 0.8 |
 
-The textbook's Table 6.2 for comparison (the last column is new):
+In every period the last three rows add up to the first one, as equation (10) says. The textbook's Table 6.2 for comparison (the
+last column of ours is new):
 
-```python
-# The textbook's Table 6.2, with the same row names as ours
-book = pd.DataFrame(
-    {
-        "1948–2021": [2.4, 0.9, 0.2, 1.2],
-        "1948–1973": [3.3, 1.0, 0.2, 2.1],
-        "1973–1995": [1.5, 0.8, 0.2, 0.5],
-        "1995–2003": [3.2, 1.4, 0.3, 1.5],
-        "2003–2021": [1.8, 0.8, 0.3, 0.7],
-    },
-    index=table62.index,
-)
-book
-```
-
-**Saved notebook output**
-
-| Index | 1948–2021 | 1948–1973 | 1973–1995 | 1995–2003 | 2003–2021 |
-| --- | --- | --- | --- | --- | --- |
+| | 1948–2021 | 1948–1973 | 1973–1995 | 1995–2003 | 2003–2021 |
+|---|---|---|---|---|---|
 | Output per hour, Y/L | 2.4 | 3.3 | 1.5 | 3.2 | 1.8 |
 | Contribution of K/L | 0.9 | 1.0 | 0.8 | 1.4 | 0.8 |
 | Labor composition | 0.2 | 0.2 | 0.2 | 0.3 | 0.3 |
 | Contribution of TFP, A | 1.2 | 2.1 | 0.5 | 1.5 | 0.7 |
-
-Where do our numbers differ from the book's? We subtract the two tables (rounded to one decimal) and
-check that the three contributions add up to the growth of output per hour, as equation (10) says.
-
-```python
-# Step 1: our table (the book's periods only, one decimal) minus the book's
-print("Our table minus the book's table:")
-print(table62[book.columns].round(1) - book)
-# Step 2: equation (10): the three contributions should add up to output per hour
-gap = table62.iloc[1:].sum() - table62.iloc[0]      # in every period
-print(
-    "\nLargest gap between the sum of contributions and output per hour: "
-    f"{gap.abs().max():.3f}"
-)
-```
-
-**Saved notebook output**
-
-```text
-Our table minus the book's table:
-                        1948–2021  1948–1973  1973–1995  1995–2003  2003–2021
-Output per hour, Y/L          0.0        0.0        0.0        0.0        0.1
-Contribution of K/L           0.0        0.0        0.0        0.0        0.0
-Labor composition             0.0        0.0        0.0        0.0        0.0
-Contribution of TFP, A        0.1        0.0        0.0        0.0        0.1
-
-Largest gap between the sum of contributions and output per hour: 0.001
-```
 
 Only three cells differ, by 0.1 point each, because the BLS has revised its data since the book was
 written: TFP growth over 1948–2021, and output per hour and TFP over 2003–2021. The productivity slowdown after 1973 and the new slowdown after 2003 are both
@@ -2408,163 +1395,21 @@ mostly slowdowns in **TFP growth**, the part that the Romer model attributes to 
 #### Beyond the United States
 
 Was the slowdown an American story? The Penn World Table (PWT) measures real GDP per person for 185
-countries since 1950, in 2021 U.S. dollars. A wider file holds it, one row per country and year, with the
-country's World Bank region.
-
-```python
-# Load the Penn World Table data: one row per country and year
-world = pd.read_csv(DATA_URL + "gdp_pc_countries.csv")
-world.head()
-```
-
-**Saved notebook output**
-
-| Index | iso3 | country | region | year | gdp\_pc |
-| --- | --- | --- | --- | --- | --- |
-| 0 | ALB | Albania | Europe & Central Asia | 1970 | 4590.7 |
-| 1 | ALB | Albania | Europe & Central Asia | 1971 | 4659.5 |
-| 2 | ALB | Albania | Europe & Central Asia | 1972 | 4731.6 |
-| 3 | ALB | Albania | Europe & Central Asia | 1973 | 4806.6 |
-| 4 | ALB | Albania | Europe & Central Asia | 1974 | 4882.3 |
+countries since 1950, in 2021 U.S. dollars. With `measure="Penn World Table"`, the same function draws any of them. Write their names in
+the list.
 
 Many series start later than 1950: in 1960, 1970, or 1990 for the former Soviet and Yugoslav republics. So
 a country's 10-year average appears only ten years after its data start. For the United States, the PWT
 growth rates differ from the BEA numbers above by at most 0.2 points.
 
-`growth_table` computes the average growth of each chosen country, as for the United States above, and
-`growth_extremes` finds the fastest and the slowest grower in the latest year.
-
 ```python
-# The countries of the list, and each country's region: `zip` pairs the two
-# columns row by row, and `dict(...)` turns the pairs into a dictionary
-ALL_COUNTRIES = sorted(world.country.unique())
-GROWTH_REGIONS = dict(zip(world.country, world.region))
-
-
-def growth_table(names, window):
-    """Average growth of GDP per person over the preceding `window` years (Fig. 6).
-
-    100 (ln y_t - ln y_(t - window)) / window, for the chosen countries, 1960 on
-
-    Arguments
-        names  : the countries
-        window : the number of years in the average
-    Returns
-        one table, with a row per country and year that has a growth rate
-    """
-    pieces = [world.head(0)]           # an empty table first, so concat always works
-    # one country at a time, the growth rate with `.shift(window)` as before
-    for name in names:
-        one = world[world.country == name].copy()
-        one["growth"] = (
-            100 * (np.log(one.gdp_pc) - np.log(one.gdp_pc.shift(window))) / window
-        )
-        pieces.append(one[one.year >= 1960].dropna(subset=["growth"]))
-    # `pd.concat` stacks the pieces into one table
-    return pd.concat(pieces)
-
-
-def growth_extremes(table, names):
-    """The fastest and the slowest country in the latest year (Fig. 6).
-
-    Arguments
-        table : rows of growth_table (at least one)
-        names : the countries that were asked for
-    Returns
-        latest               : each country's latest row
-        fast, slow           : the countries with the highest and the lowest growth
-        fast_rate, slow_rate : their growth rates, rounded to one decimal
-        missing              : the countries asked for that have no growth rate
-    """
-    # Step 1: `.groupby("country").last()` keeps each country's latest row, and
-    # `.idxmax()` gives the country with the highest growth (`.idxmin()`, lowest)
-    latest = table.groupby("country").last()
-    fast, slow = latest.growth.idxmax(), latest.growth.idxmin()
-    # `round(x, 1) + 0.0` turns a rounded -0.0 into 0.0
-    fast_rate = round(latest.growth[fast], 1) + 0.0
-    slow_rate = round(latest.growth[slow], 1) + 0.0
-    # Step 2: `set(a) - set(b)` lists the names in a that are not in b: here, the
-    # countries with no data
-    missing = sorted(set(names) - set(table.country))
-    return latest, fast, slow, fast_rate, slow_rate, missing
+pm.facts.income_per_person(["United States", "China", "India"], measure="Penn World Table",
+                           start=1960, form="growth", average=10).plot()
 ```
 
-```python
-# the website's default view, colored first
-GROWTH_SHOWN = ["United States", "China", "India"]
-# one color per country, different from the others in each website view (the
-# default view, then one view per region); the United States keeps the book's blue
-COUNTRY_COLORS = group_colors(
-    GROWTH_SHOWN + ALL_COUNTRIES,
-    region_groups(GROWTH_REGIONS, GROWTH_SHOWN),
-    {"United States": BLUE},
-)
-```
+![The same growth rates for the United States, China, and India: China reaches 10 percent around 2011, and India about 5 percent.](https://quarcs-lab.github.io/macro102-hub/ai/img/ch06/ch06-fig06-b-growth-united-states-china-india.webp)
 
-```python
-def growth_by_country(names=("United States",), window=10):
-    """Fig. 6 for any countries, with the highest and lowest latest growth in the title.
-
-    Draws Fig. 6, extended (inspired by Fig. 6.6 in Jones).
-
-    Arguments
-        names  : the countries to draw
-        window : the number of years in the average
-    Returns
-        a Plotly figure
-    """
-    # Step 1: the data (growth_table); a chart with only a title when no country
-    # has data. `", ".join(names)` glues the names into one line of text, and
-    # `or` gives "pick a country" when that text is empty
-    table = growth_table(names, window)
-    if len(table) == 0:
-        chosen = ", ".join(names) or "pick a country"
-        return go.Figure(
-            layout=dict(title=f"No {window}-year growth rates for: " + chosen)
-        )
-    # Step 2: the title, with the fastest and the slowest country (growth_extremes)
-    latest, fast, slow, fast_rate, slow_rate, missing = growth_extremes(table, names)
-    title = f"{window}-year growth in {latest.year.max()}: {fast} {fast_rate:.1f}%"
-    if slow != fast:
-        title = title + f", {slow} {slow_rate:.1f}%"
-    if missing:
-        title = title + " (no data: " + ", ".join(missing) + ")"
-    # Step 3: one line per country, in its fixed color
-    fig = px.line(
-        table,
-        x="year",
-        y="growth",
-        color="country",
-        hover_name="country",
-        color_discrete_map=COUNTRY_COLORS,
-        title=title,
-        labels={
-            "year": "Year",
-            "growth": f"{window}-year average growth (%)",
-            "country": "Country",
-        },
-    )
-    # Step 4: the textbook's range, widened only when needed: the loop stops
-    # (`break`) at the first range that holds every growth rate
-    for low, high in [(-0.5, 4.5), (-2.5, 10.5), (-10.5, 20.5), (-40.5, 40.5)]:
-        if table.growth.min() >= low and table.growth.max() <= high:
-            break
-    fig.update_layout(yaxis_range=[low, high], xaxis_range=[1959, 2024])
-    # no label at the bottom-left corner
-    fig.update_xaxes(tickvals=[1970, 1980, 1990, 2000, 2010, 2020])
-    return fig
-```
-
-In Colab, pick countries in the list below. On the website, the chart holds all 185 countries with a 10-year
-window. **Pick a region in the menu, then click a country in the legend to add it.**
-
-Controls mentioned in this section are available in the linked online notebook or website; this Markdown contains static views.
-
-![Static view: Growth slowed after 2007 in every G7 country, but rose in China and India](https://quarcs-lab.github.io/macro102-hub/ai/img/ch06/ch06-fig06-international-growth-slowdown.webp)
-
-Static view: Growth slowed after 2007 in every G7 country, but rose in China and India. Horizontal axis: Year; Vertical axis: 10-year average growth (%). Visible series: China, India, United States. The image preserves the saved/default curves, scales, labels and annotations; controls are available only in the online notebook or website.
-
-[Online chapter and interactive activities](https://quarcs-lab.github.io/macro102-site/notebooks/ch06-growth-and-ideas.html)
+Static view: Growth of income per person. 3 countries, 1960 to 2023. The United States: from 1.8 percent to 1.7 percent. China: from 1.4 percent to 5.6 percent, 1962 to 2023. India: from 1.9 percent to 4.8 percent. Each number is the yearly rate of growth of the 10 years that end there. Income is measured as GDP per person. Growth comes from real GDP at national prices, which follow one country over the years. Levels have international prices, which compare countries, so their rise can differ from this growth. Which countries came closer to each other, and when? Horizontal axis: Year. Vertical axis: Growth (percent a year). Lines: United States, China, and India. On the [page on the web](https://quarcs-lab.github.io/macro102-site/notebooks/ch06-growth-and-ideas.html#beyond-the-united-states) this graph is live: it shows the numbers when you point at a line.
 
 **Sources.** Data: [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/), Groningen Growth and Development Centre ([DOI 10.34894/FABVLR](https://doi.org/10.34894/FABVLR)), variables `rgdpna` (real GDP at constant national prices) and `pop` (population); cite as Feenstra, Inklaar and Timmer (2015), ["The Next Generation of the Penn World Table"](https://doi.org/10.1257/aer.20130954), *American Economic Review* 105(10). Regions: [World Bank country and lending groups](https://datahelpdesk.worldbank.org/knowledgebase/articles/906519-world-bank-country-and-lending-groups).
 Prepared file: [`data/ch06/gdp_pc_countries.csv`](https://github.com/quarcs-lab/macro102-site/blob/main/data/ch06/gdp_pc_countries.csv) (see the [data notes](https://github.com/quarcs-lab/macro102-site/blob/main/data/ch06/README.md)).
@@ -2573,47 +1418,39 @@ Chart: inspired by Fig. 6.6 in Jones (2024), [*Macroeconomics*, 6th ed.](https:/
 The next cell compares the 10-year growth of six countries before and after the Great Recession.
 
 ```python
-# The 10-year growth of six countries: the means over 1960-2006 and 2009-2023,
-# and the values in 1970 and 2000. `.get(1970, np.nan)` gives the value for 1970,
-# or "not a number" when the series has no such year
-for name in ["United States", "Japan", "Germany", "Italy", "China", "India"]:
-    one = world[world.country == name].set_index("year").gdp_pc
-    g10 = 100 * (np.log(one) - np.log(one.shift(10))) / 10
-    print(
-        f"{name:14s} 1960-2006: {g10.loc[1960:2006].mean():4.1f}%   "
-        f"2009-2023: {g10.loc[2009:2023].mean():4.1f}%"
-        f"   1970: {g10.get(1970, np.nan):4.1f}%   "
-        f"2000: {g10.get(2000, np.nan):4.1f}%"
-    )
+names = ["United States", "Japan", "Germany", "Italy", "China", "India"]
+growth = pm.facts.income_per_person(names, measure="Penn World Table", start=1960, form="growth", average=10).data
+pd.DataFrame({"mean 1960-2006": growth.loc[1960:2006].mean(), "mean 2009-2023": growth.loc[2009:2023].mean(),
+              "1970": growth.loc[1970], "2000": growth.loc[2000]}).round(1)
 ```
 
 **Saved notebook output**
 
-```text
-United States  1960-2006:  2.2%   2009-2023:  1.0%   1970:  2.9%   2000:  2.3%
-Japan          1960-2006:  4.5%   2009-2023:  0.6%   1970:  8.6%   2000:  1.0%
-Germany        1960-2006:  3.0%   2009-2023:  1.1%   1970:  3.6%   2000:  1.7%
-Italy          1960-2006:  3.2%   2009-2023: -0.3%   1970:  5.5%   2000:  1.7%
-China          1960-2006:  5.4%   2009-2023:  7.8%   1970:  0.9%   2000:  9.0%
-India          1960-2006:  2.3%   2009-2023:  4.9%   1970:  2.1%   2000:  3.4%
-```
+| Index | mean 1960-2006 | mean 2009-2023 | 1970 | 2000 |
+| --- | --- | --- | --- | --- |
+| United States | 2.2 | 1.0 | 3.0 | 2.4 |
+| Japan | 4.6 | 0.6 | 9.0 | 1.0 |
+| Germany | 3.0 | 1.1 | 3.7 | 1.8 |
+| Italy | 3.3 | -0.3 | 5.7 | 1.7 |
+| China | 5.6 | 8.1 | 0.9 | 9.4 |
+| India | 2.4 | 5.0 | 2.1 | 3.5 |
 
 **What to notice.**
 
-- Add **Japan**: its 10-year growth fell from 8.6 percent a year in 1970 to 1.0 percent in 2000. Japan's
+- Add **Japan**: its 10-year growth fell from 9.0 percent a year in 1970 to 1.0 percent in 2000. Japan's
   slowdown came decades before the American one and was much deeper.
 - In every G7 country, average 10-year growth was lower in 2009–2023 than in 1960–2006. In Italy it was even
   slightly negative, because most of these 10-year windows include the fall in output between 2007 and 2013. From
   2009 to 2023 itself, GDP per person in Italy grew by about 0.5 percent a year.
-- Add **China** and **India**: they grew faster after 2009 than before. Countries far below the frontier can
+- Look at **China** and **India**: they grew faster after 2009 than before. Countries far below the frontier can
   grow fast for decades by catching up, a theme of Chapters 5 and 6.
 
-**Your turn.** Add a column for 2019–2025 to the growth-accounting table with `period_growth`. Did TFP grow
+**Your turn.** Add a column for 2019–2025 to the growth-accounting table: write one more pair in the list `periods`. Did TFP grow
 faster or slower than in 2003–2021?
 
 **Hint**
 
-`period_growth(2019, 2025).round(2)` gives the four numbers. Compare the last one with the TFP value in the
+The new pair is `(2019, 2025)`. Use `.round(2)`, and compare the last number of the new column with the TFP value in the
 2003–2021 column of `table62`.
 
 ## Fixed costs in practice: software
@@ -2633,87 +1470,28 @@ $$Y = X - 100 \quad \text{for } X > 100, \qquad Y = 0 \text{ otherwise.}$$
 If the firm sells copies at a price $p$ above the marginal cost of \$1, it **breaks even** when revenue
 covers the total cost: $pY = 100 + Y$, so $Y = 100/(p-1)$ million copies.
 
-`software_economics` computes the production function and the break-even point, the two things the
-figure shows.
+This is `pm.fixed_cost` again, with $\bar{F} = 100$, one copy for each dollar after the fixed cost, and a price of \$20. The first
+graph is the production function.
 
 ```python
-def software_economics(F, p):
-    """The production function and the break-even point of the word processor (Fig. 7).
-
-    Y = X - F copies for X > F, zero otherwise (X and Y in millions); at a price p
-    the firm breaks even when pY = F + Y, so Y = F / (p - 1).
-
-    Arguments
-        F : fixed cost of creating the program, in millions of dollars
-        p : price per copy, in dollars
-    Returns
-        X         : spending from 0 to 320 million dollars
-        copies    : the copies it produces, in millions
-        breakeven : the copies needed to cover all costs at price p, in millions
-    """
-    X = np.linspace(0, 320, 321)
-    copies = np.maximum(X - F, 0)      # nothing until the program exists
-    breakeven = F / (p - 1)            # copies needed to cover all costs at price p
-    return X, copies, breakeven
+software = pm.fixed_cost(F=100, b=1, X=200, p=20)
+software.plot()
 ```
+
+![The word processor: no copies until the fixed cost of 100 is paid, and then one copy for each unit of input.](https://quarcs-lab.github.io/macro102-hub/ai/img/ch06/ch06-fig07-word-processor-production-function.webp)
+
+Static view: Output with a fixed cost. An input of 100 is not larger than the fixed cost of 100, so there is no output. Twice the input, 200, gives an output of 100. Move F to zero. How many times as large is output then, with twice the input? Horizontal axis: Input, X. Vertical axis: Output, Y. The slopes of the two dotted lines are the average products at X/2 and at X. The [page on the web](https://quarcs-lab.github.io/macro102-site/notebooks/ch06-growth-and-ideas.html#fig.-7-the-word-processor-production-function) has live sliders for F (fixed cost, the input before the first unit of output), b (output for each unit of input above the fixed cost), and X (input, all the spending of the firm).
+
+The graph named `"break even"` shows costs and revenue against the number of copies. The firm breaks even where the two lines cross.
+The letter `Y_even` gives this number of copies.
 
 ```python
-def word_processor(F=100.0, p=20.0):
-    """Copies against spending, with a fixed cost F and $1 per copy.
-
-    Draws Fig. 7 (adapted from Fig. 6.7 in Jones), with the break-even point at p.
-
-    Arguments
-        F : fixed cost of creating the program, in millions of dollars
-        p : price per copy, in dollars
-    Returns
-        a Plotly figure
-    """
-    # Step 1: the numbers of the figure (software_economics)
-    X, copies, breakeven = software_economics(F, p)
-    # Step 2: the production function, and a black dot at the break-even point
-    fig = go.Figure()
-    fig.add_trace(
-        go.Scatter(
-            x=X,
-            y=copies,
-            name="Production function",
-            line=dict(color=TEAL, width=4),
-        )
-    )
-    fig.add_trace(
-        go.Scatter(
-            x=[F + breakeven],
-            y=[breakeven],
-            name=f"Break-even point at a price of {p:.0f} dollars",
-            mode="markers",
-            marker=dict(color="black", size=12),
-        )
-    )
-    # Step 3: the axes, wider only when the break-even point is far out
-    x_max, y_max = 210, 105
-    if F + breakeven > 200:
-        x_max, y_max = 320, 160
-    fig.update_layout(
-        title=(
-            f"At a price of {p:.0f} dollars a copy, the firm breaks even at "
-            f"{breakeven:.2f} million copies"
-        ),
-        xaxis=dict(
-            title="Input, X (millions of dollars)",
-            range=[0, x_max],
-            tickvals=list(range(50, x_max, 50)),     # no corner label
-        ),
-        yaxis=dict(title="Output, Y (millions of copies)", range=[0, y_max]),
-    )
-    return fig
+software.plot("break even")
 ```
 
-![Static view: At a price of 20 dollars a copy, the firm breaks even at 5.26 million copies](https://quarcs-lab.github.io/macro102-hub/ai/img/ch06/ch06-fig07-word-processor-production.webp)
+![Revenue and costs of the word processor at a price of 20: the two lines cross at an output of 5.26.](https://quarcs-lab.github.io/macro102-hub/ai/img/ch06/ch06-fig07-b-word-processor-break-even.webp)
 
-Static view: At a price of 20 dollars a copy, the firm breaks even at 5.26 million copies. Horizontal axis: Input, X (millions of dollars); Vertical axis: Output, Y (millions of copies). Visible series: Production function, Break-even point at a price of 20 dollars. The image preserves the saved/default curves, scales, labels and annotations; controls are available only in the online notebook or website.
-
-[Online chapter and interactive activities](https://quarcs-lab.github.io/macro102-site/notebooks/ch06-growth-and-ideas.html)
+Static view: Revenue and costs with a fixed cost. At a price of 20, each unit of output brings in 19 more than its marginal cost of 1. So the firm needs an output of 5.26 to pay for the fixed cost of 100. With a smaller output, it makes a loss. Move p down. What happens to the break-even output when the price comes close to the marginal cost? Horizontal axis: Output, Y. Vertical axis: Revenue and costs. The two lines are revenue and all costs. They cross at the break-even output. The [page on the web](https://quarcs-lab.github.io/macro102-site/notebooks/ch06-growth-and-ideas.html#fig.-7-the-word-processor-production-function) has live sliders for F (fixed cost, the input before the first unit of output), b (output for each unit of input above the fixed cost), and p (price of one unit of output).
 
 **Source.** Adapted from Fig. 6.7 in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612), which illustrates a worked exercise.
 
@@ -2729,20 +1507,15 @@ Static view: At a price of 20 dollars a copy, the firm breaks even at 5.26 milli
 #### Key numbers: profits at marginal cost
 
 ```python
-# Profits when the price equals the marginal cost of $1 (in millions of dollars)
-copies = 1.0                       # one million copies sold
-# price = marginal cost = $1; the cost includes the fixed cost of 100 million
-revenue, cost = 1.0 * copies, 100 + 1.0 * copies
-print(f"Profit at a price of $1: {revenue - cost:.0f} million dollars")
-# the break-even sales, Y = 100 / (p - 1), at two prices
-for p in [20, 100]:
-    print(f"Break-even sales at p = ${p}: {100 / (p - 1):.2f} million copies")
+print(f"Profit at a price of $1, with 1 million copies: {pm.fixed_cost(F=100, b=1, X=101, p=1)['profit']:.0f} million dollars")
+for p in (20, 100):
+    print(f"Break-even sales at p = ${p}: {pm.fixed_cost(F=100, b=1, X=200, p=p)['Y_even']:.2f} million copies")
 ```
 
 **Saved notebook output**
 
 ```text
-Profit at a price of $1: -100 million dollars
+Profit at a price of $1, with 1 million copies: -100 million dollars
 Break-even sales at p = $20: 5.26 million copies
 Break-even sales at p = $100: 1.01 million copies
 ```
@@ -2775,146 +1548,34 @@ $\gamma = 1$, where the exponent on $A_t^*$ is $3/2$.) Growth is *faster* than i
 model: ideas raise output, the extra output is partly invested, and the extra capital raises
 output again. A higher investment rate $\bar{s}$ raises the **level** of the BGP, not its growth rate.
 
-The function below is the combined model's version of `simulate_romer`. In yearly steps, output per
-person on the BGP grows by the factor $(1+\bar{n})^{3\gamma/2}$, which is close to $1 + \tfrac{3}{2}\gamma\bar{n}$.
+In yearly steps, output per person on the BGP grows by the factor $(1+\bar{n})^{3\gamma/2}$, which is close to $1 + \tfrac{3}{2}\gamma\bar{n}$.
 
 ```python
-def simulate_combined(s_old=0.05, s_new=0.05, gamma=2 / 3, n=0.03, d=0.02, z=1.0, l=0.1,
-                      change_year=2050, first_year=2025, last_year=2100):
-    """The combined Solow-Romer model, year by year; s changes to s_new in change_year.
-
-    Y = A^gamma K^(1/3) L_y^(2/3), capital accumulates as in Chapter 5, and ideas,
-    workers and population follow the Romer model. It starts on its BGP
-    (equations 7 to 9).
-
-    Arguments
-        s_old, s_new : investment rate before and from change_year, s-bar and s-bar'
-        gamma        : the importance of ideas, gamma
-        n            : population growth rate, n-bar
-        d            : depreciation rate, d-bar
-        z            : research productivity, z-bar
-        l            : research share, l-bar
-        change_year  : the year of the change
-        first_year, last_year : the first and the last year of the simulation
-    Returns
-        years    : the years, first_year to last_year
-        y_path   : output per person in each year (1 in the first year)
-        bgp_path : the BGP level for each year's investment rate (same scale)
-    """
-    # Step 1: the BGP growth rates, in yearly steps
-    years = np.arange(first_year, last_year + 1)
-    g_y = (1 + n) ** (1.5 * gamma) - 1     # output per person, equation (7)
-    g_Y = (1 + g_y) * (1 + n) - 1          # total output
-    # Step 2: start on the old BGP
-    N = 1.0
-    A = z * l * N / n                      # stock of ideas, as in the Romer model
-    K = (s_old / (g_Y + d)) ** 1.5 * A ** (1.5 * gamma) * (1 - l) * N   # equation (8)
-    # Step 3: one pass of the loop per year
-    y_path, bgp_path = [], []
-    for year in years:
-        if year < change_year:
-            s = s_old
-        else:
-            s = s_new
-        Y = A ** gamma * K ** (1 / 3) * ((1 - l) * N) ** (2 / 3)   # production
-        y_path.append(Y / N)
-        # the BGP level, equation (9)
-        bgp_path.append((s / (g_Y + d)) ** 0.5 * A ** (1.5 * gamma) * (1 - l))
-        K = K + s * Y - d * K              # capital accumulation
-        A = A + z * l * N                  # new ideas
-        N = N * (1 + n)                    # population growth
-    # Step 4: normalize, so that y = 1 in the first year
-    scale = 1 / y_path[0]
-    return years, scale * np.array(y_path), scale * np.array(bgp_path)
+pm.solow_romer().change(s=0.6).plot()
 ```
 
-As in Figs. 3 and 4, `s_experiment` runs the experiment and computes the numbers in the title: the level
-effect and three growth rates.
+![The combined model after the investment rate rises from 0.05 to 0.6: fast growth at first, and then the old growth rate on a higher path.](https://quarcs-lab.github.io/macro102-hub/ai/img/ch06/ch06-fig08-output-after-rise-in-the-investment-rate.webp)
 
-```python
-def s_experiment(s_old, s_new):
-    """The experiment of Fig. 8: the investment rate rises from s_old to s_new in 2050.
-
-    The combined model with and without the change (simulate_combined). By equation
-    (9), the new BGP is higher than the old one by the factor (s_new / s_old)^(1/2).
-
-    Arguments
-        s_old : old investment rate, s-bar
-        s_new : new investment rate, s-bar'
-    Returns
-        years  : the years 2025-2100
-        y      : output per person with the change
-        y_old  : output per person without it, the old BGP
-        y_bgp  : the new BGP
-        level  : the new BGP over the old one, the level effect
-        growth : the growth of y in 2051, in 2100 and on the old BGP, in percent
-    """
-    # Step 1: the economy with the change, and the old BGP (no change)
-    years, y, y_bgp = simulate_combined(s_old=s_old, s_new=s_new)
-    years, y_old, y_old_bgp = simulate_combined(s_old=s_old, s_new=s_old)
-    # Step 2: the level effect in the last year, 2100
-    level = y_bgp[-1] / y_old[-1]
-    # Step 3: growth rates; y[25] is 2050, y[26] is 2051 and y[-1] is 2100
-    growth = (
-        100 * (y[26] / y[25] - 1),     # just after the change
-        100 * (y[-1] / y[-2] - 1),     # in 2100
-        100 * (y[1] / y[0] - 1),       # on the old BGP, before the change
-    )
-    return years, y, y_old, y_bgp, level, growth
-```
-
-```python
-def rise_in_s(s_old=0.05, s_new=0.6, scale="ratio"):
-    """Output per person when the investment rate rises from s_old to s_new in 2050.
-
-    Draws Fig. 8 (adapted from Fig. 6.8 in Jones).
-
-    Arguments
-        s_old : old investment rate, s-bar
-        s_new : new investment rate, s-bar'
-        scale : "ratio" or "linear", the vertical scale
-    Returns
-        a Plotly figure
-    """
-    # Step 1: the experiment (s_experiment)
-    years, y, y_old, y_bgp, level, growth = s_experiment(s_old, s_new)
-    growth_2051, growth_2100, growth_bgp = growth
-    # Step 2: the path between the two BGPs (experiment_chart), and a title with
-    # the level effect and the growth rates
-    fig = experiment_chart(years, y, y_old, y_bgp, scale)
-    fig.update_layout(
-        title=(
-            f"New BGP ×{level:.2f} the old | growth {growth_2051:.1f}% in 2051, "
-            f"{growth_2100:.1f}% in 2100 (BGP: {growth_bgp:.1f}%)"
-        )
-    )
-    return fig
-```
-
-![Static view: New BGP ×3.46 the old | growth 26.2% in 2051, 3.2% in 2100 (BGP: 3.0%)](https://quarcs-lab.github.io/macro102-hub/ai/img/ch06/ch06-fig08-output-after-investment-increase.webp)
-
-Static view: New BGP ×3.46 the old | growth 26.2% in 2051, 3.2% in 2100 (BGP: 3.0%). Horizontal axis: Year; Vertical axis: Output per person, y (ratio scale, 2025 = 1) (log scale). Visible series: Old BGP, New BGP, Output per person, y, Level effect. The image preserves the saved/default curves, scales, labels and annotations; controls are available only in the online notebook or website.
-
-[Online chapter and interactive activities](https://quarcs-lab.github.io/macro102-site/notebooks/ch06-growth-and-ideas.html)
+Static view: Output per person in Islandia. From year 0 to year 1, output per person grows by 26.19 percent. On the balanced growth path, it grows by 3 percent a year. With s = 0.6 instead of 0.05, output per person after 75 years is 74.28, and not 21.65. Horizontal axis: Year. Vertical axis: Output per person, y (ratio scale). A dotted line shows the balanced growth path. Solid lines show the economy after the change, and dashed lines show it without the change. The [page on the web](https://quarcs-lab.github.io/macro102-site/notebooks/ch06-growth-and-ideas.html#fig.-8-output-after-a-rise-in-the-investment-rate) has live sliders for s (investment rate), d (depreciation rate), z (research productivity), l (research share), gamma (importance of ideas), n (population growth rate), A0 (stock of ideas in year 0), and K0 (capital in year 0) and a switch to a ratio scale.
 
 **Source.** Adapted from Fig. 6.8 in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)
 
 **What to notice.**
 
-- Before 2050 output per person grows at 3 percent a year, which is $\tfrac{3}{2}\gamma\bar{n}$ with
+- Without the change, output per person grows at 3 percent a year, which is $\tfrac{3}{2}\gamma\bar{n}$ with
   $\gamma = 2/3$ and $\bar{n} = 0.03$. In the Romer model with the same parameters it would be only 2 percent.
-- In 2050 the investment rate jumps from 0.05 to 0.6. Output does not jump, because the capital stock
+- In year 0 the investment rate jumps from 0.05 to 0.6. Output does not jump, because the capital stock
   needs time to grow, but growth rises at once to about 26 percent, then slows back toward 3 percent.
 - In the long run, output per person is $\sqrt{0.6/0.05} \approx 3.46$ times higher: a level effect,
   just like in the Solow model. The long-run growth rate is still set by ideas.
 
-**Your turn.** Set the old investment rate to 0.6 and the new one to 0.3. Describe the path of output
-per person after 2050. Is it ever *falling*?
+**Your turn.** Start with an investment rate of 0.6 and cut it to 0.3: `pm.solow_romer(s=0.6).change(s=0.3).plot()`. Describe the
+path of output per person after the cut. Is it ever *falling*?
 
 **Hint**
 
 The economy is now *above* its new BGP. The principle of transition dynamics says it grows *slower* than
-3 percent for a while. Read the growth rate for 2051 in the title.
+3 percent for a while. Read the growth rate from year 0 to year 1 in the sentence above the graph.
 
 ## Concluding remarks
 
@@ -2936,7 +1597,7 @@ The economy is now *above* its new BGP. The principle of transition dynamics say
 
 ## Practice problems
 
-Here you apply the chapter in three ways: **conceptual problems** use the economics of ideas and the growth models on real cases, **data-based problems** send you back to the chapter's data, and **modeling problems** answer policy questions with the interactive models. Each problem is marked Basic, Intermediate or Challenge; try it on your own first, then open the Hint, and open the Solution last. The sliders under the modeling problems run in Colab (open the notebook with the badge at the top), while on the website you can use the website version of each figure above.
+Here you apply the chapter in three ways: **conceptual problems** use the economics of ideas and the growth models on real cases, **data-based problems** send you back to the chapter's data, and **modeling problems** answer policy questions with the interactive models. Each problem is marked Basic, Intermediate or Challenge; try it on your own first, then open the Hint, and open the Solution last. The sliders of the modeling problems work on this page and in Colab (open the notebook with the badge at the top).
 
 ### Conceptual problems
 
@@ -3034,7 +1695,7 @@ $\bar{z}$ is constant and the stock of ideas only grows, so research productivit
 
 ### Data-based problems
 
-**Problem 4 (Basic): Growth miracles and growth disasters.** The file `gdp_pc_countries.csv` holds real GDP per person for 185 countries from the [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/) (Feenstra, Inklaar and Timmer 2015).
+**Problem 4 (Basic): Growth miracles and growth disasters.** The file `gdp_pc_countries.csv`, at the address `DATA_URL` of Fig. 5, holds real GDP per person for 185 countries from the [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/) (Feenstra, Inklaar and Timmer 2015).
 
 (a) Keep the countries with data in both 1960 and 2023, and compute each one's average growth rate of GDP per person, $100\times\ln(y_{2023}/y_{1960})/63$ percent a year. Which five countries grew fastest, and which five grew slowest?
 
@@ -3044,7 +1705,7 @@ $\bar{z}$ is constant and the stock of ideas only grows, so research productivit
 
 **Hint**
 
-If you load the file as `pwt`, then `pwt.pivot(index="country", columns="year", values="gdp_pc")` gives a table with one row per country and one column per year. Keep the columns 1960 and 2023 with `[[1960, 2023]]`, and drop the countries with a missing value with `.dropna()`. A negative growth rate means that the country became poorer.
+Load the file with `pwt = pd.read_csv(DATA_URL + "gdp_pc_countries.csv")`. Then `pwt.pivot(index="country", columns="year", values="gdp_pc")` gives a table with one row per country and one column per year. Keep the columns 1960 and 2023 with `[[1960, 2023]]`, and drop the countries with a missing value with `.dropna()`. A negative growth rate means that the country became poorer.
 
 **Solution**
 
@@ -3068,7 +1729,7 @@ print(both.sort_values(2023).head(3).round(1))
 
 Growing at 6.1 percent a year for 63 years multiplied China's GDP per person by about 47 (from 463 to 21,825 dollars), while DR Congo's fell by about 60 percent. In the combined model, decades of growth this fast or this slow are transition dynamics: the fastest growers raised their balanced growth paths (for example by investing more, as Problem 7 shows for South Korea) and grew fast while they caught up, while the paths of the slowest economies fell.
 
-**Problem 5 (Intermediate): Which raw materials became cheaper?** The file `commodity_prices.csv` holds the real prices of 40 commodities, with 1900 = 100, from Jacks (2019), ["From Boom to Bust"](https://doi.org/10.1007/s11698-018-0173-5), extended with the [World Bank's Pink Sheet](https://www.worldbank.org/en/research/commodity-markets). Ten of the series stop in 2020, so compare 1900 with 2020.
+**Problem 5 (Intermediate): Which raw materials became cheaper?** The file `commodity_prices.csv`, the table `commodities` of Fig. 5, holds the real prices of 40 commodities, with 1900 = 100, from Jacks (2019), ["From Boom to Bust"](https://doi.org/10.1007/s11698-018-0173-5), extended with the [World Bank's Pink Sheet](https://www.worldbank.org/en/research/commodity-markets). Ten of the series stop in 2020, so compare 1900 with 2020.
 
 (a) For each commodity, compute the average yearly change in its real price, $100\times\ln(p_{2020}/p_{1900})/120$ percent a year. How many of the 40 became cheaper?
 
@@ -3080,7 +1741,7 @@ Growing at 6.1 percent a year for 63 years multiplied China's GDP per person by 
 
 **Hint**
 
-Make a table with one column per commodity with `pivot`, as in the cell that checked the Simon–Ehrlich bet. Then `table.loc[2020] / table.loc[1900]` divides two rows, one commodity at a time. For (b), put the rates and the groups side by side in a DataFrame and use `.groupby("group")`.
+Make a table with one column per commodity with `pivot`, as in the cell under Fig. 5 that reads the file. Then `table.loc[2020] / table.loc[1900]` divides two rows, one commodity at a time. For (b), put the rates and the groups side by side in a DataFrame and use `.groupby("group")`.
 
 **Your answer:**
 
@@ -3154,21 +1815,23 @@ print(f"1960-1990: correlation {np.corrcoef(np.log(europe[1960]), europe_growth)
 
 ### Modeling problems
 
-**Problem 7 (Basic): Can investing more keep growth high for ever?** South Korea's investment rate rose from 10.6 percent of GDP in 1960 to 41.7 percent in 1991 ([World Bank, Gross capital formation (% of GDP)](https://data.worldbank.org/indicator/NE.GDI.TOTL.ZS?locations=KR)), and the country grew very fast for decades. Take a stylized version in the combined model of Fig. 8: an economy on its balanced growth path raises its investment rate from 0.10 to 0.40 in 2050. A minister claims that the new rate will keep growth high for ever.
+**Problem 7 (Basic): Can investing more keep growth high for ever?** South Korea's investment rate rose from 10.6 percent of GDP in 1960 to 41.7 percent in 1991 ([World Bank, Gross capital formation (% of GDP)](https://data.worldbank.org/indicator/NE.GDI.TOTL.ZS?locations=KR)), and the country grew very fast for decades. Take a stylized version in the combined model of Fig. 8: an economy on its balanced growth path raises its investment rate from 0.10 to 0.40 in year 0. A minister claims that the new rate will keep growth high for ever.
 
-(a) Set the new investment rate to 0.40. How fast does output per person grow in 2051 and in 2100? How much higher is the new BGP than the old one?
+(a) Set the new investment rate to 0.40. How fast does output per person grow in the first year, and how fast 50 years after the change? How much higher is the new BGP than the old one?
 
 (b) Is the minister right? Explain with equations (7) and (9) and the principle of transition dynamics.
 
 **Hint**
 
-The title of the chart gives all three numbers. Then look for $\bar{s}$ in equation (7) and in equation (9).
+The sentence above the graph gives the growth in the first year. For the other years, hover over the line in `.plot("growth")`. The two BGPs are `["y*"]` before and after the change. Then look for $\bar{s}$ in equation (7) and in equation (9).
 
-![Static view: New BGP ×1.41 the old | growth 5.6% in 2051, 3.1% in 2100 (BGP: 3.0%)](https://quarcs-lab.github.io/macro102-hub/ai/img/ch06/ch06-problem07-investment-and-long-run-growth.webp)
+```python
+pm.solow_romer(s=0.10).change(s=0.20).plot()
+```
 
-Static view: New BGP ×1.41 the old | growth 5.6% in 2051, 3.1% in 2100 (BGP: 3.0%). Horizontal axis: Year; Vertical axis: Output per person, y (ratio scale, 2025 = 1) (log scale). Visible series: Old BGP, New BGP, Output per person, y, Level effect. The image preserves the saved/default curves, scales, labels and annotations; controls are available only in the online notebook or website. This activity view was rendered from its original plotting function at the recorded source control defaults because no static chart was saved.
+![The combined model after the investment rate rises from 0.1 to 0.2: after 75 years, output per person is 43.08 and not 30.62.](https://quarcs-lab.github.io/macro102-hub/ai/img/ch06/ch06-problem07-higher-investment-rate-solow-romer.webp)
 
-[Online chapter and interactive activities](https://quarcs-lab.github.io/macro102-site/notebooks/ch06-growth-and-ideas.html)
+Static view: Output per person in Islandia. From year 0 to year 1, output per person grows by 5.55 percent. On the balanced growth path, it grows by 3 percent a year. With s = 0.2 instead of 0.1, output per person after 75 years is 43.08, and not 30.62. Horizontal axis: Year. Vertical axis: Output per person, y (ratio scale). A dotted line shows the balanced growth path. Solid lines show the economy after the change, and dashed lines show it without the change. The [page on the web](https://quarcs-lab.github.io/macro102-site/notebooks/ch06-growth-and-ideas.html#modeling-problems) has live sliders for s (investment rate), d (depreciation rate), z (research productivity), l (research share), gamma (importance of ideas), n (population growth rate), A0 (stock of ideas in year 0), and K0 (capital in year 0) and a switch to a ratio scale.
 
 **Source.** The model of Fig. 8 above, adapted from Fig. 6.8 in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)
 
@@ -3176,36 +1839,37 @@ Static view: New BGP ×1.41 the old | growth 5.6% in 2051, 3.1% in 2100 (BGP: 3.
 
 **Solution**
 
-**(a)** With $\bar{s}' = 0.40$ the title reads "New BGP ×2.00 the old | growth 10.3% in 2051, 3.2% in 2100 (BGP: 3.0%)". Output per person grows by 10.3 percent in 2051 and by 3.2 percent in 2100, and the new BGP is twice the old one. Equation (9) gives the same factor: $y_t^*$ is proportional to $\bar{s}^{1/2}$, and $(0.40/0.10)^{1/2} = \sqrt{4} = 2$. The code confirms the numbers:
+**(a)** With $\bar{s}' = 0.40$, output per person grows by 10.3 percent in the first year and by 3.2 percent 50 years after the change, and the new BGP is twice the old one. Equation (9) gives the same factor: $y_t^*$ is proportional to $\bar{s}^{1/2}$, and $(0.40/0.10)^{1/2} = \sqrt{4} = 2$. The code confirms the numbers:
 
 ```python
-years, y, y_bgp = simulate_combined(s_old=0.10, s_new=0.40)
-print(f"Growth in 2051: {100 * (y[26] / y[25] - 1):.1f}%, in 2100: {100 * (y[-1] / y[-2] - 1):.1f}%")
-print(f"New BGP / old BGP: {(0.40 / 0.10) ** 0.5:.2f}   (equation 9)")
-print(f"y in 2100 / new BGP: {y[-1] / y_bgp[-1]:.3f}")
+old, new = pm.solow_romer(s=0.10), pm.solow_romer(s=0.10).change(s=0.40)
+path = new.simulate(years=50).data
+print(f"Growth in the first year: {path.g_y[0]:.1%}, after 50 years: {path.g_y[50]:.1%}")
+print(f"New BGP / old BGP: {new['y*'] / old['y*']:.2f}   (equation 9: {(0.40 / 0.10) ** 0.5:.2f})")
+print(f"y after 50 years / new BGP: {path.y[50] / path['y*'][50]:.3f}")
 ```
 
-**(b)** No. The investment rate does not appear in equation (7): long-run growth is $g_y^* = \tfrac{3}{2}\gamma\bar{n} = 3$ percent with any $\bar{s}$. A higher $\bar{s}$ raises the **level** of the path, equation (9). Growth jumps in 2051 because the capital-output ratio, $0.10/0.0809 \approx 1.24$, is far below its new BGP value from equation (8), $0.40/0.0809 \approx 4.94$. As capital builds up, the gap shrinks and growth slows down: in 2100 output per person is still 2.9 percent below the new BGP (the ratio is 0.971), so it still grows a little faster than 3 percent. South Korea followed this pattern: in our Penn World Table data, its GDP per person grew by 8.21 percent a year in 1980–1990 and by 2.26 percent a year in 2013–2023.
+**(b)** No. The investment rate does not appear in equation (7): long-run growth is $g_y^* = \tfrac{3}{2}\gamma\bar{n} = 3$ percent with any $\bar{s}$. A higher $\bar{s}$ raises the **level** of the path, equation (9). Growth jumps in the first year because the capital-output ratio, $0.10/0.0809 \approx 1.24$, is far below its new BGP value from equation (8), $0.40/0.0809 \approx 4.94$. As capital builds up, the gap shrinks and growth slows down: after 50 years output per person is still 2.9 percent below the new BGP (the ratio is 0.971), so it still grows a little faster than 3 percent. South Korea followed this pattern: in our Penn World Table data, its GDP per person grew by 8.21 percent a year in 1980–1990 and by 2.26 percent a year in 2013–2023.
 
 **Problem 8 (Intermediate): Two research plans, one long-run payoff.** A hypothetical government wants to move more of its people into research. As in Fig. 4, the research share starts at $\bar{\ell} = 0.03$, with $\gamma = 0.6$. Adviser A proposes a new share $\bar{\ell}' = 0.15$, and adviser B proposes $\bar{\ell}' = 0.65$.
 
-(a) With the slider, read the impact on output per person in 2050 and the long-run level effect of each plan.
+(a) Draw each plan with the slider. Then find its impact on output per person in year 0 and its long-run level effect.
 
-(b) For each plan, find the first year in which output per person is back above the old BGP. Hover over the lines, then confirm with `simulate_romer` in the answer cell.
+(b) For each plan, find the first year in which output per person is back above the old BGP. Hover over the lines, then confirm with `simulate` in the answer cell.
 
 (c) Which plan would you recommend? Why does the bigger push not pay more in the long run?
 
 **Hint**
 
-The title shows the impact and the level effect. In code, `simulate_romer(l_old=0.03, l_new=0.03)` gives the old BGP, and `years[(years >= 2050) & (y >= y_old)]` keeps the years from 2050 on in which the new path is at or above it. For (c), recall the hump in the Key numbers of Fig. 4.
+For (a), divide `["y"]` and `["y*"]` of the economy after the change by those of `pm.romer(l=0.03)`. For (b), `pm.romer(l=0.03).simulate(years=20).data.y` gives the old BGP, year by year, and `y[y >= y_old].index[0]` is the first year in which the new path `y` is at or above it. For (c), recall the hump in the Key numbers of Fig. 4.
 
-Controls mentioned in this section are available in the linked online notebook or website; this Markdown contains static views.
+```python
+pm.romer(l=0.03).change(l=0.40).plot()
+```
 
-![Static view: Impact in 2050: -38.1% | new BGP ×2.93 the old | growth in 2051: 35.9%](https://quarcs-lab.github.io/macro102-hub/ai/img/ch06/ch06-problem08-research-share-plans.webp)
+![The share of researchers rises from 0.03 to 0.4: after 75 years, output per person is 18.5 and not 6.41.](https://quarcs-lab.github.io/macro102-hub/ai/img/ch06/ch06-problem08-higher-research-share.webp)
 
-Static view: Impact in 2050: -38.1% | new BGP ×2.93 the old | growth in 2051: 35.9%. Horizontal axis: Year; Vertical axis: Output per person, y (ratio scale, 2025 = 1) (log scale). Visible series: Old BGP, New BGP, Output per person, y, Level effect. The image preserves the saved/default curves, scales, labels and annotations; controls are available only in the online notebook or website. This activity view was rendered from its original plotting function at the recorded source control defaults because no static chart was saved.
-
-[Online chapter and interactive activities](https://quarcs-lab.github.io/macro102-site/notebooks/ch06-growth-and-ideas.html)
+Static view: Output per person in Islandia. From year 0 to year 1, output per person grows by 35.87 percent. On the balanced growth path, it grows by 2.97 percent a year (γ n = 3 percent is the approximation for small rates). With l = 0.4 instead of 0.03, output per person after 75 years is 18.5, and not 6.41. Horizontal axis: Year. Vertical axis: Output per person, y (ratio scale). A dotted line shows the balanced growth path. Solid lines show the economy after the change, and dashed lines show it without the change. The [page on the web](https://quarcs-lab.github.io/macro102-site/notebooks/ch06-growth-and-ideas.html#modeling-problems) has live sliders for z (research productivity), l (research share), gamma (importance of ideas), n (population growth rate), and A0 (stock of ideas in year 0) and a switch to a ratio scale.
 
 **Source.** The model of Fig. 4 above, adapted from Fig. 6.4 in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)
 
@@ -3213,42 +1877,45 @@ Static view: Impact in 2050: -38.1% | new BGP ×2.93 the old | growth in 2051: 3
 
 **Solution**
 
-**(a)** Plan A ($\bar{\ell}' = 0.15$): output per person falls by 12.4 percent in 2050, and the new BGP is 2.30 times the old one. Plan B ($\bar{\ell}' = 0.65$): output per person falls by 63.9 percent, and the new BGP is 2.28 times the old one. The two plans have almost the same long-run payoff.
+**(a)** Plan A ($\bar{\ell}' = 0.15$): output per person falls by 12.4 percent in year 0, and the new BGP is 2.30 times the old one. Plan B ($\bar{\ell}' = 0.65$): output per person falls by 63.9 percent, and the new BGP is 2.28 times the old one. The two plans have almost the same long-run payoff.
 
 **(b)** The code finds the first year in which each path is back above the old BGP:
 
 ```python
-years, y_old, y_old_bgp = simulate_romer(l_old=0.03, l_new=0.03)   # the old BGP
-for l_new in [0.15, 0.65]:
-    years, y, y_bgp = simulate_romer(l_old=0.03, l_new=l_new)
-    back = years[(years >= 2050) & (y >= y_old)]                   # at or above the old BGP
-    print(f"l' = {l_new}: impact {100 * (y[25] / y_old[25] - 1):+.1f}%, "
-          f"long run x{y_bgp[-1] / y_old[-1]:.2f}, back above the old BGP in {back[0]}")
+old = pm.romer(l=0.03)
+y_old = old.simulate(years=20).data.y                     # the old BGP
+for l_new in (0.15, 0.65):
+    new = old.change(l=l_new)
+    y = new.simulate(years=20).data.y
+    print(f"l' = {l_new}: impact {new['y'] / old['y'] - 1:+.1%}, long run x{new['y*'] / old['y*']:.2f}, "
+          f"back above the old BGP in year {y[y >= y_old].index[0]}")
 ```
 
-Plan A is back above the old path in 2052, plan B only in 2055, after a much deeper fall.
+Plan A is back above the old path in year 2, plan B only in year 5, after a much deeper fall.
 
-**(c)** Plan A: it delivers nearly the same long-run gain with a fifth of the fall in 2050, and it pays off sooner. The BGP level contains $(1-\bar{\ell})\,\bar{\ell}^{\gamma}$, which peaks at $\bar{\ell} = \gamma/(1+\gamma) = 0.375$. Plan B lies on the far side of the hump: there, the elasticity $\gamma - \bar{\ell}/(1-\bar{\ell}) = 0.6 - 0.65/0.35 \approx -1.26$ is negative, so the extra researchers lower the BGP, because too few people are left to make goods with the ideas. Plan A, at $0.6 - 0.15/0.85 \approx 0.42$, is still on the rising side. Moving many people out of production costs a lot of output today, and beyond the peak it buys no extra income tomorrow.
+**(c)** Plan A: it delivers nearly the same long-run gain with a fifth of the fall in year 0, and it pays off sooner. The BGP level contains $(1-\bar{\ell})\,\bar{\ell}^{\gamma}$, which peaks at $\bar{\ell} = \gamma/(1+\gamma) = 0.375$. Plan B lies on the far side of the hump: there, the elasticity $\gamma - \bar{\ell}/(1-\bar{\ell}) = 0.6 - 0.65/0.35 \approx -1.26$ is negative, so the extra researchers lower the BGP, because too few people are left to make goods with the ideas. Plan A, at $0.6 - 0.15/0.85 \approx 0.42$, is still on the rising side. Moving many people out of production costs a lot of output today, and beyond the peak it buys no extra income tomorrow.
 
-**Problem 9 (Challenge): Should China invest less?** China invested 40.5 percent of its GDP in 2024 ([World Bank, Gross capital formation (% of GDP)](https://data.worldbank.org/indicator/NE.GDI.TOTL.ZS?locations=CN)), and the IMF has urged it to rebalance demand toward consumption ([IMF, 2024 Article IV consultation](https://www.imf.org/en/News/Articles/2024/07/31/pr24295-china-imf-exec-board-concludes-2024-art-iv-consult)). Take a stylized version in the combined model of Fig. 8: an economy on its balanced growth path cuts its investment rate from 0.40 to a lower value in 2050. Consumption per person is what is not invested, $c_t = (1-\bar{s})\,y_t$.
+**Problem 9 (Challenge): Should China invest less?** China invested 40.5 percent of its GDP in 2024 ([World Bank, Gross capital formation (% of GDP)](https://data.worldbank.org/indicator/NE.GDI.TOTL.ZS?locations=CN)), and the IMF has urged it to rebalance demand toward consumption ([IMF, 2024 Article IV consultation](https://www.imf.org/en/News/Articles/2024/07/31/pr24295-china-imf-exec-board-concludes-2024-art-iv-consult)). Take a stylized version in the combined model of Fig. 8: an economy on its balanced growth path cuts its investment rate from 0.40 to a lower value in year 0. Consumption per person is what is not invested, $c_t = (1-\bar{s})\,y_t$.
 
-(a) Set the new investment rate to 0.30. By how much is output per person lower on the new BGP, and how fast does it grow in 2051?
+(a) Set the new investment rate to 0.30. By how much is output per person lower on the new BGP, and how fast does it grow in the first year?
 
 (b) Use equation (9) to show that on a BGP consumption per person is proportional to $(1-\bar{s})\,\bar{s}^{1/2}$. Is long-run consumption per person higher or lower after the cut to 0.30, and by how much?
 
 (c) Find the investment rate that maximizes long-run consumption per person. Does it depend on $\gamma$, $\bar{n}$ or $\bar{d}$?
 
-(d) What happens to consumption per person in 2050, the year of the cut, and in the years after it? Is the rebalancing a sacrifice for anyone?
+(d) What happens to consumption per person in year 0, the year of the cut, and in the years after it? Is the rebalancing a sacrifice for anyone?
 
 **Hint**
 
-In equation (9), ask which terms change when only $\bar{s}$ changes: everything else is a constant. For (c), it is easier to maximize the log of the expression in (b). For (d), `simulate_combined` gives output per person on both paths; multiply each by its own $1-\bar{s}$.
+In equation (9), ask which terms change when only $\bar{s}$ changes: everything else is a constant. For (c), it is easier to maximize the log of the expression in (b). For (d), `simulate` gives output per person on both paths, with the cut and without it; multiply each by its own $1-\bar{s}$.
 
-![Static view: New BGP ×0.94 the old | growth 2.7% in 2051, 3.0% in 2100 (BGP: 3.0%)](https://quarcs-lab.github.io/macro102-hub/ai/img/ch06/ch06-problem09-china-investment-reduction.webp)
+```python
+pm.solow_romer(s=0.40).change(s=0.35).plot()
+```
 
-Static view: New BGP ×0.94 the old | growth 2.7% in 2051, 3.0% in 2100 (BGP: 3.0%). Horizontal axis: Year; Vertical axis: Output per person, y (ratio scale, 2025 = 1) (log scale). Visible series: Old BGP, New BGP, Output per person, y, Level effect. The image preserves the saved/default curves, scales, labels and annotations; controls are available only in the online notebook or website. This activity view was rendered from its original plotting function at the recorded source control defaults because no static chart was saved.
+![The investment rate falls from 0.4 to 0.35 (the title of the graph still says Islandia): output follows a path that is a little lower, 57.36 and not 61.23 after 75 years.](https://quarcs-lab.github.io/macro102-hub/ai/img/ch06/ch06-problem09-lower-investment-rate-in-china.webp)
 
-[Online chapter and interactive activities](https://quarcs-lab.github.io/macro102-site/notebooks/ch06-growth-and-ideas.html)
+Static view: Output per person in Islandia. From year 0 to year 1, output per person grows by 2.67 percent. On the balanced growth path, it grows by 3 percent a year. With s = 0.35 instead of 0.4, output per person after 75 years is 57.36, and not 61.23. Horizontal axis: Year. Vertical axis: Output per person, y (ratio scale). A dotted line shows the balanced growth path. Solid lines show the economy after the change, and dashed lines show it without the change. The [page on the web](https://quarcs-lab.github.io/macro102-site/notebooks/ch06-growth-and-ideas.html#modeling-problems) has live sliders for s (investment rate), d (depreciation rate), z (research productivity), l (research share), gamma (importance of ideas), n (population growth rate), A0 (stock of ideas in year 0), and K0 (capital in year 0) and a switch to a ratio scale.
 
 **Source.** The model of Fig. 8 above, adapted from Fig. 6.8 in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)
 
@@ -3256,7 +1923,7 @@ Static view: New BGP ×0.94 the old | growth 2.7% in 2051, 3.0% in 2100 (BGP: 3.
 
 **Solution**
 
-**(a)** The title reads "New BGP ×0.87 the old | growth 2.3% in 2051, 2.9% in 2100 (BGP: 3.0%)". On the new BGP, output per person is $(0.30/0.40)^{1/2} = 0.866$ times the old path, 13.4 percent lower, and it grows by only 2.3 percent in 2051 while the capital-output ratio falls toward its new, lower BGP value.
+**(a)** On the new BGP, output per person is $(0.30/0.40)^{1/2} = 0.866$ times the old path, 13.4 percent lower, and it grows by only 2.3 percent in the first year, while the capital-output ratio falls toward its new, lower BGP value.
 
 **(b)** In equation (9), $g_Y^* = g_y^* + \bar{n}$ depends only on $\gamma$ and $\bar{n}$ (equation 7), and $\bar{d}$, $A_t^*$ and $1-\bar{\ell}$ do not depend on $\bar{s}$ either. So $y_t^* = \text{constant}\times\bar{s}^{1/2}$, and
 
@@ -3272,45 +1939,44 @@ so consumption per person is **1.0 percent higher** in the long run, although ou
 
 $$-\frac{1}{1-\bar{s}} + \frac{1}{2\bar{s}} = 0 \quad\Longrightarrow\quad 2\bar{s} = 1-\bar{s} \quad\Longrightarrow\quad \bar{s} = \frac{1}{3}.$$
 
-The investment rate that maximizes long-run consumption equals the exponent on capital, 1/3, whatever the values of $\gamma$, $\bar{n}$ and $\bar{d}$: they move the constant, not the shape of $(1-\bar{s})\,\bar{s}^{1/2}$. On the slider grid, 0.35 gives the highest long-run consumption (1.34 percent above the old path), just below the 1.43 percent at exactly 1/3.
+The investment rate that maximizes long-run consumption equals the exponent on capital, 1/3, whatever the values of $\gamma$, $\bar{n}$ and $\bar{d}$: they move the constant, not the shape of $(1-\bar{s})\,\bar{s}^{1/2}$. The value 0.33 on the slider is very close to it. Long-run consumption is then 1.43 percent above the old path, the same as at exactly 1/3 when we round to two decimals.
 
-**(d)** In 2050 the capital stock is given, so output does not change, and consumption jumps by $0.70/0.60 - 1 = 16.7$ percent. After that, output grows more slowly than on the old path, but consumption stays above its old path in every year: the ratio falls from 1.167 in 2050 to 1.023 in 2100 and approaches 1.010 in the long run.
+**(d)** In year 0 the capital stock is given, so output does not change, and consumption jumps by $0.70/0.60 - 1 = 16.7$ percent. After that, output grows more slowly than on the old path, but consumption stays above its old path in every year: the ratio falls from 1.167 in year 0 to 1.023 after 50 years and approaches 1.010 in the long run.
 
 ```python
-years, y, y_bgp = simulate_combined(s_old=0.40, s_new=0.30, last_year=2400)
-years, y_old, y_old_bgp = simulate_combined(s_old=0.40, s_new=0.40, last_year=2400)
+old = pm.solow_romer(s=0.40)
+y_old = old.simulate(years=350).data.y
+y = old.change(s=0.30).simulate(years=350).data.y
 ratio = (1 - 0.30) * y / ((1 - 0.40) * y_old)          # new consumption / old consumption
-print(f"Consumption ratio in 2050: {ratio[25]:.3f}, 2100: {ratio[75]:.3f}, 2400: {ratio[-1]:.3f}")
-print(f"Lowest ratio from 2050 on: {ratio[25:].min():.3f}")
+print(f"Consumption ratio in year 0: {ratio[0]:.3f}, year 50: {ratio[50]:.3f}, year 350: {ratio[350]:.3f}")
+print(f"Lowest ratio: {ratio.min():.3f}")
 ```
 
-The lowest ratio from 2050 on, 1.010, comes at the very end, so consumption never falls below its old path. The rebalancing is no sacrifice for anyone in the model: with an investment rate above 1/3, the economy invests more than is worth it for consumption. The caveat is that this stylized economy starts on its balanced growth path, while China is still catching up.
+The lowest ratio, 1.010, comes at the very end, so consumption never falls below its old path. The rebalancing is no sacrifice for anyone in the model: with an investment rate above 1/3, the economy invests more than is worth it for consumption. The caveat is that this stylized economy starts on its balanced growth path, while China is still catching up.
 
-Controls mentioned in this section are available in the linked online notebook or website; this Markdown contains static views.
+**Problem 10 (Challenge): How long until a research breakthrough pays off?** Suppose that AI tools make researchers twice as productive from year 0 on (a hypothetical scenario): in the Romer model of Fig. 3, $\bar{z}$ rises from 1 to 2, with $\gamma = 0.6$ and $\bar{n} = 0.05$.
 
-**Problem 10 (Challenge): How long until a research breakthrough pays off?** Suppose that AI tools make researchers twice as productive from 2050 on (a hypothetical scenario): in the Romer model of Fig. 3, $\bar{z}$ rises from 1 to 2, with $\gamma = 0.6$ and $\bar{n} = 0.05$.
-
-(a) Set $\bar{z}' = 2$ with the slider. What is the long-run level effect, and how fast does output per person grow in 2051?
+(a) Set $\bar{z}' = 2$ with the slider. What is the long-run level effect, and how fast does output per person grow in the first year?
 
 (b) Let $x_t \equiv A_t/A_t^*$ be the stock of ideas relative to its new BGP value. Use the production of ideas and equation (3) to show that $x_{t+1} = (x_t + \bar{n})/(1+\bar{n})$, so that the gap $1 - x_t$ shrinks by the factor $1/(1+\bar{n})$ every year.
 
 (c) How many years does it take to close half of the gap in ideas? Does the answer depend on $\bar{z}'$ or $\gamma$?
 
-(d) In which year is output per person within 10 percent of its new BGP when $\bar{z}' = 2$, and when $\bar{z}' = 8$? Use $y_t/y_t^* = x_t^{\gamma}$, then confirm with `simulate_romer`.
+(d) In which year is output per person within 10 percent of its new BGP when $\bar{z}' = 2$, and when $\bar{z}' = 8$? Use $y_t/y_t^* = x_t^{\gamma}$, then confirm with `simulate`.
 
 (e) A politician promises that the gains from AI will arrive within a decade. Is that right?
 
 **Hint**
 
-For (b), write the production of ideas as $A_{t+1} = A_t + \bar{z}\bar{\ell}N_t$, note from equation (3) that $\bar{z}\bar{\ell}N_t = \bar{n}A_t^*$ and $A_{t+1}^* = (1+\bar{n})A_t^*$, and divide. In 2050 the stock of ideas has not moved yet, so $x_{2050} = \bar{z}/\bar{z}'$. For (d), solve $x_t^{0.6} \geq 0.9$ for the gap $1 - x_t$.
+For (b), write the production of ideas as $A_{t+1} = A_t + \bar{z}\bar{\ell}N_t$, note from equation (3) that $\bar{z}\bar{\ell}N_t = \bar{n}A_t^*$ and $A_{t+1}^* = (1+\bar{n})A_t^*$, and divide. In year 0 the stock of ideas has not moved yet, so $x_0 = \bar{z}/\bar{z}'$. For (d), solve $x_t^{0.6} \geq 0.9$ for the gap $1 - x_t$.
 
-Controls mentioned in this section are available in the linked online notebook or website; this Markdown contains static views.
+```python
+pm.romer().change(z=4).plot()
+```
 
-![Static view: New BGP ×2.30 the old | growth 11.6% in 2051, 3.2% in 2100 (BGP: 3.0%)](https://quarcs-lab.github.io/macro102-hub/ai/img/ch06/ch06-problem10-research-breakthrough.webp)
+![Research productivity rises from 1 to 4: after 75 years, output per person is 27.83 and not 12.26.](https://quarcs-lab.github.io/macro102-hub/ai/img/ch06/ch06-problem10-research-breakthrough.webp)
 
-Static view: New BGP ×2.30 the old | growth 11.6% in 2051, 3.2% in 2100 (BGP: 3.0%). Horizontal axis: Year; Vertical axis: Output per person, y (ratio scale, 2025 = 1) (log scale). Visible series: Old BGP, New BGP, Output per person, y, Level effect. The image preserves the saved/default curves, scales, labels and annotations; controls are available only in the online notebook or website. This activity view was rendered from its original plotting function at the recorded source control defaults because no static chart was saved.
-
-[Online chapter and interactive activities](https://quarcs-lab.github.io/macro102-site/notebooks/ch06-growth-and-ideas.html)
+Static view: Output per person in Islandia. From year 0 to year 1, output per person grows by 11.56 percent. On the balanced growth path, it grows by 2.97 percent a year (γ n = 3 percent is the approximation for small rates). With z = 4 instead of 1, output per person after 75 years is 27.83, and not 12.26. Horizontal axis: Year. Vertical axis: Output per person, y (ratio scale). A dotted line shows the balanced growth path. Solid lines show the economy after the change, and dashed lines show it without the change. The [page on the web](https://quarcs-lab.github.io/macro102-site/notebooks/ch06-growth-and-ideas.html#modeling-problems) has live sliders for z (research productivity), l (research share), gamma (importance of ideas), n (population growth rate), and A0 (stock of ideas in year 0) and a switch to a ratio scale.
 
 **Source.** The model of Fig. 3 above, adapted from Fig. 6.3 in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)
 
@@ -3318,7 +1984,7 @@ Static view: New BGP ×2.30 the old | growth 11.6% in 2051, 3.2% in 2100 (BGP: 3
 
 **Solution**
 
-**(a)** The title reads "New BGP ×1.52 the old | growth 5.9% in 2051, 3.1% in 2100 (BGP: 3.0%)". The new BGP is $2^{0.6} \approx 1.52$ times the old one (equation 4), and output per person grows by 5.9 percent in 2051: by equation (6), ideas grow by $0.05\times2 = 10$ percent in that first year, and $1.10^{0.6} - 1 \approx 5.9$ percent.
+**(a)** The new BGP is $2^{0.6} \approx 1.52$ times the old one (equation 4), and output per person grows by 5.9 percent in the first year, as the sentence above the graph says: by equation (6), ideas grow by $0.05\times2 = 10$ percent in that first year, and $1.10^{0.6} - 1 \approx 5.9$ percent.
 
 **(b)** From equation (3), $A_t^* = \bar{z}\bar{\ell}N_t/\bar{n}$, so the yearly flow of new ideas is $\bar{z}\bar{\ell}N_t = \bar{n}A_t^*$, and $A_t^*$ grows with $N_t$: $A_{t+1}^* = (1+\bar{n})A_t^*$. Then
 
@@ -3328,19 +1994,19 @@ $$1 - x_{t+1} = \frac{1 + \bar{n} - x_t - \bar{n}}{1+\bar{n}} = \frac{1 - x_t}{1
 
 The gap between the stock of ideas and its BGP value shrinks by the same factor, $1/1.05 \approx 0.952$, every year.
 
-**(c)** After $T$ years the gap is $(1-x_{2050})/(1+\bar{n})^T$. Half of it is closed when $(1+\bar{n})^T = 2$, that is after
+**(c)** After $T$ years the gap is $(1-x_0)/(1+\bar{n})^T$. Half of it is closed when $(1+\bar{n})^T = 2$, that is after
 
 $$T = \frac{\ln 2}{\ln(1+\bar{n})} = \frac{0.693}{0.0488} \approx 14.2 \text{ years},$$
 
-so by 2065. Neither $\bar{z}'$ nor $\gamma$ appears: the speed at which the gap in ideas closes depends only on $\bar{n}$, the growth of the research workforce.
+so by year 15. Neither $\bar{z}'$ nor $\gamma$ appears: the speed at which the gap in ideas closes depends only on $\bar{n}$, the growth of the research workforce.
 
-**(d)** Output per person is within 10 percent of its new BGP when $x_t^{0.6} \geq 0.9$, that is $x_t \geq 0.9^{1/0.6} = 0.839$, or a gap $1 - x_t \leq 0.161$. With $\bar{z}' = 2$, $x_{2050} = 1/2$ and the gap starts at 0.5, so we need $1.05^T \geq 0.5/0.161$, $T \geq 23.2$: the year **2074**. With $\bar{z}' = 8$, the gap starts at $1 - 1/8 = 0.875$, so $T \geq 34.7$: the year **2085**.
+**(d)** Output per person is within 10 percent of its new BGP when $x_t^{0.6} \geq 0.9$, that is $x_t \geq 0.9^{1/0.6} = 0.839$, or a gap $1 - x_t \leq 0.161$. With $\bar{z}' = 2$, $x_0 = 1/2$ and the gap starts at 0.5, so we need $1.05^T \geq 0.5/0.161$, $T \geq 23.2$: **year 24**. With $\bar{z}' = 8$, the gap starts at $1 - 1/8 = 0.875$, so $T \geq 34.7$: **year 35**.
 
 ```python
-for z_new in [2.0, 8.0]:
-    years, y, y_bgp = simulate_romer(z_new=z_new)
-    close = years[(years >= 2050) & (y >= 0.9 * y_bgp)]      # within 10% of the new BGP
-    print(f"z' = {z_new}: within 10% of the new BGP from {close[0]}")
+for z_new in (2, 8):
+    path = pm.romer().change(z=z_new).simulate(years=60).data
+    close = path[path.y >= 0.9 * path["y*"]]                 # within 10% of the new BGP
+    print(f"z' = {z_new}: within 10% of the new BGP from year {close.index[0]}")
 print(f"Half-life of the gap in ideas: {np.log(2) / np.log(1.05):.1f} years")
 ```
 

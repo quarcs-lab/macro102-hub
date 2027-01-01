@@ -12,7 +12,7 @@ This appendix applies both methods to the **Penn World Table**, for any economie
 it you will be able to:
 
 - explain what the Penn World Table is, find the variables that the two methods need, and load them in
-  Python, both from the official file and from the book's prepared file;
+  Python, both from the official file and from the library of this book;
 - **derive** the growth accounting equation from a Cobb–Douglas production function, and compute the
   contributions of capital, labour and TFP to GDP growth for every year since 1990;
 - **derive** the development accounting equation in its capital–output form, and split each economy's income
@@ -21,8 +21,8 @@ it you will be able to:
   "success" measure of development accounting;
 - test how the answers change with the capital share, the measure of labour, country labour shares and
   natural-resource rents;
-- write short pandas functions (`groupby`, `pct_change`, `merge`, `melt`) and draw interactive Plotly charts
-  that update when you choose other countries.
+- do all of this for any list of countries with **pymacro102**, the Python library of this book, and check its
+  results by hand with a few lines of pandas.
 
 The appendix builds on the production model of
 [Chapter 4](https://quarcs-lab.github.io/macro102-site/notebooks/ch04-a-model-of-production.html), which does
@@ -81,53 +81,32 @@ efficiently. The models of Chapters 5 and 6 answer those questions.
 
 ## D.2 Setup
 
-The setup cell loads the libraries, sets the look of the charts and the address of the data files. It is
-the same as in the chapters.
+Both methods are ready to use in [pymacro102](https://quarcs-lab.github.io/pymacro102/), the Python library of this book. You do not have to
+write their functions. This appendix calls them, and it also does the main calculations by hand, so you can see what
+happens inside. The first time that a function appears, its name is a link to its own page in the documentation.
+
+Run this cell once, before anything else. It installs the library and loads it with the short name `pm`.
 
 ```python
-# Libraries used in this appendix
-import numpy as np                              # numbers and arrays
-import pandas as pd                             # data tables
-import plotly.express as px                     # quick charts from data tables
-import plotly.graph_objects as go               # charts built piece by piece
-import plotly.io as pio
-from plotly.subplots import make_subplots       # several panels in one figure
-from ipywidgets import interact, FloatSlider, IntSlider, Dropdown, SelectMultiple, ToggleButtons
+%pip install -q "git+https://github.com/quarcs-lab/pymacro102@da913d0ebaf4a6d0906b6f71d6a6af66a7dc2011"
 
-# One light blue/green look for every chart
-BLUE, TEAL, GREEN, GRAY = "#16528c", "#008070", "#7fb23a", "#8a96a3"
-RUST, PURPLE = "#c4651a", "#8e5ea2"
-pio.templates.default = "plotly_white"
-pio.templates["plotly_white"].layout.update(width=860, height=480)   # same size in Colab and on the website
-WIDE = {"description_width": "initial"}         # show the full widget labels
-
-# Colab only: let Plotly charts appear inside the interactive widgets
-try:
-    import google.colab
-    google.colab.output.enable_custom_widget_manager()
-except ImportError:
-    pass                                        # not running in Colab: nothing to do
-
-# The data files of this appendix live in the book's GitHub repository
-DATA_URL = "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/appD/"
+import numpy as np              # logarithms
+import pandas as pd             # data tables
+import pymacro102 as pm         # the models, the data and the figures of this book
 ```
 
 ### Choose your countries
 
-Every chart of this appendix is drawn for a list of economies that **you** choose. Economies are named by
-their three-letter ISO code: `USA` for the United States, `MEX` for Mexico, `CHN` for China, `IND` for India,
-`KOR` for South Korea and `NGA` for Nigeria. To use other economies, change the list below and choose
-*Runtime → Run all* again. Section D.3 prints the codes of all 185 economies. In Colab, each chart also has a
-menu where you can pick economies with the mouse (hold Ctrl, or ⌘ on a Mac, to pick several).
+Most charts of this appendix are drawn for a list of economies that **you** choose. Write their English names, such as
+`"South Korea"`, in the list below. To use other economies, change the list and choose *Runtime → Run all* again.
+Section D.3 prints the names of all 185 economies.
 
 ```python
-COUNTRIES = ["USA", "MEX", "CHN", "IND", "KOR", "NGA"]   # your economies: change them!
-ALPHA = 0.33                                             # the capital share, alpha
-START, END = 1990, 2023                                  # the years of the growth accounting
+countries = ["United States", "Mexico", "China", "India", "South Korea", "Nigeria"]   # your economies: change them!
 ```
 
-> **Python note.** Names in capital letters, such as `COUNTRIES` or `ALPHA`, are constants: values we set once
-> at the top and use everywhere below. Changing them in one place changes the whole analysis.
+The functions use the capital share $\alpha = 0.33$ and, for growth, the years 1990 to 2023. To change them, write another
+`alpha`, `start` or `end` in the parentheses.
 
 ## D.3 The Penn World Table
 
@@ -143,17 +122,17 @@ It is the standard source for growth and development accounting, for two reasons
 We use version 11.0, released in 2025, which covers 1950 to 2023 with prices of 2021. These are the variables
 we need:
 
-| Variable | What it measures | Unit | Used in |
-|---|---|---|---|
-| `rgdpna` | real GDP at constant national prices | million 2021 US$ | growth accounting |
-| `rnna` | capital stock at constant national prices | million 2021 US$ | growth accounting |
-| `emp` | persons engaged (workers) | millions | both |
-| `avh` | average hours worked per worker in a year | hours | both |
-| `hc` | human capital index, from years of schooling and the return to schooling | index | both |
-| `rgdpo` | real GDP at chained PPPs, output side | million 2021 US$ | development accounting |
-| `cgdpo` | GDP at current PPPs, output side | million 2021 US$ | development accounting |
-| `cn` | capital stock at current PPPs | million 2021 US$ | development accounting |
-| `labsh` | share of labour income in GDP | share | Section D.11 |
+| Variable | Name in the library | What it measures | Unit | Used in |
+|---|---|---|---|---|
+| `rgdpna` | `gdp` | real GDP at constant national prices | million 2021 US$ | growth accounting |
+| `rnna` | `capital` | capital stock at constant national prices | million 2021 US$ | growth accounting |
+| `emp` | `workers` | persons engaged (workers) | millions | both |
+| `avh` | `hours` | average hours worked per worker in a year | hours | both |
+| `hc` | `human_capital` | human capital index, from years of schooling and the return to schooling | index | both |
+| `rgdpo` | `output` | real GDP at chained PPPs, output side | million 2021 US$ | development accounting |
+| `cgdpo` | `output_now` | GDP at current PPPs, output side | million 2021 US$ | development accounting |
+| `cn` | `capital_now` | capital stock at current PPPs | million 2021 US$ | development accounting |
+| `labsh` | `labor_share` | share of labour income in GDP | share (percent in the library) | Section D.11 |
 
 Why two kinds of GDP? PWT recommends the **national-price** series (`rgdpna`, `rnna`) to compare growth rates
 over time within one economy, and the **PPP** series (`rgdpo`, `cgdpo`, `cn`) to compare levels across
@@ -162,8 +141,7 @@ economies in one year. Growth accounting needs the first kind, development accou
 ### Download the official file
 
 The official data are a Stata file, `pwt110.dta` (about 4 MB), on the DataverseNL repository. pandas reads
-it straight from the web with `pd.read_stata`. The cell below downloads it, keeps the economies and years
-of this appendix, and prints its size.
+it straight from the web with `pd.read_stata`. The cell below downloads it and prints its size.
 
 ```python
 PWT_URL = "https://dataverse.nl/api/access/datafile/554030"   # pwt110.dta, doi:10.34894/FABVLR
@@ -179,34 +157,28 @@ except Exception as error:
 > **Python note.** `try:` runs a block of code, and `except` catches an error instead of stopping the
 > notebook. We use it here because the download depends on an outside server.
 
-The full file has 51 columns. To keep the notebook fast, the book's data script
-([`build_data.py`](https://github.com/quarcs-lab/macro102-site/blob/main/data/appD/build_data.py)) keeps the
-nine variables of the table above, from 1970 to 2023, and adds a World Bank region for each economy. Every
-other number is unchanged, except for rounding to five significant digits. We load this prepared file and
-check that it agrees with the official one.
+The full file has 51 columns. The library holds the variables of the table above, from 1970 to 2023, in a small table
+named `"accounting"`, and `labor_share` in its large table `"countries"`. The function
+[`pm.data`](https://quarcs-lab.github.io/pymacro102/reference/data.html) opens these tables. Every number is unchanged, except for
+rounding to five significant digits. We load the table and check that it agrees with the official file.
 
 ```python
-pwt = pd.read_csv(DATA_URL + "pwt_accounting.csv")
-print(pwt.shape[0], "rows,", pwt["iso3"].nunique(), "economies,", pwt["year"].min(), "to", pwt["year"].max())
+pwt = pm.data("accounting")
+print(len(pwt), "rows,", pwt.country.nunique(), "economies,", pwt.year.min(), "to", pwt.year.max())
 pwt.head()
 ```
 
 ```python
-# Check: the prepared file and the official file agree (up to the rounding)
+# Check: the table of the library and the official file agree (up to the rounding)
 if official is not None:
-    check = pwt.merge(official[["countrycode", "year", "rgdpna"]],
-                      left_on=["iso3", "year"], right_on=["countrycode", "year"], suffixes=("", "_official"))
-    gap = (check["rgdpna"] / check["rgdpna_official"] - 1).abs().max()
-    print(f"Largest relative difference in rgdpna: {gap:.1e}")
+    both = pwt.merge(official, left_on=["code", "year"], right_on=["countrycode", "year"])
+    print(f"Largest relative difference in real GDP: {(both.gdp / both.rgdpna - 1).abs().max():.1e}")
 ```
 
-The country codes and names of all economies are in the columns `iso3` and `country`. We keep them in a
-dictionary, `NAMES`, which turns a code into a name, and print the codes so you can choose your countries.
+The names of all economies are in the column `country`. We print them so you can choose your countries.
 
 ```python
-NAMES = dict(zip(pwt["iso3"], pwt["country"]))
-print(len(NAMES), "economies:")
-print(", ".join(code + " " + name for code, name in sorted(NAMES.items())))
+print(", ".join(pwt.country.unique()))
 ```
 
 ### Fig. 1: Which data exist, and when?
@@ -214,15 +186,12 @@ print(", ".join(code + " " + name for code, name in sorted(NAMES.items())))
 **Goal.** Before any analysis, look at the coverage of the data. Not every economy has every variable in every
 year, and the gaps decide which economies we can compare.
 
+The function [`pm.facts.data_coverage`](https://quarcs-lab.github.io/pymacro102/facts/data_coverage.html) counts the economies with a
+number, for each variable and each year, and the command [`plot`](https://quarcs-lab.github.io/pymacro102/reference/command-plot.html) draws
+the result.
+
 ```python
-coverage = pwt.groupby("year")[["rgdpna", "rnna", "emp", "hc", "avh", "labsh"]].count().reset_index()
-coverage = coverage.melt(id_vars="year", var_name="variable", value_name="economies")
-fig = px.line(coverage, x="year", y="economies", color="variable",
-              color_discrete_sequence=[BLUE, TEAL, GREEN, RUST, PURPLE, GRAY],
-              labels={"year": "Year", "economies": "Economies with data", "variable": "Variable"},
-              title="Hours worked (avh) are measured for far fewer economies than GDP or capital",
-              range_y=[0, 190])
-fig
+pm.facts.data_coverage().plot()
 ```
 
 **Sources.** Data: [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/) (Feenstra, Inklaar and
@@ -231,10 +200,6 @@ Prepared file: [`data/appD/pwt_accounting.csv`](https://github.com/quarcs-lab/ma
 (see the [data notes](https://github.com/quarcs-lab/macro102-site/blob/main/data/appD/README.md)).
 Chart: inspired by the discussion of the Penn World Table in Chapter 3 of Jones (2024),
 [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)
-
-> **Python note.** `groupby("year")[...].count()` counts the non-missing values of each column, year by year.
-> `melt` turns the six count columns into two columns, `variable` and `economies`, the "long" shape that
-> Plotly Express wants: one row per point, and one column that names the line.
 
 **What to notice.**
 
@@ -250,11 +215,11 @@ Chart: inspired by the discussion of the Penn World Table in Chapter 3 of Jones 
 **Show the answer.**
 
 ```python
-mine = pwt[pwt["iso3"].isin(COUNTRIES)].dropna(subset=["avh"])
-print(mine.groupby("country")["year"].min())
+hours = pwt.dropna(subset=["hours"]).groupby("country").year.min()
+print(hours.reindex(countries))
 ```
 
-`dropna` removes the years with no hours, and `groupby(...).min()` finds the first year left for each
+`dropna` removes the years with no hours, and `groupby(...).year.min()` finds the first year left for each
 country. All six default countries have hours in 2023, but Nigeria's start only in 2005. With labour measured
 in hours, its growth accounting therefore starts in 2006.
 
@@ -263,49 +228,14 @@ in hours, its growth accounting therefore starts in 2006.
 **Goal.** Compare output per worker in your countries over time. Output per worker is the quantity that
 development accounting explains in Section D.9.
 
-We compute it as PPP output (`rgdpo`) divided by persons engaged (`emp`). Both are in millions, so the ratio
+It is PPP output (`rgdpo`) divided by persons engaged (`emp`). Both are in millions, so the ratio
 is in dollars per worker. A ratio scale shows equal growth rates as equal slopes (Appendix C).
 
-```python
-pwt["y_worker"] = pwt["rgdpo"] / pwt["emp"]      # output per worker, 2021 US$ at PPP
-
-def country_picker(value):
-    """A menu of all economies, by name, that returns their codes."""
-    options = sorted((name, code) for code, name in NAMES.items())
-    return SelectMultiple(options=options, value=tuple(value), rows=8, description="economies", style=WIDE)
-
-PALETTE = [BLUE, RUST, GREEN, PURPLE, TEAL, "#d4a017", "#5aa0d8", "#0b4f47", "#c2185b", "#6d4c41",
-           "#00897b", "#7cb342", "#5e35b1", "#f4511e", "#3949ab", GRAY]
-
-def country_colors(codes):
-    """One fixed colour per economy: COUNTRIES first, in order, then the next free colours."""
-    colors = {}
-    order = list(COUNTRIES)
-    for code in codes:
-        if code not in order:
-            order.append(code)
-    for i, code in enumerate(order):
-        colors[NAMES[code]] = PALETTE[i % len(PALETTE)]
-    return colors
-```
-
-> **Python note.** `country_colors` returns a dictionary from country names to colours. Passing it to Plotly
-> Express as `color_discrete_map` keeps each economy's colour when you add or remove others in the menu.
+The function [`pm.facts.output_per_worker`](https://quarcs-lab.github.io/pymacro102/facts/output_per_worker.html) draws it for your list,
+and `form="log"` chooses the ratio scale.
 
 ```python
-def output_figure(codes=tuple(COUNTRIES)):
-    """Fig. 2: output per worker for the chosen economies, ratio scale."""
-    chosen = pwt[pwt["iso3"].isin(codes)]
-    fig = px.line(chosen, x="year", y="y_worker", color="country", log_y=True,
-                  color_discrete_map=country_colors(codes),
-                  range_x=[1970, 2023], range_y=[500, 400000],
-                  labels={"year": "Year", "y_worker": "Output per worker (2021 US$ at PPP, ratio scale)",
-                          "country": ""},
-                  title=f"Output per worker since 1970: {len(codes)} economies")
-    fig.update_yaxes(tickvals=[1000, 3000, 10000, 30000, 100000, 300000])
-    return fig
-
-output_figure()
+pm.facts.output_per_worker(countries, form="log").plot()
 ```
 
 **Sources.** Data: [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/) (Feenstra, Inklaar and
@@ -314,10 +244,6 @@ Prepared file: [`data/appD/pwt_accounting.csv`](https://github.com/quarcs-lab/ma
 (see the [data notes](https://github.com/quarcs-lab/macro102-site/blob/main/data/appD/README.md)).
 Chart: inspired by the income comparisons in Chapter 3 of Jones (2024),
 [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)
-
-> **Python note.** `country_picker` returns a `SelectMultiple` menu. Each option is a pair
-> `(name shown, value returned)`, so you see country names but the function receives codes. `interact` calls
-> `output_figure` again every time you change the selection.
 
 **What to notice.** Since 1970, China's output per worker rose about 27-fold and Korea's about 12-fold, while
 the U.S. level about doubled. Mexico's output per worker was lower in 2023 than in 1980, and Nigeria's is less
@@ -383,6 +309,29 @@ the inputs miss: changes in hours or skills when labour is counted in persons, h
 used in booms and recessions, commodity price swings, wars, and measurement error. Treat a large residual in a
 single year with care.
 
+#### Type the equation
+
+Python can read equation (3) almost as we write it on paper. The function
+[`pm.learn.growth_accounting`](https://quarcs-lab.github.io/pymacro102/reference/learn-growth_accounting.html) takes it as text, with the
+numbers of an imaginary economy: output grows by 5 percent, and capital and labour by 3 percent. A space means "times".
+The command [`check`](https://quarcs-lab.github.io/pymacro102/reference/command-check.html) compares your equation with the one of the book,
+and [`steps`](https://quarcs-lab.github.io/pymacro102/reference/command-steps.html) puts the numbers into it.
+
+```python
+residual = pm.learn.growth_accounting("""
+alpha = 0.33                               # the capital share
+g_Y = 5, g_K = 3, g_L = 3                  # growth of output, capital and labour (percent)
+g_A = g_Y - alpha g_K - (1 - alpha) g_L    # equation (3): growth of TFP
+""")
+residual.check()
+```
+
+```python
+residual.steps()
+```
+
+Capital adds about 1 percentage point and labour about 2 points, as in the intuition above. So 2 points are left for TFP.
+
 ## D.5 Growth accounting for one economy, step by step
 
 **Goal.** Compute equation (3) by hand for the United States, one column at a time, and check that the
@@ -391,37 +340,33 @@ contributions add up.
 **Step 1: the labour input.** We start with persons engaged, the Growth Atlas default.
 
 ```python
-us = pwt[pwt["iso3"] == "USA"][["year", "rgdpna", "rnna", "emp"]].copy()
-us["L"] = us["emp"]
+us = pwt[pwt.country == "United States"].set_index("year")[["gdp", "capital", "workers"]]
 us.tail(3)
 ```
 
 **Step 2: growth rates.** `pct_change()` computes $X_t / X_{t-1} - 1$ for every row of a column.
 
 ```python
-us["g_Y"] = us["rgdpna"].pct_change() * 100
-us["g_K"] = us["rnna"].pct_change() * 100
-us["g_L"] = us["L"].pct_change() * 100
-us[["year", "g_Y", "g_K", "g_L"]].tail(3).round(2)
+growth = 100 * us.pct_change()
+growth.tail(3).round(2)
 ```
 
 **Step 3: the contributions, equations (2) and (3).**
 
 ```python
-us["capital"] = ALPHA * us["g_K"]
-us["labour"] = (1 - ALPHA) * us["g_L"]
-us["tfp"] = us["g_Y"] - us["capital"] - us["labour"]
-us = us[(us["year"] >= START) & (us["year"] <= END)]
-us[["year", "g_Y", "capital", "labour", "tfp"]].tail(4).round(2)
+alpha = 0.33
+parts = pd.DataFrame({"gdp": growth.gdp, "capital": alpha * growth.capital, "labour": (1 - alpha) * growth.workers})
+parts["tfp"] = parts.gdp - parts.capital - parts.labour
+parts = parts.loc[1990:2023]
+parts.tail(4).round(2)
 ```
 
-**Step 4: check.** The three contributions must add up to GDP growth in every year.
+**Step 4: check.** The three contributions must add up to GDP growth in every year. Below are the averages of 1990 to
+2023: GDP growth in percent a year, and its three parts in percentage points.
 
 ```python
-total = us["capital"] + us["labour"] + us["tfp"]
-print("Largest gap between the sum and GDP growth:", (total - us["g_Y"]).abs().max())
-print(f"Averages {START}-{END}: GDP {us['g_Y'].mean():.2f}%, capital {us['capital'].mean():.2f}, "
-      f"labour {us['labour'].mean():.2f}, TFP {us['tfp'].mean():.2f} percentage points")
+print("Largest gap between the sum and GDP growth:", (parts.capital + parts.labour + parts.tfp - parts.gdp).abs().max())
+parts.mean().round(2)
 ```
 
 These numbers match the Growth Atlas, which publishes the same decomposition. For example, the Atlas reports
@@ -430,66 +375,28 @@ percentage points.
 
 ### A function for any economy and any labour measure
 
-Steps 1 to 3 become one function. It works on many economies at once: `groupby("iso3")` makes `pct_change`
-compute growth rates within each economy, so the first year of one economy is never compared with the last
-year of another.
+The function [`pm.facts.sources_of_growth`](https://quarcs-lab.github.io/pymacro102/facts/sources_of_growth.html) does steps 1 to 4 for every
+economy of a list. The command [`table`](https://quarcs-lab.github.io/pymacro102/reference/command-table.html) shows the averages from 1990
+to 2023, and the numbers of the United States are the ones that we just computed. The library writes *labor* for labour and
+*productivity* for TFP.
 
 ```python
-LABOUR = {"persons": "Persons engaged", "hours": "Total hours", "quality": "Quality-adjusted hours"}
-LABOUR_MENU = [("Persons engaged", "persons"), ("Total hours", "hours"), ("Quality-adjusted hours", "quality")]
-
-def growth_accounting(alpha=ALPHA, labour="persons"):
-    """Equations (2) and (3) for every economy: contributions to GDP growth, in percentage points."""
-    d = pwt.sort_values(["iso3", "year"]).copy()
-    d["L"] = d["emp"]
-    if labour in ("hours", "quality"):
-        d["L"] = d["L"] * d["avh"]
-    if labour == "quality":
-        d["L"] = d["L"] * d["hc"]
-    growth = d.groupby("iso3")[["rgdpna", "rnna", "L"]].pct_change(fill_method=None) * 100
-    d["gdp"] = growth["rgdpna"]
-    d["capital"] = alpha * growth["rnna"]
-    d["labour"] = (1 - alpha) * growth["L"]
-    d["tfp"] = d["gdp"] - d["capital"] - d["labour"]
-    d = d[(d["year"] >= START) & (d["year"] <= END)]
-    return d[["iso3", "country", "year", "gdp", "capital", "labour", "tfp"]].dropna()
-
-ga = growth_accounting()
-print(ga["iso3"].nunique(), "economies,", len(ga), "economy-years")
-ga[ga["iso3"].isin(COUNTRIES)].groupby("country")[["gdp", "capital", "labour", "tfp"]].mean().round(2)
+growth_parts = pm.facts.sources_of_growth(countries)
+growth_parts.table()
 ```
 
-> **Python note.** `pct_change(fill_method=None)` leaves a growth rate missing when either year is missing,
-> instead of filling the gap. `dropna()` then removes the rows with any missing value.
+The argument `measure` chooses the labour input: `"workers"` is the default, `"hours"` counts total hours, and
+`"hours and schooling"` counts quality-adjusted hours.
 
 ### Fig. 3: The growth accounting of one economy
 
 **Goal.** Draw the decomposition year by year: stacked bars for the three contributions, and a line for GDP
 growth. The bars of each year add up to the line.
 
+With only one economy, the same function draws every year.
+
 ```python
-PARTS = [("capital", "Capital, αg_K", BLUE), ("labour", "Labour, (1−α)g_L", GREEN), ("tfp", "TFP, g_A", RUST)]
-
-def add_decomposition(fig, d, row=None, col=None, legend=True):
-    """Add the three contribution bars and the GDP growth line of one economy to a figure."""
-    for column, label, color in PARTS:
-        fig.add_trace(go.Bar(x=d["year"], y=d[column], name=label, marker_color=color,
-                             legendgroup=column, showlegend=legend), row=row, col=col)
-    fig.add_trace(go.Scatter(x=d["year"], y=d["gdp"], mode="lines+markers", name="GDP growth, g_Y",
-                             line=dict(color="black", width=2), marker=dict(size=4),
-                             legendgroup="gdp", showlegend=legend), row=row, col=col)
-    return fig
-
-def decomposition_figure(code="USA", alpha=ALPHA, labour="persons"):
-    """Fig. 3: contributions to GDP growth in one economy, equation (2)."""
-    d = growth_accounting(alpha, labour)
-    d = d[d["iso3"] == code]
-    fig = add_decomposition(go.Figure(), d)
-    fig.update_layout(barmode="relative", title=f"{NAMES[code]}: where GDP growth came from, {START}-{END}",
-                      xaxis_title="Year", yaxis_title="Percentage points", legend=dict(orientation="h", y=-0.15))
-    return fig
-
-decomposition_figure()
+pm.facts.sources_of_growth("United States").plot()
 ```
 
 **Sources.** Data: [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/) (Feenstra, Inklaar and
@@ -499,10 +406,6 @@ Prepared file: [`data/appD/pwt_accounting.csv`](https://github.com/quarcs-lab/ma
 Method: the [Growth Atlas](https://growthatlas.org/#/method).
 Chart: inspired by the growth accounting of Chapter 6 in Jones (2024),
 [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)
-
-> **Python note.** `barmode="relative"` stacks positive bars upwards and negative bars downwards from zero, so
-> a year with a negative contribution still reads correctly. `legendgroup` ties the bars of one kind
-> together, which matters when the same legend serves several panels (Fig. 4).
 
 **What to notice.**
 
@@ -516,47 +419,20 @@ Chart: inspired by the growth accounting of Chapter 6 in Jones (2024),
 
 ### Fig. 4: Contributions to GDP growth, economy by economy
 
-**Goal.** Compare the growth accounting of several economies side by side, and test how it changes with the
+**Goal.** Compare the growth accounting of several economies, one after the other, and test how it changes with the
 capital share $\alpha$ and the measure of labour.
 
-Some economies lack hours or human capital in some years. A small helper writes their codes under the title,
-so a missing panel is never a mystery.
+The graph named `"years"` shows one economy at a time. Choose it in the list under the graph.
 
 ```python
-def no_data_note(codes, d):
-    """A small second title line naming the chosen economies that have no data in d."""
-    missing = []
-    for code in codes:
-        if code not in set(d["iso3"]):
-            missing.append(code)
-    if len(missing) == 0:
-        return ""
-    return "<br><sup>No data: " + ", ".join(missing) + "</sup>"
+growth_parts.plot("years")
 ```
 
-```python
-def growth_panels(codes=tuple(COUNTRIES), alpha=ALPHA, labour="persons"):
-    """Fig. 4: one growth accounting panel per chosen economy, equation (2)."""
-    d = growth_accounting(alpha, labour)
-    codes = list(codes)[:9]                         # at most nine panels
-    if len(codes) == 0:
-        codes = ["USA"]                             # nothing chosen: show the United States
-    rows = (len(codes) + 2) // 3
-    titles = []
-    for code in codes:
-        titles.append(NAMES[code][:28])
-    fig = make_subplots(rows=rows, cols=3, shared_yaxes=True, vertical_spacing=0.12, subplot_titles=titles)
-    for i, code in enumerate(codes):
-        add_decomposition(fig, d[d["iso3"] == code], row=i // 3 + 1, col=i % 3 + 1, legend=(i == 0))
-    note = no_data_note(codes, d)
-    fig.update_layout(barmode="relative", height=300 + 260 * rows, legend=dict(orientation="h", y=-0.08),
-                      title=f"Contributions to GDP growth, α = {alpha:.2f}, labour = {LABOUR[labour]}{note}")
-    shown = d[d["iso3"].isin(codes)][["gdp", "capital", "labour", "tfp"]]
-    if shown.abs().max().max() < 20:                # one fixed scale, unless a year is far outside it
-        fig.update_yaxes(range=[-20, 20])
-    return fig
+To test the two choices, write them in the function. Some economies lack hours or human capital in some years. The
+function leaves them out, and the sentence below the table names them. In the default list, it is Nigeria.
 
-growth_panels()
+```python
+pm.facts.sources_of_growth(countries, alpha=0.4, measure="hours").table()
 ```
 
 **Sources.** Data: [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/) (Feenstra, Inklaar and
@@ -566,10 +442,6 @@ Prepared file: [`data/appD/pwt_accounting.csv`](https://github.com/quarcs-lab/ma
 Method: the [Growth Atlas](https://growthatlas.org/#/method).
 Chart: inspired by the growth accounting of Chapter 6 in Jones (2024),
 [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)
-
-On the website, choose an economy from the menu above the chart. The menu lists the economies with complete
-data from 1990 to 2023, with labour measured in persons engaged and $\alpha = 0.33$. In Colab, the controls
-above also let you change $\alpha$ and the labour measure, and compare up to nine economies.
 
 **What to notice.**
 
@@ -582,18 +454,16 @@ above also let you change $\alpha$ and the labour measure, and compare up to nin
   (China, Korea), and lowers their TFP. Switching from persons to hours lowers the labour contribution where
   hours per worker fell (Korea), and moves that growth into TFP.
 
-**Your turn.** Add Vietnam (`VNM`) and Indonesia (`IDN`) to the chart. Which of the two had the larger average
+**Your turn.** Add Vietnam and Indonesia to the list. Which of the two had the larger average
 TFP contribution from 1990 to 2023?
 
 **Show the answer.**
 
 ```python
-two = ga[ga["iso3"].isin(["VNM", "IDN"])]
-print(two.groupby("country")[["gdp", "capital", "labour", "tfp"]].mean().round(2))
+pm.facts.sources_of_growth(["Vietnam", "Indonesia"]).table()
 ```
 
-Vietnam grew faster than Indonesia, with larger contributions from capital *and* from TFP. In Colab you can
-also pick both names in the menu of Fig. 4.
+Vietnam grew faster than Indonesia, with larger contributions from capital *and* from TFP.
 
 ## D.7 Averages over periods and decades
 
@@ -604,30 +474,11 @@ long-run productivity growth more closely.
 
 **Goal.** Compare average contributions across your economies over a period you choose.
 
+Without a name, `plot` draws the averages. For another period, write its years, such as
+`pm.facts.sources_of_growth(countries, start=2000, end=2009).plot()`.
+
 ```python
-def period_averages(codes=tuple(COUNTRIES), start=START, end=END, alpha=ALPHA, labour="persons"):
-    """Average contributions to GDP growth over start-end, one row per economy."""
-    d = growth_accounting(alpha, labour)
-    d = d[d["iso3"].isin(codes) & (d["year"] >= start) & (d["year"] <= end)]
-    return d.groupby("country")[["gdp", "capital", "labour", "tfp"]].mean().sort_values("gdp")
-
-def average_figure(codes=tuple(COUNTRIES), start=START, end=END, alpha=ALPHA, labour="persons"):
-    """Fig. 5: stacked average contributions, with average GDP growth as a diamond."""
-    avg = period_averages(codes, start, end, alpha, labour).reset_index()
-    avg["gdp"] = avg["gdp"].round(4)
-    fig = go.Figure()
-    for column, label, color in PARTS:
-        fig.add_trace(go.Bar(x=avg["country"], y=avg[column], name=label, marker_color=color))
-    fig.add_trace(go.Scatter(x=avg["country"], y=avg["gdp"], mode="markers", name="GDP growth, g_Y",
-                             marker=dict(color="black", symbol="diamond", size=12)))
-    fig.update_layout(barmode="relative", title=f"Average contributions to GDP growth, {start}-{end}",
-                      yaxis_title="Percentage points a year")
-    parts = avg[["capital", "labour", "tfp"]]
-    if parts.clip(lower=0).sum(axis=1).max() < 12 and parts.clip(upper=0).sum(axis=1).min() > -4:
-        fig.update_yaxes(range=[-4, 12])            # one fixed scale, so periods are easy to compare
-    return fig
-
-average_figure()
+growth_parts.plot()
 ```
 
 **Sources.** Data: [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/) (Feenstra, Inklaar and
@@ -639,35 +490,29 @@ Chart: inspired by the growth accounting of Chapter 6 in Jones (2024),
 [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)
 
 **What to notice.** Over 1990–2023, TFP accounts for more than half of China's growth, close to half of the
-growth of the United States, and nothing in Mexico. Move the slider through the decades: Korea's TFP
+growth of the United States, and nothing in Mexico. Draw the decades one by one: Korea's TFP
 contribution shrinks as the economy matures, and the period 2020–2023 is dominated by the pandemic.
 
 ### The growth accounting by decade
 
-A table by decade shows the same story in numbers. `year // 10 * 10` turns each year into its decade
-(2017 → 2010).
+A table by decade shows the same story in numbers. With `by="decade"`, the function takes the average of each ten years.
+It leaves out a decade with fewer than five years of data, so the 2020s are not in the table.
 
 ```python
-decades = ga[ga["iso3"].isin(COUNTRIES)].copy()
-decades["decade"] = decades["year"] // 10 * 10
-table = decades.groupby(["country", "decade"])[["gdp", "capital", "labour", "tfp"]].mean().round(2)
-table
+pm.facts.sources_of_growth("South Korea", by="decade").table()
 ```
-
-> **Python note.** `//` is integer division: `2017 // 10` is `201`, and `201 * 10` is `2010`. Grouping by two
-> columns gives a table with one row per country and decade.
 
 **Your turn.** In which decade was China's TFP contribution largest, and how large was it?
 
 **Show the answer.**
 
 ```python
-china = table.loc["China"]
-print(china)
-print("Largest TFP contribution:", china["tfp"].idxmax(), china["tfp"].max())
+china = pm.facts.sources_of_growth("China", by="decade").data
+print(china.round(2))
+print("Largest TFP contribution:", china.productivity.idxmax(), round(china.productivity.max(), 2))
 ```
 
-`table.loc["China"]` keeps the rows of China; `idxmax()` returns the decade where the TFP column is largest.
+`.data` gives the numbers of the table, and `idxmax()` returns the decade where the column of TFP is largest.
 
 ## D.8 Development accounting: the theory
 
@@ -755,60 +600,53 @@ share is one half; if the TFP gap is three times the input gap, it is three quar
 and of schooling, how much richer would it be? The TFP term answers what is left: how much it would still lag
 behind.
 
+#### Type the equations
+
+The function [`pm.learn.development_accounting`](https://quarcs-lab.github.io/pymacro102/reference/learn-development_accounting.html) reads
+equations (6) and (8) for an imaginary economy. All numbers are ratios to the United States, and `KY` is the capital–output
+ratio. `TFP` is the whole TFP term, $A^{1/(1-\alpha)}$.
+
+```python
+gap = pm.learn.development_accounting("""
+alpha = 0.33                                         # the capital share
+y = 0.25, KY = 0.8, h = 0.7                          # output per worker, capital-output ratio, human capital
+TFP = y / (KY^(alpha / (1 - alpha)) h)               # equation (6): the TFP term
+share_TFP = (1 / TFP) / (1 / TFP + 1 / (y / TFP))    # equation (8): the share of the gap due to TFP
+""")
+gap.check()
+```
+
+```python
+gap.steps()
+```
+
+This economy produces one quarter of U.S. output per worker. Its TFP term is 40 percent of the U.S. level, and TFP explains
+61 percent of the gap.
+
 ## D.9 Development accounting for your countries
 
 **Goal.** Compute equations (5) to (8) for every economy in one year, with labour measured per worker (the
 default) or per hour.
 
-The function keeps one year, computes the three terms of equation (5), divides by the U.S. values, and adds
+The function [`pm.facts.sources_of_income_gaps`](https://quarcs-lab.github.io/pymacro102/facts/sources_of_income_gaps.html) keeps one year,
+computes the three terms of equation (5), divides by the U.S. values, and adds
 the shares of equation (8). It drops Venezuela, whose PWT output after 2017 is not plausible (hyperinflation
-broke its price data), as in the chapters.
+broke its price data), as in the chapters. An economy with more output per worker than the United States has no gap, so the
+function gives it no shares. In the table, `capital` is the capital term, `schooling` is human capital, and
+`productivity` is the TFP term.
 
 ```python
-def dev_levels(year=2023, per="worker", alpha=ALPHA):
-    """Equations (5) and (6): output per worker, the capital term, human capital and TFP, in one year."""
-    d = pwt[(pwt["year"] == year) & (pwt["iso3"] != "VEN")].copy()
-    d["workers"] = d["emp"]
-    if per == "hour":
-        d["workers"] = d["emp"] * d["avh"]          # output per hour instead of per worker
-    d["y"] = d["rgdpo"] / d["workers"]
-    d["ky"] = (d["cn"] / d["cgdpo"]) ** (alpha / (1 - alpha))
-    d["h"] = d["hc"]
-    d["tfp"] = d["y"] / (d["ky"] * d["h"])
-    return d.dropna(subset=["y", "ky", "h", "tfp"])
-```
-
-```python
-def relative_to_us(d):
-    """Equations (7) and (8): each term relative to the United States, and the shares of the gap."""
-    d = d.copy()
-    us = d[d["iso3"] == "USA"].iloc[0]
-    for col in ["y", "ky", "h", "tfp"]:
-        d[col + "_rel"] = d[col] / us[col]
-    T, K, H = 1 / d["tfp_rel"], 1 / d["ky_rel"], 1 / d["h_rel"]
-    d["share_tfp"] = T / (T + K * H)
-    d["share_k"] = K / (K + H) * (1 - d["share_tfp"])
-    d["share_h"] = H / (K + H) * (1 - d["share_tfp"])
-    d.loc[d["iso3"] == "USA", ["share_tfp", "share_k", "share_h"]] = np.nan   # no gap with itself
-    return d
-
-def dev_accounting(year=2023, per="worker", alpha=ALPHA):
-    """Development accounting in one year: levels, ratios to the United States and shares."""
-    return relative_to_us(dev_levels(year, per, alpha))
-
-da = dev_accounting()
-print(len(da), "economies in 2023")
-mine = da[da["iso3"].isin(COUNTRIES)].set_index("country")
-mine[["y_rel", "ky_rel", "h_rel", "tfp_rel", "share_tfp", "share_k", "share_h"]].round(3)
+gaps = pm.facts.sources_of_income_gaps(countries)
+gaps.table()
 ```
 
 **Check.** Equation (7) says the three ratios multiply to the output ratio, and equation (8) says the three
 shares add up to one.
 
 ```python
-product = da["tfp_rel"] * da["ky_rel"] * da["h_rel"]
-print("Largest error in equation (7):", (product - da["y_rel"]).abs().max())
-print("Largest error in the shares:", (da["share_tfp"] + da["share_k"] + da["share_h"] - 1).abs().max())
+g = gaps.data
+print("Largest error in equation (7):", (g.capital * g.schooling * g.productivity - g.output).abs().max())
+print("Largest error in the shares:", (g.filter(like="share of").sum(axis=1, min_count=3) - 1).abs().max())
 ```
 
 ### Fig. 6: The three terms, relative to the United States
@@ -816,26 +654,10 @@ print("Largest error in the shares:", (da["share_tfp"] + da["share_k"] + da["sha
 **Goal.** See which term is furthest from the U.S. level in each of your economies.
 
 ```python
-TERMS = [("y_rel", "Output per worker, y", "black"), ("ky_rel", "Capital term, (K/Y)^(α/(1−α))", BLUE),
-         ("h_rel", "Human capital, h", TEAL), ("tfp_rel", "TFP term, A^(1/(1−α))", RUST)]
-
-def terms_figure(codes=tuple(COUNTRIES), year=2023, per="worker"):
-    """Fig. 6: the terms of equation (7) for the chosen economies, United States = 1."""
-    d = dev_accounting(year, per)
-    d = d[d["iso3"].isin(codes)].sort_values("y_rel")
-    fig = go.Figure()
-    for column, label, color in TERMS:
-        fig.add_trace(go.Bar(x=d["country"].str[:22], y=d[column].round(3), name=label, marker_color=color))
-    fig.add_hline(y=1, line_dash="dash", line_color=GRAY)
-    note = no_data_note(codes, d)
-    fig.update_layout(barmode="group", title=f"Development accounting per {per}, {year} (United States = 1){note}",
-                      yaxis_title="Ratio to the United States", legend=dict(orientation="h", y=-0.15))
-    if d[["y_rel", "ky_rel", "h_rel", "tfp_rel"]].max().max() < 2.4:
-        fig.update_yaxes(range=[0, 2.4])            # one fixed scale, unless an economy is far above it
-    return fig
-
-terms_figure()
+gaps.plot()
 ```
+
+For another year, write for example `year=1990` in the function. For output per hour, write `measure="hours"`.
 
 **Sources.** Data: [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/) (Feenstra, Inklaar and
 Timmer 2015), `rgdpo`, `cgdpo`, `cn`, `emp`, `avh` and `hc`.
@@ -860,23 +682,11 @@ Chart: inspired by the development accounting of Chapter 4 in Jones (2024),
 **Goal.** Look at all economies at once: plot the TFP share of each economy's gap, equation (8), against
 its output per worker.
 
-```python
-def share_scatter(codes=tuple(COUNTRIES), year=2023):
-    """Fig. 7: the TFP share of the income gap against output per worker, all economies."""
-    d = dev_accounting(year).dropna(subset=["share_tfp"])
-    d["group"] = np.where(d["iso3"].isin(codes), "Your economies", "Other economies")
-    d["label"] = np.where(d["iso3"].isin(codes), d["iso3"], "")
-    fig = px.scatter(d, x="y_rel", y="share_tfp", color="group", text="label", hover_name="country",
-                     log_x=True, range_x=[0.008, 12], range_y=[0, 1.05],
-                     color_discrete_map={"Your economies": RUST, "Other economies": BLUE},
-                     labels={"y_rel": "Output per worker (United States = 1, ratio scale)",
-                             "share_tfp": "Share of the gap due to TFP", "group": ""},
-                     title=f"In {year}, the poorer the economy, the larger the share of its gap due to TFP")
-    fig.update_traces(textposition="top center")
-    fig.update_xaxes(tickvals=[0.01, 0.03, 0.1, 0.3, 1, 3, 10])
-    return fig
+The graph named `"shares"` has one point for each economy. Your economies have another color, and the list under the graph
+marks any economy.
 
-share_scatter()
+```python
+gaps.plot("shares")
 ```
 
 **Sources.** Data: [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/) (Feenstra, Inklaar and
@@ -891,21 +701,19 @@ development accounting of Chapter 4 in Jones (2024),
 
 - In the 31 poorest economies, with less than a tenth of U.S. output per worker, TFP accounts for 70 to 90
   percent of the gap in most cases (the median is about 80 percent).
-- Economies richer than the United States (Ireland, Norway, Switzerland, Singapore, Qatar, Brunei) appear on
-  the right of 1. Their
-  "gaps" are negative, and the shares measure how much each term contributes to their *lead*.
-- Press play on the website: the cloud drifts up over time. TFP explains a larger share of income gaps in
-  2023 than in 1990, as Fig. 8 shows more clearly.
+- Six economies are richer than the United States (Ireland, Norway, Switzerland, Singapore, Qatar, Brunei). They have
+  no gap to explain, so they are not in the graph.
+- Draw the graph again for 1990, with `pm.facts.sources_of_income_gaps(countries, year=1990).plot("shares")`: most
+  points lie lower. TFP explains a larger share of income gaps in 2023 than in 1990, as Fig. 8 shows more clearly.
 
 **Your turn.** Compute the TFP share of the gap for Korea per worker and per hour in 2023. Why do they differ?
 
 **Show the answer.**
 
 ```python
-for per in ["worker", "hour"]:
-    d = dev_accounting(2023, per)
-    korea = d[d["iso3"] == "KOR"].iloc[0]
-    print(per, round(korea["y_rel"], 3), round(korea["share_tfp"], 3))
+for measure in ["workers", "hours"]:
+    korea = pm.facts.sources_of_income_gaps("South Korea", measure=measure).data.loc["South Korea"]
+    print(measure, round(korea["output"], 3), round(korea["share of productivity"], 3))
 ```
 
 Koreans work more hours a year than Americans, so Korea is further behind in output per hour than in output
@@ -920,47 +728,15 @@ Equation (8) gives a share for each economy. Two summary measures describe all e
 **Goal.** Follow the typical (median) shares of TFP, physical capital and human capital from 1970 to 2023,
 and the TFP shares of your economies.
 
+The median is taken over all economies with less output per worker than the United States. The table shows every tenth
+year, and the graph named `"over time"` shows all years. The dotted lines are the TFP shares of your economies.
+
 ```python
-rows = []
-for year in range(1970, 2024):
-    d = dev_accounting(year)
-    rows.append({"year": year, "economies": d["share_tfp"].count(), "TFP": d["share_tfp"].median(),
-                 "Physical capital": d["share_k"].median(), "Human capital": d["share_h"].median()})
-medians = pd.DataFrame(rows)
-medians.iloc[::10].round(3)
+gaps.table("medians", every=10)
 ```
 
 ```python
-def medians_figure(codes=tuple(COUNTRIES)):
-    """Fig. 8: median shares of the income gap, and the TFP share of the chosen economies."""
-    fig = go.Figure()
-    for column, color in [("TFP", RUST), ("Physical capital", BLUE), ("Human capital", TEAL)]:
-        fig.add_trace(go.Scatter(x=medians["year"], y=medians[column], mode="lines",
-                                 name=f"Median share: {column}", line=dict(color=color, width=3)))
-    for code in codes:
-        if code == "USA":
-            continue                                   # the United States has no gap with itself
-        path = []
-        for year in medians["year"]:
-            row = DA_PANEL[(DA_PANEL["iso3"] == code) & (DA_PANEL["year"] == year)]
-            path.append(row["share_tfp"].iloc[0] if len(row) else None)
-        fig.add_trace(go.Scatter(x=medians["year"], y=path, mode="lines",
-                                 line=dict(dash="dot", width=1.5, color=country_colors(codes)[NAMES[code]]),
-                                 name=f"TFP share: {NAMES[code][:24]}"))
-    fig.update_layout(title="TFP explains a growing share of income gaps", xaxis_title="Year",
-                      yaxis=dict(title="Share of the gap with the United States", range=[0, 1]))
-    return fig
-```
-
-The function reads the TFP shares of every economy and year from one panel, `DA_PANEL`, which we build once
-with `pd.concat`:
-
-```python
-frames = []
-for year in range(1970, 2024):
-    frames.append(dev_accounting(year)[["iso3", "year", "share_tfp"]])
-DA_PANEL = pd.concat(frames)
-medians_figure()
+gaps.plot("over time")
 ```
 
 **Sources.** Data: [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/) (Feenstra, Inklaar and
@@ -974,8 +750,8 @@ development accounting of Chapter 4 in Jones (2024),
 **What to notice.**
 
 - The median TFP share rose from about 0.44 in 1970 to about 0.71 in 2023. The shares of physical and
-  human capital fell. Part of this comes from the sample: 107 economies have data in 1970, and 142 from 1990
-  on. But the rise continues after 1990, when the sample is fixed.
+  human capital fell. Part of this comes from the sample: the median is taken over 102 economies in 1970, and over 130
+  to 139 from 1990 on. But the rise continues after 1990, when the sample hardly changes.
 - Schooling has spread to poor economies faster than income has: their human capital gaps narrowed, so a
   larger part of the remaining gap is a TFP gap.
 
@@ -993,18 +769,16 @@ $$
 A success of 1 means inputs explain all of the differences in income; a success of 0 means they explain none.
 Caunedo's code also reports the success of each input on its own.
 
-```python
-def success(d):
-    """Equation (9): the share of the variance of log output per worker explained by the inputs."""
-    var_y = np.log(d["y"]).var()
-    return {"economies": len(d),
-            "inputs": np.log(d["ky"] * d["h"]).var() / var_y,
-            "physical capital": np.log(d["ky"]).var() / var_y,
-            "human capital": np.log(d["h"]).var() / var_y}
+The list `"all"` gives the three terms for every economy. They are ratios to the United States. In logs, dividing by the
+U.S. value only subtracts the same number from every economy, so the variances do not change.
 
-result = success(dev_levels(2023))
-for key, value in result.items():
-    print(f"{key:>17}: {value:.3f}")
+```python
+world = pm.facts.sources_of_income_gaps("all").data
+logs = np.log(world[["output", "capital", "schooling", "productivity"]])
+print(len(world), "economies")
+print(f"success of the inputs: {(logs.capital + logs.schooling).var() / logs.output.var():.3f}")
+print("each term on its own:")
+(logs.var() / logs.output.var()).round(3)
 ```
 
 **What to notice.** Inputs explain only about 16 percent of the variance of log output per worker across 143
@@ -1016,10 +790,11 @@ $y^{KH} = k^{\alpha} h^{1-\alpha}$. That form credits physical capital for the c
 induces, as we discussed in Section D.8. We can compute it with our data too:
 
 ```python
-d = dev_levels(2023)
-k = d["cn"] / d["workers"]                          # capital per worker, current PPPs
-y_kh = k ** ALPHA * d["h"] ** (1 - ALPHA)
-print(f"Success with capital per worker (Chapter 4 form): {np.log(y_kh).var() / np.log(d['y']).var():.3f}")
+one_year = pwt[(pwt.year == 2023) & pwt.country.isin(world.index)]
+k = one_year.capital_now / one_year.workers                       # capital per worker, current PPPs
+y_kh = k ** 0.33 * one_year.human_capital ** 0.67
+y = one_year.output / one_year.workers
+print(f"Success with capital per worker (Chapter 4 form): {np.log(y_kh).var() / np.log(y).var():.3f}")
 ```
 
 The same data give a success of about 0.30 in the capital-per-worker form, twice the 0.16 of the capital–output
@@ -1031,7 +806,8 @@ form. How much "inputs" explain depends on whether capital that TFP induces is c
 
 ```python
 for year in [1990, 2010, 2023]:
-    print(year, round(success(dev_levels(year))["inputs"], 3))
+    logs = np.log(pm.facts.sources_of_income_gaps("all", year=year).data)
+    print(year, round((logs.capital + logs.schooling).var() / logs.output.var(), 3))
 ```
 
 The success of the inputs fell from about 0.21 in 1990 to about 0.14 in 2010, and was about 0.16 in 2023.
@@ -1053,45 +829,20 @@ Every accounting exercise rests on choices. Caunedo's code tests three of them, 
    $Y^{net} = Y \times (1 - \text{rents}/100)$, applied to both `rgdpo` and `cgdpo`. Like her, we then drop
    Ireland and Macao, whose GDP includes large foreign profits.
 
-The data on rents come from the World Bank. They end in 2021, and the data script carries each economy's last
-value forward to 2023.
+The data on rents come from the World Bank. They end in 2021, and the library carries each economy's last
+value forward to 2023. The largest rents in 2021, in percent of GDP, were in Iraq (43), the D.R. of the Congo (39) and
+the Congo (38).
 
-```python
-rents = pd.read_csv(DATA_URL + "nat_res_rents.csv")
-top = rents[rents["year"] == 2021].nlargest(5, "rents_pct")
-top["country"] = top["iso3"].map(NAMES)
-print(rents.shape[0], "rows. The largest rents in 2021, in percent of GDP:")
-top[["country", "rents_pct"]]
-```
-
-Each variant changes one step of `dev_levels`. Rather than write three new functions, we write one that
-takes the variant's name and changes the data before calling the same formulas.
-
-```python
-def dev_variant(year=2023, variant="per worker"):
-    """Development accounting levels, equations (5) and (6), under one of four variants."""
-    if variant == "per hour":
-        return dev_levels(year, per="hour")
-    d = dev_levels(year)
-    if variant == "labour shares":
-        d["ky"] = (d["cn"] / d["cgdpo"]) ** ((1 - d["labsh"]) / d["labsh"])
-    if variant == "net of rents":
-        d = d.merge(rents[rents["year"] == year][["iso3", "rents_pct"]], on="iso3")
-        d = d[~d["iso3"].isin(["IRL", "MAC"])]
-        d["y"] = d["y"] * (1 - d["rents_pct"] / 100)
-        d["ky"] = (d["cn"] / (d["cgdpo"] * (1 - d["rents_pct"] / 100))) ** (ALPHA / (1 - ALPHA))
-    d["tfp"] = d["y"] / (d["ky"] * d["h"])
-    return d.dropna(subset=["y", "ky", "h", "tfp"])
-
-VARIANTS = ["per worker", "per hour", "labour shares", "net of rents"]
-```
+The argument `measure` of `pm.facts.sources_of_income_gaps` chooses one of the three variants: `"hours"`, `"labor shares"`
+or `"without natural resources"`. The default is `"workers"`.
 
 **A first look at the labour shares.** Before using them, sort them and look at the extremes:
 
 ```python
-shares_2023 = pwt[pwt["year"] == 2023][["country", "labsh"]].dropna().sort_values("labsh")
-print(shares_2023.head(5).to_string(index=False))
-print("Median labour share:", round(shares_2023["labsh"].median(), 3))
+table = pm.data("countries")
+shares_2023 = table[table.year == 2023][["country", "labor_share"]].dropna().sort_values("labor_share")
+print("Median labour share, in percent:", round(shares_2023.labor_share.median(), 1))
+shares_2023.head()
 ```
 
 The median labour share is about 0.52, so the median capital share is about 0.48, well above our 0.33. And in
@@ -1102,14 +853,13 @@ differences in $K/Y$ become huge differences in the capital term.
 ### The four variants side by side
 
 ```python
-rows = []
-for variant in VARIANTS:
-    d = relative_to_us(dev_variant(2023, variant))
-    s = success(d)
-    rows.append({"variant": variant, "economies": s["economies"], "success of inputs": s["inputs"],
-                 "median TFP share": d["share_tfp"].median()})
-robust = pd.DataFrame(rows).set_index("variant")
-robust.round(3)
+rows = {}
+for measure in ["workers", "hours", "labor shares", "without natural resources"]:
+    variant = pm.facts.sources_of_income_gaps("all", measure=measure).data
+    logs = np.log(variant[["output", "capital", "schooling"]])
+    rows[measure] = {"economies": len(variant), "success of inputs": (logs.capital + logs.schooling).var() / logs.output.var(),
+                     "median TFP share": variant["share of productivity"].median()}
+pd.DataFrame.from_dict(rows, orient="index").round(3)
 ```
 
 **What to notice.**
@@ -1127,17 +877,7 @@ robust.round(3)
 **Goal.** Check whether the rise of the TFP share over time (Fig. 8) survives the other variants.
 
 ```python
-rows = []
-for year in range(1990, 2024):
-    for variant in VARIANTS:
-        d = relative_to_us(dev_variant(year, variant))
-        rows.append({"year": year, "variant": variant, "median_tfp_share": d["share_tfp"].median()})
-over_time = pd.DataFrame(rows)
-fig = px.line(over_time, x="year", y="median_tfp_share", color="variant",
-              color_discrete_sequence=[RUST, BLUE, GRAY, GREEN], range_y=[0, 1],
-              labels={"year": "Year", "median_tfp_share": "Median share of the gap due to TFP", "variant": ""},
-              title="The rise of the TFP share holds per worker, per hour and net of resource rents")
-fig
+gaps.plot("measures")
 ```
 
 **Sources.** Data: [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/) (Feenstra, Inklaar and
@@ -1151,8 +891,7 @@ development accounting of Chapter 4 in Jones (2024),
 [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)
 
 **What to notice.** All four lines rise over time. The three variants with a common $\alpha$ stay close
-together; the labour-share line lies above them, for the reason above. Click a name in the legend to hide or
-show a line.
+together; the labour-share line lies above them, for the reason above.
 
 **Your turn.** How does removing natural-resource rents change Nigeria's numbers in 2023? Compare its output
 per worker relative to the United States and its TFP share with and without the adjustment.
@@ -1160,10 +899,9 @@ per worker relative to the United States and its TFP share with and without the 
 **Show the answer.**
 
 ```python
-for variant in ["per worker", "net of rents"]:
-    d = relative_to_us(dev_variant(2023, variant))
-    nigeria = d[d["iso3"] == "NGA"].iloc[0]
-    print(variant, round(nigeria["y_rel"], 3), round(nigeria["share_tfp"], 3))
+for measure in ["workers", "without natural resources"]:
+    nigeria = pm.facts.sources_of_income_gaps("Nigeria", measure=measure).data.loc["Nigeria"]
+    print(measure, round(nigeria["output"], 3), round(nigeria["share of productivity"], 3))
 ```
 
 Nigeria's oil rents are a sizeable share of its GDP. Removing them lowers its output per worker relative to
@@ -1181,18 +919,18 @@ the United States, and with it the TFP term, so its TFP share rises slightly.
   they bring to work. Hendricks and Schoellman (2023) measure skills with the wage gains of migrants and find a
   larger role for human capital.
 - **Regions.** The Growth Atlas also aggregates economies into regions, weighting each economy's growth by its
-  GDP. Try it with `groupby("region")` and a weighted average.
+  GDP. Our functions also take the name of a region, such as `pm.facts.sources_of_growth("South Asia")`, and show each
+  of its economies.
 
 ### Common errors and how to fix them
 
 | Error or symptom | What it usually means | What to do |
 |---|---|---|
-| `KeyError: 'XYZ'` | a country code that is not in PWT | print `NAMES` and copy the exact three-letter code |
-| a panel is missing in Fig. 4 | the economy lacks hours or human capital for the chosen labour measure | switch the labour measure back to persons engaged |
-| `IndexError: single positional indexer is out-of-bounds` | the United States has no data in that year or variant | choose a year with U.S. data; every year from 1970 works |
-| a growth rate of hundreds of percent | a break in a series (a war, a new country, a currency reform) | look at the levels with `pwt[pwt["iso3"] == code]` |
+| `There is no country 'XYZ' in the data` | a name that is not in PWT | print the names of Section D.3 and copy the exact one |
+| a country is missing in Fig. 4 | the economy lacks hours or human capital for the chosen labour measure | write `measure="workers"` again |
+| a growth rate of hundreds of percent | a break in a series (a war, a new country, a currency reform) | look at the levels with `pwt[pwt.country == "..."]` |
 | a success of the inputs above 1 | labour shares near 0, which make the capital term very large | read Section D.11 before interpreting it |
-| Venezuela looks a hundred times poorer than its neighbours | PWT prices broke during hyperinflation | the notebook drops Venezuela from development accounting |
+| Venezuela looks a hundred times poorer than its neighbours | PWT prices broke during hyperinflation | the library drops Venezuela from development accounting |
 
 ## Concluding remarks
 

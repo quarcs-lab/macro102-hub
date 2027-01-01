@@ -1396,7 +1396,7 @@
     "take logs to show why a ratio scale draws constant growth as a straight line, and derive the exact doubling time and the Rule of 70 from it;",
     "derive the formula for the average annual growth rate between any two years, explain why it is a geometric mean, and compute it from data;",
     "derive the rules for the growth rates of products, ratios and powers from logarithms, apply them to the Cobb-Douglas production function, and read their comparative statics;",
-    "reshape, filter, combine and summarize data tables with pandas, and draw line charts, scatter plots and step charts with Plotly Express;",
+    "type the growth rule as an equation in Python, and draw a model or real data in one line of code with pymacro102, the Python library of this book;",
     "go beyond the textbook's countries: pick any of about 170 countries and compare data from two sources."
    ],
    "question": "How does a modest growth rate, kept up year after year, turn into very large differences in living standards, and how do we measure and combine growth rates?",
@@ -1599,11 +1599,19 @@
      "kind": "code"
     },
     {
-     "id": "the-model-as-functions",
-     "title": "The model as functions",
+     "id": "type-the-model",
+     "title": "Type the model",
      "level": 3,
      "parent": "Model in code",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch03-an-overview-of-long-run-economic-growth.html#the-model-as-functions",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch03-an-overview-of-long-run-economic-growth.html#type-the-model",
+     "kind": "code"
+    },
+    {
+     "id": "the-model-in-one-line",
+     "title": "The model in one line",
+     "level": 3,
+     "parent": "Model in code",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch03-an-overview-of-long-run-economic-growth.html#the-model-in-one-line",
      "kind": "code"
     },
     {
@@ -2036,7 +2044,7 @@
     "read the comparative statics of the equilibrium as elasticities: what more capital, more workers or higher productivity do to output, the wage and the rental price;",
     "derive the development-accounting split of an income gap into a capital part and a TFP part, and compare the model's predictions with data on 111 countries;",
     "measure total factor productivity (TFP) as the part of income the model cannot explain with capital;",
-    "write Python functions with several arguments, combine Plotly Express charts with model curves, and select, filter and summarize rows of a large data table with pandas."
+    "type the model as equations in Python, solve it and draw it in one line of code with pymacro102, the Python library of this book, and compare countries in a data table with pandas."
    ],
    "question": "Why does a worker in a rich country produce many times more than a worker in a poor one?",
    "answer": "More machines per worker raise output, but with diminishing returns, so most of the gap between rich and poor countries comes from how well they combine their inputs: total factor productivity (TFP).",
@@ -2233,11 +2241,19 @@
      "kind": "code"
     },
     {
-     "id": "the-model-as-functions",
-     "title": "The model as functions",
+     "id": "type-the-model",
+     "title": "Type the model",
      "level": 3,
      "parent": "Model in code",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch04-a-model-of-production.html#the-model-as-functions",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch04-a-model-of-production.html#type-the-model",
+     "kind": "code"
+    },
+    {
+     "id": "the-model-in-one-line",
+     "title": "The model in one line",
+     "level": 3,
+     "parent": "Model in code",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch04-a-model-of-production.html#the-model-in-one-line",
      "kind": "code"
     },
     {
@@ -2455,73 +2471,43 @@
      "figure": "Fig. 3: The S&P 500 stock price index",
      "section": "Capital income and the stock market",
      "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch04-a-model-of-production.html#fig.-3-the-sp-500-stock-price-index",
-     "note": "Data: [OECD, Main Economic Indicators, total share prices for all shares, via FRED](https://fred.stlouisfed.org/series/SPASTT01USM661N) (series `SPASTT01{CC}M661N`, where `{CC}` is the country code; the link opens the U.S. series), deflated by the [Bank for International Settlements, long series on consumer prices](https://data.bis.org/topics/CPI); the S&P 500 line as in Fig. 3: Robert Shiller, [U.S. stock market data](http://www.econ.yale.edu/~shiller/data.htm) (S&P composite index), read from the [datahub.io copy](https://github.com/datasets/s-and-p-500) up to August 2023 and extended with [S&P Dow Jones Indices, S&P 500 (`SP500`), via FRED](https://fred.stlouisfed.org/series/SP500); deflated by the [U.S. Bureau of Labor Statistics, Consumer Price Index for All Urban Consumers (`CPIAUCNS`), via FRED](https://fred.stlouisfed.org/series/CPIAUCNS). Regions for the website menu: [World Bank country and lending groups](https://datahelpdesk.worldbank.org/knowledgebase/articles/906519-world-bank-country-and-lending-groups).",
+     "note": "Data: [OECD, Main Economic Indicators, total share prices for all shares, via FRED](https://fred.stlouisfed.org/series/SPASTT01USM661N) (series `SPASTT01{CC}M661N`, where `{CC}` is the country code; the link opens the U.S. series), deflated by the [Bank for International Settlements, long series on consumer prices](https://data.bis.org/topics/CPI); the S&P 500 in the notes below: as in Fig. 3.",
      "files": []
     },
     {
      "figure": "Fig. 4: Predicted per capita GDP in the production model",
      "section": "Comparing the model with the data",
      "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch04-a-model-of-production.html#fig.-4-predicted-per-capita-gdp-in-the-production-model",
-     "note": "Data: [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/), Groningen Growth and Development Centre ([DOI 10.34894/FABVLR](https://doi.org/10.34894/FABVLR)), variables `rgdpo` (real GDP), `pop` (population) and `csh_i` (investment share); cite as Feenstra, Inklaar and Timmer (2015), [\"The Next Generation of the Penn World Table\"](https://doi.org/10.1257/aer.20130954), *American Economic Review* 105(10). Capital per person is our own perpetual-inventory estimate from PWT investment, and TFP is computed from it. The curve is the model's prediction, $y^* = k^{1/3}$. Bolivia (the ringed point, in the legend): the same [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/) data, also in [`data/ch04/pwt_production.csv`](https://github.com/quarcs-lab/macro102-site/blob/main/data/ch04/pwt_production.csv).",
-     "files": [
-      {
-       "path": "data/ch04/pwt_production.csv",
-       "csv": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch04/pwt_production.csv",
-       "github": "https://github.com/quarcs-lab/macro102-site/blob/main/data/ch04/pwt_production.csv"
-      }
-     ]
+     "note": "Data: [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/), Groningen Growth and Development Centre ([DOI 10.34894/FABVLR](https://doi.org/10.34894/FABVLR)), variables `rgdpo` (real GDP), `pop` (population) and `csh_i` (investment share); cite as Feenstra, Inklaar and Timmer (2015), [\"The Next Generation of the Penn World Table\"](https://doi.org/10.1257/aer.20130954), *American Economic Review* 105(10). Capital per person is our own perpetual-inventory estimate from PWT investment, and TFP is computed from it. The prediction of the model is $y^* = k^{1/3}$.",
+     "files": []
     },
     {
      "figure": "Fig. 5: The model's prediction for per capita GDP",
      "section": "Comparing the model with the data",
      "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch04-a-model-of-production.html#fig.-5-the-models-prediction-for-per-capita-gdp",
-     "note": "Data: [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/), Groningen Growth and Development Centre ([DOI 10.34894/FABVLR](https://doi.org/10.34894/FABVLR)), variables `rgdpo` (real GDP), `pop` (population) and `csh_i` (investment share); cite as Feenstra, Inklaar and Timmer (2015), [\"The Next Generation of the Penn World Table\"](https://doi.org/10.1257/aer.20130954), *American Economic Review* 105(10). Capital per person is our own perpetual-inventory estimate from PWT investment, and TFP is computed from it. Bolivia (the ringed point, in the legend): the same [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/) data, also in [`data/ch04/pwt_production.csv`](https://github.com/quarcs-lab/macro102-site/blob/main/data/ch04/pwt_production.csv).",
-     "files": [
-      {
-       "path": "data/ch04/pwt_production.csv",
-       "csv": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch04/pwt_production.csv",
-       "github": "https://github.com/quarcs-lab/macro102-site/blob/main/data/ch04/pwt_production.csv"
-      }
-     ]
+     "note": "Data: [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/), Groningen Growth and Development Centre ([DOI 10.34894/FABVLR](https://doi.org/10.34894/FABVLR)), variables `rgdpo` (real GDP), `pop` (population) and `csh_i` (investment share); cite as Feenstra, Inklaar and Timmer (2015), [\"The Next Generation of the Penn World Table\"](https://doi.org/10.1257/aer.20130954), *American Economic Review* 105(10). Capital per person is our own perpetual-inventory estimate from PWT investment, and TFP is computed from it.",
+     "files": []
     },
     {
      "figure": "Fig. 6: The U.S. and Chinese production functions",
      "section": "Total factor productivity",
      "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch04-a-model-of-production.html#fig.-6-the-u.s.-and-chinese-production-functions",
-     "note": "Data: [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/), Groningen Growth and Development Centre ([DOI 10.34894/FABVLR](https://doi.org/10.34894/FABVLR)), variables `rgdpo` (real GDP), `pop` (population) and `csh_i` (investment share); cite as Feenstra, Inklaar and Timmer (2015), [\"The Next Generation of the Penn World Table\"](https://doi.org/10.1257/aer.20130954), *American Economic Review* 105(10). Capital per person is our own perpetual-inventory estimate from PWT investment, and TFP is computed from it. Bolivia (the last step of the slider): the same [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/) data, also in [`data/ch04/pwt_production.csv`](https://github.com/quarcs-lab/macro102-site/blob/main/data/ch04/pwt_production.csv).",
-     "files": [
-      {
-       "path": "data/ch04/pwt_production.csv",
-       "csv": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch04/pwt_production.csv",
-       "github": "https://github.com/quarcs-lab/macro102-site/blob/main/data/ch04/pwt_production.csv"
-      }
-     ]
+     "note": "Data: [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/), Groningen Growth and Development Centre ([DOI 10.34894/FABVLR](https://doi.org/10.34894/FABVLR)), variables `rgdpo` (real GDP), `pop` (population) and `csh_i` (investment share); cite as Feenstra, Inklaar and Timmer (2015), [\"The Next Generation of the Penn World Table\"](https://doi.org/10.1257/aer.20130954), *American Economic Review* 105(10). Capital per person is our own perpetual-inventory estimate from PWT investment, and TFP is computed from it.",
+     "files": []
     },
     {
      "figure": "Fig. 7: Measuring TFP so the model fits exactly",
      "section": "Total factor productivity",
      "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch04-a-model-of-production.html#fig.-7-measuring-tfp-so-the-model-fits-exactly",
-     "note": "Data: [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/), Groningen Growth and Development Centre ([DOI 10.34894/FABVLR](https://doi.org/10.34894/FABVLR)), variables `rgdpo` (real GDP), `pop` (population) and `csh_i` (investment share); cite as Feenstra, Inklaar and Timmer (2015), [\"The Next Generation of the Penn World Table\"](https://doi.org/10.1257/aer.20130954), *American Economic Review* 105(10). Capital per person is our own perpetual-inventory estimate from PWT investment, and TFP is computed from it. Bolivia (the ringed point, in the legend): the same [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/) data, also in [`data/ch04/pwt_production.csv`](https://github.com/quarcs-lab/macro102-site/blob/main/data/ch04/pwt_production.csv).",
-     "files": [
-      {
-       "path": "data/ch04/pwt_production.csv",
-       "csv": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch04/pwt_production.csv",
-       "github": "https://github.com/quarcs-lab/macro102-site/blob/main/data/ch04/pwt_production.csv"
-      }
-     ]
+     "note": "Data: [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/), Groningen Growth and Development Centre ([DOI 10.34894/FABVLR](https://doi.org/10.34894/FABVLR)), variables `rgdpo` (real GDP), `pop` (population) and `csh_i` (investment share); cite as Feenstra, Inklaar and Timmer (2015), [\"The Next Generation of the Penn World Table\"](https://doi.org/10.1257/aer.20130954), *American Economic Review* 105(10). Capital per person is our own perpetual-inventory estimate from PWT investment, and TFP is computed from it.",
+     "files": []
     },
     {
      "figure": "Fig. 8: Per capita GDP in China and Russia",
      "section": "Reform and growth: China and Russia",
      "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch04-a-model-of-production.html#fig.-8-per-capita-gdp-in-china-and-russia",
-     "note": "Data: [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/), Groningen Growth and Development Centre ([DOI 10.34894/FABVLR](https://doi.org/10.34894/FABVLR)), variables `rgdpo` (real GDP), `pop` (population) and `csh_i` (investment share); cite as Feenstra, Inklaar and Timmer (2015), [\"The Next Generation of the Penn World Table\"](https://doi.org/10.1257/aer.20130954), *American Economic Review* 105(10). GDP per person is `rgdpo` / `pop`, in 2021 dollars. Regions for the website menu: [World Bank country and lending groups](https://datahelpdesk.worldbank.org/knowledgebase/articles/906519-world-bank-country-and-lending-groups). Bolivia (in the legend of every menu entry): the same [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/) data, also in [`data/ch04/pwt_production.csv`](https://github.com/quarcs-lab/macro102-site/blob/main/data/ch04/pwt_production.csv).",
-     "files": [
-      {
-       "path": "data/ch04/pwt_production.csv",
-       "csv": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch04/pwt_production.csv",
-       "github": "https://github.com/quarcs-lab/macro102-site/blob/main/data/ch04/pwt_production.csv"
-      }
-     ]
+     "note": "Data: [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/), Groningen Growth and Development Centre ([DOI 10.34894/FABVLR](https://doi.org/10.34894/FABVLR)), variables `rgdpo` (real GDP), `pop` (population) and `csh_i` (investment share); cite as Feenstra, Inklaar and Timmer (2015), [\"The Next Generation of the Penn World Table\"](https://doi.org/10.1257/aer.20130954), *American Economic Review* 105(10). GDP per person is `rgdpo` / `pop`, in 2021 dollars.",
+     "files": []
     }
    ],
    "data_files": [
@@ -2676,7 +2662,7 @@
     "derive how fast an economy grows on its way to the steady state, and how population growth changes the model;",
     "run experiments: a higher investment rate, a higher depreciation rate, faster population growth, or an earthquake that destroys capital;",
     "use the principle of transition dynamics to read cross-country data on growth and investment;",
-    "write short Python functions, draw interactive figures with Plotly, and work with data tables in pandas."
+    "type the model as equations in Python, run an experiment with one line of code, and draw real data with pymacro102, the Python library of this book."
    ],
    "question": "Where does an economy's capital come from, and can piling up capital make a country rich forever?",
    "answer": "Capital per person grows while new investment is larger than the capital that wears out, and it stops growing when the two are equal. That resting point is the steady state.",
@@ -2851,11 +2837,19 @@
      "kind": "code"
     },
     {
-     "id": "the-model-as-functions",
-     "title": "The model as functions",
+     "id": "type-the-model",
+     "title": "Type the model",
      "level": 3,
      "parent": "Model in code",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch05-the-solow-growth-model.html#the-model-as-functions",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch05-the-solow-growth-model.html#type-the-model",
+     "kind": "code"
+    },
+    {
+     "id": "the-model-in-one-line",
+     "title": "The model in one line",
+     "level": 3,
+     "parent": "Model in code",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch05-the-solow-growth-model.html#the-model-in-one-line",
      "kind": "code"
     },
     {
@@ -2864,14 +2858,6 @@
      "level": 3,
      "parent": "Model in code",
      "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch05-the-solow-growth-model.html#checking-the-key-results",
-     "kind": "code"
-    },
-    {
-     "id": "drawing-tools",
-     "title": "Drawing tools",
-     "level": 3,
-     "parent": "Model in code",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch05-the-solow-growth-model.html#drawing-tools",
      "kind": "code"
     },
     {
@@ -3095,7 +3081,7 @@
     {
      "title": "Fig. 5: Output after an increase in the investment rate",
      "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch05-the-solow-growth-model.html#fig.-5-output-after-an-increase-in-the-investment-rate",
-     "goal": "Follow output per person year by year after the investment rate rises in 2030.",
+     "goal": "Follow output per person year by year after the investment rate rises in year 0.",
      "section": "Experiments: more investment, faster depreciation"
     },
     {
@@ -3107,7 +3093,7 @@
     {
      "title": "Fig. 7: Output after an increase in the depreciation rate",
      "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch05-the-solow-growth-model.html#fig.-7-output-after-an-increase-in-the-depreciation-rate",
-     "goal": "Follow output per person year by year after the depreciation rate rises in 2030. We reuse",
+     "goal": "Follow output per person year by year after the depreciation rate rises in year 0.",
      "section": "Experiments: more investment, faster depreciation"
     },
     {
@@ -3143,7 +3129,7 @@
     {
      "title": "Fig. 13: Output per person after an earthquake",
      "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch05-the-solow-growth-model.html#fig.-13-output-per-person-after-an-earthquake",
-     "goal": "Follow the recovery year by year. We reuse `simulate`, now with a `destroyed` share of capital in 2030.",
+     "goal": "Follow the recovery year by year, after the earthquake of Fig. 12.",
      "section": "A disaster: the earthquake"
     }
    ],
@@ -3152,53 +3138,29 @@
      "figure": "Fig. 3: Explaining capital across countries",
      "section": "Does the model fit the data?",
      "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch05-the-solow-growth-model.html#fig.-3-explaining-capital-across-countries",
-     "note": "Data: [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/), Groningen Growth and Development Centre ([DOI 10.34894/FABVLR](https://doi.org/10.34894/FABVLR)), variables `csh_i` (investment share) and `rgdpo` (real GDP); cite as Feenstra, Inklaar and Timmer (2015), [\"The Next Generation of the Penn World Table\"](https://doi.org/10.1257/aer.20130954), *American Economic Review* 105(10). Capital is our own perpetual-inventory estimate from PWT investment, with 5 percent depreciation. The straight line is the Solow model's prediction, $K/Y = s/d$. Bolivia (the ringed point, in the legend): the same [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/) data, also in [`data/ch05/fig5-3.csv`](https://github.com/quarcs-lab/macro102-site/blob/main/data/ch05/fig5-3.csv).",
-     "files": [
-      {
-       "path": "data/ch05/fig5-3.csv",
-       "csv": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch05/fig5-3.csv",
-       "github": "https://github.com/quarcs-lab/macro102-site/blob/main/data/ch05/fig5-3.csv"
-      }
-     ]
+     "note": "Data: [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/), Groningen Growth and Development Centre ([DOI 10.34894/FABVLR](https://doi.org/10.34894/FABVLR)), variables `csh_i` (investment share) and `rgdpo` (real GDP); cite as Feenstra, Inklaar and Timmer (2015), [\"The Next Generation of the Penn World Table\"](https://doi.org/10.1257/aer.20130954), *American Economic Review* 105(10). Capital is our own perpetual-inventory estimate from PWT investment, with 5 percent depreciation. The straight line is the Solow model's prediction, $K/Y = s/d$.",
+     "files": []
     },
     {
      "figure": "Fig. 8: Growth rates in the OECD",
      "section": "Transition dynamics in the data",
      "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch05-the-solow-growth-model.html#fig.-8-growth-rates-in-the-oecd",
-     "note": "Data: [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/), Groningen Growth and Development Centre ([DOI 10.34894/FABVLR](https://doi.org/10.34894/FABVLR)), variables `rgdpo` (real GDP) and `pop` (population); GDP per person is `rgdpo` / `pop`, in 2021 dollars; cite as Feenstra, Inklaar and Timmer (2015), [\"The Next Generation of the Penn World Table\"](https://doi.org/10.1257/aer.20130954), *American Economic Review* 105(10). OECD membership and accession years: [OECD, Members and partners](https://www.oecd.org/en/about/members-partners.html). Bolivia (the ringed point, in the legend; not an OECD member and not in the fitted lines): the same [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/) data, also in [`data/ch05/pwt_panel.csv`](https://github.com/quarcs-lab/macro102-site/blob/main/data/ch05/pwt_panel.csv).",
-     "files": [
-      {
-       "path": "data/ch05/pwt_panel.csv",
-       "csv": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch05/pwt_panel.csv",
-       "github": "https://github.com/quarcs-lab/macro102-site/blob/main/data/ch05/pwt_panel.csv"
-      }
-     ]
+     "note": "Data: [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/), Groningen Growth and Development Centre ([DOI 10.34894/FABVLR](https://doi.org/10.34894/FABVLR)), variables `rgdpo` (real GDP) and `pop` (population); GDP per person is `rgdpo` / `pop`, in 2021 dollars; cite as Feenstra, Inklaar and Timmer (2015), [\"The Next Generation of the Penn World Table\"](https://doi.org/10.1257/aer.20130954), *American Economic Review* 105(10). OECD membership and accession years: [OECD, Members and partners](https://www.oecd.org/en/about/members-partners.html).",
+     "files": []
     },
     {
      "figure": "Fig. 9: Growth rates around the world",
      "section": "Transition dynamics in the data",
      "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch05-the-solow-growth-model.html#fig.-9-growth-rates-around-the-world",
-     "note": "Data: [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/), Groningen Growth and Development Centre ([DOI 10.34894/FABVLR](https://doi.org/10.34894/FABVLR)), variables `rgdpo` (real GDP) and `pop` (population); GDP per person is `rgdpo` / `pop`, in 2021 dollars; cite as Feenstra, Inklaar and Timmer (2015), [\"The Next Generation of the Penn World Table\"](https://doi.org/10.1257/aer.20130954), *American Economic Review* 105(10). Bolivia (the ringed point, in the legend): the same [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/) data, also in [`data/ch05/pwt_panel.csv`](https://github.com/quarcs-lab/macro102-site/blob/main/data/ch05/pwt_panel.csv).",
-     "files": [
-      {
-       "path": "data/ch05/pwt_panel.csv",
-       "csv": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch05/pwt_panel.csv",
-       "github": "https://github.com/quarcs-lab/macro102-site/blob/main/data/ch05/pwt_panel.csv"
-      }
-     ]
+     "note": "Data: [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/), Groningen Growth and Development Centre ([DOI 10.34894/FABVLR](https://doi.org/10.34894/FABVLR)), variables `rgdpo` (real GDP) and `pop` (population); GDP per person is `rgdpo` / `pop`, in 2021 dollars; cite as Feenstra, Inklaar and Timmer (2015), [\"The Next Generation of the Penn World Table\"](https://doi.org/10.1257/aer.20130954), *American Economic Review* 105(10).",
+     "files": []
     },
     {
      "figure": "Fig. 10: Investment in South Korea and the Philippines",
      "section": "Transition dynamics in the data",
      "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch05-the-solow-growth-model.html#fig.-10-investment-in-south-korea-and-the-philippines",
-     "note": "Data: [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/), Groningen Growth and Development Centre ([DOI 10.34894/FABVLR](https://doi.org/10.34894/FABVLR)), variable `csh_i` (investment as a share of GDP); cite as Feenstra, Inklaar and Timmer (2015), [\"The Next Generation of the Penn World Table\"](https://doi.org/10.1257/aer.20130954), *American Economic Review* 105(10). Regions for the website menu: [World Bank country and lending groups](https://datahelpdesk.worldbank.org/knowledgebase/articles/906519-world-bank-country-and-lending-groups). Bolivia (in the legend of every menu entry): the same [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/) data, also in [`data/ch05/pwt_panel.csv`](https://github.com/quarcs-lab/macro102-site/blob/main/data/ch05/pwt_panel.csv).",
-     "files": [
-      {
-       "path": "data/ch05/pwt_panel.csv",
-       "csv": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch05/pwt_panel.csv",
-       "github": "https://github.com/quarcs-lab/macro102-site/blob/main/data/ch05/pwt_panel.csv"
-      }
-     ]
+     "note": "Data: [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/), Groningen Growth and Development Centre ([DOI 10.34894/FABVLR](https://doi.org/10.34894/FABVLR)), variable `csh_i` (investment as a share of GDP); cite as Feenstra, Inklaar and Timmer (2015), [\"The Next Generation of the Penn World Table\"](https://doi.org/10.1257/aer.20130954), *American Economic Review* 105(10).",
+     "files": []
     }
    ],
    "data_files": [
@@ -3349,8 +3311,8 @@
     "read the comparative statics as growth effects and level effects, including the hump-shaped effect of the research share, and run experiments with the Romer model and the combined Solow–Romer model;",
     "derive the combined model's growth rate $\\tfrac{3}{2}\\gamma\\bar{n}$, its capital-output ratio and its level, and derive the growth-accounting decomposition;",
     "read long-run data on commodity prices, U.S. growth and growth accounting;",
-    "simulate a model year by year with a `for` loop, draw ratio-scale charts in Plotly, and compute growth rates over periods with pandas;",
-    "go beyond the textbook's data: compare 40 commodities and 185 countries with a picker of your own."
+    "type both models as equations in Python, and run an experiment with one line of code, with pymacro102, the Python library of this book;",
+    "go beyond the textbook's data: compare any of 40 commodities and 185 countries."
    ],
    "question": "Capital alone cannot sustain growth. What can keep income per person rising decade after decade?",
    "answer": "New ideas: because an idea is nonrival, it raises the output of every worker at once, so a research workforce that keeps growing keeps income per person growing.",
@@ -3590,11 +3552,19 @@
      "kind": "code"
     },
     {
-     "id": "the-model-as-functions",
-     "title": "The model as functions",
+     "id": "type-the-two-models",
+     "title": "Type the two models",
      "level": 3,
      "parent": "Model in code",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch06-growth-and-ideas.html#the-model-as-functions",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch06-growth-and-ideas.html#type-the-two-models",
+     "kind": "code"
+    },
+    {
+     "id": "the-models-in-one-line",
+     "title": "The models in one line",
+     "level": 3,
+     "parent": "Model in code",
+     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch06-growth-and-ideas.html#the-models-in-one-line",
      "kind": "code"
     },
     {
@@ -3603,14 +3573,6 @@
      "level": 3,
      "parent": "Model in code",
      "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch06-growth-and-ideas.html#checking-the-key-results",
-     "kind": "code"
-    },
-    {
-     "id": "drawing-and-data-tools",
-     "title": "Drawing and data tools",
-     "level": 3,
-     "parent": "Model in code",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch06-growth-and-ideas.html#drawing-and-data-tools",
      "kind": "code"
     },
     {
@@ -3774,13 +3736,13 @@
     {
      "title": "Fig. 3: A rise in research productivity",
      "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch06-growth-and-ideas.html#fig.-3-a-rise-in-research-productivity",
-     "goal": "Run the first experiment: in 2050, research productivity $\\bar{z}$ rises permanently, for",
+     "goal": "Run the first experiment: in year 0, research productivity $\\bar{z}$ rises permanently, for",
      "section": "The Romer model: growth from ideas"
     },
     {
      "title": "Fig. 4: A rise in the research share",
      "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch06-growth-and-ideas.html#fig.-4-a-rise-in-the-research-share",
-     "goal": "Run the second experiment: in 2050 the economy permanently puts a larger share",
+     "goal": "Run the second experiment: in year 0 the economy permanently puts a larger share",
      "section": "The Romer model: growth from ideas"
     },
     {
@@ -3827,34 +3789,22 @@
      "figure": "Fig. 5: The real price of industrial commodities",
      "section": "Ideas and growth in the data",
      "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch06-growth-and-ideas.html#fig.-5-the-real-price-of-industrial-commodities",
-     "note": "Data: Jacks (2019), [\"From Boom to Bust: A Typology of Real Commodity Prices in the Long Run\"](https://doi.org/10.1007/s11698-018-0173-5), *Cliometrica* 13(2), data file \"Real commodity prices, 1850–2020\" ([archived copy of the author's data page](https://web.archive.org/web/20221007161341/http://www.sfu.ca/~djacks/data/boombust/)), for 1900–2020; extended to 2025 with the [World Bank, Commodity Price Data (The Pink Sheet)](https://www.worldbank.org/en/research/commodity-markets), deflated by the [U.S. Bureau of Labor Statistics, Consumer Price Index for All Urban Consumers (`CPIAUCSL`), via FRED](https://fred.stlouisfed.org/series/CPIAUCSL); the World Bank extension covers 30 of the 40 commodities. Bolivia (one legend entry, a proxy): the same world prices of its main export commodities, natural gas, zinc, silver, tin, lead, gold and beef (see [INE, foreign trade statistics](https://www.ine.gob.bo/)); Bolivia has no series of its own in this chart.",
+     "note": "Data: Jacks (2019), [\"From Boom to Bust: A Typology of Real Commodity Prices in the Long Run\"](https://doi.org/10.1007/s11698-018-0173-5), *Cliometrica* 13(2), data file \"Real commodity prices, 1850–2020\" ([archived copy of the author's data page](https://web.archive.org/web/20221007161341/http://www.sfu.ca/~djacks/data/boombust/)), for 1900–2020; extended to 2025 with the [World Bank, Commodity Price Data (The Pink Sheet)](https://www.worldbank.org/en/research/commodity-markets), deflated by the [U.S. Bureau of Labor Statistics, Consumer Price Index for All Urban Consumers (`CPIAUCSL`), via FRED](https://fred.stlouisfed.org/series/CPIAUCSL); the World Bank extension covers 30 of the 40 commodities.",
      "files": []
     },
     {
      "figure": "Fig. 6: A slowdown in U.S. economic growth?",
      "section": "Ideas and growth in the data",
      "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch06-growth-and-ideas.html#fig.-6-a-slowdown-in-u.s.-economic-growth",
-     "note": "Data: [U.S. Bureau of Economic Analysis, Real Gross Domestic Product (`GDPCA`), via FRED](https://fred.stlouisfed.org/series/GDPCA) and [U.S. Bureau of Economic Analysis, Population (`B230RC0A052NBEA`), via FRED](https://fred.stlouisfed.org/series/B230RC0A052NBEA); recessions from the [NBER based Recession Indicators (`USREC`), via FRED](https://fred.stlouisfed.org/series/USREC), which follow the [NBER Business Cycle Dating Committee](https://www.nber.org/research/business-cycle-dating). Bolivia (in the legend; its 1980s values fall below the chart): real GDP per person from the [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/) (`rgdpna` / `pop`), file [`data/ch06/bolivia.csv`](https://github.com/quarcs-lab/macro102-site/blob/main/data/ch06/bolivia.csv).",
-     "files": [
-      {
-       "path": "data/ch06/bolivia.csv",
-       "csv": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch06/bolivia.csv",
-       "github": "https://github.com/quarcs-lab/macro102-site/blob/main/data/ch06/bolivia.csv"
-      }
-     ]
+     "note": "Data: [U.S. Bureau of Economic Analysis, Real Gross Domestic Product (`GDPCA`), via FRED](https://fred.stlouisfed.org/series/GDPCA) and [U.S. Bureau of Economic Analysis, Population (`B230RC0A052NBEA`), via FRED](https://fred.stlouisfed.org/series/B230RC0A052NBEA); recessions from the [NBER based Recession Indicators (`USREC`), via FRED](https://fred.stlouisfed.org/series/USREC), which follow the [NBER Business Cycle Dating Committee](https://www.nber.org/research/business-cycle-dating).",
+     "files": []
     },
     {
      "figure": "Fig. 6: A slowdown in U.S. economic growth?",
      "section": "Ideas and growth in the data",
      "url": "https://quarcs-lab.github.io/macro102-site/notebooks/ch06-growth-and-ideas.html#fig.-6-a-slowdown-in-u.s.-economic-growth",
-     "note": "Data: [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/), Groningen Growth and Development Centre ([DOI 10.34894/FABVLR](https://doi.org/10.34894/FABVLR)), variables `rgdpna` (real GDP at constant national prices) and `pop` (population); cite as Feenstra, Inklaar and Timmer (2015), [\"The Next Generation of the Penn World Table\"](https://doi.org/10.1257/aer.20130954), *American Economic Review* 105(10). Regions: [World Bank country and lending groups](https://datahelpdesk.worldbank.org/knowledgebase/articles/906519-world-bank-country-and-lending-groups). Bolivia (in the legend of every menu entry): the same [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/) data, also in [`data/ch06/gdp_pc_countries.csv`](https://github.com/quarcs-lab/macro102-site/blob/main/data/ch06/gdp_pc_countries.csv).",
-     "files": [
-      {
-       "path": "data/ch06/gdp_pc_countries.csv",
-       "csv": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch06/gdp_pc_countries.csv",
-       "github": "https://github.com/quarcs-lab/macro102-site/blob/main/data/ch06/gdp_pc_countries.csv"
-      }
-     ]
+     "note": "Data: [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/), Groningen Growth and Development Centre ([DOI 10.34894/FABVLR](https://doi.org/10.34894/FABVLR)), variables `rgdpna` (real GDP at constant national prices) and `pop` (population); cite as Feenstra, Inklaar and Timmer (2015), [\"The Next Generation of the Penn World Table\"](https://doi.org/10.1257/aer.20130954), *American Economic Review* 105(10). Regions: [World Bank country and lending groups](https://datahelpdesk.worldbank.org/knowledgebase/articles/906519-world-bank-country-and-lending-groups).",
+     "files": []
     }
    ],
    "data_files": [
@@ -16714,12 +16664,12 @@
     "Mind map": "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/images/mindmaps/appD-growth-and-development-accounting-v2.png"
    },
    "learning_goals": [
-    "explain what the Penn World Table is, find the variables that the two methods need, and load them in Python, both from the official file and from the book's prepared file;",
+    "explain what the Penn World Table is, find the variables that the two methods need, and load them in Python, both from the official file and from the library of this book;",
     "derive the growth accounting equation from a Cobb–Douglas production function, and compute the contributions of capital, labour and TFP to GDP growth for every year since 1990;",
     "derive the development accounting equation in its capital–output form, and split each economy's income gap with the United States into TFP, physical capital and human capital;",
     "measure how much of the differences in income across countries the inputs can explain, with the \"success\" measure of development accounting;",
     "test how the answers change with the capital share, the measure of labour, country labour shares and natural-resource rents;",
-    "write short pandas functions (`groupby`, `pct_change`, `merge`, `melt`) and draw interactive Plotly charts that update when you choose other countries."
+    "do all of this for any list of countries with pymacro102, the Python library of this book, and check its results by hand with a few lines of pandas."
    ],
    "question": "How much growth comes from inputs—and how much from productivity?",
    "answer": "",
@@ -17014,7 +16964,7 @@
     {
      "title": "Fig. 4: Contributions to GDP growth, economy by economy",
      "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appD-growth-and-development-accounting.html#fig.-4-contributions-to-gdp-growth-economy-by-economy",
-     "goal": "Compare the growth accounting of several economies side by side, and test how it changes with the",
+     "goal": "Compare the growth accounting of several economies, one after the other, and test how it changes with the",
      "section": "D.6 Growth accounting for your countries"
     },
     {
@@ -17182,7 +17132,7 @@
     "estimate β-convergence by OLS with robust standard errors, convert the slope into a speed and a half-life, and estimate the speed directly by nonlinear least squares (NLS);",
     "check whether the answer depends on the period, with a structural break, rolling windows and a heatmap of every start and end year;",
     "measure σ-convergence with the variance of log income and its confidence interval;",
-    "do all of this in Python with pandas, statsmodels, SciPy and interactive Plotly charts."
+    "do all of this with pymacro102, the Python library of this book, and with short regressions in statsmodels and SciPy."
    ],
    "question": "Are poorer countries catching up?",
    "answer": "",
@@ -17562,14 +17512,6 @@
      "kind": "text"
     },
     {
-     "id": "tools-for-regressions",
-     "title": "Tools for regressions",
-     "level": 3,
-     "parent": "F.2 Setup",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appF-augmented-solow-growth-model.html#f.2.1-tools-for-regressions",
-     "kind": "text"
-    },
-    {
      "id": "f.3-the-data-of-mankiw-romer-and-weil",
      "title": "F.3 The data of Mankiw, Romer and Weil",
      "level": 2,
@@ -17892,7 +17834,7 @@
     {
      "title": "Fig. 6: Unconditional and conditional convergence",
      "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appF-augmented-solow-growth-model.html#fig.-6-unconditional-and-conditional-convergence",
-     "goal": "See conditional convergence in a chart. Panel A plots growth against initial income, with no controls.",
+     "goal": "See conditional convergence in three graphs. Graph A plots growth against initial income, with no controls.",
      "section": "F.11 Convergence in MRW's data"
     },
     {
@@ -18017,7 +17959,7 @@
     "explain three reasons why that regression, run by ordinary least squares (OLS), can give the wrong answer: omitted variables, reverse causality and measurement error;",
     "state the conditions an instrument must meet (relevance and exclusion), and derive the IV estimate as the ratio of two slopes;",
     "see in a simulation when OLS fails and when IV works, and why a weak instrument is a problem;",
-    "estimate OLS and two-stage least squares (2SLS) with the Python libraries pyfixest and linearmodels, and read the first-stage F statistic and the Wu–Hausman test;",
+    "estimate OLS and two-stage least squares (2SLS), by hand with statsmodels and with the Python libraries pyfixest and linearmodels, and read the first-stage F statistic and the Wu–Hausman test;",
     "interpret AJR's estimate in economic terms, as a local effect, and judge its weak points."
    ],
    "question": "Do better institutions cause higher income, and by how much?",
@@ -18118,7 +18060,7 @@
     "In the production and Solow models, institutions raise income through productivity and investment, which gives a straight line between log income and institutions, equation (1). Its slope, equation (2), is the effect we want.",
     "OLS finds the slope only if institutions are unrelated to everything else that moves income. Omitted variables and reverse causality push it up, measurement error pulls it down (equations 3 and 4; Fig. 1).",
     "An **instrument** that moves institutions and has no other path to income recovers the slope as the ratio of the reduced form to the first stage, equation (7). Two-stage least squares computes the same number. A weak instrument makes the answer unreliable (equation 8).",
-    "With settler mortality as the instrument, AJR's 64 former colonies give an IV estimate of 0.94 (Figs. 3 and 4), 80 percent above OLS, with a first-stage F of about 17 and a Wu–Hausman test that rejects that OLS is enough. The estimate survives the controls of Fig. 5, but the instrument weakens with them.",
+    "With settler mortality as the instrument, AJR's 64 former colonies give an IV estimate of 0.94 (Figs. 3 and 4), 80 percent above OLS, with a first-stage F of about 16 to 17 and a Wu–Hausman test that rejects that OLS is enough. The estimate survives the controls of Fig. 5, but the instrument weakens with them.",
     "The result rests on the exclusion restriction and on old, partly borrowed mortality data. It is a local effect of history-made institutions, and the debate about disease, human capital and data quality is not settled. But it is strong evidence that institutions are a fundamental cause of the TFP differences that [Chapter 4](https://quarcs-lab.github.io/macro102-site/notebooks/ch04-a-model-of-production.html) and [Appendix D](https://quarcs-lab.github.io/macro102-site/notebooks/appD-growth-and-development-accounting.html) measure."
    ],
    "sections": [
@@ -18152,14 +18094,6 @@
      "level": 2,
      "parent": "",
      "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#g.2-setup",
-     "kind": "text"
-    },
-    {
-     "id": "tools-for-regressions",
-     "title": "Tools for regressions",
-     "level": 3,
-     "parent": "Setup",
-     "url": "https://quarcs-lab.github.io/macro102-site/notebooks/appG-growth-and-institutions.html#g.2.1-tools-for-regressions",
      "kind": "text"
     },
     {

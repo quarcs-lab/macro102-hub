@@ -10,7 +10,8 @@ Source: [4. A Model of Production](https://quarcs-lab.github.io/macro102-site/no
   - [Development accounting: capital and TFP across countries](#development-accounting-capital-and-tfp-across-countries)
 - [Model in code](#model-in-code)
   - [Setup](#setup)
-  - [The model as functions](#the-model-as-functions)
+  - [Type the model](#type-the-model)
+  - [The model in one line](#the-model-in-one-line)
   - [Checking the key results](#checking-the-key-results)
 - [The production function and its equilibrium](#the-production-function-and-its-equilibrium)
   - [Fig. 1: The diminishing marginal product of capital](#fig-1-the-diminishing-marginal-product-of-capital)
@@ -36,7 +37,7 @@ Source: [4. A Model of Production](https://quarcs-lab.github.io/macro102-site/no
 
 Chapter mind map: Mind map of Chapter 4: A Model of Production. The original overview image is reproduced locally.
 
-[Open AI Notebook](https://colab.research.google.com/github/quarcs-lab/macro102-site/blob/main/notebooks/ch04-a-model-of-production.ipynb) [Open Lecture Slides](https://quarcs-lab.github.io/macro102-site/slides/ch04/) [Open Data Apps](https://quarcs-lab.github.io/macro102-site/apps/ch04-data-apps.html) [Open Model Apps](https://quarcs-lab.github.io/macro102-site/apps/ch04-model-apps.html)
+[Open AI Notebook](https://colab.research.google.com/github/quarcs-lab/macro102-site/blob/main/notebooks/ch04-a-model-of-production.ipynb) [Open Lecture Slides](https://quarcs-lab.github.io/macro102-site/slides/ch04/) [Open Video Overview](https://quarcs-lab.github.io/macro102-hub/videos.html#chapter-4) [Open AI Podcast](https://quarcs-lab.github.io/macro102-hub/podcasts.html#chapter-4) [Open Data Apps](https://quarcs-lab.github.io/macro102-site/apps/ch04-data-apps.html) [Open Model Apps](https://quarcs-lab.github.io/macro102-site/apps/ch04-model-apps.html) [Open Quiz](https://quarcs-lab.github.io/macro102-site/quizzes/ch04.html) [Open AI Gemini Notebook](https://quarcs-lab.github.io/macro102-hub/tutors.html) [Open Japanese Podcast](https://quarcs-lab.github.io/macro102-site/podcasts/ja/study/chapter-04.html) [Open PWT Snapshots](https://quarcs-lab.github.io/macro102-site/apps/pwt-snapshots.html) [Open GMD Snapshots](https://quarcs-lab.github.io/macro102-site/apps/gmd-snapshots.html)
 
 ## Learning goals
 
@@ -54,8 +55,8 @@ that question. By the end of it you will be able to:
 - derive the **development-accounting** split of an income gap into a capital part and a TFP part, and
   compare the model's predictions with data on 111 countries;
 - measure **total factor productivity (TFP)** as the part of income the model cannot explain with capital;
-- write Python functions with several arguments, combine Plotly Express charts with model curves, and
-  select, filter and summarize rows of a large data table with pandas.
+- type the model as equations in Python, solve it and draw it in one line of code with **pymacro102**, the Python
+  library of this book, and compare countries in a data table with pandas.
 
 ## Model overview
 
@@ -73,9 +74,9 @@ Come back to **Islandia**, the small imaginary island country of this book. Its 
 
 1. [The production model](#the-production-model): the [assumptions](#assumptions), [solving the model](#solving-the-model) from the firm's choice to the market prices, and [what the model predicts](#what-the-model-predicts).
 2. [Development accounting: capital and TFP across countries](#development-accounting-capital-and-tfp-across-countries): the [assumptions](#assumptions-1), [the steps](#solving-the-model-1) that measure TFP and split an income gap, and [what they show](#what-the-model-predicts-1).
-3. [Model in code](#model-in-code): the key results as Python functions, checked with numbers. Every later section reuses them.
+3. [Model in code](#model-in-code): the same equations in Python, checked with numbers. Every later section uses them in one line.
 
-**Notation.** A bar over a letter marks a **parameter**: a number we take as given from outside the model. Letters without a bar are **endogenous variables**: the model determines them. In the code we simply write `A`, `K_bar` and `L_bar`.
+**Notation.** A bar over a letter marks a **parameter**: a number we take as given from outside the model. Letters without a bar are **endogenous variables**: the model determines them. In the code we write `A`, `K` and `L`.
 
 | Symbol | Meaning | Type |
 |---|---|---|
@@ -417,126 +418,99 @@ Yes. By the formula of step 5, $MPK_{Islandia}/MPK_{Mainland} = \frac{1}{3}\time
 - **Capital alone predicts too little inequality:** with equal TFP, $y^* = \bar{k}^{1/3}$, and nearly every country is poorer than its capital predicts ([Fig. 5](#fig-5-the-models-prediction-for-per-capita-gdp)).
 - **TFP is the residual that closes the gap:** $\bar{A} = y^*/\bar{k}^{1/3}$, and it explains most of the income difference between rich and poor countries ([Fig. 7](#fig-7-measuring-tfp-so-the-model-fits-exactly)).
 
-Controls mentioned in this section are available in the linked online notebook or website; this Markdown contains static views.
-
 ## Model in code
 
-Now we turn the Key results into Python. The section has three parts: the setup (folded, because it is the
-same in every chapter), the model as functions, and numerical checks of the Key results. Run its cells once, in
-order. Every later section of the notebook reuses them.
+The production model is ready to use in [pymacro102](https://quarcs-lab.github.io/pymacro102/), the Python library of this book. You do not
+have to write its functions, and you do not have to read them. This chapter only calls them, and it says in a
+sentence or two what each one does.
+
+The first time that a function appears, its name is a link to its own page in the documentation. There you find
+all its options, with examples and live graphs. Read the page when you want to do more than the chapter does, and then come back.
 
 ### Setup
 
-Run the setup cells once, before anything else. They load the Python libraries, give every chart the same look,
-store the address of the chapter's data and define two helpers that only the book website needs. You can use
-the notebook without reading them; open the box if you are curious.
-
-**Show the setup code**
-
-The first cell loads the libraries and sets the look of the charts. Its comments explain each step.
+Run this cell once, before anything else. It installs the library and loads it with the short name `pm`.
 
 ```python
-# Text after a "#" is a comment: Python ignores it, it is there for human readers.
+%pip install -q "git+https://github.com/quarcs-lab/pymacro102@da913d0ebaf4a6d0906b6f71d6a6af66a7dc2011"
 
-# Step 1: load the libraries. `import` loads a library, a toolbox written by
-# other people, and `as np` gives it a short nickname, so the code stays short.
-import numpy as np                              # numbers and arrays
-import pandas as pd                             # data tables
-import plotly.express as px                     # quick charts from data tables
-# charts built piece by piece (the model figures)
-import plotly.graph_objects as go
-import plotly.io as pio                         # settings shared by every chart
-from plotly.subplots import make_subplots       # several panels in one figure
-# sliders, buttons and menus for the interactive figures
-
-# Step 2: one light blue/green look for every chart
-BLUE, TEAL, GREEN, GRAY = "#16528c", "#008070", "#7fb23a", "#8a96a3"
-pio.templates.default = "plotly_white"
-# the same chart size in Colab and on the website
-px.defaults.color_discrete_sequence = [BLUE, TEAL, GREEN, "#5aa0d8", "#0b4f47"]
-
-# Step 3, Colab only: let Plotly charts appear inside the interactive widgets.
-# `try` runs the indented lines; if the import fails (we are not in Colab),
-# `except` skips them.
-try:
-    import google.colab
-    google.colab.output.enable_custom_widget_manager()
-except ImportError:
-    pass                                        # not running in Colab: nothing to do
-
-# Step 4: the data files of this chapter live in the book's GitHub repository
-DATA_URL = "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch04/"
+import numpy as np              # numbers, and the logarithm np.log
+import pandas as pd             # data tables
+import pymacro102 as pm         # the models, the data and the figures of this book
 ```
 
-The website cannot run Python, so each interactive figure also gets a version with a precomputed slider. The next
-two helpers build those versions. Run them and move on.
+### Type the model
 
-Controls mentioned in this section are available in the linked online notebook or website; this Markdown contains static views.
-
-### The model as functions
-
-Three Key results hold the whole model: the production function, equation (1), and the marginal products,
-equations (2) and (3), which are also the equilibrium prices. We write each one as a Python *function*: a named
-recipe that takes inputs and gives back a result. To let you experiment with the shape of the function, the code
-writes the exponent on capital as $\alpha$ ("alpha"), with the textbook value $\alpha = 1/3$ as the default.
+Python can read the production model almost as we write it on paper. The function [`pm.learn.production`](https://quarcs-lab.github.io/pymacro102/reference/learn-production.html)
+takes the model as text: first the numbers of Harbor Boatworks, 8 machines and 64 workers, and then equations (1) to (3). In equilibrium, the
+marginal products are the prices, so equation (2) gives $r^*$ and equation (3) gives $w^*$. A space means "times", and `^` means
+"to the power of". The command [`check`](https://quarcs-lab.github.io/pymacro102/reference/command-check.html) then compares your equations with the model of the book.
 
 ```python
-# `def` creates a function. Its inputs are the arguments in parentheses.
-# `A=1.0` gives A a default value, used whenever we do not pass one.
-# The text in triple quotes describes the function.
-def production(K, L, A=1.0, alpha=1 / 3):
-    """Output, from the Cobb-Douglas production function.
+boatworks = pm.learn.production("""
+A = 1                      # productivity
+K = 8                      # machines
+L = 64                     # workers
 
-    Equation (1):  Y = A K^alpha L^(1 - alpha), with alpha = 1/3 in the textbook
-
-    Arguments
-        K     : capital, the number of machines
-        L     : labor, the number of workers
-        A     : productivity, A-bar (1 unless we pass another value)
-        alpha : the exponent on capital (1/3 unless we pass another value)
-    Returns
-        output, Y
-    """
-    # `return` gives back the result; `**` means "to the power of",
-    # and `1 / 3` is simply the number one third
-    return A * K ** alpha * L ** (1 - alpha)
+Y* = A K^(1/3) L^(2/3)     # equation (1): output
+r* = 1/3 × Y* / K          # equation (2): the rental price of a machine
+w* = 2/3 × Y* / L          # equation (3): the wage
+""")
+boatworks.check()
 ```
 
-The marginal products are the extra output from one more machine and from one more worker. In equilibrium they
-are the rental price of capital and the wage. Both are a share of output per unit of the input.
+**Saved notebook output**
+
+```text
+✓ Y* = 32. Your equation is right, also with other numbers.
+✓ r* = 1.33. Your equation is right, also with other numbers.
+✓ w* = 0.333. Your equation is right, also with other numbers.
+```
+
+The command [`steps`](https://quarcs-lab.github.io/pymacro102/reference/command-steps.html) puts the numbers into your equations, one line for each.
 
 ```python
-def mpk(K, L, A=1.0, alpha=1 / 3):
-    """Marginal product of capital, MPK.
-
-    Equation (2):  MPK = alpha Y / K
-
-    Arguments
-        K, L  : capital and labor
-        A     : productivity, A-bar
-        alpha : the exponent on capital
-    Returns
-        the marginal product of capital, which is r* in equilibrium
-    """
-    # one-third of output per machine
-    return alpha * production(K, L, A, alpha) / K
-
-
-def mpl(K, L, A=1.0, alpha=1 / 3):
-    """Marginal product of labor, MPL.
-
-    Equation (3):  MPL = (1 - alpha) Y / L
-
-    Arguments
-        K, L  : capital and labor
-        A     : productivity, A-bar
-        alpha : the exponent on capital
-    Returns
-        the marginal product of labor, which is w* in equilibrium
-    """
-    # two-thirds of output per worker
-    return (1 - alpha) * production(K, L, A, alpha) / L
+boatworks.steps()
 ```
+
+**Saved notebook output**
+
+```text
+Y* = A K^(1/3) L^(2/3) = 1 × 8^(1/3) × 64^(2/3) = 32   # equation (1): output
+r* = 1/3 × Y* / K = 1/3 × 32 / 8 = 1.33                # equation (2): the rental price of a machine
+w* = 2/3 × Y* / L = 2/3 × 32 / 64 = 0.333              # equation (3): the wage
+```
+
+**Your turn.** Change the exponent of $K$ in equation (1) to `1/2`, and run both cells again. What does `check` tell you?
+
+### The model in one line
+
+You do not need to type the equations every time. The function [`pm.production`](https://quarcs-lab.github.io/pymacro102/reference/production.html) opens the same model in one
+line. Without any number, it has the values of Fig. 2, $\bar{K} = \bar{L} = \bar{A} = 1$. The command
+[`table`](https://quarcs-lab.github.io/pymacro102/reference/command-table.html) shows all its numbers: the parameters, the equilibrium of equation (4), and output per person, equation (7).
+
+```python
+pm.production(K=8, L=64).table()
+```
+
+**Saved notebook output**
+
+Table: Islandia
+
+| Symbol | Meaning | Value |
+| --- | --- | --- |
+| A | total factor productivity | 1 |
+| K | capital | 8 |
+| L | labor | 64 |
+| α | exponent of capital | 0.333 |
+| Y\* | GDP | 32 |
+| r\* | rental price of capital | 1.33 |
+| w\* | wage | 0.333 |
+| k | capital per person | 0.125 |
+| y\* | GDP per person | 0.5 |
+
+To change a parameter, write it in the parentheses, such as `pm.production(A=1.5)`. The exponent $\alpha$ has the name `alpha`. To take a
+single number, write its letter in square brackets, such as `pm.production(A=1.5)["w*"]`.
 
 ### Checking the key results
 
@@ -547,26 +521,19 @@ with 8 machines. Doubling both inputs should double output, and doubling capital
 only $2^{1/3}$.
 
 ```python
-# Harbor Boatworks with 8 machines and 64 workers, then with more inputs.
-# An f-string, f"... {value:.2f}", puts a value into the text;
-# ":.2f" means "two decimals".
-print(f"8 machines and 64 workers:       Y = {production(8, 64):.2f} tons")
-# constant returns to scale: double both inputs, double the output
-print(f"Double both (16 and 128):        Y = {production(16, 128):.2f} tons   (constant returns: twice as much)")
-# diminishing returns: double capital alone, output grows by only 2^(1/3)
-print(f"Double capital only (16 and 64): Y = {production(16, 64):.2f} tons   (2^(1/3) = {2 ** (1 / 3):.3f} times as much)")
-# the 2nd machine adds more than the 8th
-print(f"Gain from the 2nd machine: {production(2, 64) - production(1, 64):.2f} tons; "
-      f"from the 8th: {production(8, 64) - production(7, 64):.2f} tons")
+for K, L in [(8, 64), (16, 128), (16, 64)]:
+    print(f"{K} machines and {L} workers: Y = {pm.production(K=K, L=L)['Y*']:.2f} tons")
+ratio = pm.production(K=16, L=64)["Y*"] / pm.production(K=8, L=64)["Y*"]
+print(f"Twice the machines alone: {ratio:.3f} times the output, and 2^(1/3) = {2 ** (1 / 3):.3f}")
 ```
 
 **Saved notebook output**
 
 ```text
-8 machines and 64 workers:       Y = 32.00 tons
-Double both (16 and 128):        Y = 64.00 tons   (constant returns: twice as much)
-Double capital only (16 and 64): Y = 40.32 tons   (2^(1/3) = 1.260 times as much)
-Gain from the 2nd machine: 4.16 tons; from the 8th: 1.39 tons
+8 machines and 64 workers: Y = 32.00 tons
+16 machines and 128 workers: Y = 64.00 tons
+16 machines and 64 workers: Y = 40.32 tons
+Twice the machines alone: 1.260 times the output, and 2^(1/3) = 1.260
 ```
 
 **Check 2: the marginal products.** Equations (2) and (3) came from derivatives. A derivative is the extra output
@@ -574,27 +541,19 @@ from a very small extra amount of an input, divided by that amount, so we can co
 step.
 
 ```python
-# Step 1: 8 machines, 64 workers, and a tiny step for the derivative
 K, L, small = 8, 64, 0.0001
-# Step 2: MPK in two forms of equation (2), then as (extra output) / (small step)
-print(f"MPK, equation (2), (1/3) Y/K:          {mpk(K, L):.4f}")
-print(f"MPK, equation (2), (1/3) A (L/K)^(2/3): {(1 / 3) * (L / K) ** (2 / 3):.4f}")
-print(f"MPK by a small step in K:              {(production(K + small, L) - production(K, L)) / small:.4f}")
-# Step 3: the same three ways for MPL, equation (3)
-print(f"MPL, equation (3), (2/3) Y/L:          {mpl(K, L):.4f}")
-print(f"MPL, equation (3), (2/3) A (K/L)^(1/3): {(2 / 3) * (K / L) ** (1 / 3):.4f}")
-print(f"MPL by a small step in L:              {(production(K, L + small) - production(K, L)) / small:.4f}")
+firm = pm.production(K=K, L=L)
+mpk = (pm.production(K=K + small, L=L)["Y*"] - firm["Y*"]) / small       # a little more capital
+mpl = (pm.production(K=K, L=L + small)["Y*"] - firm["Y*"]) / small       # a little more labor
+print(f"MPK: equation (2) gives {firm['r*']:.4f}, and the small step {mpk:.4f}")
+print(f"MPL: equation (3) gives {firm['w*']:.4f}, and the small step {mpl:.4f}")
 ```
 
 **Saved notebook output**
 
 ```text
-MPK, equation (2), (1/3) Y/K:          1.3333
-MPK, equation (2), (1/3) A (L/K)^(2/3): 1.3333
-MPK by a small step in K:              1.3333
-MPL, equation (3), (2/3) Y/L:          0.3333
-MPL, equation (3), (2/3) A (K/L)^(1/3): 0.3333
-MPL by a small step in L:              0.3333
+MPK: equation (2) gives 1.3333, and the small step 1.3333
+MPL: equation (3) gives 0.3333, and the small step 0.3333
 ```
 
 **Check 3: the equilibrium, the factor shares and zero profit.** For three different economies, we compute the
@@ -603,57 +562,39 @@ should get one-third of output, labor two-thirds (equation 5), and nothing shoul
 (equation 6).
 
 ```python
-# The `for` loop runs its indented lines once for each item of the list. Each item is
-# a tuple, three numbers in parentheses, and `for K_bar, L_bar, A in` names them.
-for K_bar, L_bar, A in [(1, 1, 1), (2, 1, 1), (8, 64, 1.5)]:
-    # Step 1: output and the prices r* = MPK and w* = MPL
-    Y_star = production(K_bar, L_bar, A)
-    r_star, w_star = mpk(K_bar, L_bar, A), mpl(K_bar, L_bar, A)
-    # Step 2: the same prices from the closed forms, and the profit left over
-    r_formula = (1 / 3) * A * (L_bar / K_bar) ** (2 / 3)        # equation (4)
-    w_formula = (2 / 3) * A * (K_bar / L_bar) ** (1 / 3)        # equation (4)
-    profit = Y_star - r_star * K_bar - w_star * L_bar           # equation (6) says zero
-    # Step 3: print the prices, the shares (equation 5) and the profit. `abs` is the
-    # absolute value: it avoids printing a tiny rounding error as -0.000.
-    print(f"K = {K_bar}, L = {L_bar}, A = {A}:  r* = {r_star:.3f} (formula {r_formula:.3f}),  "
-          f"w* = {w_star:.3f} (formula {w_formula:.3f})")
-    print(f"     capital share {r_star * K_bar / Y_star:.3f},  labor share {w_star * L_bar / Y_star:.3f},  "
-          f"profit {abs(profit):.3f}")
+for K, L, A in [(1, 1, 1), (2, 1, 1), (8, 64, 1.5)]:
+    economy = pm.production(A=A, K=K, L=L)
+    Y, r, w = economy["Y*"], economy["r*"], economy["w*"]
+    r_formula, w_formula = 1 / 3 * A * (L / K) ** (2 / 3), 2 / 3 * A * (K / L) ** (1 / 3)      # equation (4)
+    print(f"K = {K}, L = {L}, A = {A}:  r* = {r:.3f} (formula {r_formula:.3f}),  w* = {w:.3f} (formula {w_formula:.3f})")
+    print(f"  capital share {r * K / Y:.3f},  labor share {w * L / Y:.3f},  profit {abs(Y - r * K - w * L):.3f}")
 ```
 
 **Saved notebook output**
 
 ```text
 K = 1, L = 1, A = 1:  r* = 0.333 (formula 0.333),  w* = 0.667 (formula 0.667)
-     capital share 0.333,  labor share 0.667,  profit 0.000
+  capital share 0.333,  labor share 0.667,  profit 0.000
 K = 2, L = 1, A = 1:  r* = 0.210 (formula 0.210),  w* = 0.840 (formula 0.840)
-     capital share 0.333,  labor share 0.667,  profit 0.000
+  capital share 0.333,  labor share 0.667,  profit 0.000
 K = 8, L = 64, A = 1.5:  r* = 2.000 (formula 2.000),  w* = 0.500 (formula 0.500)
-     capital share 0.333,  labor share 0.667,  profit 0.000
+  capital share 0.333,  labor share 0.667,  profit 0.000
 ```
 
 **Check 4: income per person.** Equation (7) says that output per worker depends only on capital per worker, and
 the wage is two-thirds of it. We check both for the economy with 8 machines and 64 workers, so $\bar{k} = 1/8$.
 
 ```python
-# Step 1: output per worker, y* = Y*/L, with 8 machines and 64 workers
-K_bar, L_bar = 8, 64
-y_star = production(K_bar, L_bar) / L_bar
-# Step 2: y* from capital per worker alone, equation (7)
-print(f"y* = Y*/L:                       {y_star:.4f}")
-print(f"y* = A k^(1/3), equation (7):    {(K_bar / L_bar) ** (1 / 3):.4f}")
-# Step 3: the wage is the MPL, and also two-thirds of y*
-print(f"w* = MPL:                        {mpl(K_bar, L_bar):.4f}")
-print(f"w* = (2/3) y*:                   {(2 / 3) * y_star:.4f}")
+economy = pm.production(K=8, L=64)
+print(f"y*:  Y*/L = {economy['Y*'] / 64:.4f},  and equation (7) gives {(8 / 64) ** (1 / 3):.4f}")
+print(f"w*:  MPL = {economy['w*']:.4f},  and (2/3) y* = {2 / 3 * economy['y*']:.4f}")
 ```
 
 **Saved notebook output**
 
 ```text
-y* = Y*/L:                       0.5000
-y* = A k^(1/3), equation (7):    0.5000
-w* = MPL:                        0.3333
-w* = (2/3) y*:                   0.3333
+y*:  Y*/L = 0.5000,  and equation (7) gives 0.5000
+w*:  MPL = 0.3333,  and (2/3) y* = 0.3333
 ```
 
 **Check 5: the comparative statics.** Starting from $\bar{K} = \bar{L} = \bar{A} = 1$, we raise one parameter at a
@@ -662,16 +603,10 @@ $+1/3\%$, $+1/3\%$ and $-2/3\%$ for $Y^*$, $y^*$, $w^*$ and $r^*$ when $\bar{K}$
 $-1/3\%$ and $+2/3\%$ when $\bar{L}$ rises.
 
 ```python
-# Step 1: the starting point; y0 = Y0 because L = 1
-Y0, w0, r0 = production(1, 1), mpl(1, 1), mpk(1, 1)
-# Step 2: raise A, then K, then L by 1%, and recompute the equilibrium
-for name, K_bar, L_bar, A in [("A", 1, 1, 1.01), ("K", 1.01, 1, 1), ("L", 1, 1.01, 1)]:
-    Y_star = production(K_bar, L_bar, A)
-    y_star = Y_star / L_bar
-    w_star, r_star = mpl(K_bar, L_bar, A), mpk(K_bar, L_bar, A)
-    # Step 3: percentage changes; ":+.3f" shows the sign and three decimals
-    print(f"1% higher {name}:  Y* {100 * (Y_star / Y0 - 1):+.3f}%,  y* {100 * (y_star / Y0 - 1):+.3f}%,  "
-          f"w* {100 * (w_star / w0 - 1):+.3f}%,  r* {100 * (r_star / r0 - 1):+.3f}%")
+before = pm.production()
+for name, after in [("A", pm.production(A=1.01)), ("K", pm.production(K=1.01)), ("L", pm.production(L=1.01))]:
+    changes = [f"{i} {100 * (after[i] / before[i] - 1):+.3f}%" for i in ("Y*", "y*", "w*", "r*")]
+    print(f"1% higher {name}:  " + ",  ".join(changes))
 ```
 
 **Saved notebook output**
@@ -686,35 +621,63 @@ The answers are close to the elasticities but not exactly equal, because an elas
 changes and 1 percent is small but not zero.
 
 **Check 6: development accounting with Islandia.** As in the example, Islandia has one-eighth of the benchmark's
-capital per person and one-eighth of its income. The code calls the benchmark "U.S.", as the data do; in the
-story it is Mainland. Equation (8) should give a TFP of $1/4$, equation (9) should split the income gap of 8 into
+capital per person and one-eighth of its income. In the
+story, the benchmark is Mainland. Equation (8) should give a TFP of $1/4$, equation (9) should split the income gap of 8 into
 $4 \times 2$, and a machine should earn the same marginal product in the two countries.
 
 ```python
-# Step 1: Islandia's capital and income per person, and the TFP that fits them
-k_poor, y_poor = 1 / 8, 1 / 8                   # relative to the United States = 1
-predicted = k_poor ** (1 / 3)                   # with U.S. productivity
-A_poor = y_poor / k_poor ** (1 / 3)             # equation (8)
-capital_factor = (1 / k_poor) ** (1 / 3)
-# Step 2: split the income gap into a TFP factor and a capital factor, equation (9)
-print(f"Predicted income with U.S. TFP: {predicted:.3f};  implied TFP: {A_poor:.3f}")
-print(f"Income gap {1 / y_poor:.1f} = TFP factor {1 / A_poor:.1f} x capital factor {capital_factor:.1f}   (equation 9)")
-# Step 3: `np.log` is the natural logarithm. The shares of the log gap add up to one,
-# because the log of a product is the sum of the logs.
-print(f"Share of the log gap due to capital: {np.log(capital_factor) / np.log(1 / y_poor):.3f}")
-# Step 4: the return on a machine, without and with Islandia's lower TFP
-print(f"MPK poor / MPK U.S. with equal TFP: {mpk(k_poor, 1) / mpk(1, 1):.2f}")
-print(f"MPK poor / MPK U.S. with its TFP:   {mpk(k_poor, 1, A_poor) / mpk(1, 1):.2f}")
+k, y = 1 / 8, 1 / 8                            # Islandia, relative to Mainland
+A = y / k ** (1 / 3)                           # equation (8)
+print(f"Income with the TFP of Mainland: {k ** (1 / 3):.3f};  implied TFP: {A:.3f}")
 ```
 
 **Saved notebook output**
 
 ```text
-Predicted income with U.S. TFP: 0.500;  implied TFP: 0.250
-Income gap 8.0 = TFP factor 4.0 x capital factor 2.0   (equation 9)
+Income with the TFP of Mainland: 0.500;  implied TFP: 0.250
+```
+
+The command [`compare`](https://quarcs-lab.github.io/pymacro102/reference/command-compare.html) puts two economies side by side. Its last line is the split of equation (9).
+
+```python
+mainland = pm.production(name="Mainland")
+islandia = pm.production(A=1 / 4, K=1 / 8)
+mainland.compare(islandia).table()
+```
+
+**Saved notebook output**
+
+Table: Mainland and Islandia
+
+| Symbol | Meaning | Mainland | Islandia |
+| --- | --- | --- | --- |
+| A | total factor productivity | 1.00 | 0.25 |
+| K | capital | 1.00 | 0.13 |
+| L | labor | 1 | 1 |
+| α | exponent of capital | 0.333 | 0.333 |
+| Y\* | GDP | 1.00 | 0.13 |
+| r\* | rental price of capital | 0.333 | 0.333 |
+| w\* | wage | 0.667 | 0.083 |
+| k | capital per person | 1.00 | 0.13 |
+| y\* | GDP per person | 1.00 | 0.13 |
+
+GDP per person of Mainland is 8 times that of Islandia: 4 from productivity × 2 from capital per person.
+
+The rental price $r^*$ is the same in the two countries. With equal TFP, a machine in Islandia would earn four times as much. Capital explains one-third
+of the gap in logs.
+
+```python
+print(f"MPK of Islandia / MPK of Mainland, with equal TFP: {pm.production(K=1 / 8)['r*'] / mainland['r*']:.2f}")
+print(f"MPK of Islandia / MPK of Mainland, with its TFP:   {islandia['r*'] / mainland['r*']:.2f}")
+print(f"Share of the log gap due to capital: {np.log(2) / np.log(8):.3f}")
+```
+
+**Saved notebook output**
+
+```text
+MPK of Islandia / MPK of Mainland, with equal TFP: 4.00
+MPK of Islandia / MPK of Mainland, with its TFP:   1.00
 Share of the log gap due to capital: 0.333
-MPK poor / MPK U.S. with equal TFP: 4.00
-MPK poor / MPK U.S. with its TFP:   1.00
 ```
 
 ## The production function and its equilibrium
@@ -729,176 +692,52 @@ Hold the number of workers fixed at $L$ and draw output against capital. The cur
 gets flatter: going from 1 to 2 machines adds much more output than going from 7 to 8 machines. The
 slope of the curve is the marginal product of capital, and it falls as $K$ rises.
 
-First we compute the two numbers the title reports. `output_gains` gives the extra output from the
-second machine and from the eighth: the drop between them is the diminishing marginal product of capital.
-
-```python
-def output_gains(A, L, alpha):
-    """The output gains of Fig. 1: from K = 1 to 2 and from K = 7 to 8.
-
-    Equation (1), Y = A K^alpha L^(1 - alpha), at two pairs of capital stocks. One more
-    machine adds about the marginal product of capital, equation (2).
-
-    Arguments
-        A     : productivity, A-bar
-        L     : number of workers, L-bar
-        alpha : the exponent on capital
-    Returns
-        gain_1_2 : extra output from the 2nd machine, Y(K = 2) - Y(K = 1)
-        gain_7_8 : extra output from the 8th machine, Y(K = 8) - Y(K = 7)
-    """
-    # the same L workers in both cases: only capital changes
-    gain_1_2 = production(2, L, A, alpha) - production(1, L, A, alpha)
-    gain_7_8 = production(8, L, A, alpha) - production(7, L, A, alpha)
-    return gain_1_2, gain_7_8
-```
-
-```python
-def add_guides(fig, L, A, alpha):
-    """The dashed guides of Fig. 1, from the axes to the curve at K = 1, 2, 7 and 8.
-
-    They mark the two output gains reported in the title.
-
-    Arguments
-        fig   : the figure to draw in
-        L     : number of workers, L-bar
-        A     : productivity, A-bar
-        alpha : the exponent on capital
-    """
-    # a `for` loop repeats the indented lines once for each value in the list
-    for K0 in [1, 2, 7, 8]:
-        Y0 = production(K0, L, A, alpha)
-        # a gray dashed line from (K0, 0) up to the curve and left to (0, Y0)
-        fig.add_trace(
-            go.Scatter(
-                x=[K0, K0, 0],
-                y=[0, Y0, Y0],
-                mode="lines",
-                showlegend=False,
-                line=dict(color=GRAY, width=1, dash="dash"),
-            )
-        )
-```
-
-```python
-def production_curve(A=1.0, L=64, alpha=1 / 3):
-    """Output against capital, with the number of workers held fixed.
-
-    Draws Fig. 1 (adapted from Fig. 4.1 in Jones), with dots at K = 1, 2, ..., 10.
-
-    Arguments
-        A     : productivity, A-bar
-        L     : number of workers, L-bar
-        alpha : the exponent on capital
-    Returns
-        a Plotly figure
-    """
-    # Step 1: the values of K. `np.linspace(0, 10.4, 300)` creates 300 evenly
-    # spaced numbers from 0 to 10.4, the points at which we draw the curve;
-    # `np.arange(1, 11)` gives the whole numbers 1, 2, ..., 10 (11 is left out)
-    K = np.linspace(0, 10.4, 300)
-    dots = np.arange(1, 11)
-
-    # Step 2: `go.Figure()` starts an empty chart, and each `add_trace` adds one
-    # line or set of dots to it: the dashed guides, the curve and the dots
-    fig = go.Figure()
-    add_guides(fig, L, A, alpha)
-    fig.add_trace(
-        go.Scatter(
-            x=K,
-            y=production(K, L, A, alpha),
-            name="Output, Y",
-            line=dict(color=GREEN, width=4),
-        )
-    )
-    fig.add_trace(
-        go.Scatter(
-            x=dots,
-            y=production(dots, L, A, alpha),
-            name="K = 1, 2, ..., 10",
-            mode="markers",
-            marker=dict(color="black", size=10),
-        )
-    )
-
-    # Step 3: the curve's name, written above its right end. `add_annotation`
-    # writes a piece of text at a point of the chart; `K[-1]` is the last value of K.
-    # The axis grows only if the curve ends above 54
-    Y_end = production(K[-1], L, A, alpha)
-    fig.add_annotation(
-        x=K[-1],
-        y=Y_end,
-        text="Y = A K<sup>α</sup> L<sup>1−α</sup>",
-        showarrow=False,
-        xanchor="right",
-        yanchor="bottom",
-        yshift=8,
-    )
-
-    # Step 4: the title reports the two output gains (output_gains).
-    # `max(60, 1.1 * Y_end)` is the larger of the two numbers: the vertical axis
-    # stays at 0 to 60 unless the curve would leave it
-    gain_1_2, gain_7_8 = output_gains(A, L, alpha)
-    y_top = max(60, 1.1 * Y_end)
-    fig.update_layout(
-        title=(
-            f"Output gain from K = 1 to 2: {gain_1_2:.2f} tons;  "
-            f"from K = 7 to 8: {gain_7_8:.2f} tons"
-        ),
-        xaxis=dict(title="Capital, K", range=[0, 10.4], tickvals=dots),
-        yaxis=dict(title="Tons of ice cream, Y", range=[0, y_top], dtick=10),
-        showlegend=False,
-    )
-    return fig
-```
-
 The textbook does not say how many workers there are, so we pick our own round number: $L = 64$
 workers. With $\bar{A}=1$, one machine then makes $64^{2/3} = 16$ tons and eight machines make
 $16 \cdot 8^{1/3} = 32$ tons.
 
-For the exponent we use a `SelectionSlider`. It is a slider that moves through a fixed list of values,
-here a few simple fractions.
-
-Controls mentioned in this section are available in the linked online notebook or website; this Markdown contains static views.
+First we compute the output of 1 to 10 machines, and the gain from the second and from the eighth machine.
 
 ```python
-# The exponents of the capital slider. A dictionary such as {"1/3": 1 / 3} links a
-# label (the key) to a value. `ALPHAS.items()` gives the (label, value) pairs, which
-# is what `SelectionSlider` needs: it shows the label and passes the value on
-ALPHAS = {
-    "1/4": 1 / 4,
-    "1/3": 1 / 3,
-    "1/2": 1 / 2,
-    "2/3": 2 / 3,
-    "3/4": 3 / 4,
-    "1": 1.0,
-}
+output = pm.production(L=64).table("Y*", K=range(1, 11)).data["Y*"]       # output[1] is the output of one machine
+print(f"From 1 to 2 machines: {output[2] - output[1]:.2f} tons more")
+print(f"From 7 to 8 machines: {output[8] - output[7]:.2f} tons more")
 ```
 
-Now the interactive version. Move the sliders and watch the two readouts in the title.
+**Saved notebook output**
 
-![Static view: Output gain from K = 1 to 2: 4.16 tons;  from K = 7 to 8: 1.39 tons](https://quarcs-lab.github.io/macro102-hub/ai/img/ch04/ch04-fig01-diminishing-capital-productivity.webp)
+```text
+From 1 to 2 machines: 4.16 tons more
+From 7 to 8 machines: 1.39 tons more
+```
 
-Static view: Output gain from K = 1 to 2: 4.16 tons;  from K = 7 to 8: 1.39 tons. Horizontal axis: Capital, K; Vertical axis: Tons of ice cream, Y. Visible series: Output, Y, K = 1, 2, ..., 10. The image preserves the saved/default curves, scales, labels and annotations; controls are available only in the online notebook or website.
+The command [`plot`](https://quarcs-lab.github.io/pymacro102/reference/command-plot.html) draws output against capital. Move the slider for $K$ one machine at a time, and read
+output in the sentence above the graph.
 
-[Online chapter and interactive activities](https://quarcs-lab.github.io/macro102-site/notebooks/ch04-a-model-of-production.html)
+```python
+pm.production(K=7, L=64).plot("output")
+```
+
+![Output of Islandia as a function of capital, with 64 workers: the curve becomes flatter, and 7 machines give an output of 30.61.](https://quarcs-lab.github.io/macro102-hub/ai/img/ch04/ch04-fig01-diminishing-marginal-product-of-capital.webp)
+
+Static view: The production function of Islandia. Move K, and then A. Which one moves the economy along the curve, and which one shifts the curve? Horizontal axis: Capital, K. Vertical axis: GDP, Y\*. The [page on the web](https://quarcs-lab.github.io/macro102-site/notebooks/ch04-a-model-of-production.html#fig.-1-the-diminishing-marginal-product-of-capital) has live sliders for A (total factor productivity), K (capital), L (labor), and alpha (exponent of capital).
 
 **Source.** Adapted from Fig. 4.1 in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)
 
 **What to notice.**
 
-- The dots get closer together vertically as $K$ rises: each extra machine adds less output. With the
-  defaults, the first extra machine adds 4.16 tons and the eighth adds only 1.39 tons.
+- The curve gets flatter as $K$ rises: each extra machine adds less output. With 64
+  workers, the first extra machine adds 4.16 tons and the eighth adds only 1.39 tons.
 - More workers lift the whole curve. Each machine is more useful when there are more people to run it.
-- Set $\alpha = 1$: the curve becomes a straight line and the marginal product no longer falls. With
-  $\alpha = 1/4$ the curve bends even more sharply.
+- Write `alpha=0.95` in the parentheses: the curve is almost a straight line, and the marginal product hardly falls. With
+  `alpha=0.25` the curve bends even more sharply.
 
-**Your turn.** With the default settings, by how much does output rise when capital goes from 9 to 10?
-Compute it in the cell below with the `production` function. Is it more or less than 1.39 tons?
+**Your turn.** With 64 workers, by how much does output rise when capital goes from 9 to 10?
+Compute it in the cell below with the numbers in `output`. Is it more or less than 1.39 tons?
 
 **Hint**
 
-Type `production(10, 64) - production(9, 64)`. The arguments `A` and `alpha` keep their default values.
+Type `output[10] - output[9]`.
 
 ### Fig. 2: Supply and demand for capital and labor
 
@@ -912,202 +751,25 @@ Where supply meets demand, the markets clear (equation 4):
 $$r^* = \frac{1}{3}\,\bar{A}\left(\frac{\bar{L}}{\bar{K}}\right)^{2/3} \qquad\qquad
 w^* = \frac{2}{3}\,\bar{A}\left(\frac{\bar{K}}{\bar{L}}\right)^{1/3}$$
 
-Both panels have the same parts, so one function draws a panel and we call it twice.
-
-First the economics. `factor_prices` finds the prices that clear the two markets, equation (4), and
-the shares of output they pay to capital and to labor, equation (5).
+The graph has one name for each market. The first one is the market for capital.
 
 ```python
-def factor_prices(K_bar, L_bar, A, alpha):
-    """The equilibrium of Fig. 2: the prices of capital and labor, and their shares.
-
-    Equation (4): r* = MPK and w* = MPL at the supplies K-bar and L-bar.
-    Equation (5): capital gets r* K-bar / Y* of output, and labor w* L-bar / Y*.
-
-    Arguments
-        K_bar : supply of capital, K-bar
-        L_bar : supply of labor, L-bar
-        A     : productivity, A-bar
-        alpha : the exponent on capital
-    Returns
-        r_star, w_star             : the rental price of capital and the real wage
-        capital_share, labor_share : the shares of output paid to capital and labor
-    """
-    # Step 1: each market clears where demand (the marginal product) meets supply
-    r_star, w_star = mpk(K_bar, L_bar, A, alpha), mpl(K_bar, L_bar, A, alpha)
-    Y_star = production(K_bar, L_bar, A, alpha)
-    # Step 2: the payments to each factor, as a share of output
-    capital_share = r_star * K_bar / Y_star
-    labor_share = w_star * L_bar / Y_star
-    return r_star, w_star, capital_share, labor_share
+pm.production().plot("capital market")
 ```
+
+![The market for capital: the falling demand meets the fixed supply of 1 at a rental price of 0.333.](https://quarcs-lab.github.io/macro102-hub/ai/img/ch04/ch04-fig02-market-for-capital.webp)
+
+Static view: The market for capital in Islandia. Move L. The supply of capital stays. What happens to the rental price? Horizontal axis: Capital, K. Vertical axis: Rental price, r\*. The demand curve slopes down, and the supply curve is a vertical line. They cross at the equilibrium. The [page on the web](https://quarcs-lab.github.io/macro102-site/notebooks/ch04-a-model-of-production.html#fig.-2-supply-and-demand-for-capital-and-labor) has live sliders for A (total factor productivity), K (capital), L (labor), and alpha (exponent of capital).
+
+The second one is the market for labor.
 
 ```python
-def label_market(fig, col, x, demand, supply, top, names):
-    """The names of the demand curve and the supply line in one panel of Fig. 2.
-
-    Arguments
-        fig    : the two-panel figure
-        col    : the panel, 1 (capital) or 2 (labor)
-        x      : the quantities of the demand curve
-        demand : the demand curve, the marginal product at each x
-        supply : the fixed supply, K-bar or L-bar
-        top    : the top of the vertical axis
-        names  : the two names, of the demand curve and of the supply line
-    """
-    # `demand <= 0.65 * top` is True where the demand curve is in the lower part of
-    # the panel; `x[low]` keeps those values of x, and `[0]` takes the first of
-    # them: there we write the curve's name, below the name of the supply line
-    low = demand <= 0.65 * top
-    # `names[0]` is the first item of the list `names`
-    fig.add_annotation(
-        x=x[low][0],
-        y=demand[low][0],
-        text=names[0],
-        showarrow=False,
-        yanchor="bottom",
-        yshift=6,
-        row=1,
-        col=col,
-    )
-    # the supply line's name, above its top end
-    fig.add_annotation(
-        x=supply,
-        y=0.8 * top,
-        text=names[1],
-        showarrow=False,
-        yanchor="bottom",
-        row=1,
-        col=col,
-    )
+pm.production().plot("labor market")
 ```
 
-```python
-def add_market(fig, col, x, demand, supply, price, top, names):
-    """One panel of Fig. 2: the demand curve, the supply line and the equilibrium.
+![The market for labor: the falling demand meets the fixed supply of 1 at a wage of 0.667.](https://quarcs-lab.github.io/macro102-hub/ai/img/ch04/ch04-fig02-b-market-for-labor.webp)
 
-    Arguments
-        fig    : the two-panel figure
-        col    : the panel, 1 (capital) or 2 (labor)
-        x      : the quantities of the demand curve
-        demand : the demand curve, the marginal product at each x
-        supply : the fixed supply, K-bar or L-bar
-        price  : the equilibrium price, r* or w*
-        top    : the top of the vertical axis
-        names  : the two names, of the demand curve and of the supply line
-    """
-    # Step 1: `a if condition else b` gives a when the condition is true and b
-    # otherwise: solid lines in the first panel, dotted ones in the second
-    dash = "solid" if col == 1 else "dot"
-    # Step 2: the demand curve and the vertical supply line. `row=..., col=...`
-    # tells `add_trace` which panel to draw in
-    demand_curve = go.Scatter(
-        x=x,
-        y=demand,
-        name="Demand",
-        line=dict(color=BLUE, width=4, dash=dash),
-    )
-    fig.add_trace(demand_curve, row=1, col=col)
-    supply_line = go.Scatter(
-        x=[supply, supply],
-        y=[0.05, 0.8 * top],
-        name="Supply",
-        mode="lines",
-        line=dict(color=TEAL, width=4, dash=dash),
-    )
-    fig.add_trace(supply_line, row=1, col=col)
-    # Step 3: the equilibrium: a dashed guide to the price axis, and a black dot
-    guide = go.Scatter(
-        x=[0, supply],
-        y=[price, price],
-        mode="lines",
-        line=dict(color=GRAY, dash="dash"),
-    )
-    fig.add_trace(guide, row=1, col=col)
-    dot = go.Scatter(
-        x=[supply],
-        y=[price],
-        name="Equilibrium",
-        mode="markers",
-        marker=dict(color="black", size=12),
-    )
-    fig.add_trace(dot, row=1, col=col)
-    # Step 4: the names of the curves (label_market), and the panel's vertical axis
-    label_market(fig, col, x, demand, supply, top, names)
-    fig.update_yaxes(range=[0, top], row=1, col=col)
-```
-
-```python
-def factor_markets(K_bar=1.0, L_bar=1.0, A=1.0, alpha=1 / 3):
-    """Supply and demand in (a) the capital market and (b) the labor market.
-
-    Draws Fig. 2 (adapted from Fig. 4.2 in Jones), with the curve names on the plot.
-
-    Arguments
-        K_bar : supply of capital, K-bar
-        L_bar : supply of labor, L-bar
-        A     : productivity, A-bar
-        alpha : the exponent on capital
-    Returns
-        a Plotly figure
-    """
-    # Step 1: the capital and labor demanded, for the demand curves, and the
-    # equilibrium (factor_prices)
-    K = L = np.linspace(0.3, 2.2, 200)
-    r_star, w_star, capital_share, labor_share = factor_prices(K_bar, L_bar, A, alpha)
-
-    # Step 2: `make_subplots(rows=1, cols=2)` creates a figure with two panels
-    # side by side
-    fig = make_subplots(
-        rows=1,
-        cols=2,
-        subplot_titles=("(a) The capital market", "(b) The labor market"),
-    )
-    # Step 3: the two markets (add_market). The vertical axes are fixed, and grow
-    # only when an equilibrium price is high
-    add_market(
-        fig, 1, K, mpk(K, L_bar, A, alpha), K_bar, r_star, max(1.15, 2.2 * r_star),
-        ["Demand<br>MPK", "Supply of<br>capital"],
-    )
-    add_market(
-        fig, 2, L, mpl(K_bar, L, A, alpha), L_bar, w_star, max(1.7, 2.2 * w_star),
-        ["Demand<br>MPL", "Supply of<br>labor"],
-    )
-
-    # Step 4: the axes of the two panels
-    fig.update_xaxes(
-        title_text="Capital, K",
-        range=[0, 2.2],
-        tickvals=[0.5, 1, 1.5, 2],
-        row=1,
-        col=1,
-    )
-    fig.update_yaxes(title_text="Rental price, r", dtick=0.2, row=1, col=1)
-    fig.update_xaxes(
-        title_text="Labor, L",
-        range=[0, 2.2],
-        tickvals=[0.5, 1, 1.5, 2],
-        row=1,
-        col=2,
-    )
-    fig.update_yaxes(title_text="Real wage, w", dtick=0.5, row=1, col=2)
-
-    # Step 5: the title reports both prices and the two shares of output
-    fig.update_layout(
-        title=(
-            f"r* = {r_star:.3f}   w* = {w_star:.3f}   |   "
-            f"capital gets {capital_share:.0%} of output, labor {labor_share:.0%}"
-        ),
-        showlegend=False,
-    )
-    return fig
-```
-
-![Static view: r* = 0.333   w* = 0.667   |   capital gets 33% of output, labor 67%](https://quarcs-lab.github.io/macro102-hub/ai/img/ch04/ch04-fig02-capital-and-labor-markets.webp)
-
-Static view: r* = 0.333   w* = 0.667   |   capital gets 33% of output, labor 67%. Horizontal axis: Capital, K; Vertical axis: Rental price, r; Horizontal axis: Labor, L; Vertical axis: Real wage, w. Visible series: Demand, Supply, Equilibrium. The image preserves the saved/default curves, scales, labels and annotations; controls are available only in the online notebook or website.
-
-[Online chapter and interactive activities](https://quarcs-lab.github.io/macro102-site/notebooks/ch04-a-model-of-production.html)
+Static view: The market for labor in Islandia. Move K. The supply of labor stays. What happens to the wage? Horizontal axis: Labor, L. Vertical axis: Wage, w\*. The demand curve slopes down, and the supply curve is a vertical line. They cross at the equilibrium. The [page on the web](https://quarcs-lab.github.io/macro102-site/notebooks/ch04-a-model-of-production.html#fig.-2-supply-and-demand-for-capital-and-labor) has live sliders for A (total factor productivity), K (capital), L (labor), and alpha (exponent of capital).
 
 **Source.** Adapted from Fig. 4.2 in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)
 
@@ -1115,17 +777,18 @@ Static view: r* = 0.333   w* = 0.667   |   capital gets 33% of output, labor 67%
 
 - With $\bar{K} = \bar{L} = \bar{A} = 1$, the rental price is $r^* = 1/3$ and the wage is $w^* = 2/3$.
 - More capital lowers its rental price, because the marginal product of capital falls. It also
-  raises the wage: each worker now has more machines to work with, so the labor demand curve shifts up.
+  raises the wage: each worker now has more machines to work with, so the labor demand curve shifts up. The command
+  [`change`](https://quarcs-lab.github.io/pymacro102/reference/command-change.html) runs this experiment: try `pm.production().change(K=2).plot("labor market")`.
 - Whatever you do to $\bar{K}$, $\bar{L}$ or $\bar{A}$, capital always gets the same share of output and labor gets
-  the rest (equation 5). Only the exponent $\alpha$ changes the split.
+  the rest (equation 5). Only the exponent $\alpha$ changes the split. You can see it in `pm.production().plot("shares")`.
 
 **Your turn.** Use the sliders to find what happens to the wage $w^*$ when the number of workers $\bar{L}$
-doubles from 1 to 2, holding $\bar{K}$ fixed. Then check your answer with the `mpl` function.
+doubles from 1 to 2, holding $\bar{K}$ fixed. Then check your answer with `pm.production`.
 
 **Hint**
 
 $w^* = \frac{2}{3}\bar{A}(\bar{K}/\bar{L})^{1/3}$, so doubling $\bar{L}$ multiplies the wage by $(1/2)^{1/3}$. In code:
-`mpl(1, 2) / mpl(1, 1)`.
+`pm.production(L=2)["w*"] / pm.production()["w*"]`.
 
 #### Key numbers: the factor shares add up to output
 
@@ -1133,32 +796,22 @@ Payments to capital, $r^*K^*$, and to labor, $w^*L^*$, use up all of output (equ
 So firms make zero economic profit, and income equals production.
 
 ```python
-# The factor payments with K-bar = L-bar = 1 (and the default A-bar and alpha)
-# Step 1: output in equilibrium
-K_bar, L_bar = 1.0, 1.0
-Y_star = production(K_bar, L_bar)
-# Step 2: the payments r* K* and w* L*: each price times its quantity
-capital_income, labor_income = mpk(K_bar, L_bar) * K_bar, mpl(K_bar, L_bar) * L_bar
-# Step 3: print them with their shares of output (":.0%" shows a share as a
-# percentage), and the profit left over, zero by equation (6)
-print(f"Output Y*:                 {Y_star:.3f}")
-print(
-    f"Capital income r*K*:       {capital_income:.3f}   "
-    f"({capital_income / Y_star:.0%} of output)"
-)
-print(
-    f"Labor income w*L*:         {labor_income:.3f}   "
-    f"({labor_income / Y_star:.0%} of output)"
-)
-print(f"Economic profit Y - rK - wL: {Y_star - capital_income - labor_income:.3f}")
+islandia = pm.production()                                            # K = L = A = 1
+Y = islandia["Y*"]
+capital_income = islandia["r*"] * islandia["K"]
+labor_income = islandia["w*"] * islandia["L"]
+print(f"Output Y*:                   {Y:.3f}")
+print(f"Capital income r*K*:         {capital_income:.3f}   ({capital_income / Y:.0%} of output)")
+print(f"Labor income w*L*:           {labor_income:.3f}   ({labor_income / Y:.0%} of output)")
+print(f"Economic profit Y - rK - wL: {abs(Y - capital_income - labor_income):.3f}")
 ```
 
 **Saved notebook output**
 
 ```text
-Output Y*:                 1.000
-Capital income r*K*:       0.333   (33% of output)
-Labor income w*L*:         0.667   (67% of output)
+Output Y*:                   1.000
+Capital income r*K*:         0.333   (33% of output)
+Labor income w*L*:           0.667   (67% of output)
 Economic profit Y - rK - wL: 0.000
 ```
 
@@ -1175,103 +828,19 @@ of its current and future capital income, so a stock price index measures the va
 economy's capital stock. The S&P 500 covers 500 large U.S. companies. Dividing it by the consumer price
 index gives a **real** index, in dollars of the same purchasing power.
 
+The function [`pm.facts.share_prices`](https://quarcs-lab.github.io/pymacro102/facts/share_prices.html) draws the real index in every month since 1920. With `form="log"`, it is on a
+ratio scale.
+
 ```python
-# Load the S&P 500 data of Fig. 3. `pd.read_csv` reads a data file into a
-# DataFrame, a table with named columns; `parse_dates=["date"]` tells pandas that
-# the `date` column holds dates, not plain text
-stocks = pd.read_csv(DATA_URL + "fig4-3.csv", parse_dates=["date"])
-# `.dt.year` extracts the year of each date; we store it as a new column
-stocks["year"] = stocks.date.dt.year
-# `.tail()` shows the last five rows
-stocks.tail()
+pm.facts.share_prices(form="log").plot()
 ```
 
-**Saved notebook output**
+![Real share prices in the United States from 1920 to 2026 on a ratio scale, with the recessions in gray.](https://quarcs-lab.github.io/macro102-hub/ai/img/ch04/ch04-fig03-real-share-prices-in-the-united-states.webp)
 
-| Index | date | sp500\_real | year |
-| --- | --- | --- | --- |
-| 1275 | 2026-05-01 | 7452.74 | 2026 |
-| 1276 | 2026-06-01 | 7516.69 | 2026 |
-| 1277 | 2026-07-01 | 7549.05 | 2026 |
-| 1278 | 2026-08-01 | 7756.44 | 2026 |
-| 1279 | 2026-09-01 | 7669.41 | 2026 |
+Static view: Real share prices in the United States. The United States: from 154.2 in January 1920 to 7,669.4 in September 2026. The largest number is 7,756.4 in August 2026 and the smallest number is 118.2 in June 1932. Gray areas are recessions. The index is the S&P 500, about 500 large companies of the United States, after inflation. Before 1957 it had fewer companies. Dividends are not in it. When did share prices fall by a large part, and how long did they need to come back? Horizontal axis: Year. Vertical axis: Real share prices (index, ratio scale). On the [page on the web](https://quarcs-lab.github.io/macro102-site/notebooks/ch04-a-model-of-production.html#fig.-3-the-sp-500-stock-price-index) this graph is live: it shows the numbers when you point at a line.
 
 The index is in September 2026 dollars, so it is about 10 percent higher than in the textbook, which
 uses 2023 dollars.
-
-The title of the chart reports two numbers for the chosen period: by what factor the real index
-changed, and its average growth a year. `stock_growth` computes both.
-
-```python
-def stock_growth(period):
-    """The real S&P 500 over a period, and how much it grew (Fig. 3).
-
-    Average annual growth, in percent:  100 ((last / first)^(1 / years) - 1)
-
-    Arguments
-        period : (start, end), the first and the last year
-    Returns
-        chosen : the rows of `stocks` from start to end
-        factor : the last value of the real index divided by the first
-        growth : the average annual growth of the real index, in percent
-    """
-    # Step 1: `start, end = period` unpacks the pair of years into two variables.
-    # `stocks[condition]` keeps only the rows where the condition is true, and
-    # `&` means "and"
-    start, end = period
-    chosen = stocks[(stocks.year >= start) & (stocks.year <= end)]
-    # Step 2: the first and the last value, and the years between them
-    first, last = chosen.sp500_real.iloc[0], chosen.sp500_real.iloc[-1]
-    years = (chosen.date.iloc[-1] - chosen.date.iloc[0]).days / 365.25
-    # Step 3: the factor, and the average annual growth in percent
-    factor = last / first
-    growth = 100 * ((last / first) ** (1 / years) - 1)
-    return chosen, factor, growth
-```
-
-```python
-def stock_chart(period=(1920, 2026), scale="ratio"):
-    """The real S&P 500 index over a chosen period, on a ratio or linear scale.
-
-    Draws Fig. 3 (inspired by Fig. 4.3 in Jones).
-
-    Arguments
-        period : (start, end), the first and the last year
-        scale  : "ratio" or "linear", the vertical scale
-    Returns
-        a Plotly figure
-    """
-    # Step 1: the data and the two numbers of the title (stock_growth)
-    start, end = period
-    chosen, factor, growth = stock_growth(period)
-    # Step 2: `px.area` draws a line with the area below it shaded; `log_y=True`
-    # gives a ratio scale (here: when the scale is "ratio")
-    fig = px.area(
-        chosen,
-        x="date",
-        y="sp500_real",
-        log_y=(scale == "ratio"),
-        labels={"date": "Year", "sp500_real": "Real index (Sep 2026 dollars)"},
-        title=(
-            f"{start}–{end}: the real index changed by a factor of {factor:.1f}, "
-            f"or {growth:+.1f}% a year"
-        ),
-    )
-    # Step 3: the book's blue, with a light shade of it below the line
-    fig.update_traces(line_color=BLUE, fillcolor="rgba(22, 82, 140, 0.15)")
-    # a tick every 10 years (120 months), none in the corner
-    fig.update_xaxes(dtick="M120", tick0="1930-01-01")
-    if scale == "ratio":
-        # each tick doubles the one below it
-        fig.update_yaxes(tickvals=[80, 160, 320, 640, 1280, 2560, 5120, 10240])
-    return fig
-```
-
-![Static view: 1920–2026: the real index changed by a factor of 49.8, or +3.7% a year](https://quarcs-lab.github.io/macro102-hub/ai/img/ch04/ch04-fig03-sp500-real-index.webp)
-
-Static view: 1920–2026: the real index changed by a factor of 49.8, or +3.7% a year. Horizontal axis: Year; Vertical axis: Real index (Sep 2026 dollars) (log scale). The image preserves the saved/default curves, scales, labels and annotations; controls are available only in the online notebook or website.
-
-[Online chapter and interactive activities](https://quarcs-lab.github.io/macro102-site/notebooks/ch04-a-model-of-production.html)
 
 **Sources.** Data: Robert Shiller, [U.S. stock market data](http://www.econ.yale.edu/~shiller/data.htm) (S&P composite index), read from the [datahub.io copy](https://github.com/datasets/s-and-p-500) up to August 2023 and extended with [S&P Dow Jones Indices, S&P 500 (`SP500`), via FRED](https://fred.stlouisfed.org/series/SP500); deflated by the [U.S. Bureau of Labor Statistics, Consumer Price Index for All Urban Consumers (`CPIAUCNS`), via FRED](https://fred.stlouisfed.org/series/CPIAUCNS).
 Prepared file: [`data/ch04/fig4-3.csv`](https://github.com/quarcs-lab/macro102-site/blob/main/data/ch04/fig4-3.csv) (see the [data notes](https://github.com/quarcs-lab/macro102-site/blob/main/data/ch04/README.md)).
@@ -1279,10 +848,9 @@ Chart: inspired by Fig. 4.3 in Jones (2024), [*Macroeconomics*, 6th ed.](https:/
 
 **What to notice.**
 
-- On the ratio scale, equal vertical distances mean equal percentage changes, and every tick doubles
-  the one below it. The big swings stand out: the 1929 peak and the 1932 crash, the long fall from the late
+- On the ratio scale, equal vertical distances mean equal percentage changes. The big swings stand out: the 1929 peak and the 1932 crash, the long fall from the late
   1960s to 1982, the 2000 peak and the 2009 trough.
-- Switch to the linear scale. The early decades flatten into a line near zero, and only the recent swings
+- Leave out `form="log"` to see the linear scale. The early decades flatten into a line near zero, and only the recent swings
   look large. For a series that grows a lot, the ratio scale is the honest picture.
 - Over the whole period, the real index has grown by a factor of about 50.
 
@@ -1290,304 +858,43 @@ Chart: inspired by Fig. 4.3 in Jones (2024), [*Macroeconomics*, 6th ed.](https:/
 
 The S&P 500 exists only for the United States, but almost every stock market publishes an index of
 share prices. The OECD collects one for each of its members and a few large emerging economies, as an
-index equal to 100 in 2015. We deflate each by its country's consumer price index, so the file
-`share_prices.csv` holds **real** share prices for 40 countries, monthly, with 2015 = 100. We also load
-`regions.csv`, which gives each country of the chapter its World Bank region.
-
-```python
-# Load the real share prices of 40 countries, and the regions of the chapter's countries
-shares = pd.read_csv(DATA_URL + "share_prices.csv", parse_dates=["date"])
-shares["year"] = shares.date.dt.year
-regions = pd.read_csv(DATA_URL + "regions.csv")
-# The first month of each country's series, earliest first. `.groupby("country")`
-# splits the table into one piece per country, `.date.min()` takes the first date
-# of each piece, and `.sort_values()` sorts them
-shares.groupby("country").date.min().sort_values().head()
-```
-
-**Saved notebook output**
-
-```text
-country
-Sweden        1950-03-01
-Switzerland   1955-01-01
-Ireland       1955-01-01
-France        1955-01-01
-Canada        1956-01-01
-Name: date, dtype: datetime64[ns]
-```
+index equal to 100 in 2015. Each one is deflated by the consumer price index of its country, so these are **real** share
+prices, in every month, for 40 countries.
 
 Most series start in the 1950s or later; several start only in the 1990s, when their stock markets
-opened or were rebuilt. To compare the S&P 500 with them, we express it in the same unit: real index,
-2015 = 100. Each country keeps one color in every chart of this notebook (the dictionary `COLORS`). On the
-website, countries are shown in groups: all 40 share-price countries at once here, and China and Russia with one
-region at a time in Fig. 8. The function `group_colors` gives the countries of each group different colors.
+opened or were rebuilt. With a list of countries, the same function uses these indices.
 
 ```python
-# too pale on white
-LIGHT = {"#F7E1A0", "#E2E2E2", "#FBE426", "#16FF32", "#1CFFCE", "#2ED9FF"}
-# 44 colors from two of Plotly's palettes
-PALETTE = []
-for c in px.colors.qualitative.Dark24 + px.colors.qualitative.Alphabet:
-    if c not in LIGHT and c != "#2E91E5":
-        PALETTE.append(c)
-PALETTE.append("#2E91E5")              # too close to the book's U.S. blue: used last
+pm.facts.share_prices(["Japan", "United States"], form="log").plot()
 ```
 
-```python
-def group_colors(names, groups, fixed=None):
-    """Give each country a color that no other country in its groups uses.
+![Real share prices in Japan and the United States since 1957 on a ratio scale: Japan needed more than 30 years to come back to its peak around 1990.](https://quarcs-lab.github.io/macro102-hub/ai/img/ch04/ch04-fig03-b-real-share-prices-japan-and-united-states.webp)
 
-    As far as the palette allows: when every color is taken, the country gets the one
-    that its groups use least.
+Static view: Real share prices. Japan and the United States, January 1957 to August 2026. Japan: from 19.4 in January 1959 to 222.8 in July 2026. The United States: from 21.8 in January 1957 to 163.2 in August 2026. The numbers are an index, with average of 2015 = 100. Each country has its own index, after inflation, so the lines compare growth and not levels. Dividends are not in it. For the United States, this is the index of the New York Stock Exchange. Many large technology companies are at another exchange, and this index grew less than the S&P 500. When did share prices fall by a large part, and how long did they need to come back? Horizontal axis: Year. Vertical axis: Average of 2015 = 100, ratio scale. Lines: Japan and United States. On the [page on the web](https://quarcs-lab.github.io/macro102-site/notebooks/ch04-a-model-of-production.html#share-prices-in-other-countries) this graph is live: it shows the numbers when you point at a line.
 
-    Arguments
-        names  : the countries to color, one at a time
-        groups : the lists of countries shown together (the website's menu views)
-        fixed  : {country: color} for the book's countries, or None
-    Returns
-        a dictionary {country: color}
-    """
-    # start from a copy of the fixed colors (or an empty dictionary)
-    colors = dict(fixed or {})
-    for name in names:
-        if name in colors:
-            continue                    # `continue` skips to the next country
-        # Step 1: the list `used` collects the colors of the countries shown with it
-        used = []
-        for group in groups:
-            for other in group:
-                if name in group and other in colors:
-                    used.append(colors[other])
-        # Step 2: the palette colors not in `used`; best of all, one no country has yet
-        free, unused = [], []
-        for c in PALETTE:
-            if c not in used:
-                free.append(c)
-                if c not in colors.values():
-                    unused.append(c)
-        # Step 3: no free color: the one `used` counts least often (`.count`),
-        # searching from the end of the palette (`reversed`)
-        least = PALETTE[-1]
-        for c in reversed(PALETTE):
-            if used.count(c) < used.count(least):
-                least = c
-        # the first of: an unused color, a free one, the least used one
-        colors[name] = (unused + free + [least])[0]
-    return colors
-```
-
-Before the colors, we express the S&P 500 in the unit of the other countries: a real index equal to
-100 in 2015.
-
-```python
-# The S&P 500 in the unit of the share-price data: a real index, 2015 = 100.
-# `.assign(name=values)` adds a column: the real index over its 2015 average, times 100
-sp500 = stocks.assign(
-    country="S&P 500 (U.S.)",
-    real_index=100 * stocks.sp500_real / stocks[stocks.year == 2015].sp500_real.mean(),
-)
-```
-
-The S&P 500 is black, and China and Russia keep their colors of Fig. 8. The share-price countries get their
-colors first, because each of them is also shown with its region. `short` shortens long official names for the titles.
-
-```python
-# Step 1: the groups of countries shown together. `.set_index("country").region`
-# gives each country's region, with the countries as labels
-SHARE_COUNTRIES = sorted(shares.country.unique())
-region_of = regions.set_index("country").region
-COLOR_GROUPS = [SHARE_COUNTRIES]                  # Fig. 3 shows all 40 together
-# Fig. 8 shows China and Russia with one region at a time
-for region in sorted(region_of.unique()):
-    COLOR_GROUPS.append(
-        ["China", "Russian Federation"] + list(region_of[region_of == region].index)
-    )
-# Step 2: the share-price countries get their colors first.
-# `set(a) - set(b)` keeps the names of a that are not in b
-COLOR_ORDER = SHARE_COUNTRIES + sorted(set(region_of.index) - set(SHARE_COUNTRIES))
-COLORS = group_colors(
-    COLOR_ORDER,
-    COLOR_GROUPS,
-    {"S&P 500 (U.S.)": "black", "China": BLUE, "Russian Federation": TEAL},
-)
-# Step 3: short names for the titles
-SHORT_NAMES = {
-    "Republic of Korea": "South Korea",
-    "Russian Federation": "Russia",
-    "D.R. of the Congo": "DR Congo",
-    "Taiwan, Province of China": "Taiwan",
-    "China, Hong Kong SAR": "Hong Kong",
-    "Lao People's DR": "Laos",
-    "U.R. of Tanzania": "Tanzania",
-    "Syrian Arab Republic": "Syria",
-    "Republic of Moldova": "Moldova",
-}
-
-
-def short(name):
-    """A short country name for titles.
-
-    For example 'Bolivia (Plurinational State of)' -> 'Bolivia'.
-
-    Arguments
-        name : the country's name in the data
-    Returns
-        the short name
-    """
-    # `name.split(" (")[0]` cuts the text at " (" and keeps the first piece:
-    # this drops '(...)' and ': Mainland'
-    name = name.split(" (")[0].split(":")[0]
-    # `SHORT_NAMES.get(name, name)` looks the name up in the dictionary, and
-    # returns it unchanged when it is not there
-    return SHORT_NAMES.get(name, name)
-```
-
-With no country chosen, the function below draws the textbook figure. Choose countries, and it draws the
-real S&P 500 and their real share prices, all equal to 100 in 2015, and reports in the title which grew fastest
-and slowest over the period. The helper `real_growth` computes each series' average growth a year. The
-menu below starts with Japan; click a country while holding Ctrl (or Cmd) to add or remove it.
-
-Controls mentioned in this section are available in the linked online notebook or website; this Markdown contains static views.
-
-```python
-def real_growth(chosen):
-    """Average real growth a year, in percent, of each series in a table (Fig. 3).
-
-    From the first to the last month of each series that spans one year or more:
-    100 ((last / first)^(1 / years) - 1)
-
-    Arguments
-        chosen : rows of real share prices, with the columns country, date, real_index
-    Returns
-        a dictionary {short country name: growth a year in percent, rounded to 0.1}
-    """
-    rates = {}
-    # `.groupby("country")` splits the table into one piece per country, and the
-    # loop `for name, one in ...` visits each piece with its name
-    for name, one in chosen.groupby("country"):
-        years = (one.date.iloc[-1] - one.date.iloc[0]).days / 365.25
-        if years >= 1:
-            factor = one.real_index.iloc[-1] / one.real_index.iloc[0]
-            growth = 100 * (factor ** (1 / years) - 1)
-            rates[short(name)] = round(growth, 1) + 0.0          # + 0.0: no "-0.0"
-    return rates
-```
-
-`share_price_data` collects the data of the chart: the S&P 500 and the chosen countries over the period, their
-growth rates, and the countries that have no data in it.
-
-```python
-def share_price_data(period, countries):
-    """The real share prices of Fig. 3 for the chosen countries, and their growth.
-
-    Arguments
-        period    : (start, end), the first and the last year
-        countries : the countries chosen next to the S&P 500
-    Returns
-        chosen  : the rows of the S&P 500 and of the countries, from start to end
-        rates   : {short name: average real growth a year in percent} (real_growth)
-        missing : the short names of the chosen countries with no data in the period
-    """
-    # Step 1: `pd.concat([a, b])` stacks two tables on top of each other: the
-    # S&P 500 and the chosen countries (`.isin(countries)` is True for their rows)
-    start, end = period
-    chosen = pd.concat([sp500, shares[shares.country.isin(countries)]])
-    chosen = chosen[(chosen.year >= start) & (chosen.year <= end)]
-    # Step 2: the average real growth a year of each series
-    rates = real_growth(chosen)
-    # Step 3: the chosen countries with no data in the period
-    missing = []
-    for name in countries:
-        if name not in set(chosen.country):
-            missing.append(short(name))
-    return chosen, rates, missing
-```
-
-```python
-def compare_share_prices(period=(1920, 2026), scale="ratio", countries=()):
-    """Real share prices across countries, 2015 = 100.
-
-    Draws Fig. 3 across countries (inspired by Fig. 4.3 in Jones). With no country
-    chosen, it draws the textbook figure (stock_chart).
-
-    Arguments
-        period    : (start, end), the first and the last year
-        scale     : "ratio" or "linear", the vertical scale
-        countries : the countries drawn next to the S&P 500
-    Returns
-        a Plotly figure
-    """
-    # Step 1: no country chosen: the textbook figure
-    if not countries:
-        return stock_chart(period, scale)
-    start, end = period
-    chosen, rates, missing = share_price_data(period, countries)
-
-    # Step 2: one line per series, each country in its color of COLORS
-    fig = px.line(
-        chosen,
-        x="date",
-        y="real_index",
-        color="country",
-        log_y=(scale == "ratio"),
-        color_discrete_map=COLORS,
-        labels={"date": "Year", "real_index": "Real share prices (2015 = 100)"},
-    )
-
-    # Step 3: the title names the fastest and the slowest series.
-    # `max(rates, key=rates.get)` returns the key of the dictionary `rates` with
-    # the largest value: `key=` tells `max` to compare the values, not the names
-    title = f"{start}–{end}: choose a period of at least one year"
-    if rates:
-        best, worst = max(rates, key=rates.get), min(rates, key=rates.get)
-        title = (
-            f"{start}–{end}, real growth a year: fastest {best} {rates[best]:+.1f}%, "
-            f"slowest {worst} {rates[worst]:+.1f}%"
-        )
-    if missing:
-        title = f"No share price data for {', '.join(missing)} in {start}–{end}"
-    fig.update_layout(title=title, legend_title_text="")
-    if scale == "ratio":
-        fig.update_yaxes(tickvals=[1, 2, 5, 10, 20, 50, 100, 200, 500, 1000])
-    return fig
-```
-
-![Static view: 1920–2026: the real index changed by a factor of 49.8, or +3.7% a year](https://quarcs-lab.github.io/macro102-hub/ai/img/ch04/ch04-fig03-international-real-share-prices.webp)
-
-Static view: 1920–2026: the real index changed by a factor of 49.8, or +3.7% a year. Horizontal axis: Year; Vertical axis: Real share prices (2015 = 100) (log scale). Visible series: S&P 500 (U.S.). The image preserves the saved/default curves, scales, labels and annotations; controls are available only in the online notebook or website.
-
-[Online chapter and interactive activities](https://quarcs-lab.github.io/macro102-site/notebooks/ch04-a-model-of-production.html)
-
-**Sources.** Data: [OECD, Main Economic Indicators, total share prices for all shares, via FRED](https://fred.stlouisfed.org/series/SPASTT01USM661N) (series `SPASTT01{CC}M661N`, where `{CC}` is the country code; the link opens the U.S. series), deflated by the [Bank for International Settlements, long series on consumer prices](https://data.bis.org/topics/CPI); the S&P 500 line as in Fig. 3: Robert Shiller, [U.S. stock market data](http://www.econ.yale.edu/~shiller/data.htm) (S&P composite index), read from the [datahub.io copy](https://github.com/datasets/s-and-p-500) up to August 2023 and extended with [S&P Dow Jones Indices, S&P 500 (`SP500`), via FRED](https://fred.stlouisfed.org/series/SP500); deflated by the [U.S. Bureau of Labor Statistics, Consumer Price Index for All Urban Consumers (`CPIAUCNS`), via FRED](https://fred.stlouisfed.org/series/CPIAUCNS). Regions for the website menu: [World Bank country and lending groups](https://datahelpdesk.worldbank.org/knowledgebase/articles/906519-world-bank-country-and-lending-groups).
-Prepared files: [`data/ch04/share_prices.csv`](https://github.com/quarcs-lab/macro102-site/blob/main/data/ch04/share_prices.csv), [`data/ch04/fig4-3.csv`](https://github.com/quarcs-lab/macro102-site/blob/main/data/ch04/fig4-3.csv), [`data/ch04/regions.csv`](https://github.com/quarcs-lab/macro102-site/blob/main/data/ch04/regions.csv) (see the [data notes](https://github.com/quarcs-lab/macro102-site/blob/main/data/ch04/README.md)).
+**Sources.** Data: [OECD, Main Economic Indicators, total share prices for all shares, via FRED](https://fred.stlouisfed.org/series/SPASTT01USM661N) (series `SPASTT01{CC}M661N`, where `{CC}` is the country code; the link opens the U.S. series), deflated by the [Bank for International Settlements, long series on consumer prices](https://data.bis.org/topics/CPI); the S&P 500 in the notes below: as in Fig. 3.
+Prepared file: [`data/ch04/share_prices.csv`](https://github.com/quarcs-lab/macro102-site/blob/main/data/ch04/share_prices.csv) (see the [data notes](https://github.com/quarcs-lab/macro102-site/blob/main/data/ch04/README.md)).
 Chart: inspired by Fig. 4.3 in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)
-
-Controls mentioned in this section are available in the linked online notebook or website; this Markdown contains static views.
-
-*On the website: click a country in the legend to add it.*
 
 **What to notice (other countries).**
 
 - Japan: its real share prices rose about 11-fold from 1959 to the peak of its bubble in December 1989,
   then lost about three-quarters of their value by 2011. Even in 2026 they are less than 10 percent above the 1989 peak.
-- Add the United States from the list. That is the OECD's index for all U.S. shares, which follows the New York
-  Stock Exchange. It moves with the S&P 500 month by month (a correlation of 0.97), but since 2015 it has grown
+- The line of the United States is the OECD index for all U.S. shares, which follows the New York
+  Stock Exchange. It moves with the S&P 500 of Fig. 3 month by month (a correlation of 0.97), but since 2015 it has grown
   about 4 percent a year in real terms, against almost 9 percent for the S&P 500, whose largest companies are
   the technology giants listed on Nasdaq. **Two indices of "the U.S. stock market" can tell different stories:
   check what a series measures before you compare.**
 
 **Your turn.** The textbook asks two questions. By how much did the real index change between 1965 and
-1995? And by how much over your own lifetime? Use the period slider, and read the answer in the title.
-Then add Germany and the United Kingdom for the same period: which of the three markets did best?
+1995? And by how much over your own lifetime? Write the first and the last year as `start=` and `end=`, and read the two values in the sentence above the graph.
+Then compare the United States with Germany and the United Kingdom for the same period: which of the three markets did best?
 
 **Hint**
 
-Drag the left handle to 1965 and the right handle to 1995. Note the factor and the growth rate per year.
-Then set the left handle to the year you were born and the right handle to 2026. For the comparison,
-hold Ctrl (or Cmd) and click Germany and the United Kingdom in the list; the title names the fastest and the slowest.
-
-Controls mentioned in this section are available in the linked online notebook or website; this Markdown contains static views.
+Draw `pm.facts.share_prices(start=1965, end=1995)`, and divide the last value by the first one.
+Then use the year you were born and 2026. For the comparison, write the three countries in a list and add
+`form="index"`, which gives every country the value 100 in the first month.
 
 ## Comparing the model with the data
 
@@ -1605,193 +912,59 @@ For now, assume every country has the same productivity, $\bar{A} = 1$. Then the
 depends only on capital per person: $y^* = \bar{k}^{1/3}$. To compare countries, we divide both
 variables by their U.S. values, so the United States equals 1.
 
-We load the wider data file of this chapter. It has one row per country and year from the Penn World
-Table 11.0, with capital per person built from each country's past investment.
+The function [`pm.data`](https://quarcs-lab.github.io/pymacro102/reference/data.html) opens the tables behind the figures. The table `"production"` has one row per country and year from the
+Penn World Table 11.0, with income and capital per person relative to the United States. Capital per person is built from the past investment
+of each country. Here are the eight countries of the textbook figure in 2023, with the prediction of equation (7).
 
 ```python
-# Load the wider data file: one row per country and year. `pwt.shape` gives its
-# number of rows and columns (and `pwt.columns` would list the columns). The
-# columns ending in `_rel` are relative to the United States in the same year.
-pwt = pd.read_csv(DATA_URL + "pwt_production.csv")
-print(pwt.shape)
-# the first five countries in 2023
-pwt[pwt.year == 2023].head()
+eight = ["United States", "Switzerland", "Japan", "Italy", "United Kingdom", "China", "Brazil", "Burundi"]
+data = pm.data("production")
+chosen = data[data.year == 2023].set_index("country").loc[eight]     # one row for each country
+pd.DataFrame({
+    "capital per person k": chosen.capital,
+    "predicted y* = k^(1/3)": chosen.capital ** (1 / 3),             # equation (7), with A = 1
+    "actual y": chosen.income,
+}).round(3)
 ```
 
 **Saved notebook output**
 
-```text
-(11201, 9)
-```
+| country | capital per person k | predicted y\* = k^(1/3) | actual y |
+| --- | --- | --- | --- |
+| United States | 1.000 | 1.000 | 1.000 |
+| Switzerland | 1.596 | 1.169 | 1.234 |
+| Japan | 0.949 | 0.983 | 0.607 |
+| Italy | 0.842 | 0.944 | 0.693 |
+| United Kingdom | 0.732 | 0.901 | 0.695 |
+| China | 0.353 | 0.707 | 0.298 |
+| Brazil | 0.203 | 0.588 | 0.257 |
+| Burundi | 0.005 | 0.165 | 0.014 |
 
-| Index | iso3 | country | year | gdp\_pc | k\_pc | y\_rel | k\_rel | tfp | in\_sample |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 53 | ABW | Aruba | 2023 | 45325.6 | 235121.0 | 0.62186 | 1.01850 | 0.61807 | False |
-| 107 | AGO | Angola | 2023 | 6181.4 | 19268.0 | 0.08481 | 0.08347 | 0.19406 | False |
-| 161 | AIA | Anguilla | 2023 | 22720.6 | 214528.0 | 0.31172 | 0.92929 | 0.31944 | False |
-| 215 | ALB | Albania | 2023 | 15969.0 | 44341.0 | 0.21909 | 0.19208 | 0.37973 | False |
-| 269 | ARE | United Arab Emirates | 2023 | 76379.2 | 329455.0 | 1.04791 | 1.42713 | 0.93076 | False |
-
-The function below picks the eight countries of the textbook figure, or any others you choose, in a given
-year and places them on the curve. All the other countries of the textbook's sample are one click away:
-click "Other countries" in the legend to show them as gray dots.
+The function [`pm.facts.predicted_and_actual_income`](https://quarcs-lab.github.io/pymacro102/facts/predicted_and_actual_income.html) draws the prediction of the model against the actual income, both in
+percent of the United States. On the dashed line, the prediction is exact. The list under the graph marks one of the countries.
 
 ```python
-# The eight countries of the textbook figure
-EIGHT = ["United States", "Switzerland", "Japan", "Italy",
-         "United Kingdom", "China", "Brazil", "Burundi"]
-
-
-def predicted_incomes(year, countries):
-    """The model's predicted incomes of Fig. 4, y* = k^(1/3), with U.S. = 1.
-
-    Equation (7) with the same productivity everywhere, A-bar = 1.
-
-    Arguments
-        year      : the year of the data
-        countries : the chosen countries
-    Returns
-        chosen : the chosen countries, with their predicted income in `predicted`
-        rest   : the other countries of the textbook's sample
-    """
-    # Step 1: the textbook's sample in that year
-    in_year = pwt[(pwt.year == year) & pwt.in_sample]
-    # Step 2: the chosen countries. `.isin(countries)` is True for the rows whose
-    # country is in the list; `.copy()` makes a separate table, so that we can add
-    # a column to it safely
-    chosen = in_year[in_year.country.isin(countries)].copy()
-    chosen["predicted"] = chosen.k_rel ** (1 / 3)          # equation (7), A-bar = 1
-    # Step 3: the other countries; `~` means "not"
-    rest = in_year[~in_year.country.isin(countries)]
-    return chosen, rest
+pm.facts.predicted_and_actual_income(eight, country="China").plot()
 ```
 
-```python
-# short labels, and where to put the labels that would overlap
-SHORT = {"United States": "U.S.", "United Kingdom": "U.K."}
-POSITIONS = {
-    "Japan": "bottom right",
-    "Italy": "bottom right",
-    "Brazil": "bottom right",
-    "Burundi": "middle right",
-}
+![Income in the model and in the data for eight countries: most points are above the dashed line, so the model predicts too much income for them.](https://quarcs-lab.github.io/macro102-hub/ai/img/ch04/ch04-fig04-predicted-and-actual-income-in-8-countries.webp)
 
+Static view: Predicted and actual income per person in 8 countries. China: actual income per person was 29.84 percent of the United States, predicted income per person was 70.67 percent of the United States. So income was 42 percent of the prediction. Points above the dashed line are countries that are poorer than the model predicts. Horizontal axis: Actual income per person (percent of the U.S.). Vertical axis: Predicted income per person (percent of the U.S.). On the dashed line, the prediction is exact. The [page on the web](https://quarcs-lab.github.io/macro102-site/notebooks/ch04-a-model-of-production.html#fig.-4-predicted-per-capita-gdp-in-the-production-model) has a list to find a country.
 
-def add_rest_and_curve(fig, rest):
-    """The gray dots of the other countries and the curve y* = k^(1/3) (Fig. 4).
-
-    Arguments
-        fig  : the figure to draw in
-        rest : the other countries of the sample (predicted_incomes)
-    """
-    # `visible="legendonly"` hides the gray dots until you click their name in
-    # the legend
-    fig.add_trace(
-        go.Scatter(
-            x=rest.k_rel,
-            y=rest.k_rel ** (1 / 3),
-            mode="markers",
-            name="Other countries",
-            text=rest.country,
-            hoverinfo="text",
-            visible="legendonly",
-            marker=dict(color=GRAY, size=8),
-        )
-    )
-    # the model's curve, in blue
-    k = np.linspace(0, 2, 300)
-    fig.add_trace(
-        go.Scatter(
-            x=k,
-            y=k ** (1 / 3),
-            name="y* = k^(1/3)",
-            mode="lines",
-            line=dict(color=BLUE, width=3),
-        )
-    )
-```
-
-```python
-def predicted_income_chart(year=2023, countries=tuple(EIGHT)):
-    """Predicted income y* = k^(1/3) for the chosen countries, with U.S. = 1.
-
-    Draws Fig. 4 (inspired by Fig. 4.4 in Jones).
-
-    Arguments
-        year      : the year of the data
-        countries : the countries drawn as black dots
-    Returns
-        a Plotly figure
-    """
-    # Step 1: the predictions (predicted_incomes). `.replace(SHORT)` swaps long
-    # names for the short ones; `.map(POSITIONS)` looks up each country in
-    # POSITIONS, and `.fillna("top left")` fills in the countries that are not in it
-    chosen, rest = predicted_incomes(year, countries)
-    chosen["label"] = chosen.country.replace(SHORT)
-    chosen["position"] = chosen.country.map(POSITIONS).fillna("top left")
-
-    # Step 2: the chosen countries as black dots with their labels
-    fig = px.scatter(
-        chosen,
-        x="k_rel",
-        y="predicted",
-        text="label",
-        hover_name="country",
-        labels={
-            "k_rel": "Capital per person, k (U.S. = 1)",
-            "predicted": "Predicted income, y* (U.S. = 1)",
-        },
-    )
-    fig.update_traces(
-        textposition=list(chosen.position),
-        marker=dict(color="black", size=11),
-        name="Chosen countries",
-    )
-    # Step 3: the other countries and the curve (add_rest_and_curve)
-    add_rest_and_curve(fig, rest)
-
-    # Step 4: the title reports China, or else the first chosen country
-    others = chosen[chosen.country != "United States"]
-    title = f"{year}: choose a country to compare with the United States"
-    if len(others) > 0:
-        if "China" in set(others.country):
-            focus = others[others.country == "China"].iloc[0]
-        else:
-            focus = others.iloc[0]
-        title = (
-            f"{year}: {short(focus.country)} has {focus.k_rel:.0%} of U.S. capital "
-            f"per person, predicted income {focus.predicted:.0%}"
-        )
-    fig.update_layout(
-        title=title,
-        xaxis_range=[0, 2],
-        yaxis=dict(range=[0, 1.3], tickvals=[0.2, 0.4, 0.6, 0.8, 1.0, 1.2]),
-    )
-    return fig
-```
-
-![Static view: 2023: China has 35% of U.S](https://quarcs-lab.github.io/macro102-hub/ai/img/ch04/ch04-fig04-capital-and-predicted-income.webp)
-
-Static view: 2023: China has 35% of U.S. capital per person, predicted income 71%. Horizontal axis: Capital per person, k (U.S. = 1); Vertical axis: Predicted income, y* (U.S. = 1). Visible series: Chosen countries, y* = k^(1/3). The image preserves the saved/default curves, scales, labels and annotations; controls are available only in the online notebook or website.
-
-[Online chapter and interactive activities](https://quarcs-lab.github.io/macro102-site/notebooks/ch04-a-model-of-production.html)
-
-**Sources.** Data: [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/), Groningen Growth and Development Centre ([DOI 10.34894/FABVLR](https://doi.org/10.34894/FABVLR)), variables `rgdpo` (real GDP), `pop` (population) and `csh_i` (investment share); cite as Feenstra, Inklaar and Timmer (2015), ["The Next Generation of the Penn World Table"](https://doi.org/10.1257/aer.20130954), *American Economic Review* 105(10). Capital per person is our own perpetual-inventory estimate from PWT investment, and TFP is computed from it. The curve is the model's prediction, $y^* = k^{1/3}$.
+**Sources.** Data: [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/), Groningen Growth and Development Centre ([DOI 10.34894/FABVLR](https://doi.org/10.34894/FABVLR)), variables `rgdpo` (real GDP), `pop` (population) and `csh_i` (investment share); cite as Feenstra, Inklaar and Timmer (2015), ["The Next Generation of the Penn World Table"](https://doi.org/10.1257/aer.20130954), *American Economic Review* 105(10). Capital per person is our own perpetual-inventory estimate from PWT investment, and TFP is computed from it. The prediction of the model is $y^* = k^{1/3}$.
 Prepared file: [`data/ch04/pwt_production.csv`](https://github.com/quarcs-lab/macro102-site/blob/main/data/ch04/pwt_production.csv) (see the [data notes](https://github.com/quarcs-lab/macro102-site/blob/main/data/ch04/README.md)).
 Chart: inspired by Fig. 4.4 in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)
-
-*On the website: click "Other countries" in the legend to show the rest of the textbook's sample.*
 
 **What to notice.**
 
 - Capital per person differs enormously: Burundi has less than 1 percent of the U.S. level, and
-  Switzerland about 60 percent more. The predicted incomes differ much less, because the curve is so
+  Switzerland about 60 percent more. The predicted incomes differ much less, because the production function is so
   bent. This is **diminishing returns to capital** at work.
 - Switzerland's capital per person is more than double the United Kingdom's, yet the model predicts
   it to be only about 30 percent richer.
-- Choose earlier years: China moves up along the curve as it accumulates capital, from about 3 percent of
+- Write 1980 in place of 2023 in the table: China moves up along its production function as it accumulates capital, from about 3 percent of
   U.S. capital per person in 1980 to 35 percent in 2023.
-- Add South Korea and India. In 2023 Korea has about as much capital per person as the United States, a little
+- Add `"South Korea"` and `"India"` to the list `eight`. In 2023 Korea has about as much capital per person as the United States, a little
   more than Japan. India has about 9 percent, so the model predicts India's income at about 45 percent of the U.S. level.
 
 #### Table 4.3: the model's prediction for per capita GDP
@@ -1801,23 +974,17 @@ data and put the textbook's values next to it. Our data come from a newer releas
 Table, so the numbers differ a little, but the pattern is the same.
 
 ```python
-# Table 4.3: the textbook's 11 countries in 2019, next to the textbook's values.
-# `.set_index("country")` uses the country names as row labels, and `.loc[ELEVEN]`
-# picks the rows in the order of the list
-ELEVEN = ["United States", "Switzerland", "Japan", "Italy", "Spain", "United Kingdom",
+eleven = ["United States", "Switzerland", "Japan", "Italy", "Spain", "United Kingdom",
           "Brazil", "China", "South Africa", "India", "Burundi"]
-y2019 = pwt[pwt.year == 2019].set_index("country").loc[ELEVEN]
-# `pd.DataFrame({...})` builds a table from a dictionary: each key becomes a column
+in_2019 = data[data.year == 2019].set_index("country").loc[eleven]
 table_4_3 = pd.DataFrame({
-    "capital per person k": y2019.k_rel,
-    "predicted y* = k^(1/3)": y2019.k_rel ** (1 / 3),     # equation (7), A-bar = 1
-    "observed y": y2019.y_rel,
-    "textbook: k": [1.000, 1.488, 0.914, 0.792, 0.716, 0.714,
-                    0.195, 0.275, 0.165, 0.082, 0.005],
-    "textbook: observed y": [1.000, 1.203, 0.634, 0.651, 0.645, 0.707,
-                             0.233, 0.226, 0.200, 0.107, 0.013],
+    "capital per person k": in_2019.capital,
+    "predicted y* = k^(1/3)": in_2019.capital ** (1 / 3),     # equation (7), with A = 1
+    "observed y": in_2019.income,
+    "textbook: k": [1.000, 1.488, 0.914, 0.792, 0.716, 0.714, 0.195, 0.275, 0.165, 0.082, 0.005],
+    "textbook: observed y": [1.000, 1.203, 0.634, 0.651, 0.645, 0.707, 0.233, 0.226, 0.200, 0.107, 0.013],
 })
-table_4_3.round(3)                 # rounded to three decimals
+table_4_3.round(3)
 ```
 
 **Saved notebook output**
@@ -1859,21 +1026,23 @@ First, a quick look at the data. We keep the 111 countries that have data since 
 sample, and sort them from poorest to richest.
 
 ```python
-# The textbook's sample in 2023: the countries with data since 1960. Then the
-# poorest five: `.sort_values("y_rel")` sorts by income relative to the U.S.
-sample = pwt[(pwt.year == 2023) & pwt.in_sample]
-sample.sort_values("y_rel").head()
+now = data[data.year == 2023].set_index("country")
+now.sort_values("income").head()
 ```
 
 **Saved notebook output**
 
-| Index | iso3 | country | year | gdp\_pc | k\_pc | y\_rel | k\_rel | tfp | in\_sample |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 10844 | VEN | Venezuela (Bolivarian Republic of) | 2023 | 159.1 | 35653.0 | 0.00218 | 0.15444 | 0.00407 | True |
-| 677 | BDI | Burundi | 2023 | 990.8 | 1043.0 | 0.01359 | 0.00452 | 0.08221 | True |
-| 2227 | COD | D.R. of the Congo | 2023 | 1072.1 | 2138.0 | 0.01471 | 0.00926 | 0.07005 | True |
-| 1732 | CAF | Central African Republic | 2023 | 1098.4 | 2706.0 | 0.01507 | 0.01172 | 0.06634 | True |
-| 7111 | MOZ | Mozambique | 2023 | 1542.9 | 5109.0 | 0.02117 | 0.02213 | 0.07540 | True |
+Table: GDP per person, capital per person, and total factor productivity in 111 countries, relative to the United States, by year, 1980 to 2023 (Chapter 4)
+
+| Country | Year | Income (GDP per person, United States = 1) | Capital (capital per person, United States = 1) | Productivity (total factor productivity, United States = 1) |
+| --- | --- | --- | --- | --- |
+| Venezuela | 2023 | 0.0022 | 0.154 | 0.0041 |
+| Burundi | 2023 | 0.0136 | 0.005 | 0.0822 |
+| Democratic Republic of the Congo | 2023 | 0.0147 | 0.009 | 0.0701 |
+| Central African Republic | 2023 | 0.0151 | 0.012 | 0.0663 |
+| Mozambique | 2023 | 0.0212 | 0.022 | 0.0754 |
+
+Data: Penn World Table 11.0 (Feenstra, Inklaar, and Timmer 2015), CC BY 4.0. Capital is an estimate of the book, by perpetual inventory with 5 percent depreciation
 
 Look at the first row. Venezuela's GDP per person appears to be about 0.2 percent of the U.S. level, or
 roughly 160 dollars a year, which is not plausible. During Venezuela's hyperinflation the price data
@@ -1881,9 +1050,8 @@ behind this number broke down. **Always look at your data before using it.** We 
 with 110 countries.
 
 ```python
-# Drop Venezuela, whose income data broke down; `len(sample)` counts the rows left
-sample = sample[sample.country != "Venezuela (Bolivarian Republic of)"]
-len(sample)
+now = now.drop("Venezuela")
+len(now)                            # the number of countries that are left
 ```
 
 **Saved notebook output**
@@ -1892,107 +1060,18 @@ len(sample)
 110
 ```
 
-Both axes use a **ratio scale**, labeled with fractions of the U.S. level. We also let you change the
-exponent $\alpha$ on capital, to test the textbook's argument about it.
-
-The title reports two numbers for each exponent: the share of countries that lie above the 45-degree
-line, and how many times richer the model predicts the typical country to be. `prediction_gap` computes
-them.
+Both axes use a **ratio scale**, with the United States at 1. The graph also lets you change the
+exponent $\alpha$ on capital, to test the textbook's argument about it. The sentence above the graph reports two numbers for each exponent: how many
+countries lie above the 45-degree line, and how many times richer the model predicts the typical country to be. The list marks any
+country, and we start with Burundi.
 
 ```python
-def prediction_gap(alpha):
-    """The model's predictions of Fig. 5 against the data, y* = k^alpha (U.S. = 1).
-
-    Arguments
-        alpha : the exponent on capital
-    Returns
-        chosen : the sample, with the predicted income in the column `predicted`
-        above  : the share of countries above the 45-degree line (predicted > actual)
-        gap    : the median of predicted over actual income: how far off the
-                 typical country is
-    """
-    # Step 1: the prediction for every country of the sample
-    chosen = sample.copy()
-    chosen["predicted"] = chosen.k_rel ** alpha
-    # Step 2: the mean of a True/False column is the share of True values
-    above = (chosen.predicted > chosen.y_rel).mean()
-    gap = (chosen.predicted / chosen.y_rel).median()
-    return chosen, above, gap
+pm.production().plot("predicted income", country="Burundi")
 ```
 
-```python
-# the ticks, as fractions of the U.S. level, and the text written at each
-FRACTIONS = [1 / 256, 1 / 128, 1 / 64, 1 / 32, 1 / 16, 1 / 8, 1 / 4, 1 / 2, 1, 2]
-FRACTION_NAMES = ["1/256", "1/128", "1/64", "1/32", "1/16",
-                  "1/8", "1/4", "1/2", "1", "2"]
-```
+![Predicted and actual income in 110 countries: with capital alone, the model predicts too much income for 104 of them, Burundi most of all.](https://quarcs-lab.github.io/macro102-hub/ai/img/ch04/ch04-fig05-predicted-income-in-110-countries.webp)
 
-```python
-def prediction_chart(alpha=1 / 3):
-    """Predicted income k^alpha against actual income, with the 45-degree line.
-
-    Draws Fig. 5 (inspired by Fig. 4.5 in Jones); both incomes relative to the U.S.
-
-    Arguments
-        alpha : the exponent on capital
-    Returns
-        a Plotly figure
-    """
-    # Step 1: the predictions and the two numbers of the title (prediction_gap)
-    chosen, above, gap = prediction_gap(alpha)
-    # Step 2: one green point per country; `log_x=True` and `log_y=True` put both
-    # axes on a ratio scale
-    fig = px.scatter(
-        chosen,
-        x="y_rel",
-        y="predicted",
-        hover_name="country",
-        log_x=True,
-        log_y=True,
-        labels={
-            "y_rel": "Per capita GDP in 2023 (U.S. = 1, ratio scale)",
-            "predicted": "Predicted, y* = k^α (ratio scale)",
-        },
-    )
-    fig.update_traces(marker=dict(color=GREEN, size=9))
-    # Step 3: the 45-degree line, where the model equals the data
-    fig.add_trace(
-        go.Scatter(
-            x=[1 / 256, 2],
-            y=[1 / 256, 2],
-            name="45-degree line: model = data",
-            mode="lines",
-            line=dict(color=BLUE, width=3),
-        )
-    )
-    # Step 4: on a log axis Plotly expects the `range` in powers of ten, so we
-    # pass `np.log10(1 / 110)` rather than 1 / 110. `tickvals` says where to put
-    # the ticks, and `ticktext` what to write there
-    fig.update_xaxes(
-        range=[np.log10(1 / 110), np.log10(2.5)],
-        tickvals=FRACTIONS,
-        ticktext=FRACTION_NAMES,
-    )
-    fig.update_yaxes(
-        range=[np.log10(1 / 256), np.log10(2.5)],
-        tickvals=FRACTIONS,
-        ticktext=FRACTION_NAMES,
-    )
-    # Step 5: the title reports the share above the line and the typical gap
-    fig.update_layout(
-        title=(
-            f"α = {alpha:.2f}: {above:.0%} of countries lie above the line; "
-            f"typical gap: {gap:.1f} times"
-        )
-    )
-    return fig
-```
-
-![Static view: α = 0.33: 95% of countries lie above the line; typical gap: 2.8 times](https://quarcs-lab.github.io/macro102-hub/ai/img/ch04/ch04-fig05-predicted-versus-actual-income.webp)
-
-Static view: α = 0.33: 95% of countries lie above the line; typical gap: 2.8 times. Horizontal axis: Per capita GDP in 2023 (U.S. = 1, ratio scale) (log scale); Vertical axis: Predicted, y* = k^α (ratio scale) (log scale). Visible series: 45-degree line: model = data. The image preserves the saved/default curves, scales, labels and annotations; controls are available only in the online notebook or website.
-
-[Online chapter and interactive activities](https://quarcs-lab.github.io/macro102-site/notebooks/ch04-a-model-of-production.html)
+Static view: Can capital alone explain incomes? 110 countries. In 2023, GDP per person of Burundi was 1.4 percent of the American one. With the same productivity in every country, the model predicts 16.5 percent. 104 of the 110 countries lie above the dotted line. For the typical country, the prediction is 2.8 times the actual number. Where do the poor countries lie, and where do the rich ones? Then move alpha to 1. Horizontal axis: GDP per person in the data (U.S. = 1, ratio scale). Vertical axis: GDP per person in the model (U.S. = 1, ratio scale). On the dotted line, the prediction is equal to the data. The [page on the web](https://quarcs-lab.github.io/macro102-site/notebooks/ch04-a-model-of-production.html#fig.-5-the-models-prediction-for-per-capita-gdp) has a live slider for alpha (exponent of capital) and a list to find a country.
 
 **Sources.** Data: [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/), Groningen Growth and Development Centre ([DOI 10.34894/FABVLR](https://doi.org/10.34894/FABVLR)), variables `rgdpo` (real GDP), `pop` (population) and `csh_i` (investment share); cite as Feenstra, Inklaar and Timmer (2015), ["The Next Generation of the Penn World Table"](https://doi.org/10.1257/aer.20130954), *American Economic Review* 105(10). Capital per person is our own perpetual-inventory estimate from PWT investment, and TFP is computed from it.
 Prepared file: [`data/ch04/pwt_production.csv`](https://github.com/quarcs-lab/macro102-site/blob/main/data/ch04/pwt_production.csv) (see the [data notes](https://github.com/quarcs-lab/macro102-site/blob/main/data/ch04/README.md)).
@@ -2002,7 +1081,7 @@ Chart: inspired by Fig. 4.5 in Jones (2024), [*Macroeconomics*, 6th ed.](https:/
 
 - With $\alpha = 1/3$, almost every country lies far **above** the 45-degree line: the model predicts that
   poor countries should be much richer than they are. Burundi is predicted to have about 1/6 of U.S.
-  income, but it actually has about 1/74. The "typical gap" in the title is the median of predicted
+  income, but it actually has about 1/74. The number for the typical country is the median of predicted
   over actual income: the typical country is predicted to be 2.8 times richer than it is.
 - The gap shrinks as income rises, and the richest countries lie close to the line.
 - Move the exponent to $\alpha = 1$, so that $y = k$. The poor countries now overshoot and fall *below* the
@@ -2022,6 +1101,8 @@ where capital alone almost explains income. Start at the top right of the chart.
 
 The model fits much better once productivity can differ across countries. Here we measure that productivity, called TFP, as the part of income that capital does not explain.
 
+**Explore any country.** Open the [PWT Snapshots](https://quarcs-lab.github.io/macro102-site/apps/pwt-snapshots.html#c=CHN,IND,BRA&p=tfp) to compare TFP in China, India and Brazil relative to the United States, or any other country.
+
 ### Fig. 6: The U.S. and Chinese production functions
 
 **Goal.** Bring productivity back into the model and measure it.
@@ -2032,116 +1113,19 @@ equation (7), $y^* = \bar{A}\bar{k}^{1/3}$. So we choose the $\bar{A}$ that make
 
 $$\bar{A} = \frac{y^*}{\bar{k}^{1/3}}$$
 
-This is **total factor productivity (TFP)**. It is already in our data as the column `tfp`. A lower TFP shifts
+This is **total factor productivity (TFP)**. It is already in our data as the column `productivity`. A lower TFP shifts
 the whole production function down.
 
-First the numbers of the figure. `tfp_comparison` reads a country's capital, income and implied TFP in
-2023, and computes the income it would have with U.S. TFP.
+The graph named `"capital and income"` draws two production functions: one with U.S. productivity, and one with the productivity of the country that you
+choose. The sentence above the graph has the numbers of the country: its capital, its income, the income it would have with U.S. TFP, and its implied TFP.
 
 ```python
-def tfp_comparison(country):
-    """The numbers of Fig. 6 for one country in 2023, with U.S. = 1.
-
-    Equation (8): A-bar = y* / k^(1/3). With U.S. TFP (A-bar = 1), equation (7) gives
-    income k^(1/3).
-
-    Arguments
-        country : the country compared with the United States
-    Returns
-        A        : its implied TFP, A-bar
-        k, y     : its capital and income per person
-        y_us_tfp : the income it would have with U.S. TFP, k^(1/3)
-    """
-    # the country's row; `.iloc[0]` takes the first (only) row
-    row = sample[sample.country == country].iloc[0]
-    A, k, y = row.tfp, row.k_rel, row.y_rel
-    # equation (7) with A-bar = 1
-    y_us_tfp = k ** (1 / 3)
-    return A, k, y, y_us_tfp
+pm.production().plot("capital and income", country="China")
 ```
 
-```python
-def add_production_functions(fig, country, A):
-    """The U.S. production function (A = 1) and the country's (its TFP), Fig. 6.
+![The production functions with American and with Chinese productivity: the arrow is the income that China loses through its lower productivity.](https://quarcs-lab.github.io/macro102-hub/ai/img/ch04/ch04-fig06-production-functions-united-states-and-china.webp)
 
-    Arguments
-        fig     : the figure to draw in
-        country : the country compared with the United States
-        A       : its implied TFP, A-bar
-    """
-    grid = np.linspace(0, 2, 300)              # capital per person, 0 to 2
-    # the U.S. curve, y = k^(1/3), in blue
-    fig.add_trace(
-        go.Scatter(
-            x=grid,
-            y=grid ** (1 / 3),
-            name="U.S. production function, A = 1",
-            line=dict(color=BLUE, width=3),
-        )
-    )
-    # the country's curve, y = A k^(1/3), in teal: lower by the factor A
-    fig.add_trace(
-        go.Scatter(
-            x=grid,
-            y=A * grid ** (1 / 3),
-            name=f"{short(country)}'s production function, A = {A:.2f}",
-            line=dict(color=TEAL, width=3),
-        )
-    )
-```
-
-```python
-def compare_with_us(country="China"):
-    """The U.S. production function (A = 1) and another country's, in 2023.
-
-    Draws Fig. 6 (adapted from Fig. 4.6 in Jones); the country's production function
-    uses its implied TFP.
-
-    Arguments
-        country : the country compared with the United States
-    Returns
-        a Plotly figure
-    """
-    # Step 1: the numbers of the figure (tfp_comparison)
-    A, k, y, y_us_tfp = tfp_comparison(country)
-    # Step 2: three points: the U.S., the country with U.S. TFP, and the country
-    names = ["U.S.", f"{short(country)} with U.S. TFP", short(country)]
-    points = pd.DataFrame({"label": names, "k": [1.0, k, k], "y": [1.0, y_us_tfp, y]})
-    fig = px.scatter(
-        points,
-        x="k",
-        y="y",
-        text="label",
-        hover_name="label",
-        labels={
-            "k": "Capital per person, k (U.S. = 1)",
-            "y": "Output per person, y (U.S. = 1)",
-        },
-    )
-    fig.update_traces(
-        marker=dict(color="black", size=12),
-        textposition=["top center", "bottom right", "bottom right"],
-    )
-    # Step 3: the two production functions (add_production_functions)
-    add_production_functions(fig, country, A)
-    # Step 4: the title reports the country's income with U.S. TFP and with its own
-    fig.update_layout(
-        title=(
-            f"{short(country)}: {y_us_tfp:.0%} of U.S. income with U.S. TFP, "
-            f"{y:.0%} with its own (A = {A:.2f})"
-        ),
-        xaxis_range=[0, max(1.3, 1.2 * k)],
-        # no tick in the corner
-        yaxis=dict(range=[0, 1.6], tickvals=[0.25, 0.5, 0.75, 1.0, 1.25, 1.5]),
-    )
-    return fig
-```
-
-![Static view: China: 71% of U.S](https://quarcs-lab.github.io/macro102-hub/ai/img/ch04/ch04-fig06-us-china-production-functions.webp)
-
-Static view: China: 71% of U.S. income with U.S. TFP, 30% with its own (A = 0.42). Horizontal axis: Capital per person, k (U.S. = 1); Vertical axis: Output per person, y (U.S. = 1). Visible series: U.S. production function, A = 1, China's production function, A = 0.42. The image preserves the saved/default curves, scales, labels and annotations; controls are available only in the online notebook or website.
-
-[Online chapter and interactive activities](https://quarcs-lab.github.io/macro102-site/notebooks/ch04-a-model-of-production.html)
+Static view: Capital and productivity of China. In 2023, China had 35.3 percent of American capital per person. With American productivity, its GDP per person would be 70.7 percent of the American one. It was 29.8 percent, so its total factor productivity was 0.422. Press Play to see all years since 1980. Horizontal axis: Capital per person, k (United States = 1). Vertical axis: GDP per person, y (United States = 1). The black line is the production function with American productivity, and the blue line is the one of the country. The [page on the web](https://quarcs-lab.github.io/macro102-site/notebooks/ch04-a-model-of-production.html#fig.-6-the-u.s.-and-chinese-production-functions) has a Play button that moves the years and a list to find a country.
 
 **Sources.** Data: [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/), Groningen Growth and Development Centre ([DOI 10.34894/FABVLR](https://doi.org/10.34894/FABVLR)), variables `rgdpo` (real GDP), `pop` (population) and `csh_i` (investment share); cite as Feenstra, Inklaar and Timmer (2015), ["The Next Generation of the Penn World Table"](https://doi.org/10.1257/aer.20130954), *American Economic Review* 105(10). Capital per person is our own perpetual-inventory estimate from PWT investment, and TFP is computed from it.
 Prepared file: [`data/ch04/pwt_production.csv`](https://github.com/quarcs-lab/macro102-site/blob/main/data/ch04/pwt_production.csv) (see the [data notes](https://github.com/quarcs-lab/macro102-site/blob/main/data/ch04/README.md)).
@@ -2153,15 +1137,15 @@ Chart: adapted from Fig. 4.6 in Jones (2024), [*Macroeconomics*, 6th ed.](https:
   71 percent of U.S. income. Its actual income is 30 percent, so its implied TFP is 0.42.
 - The textbook, using 2019 data from an older release of the Penn World Table, finds a TFP of 0.35 for
   China. The newer release revises China's income up, and China has also kept growing since 2019.
-- Choose Japan: it has almost as much capital per person as the United States, but much lower TFP.
+- Choose Japan in the list: it has almost as much capital per person as the United States, but much lower TFP.
 
-**Your turn.** Compare India with China. Which of the two has the larger gap between its "with U.S. TFP"
-point and its actual income? What does that tell you about its TFP?
+**Your turn.** Compare India with China. For each of the two, divide actual income by the income it would have with
+U.S. TFP. Which one has the smaller ratio? What does that tell you about its TFP?
 
 **Hint**
 
-The vertical distance between the two points of a country is the effect of its lower TFP. A bigger gap
-means a lower $\bar{A}$. Check with `sample[sample.country == "India"]`.
+The sentence above the graph gives both incomes, and their ratio is the implied TFP, equation (8). A smaller ratio means a lower $\bar{A}$.
+Do not compare the vertical distances in percentage points: the one of China is larger only because China has more capital. Check with `pm.production(country="India")["A"]`, which takes the numbers of India from the data.
 
 ### Fig. 7: Measuring TFP so the model fits exactly
 
@@ -2170,51 +1154,15 @@ means a lower $\bar{A}$. Check with `sample[sample.country == "India"]`.
 We plot implied TFP against income, both on ratio scales. Press the play button to move through the
 years. Capital per person in the earliest years depends heavily on a starting guess, so we begin in 1980.
 
-First the data: the textbook's sample in six years, without Venezuela as in Fig. 5.
+On the dotted line, productivity alone would explain the income gap.
 
 ```python
-# The sample in six years, one picture each; `.isin([...])` keeps the rows whose
-# year is in the list. Then drop Venezuela, as in Fig. 5
-years = pwt[pwt.in_sample & pwt.year.isin([1980, 1990, 2000, 2010, 2019, 2023])]
-years = years[years.country != "Venezuela (Bolivarian Republic of)"]
+pm.production().plot("productivity", country="Bolivia")
 ```
 
-```python
-# Step 1: one point per country. `animation_frame="year"` draws one picture per
-# year and adds a play button and a slider; `range_x` and `range_y` fix the axes,
-# so that the points move but the axes do not
-fig = px.scatter(
-    years,
-    x="y_rel",
-    y="tfp",
-    hover_name="country",
-    animation_frame="year",
-    log_x=True,
-    log_y=True,
-    range_x=[1 / 110, 2.5],
-    range_y=[1 / 40, 2.5],
-    labels={
-        "y_rel": "Per capita GDP (U.S. = 1, ratio scale)",
-        "tfp": "Implied TFP (U.S. = 1, ratio scale)",
-        "year": "Year",
-    },
-    title=(
-        "Rich countries have high TFP; "
-        "in the poorest it is below 1/10 of the U.S. level"
-    ),
-)
-# Step 2: teal points, and the fraction ticks of Fig. 5 on both axes
-fig.update_traces(marker=dict(color=TEAL, size=9))
-fig.update_xaxes(tickvals=FRACTIONS, ticktext=FRACTION_NAMES)
-fig.update_yaxes(tickvals=FRACTIONS, ticktext=FRACTION_NAMES)
-fig.show()
-```
+![Total factor productivity and GDP per person in 110 countries: richer countries have higher productivity, and Bolivia is in blue.](https://quarcs-lab.github.io/macro102-hub/ai/img/ch04/ch04-fig07-productivity-and-income-in-110-countries.webp)
 
-![Static view: Rich countries have high TFP; in the poorest it is below 1/10 of the U.S](https://quarcs-lab.github.io/macro102-hub/ai/img/ch04/ch04-fig07-measured-total-factor-productivity.webp)
-
-Static view: Rich countries have high TFP; in the poorest it is below 1/10 of the U.S. level. Horizontal axis: Per capita GDP (U.S. = 1, ratio scale) (log scale); Vertical axis: Implied TFP (U.S. = 1, ratio scale) (log scale). The image preserves the saved/default curves, scales, labels and annotations; controls are available only in the online notebook or website.
-
-[Online chapter and interactive activities](https://quarcs-lab.github.io/macro102-site/notebooks/ch04-a-model-of-production.html)
+Static view: Productivity and income in 110 countries. In 2023, GDP per person of Bolivia was 0.132 times the American one. This is the product of two factors: 0.41 from capital per person, and 0.323 from productivity. Press Play to see all years since 1980. Horizontal axis: GDP per person (United States = 1, ratio scale). Vertical axis: Total factor productivity (United States = 1, ratio scale). On the dotted line, productivity alone explains the gap. The [page on the web](https://quarcs-lab.github.io/macro102-site/notebooks/ch04-a-model-of-production.html#fig.-7-measuring-tfp-so-the-model-fits-exactly) has a Play button that moves the years and a list to find a country.
 
 **Sources.** Data: [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/), Groningen Growth and Development Centre ([DOI 10.34894/FABVLR](https://doi.org/10.34894/FABVLR)), variables `rgdpo` (real GDP), `pop` (population) and `csh_i` (investment share); cite as Feenstra, Inklaar and Timmer (2015), ["The Next Generation of the Penn World Table"](https://doi.org/10.1257/aer.20130954), *American Economic Review* 105(10). Capital per person is our own perpetual-inventory estimate from PWT investment, and TFP is computed from it.
 Prepared file: [`data/ch04/pwt_production.csv`](https://github.com/quarcs-lab/macro102-site/blob/main/data/ch04/pwt_production.csv) (see the [data notes](https://github.com/quarcs-lab/macro102-site/blob/main/data/ch04/README.md)).
@@ -2232,16 +1180,13 @@ Chart: inspired by Fig. 4.7 in Jones (2024), [*Macroeconomics*, 6th ed.](https:/
 Per capita GDP equals $\bar{k}^{1/3}$ times implied TFP. The textbook's values for 2019 are in the last column.
 
 ```python
-# Table 4.4: income, the capital part k^(1/3) and implied TFP (equation 8) in 2019,
-# next to the textbook's TFP
 table_4_4 = pd.DataFrame({
-    "observed y": y2019.y_rel,
-    "k^(1/3)": y2019.k_rel ** (1 / 3),
-    "implied TFP": y2019.tfp,
-    "textbook: implied TFP": [1.000, 1.054, 0.654, 0.703, 0.721, 0.792,
-                              0.402, 0.347, 0.365, 0.247, 0.074],
+    "observed y": in_2019.income,
+    "k^(1/3)": in_2019.capital ** (1 / 3),
+    "implied TFP": in_2019.productivity,
+    "textbook: implied TFP": [1.000, 1.054, 0.654, 0.703, 0.721, 0.792, 0.402, 0.347, 0.365, 0.247, 0.074],
 })
-table_4_4.round(3)                 # rounded to three decimals
+table_4_4.round(3)
 ```
 
 **Saved notebook output**
@@ -2270,27 +1215,22 @@ The textbook compares the five richest and the five poorest countries in 2019: i
 of 75, capital explains a factor of about 5 and TFP a factor of about 15. We redo the calculation for 2023.
 
 ```python
-# Rich and poor in 2023: how much of the income gap do capital and TFP explain?
-# Step 1: the five poorest and the five richest countries of the sample
-ranked = sample.sort_values("y_rel")
+ranked = now.sort_values("income")
 poorest, richest = ranked.head(5), ranked.tail(5)
-# Step 2: equation (9): the income ratio is the TFP ratio times (k ratio)^(1/3)
-income_ratio = richest.y_rel.mean() / poorest.y_rel.mean()
-capital_factor = (richest.k_rel.mean() / poorest.k_rel.mean()) ** (1 / 3)
-tfp_factor = income_ratio / capital_factor          # whatever capital does not explain
-# Step 3: show them. `", ".join(...)` glues a list of names into one line of text
-print("Five richest:", ", ".join(richest.country))
-print("Five poorest:", ", ".join(poorest.country))
+income_ratio = richest.income.mean() / poorest.income.mean()
+capital_factor = (richest.capital.mean() / poorest.capital.mean()) ** (1 / 3)      # equation (9)
+print("Five richest:", ", ".join(richest.index))
+print("Five poorest:", ", ".join(poorest.index))
 print(f"Income ratio, rich / poor:   {income_ratio:.0f}")
 print(f"Factor explained by capital: {capital_factor:.1f}")
-print(f"Factor explained by TFP:     {tfp_factor:.1f}")
+print(f"Factor explained by TFP:     {income_ratio / capital_factor:.1f}")
 ```
 
 **Saved notebook output**
 
 ```text
 Five richest: Switzerland, Luxembourg, Norway, Singapore, Ireland
-Five poorest: Burundi, D.R. of the Congo, Central African Republic, Mozambique, Madagascar
+Five poorest: Burundi, Democratic Republic of the Congo, Central African Republic, Mozambique, Madagascar
 Income ratio, rich / poor:   82
 Factor explained by capital: 5.2
 Factor explained by TFP:     15.9
@@ -2304,21 +1244,12 @@ We can do the same for Burundi and the United States. With capital differences o
 would be $\bar{k}^{1/3}$ of the U.S. level. With TFP differences only, it would be its TFP.
 
 ```python
-# Burundi against the United States: capital differences only, or TFP only
-# Step 1: Burundi's row; `.iloc[0]` takes the first (only) row
-burundi = sample[sample.country == "Burundi"].iloc[0]
-# Step 2: its income with only capital differences, k^(1/3), and with only TFP
-capital_only, tfp_only = burundi.k_rel ** (1 / 3), burundi.tfp
-# Step 3: print them as fractions of U.S. income
-print(f"Actual income relative to the U.S.: 1/{1 / burundi.y_rel:.0f}")
+burundi = now.loc["Burundi"]
+capital_only, tfp_only = burundi.capital ** (1 / 3), burundi.productivity
+print(f"Actual income relative to the U.S.: 1/{1 / burundi.income:.0f}")
 print(f"With capital differences only:      1/{1 / capital_only:.1f}")
 print(f"With TFP differences only:          1/{1 / tfp_only:.1f}")
-# Because y = A k^(1/3), log y is the sum log A + log k^(1/3): the logs split the
-# gap into shares (`np.log` is the natural logarithm)
-print(
-    "Share of the (log) gap due to capital: "
-    f"{np.log(capital_only) / np.log(burundi.y_rel):.0%}"
-)
+print(f"Share of the (log) gap due to capital: {np.log(capital_only) / np.log(burundi.income):.0%}")
 ```
 
 **Saved notebook output**
@@ -2350,6 +1281,8 @@ rebuilt from data. You can see a similar photograph, taken from the Internationa
 
 Two large economies changed their institutions after 1990 in very different ways. We compare how their incomes moved since then.
 
+**Explore the long record.** Open the [GMD Snapshots](https://quarcs-lab.github.io/macro102-site/apps/gmd-snapshots.html#c=CHN,RUS&y=1950-2031&p=gdppc) to compare real GDP per capita in China and Russia since 1950, or any other country.
+
 ### Fig. 8: Per capita GDP in China and Russia
 
 **Goal.** Compare two very different paths of economic reform after 1990.
@@ -2357,149 +1290,48 @@ Two large economies changed their institutions after 1990 in very different ways
 Russia reformed quickly, a "big bang" that swept away the old institutions at once. China reformed
 gradually. The figure shows what happened to income per person.
 
-First the economics. `income_growth` picks the chosen countries since 1990 and computes the average growth
-of GDP per person a year of each.
+The function [`pm.facts.income_per_person`](https://quarcs-lab.github.io/pymacro102/facts/income_per_person.html) draws GDP per person of the countries in the list. With
+`measure="Penn World Table"`, it uses the data of this chapter.
 
 ```python
-def income_growth(countries):
-    """GDP per person since 1990, and its average growth a year (Fig. 8).
-
-    Average annual growth, in percent:  100 ((last / first)^(1 / years) - 1)
-
-    Arguments
-        countries : the chosen countries
-    Returns
-        chosen  : their rows of `pwt` since 1990 that have GDP per person
-        growth  : {country: average growth a year in percent, rounded to 0.1}
-        missing : the short names of the countries with no data since 1990
-    """
-    # Step 1: the rows since 1990; `.dropna(subset=["gdp_pc"])` drops the rows
-    # without GDP per person
-    chosen = pwt[pwt.country.isin(countries) & (pwt.year >= 1990)]
-    chosen = chosen.dropna(subset=["gdp_pc"])
-    # Step 2: each country's growth from its first to its last year
-    growth, missing = {}, []
-    for name in countries:
-        one = chosen[chosen.country == name]
-        if len(one) > 1:
-            years = one.year.iloc[-1] - one.year.iloc[0]
-            factor = one.gdp_pc.iloc[-1] / one.gdp_pc.iloc[0]
-            # rounded to 0.1; + 0.0 avoids "-0.0"
-            growth[name] = round(100 * (factor ** (1 / years) - 1), 1) + 0.0
-        else:
-            missing.append(short(name))
-    return chosen, growth, missing
+pm.facts.income_per_person(["China", "Russia"], start=1990, measure="Penn World Table").plot()
 ```
 
-```python
-# the ticks of the ratio scale
-RATIO_TICKS = [100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000, 100000, 200000]
+![Income per person in China and Russia from 1990 to 2023: China grows every year, and Russia falls until about 1999 and then recovers.](https://quarcs-lab.github.io/macro102-hub/ai/img/ch04/ch04-fig08-income-in-china-and-russia.webp)
 
+Static view: Income per person. China and Russia, 1990 to 2023. China: from \$1,923 to \$21,748. Russia: from \$18,735 to \$39,227. Income is measured as GDP per person. Levels have international prices, which compare countries. Growth and indexes take real GDP at national prices, which follow one country over the years, so they can differ from the rise of these levels. Which countries came closer to each other, and when? With form="log", a steeper line is faster growth. Horizontal axis: Year. Vertical axis: Income per person (US dollars of 2021). Lines: China and Russia. On the [page on the web](https://quarcs-lab.github.io/macro102-site/notebooks/ch04-a-model-of-production.html#fig.-8-per-capita-gdp-in-china-and-russia) this graph is live: it shows the numbers when you point at a line.
 
-def income_paths(countries=("China", "Russian Federation"), scale="linear"):
-    """GDP per person since 1990 for the chosen countries, in 2021 dollars.
-
-    Draws Fig. 8 (inspired by Fig. 4.9 in Jones).
-
-    Arguments
-        countries : the countries drawn, in this order
-        scale     : "linear" or "ratio", the vertical scale
-    Returns
-        a Plotly figure
-    """
-    # Step 1: the data and the growth rates (income_growth)
-    chosen, growth, missing = income_growth(countries)
-    # Step 2: one line per country, each in its color of COLORS, in the chosen order
-    fig = px.line(
-        chosen,
-        x="year",
-        y="gdp_pc",
-        color="country",
-        log_y=(scale == "ratio"),
-        color_discrete_map=COLORS,
-        category_orders={"country": list(countries)},
-        labels={
-            "gdp_pc": "Per capita GDP (2021 dollars)",
-            "year": "Year",
-            "country": "Country",
-        },
-    )
-    fig.update_traces(line_width=3)
-    # Step 3: the title reports the growth of the first two countries;
-    # `parts[:2]` keeps the first two items of the list
-    parts = []
-    for name in growth:
-        parts.append(f"{short(name)} {growth[name]:+.1f}%")
-    title = "Growth of GDP per person a year since 1990: " + ", ".join(parts[:2])
-    if missing or not parts:
-        title = (
-            "No data since 1990 for "
-            f"{', '.join(missing) or 'the chosen countries'}"
-        )
-    fig.update_layout(
-        title=title,
-        xaxis=dict(range=[1990, 2023], tickvals=[1995, 2000, 2005, 2010, 2015, 2020]),
-    )
-    if scale == "ratio":
-        fig.update_yaxes(tickvals=RATIO_TICKS)
-    return fig
-```
-
-![Static view: Growth of GDP per person a year since 1990: China +7.6%, Russia +2.3%](https://quarcs-lab.github.io/macro102-hub/ai/img/ch04/ch04-fig08-china-russia-gdp-per-person.webp)
-
-Static view: Growth of GDP per person a year since 1990: China +7.6%, Russia +2.3%. Horizontal axis: Year; Vertical axis: Per capita GDP (2021 dollars). Visible series: China, Russian Federation. The image preserves the saved/default curves, scales, labels and annotations; controls are available only in the online notebook or website.
-
-[Online chapter and interactive activities](https://quarcs-lab.github.io/macro102-site/notebooks/ch04-a-model-of-production.html)
-
-**Sources.** Data: [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/), Groningen Growth and Development Centre ([DOI 10.34894/FABVLR](https://doi.org/10.34894/FABVLR)), variables `rgdpo` (real GDP), `pop` (population) and `csh_i` (investment share); cite as Feenstra, Inklaar and Timmer (2015), ["The Next Generation of the Penn World Table"](https://doi.org/10.1257/aer.20130954), *American Economic Review* 105(10). GDP per person is `rgdpo` / `pop`, in 2021 dollars. Regions for the website menu: [World Bank country and lending groups](https://datahelpdesk.worldbank.org/knowledgebase/articles/906519-world-bank-country-and-lending-groups).
-Prepared files: [`data/ch04/pwt_production.csv`](https://github.com/quarcs-lab/macro102-site/blob/main/data/ch04/pwt_production.csv), [`data/ch04/regions.csv`](https://github.com/quarcs-lab/macro102-site/blob/main/data/ch04/regions.csv) (see the [data notes](https://github.com/quarcs-lab/macro102-site/blob/main/data/ch04/README.md)).
+**Sources.** Data: [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/), Groningen Growth and Development Centre ([DOI 10.34894/FABVLR](https://doi.org/10.34894/FABVLR)), variables `rgdpo` (real GDP), `pop` (population) and `csh_i` (investment share); cite as Feenstra, Inklaar and Timmer (2015), ["The Next Generation of the Penn World Table"](https://doi.org/10.1257/aer.20130954), *American Economic Review* 105(10). GDP per person is `rgdpo` / `pop`, in 2021 dollars.
+Prepared file: [`data/ch04/pwt_production.csv`](https://github.com/quarcs-lab/macro102-site/blob/main/data/ch04/pwt_production.csv) (see the [data notes](https://github.com/quarcs-lab/macro102-site/blob/main/data/ch04/README.md)).
 Chart: inspired by Fig. 4.9 in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)
-
-Controls mentioned in this section are available in the linked online notebook or website; this Markdown contains static views.
-
-*On the website: choose a region in the menu above the chart, then click a country in the legend to add it.*
 
 **What to notice.**
 
 - Russia's income fell for most of the 1990s and only passed its 1990 level again in 2006.
 - China's income rose steadily, by more than 7 percent a year.
-- On the ratio scale, China's line is close to straight: it grew at a similar rate for three decades.
+- Add `form="log"` in the parentheses for the ratio scale. There, the line of China is close to straight: it grew at a similar rate for three decades.
 
 #### Key numbers: Russia and China
 
-Controls mentioned in this section are available in the linked online notebook or website; this Markdown contains static views.
-
 ```python
-# Key numbers for Russia and China. `.set_index("year").gdp_pc` gives GDP per
-# person with the years as labels, so that russia[1990] is its value in 1990
-russia = pwt[pwt.country == "Russian Federation"].set_index("year").gdp_pc
-china = pwt[pwt.country == "China"].set_index("year").gdp_pc
-# the first year after 1990 in which Russia's income is above its 1990 level
+income = pm.facts.income_per_person(["China", "Russia"], start=1990, measure="Penn World Table").data
+china, russia = income["China"], income["Russia"]                  # one value for each year
 recovered = russia[(russia.index > 1990) & (russia > russia[1990])].index[0]
-# ":,.0f" writes a number with a comma for thousands and no decimals, and
-# `.idxmin()` gives the label (here the year) of the lowest value
-print(
-    f"Russia, 1990: {russia[1990]:,.0f} dollars; "
-    f"lowest point {russia.min():,.0f} in {russia.idxmin()}"
-)
-print(f"Russia's fall from 1990 to 1999: {1 - russia[1999] / russia[1990]:.0%}")
+print(f"Russia, 1990: {russia[1990]:,.0f} dollars; lowest point {russia.min():,.0f} in {russia.idxmin()}")
+print(f"Fall of Russia from 1990 to 1999: {1 - russia[1999] / russia[1990]:.0%}")
 print(f"First year above the 1990 level: {recovered}")
 print(f"China, 1990 and 2019: {china[1990]:,.0f} and {china[2019]:,.0f} dollars")
-# average annual growth over the 29 years from 1990 to 2019
-print(
-    "China's average growth, 1990-2019: "
-    f"{100 * ((china[2019] / china[1990]) ** (1 / 29) - 1):.1f}% a year"
-)
+print(f"Average growth of China, 1990 to 2019: {(china[2019] / china[1990]) ** (1 / 29) - 1:.1%} a year")
 ```
 
 **Saved notebook output**
 
 ```text
 Russia, 1990: 18,735 dollars; lowest point 9,617 in 1999
-Russia's fall from 1990 to 1999: 49%
+Fall of Russia from 1990 to 1999: 49%
 First year above the 1990 level: 2006
 China, 1990 and 2019: 1,923 and 17,973 dollars
-China's average growth, 1990-2019: 8.0% a year
+Average growth of China, 1990 to 2019: 8.0% a year
 ```
 
 The textbook says Russia's income fell by 40 percent, but its own data show a fall of about 48 percent
@@ -2512,8 +1344,7 @@ looks more like Russia, and which more like China?
 
 **Hint**
 
-Hold Ctrl (or Cmd) and click "Poland" and "Ukraine" in the list. Then switch to the ratio scale to compare
-growth rates.
+Add `"Poland"` and `"Ukraine"` to the list of countries. Then add `form="log"` to compare growth rates on the ratio scale.
 
 ## Concluding remarks
 
@@ -2533,7 +1364,7 @@ growth rates.
 
 ## Practice problems
 
-These problems put the chapter to work in three ways: conceptual problems apply the production model to real cases, data-based problems send you back to the Penn World Table data, and modeling problems use the interactive model to answer policy questions. Each problem is marked Basic, Intermediate or Challenge; try it on your own first, and only then open the Hint and the Solution. The sliders of the modeling problems run in Colab (open the notebook with the badge at the top); on the website, use the website version of each figure above.
+These problems put the chapter to work in three ways: conceptual problems apply the production model to real cases, data-based problems send you back to the Penn World Table data, and modeling problems use the interactive model to answer policy questions. Each problem is marked Basic, Intermediate or Challenge; try it on your own first, and only then open the Hint and the Solution. The sliders of the modeling problems work on this page and in Colab (open the notebook with the badge at the top).
 
 ### Conceptual problems
 
@@ -2610,10 +1441,10 @@ about 8.2 percent below the true productivity of each firm, $\bar{A} = 1$. Nothi
 
 ```python
 for K_old, K_new in [(7, 1), (6, 2), (5, 3), (4, 4)]:
-    Y_total = production(K_old, 1) + production(K_new, 1)          # one worker in each firm
-    print(f"{K_old} and {K_new} machines: output {Y_total:.3f};  MPK {mpk(K_old, 1):.3f} and {mpk(K_new, 1):.3f}")
-Y_total = production(7, 1) + production(1, 1)
-print(f"Measured TFP with 7 and 1 machines: {Y_total / production(8, 2):.3f}")
+    old, new = pm.production(K=K_old), pm.production(K=K_new)               # one worker in each firm
+    print(f"{K_old} and {K_new} machines: output {old['Y*'] + new['Y*']:.3f};  MPK {old['r*']:.3f} and {new['r*']:.3f}")
+Y_total = pm.production(K=7)["Y*"] + pm.production(K=1)["Y*"]
+print(f"Measured TFP with 7 and 1 machines: {Y_total / pm.production(K=8, L=2)['Y*']:.3f}")
 ```
 
 **Problem 3 (Challenge): Why does Ireland top the TFP ranking?** In our data for 2023, Ireland has the highest implied TFP of the 110 countries of Fig. 7, 1.50 times the U.S. level, with income per person 1.82 times and capital per person 1.77 times the U.S. level. Much of Ireland's GDP, however, is income of multinational firms that have moved their headquarters, their patents and other intellectual property, or their fleets of leased aircraft to Ireland. Ireland's Central Statistics Office therefore publishes a second measure, modified gross national income (GNI\*), which starts from GDP and takes out the profits that these firms send abroad, the income of relocated headquarters, and the depreciation of their intellectual property and leased aircraft: in 2023 it was 55.5 percent of GDP ([CSO, Annual National Accounts 2024](https://www.cso.ie/en/releasesandpublications/ep/p-ana/annualnationalaccounts2024/gniandde-globalisedresults/)).
@@ -2648,48 +1479,47 @@ The output error matters much more. Cutting output by 44.5 percent cut TFP by 44
 
 ### Data-based problems
 
-**Problem 4 (Basic): Is capital more unequal than income?** Load this chapter's [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/) data, `pwt_production.csv`, and keep the 110 countries of Fig. 5 in 2023 (the rows with `in_sample` true, without Venezuela). Compute the ratio of the 90th to the 10th percentile of capital per person, `k_rel`, and of income per person, `y_rel`. Which of the two is more unequal across countries? What income ratio would equation (7) predict from the capital ratio if every country had the same TFP?
+**Problem 4 (Basic): Is capital more unequal than income?** Load this chapter's [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/) data, `pm.data("production")`, and keep the 110 countries of Fig. 5 in 2023 (without Venezuela). Compute the ratio of the 90th to the 10th percentile of capital per person, `capital`, and of income per person, `income`. Which of the two is more unequal across countries? What income ratio would equation (7) predict from the capital ratio if every country had the same TFP?
 
 **Hint**
 
-`cross.k_rel.quantile(0.9)` gives the value below which 90 percent of the countries lie. Copy the two lines that build `sample` in Fig. 5, with your own variable name. With $\bar{A}$ equal everywhere, $y = \bar{k}^{1/3}$, so the predicted income ratio is the capital ratio to the power $1/3$.
+`cross.capital.quantile(0.9)` gives the value below which 90 percent of the countries lie. Keep the rows of 2023 and drop Venezuela, as we did for the table `now` in Fig. 5. With $\bar{A}$ equal everywhere, $y = \bar{k}^{1/3}$, so the predicted income ratio is the capital ratio to the power $1/3$.
 
 **Solution**
 
 We filter the year and the sample, then divide the two percentiles of each column.
 
 ```python
-panel = pd.read_csv(DATA_URL + "pwt_production.csv")
-cross = panel[(panel.year == 2023) & panel.in_sample]
-cross = cross[cross.country != "Venezuela (Bolivarian Republic of)"]      # implausible GDP, as in Fig. 5
-for column in ["k_rel", "y_rel"]:
+panel = pm.data("production")
+cross = panel[(panel.year == 2023) & (panel.country != "Venezuela")]      # implausible GDP, as in Fig. 5
+for column in ["capital", "income"]:
     ratio = cross[column].quantile(0.9) / cross[column].quantile(0.1)
     print(f"{column}: 90th / 10th percentile = {ratio:.1f}")
-k_ratio = cross.k_rel.quantile(0.9) / cross.k_rel.quantile(0.1)
+k_ratio = cross.capital.quantile(0.9) / cross.capital.quantile(0.1)
 print(f"Predicted income ratio with equal TFP: {k_ratio ** (1 / 3):.2f}")
 ```
 
 The country at the 90th percentile has 53.5 times the capital per person of the country at the 10th percentile, but only 24.2 times its income. Capital is about twice as unequal as income. With equal TFP, though, the model predicts an income ratio of only $53.5^{1/3} \approx 3.77$, because of the strong diminishing returns to capital. The actual income ratio is more than six times larger than that, so most of the income differences must come from TFP.
 
-**Problem 5 (Intermediate): Catching up: capital or TFP?** Between 1980 and 2023, China's income per person rose from about 3 percent to 30 percent of the U.S. level. Equation (9) splits a change over time just as it splits a gap between two countries: the change in the log of relative income equals the change in the log of relative TFP plus one-third of the change in the log of relative capital per person. For China, South Korea (`Republic of Korea` in the data), Indonesia and Mexico, compute these three changes from 1980 to 2023, and the share of the income change that comes from capital. Which country's catch-up relied most on capital? What happened in Mexico?
+**Problem 5 (Intermediate): Catching up: capital or TFP?** Between 1980 and 2023, China's income per person rose from about 3 percent to 30 percent of the U.S. level. Equation (9) splits a change over time just as it splits a gap between two countries: the change in the log of relative income equals the change in the log of relative TFP plus one-third of the change in the log of relative capital per person. For China, South Korea, Indonesia and Mexico, compute these three changes from 1980 to 2023, and the share of the income change that comes from capital. Which country's catch-up relied most on capital? What happened in Mexico?
 
 **Hint**
 
-For one country, `one = panel[panel.country == "China"].set_index("year")` lets you write `one.y_rel[2023]`. The income change is `np.log(one.y_rel[2023] / one.y_rel[1980])`; the capital part divides the log change of `k_rel` by 3, and the TFP part is the log change of `tfp`. A loop over the four names prints one line per country.
+For one country, `one = panel[panel.country == "China"].set_index("year")` lets you write `one.income[2023]`. The income change is `np.log(one.income[2023] / one.income[1980])`; the capital part divides the log change of `capital` by 3, and the TFP part is the log change of `productivity`. A loop over the four names prints one line per country.
 
 **Solution**
 
 For each country we take logs of the 2023/1980 ratios. The capital and TFP parts add up to the income change.
 
 ```python
-panel = pd.read_csv(DATA_URL + "pwt_production.csv")
-print("country             income  capital  TFP    capital share")
-for name in ["China", "Republic of Korea", "Indonesia", "Mexico"]:
+panel = pm.data("production")
+print("country         income  capital     TFP   capital share")
+for name in ["China", "South Korea", "Indonesia", "Mexico"]:
     one = panel[panel.country == name].set_index("year")
-    income = np.log(one.y_rel[2023] / one.y_rel[1980])          # change in log relative income
-    capital = np.log(one.k_rel[2023] / one.k_rel[1980]) / 3     # one-third of the capital change
-    tfp = np.log(one.tfp[2023] / one.tfp[1980])                 # change in log relative TFP
-    print(f"{name:18s} {income:6.2f} {capital:8.2f} {tfp:6.2f} {capital / income:9.2f}")
+    income = np.log(one.income[2023] / one.income[1980])                # change in log relative income
+    capital = np.log(one.capital[2023] / one.capital[1980]) / 3         # one-third of the capital change
+    tfp = np.log(one.productivity[2023] / one.productivity[1980])       # change in log relative TFP
+    print(f"{name:14s} {income:7.2f} {capital:8.2f} {tfp:7.2f} {capital / income:15.2f}")
 ```
 
 | Country | Income change (log) | Capital part | TFP part | Capital share |
@@ -2705,13 +1535,13 @@ China's relative income rose by a factor of about $e^{2.35} \approx 10.5$. Capit
 
 (a) Equation (2) per person reads $MPK = \frac{1}{3}y/\bar{k}$. Show that a country's MPK relative to the United States is $y_{rel}/k_{rel}$, and that with equal TFP it would be $k_{rel}^{-2/3}$.
 
-(b) Compute both for each country. Merge in the income groups of `regions.csv` (from the [World Bank country and lending groups](https://datahelpdesk.worldbank.org/knowledgebase/articles/906519-world-bank-country-and-lending-groups)) and report the median of each measure by income group.
+(b) Compute both for each country. Merge in the income groups of the table `pm.data("groups")` (from the [World Bank country and lending groups](https://datahelpdesk.worldbank.org/knowledgebase/articles/906519-world-bank-country-and-lending-groups)) and report the median of each measure by income group.
 
 (c) Where is the return to capital highest? How does the measured gap compare with the gap the model predicts under equal TFP, and what does this suggest about Lucas's puzzle?
 
 **Hint**
 
-(a) Divide the MPK of country $i$ by the U.S. MPK: the $\frac{1}{3}$ cancels. Then replace $y_{rel}$ with $k_{rel}^{1/3}$. (b) `cross.merge(groups[["country", "income_group"]], on="country")` adds the income group to each row, and `.groupby("income_group")[[...]].median()` gives a table of medians.
+(a) Divide the MPK of country $i$ by the U.S. MPK: the $\frac{1}{3}$ cancels. Then replace $y_{rel}$ with $k_{rel}^{1/3}$. (b) `cross.merge(groups[["country", "income level"]], on="country")` adds the income group to each row, and `.groupby("income level")[[...]].median()` gives a table of medians.
 
 **Your answer:**
 
@@ -2726,17 +1556,15 @@ With equal TFP, equation (7) gives $y_{rel} = k_{rel}^{1/3}$, so $MPK_{rel} = k_
 (b) We build both columns, merge the income groups and take medians.
 
 ```python
-panel = pd.read_csv(DATA_URL + "pwt_production.csv")
-groups = pd.read_csv(DATA_URL + "regions.csv")
-cross = panel[(panel.year == 2023) & panel.in_sample]
-cross = cross[(cross.country != "Venezuela (Bolivarian Republic of)") & (cross.country != "United States")]
-cross = cross.merge(groups[["country", "income_group"]], on="country")
-cross["mpk_equal_tfp"] = cross.k_rel ** (-2 / 3)              # MPK relative to the U.S. with U.S. TFP
-cross["mpk_measured"] = cross.y_rel / cross.k_rel             # with each country's own TFP
-order = ["Low income", "Lower middle income", "Upper middle income", "High income"]
-table = cross.groupby("income_group")[["mpk_equal_tfp", "mpk_measured"]].median()
-print(table.loc[order].round(2))
-print(cross.groupby("income_group").size().loc[order])
+panel, groups = pm.data("production"), pm.data("groups")
+cross = panel[(panel.year == 2023) & ~panel.country.isin(["Venezuela", "United States"])]
+cross = cross.merge(groups[["country", "income level"]], on="country")
+cross["mpk_equal_tfp"] = cross.capital ** (-2 / 3)            # MPK relative to the U.S. with U.S. TFP
+cross["mpk_measured"] = cross.income / cross.capital          # with each country's own TFP
+order = ["low", "lower middle", "upper middle", "high"]
+by_group = cross.groupby("income level")
+print(by_group[["mpk_equal_tfp", "mpk_measured"]].median().loc[order].round(2))
+print(by_group.size().loc[order])
 ```
 
 | Income group (countries) | MPK relative to the U.S., equal TFP | MPK relative to the U.S., measured |
@@ -2750,25 +1578,25 @@ print(cross.groupby("income_group").size().loc[order])
 
 ### Modeling problems
 
-**Problem 7 (Basic): An investment tax credit.** A hypothetical ice-cream firm with 64 workers already rents 7 machines, and a machine rents for 1.5 tons of ice cream a year. The firm follows the hiring rule: it rents another machine only if the machine adds at least as much output as its rent. The slider below draws the firm's production function of Fig. 1, and the title reports the output gain from the 8th machine.
+**Problem 7 (Basic): An investment tax credit.** A hypothetical ice-cream firm with 64 workers already rents 7 machines, and a machine rents for 1.5 tons of ice cream a year. The firm follows the hiring rule: it rents another machine only if the machine adds at least as much output as its rent. The graph below draws the firm's production function of Fig. 1, and the sentence above it gives the output with 7 and with 8 machines.
 
 (a) Does the firm rent the 8th machine?
 
 (b) The government introduces an investment tax credit that cuts the firm's cost of renting a machine to 1.3 tons a year. Does the firm now rent the 8th machine?
 
-(c) Move the workers slider. What is the smallest workforce on the slider at which the 8th machine pays for itself, without the credit and with it?
+(c) Write 48, 56 and 72 workers in place of 64, and run the cell again. What is the smallest of these four workforces at which the 8th machine pays for itself, without the credit and with it?
 
 **Hint**
 
-Compare the second number in the title, the gain "from K = 7 to 8", with the cost of a machine. More workers make each machine more productive, so the gain grows as you move the slider to the right.
+Compare the gain from the 8th machine, which is the difference between the two outputs in the sentence, with the cost of a machine. More workers make each machine more productive, so the gain grows with the workforce.
 
-Controls mentioned in this section are available in the linked online notebook or website; this Markdown contains static views.
+```python
+pm.production(K=7, L=64).change(K=8).plot("output")
+```
 
-![Static view: Output gain from K = 1 to 2: 4.16 tons;  from K = 7 to 8: 1.39 tons](https://quarcs-lab.github.io/macro102-hub/ai/img/ch04/ch04-problem07-investment-tax-credit.webp)
+![One more machine, 8 and not 7, raises output from 30.61 to 32: a movement along the same curve.](https://quarcs-lab.github.io/macro102-hub/ai/img/ch04/ch04-problem07-one-more-machine.webp)
 
-Static view: Output gain from K = 1 to 2: 4.16 tons;  from K = 7 to 8: 1.39 tons. Horizontal axis: Capital, K; Vertical axis: Tons of ice cream, Y. Visible series: Output, Y, K = 1, 2, ..., 10. The image preserves the saved/default curves, scales, labels and annotations; controls are available only in the online notebook or website. This activity view was rendered from its original plotting function at the recorded source control defaults because no static chart was saved.
-
-[Online chapter and interactive activities](https://quarcs-lab.github.io/macro102-site/notebooks/ch04-a-model-of-production.html)
+Static view: The production function of Islandia. With K = 8 instead of 7, GDP rises from 30.61 to 32. The point moves along the curve. Horizontal axis: Capital, K. Vertical axis: GDP, Y\*. The open point shows the economy before the change, and the full point shows it after the change. The [page on the web](https://quarcs-lab.github.io/macro102-site/notebooks/ch04-a-model-of-production.html#modeling-problems) has live sliders for A (total factor productivity), K (capital), L (labor), and alpha (exponent of capital).
 
 **Source.** The model of Fig. 1 above, adapted from Fig. 4.1 in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)
 
@@ -2784,35 +1612,41 @@ Static view: Output gain from K = 1 to 2: 4.16 tons;  from K = 7 to 8: 1.39 tons
 |---|---|---|---|---|
 | Gain from the 8th machine (tons) | 1.15 | 1.27 | 1.39 | 1.51 |
 
-Without the credit, the smallest workforce on the slider for which the machine pays is 72 workers, where it adds 1.51 tons. With the credit, 64 workers are enough, while at 56 workers the gain of 1.27 tons is still below 1.3. The policy lowers the bar for investment, and firms with fewer workers start to invest too. One caution: in the economy as a whole, the supply of machines is fixed in this model, so a credit given to every firm would mostly push up the rental price that machine owners receive. The number of machines grows only as people invest over time, the subject of the Solow model in Chapter 5.
+Without the credit, the smallest of these workforces for which the machine pays is 72 workers, where it adds 1.51 tons. With the credit, 64 workers are enough, while at 56 workers the gain of 1.27 tons is still below 1.3. The policy lowers the bar for investment, and firms with fewer workers start to invest too. One caution: in the economy as a whole, the supply of machines is fixed in this model, so a credit given to every firm would mostly push up the rental price that machine owners receive. The number of machines grows only as people invest over time, the subject of the Solow model in Chapter 5.
 
 ```python
 for L_firm in [48, 56, 64, 72]:
-    gain = production(8, L_firm) - production(7, L_firm)        # extra output from the 8th machine
+    gain = pm.production(K=8, L=L_firm)["Y*"] - pm.production(K=7, L=L_firm)["Y*"]        # extra output from the 8th machine
     print(f"{L_firm} workers: the 8th machine adds {gain:.2f} tons")
 ```
 
-Controls mentioned in this section are available in the linked online notebook or website; this Markdown contains static views.
-
 **Problem 8 (Intermediate): Investment program or productivity reform?** A finance minister must choose between two plans for an economy that starts at the baseline of Fig. 2, $\bar{K} = \bar{L} = \bar{A} = 1$. Plan (i) is an investment program that raises the capital stock by 30 percent. Plan (ii) is a reform package (less red tape and more competition, say) that raises productivity $\bar{A}$ by 10 percent. The number of workers does not change.
 
-(a) Which plan raises the wage more? Set the sliders for each plan and read $w^*$ in the title.
+(a) Which plan raises the wage more? The graphs below show plan (i). Write `A=1.1` in place of `K=1.3` for plan (ii), and read $w^*$ in the sentence above the graph of the labor market.
 
 (b) What happens to the rental price $r^*$ under each plan? And to the total income of capital owners, $r^*\bar{K}$?
 
-(c) How large would the investment program have to be to raise the wage as much as the reform? Bracket the answer with the slider, then compute it with equation (4).
+(c) How large would the investment program have to be to raise the wage as much as the reform? Bracket the answer with the slider for $K$, then compute it with equation (4).
 
 **Hint**
 
 Plan (i) is $\bar{K} = 1.3$ with $\bar{A} = 1$; plan (ii) is $\bar{K} = 1$ with $\bar{A} = 1.1$. By equation (4), the wage has an elasticity of $1/3$ with respect to $\bar{K}$ and of $1$ with respect to $\bar{A}$. For (c), solve $\bar{K}^{1/3} = 1.1$.
 
-Controls mentioned in this section are available in the linked online notebook or website; this Markdown contains static views.
+```python
+pm.production().change(K=1.3).plot("labor market")
+```
 
-![Static view: r* = 0.333   w* = 0.667   |   capital gets 33% of output, labor 67%](https://quarcs-lab.github.io/macro102-hub/ai/img/ch04/ch04-problem08-investment-versus-productivity.webp)
+![With 30 percent more capital, the demand for labor shifts to the right, and the wage rises from 0.667 to 0.728.](https://quarcs-lab.github.io/macro102-hub/ai/img/ch04/ch04-problem08-market-for-labor-with-more-capital.webp)
 
-Static view: r* = 0.333   w* = 0.667   |   capital gets 33% of output, labor 67%. Horizontal axis: Capital, K; Vertical axis: Rental price, r; Horizontal axis: Labor, L; Vertical axis: Real wage, w. Visible series: Demand, Supply, Equilibrium. The image preserves the saved/default curves, scales, labels and annotations; controls are available only in the online notebook or website. This activity view was rendered from its original plotting function at the recorded source control defaults because no static chart was saved.
+Static view: The market for labor in Islandia. With K = 1.3 instead of 1, the wage rises from 0.667 to 0.728. More capital alone raises the marginal product of labor. Horizontal axis: Labor, L. Vertical axis: Wage, w\*. The demand curve slopes down, and the supply curve is a vertical line. They cross at the equilibrium. Solid lines show the economy after the change, and dashed lines show it without the change. The [page on the web](https://quarcs-lab.github.io/macro102-site/notebooks/ch04-a-model-of-production.html#modeling-problems) has live sliders for A (total factor productivity), K (capital), L (labor), and alpha (exponent of capital).
 
-[Online chapter and interactive activities](https://quarcs-lab.github.io/macro102-site/notebooks/ch04-a-model-of-production.html)
+```python
+pm.production().change(K=1.3).plot("capital market")
+```
+
+![With 30 percent more capital, the supply of capital shifts to the right, and the rental price falls from 0.333 to 0.28.](https://quarcs-lab.github.io/macro102-hub/ai/img/ch04/ch04-problem08-b-market-for-capital-with-more-capital.webp)
+
+Static view: The market for capital in Islandia. With K = 1.3 instead of 1, the rental price of capital falls from 0.333 to 0.28. More capital alone lowers its marginal product. Horizontal axis: Capital, K. Vertical axis: Rental price, r\*. The demand curve slopes down, and the supply curve is a vertical line. They cross at the equilibrium. Solid lines show the economy after the change, and dashed lines show it without the change. The [page on the web](https://quarcs-lab.github.io/macro102-site/notebooks/ch04-a-model-of-production.html#modeling-problems) has live sliders for A (total factor productivity), K (capital), L (labor), and alpha (exponent of capital).
 
 **Source.** The model of Fig. 2 above, adapted from Fig. 4.2 in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)
 
@@ -2826,13 +1660,11 @@ Static view: r* = 0.333   w* = 0.667   |   capital gets 33% of output, labor 67%
 
 ```python
 for K_plan, A_plan in [(1.0, 1.0), (1.3, 1.0), (1.0, 1.1), (1.331, 1.0)]:
-    w_plan, r_plan = mpl(K_plan, 1, A_plan), mpk(K_plan, 1, A_plan)
-    print(f"K = {K_plan}, A = {A_plan}:  w* = {w_plan:.3f},  r* = {r_plan:.3f},  r*K = {r_plan * K_plan:.3f}")
+    plan = pm.production(A=A_plan, K=K_plan)
+    print(f"K = {K_plan}, A = {A_plan}:  w* = {plan['w*']:.3f},  r* = {plan['r*']:.3f},  r*K = {plan['r*'] * K_plan:.3f}")
 ```
 
-Controls mentioned in this section are available in the linked online notebook or website; this Markdown contains static views.
-
-**Problem 9 (Challenge): How can India double its relative income?** In our data for 2023, India's income per person is 12.3 percent of the U.S. level, its capital per person 9.4 percent and its TFP 0.27. Suppose the government sets the goal of doubling income per person relative to the United States, to about 24.6 percent. The sliders below multiply India's capital per person and its TFP, and draw the result on the production functions of Fig. 6.
+**Problem 9 (Challenge): How can India double its relative income?** In our data for 2023, India's income per person is 12.3 percent of the U.S. level, its capital per person 9.4 percent and its TFP 0.27. Suppose the government sets the goal of doubling income per person relative to the United States, to about 24.6 percent. The cell below multiplies the capital per person and the TFP of India by two factors, and draws the result on its production function, relative to the United States.
 
 (a) With today's TFP, by what factor must capital per person rise to reach the goal?
 
@@ -2842,52 +1674,37 @@ Controls mentioned in this section are available in the linked online notebook o
 
 (d) Capital follows productivity. In an open economy, investors add machines until the MPK is back at the return they can earn elsewhere. With the per-person MPK, $\frac{1}{3}\bar{A}\bar{k}^{-2/3}$, find by what factor capital per person rises after the 40 percent TFP gain if the MPK returns to its old value. How far does India then get toward its goal?
 
-(e) Choose another country in the menu. Do your answers to (a) and (b) change? What would you tell a government that can fund either a large investment program or a productivity reform?
+(e) Write another country in the code, such as `"Bangladesh"`, `"Pakistan"` or `"Nigeria"`. Do your answers to (a) and (b) change? What would you tell a government that can fund either a large investment program or a productivity reform?
 
 **Hint**
 
 Equation (7) says $y = \bar{A}\bar{k}^{1/3}$, so the factor by which $y$ rises is the TFP factor times the cube root of the capital factor. In each part, write that product and set it equal to 2. In (d), write the MPK before and after the reform, and set the two equal.
 
-Controls mentioned in this section are available in the linked online notebook or website; this Markdown contains static views.
-
 ```python
-def reform_chart(country="India", capital=1.0, tfp=1.0):
-    """Fig. 6 after a policy that multiplies capital per person and TFP (equation 7)."""
-    fig = compare_with_us(country)
-    row = sample[sample.country == country].iloc[0]
-    k_new, A_new = capital * row.k_rel, tfp * row.tfp
-    y_new = A_new * k_new ** (1 / 3)                                    # equation (7)
-    grid = np.linspace(0, 2, 300)
-    fig.add_trace(go.Scatter(x=grid, y=A_new * grid ** (1 / 3), name=f"After the policy, A = {A_new:.2f}",
-                             mode="lines", line=dict(color=GREEN, width=3, dash="dash")))
-    fig.add_trace(go.Scatter(x=[k_new], y=[y_new], name="After the policy", mode="markers",
-                             marker=dict(color=GREEN, size=15, symbol="star")))
-    fig.update_layout(title=f"{short(country)}: {y_new:.1%} of U.S. income after the policy, "
-                            f"{row.y_rel:.1%} today ({y_new / row.y_rel:.2f} times)")
-    return fig
+india = pm.production(country="India")          # its capital per person and TFP in 2023, relative to the United States
+capital_factor, tfp_factor = 2, 1              # change these two numbers
+india.change(K=capital_factor * india["K"], A=tfp_factor * india["A"]).plot("per person")
 ```
 
-![Static view: India: 12.3% of U.S](https://quarcs-lab.github.io/macro102-hub/ai/img/ch04/ch04-problem09-india-income-reform.webp)
+![India with twice the capital per person: GDP per person rises from 0.123 to 0.155 of the American level.](https://quarcs-lab.github.io/macro102-hub/ai/img/ch04/ch04-problem09-income-of-india-with-twice-the-capital.webp)
 
-Static view: India: 12.3% of U.S. income after the policy, 12.3% today (1.00 times). Horizontal axis: Capital per person, k (U.S. = 1); Vertical axis: Output per person, y (U.S. = 1). Visible series: U.S. production function, A = 1, India's production function, A = 0.27, After the policy, A = 0.27, After the policy. The image preserves the saved/default curves, scales, labels and annotations; controls are available only in the online notebook or website. This activity view was rendered from its original plotting function at the recorded source control defaults because no static chart was saved.
+Static view: GDP per person in India (with other numbers). With K = 0.188 instead of 0.0939, GDP per person rises from 0.123 to 0.155. Horizontal axis: Capital per person, k. Vertical axis: GDP per person, y\*. The open point shows the economy before the change, and the full point shows it after the change. The [page on the web](https://quarcs-lab.github.io/macro102-site/notebooks/ch04-a-model-of-production.html#modeling-problems) has live sliders for A (total factor productivity), K (capital), L (labor), and alpha (exponent of capital).
 
-[Online chapter and interactive activities](https://quarcs-lab.github.io/macro102-site/notebooks/ch04-a-model-of-production.html)
-
-**Source.** The model of Fig. 6 above, with each country's 2023 numbers from the Penn World Table 11.0 (`pwt_production.csv`), adapted from Fig. 4.6 in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)
+**Source.** The model of Fig. 6 above, with each country's 2023 numbers from the Penn World Table 11.0, adapted from Fig. 4.6 in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)
 
 **Your answer:**
 
 **Solution**
 
-(a) With $\bar{A}$ fixed, $y$ doubles only if $\bar{k}^{1/3}$ doubles, so $\bar{k}$ must rise by a factor of $2^3 = 8$: from 9.4 to about 75 percent of U.S. capital per person. Set capital to 8 and the title shows 24.6 percent, 2.00 times today's income.
+(a) With $\bar{A}$ fixed, $y$ doubles only if $\bar{k}^{1/3}$ doubles, so $\bar{k}$ must rise by a factor of $2^3 = 8$: from 9.4 to about 75 percent of U.S. capital per person. Write 8 as the capital factor, and the sentence above the graph shows that GDP per person rises from 0.123 to 0.246 of the U.S. level, 2.00 times today's income.
 
-(b) With $\bar{k}$ fixed, $\bar{A}$ must double, from 0.27 to 0.54. Set TFP to 2 and the title again shows 2.00 times.
+(b) With $\bar{k}$ fixed, $\bar{A}$ must double, from 0.27 to 0.54. With 2 as the TFP factor, the sentence again shows 0.246, 2.00 times today's income.
 
 (c) The reform supplies a factor of 1.4, so capital must supply the rest: $\bar{k}^{1/3}$ must rise by $2/1.4 \approx 1.43$, and $\bar{k}$ by
 
 $$\left(\frac{2}{1.4}\right)^3 \approx 2.92.$$
 
-On the sliders, TFP at 1.4 with capital at 2.5 falls just short of the goal, and capital at 3 just reaches it. A productivity reform cuts the capital India needs from 8 times to about 3 times today's level.
+In the code, a TFP factor of 1.4 with a capital factor of 2.5 falls just short of the goal, and a capital factor of 3 just reaches it. A productivity reform cuts the capital India needs from 8 times to about 3 times today's level.
 
 (d) If the MPK returns to its old value, $\bar{A}\bar{k}^{-2/3}$ is unchanged. With $\bar{A}' = 1.4\bar{A}$,
 
@@ -2898,11 +1715,13 @@ Income then rises by $1.4\times 1.657^{1/3} = 1.4\times 1.4^{1/2} = 1.4^{3/2} \a
 (e) The factors do not change from country to country: 8 for capital alone and 2 for TFP alone, whatever the starting point, because the elasticities of equation (7), $1/3$ for capital and $1$ for TFP, are the same everywhere. For a government the lesson is that capital alone is a very expensive road to higher income, because each extra machine adds less than the one before. A reform that raises TFP pays off twice: directly, and by raising the return to capital, which attracts investment. The hard part is that the model does not say how to raise TFP; that is the question of institutions, technology and misallocation discussed above.
 
 ```python
-india = sample[sample.country == "India"].iloc[0]
-now = india.tfp * india.k_rel ** (1 / 3)                         # equation (7) with today's values
-target = 2 * india.y_rel
+india = pm.production(country="India")
+now, target = india["y*"], 2 * india["y*"]                       # equation (7) with today's values, and the goal
 print(f"(a) capital factor with today's TFP:     {(target / now) ** 3:.2f}")
 print(f"(b) TFP factor with today's capital:     {target / now:.2f}")
 print(f"(c) capital factor after a 40% TFP gain: {(target / (1.4 * now)) ** 3:.2f}")
-print(f"(d) capital and income factor: {1.4 ** 1.5:.3f}; India reaches {1.4 ** 1.5 * india.y_rel:.1%} of U.S. income")
+print(f"(d) capital and income factor: {1.4 ** 1.5:.3f}; India reaches {1.4 ** 1.5 * now:.1%} of U.S. income")
+for capital_factor in (2.5, 3):
+    reform = pm.production(A=1.4 * india["A"], K=capital_factor * india["K"])
+    print(f"TFP x 1.4 and capital x {capital_factor}: income rises {reform['y*'] / now:.2f} times")
 ```

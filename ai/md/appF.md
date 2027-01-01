@@ -27,7 +27,7 @@ with today's data. By the end of it you will be able to:
 | Section | What you do | Builds on |
 |---|---|---|
 | F.1 | The question: can saving and population growth explain income? | Chapters 4 and 5 |
-| F.2 | Set up the libraries and the regression tools | Appendix A |
+| F.2 | Set up the library of the book | Appendix A |
 | F.3 | Meet MRW's data | Chapter 3 |
 | F.4 | Derive the textbook Solow model's income equation | Chapter 5, Appendix C.5 |
 | F.5 | Test the textbook model | — |
@@ -71,95 +71,24 @@ studies convergence in depth; Section F.10 adds human capital to its speed of co
 
 ## F.2 Setup
 
-The setup cell loads the libraries and sets the look of the charts. One library is new compared with the
-chapters: **statsmodels**, which runs regressions and reports standard errors and tests, as a statistics package
-does. It comes with Colab, so there is nothing to install.
+The models and the figures of this appendix are ready to use in [pymacro102](https://quarcs-lab.github.io/pymacro102/), the Python library of this
+book. This appendix only calls its functions, and it says in a sentence or two what each one does. The first time that a
+function appears, its name is a link to its own page in the documentation.
+
+One library is new compared with the chapters: **statsmodels**, which runs regressions and reports standard errors
+and tests, as a statistics package does. The regressions are the lesson of this appendix, so you see every one of them
+as a line of code. Run this cell once, before anything else.
 
 ```python
-# Libraries used in this appendix
-import math                                     # math on single numbers
-import numpy as np                              # numbers and arrays
+%pip install -q "git+https://github.com/quarcs-lab/pymacro102@da913d0ebaf4a6d0906b6f71d6a6af66a7dc2011"
+
+import numpy as np                              # numbers and logs
 import pandas as pd                             # data tables
-import plotly.express as px                     # quick charts from data tables
-import plotly.graph_objects as go               # charts built piece by piece
-import plotly.io as pio
-from plotly.subplots import make_subplots       # several panels in one chart
 import statsmodels.formula.api as smf           # regressions written as formulas
-from ipywidgets import interact, FloatSlider, ToggleButtons, Dropdown
+import pymacro102 as pm                         # the models and the figures of this book
 
-# One light blue/green look for every chart
-BLUE, TEAL, GREEN, GRAY, RUST = "#16528c", "#008070", "#7fb23a", "#8a96a3", "#c4651a"
-pio.templates.default = "plotly_white"
-pio.templates["plotly_white"].layout.update(width=860, height=480)   # same size in Colab and on the website
-px.defaults.color_discrete_sequence = [BLUE, TEAL, GREEN, RUST, "#8e5ea2", "#5aa0d8", "#0b4f47"]
-WIDE = {"description_width": "initial"}         # show the full widget labels
-
-# Colab only: let Plotly charts appear inside the interactive widgets
-try:
-    import google.colab
-    google.colab.output.enable_custom_widget_manager()
-except ImportError:
-    pass                                        # not running in Colab: nothing to do
-
-# The data files of this appendix live in the book's GitHub repository
+# The data files of this appendix
 DATA_URL = "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/appF/"
-```
-
-### Tools for regressions
-
-We run many regressions in this appendix, each on three samples of countries, and we want to read them side by
-side, as in a published table. Four short functions do the work. `reg_table` puts several fitted regressions
-in one table: one column per regression, the coefficient with its standard error in parentheses, then the
-number of countries and the adjusted $R^2$.
-
-```python
-LABELS = {"Intercept": "Constant", "ln_s": "ln(s_K)", "ln_ngd": "ln(n+g+d)", "ln_school": "ln(SCHOOL)",
-          "ln_s_ngd": "ln(s_K) − ln(n+g+d)", "ln_school_ngd": "ln(SCHOOL) − ln(n+g+d)",
-          "ln_y60": "ln(y_1960)", "ln_hc": "ln(h)"}
-
-def reg_table(models, names):
-    """Coefficients (standard errors) of several regressions, side by side, plus N and adjusted R²."""
-    rows = []
-    for model in models:
-        for term in model.params.index:
-            if LABELS[term] not in rows:
-                rows.append(LABELS[term])
-    columns = {}
-    for model, name in zip(models, names):
-        cells = {}
-        for term in model.params.index:
-            cells[LABELS[term]] = f"{model.params[term]:.3f} ({model.bse[term]:.3f})"
-        cells["N"] = str(int(model.nobs))
-        cells["adjusted R²"] = f"{model.rsquared_adj:.2f}"
-        columns[name] = cells
-    return pd.DataFrame(columns).reindex(rows + ["N", "adjusted R²"]).fillna("")
-```
-
-> **Python note.** A fitted statsmodels regression keeps its results as attributes: `model.params` holds the
-> coefficients, `model.bse` their standard errors, `model.nobs` the number of observations and
-> `model.rsquared_adj` the adjusted $R^2$. `params` and `bse` are pandas Series indexed by the names of the
-> variables, so `model.params["ln_s"]` is the coefficient on `ln_s`. `zip(models, names)` walks through two
-> lists in step.
-
-The other three tools test a restriction and turn coefficients into the economic parameters behind them. Each is
-explained in the section that first uses it.
-
-```python
-def restriction_test(model, terms):
-    """F-test that the coefficients on the listed terms add up to zero; returns F and its p-value."""
-    test = model.f_test(" + ".join(terms) + " = 0")
-    return float(np.squeeze(test.fvalue)), float(np.squeeze(test.pvalue))
-
-def implied_shares(c_K, c_H=0.0):
-    """Equations (3) and (7) turned around: the capital shares alpha and beta behind two coefficients."""
-    alpha = c_K / (1 + c_K + c_H)
-    beta = c_H / (1 + c_K + c_H)
-    return alpha, beta
-
-def implied_speed(b, T):
-    """Equation (12): the speed of convergence λ and the half-life behind a slope b over T years."""
-    speed = -math.log(1 + b) / T
-    return speed, math.log(2) / speed
 ```
 
 ## F.3 The data of Mankiw, Romer and Weil
@@ -189,33 +118,34 @@ one million people in 1960 and countries whose data the Penn World Table rated a
 keeps the rich members of the OECD with more than one million people, whose data are the most reliable.
 
 ```python
-SAMPLES = {"Non-oil": "non_oil", "Intermediate": "intermediate", "OECD": "oecd"}
-
-def sample(data, name):
-    """The rows of one of MRW's samples."""
-    return data[data[SAMPLES[name]] == 1]
-
-for name in SAMPLES:
-    print(f"{name}: {len(sample(mrw, name))} countries")
+mrw[["non_oil", "intermediate", "oecd"]].sum()
 ```
 
 ### The variables of the model
 
 The model is about logs of these variables (Section F.4 shows why). Investment and schooling are in percent, so
 we divide by 100 first. MRW assume that technology grows at $\bar{g}=0.02$ and capital depreciates at
-$\bar{d}=0.03$ a year in every country, so $\bar{g}+\bar{d}=0.05$ is added to population growth.
+$\bar{d}=0.03$ a year in every country, so $\bar{g}+\bar{d}=0.05$ is added to population growth. The last two lines of
+logs compare the two investment rates with $\bar{n}+\bar{g}+\bar{d}$. Sections F.5 and F.8 use them.
 
 ```python
-G_PLUS_D = 0.05                                  # technology growth + depreciation, as in MRW
-
 mrw["ln_y85"] = np.log(mrw["gdp_85"])
 mrw["ln_y60"] = np.log(mrw["gdp_60"])
 mrw["growth"] = mrw["ln_y85"] - mrw["ln_y60"]   # log growth of income per worker, 1960-1985
 mrw["ln_s"] = np.log(mrw["inv_gdp"] / 100)
-mrw["ln_ngd"] = np.log(mrw["pop_growth"] / 100 + G_PLUS_D)
+mrw["ln_ngd"] = np.log(mrw["pop_growth"] / 100 + 0.05)          # 0.05 = technology growth + depreciation
 mrw["ln_school"] = np.log(mrw["school"] / 100)
-sample(mrw, "Non-oil")[["inv_gdp", "pop_growth", "school", "gdp_85"]].describe().round(1)
+mrw["ln_s_ngd"] = mrw["ln_s"] - mrw["ln_ngd"]
+mrw["ln_school_ngd"] = mrw["ln_school"] - mrw["ln_ngd"]
+
+samples = {"Non-oil": mrw[mrw["non_oil"] == 1],
+           "Intermediate": mrw[mrw["intermediate"] == 1],
+           "OECD": mrw[mrw["oecd"] == 1]}
+samples["Non-oil"][["inv_gdp", "pop_growth", "school", "gdp_85"]].describe().round(1)
 ```
+
+> **Python note.** `samples` is a dictionary: it gives each of the three tables a name. `samples["OECD"]` is the table
+> of the 22 OECD countries, and `for name, d in samples.items()` goes through the three samples, one after the other.
 
 **What to notice.** Even within the non-oil sample the differences are enormous. Investment rates run from
 about 4 to 37 percent of GDP, and income per worker in 1985 from about 400 dollars to almost 20,000. The
@@ -229,26 +159,20 @@ Both axes are on a ratio scale, so the slope of the fitted line is an **elastici
 income that goes with a 1 percent difference in the investment rate. Section F.4 shows that the Solow model
 predicts this slope.
 
-```python
-def investment_figure(name="Non-oil"):
-    """Fig. 1: income per worker in 1985 against the investment rate, one MRW sample."""
-    d = sample(mrw, name).dropna(subset=["gdp_85"])
-    fit = smf.ols("ln_y85 ~ ln_s", data=d).fit()
-    fig = px.scatter(d, x="inv_gdp", y="gdp_85", color="region", hover_name="country", log_x=True, log_y=True,
-                     range_x=[3, 45], range_y=[250, 40000],
-                     labels={"inv_gdp": "Investment share of GDP, 1960–1985 (%)",
-                             "gdp_85": "GDP per working-age person, 1985", "region": "Region"},
-                     title=f"{name} sample: {len(d)} countries, elasticity of income to investment "
-                           f"{fit.params['ln_s']:.2f}")
-    s = np.linspace(3, 45, 50)
-    fig.add_trace(go.Scatter(x=s, y=np.exp(fit.params["Intercept"]) * (s / 100) ** fit.params["ln_s"],
-                             mode="lines", name="Fitted line", line=dict(color="black", dash="dash")))
-    fig.update_xaxes(tickvals=[3, 5, 10, 20, 40])
-    fig.update_yaxes(tickvals=[300, 1000, 3000, 10000, 30000])
-    fig.update_layout(legend=dict(orientation="h", y=-0.18), legend_title_text="", height=520)
-    return fig
+The function [`pm.facts.investment_and_income`](https://quarcs-lab.github.io/pymacro102/facts/investment_and_income.html) has the data of MRW for the non-oil
+sample, and the command [`plot`](https://quarcs-lab.github.io/pymacro102/reference/command-plot.html) draws one point for each country, with the fitted line. The
+list under the graph marks any country, and we start with Bolivia.
 
-investment_figure()
+```python
+pm.facts.investment_and_income(country="Bolivia").plot()
+```
+
+The line of the graph is a regression. The next cell runs it with statsmodels for the three samples.
+
+```python
+for name, d in samples.items():
+    fit = smf.ols("ln_y85 ~ ln_s", data=d).fit()
+    print(f"{name}: elasticity of income to the investment rate {fit.params['ln_s']:.2f}")
 ```
 
 **Sources.** Data: Mankiw, Romer and Weil (1992), Appendix, from the Penn World Table 4.0 (Summers and Heston
@@ -258,22 +182,24 @@ Chart: inspired by Fig. 5.3 in Jones (2024), [*Macroeconomics*, 6th ed.](https:/
 
 > **Python note.** `smf.ols("ln_y85 ~ ln_s", data=d)` writes a regression as a **formula**: the variable on
 > the left of `~` is explained by the variables on the right, and a constant is added automatically. `.fit()`
-> estimates it by ordinary least squares. Rows with a missing value in any of the variables are dropped.
+> estimates it by ordinary least squares, and `fit.params` holds the coefficients. Rows with a missing value in any
+> of the variables are dropped.
 
 **What to notice.**
 
-- In every sample the cloud slopes upward: richer countries invest more.
+- In every sample the elasticity is positive: richer countries invest more.
 - In the non-oil sample the slope is about 1.6: a country that invests twice as much is, on average, about
   three times as rich ($2^{1.6}\approx3$).
 - Within the OECD the relation is much weaker. Rich countries invest similar shares, and their income
   differences are small.
 
 **Your turn.** The fitted line ignores population growth. Plot income against `pop_growth` for the non-oil
-sample. Which way does the cloud slope?
+sample. Which way does the cloud slope? The function [`pm.relationship`](https://quarcs-lab.github.io/pymacro102/reference/relationship.html) draws any two
+columns of a table against each other, with the line of least squares.
 
 **Hint.**
 
-Use `px.scatter(sample(mrw, "Non-oil"), x="pop_growth", y="gdp_85", log_y=True, hover_name="country")`.
+Use `pm.relationship("pop_growth", "gdp_85", log="y", data=samples["Non-oil"]).plot()`.
 Countries whose working-age population grows fast tend to be poorer: the Solow model says why in Section F.4.
 
 ## F.4 The textbook Solow model: from the steady state to a regression
@@ -359,51 +285,26 @@ population growth are given from outside. Section F.14 returns to it.
 
 #### The model in code
 
-`steady_state` computes equation (2). We write it for the augmented model of Section F.6, which has a second
-capital share $\beta$; with $\beta=0$ it is exactly the textbook model. The baseline of every simulation in this
+The function [`pm.augmented_solow`](https://quarcs-lab.github.io/pymacro102/reference/augmented_solow.html) opens the augmented model of Section F.6, which has a
+second capital share $\beta$. With `beta=0` it is exactly the textbook model. The baseline of every simulation in this
 appendix is $\bar{s}_K=0.20$, $\bar{s}_H=0.10$, $\bar{n}=0.01$, $\bar{g}=0.02$, $\bar{d}=0.03$ and
-$\alpha=\beta=1/3$.
+$\alpha=\beta=1/3$, and these are also the values that the function uses when you write nothing in the parentheses. To
+take a single number, write its letter in square brackets, such as `["y*"]` for equation (2).
 
-```python
-def steady_state(s_K=0.20, s_H=0.10, n=0.01, alpha=1/3, beta=1/3, g=0.02, d=0.03):
-    """Equations (2) and (6): k*, h* and y* per effective worker (beta = 0 is the textbook model)."""
-    dilution = n + g + d
-    k = (s_K ** (1 - beta) * s_H ** beta / dilution) ** (1 / (1 - alpha - beta))
-    h = (s_K ** alpha * s_H ** (1 - alpha) / dilution) ** (1 / (1 - alpha - beta))
-    return k, h, k ** alpha * h ** beta
-```
-
-`simulate` moves the economy forward one year at a time, with equation (1) and, in the augmented model, its
-twin for human capital. It starts from any capital stocks, so we can check that the economy really ends up at
-the steady state.
-
-```python
-def simulate(s_K, s_H, k0, h0, n=0.01, alpha=1/3, beta=1/3, years=150, g=0.02, d=0.03):
-    """Equations (1) and (5), year by year: paths of k, h and y per effective worker."""
-    k = np.zeros(years + 1)
-    h = np.zeros(years + 1)
-    k[0], h[0] = k0, h0
-    for t in range(years):
-        y = k[t] ** alpha * h[t] ** beta
-        k[t + 1] = k[t] + s_K * y - (n + g + d) * k[t]
-        h[t + 1] = h[t] + s_H * y - (n + g + d) * h[t]
-    return k, h, k ** alpha * h ** beta
-```
-
-> **Python note.** `np.zeros(years + 1)` makes an array of zeros, one for each year, which the `for` loop fills
-> in. `k[t + 1] = ...` writes next year's value from this year's. A function can return several results at once,
-> and `k, h, y = simulate(...)` unpacks them.
+The command [`simulate`](https://quarcs-lab.github.io/pymacro102/reference/command-simulate.html) moves the economy forward one year at a time, with equation (1)
+and, in the augmented model, its twin for human capital. It starts from any capital stocks, so we can check that the
+economy really ends up at the steady state. Its `.data` is a table with one row for each year.
 
 **Check the algebra with numbers.** Start the textbook economy far below its steady state, run it for 400
 years, and compare where it ends with equation (2). Then raise $\bar{s}_K$ by 1 percent and check the
 elasticity of $\hat{y}^*$, which equation (3) says is $\alpha/(1-\alpha)=0.5$.
 
 ```python
-k_star, h_star, y_star = steady_state(beta=0)
-k, h, y = simulate(0.20, 0.10, k0=0.5, h0=1.0, beta=0, years=400)
-print(f"textbook steady state, equation (2): y* = {y_star:.4f}; simulation after 400 years: {y[-1]:.4f}")
-y_up = steady_state(s_K=0.20 * 1.01, beta=0)[2]
-print(f"elasticity of y* to s_K: {math.log(y_up / y_star) / math.log(1.01):.3f} (alpha/(1-alpha) = 0.5)")
+y_star = pm.augmented_solow(beta=0)["y*"]
+y = pm.augmented_solow(beta=0, k0=0.5, h0=1).simulate(years=400).data.y
+print(f"textbook steady state, equation (2): y* = {y_star:.4f}; simulation after 400 years: {y[400]:.4f}")
+y_up = pm.augmented_solow(beta=0, s_K=0.20 * 1.01)["y*"]
+print(f"elasticity of y* to s_K: {np.log(y_up / y_star) / np.log(1.01):.3f} (alpha/(1-alpha) = 0.5)")
 ```
 
 ## F.5 Testing the textbook model
@@ -413,19 +314,19 @@ capital share $\alpha$ that the estimates imply.
 
 ### Unrestricted regressions
 
-We let the data choose the two coefficients freely. `fit_all` runs one formula on the three samples.
+We let the data choose the two coefficients freely, in each sample. The function
+[`pm.estimates`](https://quarcs-lab.github.io/pymacro102/reference/estimates.html) then puts the fitted regressions
+side by side, as in a published table: one column for each regression, with the standard error in parentheses after
+each coefficient.
 
 ```python
-def fit_all(formula, data=mrw):
-    """One OLS regression per MRW sample, in the order Non-oil, Intermediate, OECD."""
-    models = []
-    for name in SAMPLES:
-        models.append(smf.ols(formula, data=sample(data, name)).fit())
-    return models
-
-solow = fit_all("ln_y85 ~ ln_s + ln_ngd")
-reg_table(solow, list(SAMPLES))
+solow = {name: smf.ols("ln_y85 ~ ln_s + ln_ngd", data=d).fit() for name, d in samples.items()}
+pm.estimates(solow)
 ```
+
+> **Python note.** The first line is a loop inside curly brackets. It collects three fitted regressions in a dictionary, so
+> `solow["OECD"]` is the regression of the OECD sample. A fitted regression keeps its results as attributes: `.params`
+> holds the coefficients, `.bse` their standard errors, and `.rsquared_adj` the adjusted $R^2$.
 
 **What to notice.**
 
@@ -443,9 +344,9 @@ The model says the two coefficients are equal in size and opposite in sign: thei
 asks whether the data reject that. A small p-value (below 0.05, say) would mean they do.
 
 ```python
-for name, model in zip(SAMPLES, solow):
-    F, p = restriction_test(model, ["ln_s", "ln_ngd"])
-    print(f"{name}: F = {F:.2f}, p-value = {p:.2f}")
+for name, model in solow.items():
+    test = model.f_test("ln_s + ln_ngd = 0")
+    print(f"{name}: F = {test.fvalue:.2f}, p-value = {test.pvalue:.2f}")
 ```
 
 The data do not reject the restriction in any sample. So we impose it: only the ratio
@@ -454,15 +355,14 @@ $\bar{s}_K/(\bar{n}+\bar{g}+\bar{d})$ enters, and its log is $\ln\bar{s}_K-\ln(\
 ### Restricted regressions and the implied capital share
 
 With the restriction, the coefficient $c$ equals $\alpha/(1-\alpha)$. Turning it around gives
-$\alpha=c/(1+c)$, which is what `implied_shares` computes.
+$\alpha=c/(1+c)$.
 
 ```python
-mrw["ln_s_ngd"] = mrw["ln_s"] - mrw["ln_ngd"]
-solow_r = fit_all("ln_y85 ~ ln_s_ngd")
-for name, model in zip(SAMPLES, solow_r):
-    alpha, beta = implied_shares(model.params["ln_s_ngd"])
-    print(f"{name}: c = {model.params['ln_s_ngd']:.2f}, implied alpha = {alpha:.2f}")
-reg_table(solow_r, list(SAMPLES))
+solow_r = {name: smf.ols("ln_y85 ~ ln_s_ngd", data=d).fit() for name, d in samples.items()}
+for name, model in solow_r.items():
+    c = model.params["ln_s_ngd"]
+    print(f"{name}: c = {c:.2f}, implied alpha = {c / (1 + c):.2f}")
+pm.estimates(solow_r)
 ```
 
 **What to notice.** The implied capital share is about 0.6 in the non-oil and intermediate samples, nearly
@@ -579,18 +479,45 @@ Compare equations (3) and (7) with $\alpha=\beta=1/3$:
 
 #### The model in code
 
-`steady_state` and `simulate` of Section F.4 already cover the augmented model (their default is
-$\beta=1/3$). We check equation (6) by simulation, the ratio $\hat{h}^*/\hat{k}^*=\bar{s}_H/\bar{s}_K$ of Step
-3, and the elasticity of 1 in the table.
+Python can read the augmented model almost as we write it on paper. The function
+[`pm.learn.augmented_solow`](https://quarcs-lab.github.io/pymacro102/reference/learn-augmented_solow.html) takes the model as text: first the numbers of the
+baseline, and then equation (4) per effective worker and the two equations (5). A space means "times", `^` means "to the
+power of", and `Δ` means "change". The command [`check`](https://quarcs-lab.github.io/pymacro102/reference/command-check.html) then compares your equations with
+the model of the book.
 
 ```python
-k_star, h_star, y_star = steady_state()
-k, h, y = simulate(0.20, 0.10, k0=0.5, h0=0.5, years=600)
-print(f"augmented steady state, equation (6): k* = {k_star:.3f}, h* = {h_star:.3f}, y* = {y_star:.3f}")
-print(f"simulation after 600 years:           k  = {k[-1]:.3f}, h  = {h[-1]:.3f}, y  = {y[-1]:.3f}")
-print(f"h*/k* = {h_star / k_star:.3f} (s_H/s_K = {0.10 / 0.20:.3f})")
-y_up = steady_state(s_K=0.20 * 1.01)[2]
-print(f"elasticity of y* to s_K: {math.log(y_up / y_star) / math.log(1.01):.3f} (alpha/(1-alpha-beta) = 1)")
+islandia = pm.learn.augmented_solow("""
+s_K = 0.20                    # investment rate in physical capital
+s_H = 0.10                    # investment rate in human capital
+n = 0.01, g = 0.02, d = 0.03  # growth of population and technology, and depreciation
+alpha = 1/3, beta = 1/3       # shares of physical and human capital in income
+k0 = 0.5, h0 = 0.5            # the two capitals in year 0
+
+y  = k^alpha h^beta           # equation (4), per effective worker
+Δk = s_K y - (n + g + d) k    # equation (5), physical capital
+Δh = s_H y - (n + g + d) h    # equation (5), human capital
+""")
+islandia.check()
+```
+
+The command [`steps`](https://quarcs-lab.github.io/pymacro102/reference/command-steps.html) puts the numbers into your equations, one line for each. Both capitals
+start far below their steady states, so both grow.
+
+```python
+islandia.steps()
+```
+
+We check equation (6) by simulation, the ratio
+$\hat{h}^*/\hat{k}^*=\bar{s}_H/\bar{s}_K$ of Step 3, and the elasticity of 1 in the table.
+
+```python
+rest = pm.augmented_solow()                         # an economy in its steady state, equation (6)
+end = islandia.simulate(years=600).data.iloc[-1]    # your economy after 600 years
+print(f"augmented steady state, equation (6): k* = {rest['k*']:.3f}, h* = {rest['h*']:.3f}, y* = {rest['y*']:.3f}")
+print(f"simulation after 600 years:           k  = {end.k:.3f}, h  = {end.h:.3f}, y  = {end.y:.3f}")
+print(f"h*/k* = {rest['h*'] / rest['k*']:.3f} (s_H/s_K = {0.10 / 0.20:.3f})")
+y_up = pm.augmented_solow(s_K=0.20 * 1.01)["y*"]
+print(f"elasticity of y* to s_K: {np.log(y_up / rest['y*']) / np.log(1.01):.3f} (alpha/(1-alpha-beta) = 1)")
 ```
 
 ## F.7 Simulation: the steady state with human capital
@@ -599,34 +526,14 @@ print(f"elasticity of y* to s_K: {math.log(y_up / y_star) / math.log(1.01):.3f} 
 
 **Goal.** See why adding human capital makes the investment rate matter more for income.
 
-The chart compares two economies with the same capital share $\alpha$ and the same baseline investment rate of
-20 percent. One has no human capital (the textbook model) and one has human capital with share $\beta$. For each,
-it plots steady-state income at other investment rates, relative to its income at 20 percent. Both axes are on
-a ratio scale, so each line is straight and its slope is the elasticity of the table in Section F.6.
+The graph compares two economies with the same capital share $\alpha$ and the same baseline investment rate of 20
+percent. One has no human capital (the textbook model) and one has human capital with share $\beta$. For each, the
+graph named `"investment rate"` shows steady-state output per effective worker at other investment rates. The two
+curves go through the same point at 20 percent, so you can compare how fast they rise. The sentence above the graph
+gives the elasticities of the table in Section F.6.
 
 ```python
-def steady_state_figure(alpha=0.33, beta=0.33):
-    """Fig. 2: steady-state income against s_K, relative to s_K = 0.20; equations (2) and (6)."""
-    s_K = np.linspace(0.05, 0.40, 50)
-    fig = go.Figure()
-    for b, label, color in [(0, "Textbook (β = 0)", BLUE), (beta, f"Augmented (β = {beta:.2f})", TEAL)]:
-        base = steady_state(s_K=0.20, alpha=alpha, beta=b)[2]
-        y = steady_state(s_K=s_K, alpha=alpha, beta=b)[2] / base
-        fig.add_trace(go.Scatter(x=s_K, y=y, mode="lines", name=label, line=dict(color=color, width=3)))
-    elastic_text = alpha / (1 - alpha)
-    elastic_aug = alpha / (1 - alpha - beta)
-    fig.add_trace(go.Scatter(x=[0.20], y=[1], mode="markers", name="Baseline, s_K = 0.20",
-                             marker=dict(color="black", size=10)))
-    fig.update_layout(title=f"Elasticity of income to s_K: textbook {elastic_text:.2f}, "
-                            f"augmented {elastic_aug:.2f}",
-                      xaxis=dict(title="Investment rate in physical capital, s_K", type="log",
-                                 range=[np.log10(0.045), np.log10(0.44)], tickvals=[0.05, 0.1, 0.2, 0.3, 0.4]),
-                      yaxis=dict(title="Steady-state income relative to s_K = 0.20", type="log",
-                                 range=[np.log10(0.01), np.log10(10)], tickvals=[0.01, 0.03, 0.1, 0.3, 1, 3, 10]),
-                      legend=dict(x=0.02, y=0.98))
-    return fig
-
-steady_state_figure()
+pm.augmented_solow().plot("investment rate")
 ```
 
 **Source.** Model: the textbook and augmented Solow models, equations (2) and (6) of this appendix, with
@@ -635,12 +542,13 @@ in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/97813240
 
 **What to notice.**
 
-- With $\alpha=\beta=1/3$ the augmented line is twice as steep: doubling the investment rate from 20 to 40
-  percent doubles steady-state income, against 41 percent more in the textbook model.
-- At $\beta=0$ the two lines coincide. Each step up in $\beta$ makes the augmented line steeper, because
+- With $\alpha=\beta=1/3$ the elasticity of the augmented model is twice as large: doubling the investment rate from 20
+  to 40 percent doubles steady-state income, against 41 percent more in the textbook model. Move the slider of $s_K$ to
+  0.4 to see both numbers.
+- At $\beta=0$ the two curves coincide. Each step up in $\beta$ raises the elasticity of the augmented model, because
   $1-\alpha-\beta$, the strength of diminishing returns, gets smaller.
-- The values of $\bar{s}_H$, $\bar{n}$, $\bar{g}$ and $\bar{d}$ move the *level* of income but not the slopes,
-  which is why the chart can measure both lines relative to the baseline.
+- The values of $\bar{s}_H$, $\bar{n}$, $\bar{g}$ and $\bar{d}$ move the *level* of income but not the elasticities.
+  Move their sliders: the curves go up or down, and the first sentence above the graph stays the same.
 
 **Your turn.** MRW's textbook regression implied an elasticity of about 1.4. With $\alpha=1/3$, which human
 capital share $\beta$ gives that elasticity in the augmented model?
@@ -648,8 +556,8 @@ capital share $\beta$ gives that elasticity in the augmented model?
 **Hint.**
 
 Solve $\alpha/(1-\alpha-\beta)=1.4$ with $\alpha=1/3$: $1-\alpha-\beta=0.333/1.4\approx0.24$, so
-$\beta\approx0.43$, just above the slider's range. Close values, such as $\beta=0.40$, give an elasticity of
-about 1.25: move the slider and read the title.
+$\beta\approx0.43$, just above the range of the slider. Close values, such as $\beta=0.39$, give an elasticity of
+about 1.2: move the slider and read the sentence above the graph.
 
 ## F.8 Testing the augmented model
 
@@ -662,16 +570,9 @@ learning on the job, and the time and money spent on health. But it is available
 ### Unrestricted regressions
 
 ```python
-augmented = fit_all("ln_y85 ~ ln_s + ln_school + ln_ngd")
-names = []
-for model_name in ["Textbook", "Augmented"]:
-    for name in SAMPLES:
-        names.append(model_name + ": " + name)
-reg_table(solow + augmented, names)
+augmented = {name: smf.ols("ln_y85 ~ ln_s + ln_school + ln_ngd", data=d).fit() for name, d in samples.items()}
+pm.estimates({"Textbook": solow, "Augmented": augmented})
 ```
-
-> **Python note.** `solow + augmented` joins two lists into one, so `reg_table` shows all six regressions, and the
-> two nested loops build the six column names in the same order.
 
 **What to notice.** These are the numbers of MRW's Table II.
 
@@ -686,16 +587,16 @@ reg_table(solow + augmented, names)
 Equation (7) says that the three coefficients add up to zero. If the data agree, we impose it by writing the two
 investment rates relative to $\bar{n}+\bar{g}+\bar{d}$. The two coefficients are then $c_K=\alpha/(1-\alpha-\beta)$
 and $c_H=\beta/(1-\alpha-\beta)$. Solving these two equations for the two shares gives
-$\alpha=c_K/(1+c_K+c_H)$ and $\beta=c_H/(1+c_K+c_H)$: this is `implied_shares` with two coefficients.
+$\alpha=c_K/(1+c_K+c_H)$ and $\beta=c_H/(1+c_K+c_H)$.
 
 ```python
-mrw["ln_school_ngd"] = mrw["ln_school"] - mrw["ln_ngd"]
-augmented_r = fit_all("ln_y85 ~ ln_s_ngd + ln_school_ngd")
-for name, model, restricted in zip(SAMPLES, augmented, augmented_r):
-    F, p = restriction_test(model, ["ln_s", "ln_school", "ln_ngd"])
-    alpha, beta = implied_shares(restricted.params["ln_s_ngd"], restricted.params["ln_school_ngd"])
-    print(f"{name}: test p-value = {p:.2f}; implied alpha = {alpha:.2f}, beta = {beta:.2f}")
-reg_table(augmented_r, list(SAMPLES))
+augmented_r = {name: smf.ols("ln_y85 ~ ln_s_ngd + ln_school_ngd", data=d).fit() for name, d in samples.items()}
+for name, model in augmented_r.items():
+    test = augmented[name].f_test("ln_s + ln_school + ln_ngd = 0")
+    c_K, c_H = model.params["ln_s_ngd"], model.params["ln_school_ngd"]
+    alpha, beta = c_K / (1 + c_K + c_H), c_H / (1 + c_K + c_H)
+    print(f"{name}: test p-value = {test.pvalue:.2f}; implied alpha = {alpha:.2f}, beta = {beta:.2f}")
+pm.estimates(augmented_r)
 ```
 
 **What to notice.**
@@ -712,29 +613,20 @@ reg_table(augmented_r, list(SAMPLES))
 **Goal.** See the gain in fit: compare each country's actual income with the income the model predicts from its
 saving, population growth and, in the augmented model, schooling.
 
-```python
-def fit_figure(name="Non-oil"):
-    """Fig. 3: actual against predicted log income, textbook and augmented models, one MRW sample."""
-    d = sample(mrw, name).dropna(subset=["ln_y85", "ln_ngd", "ln_school"])
-    models = [smf.ols("ln_y85 ~ ln_s + ln_ngd", data=d).fit(),
-              smf.ols("ln_y85 ~ ln_s + ln_school + ln_ngd", data=d).fit()]
-    titles = []
-    for label, model in zip(["Textbook", "Augmented"], models):
-        titles.append(f"{label} model: adjusted R² = {model.rsquared_adj:.2f}")
-    fig = make_subplots(rows=1, cols=2, subplot_titles=titles, horizontal_spacing=0.1)
-    for col, model in [(1, models[0]), (2, models[1])]:
-        fig.add_trace(go.Scatter(x=model.fittedvalues, y=d["ln_y85"], mode="markers", text=d["country"],
-                                 hovertemplate="%{text}<br>predicted %{x:.2f}<br>actual %{y:.2f}",
-                                 marker=dict(color=TEAL if col == 2 else BLUE, size=8), showlegend=False),
-                      row=1, col=col)
-        fig.add_trace(go.Scatter(x=[5.5, 10.5], y=[5.5, 10.5], mode="lines", line=dict(color=GRAY, dash="dot"),
-                                 hoverinfo="skip", showlegend=False), row=1, col=col)
-    fig.update_xaxes(title="Predicted log income, 1985", range=[5.5, 10.5])
-    fig.update_yaxes(title="Actual log income, 1985", range=[5.5, 10.5])
-    fig.update_layout(title=f"{name} sample: {len(d)} countries; dots on the dotted line are predicted exactly")
-    return fig
+The function
+[`pm.facts.predicted_and_actual_income`](https://quarcs-lab.github.io/pymacro102/facts/predicted_and_actual_income.html)
+runs both regressions on the non-oil sample and turns their predictions into dollars. The horizontal axis shows the
+actual income of a country, and the vertical axis the income that the model predicts. On the dashed line the
+prediction is exact, and a country above the line is poorer than the model predicts. First the textbook model.
 
-fit_figure()
+```python
+pm.facts.predicted_and_actual_income(model="Solow").plot()
+```
+
+Now the augmented model, with schooling.
+
+```python
+pm.facts.predicted_and_actual_income(model="augmented Solow").plot()
 ```
 
 **Sources.** Data: Mankiw, Romer and Weil (1992), Appendix. Prepared file:
@@ -743,24 +635,21 @@ fit_figure()
 Regressions: MRW's Tables I and II, unrestricted. Chart: inspired by Fig. 5.3 in Jones (2024),
 [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)
 
-> **Python note.** `model.fittedvalues` holds the regression's prediction for every country it used. Hover text
-> comes from `text=` and is laid out by `hovertemplate`: `%{x:.2f}` prints the x value with two decimals.
-
 **What to notice.**
 
-- In the textbook panel the dots spread widely around the dotted line; in the augmented panel they hug it more
-  closely. The gain is largest among the poorest countries, where schooling is lowest.
-- Some countries stay far from the line in both panels. The model leaves out their $A(0)$: technology,
+- In the graph of the textbook model the points spread widely around the dashed line; in the graph of the augmented
+  model they stay closer to it. The gain is largest among the poorest countries, where schooling is lowest.
+- Some countries, such as Hong Kong and Zambia, stay far from the line in both graphs. The model leaves out their $A(0)$: technology,
   institutions and history.
 
-**Your turn.** Which country of the non-oil sample is the furthest **below** the augmented model's prediction?
+**Your turn.** Which country of the non-oil sample is the poorest, compared with the prediction of the augmented model?
 Is it poorer or richer than its saving, schooling and population growth would suggest?
 
 **Hint.**
 
-The gap is the regression's residual: `model.resid` in statsmodels. Fit the augmented model on the non-oil sample,
-then sort: `d.assign(gap=model.resid).sort_values("gap")[["country", "gap"]].head()`. A negative gap means the
-country is poorer than predicted.
+Each figure keeps its numbers in `.data`. The column `percent_of_prediction` compares actual with predicted income:
+`pm.facts.predicted_and_actual_income(model="augmented Solow").data.nsmallest(5, "percent_of_prediction")`. A value
+below 100 means that the country is poorer than predicted.
 
 ## F.9 Simulation: the transition after a rise in investment
 
@@ -769,44 +658,32 @@ country is poorer than predicted.
 **Goal.** Watch an economy move to its new steady state after it starts to invest more, in physical or in human
 capital, and compare the textbook and augmented models.
 
-The economy starts on its balanced growth path with the baseline rates. In year 10 one investment rate rises.
-The chart plots output per worker relative to the path it would have followed without the change, in **log
-points**: 100 times the difference in logs, which is close to the percent difference for small gaps.
+The economy starts on its balanced growth path with the baseline rates. In year 0 one investment rate rises for
+good. The graph shows output per effective worker, and a dashed line shows its path without the change. Technology
+grows at the same rate with and without the change, so the gap between the two lines is also the gap in income per
+worker.
+
+The command [`change`](https://quarcs-lab.github.io/pymacro102/reference/command-change.html) runs the experiment. Here the investment rate in physical capital
+rises from 0.20 to 0.25 in the augmented model.
 
 ```python
-def transition_path(rise, capital, beta, years=150):
-    """Equation (5): log points of income per worker above the old path, rise in s_K or s_H in year 10."""
-    k0, h0, y0 = steady_state(beta=beta)
-    s_K, s_H = 0.20, 0.10
-    if capital == "physical":
-        s_K = s_K + rise
-    else:
-        s_H = s_H + rise
-    k, h, y = simulate(s_K, s_H, k0, h0, beta=beta, years=years - 10)
-    gap = np.concatenate([np.zeros(10), 100 * np.log(y / y0)])
-    return np.arange(years + 1), gap, 100 * math.log(steady_state(s_K, s_H, beta=beta)[2] / y0)
+pm.augmented_solow().change(s_K=0.25).plot()
 ```
 
-```python
-def transition_figure(rise=0.05, capital="physical", beta=0.33):
-    """Fig. 4: the transition after a rise in one investment rate, textbook and augmented models."""
-    fig = go.Figure()
-    gains = []
-    for b, label, color in [(0, "Textbook (β = 0)", BLUE), (beta, f"Augmented (β = {beta:.2f})", TEAL)]:
-        t, gap, gain = transition_path(rise, capital, b)
-        gains.append(gain)
-        fig.add_trace(go.Scatter(x=t, y=gap, mode="lines", name=label, line=dict(color=color, width=3)))
-        fig.add_trace(go.Scatter(x=[0, 150], y=[gain, gain], mode="lines", line=dict(color=color, dash="dot"),
-                                 hoverinfo="skip", showlegend=False))
-    rate = "s_K" if capital == "physical" else "s_H"
-    fig.update_layout(title=f"{rate} up by {rise:.2f}: long-run gain {gains[0]:.0f} (textbook) "
-                            f"and {gains[1]:.0f} (augmented) log points",
-                      xaxis=dict(title="Years", range=[0, 150]),
-                      yaxis=dict(title="Income per worker above the old path (log points)", range=[-5, 110]),
-                      legend=dict(x=0.01, y=0.98))
-    return fig
+The next graph shows the same rise in the textbook model, where $\beta=0$.
 
-transition_figure()
+```python
+pm.augmented_solow(beta=0).change(s_K=0.25).plot()
+```
+
+The two economies have different levels of output, so we compare their long-run gains in **log points**: 100 times the
+difference in logs, which is close to the percent difference for small gaps.
+
+```python
+for beta in [0, 1/3]:
+    before = pm.augmented_solow(beta=beta)
+    gain = 100 * np.log(before.change(s_K=0.25)["y*"] / before["y*"])
+    print(f"beta = {beta:.2f}: s_K up by 0.05 raises income by {gain:.0f} log points in the long run")
 ```
 
 **Source.** Model: the textbook and augmented Solow models, equations (2), (5) and (6) of this appendix, from the
@@ -819,7 +696,8 @@ Adapted from Fig. 5.5 in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnor
   about 22 in the augmented model: twice as much, as the elasticities of Section F.6 say.
 - The augmented economy also takes much **longer** to get there. Human capital keeps rising as income rises,
   which keeps pushing income up after the textbook economy has settled.
-- Choose **human** capital: the textbook line stays flat, because the textbook model has no place for schooling.
+- Write `s_H=0.15` in place of `s_K=0.25` to raise the investment rate in **human** capital. The line of the
+  textbook model stays flat, because the textbook model has no place for schooling.
 
 **Your turn.** With $\beta=1/3$, which raises long-run income more: a rise of 0.05 in $\bar{s}_K$ (from 0.20) or
 the same rise in $\bar{s}_H$ (from 0.10)? Why?
@@ -827,8 +705,8 @@ the same rise in $\bar{s}_H$ (from 0.10)? Why?
 **Hint.**
 
 Both elasticities are 1 with $\alpha=\beta=1/3$, but the same rise of 0.05 is a 25 percent increase in $\bar{s}_K$
-and a 50 percent increase in $\bar{s}_H$. Check with the toggle, or with
-`transition_path(0.05, "human", 1/3)[2]`.
+and a 50 percent increase in $\bar{s}_H$. Check with `pm.augmented_solow().change(s_H=0.15).plot()`: the long-run gain
+is about 41 log points, against 22.
 
 ## F.10 Convergence: the theory and its speed
 
@@ -900,8 +778,6 @@ $$
 \lambda=-\frac{\ln(1+b)}{T}. \tag{12}
 $$
 
-This is what `implied_speed` computes.
-
 **Two kinds of convergence.**
 
 - **Unconditional (absolute) convergence:** poor countries grow faster than rich ones, without any controls. The
@@ -918,19 +794,13 @@ in which half of the log gap has closed with $\ln 2/\lambda$. We try two starts:
 and a quarter of it.
 
 ```python
-def start_below(fraction, alpha=1/3, beta=1/3, n=0.01):
-    """Capital stocks that put income at a fraction of its steady state, with the steady-state ratio h/k."""
-    k_star, h_star, y_star = steady_state(n=n, alpha=alpha, beta=beta)
-    scale = fraction ** (1 / (alpha + beta))         # scaling both capitals by this scales y by fraction
-    return k_star * scale, h_star * scale
-
 for beta in [0, 1/3]:
-    speed = (0.01 + 0.02 + 0.03) * (1 - 1/3 - beta)
-    print(f"beta = {beta:.2f}: λ = {speed:.3f}; half-life by equation (9): {math.log(2) / speed:.1f} years")
+    rest = pm.augmented_solow(beta=beta)
+    print(f"beta = {beta:.2f}: λ = {rest['λ']:.3f}; half-life by equation (9): {rest['half_life']:.1f} years")
     for fraction in [0.8, 0.25]:
-        k0, h0 = start_below(fraction, beta=beta)
-        k, h, y = simulate(0.20, 0.10, k0, h0, beta=beta, years=300)
-        gap = np.log(steady_state(beta=beta)[2] / y)
+        scale = fraction ** (1 / (1/3 + beta))      # scaling both capitals by this scales y by fraction
+        start = pm.augmented_solow(beta=beta, k0=scale * rest["k*"], h0=scale * rest["h*"])
+        gap = np.log(rest["y*"] / start.simulate(years=300).data.y)
         print(f"   starting at {fraction:.0%} of the steady state: {np.argmax(gap <= gap[0] / 2)} years")
 ```
 
@@ -946,38 +816,23 @@ journey, not the first.
 
 **Goal.** See how the human capital share slows down convergence.
 
-```python
-def speed_figure(alpha=0.33, beta=0.33, n=0.01):
-    """Fig. 5: the log gap to the steady state after starting at 80 percent of it; equations (9) and (10)."""
-    fig = go.Figure()
-    title = []
-    for b, label, color in [(0, "Textbook (β = 0)", BLUE), (beta, f"Augmented (β = {beta:.2f})", TEAL)]:
-        k0, h0 = start_below(0.8, alpha=alpha, beta=b, n=n)
-        k, h, y = simulate(0.20, 0.10, k0, h0, n=n, alpha=alpha, beta=b, years=150)
-        gap = np.log(steady_state(n=n, alpha=alpha, beta=b)[2] / y)
-        speed = (n + 0.05) * (1 - alpha - b)
-        fig.add_trace(go.Scatter(x=np.arange(151), y=gap, mode="lines", name=label, line=dict(color=color, width=3)))
-        fig.add_trace(go.Scatter(x=[math.log(2) / speed] * 2, y=[0, 0.24], mode="lines", hoverinfo="skip",
-                                 line=dict(color=color, dash="dot"), showlegend=False))
-        title.append(f"{100 * speed:.1f}% ({math.log(2) / speed:.0f} years)")
-    fig.update_layout(title="λ and half-life: textbook " + title[0] + ", augmented " + title[1],
-                      xaxis=dict(title="Years", range=[0, 150]),
-                      yaxis=dict(title="Log gap to the steady state", range=[0, 0.24]),
-                      legend=dict(x=0.99, xanchor="right", y=0.98))
-    return fig
+The graph named `"speed"` follows two economies that start at 80 percent of their steady states, one with and one
+without human capital. It shows output as a share of its steady state.
 
-speed_figure()
+```python
+pm.augmented_solow().plot("speed")
 ```
 
-**Source.** Model: the textbook and augmented Solow models, equations (5), (9) and (10) of this appendix, with
+**Source.** Model: the textbook and augmented Solow models, equations (9) and (10) of this appendix, with
 $\bar{g}+\bar{d}=0.05$; each economy starts at 80 percent of its steady-state income per effective worker (log
-gap 0.22), and the dotted lines mark the half-lives of equation (9). Adapted from the transition dynamics of
+gap 0.22), and the points mark the half-lives of equation (9). Adapted from the transition dynamics of
 Chapter 5 in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)
 
 **What to notice.**
 
-- With α and β at 0.33, the textbook economy closes half of its gap in about 17 years, the augmented one in
-  about 34. The dotted half-lives of equation (9) fall close to where each simulated gap has halved.
+- With α and β at 1/3, the textbook economy closes half of its gap in about 17 years, the augmented one in about 35.
+  The graph draws the straight-line approximation of equation (10). The simulations above, 15 and 34 years, show
+  that it is close for an economy that starts at 80 percent of its steady state.
 - Raising β slows convergence further, and at β = 0 the two lines coincide.
 - Faster population growth **speeds up** convergence: it raises $\bar{n}+\bar{g}+\bar{d}$, the force that pulls
   capital per effective worker back to its steady state.
@@ -1000,14 +855,17 @@ $T=25$ years.
 ### Three growth regressions
 
 ```python
-unconditional = fit_all("growth ~ ln_y60")
-conditional = fit_all("growth ~ ln_y60 + ln_s + ln_ngd")
-conditional_h = fit_all("growth ~ ln_y60 + ln_s + ln_ngd + ln_school")
-names = []
-for label in ["No controls", "With controls"]:
-    for name in SAMPLES:
-        names.append(label + ": " + name)
-reg_table(unconditional + conditional_h, names)
+unconditional = {name: smf.ols("growth ~ ln_y60", data=d).fit() for name, d in samples.items()}
+conditional = {name: smf.ols("growth ~ ln_y60 + ln_s + ln_ngd", data=d).fit() for name, d in samples.items()}
+conditional_h = {name: smf.ols("growth ~ ln_y60 + ln_s + ln_ngd + ln_school", data=d).fit()
+                 for name, d in samples.items()}
+pm.estimates(unconditional)
+```
+
+The next table has the regressions with all controls.
+
+```python
+pm.estimates(conditional_h)
 ```
 
 **What to notice.** These are MRW's Tables III and V.
@@ -1028,20 +886,19 @@ regressions above.
 rows = []
 for label, models in [("No controls", unconditional), ("Saving, population", conditional),
                       ("Saving, population, schooling", conditional_h)]:
-    for name, model in zip(SAMPLES, models):
+    for name, model in models.items():
         b = model.params["ln_y60"]
-        speed, half_life = implied_speed(b, 25)
+        speed = -np.log(1 + b) / 25                 # equation (12)
         rows.append({"Controls": label, "Sample": name, "slope b": round(b, 3),
-                     "speed λ (% a year)": round(100 * speed, 2), "half-life (years)": round(half_life)})
-speeds = pd.DataFrame(rows)
-speeds
+                     "speed λ (% a year)": round(100 * speed, 2), "half-life (years)": round(np.log(2) / speed)})
+pd.DataFrame(rows)
 ```
 
 **What to notice.**
 
 - Without controls, the slope is positive or near zero outside the OECD, so the "speed" is negative or close to
   zero: no catching up at all, and half-lives that are negative or meaningless.
-- With all three controls the speed is about **1.4 to 2 percent a year**, and the half-life 34 to 50 years. That
+- With all three controls the speed is about **1.4 to 2 percent a year**, and the half-life 34 to 51 years. That
   is close to the 2 percent of the augmented model with $\alpha=\beta=1/3$, and **far** from the 4 percent of the
   textbook model (Fig. 5).
 
@@ -1053,14 +910,16 @@ terms are $(1-e^{-\lambda T})\alpha/(1-\alpha-\beta)$ and $(1-e^{-\lambda T})\be
 them by $-b=1-e^{-\lambda T}$ gives the $c_K$ and $c_H$ of Section F.8, and with them α and β.
 
 ```python
-restricted = fit_all("growth ~ ln_y60 + ln_s_ngd + ln_school_ngd")
-for name, model, free in zip(SAMPLES, restricted, conditional_h):
-    F, p = restriction_test(free, ["ln_s", "ln_school", "ln_ngd"])
+restricted = {name: smf.ols("growth ~ ln_y60 + ln_s_ngd + ln_school_ngd", data=d).fit()
+              for name, d in samples.items()}
+for name, model in restricted.items():
+    test = conditional_h[name].f_test("ln_s + ln_school + ln_ngd = 0")
     b = model.params["ln_y60"]
-    alpha, beta = implied_shares(model.params["ln_s_ngd"] / -b, model.params["ln_school_ngd"] / -b)
-    speed, half_life = implied_speed(b, 25)
-    print(f"{name}: test p-value {p:.2f}; λ = {100 * speed:.2f}% a year; alpha = {alpha:.2f}, beta = {beta:.2f}")
-reg_table(restricted, list(SAMPLES))
+    c_K, c_H = model.params["ln_s_ngd"] / -b, model.params["ln_school_ngd"] / -b
+    alpha, beta = c_K / (1 + c_K + c_H), c_H / (1 + c_K + c_H)
+    print(f"{name}: test p-value {test.pvalue:.2f}; λ = {-100 * np.log(1 + b) / 25:.2f}% a year; "
+          f"alpha = {alpha:.2f}, beta = {beta:.2f}")
+pm.estimates(restricted)
 ```
 
 **What to notice.** These are the numbers of MRW's Table VI. The restriction is not rejected. The speeds are
@@ -1070,62 +929,51 @@ $\alpha$ and $\beta$ near one third.
 
 ### Fig. 6: Unconditional and conditional convergence
 
-**Goal.** See conditional convergence in a chart. Panel A plots growth against initial income, with no controls.
-Panels B and C plot the same relation after removing the part of both variables that the controls explain.
+**Goal.** See conditional convergence in three graphs. Graph A plots growth against initial income, with no controls.
+Graphs B and C plot the same relation after removing the part of both variables that the controls explain.
 
 How do we "remove" the controls? Regress growth on the controls and keep the residual, the part they do not
 explain; do the same for initial income; then plot one residual against the other. The slope of that cloud is
 exactly the coefficient on initial income in the multiple regression: this is the **Frisch–Waugh theorem**. We add
 back each variable's mean, so the axes keep their units.
 
-```python
-def partial_out(d, column, controls):
-    """The part of a column that the controls do not explain, plus its mean (Frisch-Waugh)."""
-    if len(controls) == 0:
-        return d[column]
-    fit = smf.ols(column + " ~ " + " + ".join(controls), data=d).fit()
-    return fit.resid + d[column].mean()
-
-PANELS = [("A: no controls", []), ("B: saving, population", ["ln_s", "ln_ngd"]),
-          ("C: and schooling", ["ln_s", "ln_ngd", "ln_school"])]
-d = sample(mrw, "Intermediate").dropna(subset=["growth", "ln_ngd", "ln_school"])
-x = partial_out(d, "ln_y60", PANELS[2][1])
-y = partial_out(d, "growth", PANELS[2][1])
-print(f"slope of panel C: {np.polyfit(x, y, 1)[0]:.4f}; "
-      f"coefficient in the regression: {conditional_h[1].params['ln_y60']:.4f}")
-```
-
-> **Python note.** `" + ".join(controls)` glues a list of names into one string, `"ln_s + ln_ngd"`, to build a
-> formula. `np.polyfit(x, y, 1)` fits a straight line and returns its slope and intercept.
+The next cell does this for the intermediate sample. The controls of graph B are saving and population growth, and
+graph C adds schooling.
 
 ```python
-def convergence_figure(name="Intermediate"):
-    """Fig. 6: growth against initial income, without and with controls, one MRW sample."""
-    d = sample(mrw, name).dropna(subset=["growth", "ln_ngd", "ln_school"])
-    panels, titles = [], []
-    for label, controls in PANELS:
-        x = partial_out(d, "ln_y60", controls)
-        y = partial_out(d, "growth", controls)
-        slope, intercept = np.polyfit(x, y, 1)
-        panels.append((x, y, slope, intercept))
-        titles.append(f"{label}<br>slope {round(slope, 2) + 0.0:.2f}")     # + 0.0 avoids printing -0.00
-    fig = make_subplots(rows=1, cols=3, shared_yaxes=True, horizontal_spacing=0.04, subplot_titles=titles)
-    for col, (x, y, slope, intercept) in enumerate(panels, start=1):
-        fig.add_trace(go.Scatter(x=x, y=y, mode="markers", text=d["country"], hovertemplate="%{text}",
-                                 marker=dict(color=[BLUE, TEAL, GREEN][col - 1], size=7), showlegend=False),
-                      row=1, col=col)
-        fig.add_trace(go.Scatter(x=[5.5, 10.5], y=[intercept + slope * 5.5, intercept + slope * 10.5], mode="lines",
-                                 line=dict(color="black", dash="dash"), hoverinfo="skip", showlegend=False),
-                      row=1, col=col)
-    fig.update_xaxes(range=[5.5, 10.5], title="Log income, 1960")
-    fig.update_yaxes(range=[-0.9, 1.9])
-    fig.update_yaxes(title="Log growth, 1960–1985", col=1)
-    fig.update_layout(title=f"{name} sample: poor countries catch up only once the controls are in",
-                      margin=dict(t=120))
-    return fig
-
-convergence_figure()
+d = samples["Intermediate"]
+graphs = {"A": pd.DataFrame({"country": d["country"], "log income in 1960": d["ln_y60"], "log growth": d["growth"]})}
+for graph, controls in [("B", "ln_s + ln_ngd"), ("C", "ln_s + ln_ngd + ln_school")]:
+    income = smf.ols("ln_y60 ~ " + controls, data=d).fit()
+    growth = smf.ols("growth ~ " + controls, data=d).fit()
+    graphs[graph] = pd.DataFrame({"country": d["country"],
+                                  "log income in 1960": income.resid + d["ln_y60"].mean(),
+                                  "log growth": growth.resid + d["growth"].mean()})
 ```
+
+The function `pm.relationship` draws one column against the other. In graph A nothing is held constant.
+
+```python
+pm.relationship("log income in 1960", "log growth", data=graphs["A"]).plot()
+```
+
+Graph B holds saving and population growth constant.
+
+```python
+pm.relationship("log income in 1960", "log growth", data=graphs["B"]).plot()
+```
+
+Graph C holds schooling constant too.
+
+```python
+pm.relationship("log income in 1960", "log growth", data=graphs["C"]).plot()
+```
+
+The sentence above graph C says that 0.1 more log income goes with 0.037 less growth, so the slope is −0.37. That is the
+coefficient on initial income in the multiple regression, −0.366 in the table above, as the theorem says.
+
+> **Python note.** `"ln_y60 ~ " + controls` joins two pieces of text into one formula. `.resid` holds the residuals of a
+> regression, one for each country.
 
 **Sources.** Data: Mankiw, Romer and Weil (1992), Appendix. Prepared file:
 [`data/appF/mrw1992.csv`](https://github.com/quarcs-lab/macro102-site/blob/main/data/appF/mrw1992.csv)
@@ -1135,21 +983,22 @@ Chart: inspired by Figure I of Mankiw, Romer and Weil (1992) and by Fig. 5.9 in 
 
 **What to notice.**
 
-- Panel A has no downward slope: the poorest countries of 1960 did not grow faster than the richest.
-- Panels B and C slope down clearly. Among countries with the same saving and population growth (B), and also the
+- Graph A has no downward slope: the poorest countries of 1960 did not grow faster than the richest.
+- Graphs B and C slope down clearly. Among countries with the same saving and population growth (B), and also the
   same schooling (C), the poorer ones grew faster.
-- In the OECD sample all three panels slope down: these countries have similar steady states, so unconditional
+- Write `"OECD"` in place of `"Intermediate"` in the first cell, and run the cells again. In the OECD sample all three
+  graphs slope down: these countries have similar steady states, so unconditional
   and conditional convergence look alike.
 
-**Your turn.** The controls compress the horizontal spread in panels B and C. Why? What does that tell you about
+**Your turn.** The controls compress the horizontal spread in graphs B and C. Why? What does that tell you about
 how much of the income differences of 1960 the controls already account for?
 
 **Hint.**
 
-The horizontal axis of panel C is the part of log income in 1960 that saving, population growth and schooling do
+The horizontal axis of graph C is the part of log income in 1960 that saving, population growth and schooling do
 **not** explain. A narrower spread means they explain much of it: countries that were poor in 1960 were mostly
-poor because their steady states were low. Compare `d["ln_y60"].std()` with the standard deviation of
-`partial_out(d, "ln_y60", PANELS[2][1])`.
+poor because their steady states were low. Compare `graphs["A"].std(numeric_only=True)`
+with `graphs["C"].std(numeric_only=True)`.
 
 ## F.12 Simulation: catch-up between two countries
 
@@ -1159,35 +1008,23 @@ poor because their steady states were low. Compare `d["ln_y60"].std()` with the 
 the same technology.
 
 A rich country invests the baseline rates, $\bar{s}_K=0.20$ and $\bar{s}_H=0.10$, and sits on its balanced growth
-path. A poor country starts at a fraction of the rich country's income and invests a share of the rich country's
-rates, in both kinds of capital. Both have $\alpha=\beta=1/3$, so the poor country's steady state is that share
-**squared** times the rich country's (the elasticities of Section F.6 add up to 2). The chart follows income per
-worker for 100 years, relative to the rich country's in year 0, on a ratio scale.
+path. A poor country starts at a tenth of the income of the rich country and invests a share of the rates of the rich
+country, in both kinds of capital. Both have $\alpha=\beta=1/3$, so the steady state of the poor country is that share
+**squared** times the one of the rich country (the elasticities of Section F.6 add up to 2).
+
+The graph follows output per effective worker for 150 years. Technology grows at 2 percent a year in both countries.
+So a flat line means that income per worker grows at 2 percent a year, a rising line that it grows faster, and a
+falling line that it grows more slowly. The command
+[`compare`](https://quarcs-lab.github.io/pymacro102/reference/command-compare.html) puts the two countries in one
+graph.
 
 ```python
-def catch_up_figure(rates=1.0, start=0.1):
-    """Fig. 7: income per worker of a rich and a poor country; equations (5) and (6)."""
-    t = np.arange(101)
-    k_rich, h_rich, y_rich = steady_state()
-    scale = start ** (1 / (2 / 3))                    # alpha + beta = 2/3
-    k, h, y = simulate(0.20 * rates, 0.10 * rates, k_rich * scale, h_rich * scale, years=100)
-    poor = y / y_rich * np.exp(0.02 * t)              # technology grows at g = 0.02 in both countries
-    rich = np.exp(0.02 * t)
-    path = steady_state(0.20 * rates, 0.10 * rates)[2] / y_rich * np.exp(0.02 * t)
-    g_poor = 100 * math.log(poor[25] / poor[0]) / 25
-    fig = go.Figure()
-    fig.add_trace(go.Scatter(x=t, y=rich, mode="lines", name="Rich country", line=dict(color=BLUE, width=3)))
-    fig.add_trace(go.Scatter(x=t, y=poor, mode="lines", name="Poor country", line=dict(color=RUST, width=3)))
-    fig.add_trace(go.Scatter(x=t, y=path, mode="lines", name="Poor country's own balanced growth path",
-                             line=dict(color=RUST, dash="dot")))
-    fig.update_layout(title=f"Growth in the first 25 years: poor {g_poor:.1f}%, rich 2.0% a year",
-                      xaxis=dict(title="Years", range=[0, 100]),
-                      yaxis=dict(title="Income per worker (rich country in year 0 = 1)", type="log",
-                                 range=[np.log10(0.02), np.log10(10)], tickvals=[0.03, 0.1, 0.3, 1, 3, 10]),
-                      legend=dict(x=0.99, xanchor="right", y=0.02, yanchor="bottom"))
-    return fig
-
-catch_up_figure()
+share = 1.0                                     # investment rates of the poor country, as a share of the rich
+rich = pm.augmented_solow(name="Rich country")
+start = 0.1 ** (3/2)                            # both capitals at this share give a tenth of the output
+poor = pm.augmented_solow(s_K=0.20 * share, s_H=0.10 * share, k0=start * rich["k*"], h0=start * rich["h*"],
+                          name="Poor country")
+poor.compare(rich).plot()
 ```
 
 **Source.** Model: the augmented Solow model, equations (5) and (6) of this appendix, with $\alpha=\beta=1/3$,
@@ -1196,22 +1033,23 @@ Chapter 5 in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/book
 
 **What to notice.**
 
-- With the **same** investment rates (the slider at 1.0), the poor country grows much faster than the rich one and
+- With the **same** investment rates (`share = 1.0`), the poor country grows much faster than the rich one and
   closes the gap: unconditional and conditional convergence are the same thing.
-- With half the rich country's rates, its own path is a quarter of the rich country's. It still grows faster at
-  first, while it catches up with **its own** path, then settles a fixed distance below.
+- With half the rich country's rates (write `share = 0.5` and run the cell again), its steady state is a quarter of
+  the rich country's. It still grows faster at first, while it catches up with **its own** steady state, then
+  settles a fixed distance below.
 - With rates below about a third of the rich country's, its steady state lies below where it starts, and it grows
-  **slower** than the rich country: a poor country that falls further behind, as many did in panel A of Fig. 6.
+  **slower** than the rich country: a poor country that falls further behind, as many did in graph A of Fig. 6.
   This is exactly what conditional convergence allows.
 
-**Your turn.** With the poor country's starting income at 0.1 of the rich country's, what share of the rich
+**Your turn.** The poor country starts at 0.1 of the rich country's income. What share of the rich
 country's investment rates makes it grow at exactly 2 percent a year, neither catching up nor falling behind?
 
 **Hint.**
 
 It grows at the rich country's rate when it starts on its own balanced growth path: when its steady state, the
 share squared times the rich one, equals its starting income. Solve $\text{share}^2=0.1$:
-$\text{share}=\sqrt{0.1}\approx0.32$. Check with `catch_up_figure(rates=0.32)`.
+$\text{share}=\sqrt{0.1}\approx0.32$. Check with `share = 0.32`: the line of the poor country is almost flat.
 
 ## F.13 Do MRW's results hold today?
 
@@ -1243,7 +1081,7 @@ pwt["ln_y"] = np.log(pwt["gdppc_end"])
 pwt["ln_y0"] = np.log(pwt["gdppc_start"])
 pwt["growth"] = pwt["ln_y"] - pwt["ln_y0"]
 pwt["ln_s"] = np.log(pwt["s_k"] / 100)
-pwt["ln_ngd"] = np.log(pwt["n"] / 100 + G_PLUS_D)
+pwt["ln_ngd"] = np.log(pwt["n"] / 100 + 0.05)
 pwt["ln_school"] = np.log(pwt["school"] / 100)
 pwt["ln_hc"] = np.log(pwt["hc_end"])
 pwt["ln_s_ngd"] = pwt["ln_s"] - pwt["ln_ngd"]
@@ -1286,28 +1124,17 @@ a second measure of human capital, PWT's `hc` index, in the form of equation (8)
 **Goal.** Check how much the data themselves have changed: compare MRW's investment rates and 1985 incomes with
 the PWT 11.0 numbers for the same countries.
 
+The function of Fig. 1 makes this comparison too. Each point is a country, with the number of MRW on the horizontal axis
+and the number of today on the vertical axis. First the investment rates.
+
 ```python
-both = mrw.merge(pwt[pwt["window"] == "1960-1985"], on="iso3", suffixes=("", "_pwt")).dropna(subset=["gdp_85"])
-investment = pd.DataFrame({"country": both["country"], "MRW (1992)": both["inv_gdp"],
-                           "PWT 11.0": both["s_k"], "variable": "Investment share of GDP (%)"})
-income = pd.DataFrame({"country": both["country"], "MRW (1992)": both["gdp_85"],
-                       "PWT 11.0": both["gdppc_end"], "variable": "Income in 1985 (dollars)"})
-compare = pd.concat([investment, income])
-r_inv = np.corrcoef(np.log(investment["MRW (1992)"]), np.log(investment["PWT 11.0"]))[0, 1]
-r_inc = np.corrcoef(np.log(income["MRW (1992)"]), np.log(income["PWT 11.0"]))[0, 1]
-fig = px.scatter(compare, x="MRW (1992)", y="PWT 11.0", facet_col="variable", hover_name="country",
-                 log_x=True, log_y=True, color_discrete_sequence=[BLUE], facet_col_spacing=0.1,
-                 title=f"{len(both)} countries; correlation of the logs: investment {r_inv:.2f}, "
-                       f"income {r_inc:.2f}")
-fig.update_xaxes(matches=None)
-fig.update_yaxes(matches=None, showticklabels=True)
-fig.update_xaxes(tickvals=[3, 5, 10, 20, 40], col=1)
-fig.update_yaxes(tickvals=[3, 5, 10, 20, 40], col=1)
-fig.update_xaxes(tickvals=[300, 1000, 3000, 10000, 30000], col=2)
-fig.update_yaxes(tickvals=[300, 1000, 3000, 10000, 30000], col=2)
-for panel_title in fig.layout.annotations:
-    panel_title.text = panel_title.text.split("=")[-1]     # "variable=Income ..." -> "Income ..."
-fig
+pm.facts.investment_and_income(measure="investment, then and today").plot()
+```
+
+Now the incomes of 1985.
+
+```python
+pm.facts.investment_and_income(measure="income, then and today").plot()
 ```
 
 **Sources.** Data: Mankiw, Romer and Weil (1992), Appendix;
@@ -1318,102 +1145,73 @@ and [`data/appF/pwt_mrw.csv`](https://github.com/quarcs-lab/macro102-site/blob/m
 Chart: inspired by the discussion of the Penn World Table in Chapter 3 of Jones (2024),
 [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)
 
-> **Python note.** `merge(..., on="iso3")` joins two tables by their country codes and keeps the countries found
-> in both. `facet_col="variable"` draws one panel per value of `variable`; `matches=None` gives each panel its
-> own axes, because investment rates and incomes are in different units.
-
 **What to notice.**
 
-- Incomes line up closely: the ranking of countries in 1985 has hardly changed, even though PWT 11.0 measures in
-  2021 dollars and per person, not per working-age person.
-- Investment rates agree much less. PWT 11.0 measures investment at current PPP prices, where MRW used constant
-  prices, and the price of machines relative to other goods is much higher in poor countries. So by today's
-  measure many poor countries invested a larger share than MRW thought.
+- Incomes line up closely (the $R^2$ of the line is 0.87): the ranking of countries in 1985 has hardly changed, even
+  though PWT 11.0 measures in 2021 dollars and per person, not per working-age person.
+- Investment rates agree much less (an $R^2$ of 0.3). PWT 11.0 measures investment at current PPP prices, where MRW
+  used constant prices, and the price of machines relative to other goods is much higher in poor countries. So by
+  today's measure many poor countries invested a larger share than MRW thought.
 
 ### The regressions again
 
-`pwt_estimates` runs, for one window, one sample and one measure of human capital, the restricted regressions
+The next cell runs, for each window, each sample and each measure of human capital, the restricted regressions
 of this appendix on the same set of countries: the textbook levels regression, the augmented levels regression
 (equation (7) with `school`, or equation (8) with the `hc` index) and the augmented convergence regression
-(equation (11)). It returns the implied α, β and λ and the fit. A sample with fewer than 15 economies is
+(equation (11)). It collects the implied α, β and λ and the fit. A sample with fewer than 15 economies is
 skipped.
 
 ```python
-HUMAN = {"ln_school": "School enrollment, eq. (7)", "ln_hc": "PWT hc index, eq. (8)"}
-PWT_SAMPLES = {"MRW non-oil": "mrw_non_oil", "MRW intermediate": "mrw_intermediate", "MRW OECD": "mrw_oecd",
-               "Full sample": "full"}
-LABELS["ln_y0"] = "ln(initial income)"
-
-def pwt_estimates(window, name, human):
-    """Implied alpha, beta and λ in PWT 11.0, for one window, sample and measure of human capital."""
-    d = pwt[(pwt["window"] == window) & (pwt[PWT_SAMPLES[name]] == 1)].dropna(subset=[human])
-    row = {"window": window, "sample": name, "human capital": HUMAN[human], "N": len(d)}
-    if len(d) < 15:
-        return row
-    terms = "ln_s_ngd + ln_school_ngd" if human == "ln_school" else "ln_s_ngd + ln_hc"
-    textbook = smf.ols("ln_y ~ ln_s_ngd", data=d).fit()
-    levels = smf.ols("ln_y ~ " + terms, data=d).fit()
-    growth = smf.ols("growth ~ ln_y0 + " + terms, data=d).fit()
-    c_K, c_H = levels.params[terms.split(" + ")[0]], levels.params[terms.split(" + ")[1]]
-    if human == "ln_school":
-        alpha, beta = implied_shares(c_K, c_H)
-    else:
-        alpha = c_K / (1 + c_K)                       # equation (8): c_K = alpha/(1-alpha), c_H = beta/(1-alpha)
-        beta = c_H * (1 - alpha)
-    row.update({"alpha, textbook": implied_shares(textbook.params["ln_s_ngd"])[0],
-                "alpha": alpha, "beta": beta, "R², textbook": textbook.rsquared_adj,
-                "R², augmented": levels.rsquared_adj,
-                "speed (%)": 100 * implied_speed(growth.params["ln_y0"], int(window[-4:]) - int(window[:4]))[0]})
-    return row
-```
-
-```python
 rows = []
-for window in ["1960-1985", "1990-2023"]:
-    for name in PWT_SAMPLES:
-        for human in HUMAN:
-            rows.append(pwt_estimates(window, name, human))
+for window, years in [("1960-1985", 25), ("1990-2023", 33)]:
+    for name, column in [("MRW non-oil", "mrw_non_oil"), ("MRW intermediate", "mrw_intermediate"),
+                         ("MRW OECD", "mrw_oecd"), ("Full sample", "full")]:
+        for human in ["ln_school_ngd", "ln_hc"]:
+            d = pwt[(pwt["window"] == window) & (pwt[column] == 1)].dropna(subset=[human])
+            if len(d) < 15:
+                continue                                    # too few economies: go to the next one
+            textbook = smf.ols("ln_y ~ ln_s_ngd", data=d).fit()
+            levels = smf.ols("ln_y ~ ln_s_ngd + " + human, data=d).fit()
+            growth = smf.ols("growth ~ ln_y0 + ln_s_ngd + " + human, data=d).fit()
+            c, c_K, c_H = textbook.params["ln_s_ngd"], levels.params["ln_s_ngd"], levels.params[human]
+            if human == "ln_school_ngd":                    # equation (7)
+                measure, alpha, beta = "School enrollment, eq. (7)", c_K / (1 + c_K + c_H), c_H / (1 + c_K + c_H)
+            else:                                           # equation (8): c_K = alpha/(1-alpha), c_H = beta/(1-alpha)
+                measure, alpha, beta = "PWT hc index, eq. (8)", c_K / (1 + c_K), c_H / (1 + c_K)
+            rows.append({"window": window, "sample": name, "human capital": measure, "N": len(d),
+                         "alpha, textbook": c / (1 + c), "alpha": alpha, "beta": beta,
+                         "R², textbook": textbook.rsquared_adj, "R², augmented": levels.rsquared_adj,
+                         "speed (%)": -100 * np.log(1 + growth.params["ln_y0"]) / years})
 estimates = pd.DataFrame(rows)
 estimates.round(2)
 ```
 
-> **Python note.** `row.update({...})` adds several entries to a dictionary at once. A dictionary that misses a
-> key becomes a missing value (`NaN`) in the table, which is how the skipped samples show up.
+> **Python note.** `continue` jumps to the next round of the loop. So the sample without enough economies, the OECD with
+> `school` in 1960–1985, has no row in the table.
 
 ### Fig. 9: MRW's estimates, then and now
 
 **Goal.** Compare the implied parameters across windows, samples and measures of human capital, with MRW's own
 estimates as a benchmark.
 
+The function `pm.estimates` also draws numbers that we computed ourselves. The next cell gives it one implied
+parameter of each window and sample, in three groups. The first is the benchmark: our replication of MRW for their
+non-oil sample (Sections F.8 and F.11). The other two are the data of today, with each measure of human capital.
+
 ```python
-PARAMETERS = {"alpha": ("Implied α", [0, 1.2]), "beta": ("Implied β", [0, 2.2]),
-              "speed (%)": ("Implied speed of convergence λ, % a year", [0, 4]),
-              "R², augmented": ("Adjusted R², augmented model", [-0.1, 1])}
-# Our replication of MRW's non-oil estimates (Sections F.8 and F.11) as the benchmark
-mrw_alpha, mrw_beta = implied_shares(augmented_r[0].params["ln_s_ngd"], augmented_r[0].params["ln_school_ngd"])
-MRW_BENCHMARK = {"alpha": round(mrw_alpha, 2), "beta": round(mrw_beta, 2),
-                 "speed (%)": round(100 * implied_speed(restricted[0].params["ln_y60"], 25)[0], 2),
-                 "R², augmented": round(augmented_r[0].rsquared_adj, 2)}
-
-def estimates_figure(parameter="alpha"):
-    """Fig. 9: one implied parameter by sample, window and measure of human capital."""
-    label, y_range = PARAMETERS[parameter]
-    fig = px.bar(estimates, x="sample", y=parameter, color="human capital", barmode="group", facet_col="window",
-                 color_discrete_sequence=[TEAL, RUST], range_y=y_range,
-                 labels={parameter: label, "sample": "", "human capital": "Human capital"},
-                 title=f"{label}: MRW's non-oil estimate is {MRW_BENCHMARK[parameter]}")
-    fig.add_hline(y=MRW_BENCHMARK[parameter], line=dict(color="black", dash="dot"))
-    short = []
-    for name in PWT_SAMPLES:
-        short.append(name.replace(" ", "<br>"))      # two-line labels fit under the bars
-    fig.update_xaxes(tickangle=0, tickvals=list(PWT_SAMPLES), ticktext=short)
-    for panel_title in fig.layout.annotations:
-        panel_title.text = panel_title.text.split("=")[-1]
-    fig.update_layout(legend=dict(orientation="h", y=-0.2))
-    return fig
-
-estimates_figure()
+parameter = "alpha"                             # or "beta", "speed (%)", "R², augmented"
+c_K, c_H = augmented_r["Non-oil"].params[["ln_s_ngd", "ln_school_ngd"]]
+benchmark = {"alpha": c_K / (1 + c_K + c_H), "beta": c_H / (1 + c_K + c_H),
+             "speed (%)": -100 * np.log(1 + restricted["Non-oil"].params["ln_y60"]) / 25,
+             "R², augmented": augmented_r["Non-oil"].rsquared_adj}
+groups = {"MRW's own data": {"1960-1985, MRW non-oil": benchmark[parameter]}}
+for measure in ["School enrollment, eq. (7)", "PWT hc index, eq. (8)"]:
+    table = estimates[estimates["human capital"] == measure]
+    groups[measure] = dict(zip(table["window"] + ", " + table["sample"], table[parameter]))
+pm.estimates(groups, parameter).plot()
 ```
+
+Write `"beta"`, `"speed (%)"` or `"R², augmented"` in the first line and run the cell again to compare the other three.
 
 **Sources.** Data: [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/) (Feenstra, Inklaar and
 Timmer 2015); World Bank, World Development Indicators,
@@ -1431,7 +1229,7 @@ discussion of the Solow model in Chapter 5 of Jones (2024),
   0.7 in every sample outside the OECD (the column `alpha, textbook` of the table), even higher than MRW's 0.6.
   Saving and population growth still matter far more than a capital share of one third allows.
 - **With MRW's schooling measure, β is remarkably stable.** In 1990–2023 the implied β is 0.25 to 0.27 in the
-  non-oil, intermediate and full samples, next to MRW's 0.28. The implied α, about 0.47, is higher than MRW's
+  non-oil, intermediate and full samples, next to MRW's 0.28 (0.27 in our replication). The implied α, about 0.47, is higher than MRW's
   0.31. In 1960–1985, with enrollment only for 43 to 60 economies, β is again 0.27 to 0.30 and α is lower.
 - **With the `hc` index, β is far too large.** The coefficient on ln(h) is about 2.5 in the full samples, so
   the implied β is 1.2 to 1.9, above $1-\alpha$: impossible in the model. The log of the index varies little
@@ -1441,7 +1239,7 @@ discussion of the Solow model in Chapter 5 of Jones (2024),
   log income outside the OECD in 1990–2023, close to MRW's 78 percent.
 - **So does the speed of convergence.** Outside the OECD, every window, sample and measure gives λ between
   1.2 and 2.2 percent a year, around MRW's 1.4 percent and the model's 2 percent.
-- **Within the OECD, nothing fits in 1990–2023:** the adjusted $R^2$ is near zero or negative. Rich countries
+- **Within the OECD, nothing fits in 1990–2023:** the adjusted $R^2$ is negative with schooling and only 0.2 with the `hc` index. Rich countries
   have become too similar in saving, schooling and population growth for these variables to explain their
   remaining differences.
 
@@ -1452,7 +1250,7 @@ discussion of the Solow model in Chapter 5 of Jones (2024),
 
 The column `alpha, textbook` of `estimates` already has it. To run it yourself:
 `d = pwt[(pwt["window"] == "1990-2023") & (pwt["full"] == 1)]`, then
-`smf.ols("ln_y ~ ln_s_ngd", data=d).fit().params` and `implied_shares(c)[0]` for the coefficient `c`.
+`smf.ols("ln_y ~ ln_s_ngd", data=d).fit().params`, and $c/(1+c)$ for the coefficient $c$ on `ln_s_ngd`.
 
 ## F.14 Go further
 
@@ -1477,10 +1275,9 @@ The column `alpha, textbook` of `estimates` already has it. To run it yourself:
 |---|---|---|
 | `PatsyError: Error evaluating factor` | a name in the formula is not a column of the data | print `data.columns` and copy the exact name |
 | a regression has fewer countries than its sample | rows with a missing value in any variable of the formula are dropped | count them with `d[["ln_y85", "ln_school"]].isna().sum()` |
-| `KeyError: 'ln_school'` in `reg_table` | a coefficient name that `LABELS` does not know | add it: `LABELS["new_name"] = "readable name"` |
-| `ValueError: math domain error` in `implied_speed` | the slope $b$ is −1 or less, so $\ln(1+b)$ is undefined | check the regression; such a slope means more than full convergence |
+| `ModuleNotFoundError: No module named 'pymacro102'` | the setup cell was not run in this session | run the cell of Section F.2 again |
+| a speed of `nan` from equation (12) | the slope $b$ is below −1, so $\ln(1+b)$ is undefined | check the regression; such a slope means more than full convergence |
 | an implied β above 1 | the coefficient on human capital is too large for the model's restriction $\alpha+\beta<1$ | read it as a sign that the measure of human capital, not the model, is off |
-| a panel of Fig. 6 is empty | the sample has no countries with all the variables | choose another sample |
 
 ## Concluding remarks
 

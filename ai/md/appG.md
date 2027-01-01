@@ -22,8 +22,8 @@ By the end of it you will be able to:
 - state the conditions an **instrument** must meet (relevance and exclusion), and derive the IV estimate as the
   ratio of two slopes;
 - see in a simulation when OLS fails and when IV works, and why a **weak** instrument is a problem;
-- estimate OLS and two-stage least squares (**2SLS**) with the Python libraries **pyfixest** and **linearmodels**,
-  and read the first-stage F statistic and the Wu–Hausman test;
+- estimate OLS and two-stage least squares (**2SLS**), by hand with **statsmodels** and with the Python libraries
+  **pyfixest** and **linearmodels**, and read the first-stage F statistic and the Wu–Hausman test;
 - interpret AJR's estimate in economic terms, as a **local** effect, and judge its weak points.
 
 This appendix builds on my tutorial [*Do Institutions Cause Prosperity? An IV Tutorial in
@@ -35,7 +35,7 @@ Python*](https://carlos-mendez.org/tutorials/python_iv/), which goes further int
 | Section | What you do | Builds on |
 |---|---|---|
 | G.1 | The question: do institutions cause prosperity? | Chapter 4, Appendix D |
-| G.2 | Set up the libraries and the regression tools | Appendix A |
+| G.2 | Set up the library of the book | Appendix A |
 | G.3 | Derive the model: institutions, income, and why a regression can mislead | Chapters 4 and 5, Appendix C |
 | G.4 | Simulation: when OLS fails and IV works | — |
 | G.5 | Meet AJR's data | Chapter 3 |
@@ -75,110 +75,27 @@ reasons that have nothing to do with their income today. Section G.3 shows why s
 
 ## Setup
 
-The setup cells install two libraries, load the others, and set the look of the charts. The two new libraries
-run regressions with the standard errors and tests that economists report:
+The model and the figures of this appendix are ready to use in [pymacro102](https://quarcs-lab.github.io/pymacro102/), the Python library of this
+book. This appendix only calls its functions, and it says in a sentence or two what each one does. The first time that a
+function appears, its name is a link to its own page in the documentation.
 
-- **pyfixest** writes a regression as a formula, including IV regressions;
-- **linearmodels** runs IV regressions and reports the tests of instruments that this appendix needs.
+The regressions are the lesson of this appendix, so you see every one of them as a line of code. They use
+**statsmodels**, as in [Appendix F](https://quarcs-lab.github.io/macro102-site/notebooks/appF-augmented-solow-growth-model.html).
+Section G.8 installs two more libraries, with ready commands for instrumental variables.
 
-They do not come with Colab, so the first cell installs them. It takes a few seconds.
-
-```python
-# Install the two regression libraries of this appendix (Colab does not have them)
-%pip install -q --disable-pip-version-check pyfixest linearmodels
-```
+Run this cell once, before anything else.
 
 ```python
-# Libraries used in this appendix
-import numpy as np                        # numbers and arrays
-import pandas as pd                       # data tables
-import plotly.express as px               # quick charts from data tables
-import plotly.graph_objects as go         # charts built piece by piece
-import plotly.io as pio
-import pyfixest as pf                     # regressions as formulas, including IV
-from linearmodels.iv import IV2SLS        # IV regressions with tests of the instrument
-from ipywidgets import interact, FloatSlider, Dropdown, ToggleButtons
+%pip install -q "git+https://github.com/quarcs-lab/pymacro102@da913d0ebaf4a6d0906b6f71d6a6af66a7dc2011"
 
-# One light blue/green look for every chart
-BLUE, TEAL, GREEN, GRAY, RUST = "#16528c", "#008070", "#7fb23a", "#8a96a3", "#c4651a"
-pio.templates.default = "plotly_white"
-# the same size in Colab and on the website
-pio.templates["plotly_white"].layout.update(width=860, height=480)
-px.defaults.color_discrete_sequence = [BLUE, TEAL, GREEN, RUST, "#8e5ea2", "#5aa0d8"]
-WIDE = {"description_width": "initial"}   # show the full widget labels
+import numpy as np                              # numbers and logs
+import pandas as pd                             # data tables
+import statsmodels.formula.api as smf           # regressions written as formulas
+import pymacro102 as pm                         # the model and the figures of this book
 
-# Colab only: let Plotly charts appear inside the interactive widgets
-try:
-    import google.colab
-    google.colab.output.enable_custom_widget_manager()
-except ImportError:
-    pass                                  # not running in Colab: nothing to do
-
-# The data file of this appendix lives in the book's GitHub repository
+# The data file of this appendix
 DATA_URL = "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/appG/"
 ```
-
-### Tools for regressions
-
-We run the same few kinds of regression many times. Four short functions do the work. `ols_fit` runs OLS with
-pyfixest. Like AJR, it uses **robust** standard errors (called HC1), which stay valid when the spread of the
-errors differs from country to country. `coef_table` puts several OLS regressions side by side.
-
-```python
-def ols_fit(formula, data):
-    """OLS with robust (HC1) standard errors; rows with a missing value are dropped."""
-    return pf.feols(formula, data=data, vcov="HC1")
-
-def coef_table(models, names, term="avexpr"):
-    """One row per regression: the coefficient on term, its standard error and N."""
-    rows = []
-    for model, name in zip(models, names):
-        rows.append(
-            {
-                "regression": name,
-                "coefficient": model.coef()[term],
-                "std. error": model.se()[term],
-                "countries": len(model.resid()),
-            }
-        )
-    return pd.DataFrame(rows).set_index("regression").round(3)
-```
-
-> **Python note.** `pf.feols("logpgp95 ~ avexpr", data=d)` reads like the regression equation: the variable on
-> the left of `~` is explained by the variables on the right, and a constant is added automatically. The fitted
-> model answers questions through its **methods**: `.coef()` gives the coefficients, `.se()` their standard
-> errors and `.resid()` the residuals, one per country used. Each is a pandas Series indexed by the variable
-> names, so `model.coef()["avexpr"]` is the coefficient on `avexpr`.
-
-`iv_fit` runs the IV regression of AJR with linearmodels: log income on institutions, with institutions
-instrumented by log settler mortality, plus any control variables. `add_line` draws a fitted line on a chart,
-and `first_stage_F` reads off the test of the instrument that Section G.8 explains.
-
-```python
-def iv_fit(data, controls=()):
-    """2SLS of logpgp95 on avexpr, instrumented by logem4 (linearmodels)."""
-    controls = list(controls)
-    d = data.dropna(subset=["logpgp95", "avexpr", "logem4"] + controls)
-    exog = d[controls].assign(const=1.0)  # the controls and a constant
-    return IV2SLS(d["logpgp95"], exog, d[["avexpr"]], d[["logem4"]]).fit(
-        cov_type="robust"
-    )
-
-def add_line(fig, x, y, name="OLS line"):
-    """Add a dashed black line through the points (x, y) to a figure."""
-    fig.add_trace(
-        go.Scatter(x=x, y=y, mode="lines", name=name, line=dict(color="black", dash="dash"))
-    )
-
-def first_stage_F(result):
-    """The robust F statistic of the first stage: how strongly Z moves institutions."""
-    return float(result.first_stage.diagnostics.loc["avexpr", "f.stat"])
-```
-
-> **Python note.** `IV2SLS(y, exog, endog, instruments)` takes four pieces: the outcome, the **exogenous**
-> variables (the constant and the controls), the **endogenous** variable that needs an instrument, and the
-> instruments. linearmodels does not add a constant by itself, so `.assign(const=1.0)` adds a column of ones.
-> `cov_type="robust"` asks for robust standard errors.
 
 ## Model overview
 
@@ -207,7 +124,7 @@ finds.
 1. Section G.3.1, institutions in the growth model: the assumptions, the solution, and what the model predicts.
 2. Section G.3.2, why a simple regression can mislead: omitted variables, reverse causality and measurement error.
 3. Section G.3.3, an instrument: the first stage, the reduced form, and the IV estimate.
-4. Section G.3.4, the model in code: the key results as Python functions, checked with numbers.
+4. Section G.3.4, the model in code: the same equations in Python, checked with numbers.
 
 **Notation.** A bar over a letter marks a parameter. Subscript $i$ is an island (or, in the data, a country).
 
@@ -487,86 +404,57 @@ health effect is counted as an effect of institutions.
 
 ### The model in code
 
-Now we turn the key results into Python and check them with numbers. First equation (2), for Islandia's baseline.
+Python can read the key results almost as we write them on paper. The function
+[`pm.learn.institutions`](https://quarcs-lab.github.io/pymacro102/reference/learn-institutions.html) takes the model
+as text. The first two numbers are the effects of institutions on productivity and on investment. The other three
+set the problems of a regression: `confound` says how strongly an omitted factor, such as a healthy climate, shapes
+institutions, `noise` is the measurement error of the index, and `strength` says how strongly the old fevers moved
+institutions.
+
+The line for OLS joins equations (3) and (4). The omitted factor also raises log income, by 0.5, so
+$\text{Cov}(R,u)$ is `0.5 confound`. The 0.64 is the variance of all other differences in institutions. The
+command [`check`](https://quarcs-lab.github.io/pymacro102/reference/command-check.html) compares your equations with the model of the book.
 
 ```python
-PHI, PSI = 0.5, 0.5  # effects of institutions on ln A and on ln s
+islands = pm.learn.institutions("""
+phi = 0.5             # effect of institutions on ln A
+psi = 0.5             # effect of institutions on ln s
+confound = 0.5        # effect of the omitted factor on institutions
+noise = 1             # measurement error of the index
+strength = 0.6        # effect of the old fevers on institutions
 
-def total_effect(phi, psi):
-    """Equation (2): the long-run effect of institutions on log income per worker."""
-    return 1.5 * phi + 0.5 * psi
-
-BETA = total_effect(PHI, PSI)
-print(f"beta = {BETA:.2f}: one more point multiplies income by {np.exp(BETA):.2f}")
-print(f"two islands 2 points apart: one is {np.exp(2 * BETA):.1f} times as rich")
+beta  = 3/2 phi + 1/2 psi                                    # equation (2)
+Var_R = strength^2 + confound^2 + 0.64                       # variance of the true institutions
+OLS   = (beta Var_R + 0.5 confound) / (Var_R + noise^2)      # equations (3) and (4)
+pi    = 0 - strength                                         # equation (5), the first stage
+rho   = beta pi                                              # equation (6), the reduced form
+IV    = rho / pi                                             # equation (7)
+""")
+islands.check()
 ```
 
-Next, an archipelago we can build ourselves. `simulate_islands` draws `n` islands that follow equations (1) and
-(5): an instrument `fever`, an omitted factor `other` (say, a healthy climate) that raises both institutions and
-income, the true institutions `R`, an index `R_obs` measured with noise, and log income `ln_y`. Three arguments set
-the three problems: `confound` (how strongly the omitted factor shapes institutions), `noise` (the measurement
-error) and `strength` (how strongly the fevers moved institutions).
+The command [`steps`](https://quarcs-lab.github.io/pymacro102/reference/command-steps.html) puts the numbers into your equations, one line for each.
 
 ```python
-def simulate_islands(n, beta=1.0, confound=0.5, noise=1.0, strength=0.6, seed=0):
-    """An archipelago of n islands that follows equations (1) and (5): a data table."""
-    rng = np.random.default_rng(seed)
-    fever = rng.normal(size=n)  # the instrument Z
-    other = rng.normal(size=n)  # an omitted factor, part of u
-    R = 5 - strength * fever + confound * other + rng.normal(scale=0.8, size=n)
-    ln_y = 2 + beta * R + 0.5 * other + rng.normal(scale=0.5, size=n)  # equation (1)
-    R_obs = R + rng.normal(scale=noise, size=n)  # the measured index
-    return pd.DataFrame({"fever": fever, "R": R, "R_obs": R_obs, "ln_y": ln_y})
-
-def ols_slope(y, x):
-    """The OLS slope Cov(y, x) / Var(x), as in equation (3)."""
-    return np.cov(x, y)[0, 1] / np.var(x, ddof=1)
-
-def iv_slope(y, x, z):
-    """Equation (7): the IV slope Cov(y, z) / Cov(x, z)."""
-    return np.cov(z, y)[0, 1] / np.cov(z, x)[0, 1]
-
-def ols_limit(beta=1.0, confound=0.5, noise=1.0, strength=0.6):
-    """Where OLS ends up in a huge archipelago: equations (3) and (4).
-
-    The numbers are those of simulate_islands.
-    """
-    var_R = strength**2 + confound**2 + 0.8**2  # variance of the true institutions
-    return (beta * var_R + 0.5 * confound) / (var_R + noise**2)
+islands.steps()
 ```
 
-> **Python note.** `np.random.default_rng(seed)` makes a random number generator; the same `seed` always gives the
-> same numbers, so your results match the book's. `rng.normal(size=n)` draws `n` numbers from a standard normal
-> distribution. `np.cov(x, y)` returns a 2 by 2 table of covariances, and `[0, 1]` picks the covariance of `x`
-> with `y`.
-
-Now the checks. In an archipelago of 200,000 islands, sampling noise is tiny, so the estimates should land on
-the formulas.
+With $\beta=1$, one more point of secure property multiplies income by $e^1$, and two points multiply it by $e^2$.
 
 ```python
-big = simulate_islands(200_000)
-pi_hat = ols_slope(big["R_obs"], big["fever"])  # first stage, equation (5)
-rho_hat = ols_slope(big["ln_y"], big["fever"])  # reduced form
-print(
-    f"OLS slope {ols_slope(big['ln_y'], big['R_obs']):.3f}   "
-    f"formula {ols_limit():.3f}   true beta {BETA}"
-)
-print(f"IV slope  {iv_slope(big['ln_y'], big['R_obs'], big['fever']):.3f}")
-print(f"ratio rho/pi = {rho_hat:.3f} / {pi_hat:.3f} = {rho_hat / pi_hat:.3f}   (eq. 7)")
-
-# Two-stage least squares by hand: regress ln_y on the fitted values of the first stage
-R_hat = big["R_obs"].mean() + pi_hat * (big["fever"] - big["fever"].mean())
-print(f"second stage slope {ols_slope(big['ln_y'], R_hat):.3f}   (the same number)")
+beta = islands["beta"]
+print(f"one more point multiplies income by {np.exp(beta):.2f}")
+print(f"two islands 2 points apart: one is {np.exp(2 * beta):.1f} times as rich")
 ```
 
-**What to notice.** OLS lands on about 0.67, as the formula predicts, a third below the true effect of 1: in the
+**What to notice.** The formula for OLS gives about 0.67, a third below the true effect of 1: in the
 baseline the measurement error, which flattens the line, outweighs the omitted factor, which steepens it. The IV
-slope, the ratio of the two slopes and the second stage of two-stage least squares all give the same number,
-close to 1.
+slope, the ratio of the two slopes, gives the true effect, 1. The second stage of two-stage least squares is the same
+number, as Step 4 showed, and Section G.8 computes it with real data.
 
 ## Simulation: when OLS fails and IV works
 
-AJR have 64 countries, not 200,000. With so few, every estimate also has **sampling noise**: a different set of 64
+The equations above describe a very large number of islands, but AJR have only 64 countries. With so few, every estimate also has **sampling noise**: a different set of 64
 countries would give a different number. A simulation shows both problems at once. We build 1,000 archipelagos of
 64 islands each, run OLS and IV in each, and look at the spread of the 1,000 estimates.
 
@@ -574,81 +462,41 @@ countries would give a different number. A simulation shows both problems at onc
 
 **Goal.** See when OLS misses the true effect, and when IV finds it.
 
-```python
-def sampling_estimates(confound=0.5, noise=1.0, strength=0.6, reps=1000, n=64):
-    """OLS and IV estimates from reps archipelagos of n islands (true effect: BETA)."""
-    ols_est, iv_est = [], []
-    for r in range(reps):
-        d = simulate_islands(n, BETA, confound, noise, strength, seed=r)
-        ols_est.append(ols_slope(d["ln_y"], d["R_obs"]))
-        iv_est.append(iv_slope(d["ln_y"], d["R_obs"], d["fever"]))
-    return np.array(ols_est), np.array(iv_est)
-```
-
-`simulation_figure` draws the two histograms, a dashed line at the true effect, and reports in the title where
-each histogram is centered (its median).
+The function [`pm.institutions`](https://quarcs-lab.github.io/pymacro102/reference/institutions.html) opens the
+model of Section G.3.4 in one line, with the same numbers. The command
+[`plot`](https://quarcs-lab.github.io/pymacro102/reference/command-plot.html) draws it, and the graph named
+`"samples"` shows the two sets of 1,000 estimates as histograms: the simple regression (OLS), and the estimate with
+the instrument (IV). A dotted line marks the true effect. The sentence above the graph gives the middle estimate of
+each histogram, its median. Move the sliders `noise`, `confound` and `strength` to change the three problems.
 
 ```python
-def simulation_figure(confound=0.5, noise=1.0, strength=0.6):
-    """Fig. 1: histograms of the OLS and IV estimates from 1,000 archipelagos."""
-    ols_est, iv_est = sampling_estimates(confound, noise, strength)
-    off = np.mean((iv_est < -1) | (iv_est > 3)) * 100  # IV estimates outside the chart
-    bins = dict(start=-1, end=3, size=0.05)  # bars 0.05 wide
-    fig = go.Figure()
-    fig.add_trace(
-        go.Histogram(x=ols_est, xbins=bins, name="OLS", marker_color=RUST, opacity=0.6)
-    )
-    fig.add_trace(
-        go.Histogram(
-            x=iv_est, xbins=bins, name="IV (2SLS)", marker_color=BLUE, opacity=0.6
-        )
-    )
-    fig.add_vline(
-        x=BETA,
-        line=dict(color="black", dash="dash"),
-        annotation_text="true effect",
-        annotation_position="top right",
-    )
-    title = f"OLS centers on {np.median(ols_est):.2f}, IV on {np.median(iv_est):.2f}"
-    if off >= 1:
-        title += f" ({off:.0f}% of the IV estimates are off the chart)"
-    fig.update_layout(
-        title=title,
-        barmode="overlay",
-        legend=dict(orientation="h", y=-0.2),
-        xaxis=dict(
-            title="Estimated effect of institutions on log income",
-            range=[-1, 3],
-            tickvals=[-0.5, 0, 0.5, 1, 1.5, 2, 2.5, 3],
-        ),
-        yaxis=dict(title="Number of archipelagos", range=[0, 450]),
-    )
-    return fig
-
-simulation_figure()
+pm.institutions().plot("samples")
 ```
 
-**Source.** Simulation with `simulate_islands` (Section G.3.4): 1,000 archipelagos of 64 islands, true effect of
+**Source.** Simulation with the model of Section G.3.4: 1,000 archipelagos of 64 islands, true effect of
 institutions $\beta = 1$.
 
 **What to notice.**
 
-- **Omitted factor only:** OLS is centered above the true effect. The healthy climate raises both institutions and
-  income, and OLS gives the climate's credit to the institutions. IV stays centered on 1.
-- **Measurement error only:** OLS is centered below the true effect, the attenuation of equation (4). IV again
-  stays on 1.
+- **Omitted factor only** (move `noise` to 0): OLS is centered on 1.20, above the true effect. The healthy climate
+  raises both institutions and income, and OLS gives the climate's credit to the institutions. IV stays centered
+  on 1.
+- **Measurement error only** (`noise` at 1 again, and `confound` at 0): OLS is centered on 0.50, below the true
+  effect, the attenuation of equation (4). IV again stays on 1.
 - **In both cases the OLS histogram is narrow:** OLS is precise, but precisely wrong. The IV histogram is wider:
   IV pays for its honesty with more sampling noise.
-- **Weak instrument:** with `strength` 0.15 the IV histogram spreads out widely, some estimates fall off the
-  chart, and its center slides toward OLS. A weak instrument gives no reliable answer in a sample of 64.
+- **Weak instrument** (move `strength` to about 0.15): the IV histogram spreads out widely, some estimates fall off the
+  graph, and its center slides toward OLS. A weak instrument gives no reliable answer in a sample of 64.
 
-**Your turn.** In Colab, set the omitted factor to $-0.5$ (the factor now *weakens* institutions while it still
-raises income) and the measurement error to 0. Which way does OLS miss now? Check your answer with `ols_limit`.
+**Your turn.** Suppose that the omitted factor *weakens* institutions while it still raises income, so its effect on
+institutions is $-0.5$, and that there is no measurement error. Which way does OLS miss now? The library
+takes no number below zero for `confound`, so put the two numbers into the line for OLS of Section G.3.4 yourself.
 
 **Hint.**
 
-`ols_limit(confound=-0.5, noise=0)` gives about 0.8: with a negative `confound`, $\text{Cov}(R, u) < 0$ in
-equation (3), so OLS is too small even without any measurement error. The IV histogram does not move.
+The variance of institutions is still $0.6^2+(-0.5)^2+0.64=1.25$, and $\text{Cov}(R,u)=0.5\times(-0.5)=-0.25$. So
+OLS finds $(1\times1.25-0.25)/1.25=0.8$: with $\text{Cov}(R, u) < 0$ in equation (3), OLS is too small even without
+any measurement error. The IV estimate does not move, because the omitted factor is unrelated to the fevers.
 
 ## The data of Acemoglu, Johnson and Robinson
 
@@ -671,8 +519,7 @@ bishops and sailors stationed in the colonies, mostly in the 17th to 19th centur
 
 ```python
 ajr = pd.read_csv(DATA_URL + "ajr2001.csv")
-ajr["region"] = ajr["continent"].replace({"Other": "Australia, Malta, NZ"})
-base = ajr[ajr["base"] == 1]  # the 64 former colonies
+base = ajr[ajr["base"] == 1]                    # the 64 former colonies
 print(len(ajr), "countries;", len(base), "former colonies in the base sample")
 ajr.head()
 ```
@@ -680,16 +527,12 @@ ajr.head()
 Table 1 of AJR describes the data. Here are the three main variables, for all countries and for the base sample:
 
 ```python
-VARS = ["logpgp95", "avexpr", "logem4"]
-print("All countries")
-print(ajr[VARS].describe().T[["count", "mean", "std", "min", "max"]].round(2))
-print("\nBase sample: 64 former colonies")
-print(
-    base[VARS + ["extmort4"]]
-    .describe()
-    .T[["count", "mean", "std", "min", "max"]]
-    .round(2)
-)
+columns = ["count", "mean", "std", "min", "max"]
+ajr[["logpgp95", "avexpr", "logem4"]].describe().T[columns].round(2)
+```
+
+```python
+base[["logpgp95", "avexpr", "logem4", "extmort4"]].describe().T[columns].round(2)
 ```
 
 **What to notice.**
@@ -709,45 +552,27 @@ print(
 The vertical axis shows GDP per person on a ratio scale, so equal distances are equal percentage gaps, and a
 straight line on the chart is a straight line in $\ln y$, as in equation (1).
 
+The function [`pm.facts.institutions_and_income`](https://quarcs-lab.github.io/pymacro102/facts/institutions_and_income.html) has the data of AJR for all countries,
+and its graph has one point for each country, with the OLS line. The list under
+the graph marks any country, and we start with Bolivia.
+
 ```python
-SAMPLES = ["All countries", "Base sample"]
-
-def income_figure(sample="All countries"):
-    """Fig. 2: GDP per person in 1995 against institutions, with the OLS line."""
-    d = ajr.dropna(subset=["logpgp95", "avexpr"])
-    if sample == "Base sample":
-        d = d[d["base"] == 1]
-    fit = ols_fit("logpgp95 ~ avexpr", d)
-    a, b = fit.coef()["Intercept"], fit.coef()["avexpr"]
-    d = d.assign(
-        gdp=np.exp(d["logpgp95"]),
-        group=np.where(d["base"] == 1, "Former colony (base sample)", "Other country"),
-    )
-    fig = px.scatter(
-        d,
-        x="avexpr",
-        y="gdp",
-        color="group",
-        hover_name="country",
-        log_y=True,
-        color_discrete_map={"Former colony (base sample)": BLUE, "Other country": GRAY},
-        range_x=[1, 10.5],
-        range_y=[300, 50000],
-        labels={
-            "avexpr": "Protection against expropriation, 1985–1995 (0 to 10)",
-            "gdp": "GDP per person, 1995 (PPP dollars)",
-            "group": "",
-        },
-        title=f"{len(d)} countries: one more point goes with {b:.2f} more log income",
-    )
-    x = np.linspace(1.5, 10, 50)
-    add_line(fig, x, np.exp(a + b * x))
-    fig.update_yaxes(tickvals=[500, 1000, 2000, 5000, 10000, 20000, 50000])
-    fig.update_layout(legend=dict(orientation="h", y=-0.2), height=520)
-    return fig
-
-income_figure()
+pm.facts.institutions_and_income(country="Bolivia").plot()
 ```
+
+The line of the graph is a regression. The next cell runs it with statsmodels, for all countries and for the base
+sample.
+
+```python
+for name, d in [("All countries", ajr), ("Base sample", base)]:
+    fit = smf.ols("logpgp95 ~ avexpr", data=d).fit()
+    print(f"{name}: {fit.nobs:.0f} countries, one more point goes with {fit.params['avexpr']:.2f} more log income")
+```
+
+> **Python note.** `smf.ols("logpgp95 ~ avexpr", data=d)` reads like the regression equation: the variable on
+> the left of `~` is explained by the variables on the right, and a constant is added automatically. `.fit()` estimates it
+> by OLS. Then `fit.params` holds the coefficients, `fit.bse` their standard errors, `fit.resid` the residuals and `fit.nobs`
+> the number of countries. Rows with a missing value are dropped.
 
 **Source.** Data: Acemoglu, Johnson and Robinson (2001),
 [replication files](https://economics.mit.edu/people/faculty/daron-acemoglu/data-archive) (Table 2), from the
@@ -758,10 +583,10 @@ Figure 2 in Acemoglu, Johnson and Robinson (2001).
 
 **What to notice.**
 
-- The cloud slopes up steeply in both samples. Countries at the top of the scale, with 9 or 10 points, are around
+- The cloud slopes up steeply. Countries at the top of the scale, with 9 or 10 points, are around
   20 times as rich as those near 4.
 - The slope is about 0.5 in both samples: one more point of protection goes with about $e^{0.5} - 1 \approx 65$
-  percent more income.
+  percent more income. The sentence above the graph says 70 percent, because the slope for all countries is 0.53.
 - The slope is a correlation. Section G.3 gave three reasons why it may differ from the effect of institutions.
 
 **Your turn.** AJR also use log output per worker, `loghjypl`, from Hall and Jones (1999), measured relative to
@@ -769,7 +594,7 @@ the United States. Run the OLS regression of `loghjypl` on `avexpr` for the base
 
 **Hint.**
 
-`ols_fit("loghjypl ~ avexpr", base).coef()` gives a slope of about 0.45, a little below the 0.52 for GDP per
+`smf.ols("loghjypl ~ avexpr", data=base).fit().params` gives a slope of about 0.45, a little below the 0.52 for GDP per
 person. Countries with good institutions are also richer per worker.
 
 ## The naive OLS benchmark
@@ -779,17 +604,20 @@ versions: all countries with data, the base sample, and all countries with two s
 added to the regression to hold other causes of income constant. The controls are distance from the equator and
 the continent dummies.
 
+Like AJR, we use **robust** standard errors (called HC1), which stay valid when the spread of the errors differs from
+country to country. That is the word `cov_type="HC1"` in the code. The function
+[`pm.estimates`](https://quarcs-lab.github.io/pymacro102/reference/estimates.html) then puts the four regressions side by side, as in a published table: one
+column for each regression, with the standard error in parentheses after each coefficient.
+
 ```python
-ols_models = [
-    ols_fit("logpgp95 ~ avexpr", ajr),
-    ols_fit("logpgp95 ~ avexpr", base),
-    ols_fit("logpgp95 ~ avexpr + lat_abst", ajr),
-    ols_fit("logpgp95 ~ avexpr + lat_abst + africa + asia + other", ajr),
-]
-coef_table(
-    ols_models,
-    ["All countries", "Base sample", "+ latitude", "+ latitude and continents"],
-)
+ols = {
+    "All countries": smf.ols("logpgp95 ~ avexpr", data=ajr).fit(cov_type="HC1"),
+    "Base sample": smf.ols("logpgp95 ~ avexpr", data=base).fit(cov_type="HC1"),
+    "+ latitude": smf.ols("logpgp95 ~ avexpr + lat_abst", data=ajr).fit(cov_type="HC1"),
+    "+ latitude and continents": smf.ols("logpgp95 ~ avexpr + lat_abst + africa + asia + other",
+                                         data=ajr).fit(cov_type="HC1"),
+}
+pm.estimates(ols)
 ```
 
 **What to notice.**
@@ -819,119 +647,34 @@ charts below show both, for the 64 former colonies.
 
 **Goal.** Check relevance: did settler mortality move institutions?
 
-The horizontal axis is on a ratio scale, so the slope is the change in institutions for a 1 log point (about
-2.7-fold) rise in mortality. The menu drops groups of countries, to see whether the slope depends on a few of
+The horizontal axis is on a ratio scale, so a straight line on the graph is a straight line in log mortality. A second
+cell drops groups of countries, to see whether the slope depends on a few of
 them. The **neo-Europes** are the four settler colonies with the lowest mortality and the best institutions: the
 United States, Canada, Australia and New Zealand.
 
+The function [`pm.facts.settler_mortality_and_institutions`](https://quarcs-lab.github.io/pymacro102/facts/settler_mortality_and_institutions.html) draws the 64
+former colonies and the line of the first stage.
+
 ```python
-NEO_EUROPES = ["USA", "CAN", "AUS", "NZL"]
-SUBSAMPLES = [
-    "All 64",
-    "Without the neo-Europes",
-    "Without Africa",
-    "Without the Americas",
-    "Without Asia",
-]
-COLORS = {"Africa": BLUE, "Americas": TEAL, "Asia": GREEN, "Australia, Malta, NZ": RUST}
-MORTALITY_TICKS = [5, 10, 20, 50, 100, 200, 500, 1000, 3000]
-# countries labeled on the charts (the others show their name when you hover over them)
-LABELED = ["AUS", "NZL", "USA", "SGP", "HKG", "MLT", "CHL", "IND", "PAK", "ETH", "TZA",
-           "GAB", "GMB", "NGA", "MLI", "SLE", "NER", "ZAR", "HTI", "BGD", "ZAF"]
-
-def subsample(name):
-    """The rows of the base sample that one menu choice keeps."""
-    if name == "Without the neo-Europes":
-        return base[~base["code"].isin(NEO_EUROPES)]
-    if name.startswith("Without"):
-        continent = name.replace("Without the ", "").replace("Without ", "")
-        return base[base["continent"] != continent]
-    return base
-
-def sample_name(name, d):
-    """The menu choice with its number of countries, for the chart titles."""
-    return "64 former colonies" if name == "All 64" else f"{name} ({len(d)})"
+pm.facts.settler_mortality_and_institutions(country="Bolivia").plot()
 ```
 
-`add_highlight` marks one country with an arrow, if it is in the data shown.
+Now we run the first stage ourselves, for all 64 countries and without some of them. The slope is the change in
+institutions for a rise of 1 log point (about 2.7-fold) in mortality. The square of the t statistic of the slope is the
+**F statistic** of the instrument.
 
 ```python
-def add_highlight(fig, d, y, highlight):
-    """Mark the country named highlight with an arrow (nothing if it is not in d)."""
-    if highlight not in list(d["country"]):
-        return
-    row = d[d["country"] == highlight].iloc[0]
-    fig.add_annotation(
-        x=np.log10(row["extmort4"]),
-        y=row[y],
-        text=highlight,
-        showarrow=True,
-        arrowhead=2,
-        ax=40,
-        ay=-40,
-        font=dict(color=RUST, size=13),
-    )
-```
-
-`mortality_scatter` draws both charts of this section: the countries, colored by region, with the codes of
-some of them, and the OLS line through them. The `highlight` argument marks one country with an arrow.
-
-```python
-def mortality_scatter(d, y, y_label, title, highlight):
-    """A scatter of y against settler mortality (ratio scale), with the OLS line.
-
-    Colored by region; the countries in LABELED show their codes.
-    """
-    fit = ols_fit(f"{y} ~ logem4", d)
-    d = d.assign(label=np.where(d["code"].isin(LABELED), d["iso3"], ""))
-    fig = px.scatter(
-        d,
-        x="extmort4",
-        y=y,
-        color="region",
-        text="label",
-        hover_name="country",
-        log_x=True,
-        hover_data={"label": False},
-        color_discrete_map=COLORS,
-        range_x=[4, 4000],
-        labels={
-            "extmort4": "Settler mortality (deaths per 1,000 a year, ratio scale)",
-            y: y_label,
-            "region": "",
-        },
-        title=title,
-    )
-    fig.update_traces(textposition="top center", textfont_size=9, marker_size=8)
-    m = np.linspace(np.log(6), np.log(3500), 50)
-    add_line(fig, np.exp(m), fit.coef()["Intercept"] + fit.coef()["logem4"] * m)
-    add_highlight(fig, d, y, highlight)
-    fig.update_xaxes(tickvals=MORTALITY_TICKS)
-    fig.update_layout(legend=dict(orientation="h", y=-0.2), height=540)
-    return fig
-```
-
-> **Python note.** On a ratio-scale axis (`log_x=True`), `px.scatter` takes the data and `range_x` in deaths per
-> 1,000, as they are. But an annotation added afterwards is placed in powers of ten, so a point at 200 deaths
-> sits at $\log_{10}(200) \approx 2.3$. That is why the annotation, and only the annotation, uses `np.log10`.
-
-```python
-def first_stage_figure(sample="All 64", highlight="(none)"):
-    """Fig. 3: protection against expropriation against settler mortality."""
-    d = subsample(sample)
-    res = iv_fit(d)
-    slope = res.first_stage.individual["avexpr"].params["logem4"]
-    title = (
-        f"{sample_name(sample, d)}: slope {slope:.2f}, F = {first_stage_F(res):.1f}, "
-        f"IV estimate {res.params['avexpr']:.2f}"
-    )
-    fig = mortality_scatter(
-        d, "avexpr", "Protection against expropriation, 1985–1995", title, highlight
-    )
-    fig.update_yaxes(range=[3, 10.5])
-    return fig
-
-first_stage_figure()
+groups = {
+    "All 64": base,
+    "Without the neo-Europes": base[~base["code"].isin(["USA", "CAN", "AUS", "NZL"])],
+    "Without Africa": base[base["continent"] != "Africa"],
+    "Without the Americas": base[base["continent"] != "Americas"],
+    "Without Asia": base[base["continent"] != "Asia"],
+}
+for name, d in groups.items():
+    first = smf.ols("avexpr ~ logem4", data=d).fit(cov_type="HC1")
+    print(f"{name} ({len(d)} countries): slope {first.params['logem4']:.2f}, "
+          f"F = {first.tvalues['logem4'] ** 2:.1f}, R-squared = {first.rsquared:.2f}")
 ```
 
 **Source.** Data: Acemoglu, Johnson and Robinson (2001),
@@ -942,41 +685,41 @@ Chart: inspired by Figure 3 in Acemoglu, Johnson and Robinson (2001).
 **What to notice.**
 
 - **Relevance holds.** In the base sample, one more log point of settler mortality goes with 0.61 points less
-  protection against expropriation, and mortality alone explains about a quarter of the differences in
-  institutions.
-- The **F statistic** of 16.8 measures the strength of the instrument; Section G.8 explains how to read it.
+  protection against expropriation. The graph says the same for a doubling: $0.61\times\ln 2\approx0.42$ points
+  less. Mortality alone explains about a quarter of the differences in institutions.
+- The **F statistic** of 16.3 measures the strength of the instrument; Section G.8 explains how to read it.
 - At the top left are the neo-Europes, with low mortality and secure property; at the bottom right, Mali, Nigeria
   and Sierra Leone. Without the four neo-Europes the slope falls by a third and the F statistic to about 7: they
   carry much of the first stage. Without Africa the first stage is even stronger.
 
-**Your turn.** Highlight Gambia in Colab. It had very high settler mortality but scores 8.3 on institutions. How
-far is it from the line? Then find the residual of the first stage for every country and list the five largest.
+**Your turn.** Choose the Gambia in the list under the graph. It had very high settler mortality but scores 8.3 on
+institutions. How far is it from the line? Then find the residual of the first stage for every country and list the
+five largest.
 
 **Hint.**
 
-`fit = ols_fit("avexpr ~ logem4", base)` and `base.assign(resid=fit.resid()).nlargest(5, "resid")[["country",
-"avexpr", "logem4", "resid"]]`. Gambia sits about 3.4 points above the line, the largest residual of all: a reminder that the first stage is a
-tendency, not a law.
+The data of the graph hold the distance of each country from the line:
+`pm.facts.settler_mortality_and_institutions().data.nlargest(5, "distance")`. The Gambia sits about 3.4 points above the
+line, the largest residual of all: a reminder that the first stage is a tendency, not a law.
 
 ### Fig. 4: The reduced form: settler mortality and income
 
 **Goal.** See the whole chain at once: did settler mortality long ago predict income in 1995?
 
-```python
-def reduced_form_figure(sample="All 64", highlight="(none)"):
-    """Fig. 4: log GDP per person in 1995 against settler mortality, one subsample."""
-    d = subsample(sample)
-    rho = ols_fit("logpgp95 ~ logem4", d).coef()["logem4"]
-    pi = ols_fit("avexpr ~ logem4", d).coef()["logem4"]
-    title = (
-        f"{sample_name(sample, d)}: slope {rho:.2f}; "
-        f"divided by the first stage {pi:.2f} gives {rho / pi:.2f}"
-    )
-    fig = mortality_scatter(d, "logpgp95", "Log GDP per person, 1995", title, highlight)
-    fig.update_yaxes(range=[6, 10.6])
-    return fig
+The function [`pm.facts.settler_mortality_and_income`](https://quarcs-lab.github.io/pymacro102/facts/settler_mortality_and_income.html) draws the same former
+colonies, now with income on the vertical axis.
 
-reduced_form_figure()
+```python
+pm.facts.settler_mortality_and_income(country="Bolivia").plot()
+```
+
+The next cell divides the slope of this line by the slope of Fig. 3, for the same groups of countries.
+
+```python
+for name, d in groups.items():
+    rho = smf.ols("logpgp95 ~ logem4", data=d).fit().params["logem4"]
+    pi = smf.ols("avexpr ~ logem4", data=d).fit().params["logem4"]
+    print(f"{name}: {rho:.2f} divided by {pi:.2f} gives {rho / pi:.2f}")
 ```
 
 **Source.** Data: Acemoglu, Johnson and Robinson (2001),
@@ -990,19 +733,19 @@ Chart: inspired by Figure 1 in Acemoglu, Johnson and Robinson (2001).
   range of mortality, almost 6 log points, the line predicts an income gap of about 3.3 log points, a factor of
   almost 30.
 - **The ratio is the IV estimate.** Dividing the reduced-form slope by the first-stage slope of Fig. 3 gives
-  $-0.57/-0.61 = 0.94$, equation (7). The title of the chart computes it for each group of countries: 0.94 for all
+  $-0.57/-0.61 = 0.94$, equation (7). The cell below the graph computes it for each group of countries: 0.94 for all
   64, 1.28 without the neo-Europes, 0.58 without Africa.
-- The vertical axis is log income, so the line in the chart is the straight line of the reduced form.
+- Both axes are on a ratio scale, so the line in the graph is the straight line of the reduced form, and its slope is an
+  elasticity: 1 percent more mortality goes with 0.57 percent less income.
 
-**Your turn.** Check equation (7) with the regressions themselves: run the reduced form and the first stage for
-the base sample with `ols_fit`, and divide the two slopes. Then compare the result with
-`iv_fit(base).params["avexpr"]`.
+**Your turn.** Check equation (7) with more decimals: run the reduced form and the first stage for
+the base sample with `smf.ols`, and divide the two slopes. Then compare the result with the two stages of Section G.8.
 
 **Hint.**
 
-`rho = ols_fit("logpgp95 ~ logem4", base).coef()["logem4"]` gives $-0.573$ and
-`pi = ols_fit("avexpr ~ logem4", base).coef()["logem4"]` gives $-0.607$. Their ratio, 0.944, is exactly the 2SLS
-estimate: with one instrument and one endogenous variable, 2SLS **is** this division.
+`rho = smf.ols("logpgp95 ~ logem4", data=base).fit().params["logem4"]` gives $-0.573$ and
+`pi = smf.ols("avexpr ~ logem4", data=base).fit().params["logem4"]` gives $-0.607$. Their ratio, 0.944, is exactly
+the 2SLS estimate: with one instrument and one endogenous variable, 2SLS **is** this division.
 
 ## The 2SLS estimate
 
@@ -1015,27 +758,49 @@ The first stage regresses institutions on the instrument and keeps the fitted va
 on the fitted values.
 
 ```python
-stage1 = ols_fit("avexpr ~ logem4", base)
-by_hand = base.assign(
-    avexpr_hat=stage1.predict()
-)  # the part of institutions the instrument predicts
-stage2 = ols_fit("logpgp95 ~ avexpr_hat", by_hand)
-print(
-    f"first stage:  avexpr = {stage1.coef()['Intercept']:.3f} "
-    f"+ ({stage1.coef()['logem4']:.3f}) x logem4"
-)
-print(
-    f"second stage: logpgp95 = {stage2.coef()['Intercept']:.3f} "
-    f"+ {stage2.coef()['avexpr_hat']:.3f} x avexpr_hat"
-    f"   (standard error {stage2.se()['avexpr_hat']:.3f})"
-)
+stage1 = smf.ols("avexpr ~ logem4", data=base).fit(cov_type="HC1")
+by_hand = base.assign(avexpr_hat=stage1.fittedvalues)   # the part of institutions that the instrument predicts
+stage2 = smf.ols("logpgp95 ~ avexpr_hat", data=by_hand).fit(cov_type="HC1")
+print(f"first stage:  avexpr = {stage1.params['Intercept']:.3f} + ({stage1.params['logem4']:.3f}) x logem4")
+print(f"second stage: logpgp95 = {stage2.params['Intercept']:.3f} + {stage2.params['avexpr_hat']:.3f} x avexpr_hat"
+      f"   (standard error {stage2.bse['avexpr_hat']:.3f})")
 ```
 
 The coefficient, 0.944, is the right one. Its **standard error is not**: the second stage treats the fitted
-values as if they were data, and forgets that they were estimated in the first stage. The IV commands below
-compute the standard error correctly.
+values as if they were data, and forgets that they were estimated in the first stage. So its residuals measure the
+distance of income from a line in the fitted institutions, and not in the true ones.
+
+We can repair this by hand. The next cell moves log income by the coefficient times the gap between true and fitted
+institutions, and runs the second stage again. The coefficient stays the same, and the residuals are now the ones of
+the true institutions. So the standard error is right.
+
+```python
+b = stage2.params["avexpr_hat"]
+by_hand["income_iv"] = by_hand["logpgp95"] - b * (by_hand["avexpr"] - by_hand["avexpr_hat"])
+iv = smf.ols("income_iv ~ avexpr_hat", data=by_hand).fit(cov_type="HC1")
+low, high = iv.conf_int().loc["avexpr_hat"]
+print(f"IV estimate {iv.params['avexpr_hat']:.3f}   (standard error {iv.bse['avexpr_hat']:.3f})")
+print(f"95% confidence interval: {low:.2f} to {high:.2f}")
+```
+
+The IV commands of the next section do all of this in one line.
 
 ### With pyfixest and linearmodels
+
+Two libraries run IV regressions in one command and report the standard errors and tests that economists use:
+
+- **pyfixest** writes a regression as a formula, including IV regressions;
+- **linearmodels** runs IV regressions and reports the tests of instruments that this appendix needs.
+
+They do not come with Colab, so the first cell installs them. It takes a few seconds.
+
+```python
+# Install the two libraries of this section (Colab does not have them)
+%pip install -q --disable-pip-version-check pyfixest linearmodels
+
+import pyfixest as pf                           # regressions as formulas, including IV
+from linearmodels.iv import IV2SLS              # IV regressions with tests of the instrument
+```
 
 pyfixest writes an IV regression as a formula in three parts: the outcome, the exogenous variables (`1`, just a
 constant here), and after a second `|` the endogenous variable with its instrument, `avexpr ~ logem4`.
@@ -1045,8 +810,10 @@ iv_pf = pf.feols("logpgp95 ~ 1 | avexpr ~ logem4", data=base, vcov="HC1")
 iv_pf.tidy().round(3)
 ```
 
+linearmodels takes the same four pieces one after the other.
+
 ```python
-iv_lm = iv_fit(base)
+iv_lm = IV2SLS(base["logpgp95"], base[[]].assign(const=1.0), base[["avexpr"]], base[["logem4"]]).fit(cov_type="robust")
 ci = iv_lm.conf_int().loc["avexpr"]
 print(
     f"pyfixest:     beta = {iv_pf.coef()['avexpr']:.4f}   "
@@ -1057,14 +824,20 @@ print(
     f"(standard error {iv_lm.std_errors['avexpr']:.4f})"
 )
 print(f"95% confidence interval (linearmodels): {ci['lower']:.2f} to {ci['upper']:.2f}")
-print(f"OLS on the same 64 countries: {ols_models[1].coef()['avexpr']:.3f}")
+print(f"OLS on the same 64 countries: {ols['Base sample'].params['avexpr']:.3f}")
 ```
+
+> **Python note.** `IV2SLS(y, exog, endog, instruments)` takes four pieces: the outcome, the **exogenous**
+> variables (the constant and the controls), the **endogenous** variable that needs an instrument, and the
+> instruments. linearmodels does not add a constant by itself, so `base[[]].assign(const=1.0)` makes a table with only a
+> column of ones. `cov_type="robust"` asks for robust standard errors.
 
 **What to notice.**
 
 - The 2SLS estimate is **0.94**, the number of AJR's Table 4. Both libraries agree on it to every decimal.
 - Their standard errors differ slightly, 0.179 and 0.176, because they make slightly different small-sample
-  corrections. Both give a confidence interval of about 0.6 to 1.3, which does not include the OLS estimate.
+  corrections. The first is also the one that we computed by hand. Both give a confidence interval of about 0.6
+  to 1.3, which does not include the OLS estimate.
 - **IV is about 80 percent larger than OLS** (0.94 against 0.52). Section G.9 asks why.
 
 ### Is the instrument strong enough?
@@ -1075,9 +848,9 @@ of thumb (Staiger and Stock 1997) asks for an F above 10. Stock and Yogo (2005) 
 for an instrument whose IV tests are at most a little distorted.
 
 ```python
-print(f"first-stage F (robust, linearmodels):          {first_stage_F(iv_lm):.2f}")
-r2 = iv_lm.first_stage.diagnostics.loc["avexpr", "rsquared"]
-print(f"first-stage R-squared:                          {r2:.2f}")
+first = iv_lm.first_stage.diagnostics.loc["avexpr"]
+print(f"first-stage F (robust, linearmodels):          {first['f.stat']:.2f}")
+print(f"first-stage R-squared:                          {first['rsquared']:.2f}")
 iv_pf.IV_Diag()  # pyfixest computes its IV tests and stores them in the model
 print(f"effective F (Olea and Pflueger 2013, pyfixest): {iv_pf._eff_F:.2f}")
 ```
@@ -1121,84 +894,37 @@ of their Table 4.
 
 **Goal.** See whether the IV estimate survives controls, and how its precision changes.
 
+The next cell runs OLS and the two stages for each set of controls, with the repair of Section G.8. In the second stage,
+the fitted institutions take the place of `avexpr`.
+
 ```python
-CONTROLS = {
-    "None": [],
-    "Latitude": ["lat_abst"],
-    "Continents": ["africa", "asia", "other"],
-    "Latitude and continents": ["lat_abst", "africa", "asia", "other"],
+controls = {
+    "No controls": "",
+    "Latitude": " + lat_abst",
+    "Continents": " + africa + asia + other",
+    "Latitude and continents": " + lat_abst + africa + asia + other",
 }
-
-def estimates_table():
-    """OLS and IV estimates with 95% intervals, for each set of controls."""
-    rows = []
-    for name, controls in CONTROLS.items():
-        ols_m = ols_fit(" + ".join(["logpgp95 ~ avexpr"] + controls), base)
-        iv_m = iv_fit(base, controls)
-        rows.append(
-            {
-                "controls": name,
-                "OLS": ols_m.coef()["avexpr"],
-                "OLS low": ols_m.confint().loc["avexpr", "2.5%"],
-                "OLS high": ols_m.confint().loc["avexpr", "97.5%"],
-                "IV": iv_m.params["avexpr"],
-                "IV low": iv_m.conf_int().loc["avexpr", "lower"],
-                "IV high": iv_m.conf_int().loc["avexpr", "upper"],
-                "first-stage F": first_stage_F(iv_m),
-            }
-        )
-    return pd.DataFrame(rows).set_index("controls")
-
-estimates = estimates_table()
-estimates.round(2)
+estimates = {"OLS": {}, "IV": {}}
+for name, extra in controls.items():
+    estimates["OLS"][name] = smf.ols("logpgp95 ~ avexpr" + extra, data=base).fit(cov_type="HC1")
+    stage1 = smf.ols("avexpr ~ logem4" + extra, data=base).fit(cov_type="HC1")
+    d = base.assign(avexpr=stage1.fittedvalues)
+    b = smf.ols("logpgp95 ~ avexpr" + extra, data=d).fit().params["avexpr"]
+    d["income_iv"] = d["logpgp95"] - b * (base["avexpr"] - d["avexpr"])
+    estimates["IV"][name] = smf.ols("income_iv ~ avexpr" + extra, data=d).fit(cov_type="HC1")
+    print(f"{name}: first-stage F = {stage1.tvalues['logem4'] ** 2:.1f}")
 ```
 
+Given the name of one coefficient, `pm.estimates` draws it for all regressions, with its 95 percent interval.
+
 ```python
-def estimates_trace(e, method, color, controls):
-    """The estimates of one method (OLS or IV) with their 95% intervals."""
-    opacity = []  # the chosen row in full color, the others faded
-    for c in e["controls"]:
-        opacity.append(1.0 if c == controls else 0.25)
-    return go.Scatter(
-        x=e[method],
-        y=e["controls"],
-        mode="markers",
-        name=method,
-        marker=dict(color=color, size=12, opacity=opacity),
-        error_x=dict(
-            type="data",
-            symmetric=False,
-            color=color,
-            array=e[method + " high"] - e[method],
-            arrayminus=e[method] - e[method + " low"],
-        ),
-    )
+pm.estimates(estimates, "avexpr").plot()
 ```
 
-`estimates_figure` draws the two sets of estimates and writes the chosen row's numbers in the title.
+The command [`table`](https://quarcs-lab.github.io/pymacro102/reference/command-table.html) shows the numbers of the graph.
 
 ```python
-def estimates_figure(controls="None"):
-    """Fig. 5: OLS and IV estimates with 95% intervals; the chosen row highlighted."""
-    e = estimates.reset_index()
-    fig = go.Figure()
-    for method, color in [("OLS", RUST), ("IV", BLUE)]:
-        fig.add_trace(estimates_trace(e, method, color, controls))
-    row = estimates.loc[controls]
-    fig.update_layout(
-        title=f"Controls: {controls.lower()}. OLS {row['OLS']:.2f}, IV {row['IV']:.2f} "
-        f"(first-stage F = {row['first-stage F']:.1f})",
-        xaxis=dict(
-            title="Effect of one more point of institutions on log income (95% CI)",
-            range=[-0.2, 2.6],
-            zeroline=True,
-        ),
-        yaxis=dict(title="", autorange="reversed"),
-        legend=dict(orientation="h", y=-0.2),
-    )
-    return fig
-
-estimates_figure()
+pm.estimates(estimates, "avexpr").table()
 ```
 
 **Source.** Data: Acemoglu, Johnson and Robinson (2001),
@@ -1211,7 +937,7 @@ Chart: inspired by Table 4 in Acemoglu, Johnson and Robinson (2001) and Figure 3
 
 - **IV is above OLS with every set of controls:** about 1 against 0.4 to 0.5. The controls barely move the IV
   estimate.
-- **But the IV intervals widen** as controls are added, and the first-stage F statistic falls from about 17 to
+- **But the IV intervals widen** as controls are added, and the first-stage F statistic falls from about 16 to
   about 3. Latitude and the continents are related to mortality, so they absorb part of what the instrument does.
   With all controls, the instrument is weak, and the wide interval should be read, not the point estimate.
 - The OLS intervals stay narrow: OLS is precise in every row. Precision is not the same as being right.
@@ -1221,10 +947,10 @@ IV estimate change? What happens to the first-stage F, and why might it?
 
 **Hint.**
 
-`r = iv_fit(base, ["euro1900"])`, then `r.params["avexpr"]` and `first_stage_F(r)`. The estimate barely moves
-(0.99), but the F statistic drops to about 5, because the share of Europeans in 1900 is one of the links of AJR's chain:
-settlers settled where mortality was low. Controlling for a link of the chain takes away the variation the
-instrument works with.
+Add the line `"Europeans in 1900": " + euro1900",` to `controls`, and run the cells of this figure again. The
+estimate barely moves (0.99), but the F statistic drops to about 5, because the share of Europeans in 1900 is one of
+the links of AJR's chain: settlers settled where mortality was low. Controlling for a link of the chain takes away
+the variation the instrument works with.
 
 ### What the coefficient means
 
@@ -1232,16 +958,12 @@ An estimate of 0.94 means that one more point of protection against expropriatio
 income by $e^{0.94} - 1 \approx 156$ percent. AJR's own example compares Nigeria and Chile:
 
 ```python
-nga = base.loc[base["code"] == "NGA", "avexpr"].iloc[0]
-chl = base.loc[base["code"] == "CHL", "avexpr"].iloc[0]
-beta_iv = iv_lm.params["avexpr"]
-gap = beta_iv * (chl - nga)
-print(
-    f"institutions: Nigeria {nga:.2f}, Chile {chl:.2f}, a gap of {chl - nga:.2f} points"
-)
-print(f"IV:  log income gap {gap:.2f}, a factor of {np.exp(gap):.1f}")
-ols_gap = ols_models[1].coef()["avexpr"] * (chl - nga)
-print(f"OLS: log income gap {ols_gap:.2f}, a factor of {np.exp(ols_gap):.1f}")
+institutions = base.set_index("country")["avexpr"]
+nga, chl = institutions["Nigeria"], institutions["Chile"]
+print(f"institutions: Nigeria {nga:.2f}, Chile {chl:.2f}, a gap of {chl - nga:.2f} points")
+for name, effect in [("IV: ", iv.params["avexpr_hat"]), ("OLS:", ols["Base sample"].params["avexpr"])]:
+    gap = effect * (chl - nga)
+    print(f"{name} log income gap {gap:.2f}, a factor of {np.exp(gap):.1f}")
 ```
 
 If Nigeria had the institutions of Chile, the IV estimate predicts that it would be about 8 to 9 times as rich. The
@@ -1252,7 +974,7 @@ percent of the gap in logs. OLS would predict a factor of about 3.
 causality) and one that pulls it down (measurement error). IV is larger, so the downward pull must be the
 stronger. AJR argue that the index of expropriation risk is a noisy measure of the institutions that matter,
 which are broader and older than an investor rating of 1985–1995. The simulation of Fig. 1 showed exactly this
-pattern in the scenario "Measurement error only".
+pattern with measurement error only.
 
 A second reason is the **local** nature of the IV estimate (Section G.3.3): it is the effect for the former
 colonies whose institutions were shaped by settler mortality. If institutions matter more for them than for the
@@ -1308,8 +1030,8 @@ It comes with [slides](https://carlos-mendez.org/tutorials/python_iv/slides/), a
 - **Test overidentification** (Table 8): with more instruments than endogenous variables (for example settler
   mortality together with the share of Europeans in 1900), the **Hansen J** (or Sargan) test checks whether the
   instruments agree. They do, but agreeing witnesses can share the same mistake.
-- **Stress-test exclusion yourself.** Pick a variable you think could break exclusion, add it to `iv_fit` as a
-  control, and ask whether it is a cause of mortality (a real threat) or a result of institutions (a "bad
+- **Stress-test exclusion yourself.** Pick a variable you think could break exclusion, add it to the `controls` of
+  Fig. 5, and ask whether it is a cause of mortality (a real threat) or a result of institutions (a "bad
   control").
 - **Instrument two variables at once.** In Table 7, AJR instrument both institutions and malaria with four
   instruments. pyfixest does not allow two endogenous variables; linearmodels' `IV2SLS` does, and reports the
@@ -1324,12 +1046,12 @@ examples.
 
 | Error or symptom | What it usually means | What to do |
 |---|---|---|
-| `ModuleNotFoundError: No module named 'pyfixest'` | the install cell was not run in this session | run the first cell of Section G.2 again, then the imports |
-| `KeyError: 'avexpr'` after `.coef()` | the formula names another variable, or misspells one | print `model.coef()` to see the names |
+| `ModuleNotFoundError: No module named 'pyfixest'` | the install cell was not run in this session | run the first cell of *With pyfixest and linearmodels*, Section G.8, again |
+| `KeyError: 'avexpr'` after `.params` | the formula names another variable, or misspells one | print `model.params` to see the names |
 | a regression has fewer countries than expected | rows with a missing value in any variable are dropped | count them with `base[["logpgp95", "lat_abst"]].isna().sum()` |
-| the second stage by hand gives a different standard error | it ignores that the fitted values are estimated | use `pf.feols(... \| avexpr ~ logem4 ...)` or `IV2SLS` for the standard error |
-| `ValueError` from `IV2SLS` about the constant | the exogenous table has no constant, or two | build it with `d[controls].assign(const=1.0)`, as `iv_fit` does |
-| a huge or negative IV estimate | the first stage is weak in that sample | look at `first_stage_F` before the estimate |
+| the second stage by hand gives a different standard error | it ignores that the fitted values are estimated | repair it as in Section G.8, or use `pf.feols(... \| avexpr ~ logem4 ...)` or `IV2SLS` for the standard error |
+| `ValueError` from `IV2SLS` about the constant | the exogenous table has no constant, or two | build it with `base[[]].assign(const=1.0)`, as in Section G.8 |
+| a huge or negative IV estimate | the first stage is weak in that sample | look at the first-stage F statistic before the estimate |
 
 ## Concluding remarks
 
@@ -1341,9 +1063,9 @@ examples.
 - An **instrument** that moves institutions and has no other path to income recovers the slope as the ratio of the
   reduced form to the first stage, equation (7). Two-stage least squares computes the same number. A weak
   instrument makes the answer unreliable (equation 8).
-- With settler mortality as the instrument, AJR's 64 former colonies give an IV estimate of 0.94 (Figs. 3 and 4),
-  80 percent above OLS, with a first-stage F of about 17 and a Wu–Hausman test that rejects that OLS is enough. The
-  estimate survives the controls of Fig. 5, but the instrument weakens with them.
+- With settler mortality as the instrument, AJR's 64 former colonies give an IV estimate of 0.94 (Figs. 3 and 4), 80
+  percent above OLS, with a first-stage F of about 16 to 17 and a Wu–Hausman test that rejects that OLS is enough.
+  The estimate survives the controls of Fig. 5, but the instrument weakens with them.
 - The result rests on the exclusion restriction and on old, partly borrowed mortality data. It is a local effect
   of history-made institutions, and the debate about disease, human capital and data quality is not settled. But it
   is strong evidence that institutions are a fundamental cause of the TFP differences that

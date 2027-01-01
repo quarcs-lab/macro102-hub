@@ -10,9 +10,9 @@ Source: [5. The Solow Growth Model](https://quarcs-lab.github.io/macro102-site/n
   - [Adding population growth](#adding-population-growth)
 - [Model in code](#model-in-code)
   - [Setup](#setup)
-  - [The model as functions](#the-model-as-functions)
+  - [Type the model](#type-the-model)
+  - [The model in one line](#the-model-in-one-line)
   - [Checking the key results](#checking-the-key-results)
-  - [Drawing tools](#drawing-tools)
 - [The Solow diagram and the steady state](#the-solow-diagram-and-the-steady-state)
   - [Fig. 1: The Solow diagram](#fig-1-the-solow-diagram)
   - [Fig. 2: The Solow diagram with output](#fig-2-the-solow-diagram-with-output)
@@ -43,7 +43,7 @@ Source: [5. The Solow Growth Model](https://quarcs-lab.github.io/macro102-site/n
 
 Chapter mind map: Mind map of Chapter 5: The Solow Growth Model. The original overview image is reproduced locally.
 
-[Open AI Notebook](https://colab.research.google.com/github/quarcs-lab/macro102-site/blob/main/notebooks/ch05-the-solow-growth-model.ipynb) [Open Lecture Slides](https://quarcs-lab.github.io/macro102-site/slides/ch05/) [Open Data Apps](https://quarcs-lab.github.io/macro102-site/apps/ch05-data-apps.html) [Open Model Apps](https://quarcs-lab.github.io/macro102-site/apps/ch05-model-apps.html)
+[Open AI Notebook](https://colab.research.google.com/github/quarcs-lab/macro102-site/blob/main/notebooks/ch05-the-solow-growth-model.ipynb) [Open Lecture Slides](https://quarcs-lab.github.io/macro102-site/slides/ch05/) [Open Video Overview](https://quarcs-lab.github.io/macro102-hub/videos.html#chapter-5) [Open AI Podcast](https://quarcs-lab.github.io/macro102-hub/podcasts.html#chapter-5) [Open Data Apps](https://quarcs-lab.github.io/macro102-site/apps/ch05-data-apps.html) [Open Model Apps](https://quarcs-lab.github.io/macro102-site/apps/ch05-model-apps.html) [Open Quiz](https://quarcs-lab.github.io/macro102-site/quizzes/ch05.html) [Open AI Gemini Notebook](https://quarcs-lab.github.io/macro102-hub/tutors.html) [Open Japanese Podcast](https://quarcs-lab.github.io/macro102-site/podcasts/ja/study/chapter-05.html) [Open PWT Snapshots](https://quarcs-lab.github.io/macro102-site/apps/pwt-snapshots.html) [Open GMD Snapshots](https://quarcs-lab.github.io/macro102-site/apps/gmd-snapshots.html)
 
 ## Learning goals
 
@@ -58,7 +58,8 @@ chapter you will be able to:
 - run **experiments**: a higher investment rate, a higher depreciation rate, faster population
   growth, or an earthquake that destroys capital;
 - use the **principle of transition dynamics** to read cross-country data on growth and investment;
-- write short Python functions, draw interactive figures with Plotly, and work with data tables in pandas.
+- type the model as equations in Python, run an experiment with one line of code, and draw real data with
+  **pymacro102**, the Python library of this book.
 
 ## Model overview
 
@@ -76,7 +77,7 @@ Picture **Islandia**, a small imaginary island country. Its people make one all-
 
 1. [The basic Solow model](#the-basic-solow-model): the [assumptions](#assumptions), [solving the model](#solving-the-model) step by step, and [what the model predicts](#what-the-model-predicts).
 2. [Adding population growth](#adding-population-growth): what changes when Islandia's population grows.
-3. [Model in code](#model-in-code): the key results as Python functions, checked with numbers. Every later section reuses these functions.
+3. [Model in code](#model-in-code): the same equations in Python, checked with numbers. Every later section uses them in one line.
 
 **Notation.** A bar over a letter marks a **parameter**: a number we choose from outside the model. Letters without a bar are **endogenous variables**: the model determines them. In the code we simply write `A`, `s`, `d` and `n`.
 
@@ -370,238 +371,167 @@ Now $\bar{n}+\bar{d} = 0.15$, so by equation (9) $y^* = (0.4/0.15)^{1/2} \approx
 
 ## Model in code
 
-Now we turn the Key results into Python. The section has four parts: the setup (folded, because it is the
-same in every chapter), the model as functions, numerical checks of the Key results, and the drawing tools that
-the figures use (folded too). Run its cells once, in order. Every later section of the notebook reuses them.
+The Solow model is ready to use in [pymacro102](https://quarcs-lab.github.io/pymacro102/), the Python library of this book. You do not
+have to write its functions, and you do not have to read them. This chapter only calls them, and it says in a
+sentence or two what each one does.
+
+The first time that a function appears, its name is a link to its own page in the documentation. There you find
+all its options, with examples and live graphs. Read the page when you want to do more than the chapter does, and then come back.
 
 ### Setup
 
-Run the setup cells once, before anything else. They load the Python libraries, give every chart the same look,
-store the address of the chapter's data and define two helpers that only the book website needs. You can use
-the notebook without reading them; open the box if you are curious.
-
-**Show the setup code**
-
-The first cell loads the libraries and sets the look of the charts. Its comments explain each step.
+Run this cell once, before anything else. It installs the library and loads it with the short name `pm`.
 
 ```python
-# Text after a "#" is a comment: Python ignores it, it is there for human readers.
+%pip install -q "git+https://github.com/quarcs-lab/pymacro102@da913d0ebaf4a6d0906b6f71d6a6af66a7dc2011"
 
-# Step 1: load the libraries. `import` loads a library, a toolbox written by
-# other people, and `as np` gives it a short nickname, so the code stays short.
-import numpy as np                              # numbers and arrays
-import pandas as pd                             # data tables
-import plotly.express as px                     # quick charts from data tables
-import plotly.graph_objects as go               # charts built piece by piece
-import plotly.io as pio                         # settings shared by every chart
-from plotly.subplots import make_subplots       # several panels in one figure
-# sliders and buttons for the interactive figures
-
-# Step 2: one light blue/green look for every chart
-BLUE, TEAL, GREEN, GRAY = "#16528c", "#008070", "#7fb23a", "#8a96a3"
-pio.templates.default = "plotly_white"
-# the same chart size in Colab and on the website
-px.defaults.color_discrete_sequence = [BLUE, TEAL, GREEN, "#5aa0d8", "#0b4f47"]
-
-# Step 3, Colab only: let Plotly charts appear inside the interactive widgets.
-# `try` runs the indented lines; if the import fails (we are not in Colab),
-# `except` skips them.
-try:
-    import google.colab
-    google.colab.output.enable_custom_widget_manager()
-except ImportError:
-    pass                                        # not running in Colab: nothing to do
-
-# Step 4: the data files of this chapter live in the book's GitHub repository
-DATA_URL = "https://raw.githubusercontent.com/quarcs-lab/macro102-site/main/data/ch05/"
+import numpy as np              # numbers
+import pandas as pd             # data tables
+import pymacro102 as pm         # the models, the data and the figures of this book
 ```
 
-The website cannot run Python, so each interactive figure also gets a version with a precomputed slider. The next
-two helpers build those versions. Run them and move on.
+### Type the model
 
-Controls mentioned in this section are available in the linked online notebook or website; this Markdown contains static views.
-
-### The model as functions
-
-Two Key results hold the whole model: the production function, equation (1), and the steady state, equations
-(3), (4) and (9). We write each one as a Python *function*: a named recipe that takes inputs and gives back a
-result. The first function is output per person.
+Python can read the Solow model almost as we write it on paper. The function [`pm.learn.solow`](https://quarcs-lab.github.io/pymacro102/reference/learn-solow.html)
+takes the model as text: first the numbers of Islandia, and then equations (1) and (2). A space means "times", `^` means
+"to the power of", and `Δ` means "change". The command [`check`](https://quarcs-lab.github.io/pymacro102/reference/command-check.html) then compares your
+equations with the model of the book.
 
 ```python
-# `def` creates a function. Its inputs are the arguments in parentheses.
-# `A=1.0` gives A a default value, used whenever we do not pass one.
-# The text in triple quotes describes the function.
-def output(k, A=1.0):
-    """Output per person, from the production function.
+islandia = pm.learn.solow("""
+s  = 0.4              # investment rate
+d  = 0.1              # depreciation rate
+A  = 1                # productivity
+k0 = 2.7              # capital per person in year 0
 
-    Equation (1):  y = A k^(1/3)
-
-    Arguments
-        k : capital per person
-        A : productivity, A-bar (1 unless we pass another value)
-    Returns
-        output per person, y
-    """
-    # `return` gives back the result; `**` means "to the power of"
-    return A * k ** (1 / 3)
+y  = A k^(1/3)        # equation (1): output per person
+Δk = s y - d k        # equation (2): the change in capital per person
+""")
+islandia.check()
 ```
 
-The steady state is where investment just covers depreciation. Solving equation (2) for that point gives $k^*$,
-and putting $k^*$ into the production function gives $y^*$. The argument `n` is population growth, which adds to
-depreciation (equation 9). It is 0 unless we pass another value, so the same functions serve the basic model and
-the model with population growth in Fig. 11.
+**Saved notebook output**
+
+```text
+✓ y = 1.39. Your equation is right, also with other numbers.
+✓ Δk = 0.287. Your equation is right, also with other numbers.
+```
+
+The command [`steps`](https://quarcs-lab.github.io/pymacro102/reference/command-steps.html) puts the numbers into your equations, one line for each. At $k_0 = 2.7$,
+investment is larger than depreciation, so capital per person grows.
 
 ```python
-def steady_state_k(s, d, A=1.0, n=0.0):
-    """Steady-state capital per person, k*.
-
-    Equation (3), or (9) with population growth:  k* = (s A / (n + d))^(3/2)
-
-    Arguments
-        s : investment rate, s-bar
-        d : depreciation rate, d-bar
-        A : productivity, A-bar
-        n : population growth rate, n-bar (0 in the basic model)
-    Returns
-        steady-state capital per person, k*
-    """
-    # investment s A k^(1/3) equals (n + d) k exactly at k*; solving for k gives:
-    return (s * A / (n + d)) ** (3 / 2)
-
-
-def steady_state_y(s, d, A=1.0, n=0.0):
-    """Steady-state output per person, y*.
-
-    Equation (4), or (9) with population growth:  y* = A^(3/2) (s / (n + d))^(1/2)
-
-    Arguments
-        s : investment rate, s-bar
-        d : depreciation rate, d-bar
-        A : productivity, A-bar
-        n : population growth rate, n-bar (0 in the basic model)
-    Returns
-        steady-state output per person, y*
-    """
-    # the same as output(steady_state_k(s, d, A, n), A), written as one formula
-    return A ** (3 / 2) * (s / (n + d)) ** (1 / 2)
+islandia.steps()
 ```
+
+**Saved notebook output**
+
+```text
+y = A k^(1/3) = 1 × 2.7^(1/3) = 1.39              # equation (1): output per person
+Δk = s y − d k = 0.4 × 1.39 − 0.1 × 2.7 = 0.287   # equation (2): the change in capital per person
+```
+
+**Your turn.** Change the exponent of equation (1) to `1/2`, and run both cells again. What does `check` tell you?
+
+### The model in one line
+
+You do not need to type the equations every time. The function [`pm.solow`](https://quarcs-lab.github.io/pymacro102/reference/solow.html) opens the same model in one
+line, with the values of Islandia. Without a `k0`, the economy starts in its steady state. The command
+[`table`](https://quarcs-lab.github.io/pymacro102/reference/command-table.html) shows all its numbers: the parameters, year 0, and the steady state of equations (3) to (5).
+
+```python
+pm.solow().table()
+```
+
+**Saved notebook output**
+
+Table: Islandia
+
+| Symbol | Meaning | Value |
+| --- | --- | --- |
+| s | investment rate | 0.4 |
+| d | depreciation rate | 0.1 |
+| A | productivity | 1 |
+| k | capital per person | 8 |
+| y | output per person | 2 |
+| c | consumption per person | 1.2 |
+| Δk | net investment, the change in capital per person | 0 |
+| g\_k | growth rate of capital per person | 0 |
+| k\* | capital per person in the steady state | 8 |
+| y\* | output per person in the steady state | 2 |
+| c\* | consumption per person in the steady state | 1.2 |
+| KY\* | capital-output ratio in the steady state | 4 |
+| r\* | real interest rate in the steady state: marginal product of capital, before depreciation | 0.0833 |
+
+To change a parameter, write it in the parentheses, such as `pm.solow(s=0.6)`. To take a single number, write its
+letter in square brackets, such as `pm.solow()["k*"]`.
 
 ### Checking the key results
 
-The formulas came from algebra. Now we check them with numbers, one Key result at a time, using Islandia's
-values $\bar{s}=0.4$, $\bar{d}=0.1$ and $\bar{A}=1$. First the steady state itself: the formula for $y^*$ and the
-production function applied to $k^*$ must give the same number, and so must both sides of equation (5).
+The formulas came from algebra. Now we check them with numbers, one Key result at a time, using the values of Islandia,
+$\bar{s}=0.4$, $\bar{d}=0.1$ and $\bar{A}=1$.
+
+**Check 1: Islandia really converges to $k^*$.** We start Islandia with very few tools. The command
+[`simulate`](https://quarcs-lab.github.io/pymacro102/reference/command-simulate.html) applies equation (2) one year at a time. After 300 years, capital should be at the
+$k^* = 8$ of the formula.
 
 ```python
-# Islandia's steady state, from equation (3) and then equation (1)
-k_star = steady_state_k(s=0.4, d=0.1)
-y_star = output(k_star)
-
-# An f-string, f"... {value:.2f}", puts a value into the text;
-# ":.2f" means "two decimals".
-print(f"Steady-state capital per person k* = {k_star:.2f}")
-print(f"Steady-state output per person  y* = {y_star:.2f}")
-# equation (4) must give the same y* as the line above
-print(f"Check with equation (4):        y* = {steady_state_y(s=0.4, d=0.1):.2f}")
-# consumption is what is not invested, c* = (1 - s) y*
-print(f"Consumption per person          c* = {(1 - 0.4) * y_star:.2f}")
-# both sides of equation (5), K/Y = s/d
-print(f"Capital-output ratio, eq. (5): k*/y* = {k_star / y_star:.2f}   and s/d = {0.4 / 0.1:.2f}")
-print(f"Real interest rate (1/3)(d/s):   r* = {100 * 0.1 / (3 * 0.4):.1f}%")
+pm.solow(k0=0.1).simulate(years=300).table(every=50)
 ```
 
 **Saved notebook output**
 
-```text
-Steady-state capital per person k* = 8.00
-Steady-state output per person  y* = 2.00
-Check with equation (4):        y* = 2.00
-Consumption per person          c* = 1.20
-Capital-output ratio, eq. (5): k*/y* = 4.00   and s/d = 4.00
-Real interest rate (1/3)(d/s):   r* = 8.3%
-```
+Table: Islandia, 300 years
 
-**Check 1: Islandia really converges to $k^*$.** We start Islandia with very few tools and apply equation (2)
-for 300 years, one year at a time. Capital should approach the $k^*$ of the formula.
+| Year | k (capital per person) | y (output per person) | c (consumption per person) | Δk (net investment, the change in capital per person) | g\_k (growth rate of capital per person) |
+| --- | --- | --- | --- | --- | --- |
+| 0 | 0.10 | 0.46 | 0.28 | 0.176 | 1.76 |
+| 50 | 7.62 | 1.97 | 1.18 | 0.025 | 0.00 |
+| 100 | 7.99 | 2.00 | 1.20 | 0.001 | 0.00 |
+| 150 | 8.00 | 2.00 | 1.20 | 0.000 | 0.00 |
+| 200 | 8.00 | 2.00 | 1.20 | 0.000 | 0.00 |
+| 250 | 8.00 | 2.00 | 1.20 | 0.000 | 0.00 |
+| 300 | 8.00 | 2.00 | 1.20 | 0.000 | 0.00 |
 
-```python
-# Step 1: start far below the steady state
-k = 1.0
-
-# Step 2: apply equation (2) once a year. `range(300)` counts 0, 1, ..., 299,
-# so the `for` loop runs its indented lines 300 times.
-# `if year in (10, 50, 100)` is true only in those years.
-for year in range(300):
-    if year in (10, 50, 100):
-        print(f"Year {year:3d}: k = {k:.3f}")
-    # new k = old k + investment - depreciation
-    k = k + 0.4 * output(k) - 0.1 * k
-
-# Step 3: compare the end point with the formula
-print(f"Year 300: k = {k:.3f}   (formula: k* = {steady_state_k(s=0.4, d=0.1):.3f})")
-```
-
-**Saved notebook output**
-
-```text
-Year  10: k = 3.883
-Year  50: k = 7.709
-Year 100: k = 7.991
-Year 300: k = 8.000   (formula: k* = 8.000)
-```
+The table shows one year of 50. With every=1, it shows all of them.
 
 **Check 2: the elasticities.** We raise each parameter by 1 percent and see by what percentage $y^*$ changes.
 The comparative-statics table predicts $+0.5\%$ for $\bar{s}$, $+1.5\%$ for $\bar{A}$ and $-0.5\%$ for $\bar{d}$.
 
 ```python
-# Step 1: y* at Islandia's values
-base = steady_state_y(s=0.4, d=0.1, A=1.0)
-
-# Step 2: y* with one parameter 1% higher, relative to the base (0.005 = 0.5%)
-change_s = steady_state_y(s=0.4 * 1.01, d=0.1, A=1.0) / base - 1
-change_A = steady_state_y(s=0.4, d=0.1, A=1.0 * 1.01) / base - 1
-change_d = steady_state_y(s=0.4, d=0.1 * 1.01, A=1.0) / base - 1
-
-# Step 3: show them in percent; ":+.3f" shows the sign and three decimals
-print(f"1% higher s: y* changes by {100 * change_s:+.3f}%")
-print(f"1% higher A: y* changes by {100 * change_A:+.3f}%")
-print(f"1% higher d: y* changes by {100 * change_d:+.3f}%")
+before = pm.solow()["y*"]
+print(f"s up 1%: y* changes by {100 * (pm.solow(s=0.404)['y*'] / before - 1):+.3f}%")
+print(f"A up 1%: y* changes by {100 * (pm.solow(A=1.01)['y*'] / before - 1):+.3f}%")
+print(f"d up 1%: y* changes by {100 * (pm.solow(d=0.101)['y*'] / before - 1):+.3f}%")
 ```
 
 **Saved notebook output**
 
 ```text
-1% higher s: y* changes by +0.499%
-1% higher A: y* changes by +1.504%
-1% higher d: y* changes by -0.496%
+s up 1%: y* changes by +0.499%
+A up 1%: y* changes by +1.504%
+d up 1%: y* changes by -0.496%
 ```
 
 The answers are close to 0.5, 1.5 and −0.5 but not exact. An elasticity describes very small changes, and
 1 percent is small but not zero.
 
 **Check 3: the speed of transition.** Equation (6) says that the growth rate of capital depends only on how far
-$k_t$ is from $k^*$. We compare it with the growth rate computed directly from equation (2). The 50 percent row is
+$k_t$ is from $k^*$. We compare it with `g_k`, the growth rate that the model computes from equation (2). The 50 percent row is
 Islandia right after the storm in *What the model predicts*.
 
 ```python
-# Islandia's steady state, the benchmark for "how far from k*"
-k_star = steady_state_k(s=0.4, d=0.1)
-
-# For capital at 50%, 95% and 150% of the steady state, compute the growth
-# rate of k in two ways; ":.0%" shows a share as a percentage
-for share in (0.5, 0.95, 1.5):
-    k = share * k_star
-    direct = (0.4 * output(k) - 0.1 * k) / k        # equation (2): net investment / k
-    formula = 0.1 * ((k_star / k) ** (2 / 3) - 1)   # equation (6)
-    print(f"k = {share:.0%} of k*: growth of k = {100 * direct:+.2f}% (direct), {100 * formula:+.2f}% (eq. 6)")
+for share in (0.50, 0.95, 1.50):                            # capital, as a share of k* = 8
+    formula = 0.1 * ((1 / share) ** (2 / 3) - 1)            # equation (6)
+    print(f"k at {share:.0%} of k*: equation (2) {pm.solow(k0=8 * share)['g_k']:+.2%}, equation (6) {formula:+.2%}")
 ```
 
 **Saved notebook output**
 
 ```text
-k = 50% of k*: growth of k = +5.87% (direct), +5.87% (eq. 6)
-k = 95% of k*: growth of k = +0.35% (direct), +0.35% (eq. 6)
-k = 150% of k*: growth of k = -2.37% (direct), -2.37% (eq. 6)
+k at 50% of k*: equation (2) +5.87%, equation (6) +5.87%
+k at 95% of k*: equation (2) +0.35%, equation (6) +0.35%
+k at 150% of k*: equation (2) -2.37%, equation (6) -2.37%
 ```
 
 **Check 4: population growth.** With $\bar{n} = 0.02$ and $\bar{d} = 0.08$, equation (9) gives the same steady
@@ -609,122 +539,15 @@ state as $\bar{n} = 0$ and $\bar{d} = 0.1$, because only $\bar{n}+\bar{d}$ matte
 3 percent, should lower $y^*$ by about 5 percent.
 
 ```python
-# y* with 2% and with 3% population growth (equation 9); n + d is 0.10 and then 0.11
-y_n2 = steady_state_y(s=0.4, d=0.08, n=0.02)
-y_n3 = steady_state_y(s=0.4, d=0.08, n=0.03)
-print(f"n = 2%: y* = {y_n2:.3f}")
-print(f"n = 3%: y* = {y_n3:.3f}   ({100 * (y_n3 / y_n2 - 1):+.1f}%)")
+print(f"y* with n = 2%: {pm.solow(n=0.02, d=0.08)['y*']:.3f}")
+print(f"y* with n = 3%: {pm.solow(n=0.03, d=0.08)['y*']:.3f}")
 ```
 
 **Saved notebook output**
 
 ```text
-n = 2%: y* = 2.000
-n = 3%: y* = 1.907   (-4.7%)
-```
-
-### Drawing tools
-
-The Solow diagrams of the figures share four small tools: one draws a curve and writes its name on the plot, one
-draws an arrow along the capital axis, and two set up the axes. Run them and move on, or open the box to see how
-they work.
-
-**Show the drawing tools**
-
-As in the textbook, every curve of a Solow diagram carries its name on the plot, right after its last point
-inside the axes, so the diagrams need no legend. `add_curve` draws one curve and writes its name. If the name of
-another curve already sits close by, it leaves the name out, so that two names never overlap.
-
-```python
-def add_curve(fig, k, y, label, color, y_max, dash="solid", row=None, col=None):
-    """Draw one curve of a Solow diagram and write its name at its last point inside the axes.
-
-    Arguments
-        fig      : the figure to draw on
-        k, y     : the points of the curve (arrays)
-        label    : the curve's name, e.g. "Investment, s·y"
-        color    : its color, e.g. TEAL
-        y_max    : the top of the vertical axis
-        dash     : "solid" or "dash"
-        row, col : the panel to draw in (only for figures with two panels, Figs. 5 and 7)
-    """
-    # Step 1: keep the part of the curve below the top of the axes. `y <= y_max`
-    # gives True or False for each point; `k[inside]` keeps the points where it is True.
-    inside = y <= y_max
-    fig.add_trace(go.Scatter(x=k[inside], y=y[inside], name=label, mode="lines",
-                             line=dict(color=color, width=3, dash=dash)), row=row, col=col)
-    # [-1] is the last element: the last point inside the axes
-    k_end, y_end = k[inside][-1], y[inside][-1]
-
-    # Step 2: is another name already close by? (`abs` is the absolute value)
-    for old in fig.layout.annotations:
-        if old.showarrow is False and old.xref != "paper":
-            if abs(old.y - y_end) < y_max / 12 and abs(old.x - k_end) < k[-1] / 3:
-                # yes: a bare `return` leaves the function early, without a name
-                return
-
-    # Step 3: write the name right after the curve's last point: level with it when
-    # the curve reaches the right edge, just below the top if it leaves through the top
-    if inside[-1]:
-        anchor = "middle"
-    else:
-        anchor = "top"
-    fig.add_annotation(x=k_end, y=y_end, text=label, showarrow=False, xanchor="left", yanchor=anchor,
-                       xshift=5, font=dict(color=color, size=13), row=row, col=col)
-```
-
-`add_arrow` shows where capital moves: from a starting point toward the steady state.
-
-```python
-def add_arrow(fig, k_from, k_to, height):
-    """Draw an arrow along the k-axis from k_from to k_to (none if the two are the same).
-
-    Arguments
-        fig    : the figure to draw on
-        k_from : where capital starts
-        k_to   : where capital goes
-        height : the height of the arrow on the vertical axis
-    """
-    # draw it only if the two points are visibly apart
-    if abs(k_to - k_from) > 0.1:
-        fig.add_annotation(x=k_to, y=height, ax=k_from, ay=height, xref="x", yref="y", axref="x", ayref="y",
-                           showarrow=True, arrowhead=3, arrowwidth=2, arrowcolor=GREEN)
-```
-
-The axes of each diagram are fixed, so that you can see the curves move. Only when an extreme slider setting
-would push a steady state off the chart does `axis_end` widen an axis, by doubling it until the point fits.
-
-Controls mentioned in this section are available in the linked online notebook or website; this Markdown contains static views.
-
-```python
-def axis_end(top, end):
-    """The end of a fixed axis, doubled until the highest point fits on the chart.
-
-    Arguments
-        top : the highest point to show, e.g. k*
-        end : the usual end of the axis
-    Returns
-        the end of the axis: `end`, or a doubled value if `top` would fall off
-    """
-    # a `while` loop repeats as long as its condition is true: here, as long as
-    # the point would fall off the chart, double the axis
-    while top > 0.95 * end:
-        end = 2 * end
-    return end
-
-
-def k_axis(k_end):
-    """The k-axis of a Solow diagram, from 0 to k_end, with round ticks and none at 0 (the corner).
-
-    Arguments
-        k_end : the end of the axis (from axis_end)
-    Returns
-        the axis settings, for fig.update_layout(xaxis=...)
-    """
-    # `//` divides and drops the remainder; ticks 5 apart on the usual axis, 0 to 20
-    step = 5 * (k_end // 20)
-    # list(range(5, 21, 5)) is [5, 10, 15, 20], the ticks of the usual axis
-    return dict(title="Capital per person, k", range=[0, k_end], tickvals=list(range(step, k_end + 1, step)))
+y* with n = 2%: 2.000
+y* with n = 3%: 1.907
 ```
 
 ## The Solow diagram and the steady state
@@ -742,123 +565,30 @@ The Solow diagram plots the two parts of equation (2) against capital per person
 
 When investment is above depreciation, net investment is positive, so capital grows. When it is
 below, capital shrinks. Where the two cross, capital stops changing: that point is the steady state $k^*$.
-In the figure, the green bar at a starting point $k_0$ is net investment, the gap between the two curves, and
-the green arrow on the horizontal axis shows where capital moves.
+In the figure, the thick bar at the starting point $k_0$ is net investment, the gap between the two curves.
 
-First we compute the two numbers the figure reports. `solow_point` finds the steady state $k^*$ and the net
-investment at the starting point $k_0$: the height of the green bar.
-
-```python
-def solow_point(s, d, A, k0):
-    """The steady state, and net investment at a starting point (Fig. 1).
-
-    Equations (3) and (2):  k* = (s A / d)^(3/2),  net investment = s A k0^(1/3) - d k0
-
-    Arguments
-        s  : investment rate, s-bar
-        d  : depreciation rate, d-bar
-        A  : productivity, A-bar
-        k0 : starting capital per person, k0
-    Returns
-        k_star : steady-state capital per person, k*
-        net    : net investment at k0 (positive: capital grows; negative: it shrinks)
-    """
-    k_star = steady_state_k(s, d, A)
-    # investment minus depreciation at k0: the change in capital, equation (2)
-    net = s * output(k0, A) - d * k0
-    return k_star, net
-```
+The command [`plot`](https://quarcs-lab.github.io/pymacro102/reference/command-plot.html) draws the diagram. Beside it stands the path of output per person, year by year.
+Move the sliders and watch where the curves cross. Then press **Play** to follow the economy.
 
 ```python
-def solow_diagram(s=0.4, d=0.1, A=1.0, k0=2.7):
-    """The Solow diagram: investment s*y and depreciation d*k against k.
-
-    Draws Fig. 1 (adapted from Fig. 5.1 in Jones), with the net investment bar at k0
-    and an arrow that shows where capital moves.
-
-    Arguments
-        s  : investment rate, s-bar
-        d  : depreciation rate, d-bar
-        A  : productivity, A-bar
-        k0 : starting capital per person, k0
-    Returns
-        a Plotly figure
-    """
-    # Step 1: the numbers of the figure (solow_point)
-    k_star, net = solow_point(s, d, A, k0)
-    # rounded for the title; + 0.0 turns "-0.000" into "0.000"
-    net = round(net, 3) + 0.0
-
-    # Step 2: fixed axes, so that you can see the curves move when a parameter
-    # changes. 0 to 20, wider only when k* would fall off the chart
-    k_end = axis_end(k_star, 20)
-    # `np.linspace(0, k_end, 200)`: 200 evenly spaced values of k from 0 to k_end,
-    # the points at which we draw the curves
-    k = np.linspace(0, k_end, 200)
-    # the top of the vertical axis, higher only when needed
-    y_max = axis_end(d * max(k0, k_star), 2.2)
-
-    # Step 3: `go.Figure()` starts an empty chart, and each `add_trace` adds one
-    # curve or set of points (`add_curve` calls it and writes the curve's name)
-    fig = go.Figure()
-    add_curve(fig, k, s * output(k, A), "Investment, s·y", TEAL, y_max)
-    add_curve(fig, k, d * k, "Depreciation, d·k", BLUE, y_max)
-    # the green bar: net investment at k0, from d*k0 up to s*y0
-    fig.add_trace(
-        go.Scatter(
-            x=[k0, k0],
-            y=[d * k0, s * output(k0, A)],
-            name="Net investment at k0",
-            mode="lines",
-            line=dict(color=GREEN, width=5),
-        )
-    )
-    # the steady state: a black dot labeled k*
-    fig.add_trace(
-        go.Scatter(
-            x=[k_star],
-            y=[d * k_star],
-            name="Steady state",
-            mode="markers+text",
-            text=["k*"],
-            textposition="top left",
-            marker=dict(color="black", size=11),
-        )
-    )
-    # an arrow on the k-axis (`add_arrow` draws it with `add_annotation`, which
-    # writes a piece of text or an arrow on the chart): from k0 toward k*
-    add_arrow(fig, k0, k_star, 0.05)
-
-    # Step 4: the title reports k* and net investment at k0
-    fig.update_layout(
-        title=f"k* = {k_star:.2f}   |   net investment at k0 = {k0:.1f}: {net:+.3f}",
-        xaxis=k_axis(k_end),
-        yaxis=dict(title="Investment and depreciation", range=[0, y_max]),
-        showlegend=False,
-        margin=dict(r=150),            # room on the right for the curve names
-    )
-    return fig
+pm.solow(k0=2.7).plot()
 ```
 
-Now the interactive version. Move the sliders and watch where the curves cross.
+![The Solow diagram: capital starts at 2.7, investment is above depreciation, and capital grows to the steady state of 8; on the right, the path of output.](https://quarcs-lab.github.io/macro102-hub/ai/img/ch05/ch05-fig01-the-solow-diagram.webp)
 
-![Static view: k* = 8.00   |   net investment at k0 = 2.7: +0.287](https://quarcs-lab.github.io/macro102-hub/ai/img/ch05/ch05-fig01-solow-diagram.webp)
-
-Static view: k* = 8.00   |   net investment at k0 = 2.7: +0.287. Horizontal axis: Capital per person, k; Vertical axis: Investment and depreciation. Visible series: Investment, s·y, Depreciation, d·k, Net investment at k0, Steady state. The image preserves the saved/default curves, scales, labels and annotations; controls are available only in the online notebook or website.
-
-[Online chapter and interactive activities](https://quarcs-lab.github.io/macro102-site/notebooks/ch05-the-solow-growth-model.html)
+Static view: The Solow diagram of Islandia. Year 0: investment adds 0.557 to capital per person, and depreciation takes away 0.27. Net investment is 0.287, so capital per person grows. Press Play to follow the transition. Then raise s: does output per person grow forever? Left panel: Investment and depreciation (vertical axis) against Capital per person, k (horizontal axis). Right panel: Output per person, y (vertical axis) against Year (horizontal axis). The blue curve is investment. The black line is depreciation. The blue curve and the black line cross at the steady state, k\*. The [page on the web](https://quarcs-lab.github.io/macro102-site/notebooks/ch05-the-solow-growth-model.html#fig.-1-the-solow-diagram) has live sliders for s (investment rate), d (depreciation rate), A (productivity), and k0 (capital per person in year 0) and a Play button that moves the years.
 
 **Source.** Adapted from Fig. 5.1 in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)
 
 **What to notice.**
 
-- At $k_0 = 2.7$ the green bar points up: investment exceeds depreciation, so capital rises toward $k^* = 8$.
-- Drag $k_0$ above $k^*$ and the net investment becomes negative, so capital falls back toward $k^*$.
+- At $k_0 = 2.7$ investment is above depreciation, so capital rises toward $k^* = 8$.
+- Drag $k_0$ above 8: net investment becomes negative, so capital falls back toward $k^*$.
 - Raising $\bar{s}$ or $\bar{A}$ lifts the investment curve and moves $k^*$ to the right. Raising $\bar{d}$ makes the
   depreciation line steeper and moves $k^*$ to the left.
 
 **Your turn.** Find a combination of $\bar{s}$ and $\bar{d}$ that gives exactly the same $k^*$ as the
-default ($k^*=8$). Then check your answer with `steady_state_k` in the empty cell below.
+default ($k^*=8$). Then check your answer in the empty cell below with `pm.solow(s=..., d=...)["k*"]`.
 
 **Hint**
 
@@ -872,109 +602,25 @@ consumption in the steady state.
 Every unit of output is either consumed or invested. So consumption per person is the gap
 between the output curve and the investment curve: $c = y - \bar{s}y = (1-\bar{s})\,y$.
 
-Again we compute first. `steady_state_uses` gives the steady state and splits $y^*$ into its two uses:
-investment $\bar{s}y^*$ and consumption $c^* = (1-\bar{s})\,y^*$.
+The same command draws this figure when you give it the name `"output"`.
 
 ```python
-def steady_state_uses(s, d, A):
-    """The steady state, and the two uses of its output (Fig. 2).
-
-    Equations (3) and (1), then y* = s y* + c*:  consumption c* = (1 - s) y*
-
-    Arguments
-        s : investment rate, s-bar
-        d : depreciation rate, d-bar
-        A : productivity, A-bar
-    Returns
-        k_star, y_star : steady-state capital and output per person, k* and y*
-        i_star, c_star : steady-state investment and consumption per person
-    """
-    # the steady state, equations (3) and (1)
-    k_star = steady_state_k(s, d, A)
-    y_star = output(k_star, A)
-    # every unit of output is either invested or consumed
-    i_star = s * y_star
-    c_star = (1 - s) * y_star
-    return k_star, y_star, i_star, c_star
+pm.solow().plot("output")
 ```
 
-```python
-def solow_with_output(s=0.4, d=0.1, A=1.0):
-    """The Solow diagram with output: y, s*y and d*k, with consumption at k*.
+![The Solow diagram with output: in the steady state output is 2, and the vertical bar is the consumption of 1.2.](https://quarcs-lab.github.io/macro102-hub/ai/img/ch05/ch05-fig02-the-solow-diagram-with-output.webp)
 
-    Draws Fig. 2 (adapted from Fig. 5.2 in Jones).
-
-    Arguments
-        s : investment rate, s-bar
-        d : depreciation rate, d-bar
-        A : productivity, A-bar
-    Returns
-        a Plotly figure
-    """
-    # Step 1: the numbers of the figure (steady_state_uses)
-    k_star, y_star, i_star, c_star = steady_state_uses(s, d, A)
-
-    # Step 2: fixed axes. 0 to 20, wider only when k* would fall off the chart
-    k_end = axis_end(k_star, 20)
-    k = np.linspace(0, k_end, 200)
-    # 0 to 3, higher only when y* would fall off the chart
-    y_max = axis_end(y_star, 3.0)
-
-    # Step 3: the three curves
-    fig = go.Figure()
-    add_curve(fig, k, output(k, A), "Output, y", GREEN, y_max)
-    add_curve(fig, k, s * output(k, A), "Investment, s·y", TEAL, y_max)
-    add_curve(fig, k, d * k, "Depreciation, d·k", BLUE, y_max)
-
-    # Step 4: consumption in the steady state: the black bar from s*y* up to y*
-    fig.add_trace(
-        go.Scatter(
-            x=[k_star, k_star],
-            y=[s * y_star, y_star],
-            name="Consumption, c*",
-            mode="lines+markers",
-            line=dict(color="black", width=4),
-        )
-    )
-    # its label, halfway up the bar
-    fig.add_annotation(
-        x=k_star,
-        y=(1 + s) / 2 * y_star,
-        text="c*",
-        showarrow=False,
-        xanchor="left",
-        xshift=6,
-    )
-
-    # Step 5: the title reports y* and its two uses
-    fig.update_layout(
-        title=(
-            f"y* = {y_star:.2f}   investment = {i_star:.2f}   "
-            f"consumption c* = {c_star:.2f}"
-        ),
-        xaxis=k_axis(k_end),
-        yaxis=dict(title="Output, investment, depreciation", range=[0, y_max]),
-        showlegend=False,
-        margin=dict(r=150),            # room on the right for the curve names
-    )
-    return fig
-```
-
-![Static view: y* = 2.00   investment = 0.80   consumption c* = 1.20](https://quarcs-lab.github.io/macro102-hub/ai/img/ch05/ch05-fig02-solow-output-and-consumption.webp)
-
-Static view: y* = 2.00   investment = 0.80   consumption c* = 1.20. Horizontal axis: Capital per person, k; Vertical axis: Output, investment, depreciation. Visible series: Output, y, Investment, s·y, Depreciation, d·k, Consumption, c*. The image preserves the saved/default curves, scales, labels and annotations; controls are available only in the online notebook or website.
-
-[Online chapter and interactive activities](https://quarcs-lab.github.io/macro102-site/notebooks/ch05-the-solow-growth-model.html)
+Static view: The Solow diagram with output, Islandia. In the steady state, output per person is 2. Investment uses 0.8 of it, and people consume 1.2. Raise s step by step. Output rises, but does consumption also rise? Horizontal axis: Capital per person, k. Vertical axis: Output and its uses, per person. The three curves are output, investment, and depreciation. The thick bar is consumption in the steady state, c\*. The [page on the web](https://quarcs-lab.github.io/macro102-site/notebooks/ch05-the-solow-growth-model.html#fig.-2-the-solow-diagram-with-output) has live sliders for s (investment rate), d (depreciation rate), and A (productivity).
 
 **Source.** Adapted from Fig. 5.2 in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)
 
 **What to notice.**
 
-- The black bar $c^*$ is steady-state consumption. A higher $\bar{s}$ raises $y^*$, but it also means a larger share of output is invested rather than consumed.
+- The thick bar $c^*$ is steady-state consumption. A higher $\bar{s}$ raises $y^*$, but it also means a larger share of output is invested rather than consumed.
 - Productivity $\bar{A}$ moves *both* the output curve and the investment curve. That is why it has such a large effect on $y^*$: the exponent on $\bar{A}$ in equation (4) is $3/2$.
 
-**Your turn.** Move the investment rate up step by step from 0.1 and watch the consumption readout in the
-title. Which investment rate gives the *highest* steady-state consumption?
+**Your turn.** Move the investment rate up step by step from 0.1, and read consumption in the sentence above the
+graph. Which investment rate gives the *highest* steady-state consumption?
 
 **Hint**
 
@@ -982,11 +628,11 @@ Consumption is $(1-\bar{s})\,y^*$. When $\bar{s}$ is small, $y^*$ is small. When
 left to consume. The best value lies in between, and with an exponent of $1/3$ on capital you can
 find it on the slider.
 
-Controls mentioned in this section are available in the linked online notebook or website; this Markdown contains static views.
-
 ## Does the model fit the data?
 
 The steady state makes a simple prediction about capital and investment across countries. Here we check it with the Penn World Table.
+
+**Explore the long record.** Open the [GMD Snapshots](https://quarcs-lab.github.io/macro102-site/apps/gmd-snapshots.html#c=JPN,KOR,USA,IND&y=1950-2031&s=spending:1&p=spending) to compare investment rates in Japan, South Korea, the United States and India since 1950, or any other country.
 
 ### Fig. 3: Explaining capital across countries
 
@@ -999,87 +645,17 @@ $$\frac{K^*}{Y^*} = \frac{k^*}{y^*} = \frac{\bar{s}}{\bar{d}}$$
 If depreciation rates are similar across countries, countries that invest a larger share of their
 output should have more capital relative to output. Let us check this with the Penn World Table.
 
-```python
-# Load the data of Fig. 3. `pd.read_csv` reads a data file into a DataFrame, a
-# table with named columns; `.head()` shows its first five rows, always a good
-# first look at new data.
-capital = pd.read_csv(DATA_URL + "fig5-3.csv")
-capital.head()
-```
-
-**Saved notebook output**
-
-| Index | iso3 | country | inv\_rate\_avg\_1990\_2023 | ky\_2023 |
-| --- | --- | --- | --- | --- |
-| 0 | ARG | Argentina | 15.62570 | 1.77734 |
-| 1 | AUS | Australia | 26.18780 | 3.22902 |
-| 2 | AUT | Austria | 29.97900 | 4.03588 |
-| 3 | BDI | Burundi | 8.35978 | 1.05312 |
-| 4 | BEL | Belgium | 30.60090 | 4.35458 |
-
-Each row is a country. `inv_rate_avg_1990_2023` is the average investment rate (percent of GDP)
-and `ky_2023` is the capital-output ratio in 2023. The model's prediction is equation (5), $K/Y = s/d$, and
-`predicted_ky` computes it. The investment rate in the data is in percent, so the function divides it by 100
-first. The drawing code then plots the countries and adds the model's line with `add_curve`.
+The graph named `"capital output"` shows 110 countries: the average investment rate since 1990 and the capital-output
+ratio in 2023. The line is the prediction of the model, equation (5), and its slider is the depreciation rate. The list
+under the graph marks any country, and we start with Bolivia.
 
 ```python
-def predicted_ky(s_percent, d):
-    """The capital-output ratio that the Solow model predicts (Fig. 3).
-
-    Equation (5):  K*/Y* = s / d
-
-    Arguments
-        s_percent : investment rate, s-bar, in percent (as in the data)
-        d         : depreciation rate, d-bar
-    Returns
-        the steady-state capital-output ratio, K*/Y*
-    """
-    # the data give s in percent: divide by 100 first
-    return (s_percent / 100) / d
+pm.solow().plot("capital output", country="Bolivia")
 ```
 
-```python
-def capital_output_chart(d=0.07):
-    """The capital-output ratio against the investment rate, with the model line.
+![The investment rate and the capital-output ratio in 110 countries, with the line of the model and Bolivia in blue.](https://quarcs-lab.github.io/macro102-hub/ai/img/ch05/ch05-fig03-capital-and-investment-in-110-countries.webp)
 
-    Draws Fig. 3 (inspired by Fig. 5.3 in Jones): one point per country, and the line
-    K/Y = s/d of equation (5).
-
-    Arguments
-        d : depreciation rate of the model line, d-bar
-    Returns
-        a Plotly figure
-    """
-    # Step 1: one point per country; hover over a point to see its name
-    fig = px.scatter(
-        capital,
-        x="inv_rate_avg_1990_2023",
-        y="ky_2023",
-        hover_name="country",
-        labels={
-            "inv_rate_avg_1990_2023":
-                "Investment rate, s (percent, 1990–2023 average)",
-            "ky_2023": "Capital-output ratio, K/Y (2023)",
-        },
-    )
-    # Step 2: the model line, for investment rates from 0 to 55 percent
-    s = np.linspace(0, 55, 100)
-    add_curve(fig, s, predicted_ky(s, d), "Solow: K/Y = s/d", TEAL, 7)
-    # Step 3: fixed axes, so that the line visibly turns when d changes
-    fig.update_layout(
-        title=f"Data and the Solow prediction with d = {d:.2f}",
-        xaxis=dict(range=[0, 55], tickvals=[10, 20, 30, 40, 50]),
-        yaxis_range=[0, 7],
-        margin=dict(r=150),            # room on the right for the line's name
-    )
-    return fig
-```
-
-![Static view: Data and the Solow prediction with d = 0.07](https://quarcs-lab.github.io/macro102-hub/ai/img/ch05/ch05-fig03-investment-and-capital-output-ratios.webp)
-
-Static view: Data and the Solow prediction with d = 0.07. Horizontal axis: Investment rate, s (percent, 1990–2023 average); Vertical axis: Capital-output ratio, K/Y (2023). Visible series: Solow: K/Y = s/d. The image preserves the saved/default curves, scales, labels and annotations; controls are available only in the online notebook or website.
-
-[Online chapter and interactive activities](https://quarcs-lab.github.io/macro102-site/notebooks/ch05-the-solow-growth-model.html)
+Static view: Capital and investment in 110 countries. Since 1990, Bolivia invested 14.1 percent of its GDP, and in 2023 its capital was worth 1.6 years of GDP. With d = 0.07, the model predicts 2. 24 of the 110 countries lie above the line. Move d until the line runs through the middle of the points. Is this d equal to 0.05, the depreciation rate with which this capital was calculated? Horizontal axis: Average investment rate since 1990 (percent of GDP). Vertical axis: Capital-output ratio in 2023. The line is the prediction of the model, s/d. The [page on the web](https://quarcs-lab.github.io/macro102-site/notebooks/ch05-the-solow-growth-model.html#fig.-3-explaining-capital-across-countries) has a live slider for d (depreciation rate, plus the growth rate of GDP) and a list to find a country.
 
 **Sources.** Data: [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/), Groningen Growth and Development Centre ([DOI 10.34894/FABVLR](https://doi.org/10.34894/FABVLR)), variables `csh_i` (investment share) and `rgdpo` (real GDP); cite as Feenstra, Inklaar and Timmer (2015), ["The Next Generation of the Penn World Table"](https://doi.org/10.1257/aer.20130954), *American Economic Review* 105(10). Capital is our own perpetual-inventory estimate from PWT investment, with 5 percent depreciation. The straight line is the Solow model's prediction, $K/Y = s/d$.
 Prepared file: [`data/ch05/fig5-3.csv`](https://github.com/quarcs-lab/macro102-site/blob/main/data/ch05/fig5-3.csv) (see the [data notes](https://github.com/quarcs-lab/macro102-site/blob/main/data/ch05/README.md)).
@@ -1088,7 +664,7 @@ Chart: inspired by Fig. 5.3 in Jones (2024), [*Macroeconomics*, 6th ed.](https:/
 **What to notice.**
 
 - The points slope upward, as the model predicts: countries that invest more have more capital relative to output.
-- Hover over the points. Singapore, China and South Korea invest the most and sit at the far right, and the United States lies in the middle.
+- Choose countries in the list. Singapore, China and South Korea invest the most and sit at the far right, and the United States lies in the middle.
 - A depreciation rate of about 7–9 percent makes the model line run through the middle of the cloud of points.
 
 **Your turn.** Use the slider to find the depreciation rate whose line fits the data best by eye.
@@ -1099,8 +675,6 @@ Then hover over three countries that lie far from the line and write down their 
 A steeper line means a smaller $\bar{d}$, because the slope of $K/Y = s/d$ is $1/d$. Countries far
 above the line have more capital than their investment rate alone would suggest.
 
-Controls mentioned in this section are available in the linked online notebook or website; this Markdown contains static views.
-
 #### Key numbers: how much of the rich–poor gap is due to investment?
 
 With equal depreciation rates, equation (7) splits the income ratio between rich and poor
@@ -1110,56 +684,45 @@ $$\frac{y^*_{rich}}{y^*_{poor}} = \left(\frac{\bar{A}_{rich}}{\bar{A}_{poor}}\ri
 
 In the textbook, the five richest countries are 75 times richer than the five poorest, and
 investment rates differ by a factor of about 4. Investment therefore explains a factor of $\sqrt{4}=2$,
-which leaves $75/2 = 37.5$ for productivity. Let us redo the calculation with the latest data. We
-load a wider data file: GDP per person and investment rates for every country and year.
+which leaves $75/2 = 37.5$ for productivity. Let us redo the calculation with the latest data. The function
+[`pm.data`](https://quarcs-lab.github.io/pymacro102/reference/data.html) opens the tables behind the figures. The table `"growth"` has GDP per person and the
+investment rate of every country and year.
 
 ```python
-# Load the panel: GDP per person and the investment rate of every country and year
-panel = pd.read_csv(DATA_URL + "pwt_panel.csv")
-# `panel[panel.year == 2023]` keeps only the rows where the condition is true:
-# the countries in 2023 that have a value of GDP per person
-latest = panel[panel.year == 2023].dropna(subset=["gdp_pc"])
-# `.sort_values("gdp_pc")` sorts the rows from poorest to richest
-latest.sort_values("gdp_pc").head()
+panel = pm.data("growth")
+latest = panel[panel.year == 2023].sort_values("gdp_per_person")      # from the poorest to the richest
+latest.head()
 ```
 
 **Saved notebook output**
 
-| Index | iso3 | country | year | gdp\_pc | inv\_rate | oecd |
-| --- | --- | --- | --- | --- | --- | --- |
-| 10844 | VEN | Venezuela (Bolivarian Republic of) | 2023 | 159 | 5.66 | False |
-| 9302 | SSD | South Sudan | 2023 | 727 | 10.04 | False |
-| 10987 | YEM | Yemen | 2023 | 855 | 35.83 | False |
-| 677 | BDI | Burundi | 2023 | 991 | 8.84 | False |
-| 2227 | COD | D.R. of the Congo | 2023 | 1072 | 47.57 | False |
+Table: GDP per person and the investment rate in 185 countries, by year, 1950 to 2023 (Chapter 5)
+
+| Country | Year | GDP per person (US dollars of 2021) | Investment rate (percent of GDP) |
+| --- | --- | --- | --- |
+| Venezuela | 2023 | 159 | 5.66 |
+| South Sudan | 2023 | 727 | 10.04 |
+| Yemen | 2023 | 855 | 35.83 |
+| Burundi | 2023 | 991 | 8.84 |
+| Democratic Republic of the Congo | 2023 | 1,072 | 47.57 |
+
+Data: Penn World Table 11.0 (Feenstra, Inklaar, and Timmer 2015), CC BY 4.0
 
 Look at the first row. GDP per person in Venezuela appears to be about 160 dollars a year, which
-is not plausible. During Venezuela's hyperinflation the price data behind this number broke down.
+is not plausible. During the hyperinflation of Venezuela the price data behind this number broke down.
 **Always look at your data before using it.** We drop Venezuela and continue.
 
 ```python
-# Step 1: drop Venezuela, then sort the countries of 2023 from poorest to richest;
-# `.head(5)` and `.tail(5)` keep the first and the last five rows
-panel = panel[panel.country != "Venezuela (Bolivarian Republic of)"]
-latest = panel[panel.year == 2023].dropna(subset=["gdp_pc"]).sort_values("gdp_pc")
+latest = latest[latest.country != "Venezuela"].set_index("country").gdp_per_person
+investment = panel[panel.year >= 1990].groupby("country").investment_rate.mean()
 poorest, richest = latest.head(5), latest.tail(5)
 
-# Step 2: the average investment rate since 1990 of each country.
-# `groupby("country")` splits the table by country, and `.inv_rate.mean()`
-# averages the investment rate within each country
-investment = panel[panel.year >= 1990].groupby("country").inv_rate.mean()
-
-# Step 3: the two ratios of equation (7), rich over poor
-income_ratio = richest.gdp_pc.mean() / poorest.gdp_pc.mean()
-s_ratio = investment[richest.country].mean() / investment[poorest.country].mean()
-
-# Step 4: show them. `", ".join(...)` glues a list of names into one line of
-# text, with commas in between
-print("Five richest:", ", ".join(richest.country))
-print("Five poorest:", ", ".join(poorest.country))
-print(f"Income ratio, rich / poor:         {income_ratio:.0f}")
+income_ratio = richest.mean() / poorest.mean()
+s_ratio = investment[richest.index].mean() / investment[poorest.index].mean()
+print("Five richest:", ", ".join(richest.index))
+print("Five poorest:", ", ".join(poorest.index))
+print(f"Income ratio, rich / poor:          {income_ratio:.0f}")
 print(f"Investment-rate ratio, rich / poor: {s_ratio:.1f}")
-# investment explains (s_rich / s_poor)^(1/2); productivity explains the rest
 print(f"Factor explained by investment:     {s_ratio ** 0.5:.1f}")
 print(f"Factor left for productivity:       {income_ratio / s_ratio ** 0.5:.0f}")
 ```
@@ -1168,8 +731,8 @@ print(f"Factor left for productivity:       {income_ratio / s_ratio ** 0.5:.0f}"
 
 ```text
 Five richest: Luxembourg, Norway, Singapore, Qatar, Ireland
-Five poorest: South Sudan, Yemen, Burundi, D.R. of the Congo, Central African Republic
-Income ratio, rich / poor:         115
+Five poorest: South Sudan, Yemen, Burundi, Democratic Republic of the Congo, Central African Republic
+Income ratio, rich / poor:          115
 Investment-rate ratio, rich / poor: 2.7
 Factor explained by investment:     1.6
 Factor left for productivity:       70
@@ -1182,30 +745,32 @@ part of the income gap, and productivity explains most of it.
 is a warning sign. The next cell lists the largest investment rates in the table.
 
 ```python
-# The eight largest investment rates in the table: `.nlargest(8, "inv_rate")`
-# keeps the eight rows with the largest `inv_rate`, sorted from the top
-panel.nlargest(8, "inv_rate")[["country", "year", "inv_rate"]]
+panel.nlargest(8, "investment_rate")[["country", "year", "investment_rate"]]
 ```
 
 **Saved notebook output**
 
-| Index | country | year | inv\_rate |
-| --- | --- | --- | --- |
-| 1261 | Bermuda | 2000 | 9672.47 |
-| 9787 | Turks and Caicos Islands | 2003 | 872.85 |
-| 1262 | Bermuda | 2001 | 372.84 |
-| 1259 | Bermuda | 1998 | 257.19 |
-| 1265 | Bermuda | 2004 | 193.04 |
-| 9790 | Turks and Caicos Islands | 2006 | 159.31 |
-| 9791 | Turks and Caicos Islands | 2007 | 140.58 |
-| 1264 | Bermuda | 2003 | 134.48 |
+Table: GDP per person and the investment rate in 185 countries, by year, 1950 to 2023 (Chapter 5)
 
-Bermuda's investment rate in 2000 appears to be almost 10,000 percent of GDP, and Turks and Caicos
+| Country | Year | Investment rate (percent of GDP) |
+| --- | --- | --- |
+| Bermuda | 2000 | 9,672 |
+| Turks and Caicos Islands | 2003 | 873 |
+| Bermuda | 2001 | 373 |
+| Bermuda | 1998 | 257 |
+| Bermuda | 2004 | 193 |
+| Turks and Caicos Islands | 2006 | 159 |
+| Turks and Caicos Islands | 2007 | 141 |
+| Bermuda | 2003 | 134 |
+
+Data: Penn World Table 11.0 (Feenstra, Inklaar, and Timmer 2015), CC BY 4.0
+
+The investment rate of Bermuda in 2000 appears to be almost 10,000 percent of GDP, and Turks and Caicos
 reaches almost 900 percent in 2003. These are tiny island economies, where one large construction
 project, or an error in the investment price data, can swamp measured output. None of them is among
 the five richest or the five poorest countries, so the calculation above does not change. Before you
 average investment over *all* countries, though, drop such rows, for example with
-`panel[panel.inv_rate <= 100]`.
+`panel[panel.investment_rate <= 100]`.
 
 ## Experiments: more investment, faster depreciation
 
@@ -1219,86 +784,27 @@ rate rises permanently from $\bar{s}$ to $\bar{s}'$.
 The investment curve $\bar{s}y$ rotates upward, and the depreciation line does not move. At the old $k^*$,
 investment now exceeds depreciation, so capital accumulates until the new steady state $k^{**}$.
 
-The function below draws the diagram. It needs only the two steady states of equation (3), from
-`steady_state_k`, so all of its code is drawing code: open it to see how the curves and the dots are placed.
+The command [`change`](https://quarcs-lab.github.io/pymacro102/reference/command-change.html) runs the experiment. Islandia starts in its old steady state, and from
+year 0 on it invests 60 percent of its output. Dashed lines show the economy without the change. Press **Step by step**
+under the graph to follow the experiment one step at a time.
 
 ```python
-def increase_in_s(s=0.4, s_new=0.6, d=0.1, A=1.0):
-    """The Solow diagram when the investment rate rises from s to s_new.
-
-    Draws Fig. 4 (adapted from Fig. 5.4 in Jones): the investment curve shifts up, and
-    capital moves from the old steady state k* to the new one, k**.
-
-    Arguments
-        s     : old investment rate, s-bar
-        s_new : new investment rate, s-bar'
-        d     : depreciation rate, d-bar
-        A     : productivity, A-bar
-    Returns
-        a Plotly figure
-    """
-    # Step 1: the old and the new steady state, equation (3)
-    k_old, k_new = steady_state_k(s, d, A), steady_state_k(s_new, d, A)
-
-    # Step 2: fixed axes. 0 to 25, wider only when a steady state would fall off
-    k_end = axis_end(max(k_old, k_new), 25)
-    k = np.linspace(0, k_end, 200)
-    y_max = axis_end(d * max(k_old, k_new), 2.75)
-
-    # Step 3: the curves; the new ones first, so that their names win a tight spot
-    fig = go.Figure()
-    add_curve(fig, k, s_new * output(k, A), "s′·y (new)", TEAL, y_max)
-    add_curve(fig, k, d * k, "Depreciation, d·k", BLUE, y_max)
-    add_curve(fig, k, s * output(k, A), "s·y (old)", GRAY, y_max, dash="dash")
-
-    # Step 4: the two steady states, labeled where no curve passes
-    if k_new > k_old:
-        places = ["bottom right", "top left"]
-    else:
-        places = ["top left", "bottom right"]
-    fig.add_trace(
-        go.Scatter(
-            x=[k_old, k_new],
-            y=[d * k_old, d * k_new],
-            name="k* (old) and k** (new)",
-            mode="markers+text",
-            text=["k*", "k**"],
-            textposition=places,
-            marker=dict(color="black", size=11),
-        )
-    )
-    # an arrow on the k-axis, from k* to k**
-    add_arrow(fig, k_old, k_new, 0.08)
-
-    # Step 5: the title reports both steady states and their ratio
-    fig.update_layout(
-        title=(
-            f"k* = {k_old:.2f}  →  k** = {k_new:.2f}   "
-            f"(k**/k* = {k_new / k_old:.2f})"
-        ),
-        xaxis=k_axis(k_end),
-        yaxis=dict(title="Investment and depreciation", range=[0, y_max]),
-        showlegend=False,
-        margin=dict(r=150),            # room on the right for the curve names
-    )
-    return fig
+pm.solow().change(s=0.6).plot()
 ```
 
-![Static view: k* = 8.00  →  k** = 14.70   (k**/k* = 1.84)](https://quarcs-lab.github.io/macro102-hub/ai/img/ch05/ch05-fig04-investment-rate-increase.webp)
+![The investment rate rises from 0.4 to 0.6: the investment curve shifts up, and the steady state of capital moves from 8 to 14.7.](https://quarcs-lab.github.io/macro102-hub/ai/img/ch05/ch05-fig04-increase-in-the-investment-rate.webp)
 
-Static view: k* = 8.00  →  k** = 14.70   (k**/k* = 1.84). Horizontal axis: Capital per person, k; Vertical axis: Investment and depreciation. Visible series: s′·y (new), Depreciation, d·k, s·y (old), k* (old) and k** (new). The image preserves the saved/default curves, scales, labels and annotations; controls are available only in the online notebook or website.
-
-[Online chapter and interactive activities](https://quarcs-lab.github.io/macro102-site/notebooks/ch05-the-solow-growth-model.html)
+Static view: The Solow diagram of Islandia. Year 0: investment adds 1.2 to capital per person, and depreciation takes away 0.8. Net investment is 0.4, so capital per person grows. With s = 0.6 instead of 0.4, capital per person in the steady state rises from 8 to 14.7, and output per person rises from 2 to 2.45. Left panel: Investment and depreciation (vertical axis) against Capital per person, k (horizontal axis). Right panel: Output per person, y (vertical axis) against Year (horizontal axis). The blue curve is investment. The black line is depreciation. The blue curve and the black line cross at the steady state, k\*. Solid lines show the economy after the change, and dashed lines show it without the change. The [page on the web](https://quarcs-lab.github.io/macro102-site/notebooks/ch05-the-solow-growth-model.html#fig.-4-an-increase-in-the-investment-rate) has live sliders for s (investment rate), d (depreciation rate), A (productivity), and k0 (capital per person in year 0) and a Play button that moves the years.
 
 **Source.** Adapted from Fig. 5.4 in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)
 
 **What to notice.**
 
 - With $\bar{s}$ going from 0.4 to 0.6, steady-state capital rises by a factor of $(0.6/0.4)^{3/2} \approx 1.84$.
-- Set $\bar{s}' < \bar{s}$ and the experiment runs in reverse: capital falls to a lower steady state.
+- Move $\bar{s}$ below 0.4 and the experiment runs in reverse: capital falls to a lower steady state.
 
-**Your turn.** By what factor does $k^*$ rise when $\bar{s}$ doubles from 0.3 to 0.6? Read it off the
-title, then confirm it with equation (3) in the cell below.
+**Your turn.** By what factor does $k^*$ rise when $\bar{s}$ doubles from 0.3 to 0.6? Draw it with
+`pm.solow(s=0.3).change(s=0.6).plot()`, and confirm it with equation (3).
 
 **Hint**
 
@@ -1306,219 +812,36 @@ From equation (3), $k^{**}/k^* = (\bar{s}'/\bar{s})^{3/2}$, whatever the values 
 
 ### Fig. 5: Output after an increase in the investment rate
 
-**Goal.** Follow output per person **year by year** after the investment rate rises in 2030.
+**Goal.** Follow output per person **year by year** after the investment rate rises in year 0.
 
 The Solow model cannot be solved with a formula for every year, but a computer can simply apply
-equation (2) one year at a time. This is called a **simulation**. The function below starts the
-economy in its old steady state and changes the parameters in `change_year`. We will reuse it in
-Figs. 7 and 13.
+equation (2) one year at a time. This is called a **simulation**. The graph named `"transition"` draws its result for
+output per person.
+
+Under the graph you can switch to a **ratio scale** (a logarithmic axis). On it, equal distances mean equal *percentage*
+changes, so the slope of the line is the growth rate.
 
 ```python
-def simulate(s_old=0.4, s_new=0.4, d_old=0.1, d_new=0.1, destroyed=0.0,
-             A=1.0, change_year=2030, first_year=2015, last_year=2115):
-    """Output per person, year by year, when something changes in change_year.
-
-    Equation (2) applied once a year. The economy starts in its old steady state.
-    From change_year on, the investment rate is s_new and the depreciation rate is
-    d_new; in change_year a share `destroyed` of the capital stock is lost.
-
-    Arguments
-        s_old, s_new : investment rate before and from change_year, s-bar and s-bar'
-        d_old, d_new : depreciation rate before and from change_year, d-bar and d-bar'
-        destroyed    : the share of capital lost in change_year (0: none)
-        A            : productivity, A-bar
-        change_year  : the year of the change
-        first_year, last_year : the first and the last year of the simulation
-    Returns
-        years  : the years, first_year to last_year
-        y_path : output per person in each of those years (an array)
-    """
-    # Step 1: the years; `np.arange(2015, 2116)` gives the whole years 2015 to 2115
-    years = np.arange(first_year, last_year + 1)
-    # start in the old steady state
-    k = steady_state_k(s_old, d_old, A)
-
-    # Step 2: one pass of the `for` loop per year. `y_path = []` starts an empty
-    # list, and `y_path.append(...)` adds one more number to its end
-    y_path = []
-    for year in years:
-        # this year's parameters: the old ones before the change, the new ones from it
-        if year < change_year:
-            s, d = s_old, d_old
-        else:
-            s, d = s_new, d_new
-        if year == change_year:
-            k = k * (1 - destroyed)            # an earthquake or a war destroys capital
-        y_path.append(output(k, A))
-        # capital accumulation, equation (2): next year's k
-        k = k + s * output(k, A) - d * k
-    return years, np.array(y_path)
+pm.solow().change(s=0.6).plot("transition")
 ```
 
-The figure has two panels: (a) the Solow diagram with output, and (b) output per person over time.
-Panel (a) is small, so its curves carry short names: output $y$, the old investment curve $\bar{s}y$
-(dashed), the new one $\bar{s}'y$, and depreciation $\bar{d}k$.
+![Output per person after the increase in the investment rate: it grows from 2 toward a new steady state of 2.45.](https://quarcs-lab.github.io/macro102-hub/ai/img/ch05/ch05-fig05-output-after-increase-in-the-investment-rate.webp)
 
-On a **ratio scale** (a logarithmic axis), equal distances mean equal *percentage* changes. The
-slope of the line is then the growth rate.
-
-Two numbers come out of the experiment: the new steady state $k^{**}$, and the growth rate of output in
-2031, the first year after the change. `rise_in_s` runs the simulation and computes both.
-
-```python
-def rise_in_s(s_new=0.6, s=0.4, d=0.1):
-    """The experiment of Fig. 5: the investment rate rises from s to s_new in 2030.
-
-    Equation (2) year by year (simulate), and the new steady state, equation (3).
-
-    Arguments
-        s_new : new investment rate, s-bar'
-        s     : old investment rate, s-bar
-        d     : depreciation rate, d-bar
-    Returns
-        years, y    : the years 2015-2115 and output per person in each
-        k_new       : the new steady-state capital per person, k**
-        growth_2031 : the growth rate of output per person in 2031, in percent
-    """
-    years, y = simulate(s_old=s, s_new=s_new, d_old=d, d_new=d)
-    # the new steady state; the simulation approaches it
-    k_new = steady_state_k(s_new, d)
-    # y[15] is 2030 and y[16] is 2031
-    growth_2031 = 100 * (y[16] / y[15] - 1)
-    return years, y, k_new, growth_2031
-```
-
-```python
-def diagram_after_s(fig, s, s_new, d, k_new, y_old):
-    """Panel (a) of Fig. 5: the Solow diagram with output, old and new.
-
-    Short curve names: output y, the new investment curve s'y, depreciation dk and
-    the old investment curve sy (dashed); dots at the old and the new steady state.
-
-    Arguments
-        fig      : the two-panel figure; panel (a) is row 1, column 1
-        s, s_new : old and new investment rate, s-bar and s-bar'
-        d        : depreciation rate, d-bar
-        k_new    : the new steady state, k**
-        y_old    : output per person in the old steady state, y*
-    """
-    # capital per person on the horizontal axis, 0 to 25
-    k = np.linspace(0, 25, 200)
-    # the curves; 3.4 is the top of the vertical axis
-    add_curve(fig, k, output(k), "y", GREEN, 3.4, row=1, col=1)
-    add_curve(fig, k, s_new * output(k), "s′·y", TEAL, 3.4, row=1, col=1)
-    add_curve(fig, k, d * k, "d·k", BLUE, 3.4, row=1, col=1)
-    add_curve(fig, k, s * output(k), "s·y", GRAY, 3.4, dash="dash", row=1, col=1)
-    # the old and the new steady state, y* and y**
-    fig.add_trace(
-        go.Scatter(
-            x=[steady_state_k(s, d), k_new],
-            y=[y_old, output(k_new)],
-            name="y* and y**",
-            mode="markers+text",
-            text=["y*", "y**"],
-            textposition=["top left", "bottom right"],
-            marker=dict(color="black", size=10),
-        ),
-        row=1,
-        col=1,
-    )
-    # the horizontal axis of panel (a)
-    fig.update_xaxes(
-        title_text="Capital per person, k",
-        range=[0, 25],
-        tickvals=[5, 10, 15, 20, 25],
-        row=1,
-        col=1,
-    )
-```
-
-```python
-def output_after_s(s_new=0.6, scale="ratio"):
-    """The Solow diagram with output (a) and output over time (b) when s rises in 2030.
-
-    Draws Fig. 5 (adapted from Fig. 5.5 in Jones).
-
-    Arguments
-        s_new : new investment rate, s-bar' (the old one is 0.4)
-        scale : "ratio" or "linear", the vertical scale of panel (b)
-    Returns
-        a Plotly figure
-    """
-    # Step 1: the experiment (rise_in_s)
-    s, d = 0.4, 0.1                    # old investment rate and depreciation rate
-    years, y, k_new, growth_2031 = rise_in_s(s_new, s, d)
-    growth_2031 = round(growth_2031, 1) + 0.0          # + 0.0 avoids "-0.0"
-
-    # Step 2: `make_subplots(rows=1, cols=2)` makes two panels side by side;
-    # `row=..., col=...` tells `add_trace` which panel to draw in
-    fig = make_subplots(
-        rows=1,
-        cols=2,
-        horizontal_spacing=0.14,
-        subplot_titles=("(a) Solow diagram", "(b) Output over time"),
-    )
-    diagram_after_s(fig, s, s_new, d, k_new, y[0])
-    # panel (b): output per person, year by year
-    path = go.Scatter(
-        x=years,
-        y=y,
-        name="Output per person over time",
-        line=dict(color=GREEN, width=3),
-    )
-    fig.add_trace(path, row=1, col=2)
-
-    # Step 3: the axes of panel (b). On a log axis Plotly wants the limits as
-    # powers of ten, which is why we write `np.log10(...)`
-    fig.update_xaxes(
-        title_text="Year",
-        range=[2015, 2115],
-        tickvals=[2030, 2050, 2070, 2090, 2110],
-        row=1,
-        col=2,
-    )
-    if scale == "ratio":
-        fig.update_yaxes(
-            type="log",
-            range=[np.log10(1.0), np.log10(3.4)],
-            tickvals=[1.5, 2, 2.5, 3],
-            row=1,
-            col=2,
-        )
-    else:
-        fig.update_yaxes(range=[1.0, 3.4], row=1, col=2)
-
-    # Step 4: the title reports y*, y** and the growth rate in 2031
-    fig.update_layout(
-        title=(
-            f"y* = {y[0]:.2f} → y** = {output(k_new):.2f}   |   "
-            f"growth in 2031: {growth_2031:+.1f}%"
-        ),
-        showlegend=False,
-        yaxis_range=[0, 3.4],          # yaxis is panel (a), yaxis2 is panel (b)
-    )
-    return fig
-```
-
-![Static view: y* = 2.00 → y** = 2.45   |   growth in 2031: +1.6%](https://quarcs-lab.github.io/macro102-hub/ai/img/ch05/ch05-fig05-output-after-investment-increase.webp)
-
-Static view: y* = 2.00 → y** = 2.45   |   growth in 2031: +1.6%. Horizontal axis: Capital per person, k; Horizontal axis: Year. Visible series: y, s′·y, d·k, s·y, y* and y**, Output per person over time. The image preserves the saved/default curves, scales, labels and annotations; controls are available only in the online notebook or website.
-
-[Online chapter and interactive activities](https://quarcs-lab.github.io/macro102-site/notebooks/ch05-the-solow-growth-model.html)
+Static view: Output per person in Islandia. In the first year, output per person grows by 1.6 percent. With s = 0.6 instead of 0.4, output per person in year 0 stays at 2, and after 60 years it is 2.44 instead of 2. Horizontal axis: Year. Vertical axis: Output per person, y. Solid lines show the economy after the change, and dashed lines show it without the change. The [page on the web](https://quarcs-lab.github.io/macro102-site/notebooks/ch05-the-solow-growth-model.html#fig.-5-output-after-an-increase-in-the-investment-rate) has live sliders for s (investment rate), d (depreciation rate), A (productivity), and k0 (capital per person in year 0) and a switch to a ratio scale.
 
 **Source.** Adapted from Fig. 5.5 in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)
 
 **What to notice.**
 
-- Output grows fastest right after 2030 and then more and more slowly. On the ratio scale, the line bends and becomes flat at $y^{**}$.
+- Output grows fastest right after the change, by 1.6 percent in the first year, and then more and more slowly. On the ratio scale, the line bends and becomes flat at $y^{**}$.
 - The higher investment rate raises the *level* of output for good, but it does not raise the *growth rate* for good. In the long run, growth goes back to zero.
 
 **Your turn.** Set the new investment rate *below* 0.4 (a policy that discourages investment). Describe
-what happens to output and to its growth rate after 2030.
+what happens to output and to its growth rate after year 0.
 
 **Hint**
 
-Now the investment curve shifts *down*. Look at the sign of the growth rate in the title, and at
+Now the investment curve shifts *down*. Look at the growth in the first year in the sentence above the graph, and at
 how quickly the line flattens on the ratio scale.
 
 ### Fig. 6: A rise in the depreciation rate
@@ -1529,76 +852,15 @@ Severe weather that wears out buildings and machines faster could cause this.
 This time the investment curve stays put and the depreciation line rotates upward. At the old $k^*$,
 depreciation exceeds investment, so capital falls until it reaches a lower steady state $k^{**}$.
 
-The function below draws the diagram. As in Fig. 4, it needs only the two steady states of equation (3), so
-all of its code is drawing code.
+Only one letter of the code changes.
 
 ```python
-def increase_in_d(d=0.1, d_new=0.15, s=0.4, A=1.0):
-    """The Solow diagram when the depreciation rate rises from d to d_new.
-
-    Draws Fig. 6 (adapted from Fig. 5.6 in Jones): the depreciation line rotates up,
-    and capital falls from the old steady state k* to the new one, k**.
-
-    Arguments
-        d     : old depreciation rate, d-bar
-        d_new : new depreciation rate, d-bar'
-        s     : investment rate, s-bar
-        A     : productivity, A-bar
-    Returns
-        a Plotly figure
-    """
-    # Step 1: the old and the new steady state, equation (3)
-    k_old, k_new = steady_state_k(s, d, A), steady_state_k(s, d_new, A)
-
-    # Step 2: fixed axes. 0 to 20, wider only when a steady state would fall off
-    k_end = axis_end(max(k_old, k_new), 20)
-    k = np.linspace(0, k_end, 200)
-    y_max = axis_end(s * output(max(k_old, k_new), A), 2.4)
-
-    # Step 3: the curves; the new line first, so that its name wins a tight spot
-    fig = go.Figure()
-    add_curve(fig, k, s * output(k, A), "Investment, s·y", TEAL, y_max)
-    add_curve(fig, k, d_new * k, "d′·k (new)", BLUE, y_max)
-    add_curve(fig, k, d * k, "d·k (old)", GRAY, y_max, dash="dash")
-
-    # Step 4: the two steady states, labeled where no curve passes
-    if k_new < k_old:
-        places = ["bottom right", "top left"]
-    else:
-        places = ["top left", "bottom right"]
-    fig.add_trace(
-        go.Scatter(
-            x=[k_old, k_new],
-            y=[d * k_old, d_new * k_new],
-            name="k* (old) and k** (new)",
-            mode="markers+text",
-            text=["k*", "k**"],
-            textposition=places,
-            marker=dict(color="black", size=11),
-        )
-    )
-    # an arrow on the k-axis, from k* to k**
-    add_arrow(fig, k_old, k_new, 0.06)
-
-    # Step 5: the title reports both steady states and their ratio
-    fig.update_layout(
-        title=(
-            f"k* = {k_old:.2f}  →  k** = {k_new:.2f}   "
-            f"(k**/k* = {k_new / k_old:.2f})"
-        ),
-        xaxis=k_axis(k_end),
-        yaxis=dict(title="Investment and depreciation", range=[0, y_max]),
-        showlegend=False,
-        margin=dict(r=150),            # room on the right for the curve names
-    )
-    return fig
+pm.solow().change(d=0.15).plot()
 ```
 
-![Static view: k* = 8.00  →  k** = 4.35   (k**/k* = 0.54)](https://quarcs-lab.github.io/macro102-hub/ai/img/ch05/ch05-fig06-depreciation-rate-increase.webp)
+![The depreciation rate rises from 0.1 to 0.15: the depreciation line becomes steeper, and the steady state of capital falls from 8 to 4.35.](https://quarcs-lab.github.io/macro102-hub/ai/img/ch05/ch05-fig06-rise-in-the-depreciation-rate.webp)
 
-Static view: k* = 8.00  →  k** = 4.35   (k**/k* = 0.54). Horizontal axis: Capital per person, k; Vertical axis: Investment and depreciation. Visible series: Investment, s·y, d′·k (new), d·k (old), k* (old) and k** (new). The image preserves the saved/default curves, scales, labels and annotations; controls are available only in the online notebook or website.
-
-[Online chapter and interactive activities](https://quarcs-lab.github.io/macro102-site/notebooks/ch05-the-solow-growth-model.html)
+Static view: The Solow diagram of Islandia. Year 0: investment adds 0.8 to capital per person, and depreciation takes away 1.2. Net investment is −0.4, so capital per person falls. With d = 0.15 instead of 0.1, capital per person in the steady state falls from 8 to 4.35, and output per person falls from 2 to 1.63. Left panel: Investment and depreciation (vertical axis) against Capital per person, k (horizontal axis). Right panel: Output per person, y (vertical axis) against Year (horizontal axis). The blue curve is investment. The black line is depreciation. The blue curve and the black line cross at the steady state, k\*. Solid lines show the economy after the change, and dashed lines show it without the change. The [page on the web](https://quarcs-lab.github.io/macro102-site/notebooks/ch05-the-solow-growth-model.html#fig.-6-a-rise-in-the-depreciation-rate) has live sliders for s (investment rate), d (depreciation rate), A (productivity), and k0 (capital per person in year 0) and a Play button that moves the years.
 
 **Source.** Adapted from Fig. 5.6 in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)
 
@@ -1614,155 +876,17 @@ the slider first, then solve equation (3) in the cell below.
 
 You need $(\bar{d}/\bar{d}')^{3/2} = 1/2$, so $\bar{d}' = \bar{d} \times 2^{2/3}$.
 
-Controls mentioned in this section are available in the linked online notebook or website; this Markdown contains static views.
-
 ### Fig. 7: Output after an increase in the depreciation rate
 
-**Goal.** Follow output per person year by year after the depreciation rate rises in 2030. We reuse
-`simulate` from Fig. 5. This time only `d_new` changes. As in Fig. 5, panel (a) uses short curve names:
-the old depreciation line $\bar{d}k$ is dashed and the new one is $\bar{d}'k$.
-
-As in Fig. 5, we first run the experiment: `rise_in_d` simulates it and computes the new steady state
-$k^{**}$ and the growth rate of output in 2031.
+**Goal.** Follow output per person year by year after the depreciation rate rises in year 0.
 
 ```python
-def rise_in_d(d_new=0.15, s=0.4, d=0.1):
-    """The experiment of Fig. 7: the depreciation rate rises from d to d_new in 2030.
-
-    Equation (2) year by year (simulate), and the new steady state, equation (3).
-
-    Arguments
-        d_new : new depreciation rate, d-bar'
-        s     : investment rate, s-bar
-        d     : old depreciation rate, d-bar
-    Returns
-        years, y    : the years 2015-2115 and output per person in each
-        k_new       : the new steady-state capital per person, k**
-        growth_2031 : the growth rate of output per person in 2031, in percent
-    """
-    years, y = simulate(s_old=s, s_new=s, d_old=d, d_new=d_new)
-    # the new steady state; the simulation approaches it
-    k_new = steady_state_k(s, d_new)
-    # y[15] is 2030 and y[16] is 2031
-    growth_2031 = 100 * (y[16] / y[15] - 1)
-    return years, y, k_new, growth_2031
+pm.solow().change(d=0.15).plot("transition")
 ```
 
-```python
-def diagram_after_d(fig, s, d, d_new, k_new, y_old):
-    """Panel (a) of Fig. 7: the Solow diagram with output, old and new.
+![Output per person after the rise in the depreciation rate: it falls from 2 toward 1.63.](https://quarcs-lab.github.io/macro102-hub/ai/img/ch05/ch05-fig07-output-after-rise-in-the-depreciation-rate.webp)
 
-    Short curve names: output y, investment sy, the new depreciation line d'k and the
-    old one dk (dashed); dots at the old and the new steady state.
-
-    Arguments
-        fig      : the two-panel figure; panel (a) is row 1, column 1
-        s        : investment rate, s-bar
-        d, d_new : old and new depreciation rate, d-bar and d-bar'
-        k_new    : the new steady state, k**
-        y_old    : output per person in the old steady state, y*
-    """
-    # capital per person on the horizontal axis, 0 to 25
-    k = np.linspace(0, 25, 200)
-    # the curves; 3.4 is the top of the vertical axis
-    add_curve(fig, k, output(k), "y", GREEN, 3.4, row=1, col=1)
-    add_curve(fig, k, s * output(k), "s·y", TEAL, 3.4, row=1, col=1)
-    add_curve(fig, k, d_new * k, "d′·k", BLUE, 3.4, row=1, col=1)
-    add_curve(fig, k, d * k, "d·k", GRAY, 3.4, dash="dash", row=1, col=1)
-    # the old and the new steady state, y* and y**
-    fig.add_trace(
-        go.Scatter(
-            x=[steady_state_k(s, d), k_new],
-            y=[y_old, output(k_new)],
-            name="y* and y**",
-            mode="markers+text",
-            text=["y*", "y**"],
-            textposition=["top left", "bottom right"],
-            marker=dict(color="black", size=10),
-        ),
-        row=1,
-        col=1,
-    )
-    # the horizontal axis of panel (a)
-    fig.update_xaxes(
-        title_text="Capital per person, k",
-        range=[0, 25],
-        tickvals=[5, 10, 15, 20, 25],
-        row=1,
-        col=1,
-    )
-```
-
-```python
-def output_after_d(d_new=0.15, scale="ratio"):
-    """The Solow diagram with output (a) and output over time (b) when d rises in 2030.
-
-    Draws Fig. 7 (adapted from Fig. 5.7 in Jones).
-
-    Arguments
-        d_new : new depreciation rate, d-bar' (the old one is 0.1)
-        scale : "ratio" or "linear", the vertical scale of panel (b)
-    Returns
-        a Plotly figure
-    """
-    # Step 1: the experiment (rise_in_d)
-    s, d = 0.4, 0.1                    # investment rate and old depreciation rate
-    years, y, k_new, growth_2031 = rise_in_d(d_new, s, d)
-    growth_2031 = round(growth_2031, 1) + 0.0          # + 0.0 avoids "-0.0"
-
-    # Step 2: two panels side by side
-    fig = make_subplots(
-        rows=1,
-        cols=2,
-        horizontal_spacing=0.14,
-        subplot_titles=("(a) Solow diagram", "(b) Output over time"),
-    )
-    diagram_after_d(fig, s, d, d_new, k_new, y[0])
-    # panel (b): output per person, year by year
-    path = go.Scatter(
-        x=years,
-        y=y,
-        name="Output per person over time",
-        line=dict(color=GREEN, width=3),
-    )
-    fig.add_trace(path, row=1, col=2)
-
-    # Step 3: the axes of panel (b), ratio or linear
-    fig.update_xaxes(
-        title_text="Year",
-        range=[2015, 2115],
-        tickvals=[2030, 2050, 2070, 2090, 2110],
-        row=1,
-        col=2,
-    )
-    if scale == "ratio":
-        fig.update_yaxes(
-            type="log",
-            range=[np.log10(1.0), np.log10(2.9)],
-            tickvals=[1.5, 2, 2.5],
-            row=1,
-            col=2,
-        )
-    else:
-        fig.update_yaxes(range=[1.0, 2.9], row=1, col=2)
-
-    # Step 4: the title reports y*, y** and the growth rate in 2031
-    fig.update_layout(
-        title=(
-            f"y* = {y[0]:.2f} → y** = {output(k_new):.2f}   |   "
-            f"growth in 2031: {growth_2031:+.1f}%"
-        ),
-        showlegend=False,
-        yaxis_range=[0, 3.4],          # yaxis is panel (a), yaxis2 is panel (b)
-    )
-    return fig
-```
-
-![Static view: y* = 2.00 → y** = 1.63   |   growth in 2031: -1.7%](https://quarcs-lab.github.io/macro102-hub/ai/img/ch05/ch05-fig07-output-after-depreciation-increase.webp)
-
-Static view: y* = 2.00 → y** = 1.63   |   growth in 2031: -1.7%. Horizontal axis: Capital per person, k; Horizontal axis: Year. Visible series: y, s·y, d′·k, d·k, y* and y**, Output per person over time. The image preserves the saved/default curves, scales, labels and annotations; controls are available only in the online notebook or website.
-
-[Online chapter and interactive activities](https://quarcs-lab.github.io/macro102-site/notebooks/ch05-the-solow-growth-model.html)
+Static view: Output per person in Islandia. In the first year, output per person falls by 1.7 percent. With d = 0.15 instead of 0.1, output per person in year 0 stays at 2, and after 60 years it is 1.63 instead of 2. Horizontal axis: Year. Vertical axis: Output per person, y. Solid lines show the economy after the change, and dashed lines show it without the change. The [page on the web](https://quarcs-lab.github.io/macro102-site/notebooks/ch05-the-solow-growth-model.html#fig.-7-output-after-an-increase-in-the-depreciation-rate) has live sliders for s (investment rate), d (depreciation rate), A (productivity), and k0 (capital per person in year 0) and a switch to a ratio scale.
 
 **Source.** Adapted from Fig. 5.7 in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)
 
@@ -1772,16 +896,18 @@ Static view: y* = 2.00 → y** = 1.63   |   growth in 2031: -1.7%. Horizontal ax
 - This is the **principle of transition dynamics**. The farther an economy is from its steady state, in percentage terms, the faster it moves. Above the steady state it shrinks, and below it grows.
 
 **Your turn.** Switch between the ratio and the linear scale. On which scale is it easier to see that
-the growth rate is largest right after 2030? Explain why in one sentence.
+the fall is fastest right after year 0? Explain why in one sentence.
 
 **Hint**
 
-On a ratio scale, the slope of the line is the growth rate. Compare the slope just after 2030 with the
-slope around 2070.
+On a ratio scale, the slope of the line is the growth rate. Compare the slope just after year 0 with the
+slope around year 40.
 
 ## Transition dynamics in the data
 
 The model says that an economy grows faster the farther it is below its steady state. These figures look for that pattern in real growth rates and investment rates.
+
+**Explore any country.** Open the [PWT Snapshots](https://quarcs-lab.github.io/macro102-site/apps/pwt-snapshots.html#c=KOR,PHL&p=shares) to compare investment in South Korea and the Philippines, or any other country.
 
 ### Fig. 8: Growth rates in the OECD
 
@@ -1789,149 +915,21 @@ The model says that an economy grows faster the farther it is below its steady s
 
 If rich countries share similar steady states, those that were poorer at the start should be
 further below their steady state, and so they should grow faster. We check this for the 24 OECD
-countries that the textbook uses, measuring growth from a starting year up to 2023.
+countries that the textbook uses, measuring growth from 1960 up to 2023.
+
+The function [`pm.facts.growth_and_income`](https://quarcs-lab.github.io/pymacro102/facts/growth_and_income.html) draws one point for each country of a list: GDP per
+person in the first year, and its growth since then. It also fits the best straight line through the points. The table
+`"oecd"` says which members are in the figure of the textbook, and `form="log"` puts income on a ratio scale.
 
 ```python
-def growth_since(start, end=2023):
-    """One row per country: GDP per person in `start`, and its growth up to `end`.
-
-    Average annual growth, in percent:  100 ((end value / start value)^(1 / years) - 1)
-
-    Arguments
-        start : the starting year
-        end   : the last year
-    Returns
-        a table: the country, its OECD flag, GDP per person in both years, the
-        average annual growth rate and the starting year
-    """
-    # Step 1: GDP per person in the first and in the last year
-    first = panel[panel.year == start][["iso3", "country", "oecd", "gdp_pc"]]
-    last = panel[panel.year == end][["iso3", "gdp_pc"]]
-    # Step 2: `merge` joins the two tables on the country code `iso3`, much like
-    # matching rows by ID in a spreadsheet; the suffixes name the two GDP columns
-    table = first.merge(last, on="iso3", suffixes=("_start", "_end")).dropna()
-    # Step 3: the average annual growth rate, in percent
-    table["growth"] = 100 * (
-        (table.gdp_pc_end / table.gdp_pc_start) ** (1 / (end - start)) - 1
-    )
-    table["start_year"] = start
-    return table
-
-
-# One table per starting year. After the loop, `pd.concat(tables)` stacks the
-# list of tables on top of each other into one long table.
-tables = []
-for start in [1960, 1970, 1980, 1990, 2000]:
-    tables.append(growth_since(start))
-growth = pd.concat(tables)
-growth.head()
+members = pm.data("oecd")
+textbook = list(members[members.in_figure].country)             # the textbook's 24 countries
+pm.facts.growth_and_income(textbook, start=1960, income="first year", measure="output", form="log").plot()
 ```
 
-**Saved notebook output**
+![Income in 1960 and growth until 2023 in 24 countries of the OECD: the countries that were poorer in 1960 grew faster.](https://quarcs-lab.github.io/macro102-hub/ai/img/ch05/ch05-fig08-growth-rates-in-the-oecd.webp)
 
-| Index | iso3 | country | oecd | gdp\_pc\_start | gdp\_pc\_end | growth | start\_year |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | ARG | Argentina | False | 3586 | 27285 | 3.273550 | 1960 |
-| 1 | AUS | Australia | True | 17977 | 64333 | 2.044394 | 1960 |
-| 2 | AUT | Austria | True | 11440 | 62853 | 2.741155 | 1960 |
-| 3 | BDI | Burundi | False | 808 | 991 | 0.324577 | 1960 |
-| 4 | BEL | Belgium | True | 12036 | 58123 | 2.530958 | 1960 |
-
-The textbook's 24 countries were OECD members by the 1970s. Fourteen more countries have joined since,
-from Mexico in 1994 to Costa Rica in 2021. The file `oecd_members.csv` lists all 38 members, the year each
-joined, and whether it is in the textbook's figure.
-
-```python
-# The 38 members, the year each joined, and whether it is in the textbook's figure.
-# `~` means "not": here, the members that the textbook's figure leaves out
-members = pd.read_csv(DATA_URL + "oecd_members.csv")
-members[~members.in_textbook]
-```
-
-**Saved notebook output**
-
-| Index | iso3 | country | joined | in\_textbook |
-| --- | --- | --- | --- | --- |
-| 24 | MEX | Mexico | 1994 | False |
-| 25 | CZE | Czechia | 1995 | False |
-| 26 | HUN | Hungary | 1996 | False |
-| 27 | POL | Poland | 1996 | False |
-| 28 | KOR | Republic of Korea | 1996 | False |
-| 29 | SVK | Slovakia | 2000 | False |
-| 30 | CHL | Chile | 2010 | False |
-| 31 | SVN | Slovenia | 2010 | False |
-| 32 | ISR | Israel | 2010 | False |
-| 33 | EST | Estonia | 2010 | False |
-| 34 | LVA | Latvia | 2016 | False |
-| 35 | LTU | Lithuania | 2018 | False |
-| 36 | COL | Colombia | 2020 | False |
-| 37 | CRI | Costa Rica | 2021 | False |
-
-We keep the countries that are OECD members today, and give each a group name for the legend: in the
-textbook's 24, or joined later.
-
-```python
-# Today's members only: `growth.iso3.isin(members.iso3)` keeps the rows whose
-# country code is in the members' list
-oecd = growth[growth.iso3.isin(members.iso3)].copy()
-# `.map(...)` replaces each value of a column using a dictionary, here True and
-# False by readable group names
-oecd["group"] = oecd.oecd.map(
-    {True: "OECD in the textbook (24)", False: "Joined the OECD later"}
-)
-```
-
-Plotly Express can show one chart per starting year and add a **play button** and a slider to move
-between them, using `animation_frame`. The option `trendline="ols"` adds a regression line, which
-is the best-fitting straight line through the points. Because the horizontal axis is on a ratio scale
-(`log_x=True`), we also fit the line to the logarithm of GDP with `trendline_options=dict(log_x=True)`.
-With `color="group"`, each group gets its own points and its own line. The later members start hidden:
-click "Joined the OECD later" in the legend to add them. Hover over a point to see the country.
-
-Controls mentioned in this section are available in the linked online notebook or website; this Markdown contains static views.
-
-```python
-# Step 1: one point per country, one picture per starting year
-fig = px.scatter(
-    oecd,
-    x="gdp_pc_start",
-    y="growth",
-    hover_name="country",
-    color="group",                          # each group: its own color and line
-    color_discrete_map={
-        "OECD in the textbook (24)": BLUE,
-        "Joined the OECD later": "#e0a33b",
-    },
-    animation_frame="start_year",           # the play button and the slider
-    trendline="ols",                        # a least-squares line per group
-    trendline_options=dict(log_x=True),     # fitted to the log of GDP per person
-    log_x=True,                             # a ratio scale for GDP per person
-    range_x=[1000, 120000],
-    range_y=[-1, 7],
-    labels={
-        "gdp_pc_start":
-            "GDP per person in the starting year (2021 dollars, ratio scale)",
-        "growth": "Average annual growth to 2023 (percent)",
-        "start_year": "Starting year",
-    },
-    title="Within the OECD, the countries that started poorer grew faster",
-)
-# Step 2: hide the later members until you click their name in the legend.
-# `update_traces(selector=...)` changes only the traces of that group, and
-# "legendonly" hides them
-fig.update_traces(
-    selector=dict(legendgroup="Joined the OECD later"),
-    visible="legendonly",
-)
-fig.update_layout(legend_title_text="")
-fig.show()
-```
-
-![Static view: Within the OECD, the countries that started poorer grew faster](https://quarcs-lab.github.io/macro102-hub/ai/img/ch05/ch05-fig08-oecd-growth-convergence.webp)
-
-Static view: Within the OECD, the countries that started poorer grew faster. Horizontal axis: GDP per person in the starting year (2021 dollars, ratio scale) (log scale); Vertical axis: Average annual growth to 2023 (percent). Visible series: OECD in the textbook (24). The image preserves the saved/default curves, scales, labels and annotations; controls are available only in the online notebook or website.
-
-[Online chapter and interactive activities](https://quarcs-lab.github.io/macro102-site/notebooks/ch05-the-solow-growth-model.html)
+Static view: Growth from 1960 to 2023 and income per person in 1960 in 24 countries. Where income per person in 1960 is twice as large, growth of income per person is on average 0.67 points lower (95 percent interval: −0.98 to −0.35). R² = 0.5. Australia: income per person in 1960 was \$17,977, growth of income per person was 2.04 percent, and the line says 2.18 percent. Did poor countries grow faster than rich ones? Horizontal axis: Income per person in 1960 (US dollars of 2021). Vertical axis: Growth of income per person (percent a year). The line is the best straight line through the points, with a band for its uncertainty. The [page on the web](https://quarcs-lab.github.io/macro102-site/notebooks/ch05-the-solow-growth-model.html#fig.-8-growth-rates-in-the-oecd) has a list to find a country.
 
 **Sources.** Data: [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/), Groningen Growth and Development Centre ([DOI 10.34894/FABVLR](https://doi.org/10.34894/FABVLR)), variables `rgdpo` (real GDP) and `pop` (population); GDP per person is `rgdpo` / `pop`, in 2021 dollars; cite as Feenstra, Inklaar and Timmer (2015), ["The Next Generation of the Penn World Table"](https://doi.org/10.1257/aer.20130954), *American Economic Review* 105(10). OECD membership and accession years: [OECD, Members and partners](https://www.oecd.org/en/about/members-partners.html).
 Prepared files: [`data/ch05/pwt_panel.csv`](https://github.com/quarcs-lab/macro102-site/blob/main/data/ch05/pwt_panel.csv), [`data/ch05/oecd_members.csv`](https://github.com/quarcs-lab/macro102-site/blob/main/data/ch05/oecd_members.csv) (see the [data notes](https://github.com/quarcs-lab/macro102-site/blob/main/data/ch05/README.md)).
@@ -1940,17 +938,16 @@ Chart: inspired by Fig. 5.8 in Jones (2024), [*Macroeconomics*, 6th ed.](https:/
 **What to notice.**
 
 - In 1960, Japan, Portugal, Spain and Ireland were relatively poor, and they grew fastest. Countries that were rich in 1960, such as the United States, Canada, New Zealand and Switzerland, grew slowly.
-- The regression line slopes down: the OECD countries **converged** toward similar income levels.
-- Press play. The line slopes down for every starting year, from 1960 to 2000: within the OECD, the countries that were poorer at the start kept growing faster.
-- Click "Joined the OECD later". For 1960, six of them have data. South Korea, the poorest of all in 1960,
-  grew fastest (6.0 percent a year). But Mexico, Colombia, Chile and Costa Rica, with 4,500 to 8,000 dollars
-  per person in 1960, were about as poor as Portugal, Greece and Türkiye. They grew only 1.5 to 2.4 percent a
-  year, against about 3 percent for those three. The textbook's 24 are
+- The regression line slopes down: the OECD countries **converged** toward similar income levels. A country with half the income of another one grew about 0.7 points a year faster.
+- The textbook's 24 countries joined by the 1970s. Fourteen more have joined since, from Mexico in 1994 to Costa Rica in
+  2021. Write `"OECD"` in place of `textbook` to see all members of today that have data since 1960. South Korea, the poorest of all in 1960,
+  grew fastest (6.0 percent a year). But Mexico, Colombia, Chile and Costa Rica were about as poor as Portugal, Greece
+  and Türkiye in 1960, and they grew only 1.5 to 2.4 percent a year, against about 3 percent for those three. The textbook's 24 are
   countries that joined early, when they were already rich or catching up fast. **Who is in the sample can
   shape the answer.** Here the slope barely changes, but the cloud around the line is wider.
 
 **Your turn.** Compute the growth rate of Ireland from 1960 to 2023 yourself, from the two values of
-GDP per person in the `panel` table. Check that your number matches the chart.
+GDP per person in the `panel` table. Check that your number matches the graph.
 
 **Hint**
 
@@ -1961,69 +958,16 @@ for 2023. Then apply $(\text{end}/\text{start})^{1/63} - 1$.
 
 **Goal.** Ask whether poor countries *in general* grow faster than rich ones.
 
-We draw the same chart for every country with data, and color the OECD countries differently.
-Click an entry in the legend to hide or show that group.
-
-First the economics: a group name for each country, and for each starting year the least-squares line
-through *all* countries, the line the chart draws in gray.
+The graph named `"convergence"` shows every country with data, and the textbook's 24 in orange. Each group has its own
+line. Press **Play** to move the first year from 1960 to later years, and choose a country in the list to mark it.
 
 ```python
-# Step 1: a readable group name for the legend
-growth["group"] = growth.oecd.map({True: "OECD", False: "Rest of the world"})
-
-# Step 2: the least-squares line through all countries, one per starting year.
-# `groupby("start_year")` takes one starting year at a time; `np.polyfit` fits a
-# straight line against `np.log10` of GDP per person (the axis is a ratio scale).
-x_line = np.array([300, 400000])                   # the two ends of the line
-complete = growth.dropna(subset=["gdp_pc_start", "growth"])
-# starting year -> the line's two y values
-world_line = {}
-for year, data in complete.groupby("start_year"):
-    slope, intercept = np.polyfit(np.log10(data.gdp_pc_start), data.growth, 1)
-    world_line[str(year)] = intercept + slope * np.log10(x_line)
+pm.solow().plot("convergence", country="Bolivia")
 ```
 
-```python
-# Step 1: one point per country, one picture per starting year
-fig = px.scatter(
-    growth,
-    x="gdp_pc_start",
-    y="growth",
-    color="group",
-    hover_name="country",
-    animation_frame="start_year",
-    log_x=True,
-    range_x=[300, 400000],
-    range_y=[-6, 10],
-    labels={
-        "gdp_pc_start":
-            "GDP per person in the starting year (2021 dollars, ratio scale)",
-        "growth": "Average annual growth to 2023 (percent)",
-        "group": "Countries",
-        "start_year": "Starting year",
-    },
-    title="Across the world, catch-up is far weaker than within the OECD",
-)
-# Step 2: the gray line of the first starting year, in the first picture
-fig.add_scatter(
-    x=x_line,
-    y=world_line[fig.frames[0].name],
-    mode="lines",
-    line_color=GRAY,
-    name="All countries: least-squares line",
-)
-# Step 3: the line of each starting year in its animation frame (`frame.data`),
-# so that the line moves when you press play
-for frame in fig.frames:
-    frame.data = frame.data + (go.Scatter(x=x_line, y=world_line[frame.name]),)
-fig.show()
-```
+![Income in 1960 and growth until 2023 in 110 countries: the line of all countries is almost flat, and the one of the 24 OECD members falls.](https://quarcs-lab.github.io/macro102-hub/ai/img/ch05/ch05-fig09-growth-rates-around-the-world.webp)
 
-![Static view: Across the world, catch-up is far weaker than within the OECD](https://quarcs-lab.github.io/macro102-hub/ai/img/ch05/ch05-fig09-world-growth-convergence.webp)
-
-Static view: Across the world, catch-up is far weaker than within the OECD. Horizontal axis: GDP per person in the starting year (2021 dollars, ratio scale) (log scale); Vertical axis: Average annual growth to 2023 (percent). Visible series: Rest of the world, OECD, All countries: least-squares line. The image preserves the saved/default curves, scales, labels and annotations; controls are available only in the online notebook or website.
-
-[Online chapter and interactive activities](https://quarcs-lab.github.io/macro102-site/notebooks/ch05-the-solow-growth-model.html)
+Static view: Do poor countries catch up? 110 countries. From 1960 to 2023, GDP per person of Bolivia grew by 2.6 percent a year. Look at the orange points first, and then at all of them. In which group did the poorer countries grow faster? Then press Play for later starting years. Horizontal axis: GDP per person in the first year (US dollars of 2021, ratio scale). Vertical axis: Growth until 2023 (percent a year). The orange points are the 24 early OECD members, and each group has its own line. The [page on the web](https://quarcs-lab.github.io/macro102-site/notebooks/ch05-the-solow-growth-model.html#fig.-9-growth-rates-around-the-world) has a Play button that moves the years and a list to find a country.
 
 **Sources.** Data: [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/), Groningen Growth and Development Centre ([DOI 10.34894/FABVLR](https://doi.org/10.34894/FABVLR)), variables `rgdpo` (real GDP) and `pop` (population); GDP per person is `rgdpo` / `pop`, in 2021 dollars; cite as Feenstra, Inklaar and Timmer (2015), ["The Next Generation of the Penn World Table"](https://doi.org/10.1257/aer.20130954), *American Economic Review* 105(10).
 Prepared file: [`data/ch05/pwt_panel.csv`](https://github.com/quarcs-lab/macro102-site/blob/main/data/ch05/pwt_panel.csv) (see the [data notes](https://github.com/quarcs-lab/macro102-site/blob/main/data/ch05/README.md)).
@@ -2031,17 +975,17 @@ Chart: inspired by Fig. 5.9 in Jones (2024), [*Macroeconomics*, 6th ed.](https:/
 
 **What to notice.**
 
-- For the world as a whole, starting in 1960, the regression line is nearly flat: poor countries did *not* grow faster on average.
-  Press play: for later starting years the line tilts down more, but it stays flatter than in the OECD.
+- For the world as a whole, starting in 1960, the line is nearly flat: poor countries did *not* grow faster on average.
+  Press Play: for later starting years the line tilts down more, but it stays flatter than the line of the 24 countries.
 - According to the Solow model, this suggests that most poor countries are close to a **low steady state**. They have low investment rates and low productivity, rather than having been pushed below a high steady state.
 - A few countries, such as South Korea, China and Botswana, grew very fast. Their steady states probably moved up.
 
-**Your turn.** Hide the OECD group by clicking it in the legend. Then hover over the three fastest-growing
-countries for the 1960 start. What do they have in common, according to Fig. 10 below?
+**Your turn.** Hover over the three fastest-growing countries for the 1960 start.
+What do they have in common, according to Fig. 10 below?
 
 **Hint**
 
-Look for the highest points of the chart, then look up their investment rates in Fig. 10 with the dropdown menus.
+Look for the highest points of the graph, then draw their investment rates with the code of Fig. 10.
 
 ### Fig. 10: Investment in South Korea and the Philippines
 
@@ -2051,239 +995,29 @@ In 1960, South Korea was even poorer than the Philippines. Since then Korea's GD
 grown much faster. The Solow model points to investment: if Korea's investment rate rose sharply,
 its steady state moved up, and transition dynamics produced fast growth.
 
-The function below draws any two countries next to the United States. Its title reports each country's
-average investment rate since 1990, with short names (`short` drops the part of an official name in
-parentheses, and writes U.S. for the United States), and the vertical axis widens, in steps, when
-a country invests more than 60 percent of GDP, as a few tiny economies do (see the warning in Fig. 3).
+The function [`pm.facts.investment_rate`](https://quarcs-lab.github.io/pymacro102/facts/investment_rate.html) draws the investment rate of the countries that you write in
+the list.
 
 ```python
-SHORT_NAMES = {
-    "Republic of Korea": "South Korea",
-    "Russian Federation": "Russia",
-    "D.R. of the Congo": "DR Congo",
-    "Taiwan, Province of China": "Taiwan",
-    "China, Hong Kong SAR": "Hong Kong",
-    "Lao People's DR": "Laos",
-    "U.R. of Tanzania": "Tanzania",
-    "Syrian Arab Republic": "Syria",
-    "Republic of Moldova": "Moldova",
-    "United States": "U.S.",
-}
-
-
-def short(name):
-    """A short country name for titles.
-
-    For example 'Bolivia (Plurinational State of)' -> 'Bolivia'.
-
-    Arguments
-        name : the country's name in the data
-    Returns
-        the short name
-    """
-    # `name.split(" (")[0]` cuts the text at " (" and keeps the first piece:
-    # this drops '(...)' and ': Mainland'
-    name = name.split(" (")[0].split(":")[0]
-    # `SHORT_NAMES.get(name, name)` looks the name up in the dictionary, and
-    # returns it unchanged when it is not there
-    return SHORT_NAMES.get(name, name)
+pm.facts.investment_rate(["South Korea", "Philippines", "United States"]).plot()
 ```
 
-Each country keeps one color whatever you choose: South Korea blue, the Philippines teal and the United States
-green (our own choice of colors), and every other country a color of its own. On the website, a menu shows these three
-with one region at a time, so the countries of each region need colors that differ from each other. The function
-`group_colors` hands them out.
+![The investment rates of South Korea, the Philippines, and the United States from 1950 to 2023: South Korea rises far above the other two.](https://quarcs-lab.github.io/macro102-hub/ai/img/ch05/ch05-fig10-investment-in-south-korea-and-the-philippines.webp)
 
-Controls mentioned in this section are available in the linked online notebook or website; this Markdown contains static views.
+Static view: Investment rate. 3 countries, 1950 to 2023. South Korea: from 16.4 percent to 33.5 percent, 1953 to 2023. The Philippines: from 16.5 percent to 22.1 percent. The United States: from 23 percent to 23.1 percent. The shares count goods at international prices. Where did the investment rate rise for many years, and where did it stay? Horizontal axis: Year. Vertical axis: Investment rate (percent of GDP). Lines: South Korea, Philippines, and United States. On the [page on the web](https://quarcs-lab.github.io/macro102-site/notebooks/ch05-the-solow-growth-model.html#fig.-10-investment-in-south-korea-and-the-philippines) this graph is live: it shows the numbers when you point at a line.
 
-```python
-# too pale on white
-LIGHT = {"#F7E1A0", "#E2E2E2", "#FBE426", "#16FF32", "#1CFFCE", "#2ED9FF"}
-# 44 colors from two of Plotly's palettes
-PALETTE = []
-for c in px.colors.qualitative.Dark24 + px.colors.qualitative.Alphabet:
-    if c not in LIGHT and c != "#2E91E5":
-        PALETTE.append(c)
-PALETTE.append("#2E91E5")              # too close to the book's U.S. blue: used last
-```
-
-```python
-def group_colors(names, groups, fixed=None):
-    """Give each country a color that no other country in its groups uses.
-
-    As far as the palette allows: when every color is taken, the country gets the one
-    that its groups use least.
-
-    Arguments
-        names  : the countries to color, one at a time
-        groups : the lists of countries shown together (the website's menu views)
-        fixed  : {country: color} for the book's countries, or None
-    Returns
-        a dictionary {country: color}
-    """
-    # start from a copy of the fixed colors (or an empty dictionary)
-    colors = dict(fixed or {})
-    for name in names:
-        if name in colors:
-            continue                    # `continue` skips to the next country
-        # Step 1: the list `used` collects the colors of the countries shown with it
-        used = []
-        for group in groups:
-            for other in group:
-                if name in group and other in colors:
-                    used.append(colors[other])
-        # Step 2: the palette colors not in `used`; best of all, one no country has yet
-        free, unused = [], []
-        for c in PALETTE:
-            if c not in used:
-                free.append(c)
-                if c not in colors.values():
-                    unused.append(c)
-        # Step 3: no free color: the one `used` counts least often (`.count`),
-        # searching from the end of the palette (`reversed`)
-        least = PALETTE[-1]
-        for c in reversed(PALETTE):
-            if used.count(c) < used.count(least):
-                least = c
-        # the first of: an unused color, a free one, the least used one
-        colors[name] = (unused + free + [least])[0]
-    return colors
-```
-
-The file `regions.csv` gives each country its World Bank region. Each group lists the countries that one region
-view of the website shows together: the textbook's three, plus the countries of that region.
-
-```python
-# each country's World Bank region; `.set_index("country").region` gives each
-# country's region with the countries as labels
-regions = pd.read_csv(DATA_URL + "regions.csv").set_index("country").region
-# the textbook's countries and their colors
-INV_BOOK = {"Republic of Korea": BLUE, "Philippines": TEAL, "United States": GREEN}
-# one group per region view: the textbook's three, plus the countries of the region.
-# `regions[regions == region].index` lists the countries of one region, and
-# `list(INV_BOOK)` lists the keys of the dictionary
-INV_GROUPS = []
-for region in sorted(regions.unique()):
-    INV_GROUPS.append(list(INV_BOOK) + list(regions[regions == region].index))
-INV_COLORS = group_colors(sorted(panel.country.unique()), INV_GROUPS, INV_BOOK)
-```
-
-The economics of Fig. 10 is one number per country: its average investment rate since 1990.
-`investment_data` picks the rows of the chosen countries and computes it.
-
-```python
-def investment_data(country_a, country_b):
-    """The investment rates of Fig. 10: two countries and the United States.
-
-    Arguments
-        country_a, country_b : the two countries to compare (names as in `panel`)
-    Returns
-        names    : the chosen countries, each once, without the United States
-        chosen   : their rows of `panel` with data, and those of the United States
-        averages : each country's average investment rate since 1990, in percent
-        missing  : the countries with no investment data
-    """
-    # Step 1: each country once (you might pick the same country twice, or the
-    # United States, which is always drawn)
-    names, missing = [], []
-    for name in [country_a, country_b]:
-        if name != "United States" and name not in names:
-            names.append(name)
-    # Step 2: their rows; `panel.country.isin([...])` keeps the rows whose country
-    # is in the list
-    chosen = panel[panel.country.isin(names + ["United States"])]
-    chosen = chosen.dropna(subset=["inv_rate"])
-    # Step 3: each country's average investment rate since 1990, and the countries
-    # that have no data at all
-    averages = {}
-    for name in names + ["United States"]:
-        recent = chosen[(chosen.country == name) & (chosen.year >= 1990)].inv_rate
-        averages[name] = recent.mean()
-        if name not in set(chosen.country):
-            missing.append(name)
-    return names, chosen, averages, missing
-```
-
-```python
-def investment_chart(country_a="Republic of Korea", country_b="Philippines"):
-    """The investment rates of two countries and the United States, 1950-2023.
-
-    Draws Fig. 10 (inspired by Fig. 5.10 in Jones).
-
-    Arguments
-        country_a, country_b : the two countries drawn next to the United States
-    Returns
-        a Plotly figure
-    """
-    # Step 1: the data (investment_data), and a title with each average since 1990
-    names, chosen, averages, missing = investment_data(country_a, country_b)
-    title = "Average investment rate since 1990:"
-    for name in names + ["United States"]:
-        title = title + f" {short(name)} {averages[name]:.0f}%,"
-    # `.rstrip(",")` removes the last comma
-    title = title.rstrip(",")
-    if missing:
-        short_missing = []
-        for name in missing:
-            short_missing.append(short(name))
-        title = f"No investment data for {' and '.join(short_missing)}"
-
-    # Step 2: one line per country, each in its own color
-    fig = px.line(
-        chosen,
-        x="year",
-        y="inv_rate",
-        color="country",
-        category_orders={"country": names + ["United States"]},
-        color_discrete_map=INV_COLORS,
-        labels={"inv_rate": "Investment rate (percent of GDP)", "year": "Year"},
-    )
-
-    # Step 3: the textbook's 0-60 percent, widened in steps for the few countries
-    # that invest more. `a if condition else b` gives a when the condition is true
-    # and b otherwise; `np.ceil` rounds up
-    top = 60
-    biggest = chosen.inv_rate.max()
-    if biggest > 57:
-        top = 100 if biggest <= 95 else 100 * np.ceil(biggest / 95)
-    fig.update_layout(
-        title=title,
-        yaxis_range=[min(0, chosen.inv_rate.min() - 2), top],
-        xaxis=dict(range=[1950, 2023], tickvals=[1960, 1980, 2000, 2020]),
-        legend_title_text="",
-    )
-    return fig
-```
-
-```python
-# Fig. 10 with two menus. A `Dropdown` is a menu, here of every country in the
-# data: `.unique()` keeps each name once, and `sorted(...)` puts them A to Z
-countries = sorted(panel.country.unique())
-```
-
-![Static view: Average investment rate since 1990: South Korea 37%, Philippines 18%, U.S](https://quarcs-lab.github.io/macro102-hub/ai/img/ch05/ch05-fig10-korea-philippines-investment.webp)
-
-Static view: Average investment rate since 1990: South Korea 37%, Philippines 18%, U.S. 24%. Horizontal axis: Year; Vertical axis: Investment rate (percent of GDP). Visible series: Republic of Korea, Philippines, United States. The image preserves the saved/default curves, scales, labels and annotations; controls are available only in the online notebook or website.
-
-[Online chapter and interactive activities](https://quarcs-lab.github.io/macro102-site/notebooks/ch05-the-solow-growth-model.html)
-
-**Sources.** Data: [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/), Groningen Growth and Development Centre ([DOI 10.34894/FABVLR](https://doi.org/10.34894/FABVLR)), variable `csh_i` (investment as a share of GDP); cite as Feenstra, Inklaar and Timmer (2015), ["The Next Generation of the Penn World Table"](https://doi.org/10.1257/aer.20130954), *American Economic Review* 105(10). Regions for the website menu: [World Bank country and lending groups](https://datahelpdesk.worldbank.org/knowledgebase/articles/906519-world-bank-country-and-lending-groups).
-Prepared files: [`data/ch05/pwt_panel.csv`](https://github.com/quarcs-lab/macro102-site/blob/main/data/ch05/pwt_panel.csv), [`data/ch05/regions.csv`](https://github.com/quarcs-lab/macro102-site/blob/main/data/ch05/regions.csv) (see the [data notes](https://github.com/quarcs-lab/macro102-site/blob/main/data/ch05/README.md)).
+**Sources.** Data: [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/), Groningen Growth and Development Centre ([DOI 10.34894/FABVLR](https://doi.org/10.34894/FABVLR)), variable `csh_i` (investment as a share of GDP); cite as Feenstra, Inklaar and Timmer (2015), ["The Next Generation of the Penn World Table"](https://doi.org/10.1257/aer.20130954), *American Economic Review* 105(10).
+Prepared file: [`data/ch05/pwt_panel.csv`](https://github.com/quarcs-lab/macro102-site/blob/main/data/ch05/pwt_panel.csv) (see the [data notes](https://github.com/quarcs-lab/macro102-site/blob/main/data/ch05/README.md)).
 Chart: inspired by Fig. 5.10 in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)
-
-Controls mentioned in this section are available in the linked online notebook or website; this Markdown contains static views.
-
-*On the website: choose a region in the menu above the chart, then click a country in the legend to add it.
-The vertical axis stays at 0–60 percent; drag on the chart to zoom out for the few countries above it.*
 
 **What to notice.**
 
-- Korea's investment rate rose from about 13 percent in the 1950s to more than 40 percent in the 1990s. Investment in the United States and the Philippines stayed much flatter.
-- Choose Singapore and Botswana, two other fast growers of Fig. 9. Singapore already invested about 40
-  percent of GDP around 1960 and peaked at 68 percent in 1982 (the vertical axis widens to show it).
-  Botswana's rate jumped from below 10 percent in 1965 to about 60 percent in the early 1970s, when its first
+- The investment rate of South Korea rose from about 13 percent in the 1950s to more than 40 percent in the 1990s. Investment in the United States and the Philippines stayed much flatter.
+- Write `["Singapore", "Botswana"]` in the list to see two other fast growers of Fig. 9. Singapore already invested about 40
+  percent of GDP around 1960 and peaked at 68 percent in 1982.
+  In Botswana, the rate jumped from below 10 percent in 1965 to about 60 percent in the early 1970s, when its first
   diamond mines were built. In small economies one large project can move the rate by 10 points or more in a year.
-- A permanently higher investment rate means a higher steady state, and Korea grew fast during its transition toward it.
+- A permanently higher investment rate means a higher steady state, and South Korea grew fast during its transition toward it.
 
 #### Key numbers: Korea relative to the United States
 
@@ -2294,42 +1028,32 @@ $$\frac{y^*_{Korea}}{y^*_{US}} = \left(\frac{\bar{A}_{Korea}}{\bar{A}_{US}}\righ
 We take the investment rates from the data, and then ask what productivity ratio would explain
 the actual income ratio in 2023.
 
-Controls mentioned in this section are available in the linked online notebook or website; this Markdown contains static views.
-
 ```python
-# Step 1: the investment rates since 1990 (computed for Fig. 3's Key numbers) and
-# GDP per person in 2023; `.iloc[0]` takes the value of the first (only) row
-s_kor, s_usa = investment["Republic of Korea"], investment["United States"]
-y_kor = latest[latest.country == "Republic of Korea"].gdp_pc.iloc[0]
-y_usa = latest[latest.country == "United States"].gdp_pc.iloc[0]
-
-# Step 2: equation (7) with equal depreciation rates: the investment part, and
-# then the productivity ratio that explains the rest
-investment_part = (s_kor / s_usa) ** 0.5
-# solve equation (7) for A_Korea / A_US
-A_ratio = ((y_kor / y_usa) / investment_part) ** (2 / 3)
-print(f"Investment rates since 1990: Korea {s_kor:.1f}%, United States {s_usa:.1f}%")
-print(f"Investment part of eq. (7):  {investment_part:.2f}")
-print(f"Actual income ratio, 2023:   {y_kor / y_usa:.2f}")
-print(f"Implied productivity ratio:  {A_ratio:.2f}")
+s_kor, s_usa = investment["South Korea"], investment["United States"]      # averages since 1990
+income = latest["South Korea"] / latest["United States"]                   # GDP per person in 2023
+by_investment = (s_kor / s_usa) ** 0.5                                     # the investment part of equation (7)
+by_productivity = (income / by_investment) ** (2 / 3)                      # equation (7), solved for productivity
+print(f"Investment rates since 1990: South Korea {s_kor:.1f}%, United States {s_usa:.1f}%")
+print(f"Investment part of eq. (7):  {by_investment:.2f}")
+print(f"Actual income ratio, 2023:   {income:.2f}")
+print(f"Implied productivity ratio:  {by_productivity:.2f}")
 ```
 
 **Saved notebook output**
 
 ```text
-Investment rates since 1990: Korea 37.1%, United States 23.8%
+Investment rates since 1990: South Korea 37.1%, United States 23.8%
 Investment part of eq. (7):  1.25
 Actual income ratio, 2023:   0.77
 Implied productivity ratio:  0.73
 ```
 
-**Your turn.** Use the two dropdown menus to compare China and India. Which one had the higher
-investment rate after 2000? Then repeat the Korea calculation above for China.
+**Your turn.** Compare China and India in Fig. 10. Which one had the higher
+investment rate after 2000? Then repeat the calculation above for China.
 
 **Hint**
 
-Replace `"Republic of Korea"` with `"China"` in the code. The exact country names are in the
-`countries` list.
+Write `["China", "India"]` in the list of Fig. 10, and replace `"South Korea"` with `"China"` in the calculation.
 
 ## Population growth
 
@@ -2346,73 +1070,17 @@ equation (8):
 $$\Delta k_{t+1} = \bar{s}y_t - (\bar{n}+\bar{d})\,k_t$$
 
 so population growth works like extra depreciation. The steady state is
-$y^* = \bar{A}^{3/2}\left(\frac{\bar{s}}{\bar{n}+\bar{d}}\right)^{1/2}$ (equation 9). In the figure, the dashed gray
+$y^* = \bar{A}^{3/2}\left(\frac{\bar{s}}{\bar{n}+\bar{d}}\right)^{1/2}$ (equation 9). In the figure, the dotted gray
 line $\bar{d}k$ shows the case without population growth. We keep $\bar{n}+\bar{d}=0.10$ at the start, so the
 baseline is the same as in Fig. 1.
 
-The function below draws the diagram from the steady state of equation (9), so all of its code is drawing
-code.
-
 ```python
-def solow_with_population(s=0.4, n=0.02, d=0.08, A=1.0):
-    """The Solow diagram with population growth: s*y against the line (n + d)*k.
-
-    Draws Fig. 11 (adapted from Fig. 5.11 in Jones).
-
-    Arguments
-        s : investment rate, s-bar
-        n : population growth rate, n-bar
-        d : depreciation rate, d-bar
-        A : productivity, A-bar
-    Returns
-        a Plotly figure
-    """
-    # Step 1: the steady state with population growth, equation (9)
-    k_star = steady_state_k(s, d, A, n=n)
-    y_star = output(k_star, A)
-
-    # Step 2: fixed axes. 0 to 20, wider only when k* would fall off the chart
-    k_end = axis_end(k_star, 20)
-    k = np.linspace(0, k_end, 200)
-    y_max = axis_end(s * y_star, 2.2)
-
-    # Step 3: the curves; the dashed gray line is the case without population growth
-    fig = go.Figure()
-    add_curve(fig, k, s * output(k, A), "Investment, s·y", TEAL, y_max)
-    add_curve(fig, k, (n + d) * k, "(n + d)·k", BLUE, y_max)
-    add_curve(fig, k, d * k, "d·k", GRAY, y_max, dash="dash")
-    # the steady state: a black dot labeled k*
-    fig.add_trace(
-        go.Scatter(
-            x=[k_star],
-            y=[(n + d) * k_star],
-            name="Steady state",
-            mode="markers+text",
-            text=["k*"],
-            textposition="top left",
-            marker=dict(color="black", size=11),
-        )
-    )
-
-    # Step 4: the title reports k*, y* and the growth rate of total GDP, n
-    fig.update_layout(
-        title=(
-            f"k* = {k_star:.2f}   y* = {y_star:.2f}   |   "
-            f"total GDP grows at n = {100 * n:.1f}% a year"
-        ),
-        xaxis=k_axis(k_end),
-        yaxis=dict(title="Investment and (n + d)·k", range=[0, y_max]),
-        showlegend=False,
-        margin=dict(r=150),            # room on the right for the curve names
-    )
-    return fig
+pm.solow(n=0.02, d=0.08).plot()
 ```
 
-![Static view: k* = 8.00   y* = 2.00   |   total GDP grows at n = 2.0% a year](https://quarcs-lab.github.io/macro102-hub/ai/img/ch05/ch05-fig11-solow-population-growth.webp)
+![The Solow diagram with population growth of 2 percent: the straight line is now (n + d)k, and the steady state is again 8.](https://quarcs-lab.github.io/macro102-hub/ai/img/ch05/ch05-fig11-solow-diagram-with-population-growth.webp)
 
-Static view: k* = 8.00   y* = 2.00   |   total GDP grows at n = 2.0% a year. Horizontal axis: Capital per person, k; Vertical axis: Investment and (n + d)·k. Visible series: Investment, s·y, (n + d)·k, d·k, Steady state. The image preserves the saved/default curves, scales, labels and annotations; controls are available only in the online notebook or website.
-
-[Online chapter and interactive activities](https://quarcs-lab.github.io/macro102-site/notebooks/ch05-the-solow-growth-model.html)
+Static view: The Solow diagram of Islandia. Year 0: investment adds 0.8 to capital per person, and depreciation and population growth take away 0.8. Capital per person does not change: this is the steady state. This economy does not move. Raise s, and then press Play: does output per person grow forever? Left panel: Investment and (n̄ + d̄)k (vertical axis) against Capital per person, k (horizontal axis). Right panel: Output per person, y (vertical axis) against Year (horizontal axis). The blue curve is investment. The black line is depreciation and population growth together, and the dotted gray line is depreciation alone. The blue curve and the black line cross at the steady state, k\*. The [page on the web](https://quarcs-lab.github.io/macro102-site/notebooks/ch05-the-solow-growth-model.html#fig.-11-the-solow-diagram-with-population-growth) has live sliders for s (investment rate), d (depreciation rate), A (productivity), n (population growth rate), and k0 (capital per person in year 0) and a Play button that moves the years.
 
 **Source.** Adapted from Fig. 5.11 in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)
 
@@ -2442,134 +1110,16 @@ An earthquake does **not** shift any curve, because $\bar{s}$, $\bar{d}$ and $\b
 just jumps to the left along the $k$-axis. Below the steady state, investment exceeds depreciation,
 so capital grows back toward the *same* $k^*$.
 
-The earthquake changes one number: capital per person falls from $k^*$ to $k_0$. `earthquake_capital`
-computes both.
+The earthquake changes one number: capital per person falls from $k^*$ to $k_0$. Here it destroys half of the capital, so
+$k_0$ is 4 in place of 8.
 
 ```python
-def earthquake_capital(destroyed, s=0.4, d=0.1, A=1.0):
-    """Capital per person before and right after an earthquake (Fig. 12).
-
-    Equation (3) for k*, then k0 = (1 - destroyed) k*; no parameter changes.
-
-    Arguments
-        destroyed : the share of the capital stock destroyed
-        s         : investment rate, s-bar
-        d         : depreciation rate, d-bar
-        A         : productivity, A-bar
-    Returns
-        k_star : capital per person before the earthquake, the steady state k*
-        k0     : capital per person right after it
-    """
-    k_star = steady_state_k(s, d, A)
-    # the earthquake destroys a share of the capital stock
-    k0 = (1 - destroyed) * k_star
-    return k_star, k0
+pm.solow().change(k0=4).plot()
 ```
 
-```python
-def mark_earthquake(fig, k_star, k0, A):
-    """Mark the earthquake on the Solow diagram of Fig. 12.
+![An earthquake destroys half of the capital: capital falls to 4, the curves do not move, and capital grows back to 8.](https://quarcs-lab.github.io/macro102-hub/ai/img/ch05/ch05-fig12-solow-diagram-after-an-earthquake.webp)
 
-    Two dots on the output curve, y* before and y0 after, and a red arrow along the
-    k-axis from k* to k0.
-
-    Arguments
-        fig    : the figure to draw on
-        k_star : capital per person before the earthquake, k*
-        k0     : capital per person right after it
-        A      : productivity, A-bar
-    """
-    # output before and after: two dots on the output curve
-    fig.add_trace(
-        go.Scatter(
-            x=[k_star, k0],
-            y=[output(k_star, A), output(k0, A)],
-            name="Output before and after",
-            mode="markers+text",
-            text=["y*", "y0"],
-            textposition="top left",
-            marker=dict(color="black", size=11),
-        )
-    )
-    # the red arrow: the jump from k* to k0, drawn in the units of the axes
-    fig.add_annotation(
-        x=k0,
-        y=0.15,
-        ax=k_star,
-        ay=0.15,
-        xref="x",
-        yref="y",
-        axref="x",
-        ayref="y",
-        showarrow=True,
-        arrowhead=3,
-        arrowwidth=2,
-        arrowcolor="crimson",
-        text="earthquake",
-    )
-```
-
-```python
-def earthquake_diagram(destroyed=0.5):
-    """The Solow diagram when an earthquake moves the economy from k* to k0.
-
-    Draws Fig. 12 (adapted from Fig. 5.12 in Jones); no curve shifts.
-
-    Arguments
-        destroyed : the share of the capital stock destroyed
-    Returns
-        a Plotly figure
-    """
-    # Step 1: the parameters do not change; capital before and after
-    s, d, A = 0.4, 0.1, 1.0
-    k_star, k0 = earthquake_capital(destroyed, s, d, A)
-    k = np.linspace(0, 14, 200)
-
-    # Step 2: the three curves; 2.7 is the top of the vertical axis
-    fig = go.Figure()
-    add_curve(fig, k, output(k, A), "Output, y", GREEN, 2.7)
-    add_curve(fig, k, s * output(k, A), "Investment, s·y", TEAL, 2.7)
-    add_curve(fig, k, d * k, "Depreciation, d·k", BLUE, 2.7)
-    # Step 3: output before and after, and the jump from k* to k0
-    mark_earthquake(fig, k_star, k0, A)
-
-    # Step 4: the title reports the fall in capital and in output
-    fig.update_layout(
-        title=(
-            f"k falls from {k_star:.1f} to {k0:.1f};  "
-            f"output falls to {output(k0) / output(k_star):.0%} of y*"
-        ),
-        xaxis=dict(
-            title="Capital per person, k",
-            range=[0, 14],
-            tickvals=[2, 4, 6, 8, 10, 12, 14],
-        ),
-        yaxis=dict(title="Output, investment, depreciation", range=[0, 2.7]),
-        showlegend=False,
-        margin=dict(r=150),            # room on the right for the curve names
-    )
-    return fig
-```
-
-This time we use `interact_manual`. It adds a button, so nothing happens until you press it. Choose
-the share of capital destroyed, then press **Earthquake!**
-
-```python
-# Fig. 12 with a button: `interact_manual` adds one, so nothing happens until
-# you press it; `.options(manual_name=...)` sets the text on the button
-earthquake = interact_manual.options(manual_name="Earthquake!")
-earthquake(
-    earthquake_diagram,
-    destroyed=FloatSlider(value=0.5, min=0.1, max=0.9, step=0.1,
-                          description="share of capital destroyed", style=WIDE),
-);
-```
-
-![Static view: k falls from 8.0 to 4.0;  output falls to 79% of y*](https://quarcs-lab.github.io/macro102-hub/ai/img/ch05/ch05-fig12-earthquake-capital-loss.webp)
-
-Static view: k falls from 8.0 to 4.0;  output falls to 79% of y*. Horizontal axis: Capital per person, k; Vertical axis: Output, investment, depreciation. Visible series: Output, y, Investment, s·y, Depreciation, d·k, Output before and after. The image preserves the saved/default curves, scales, labels and annotations; controls are available only in the online notebook or website.
-
-[Online chapter and interactive activities](https://quarcs-lab.github.io/macro102-site/notebooks/ch05-the-solow-growth-model.html)
+Static view: The Solow diagram of Islandia. Year 0: investment adds 0.635 to capital per person, and depreciation takes away 0.4. Net investment is 0.235, so capital per person grows. With k0 = 4 instead of 8, capital per person in the steady state stays at 8, and output per person stays at 2. Left panel: Investment and depreciation (vertical axis) against Capital per person, k (horizontal axis). Right panel: Output per person, y (vertical axis) against Year (horizontal axis). The blue curve is investment. The black line is depreciation. The blue curve and the black line cross at the steady state, k\*. Solid lines show the economy after the change, and dashed lines show it without the change. The [page on the web](https://quarcs-lab.github.io/macro102-site/notebooks/ch05-the-solow-growth-model.html#fig.-12-the-solow-diagram-after-an-earthquake) has live sliders for s (investment rate), d (depreciation rate), A (productivity), and k0 (capital per person in year 0) and a Play button that moves the years.
 
 **Source.** Adapted from Fig. 5.12 in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)
 
@@ -2579,118 +1129,34 @@ Static view: k falls from 8.0 to 4.0;  output falls to 79% of y*. Horizontal axi
 - The steady state does not change, so the economy eventually returns to exactly where it started.
 
 **Your turn.** What share of capital must be destroyed for output to fall by half? Find it with the
-slider, then check it with a formula.
+slider for $k_0$, then check it with a formula.
 
 **Hint**
 
 Output after the earthquake is $(1-\text{share})^{1/3}\,y^*$. Set it equal to $0.5\,y^*$ and solve for the share.
 
-Controls mentioned in this section are available in the linked online notebook or website; this Markdown contains static views.
-
 ### Fig. 13: Output per person after an earthquake
 
-**Goal.** Follow the recovery year by year. We reuse `simulate`, now with a `destroyed` share of capital in 2030.
-
-The recovery has two numbers: how much output falls in 2030, and the first year in which it is back within
-1 percent of $y^*$. `earthquake_recovery` simulates the economy and computes both.
+**Goal.** Follow the recovery year by year, after the earthquake of Fig. 12.
 
 ```python
-def earthquake_recovery(destroyed):
-    """Output per person when an earthquake destroys capital in 2030 (Fig. 13).
-
-    Equation (2) year by year (simulate), from the steady state.
-
-    Arguments
-        destroyed : the share of the capital stock destroyed in 2030
-    Returns
-        years, y : the years 2015-2115 and output per person in each
-        fall     : the fall in output in 2030, in percent of y*
-        back     : the years after 2030 in which output is back within 1% of y*
-    """
-    years, y = simulate(destroyed=destroyed)
-    # y[0] is the steady state y* (2015) and y[15] is output in 2030
-    fall = 100 * (1 - y[15] / y[0])
-    # a boolean array is True where both conditions hold; `years[...]` keeps those
-    back = years[(years > 2030) & (y >= 0.99 * y[0])]
-    return years, y, fall, back
+pm.solow().change(k0=4).plot("transition")
 ```
 
-```python
-def output_after_earthquake(destroyed=0.5, scale="ratio"):
-    """Output per person over time when an earthquake destroys capital in 2030.
+![Output per person after the earthquake: it falls from 2 to 1.59 and then returns to the same steady state.](https://quarcs-lab.github.io/macro102-hub/ai/img/ch05/ch05-fig13-output-after-an-earthquake.webp)
 
-    Draws Fig. 13 (adapted from Fig. 5.13 in Jones).
-
-    Arguments
-        destroyed : the share of the capital stock destroyed in 2030
-        scale     : "ratio" or "linear", the vertical scale
-    Returns
-        a Plotly figure
-    """
-    # Step 1: the recovery (earthquake_recovery)
-    years, y, fall, back = earthquake_recovery(destroyed)
-
-    # Step 2: output over time, and the steady state as a dashed line
-    fig = go.Figure()
-    fig.add_trace(
-        go.Scatter(
-            x=years,
-            y=y,
-            name="Output per person",
-            line=dict(color=GREEN, width=3),
-        )
-    )
-    fig.add_trace(
-        go.Scatter(
-            x=[2015, 2115],
-            y=[y[0], y[0]],
-            name="Steady state y*",
-            mode="lines",
-            line=dict(color=GRAY, dash="dash"),
-        )
-    )
-
-    # Step 3: a ratio or a linear vertical scale
-    if scale == "ratio":
-        fig.update_yaxes(
-            type="log",
-            range=[np.log10(0.8), np.log10(2.2)],
-            tickvals=[1, 1.5, 2],
-        )
-    else:
-        fig.update_yaxes(range=[0.8, 2.2])
-
-    # Step 4: the title reports the fall and the first year back near y*
-    fig.update_layout(
-        title=(
-            f"Output falls by {fall:.0f}% in 2030 and is back "
-            f"within 1% of y* in {back[0]}"
-        ),
-        xaxis=dict(
-            title="Year",
-            range=[2015, 2115],
-            tickvals=[2030, 2050, 2070, 2090, 2110],
-        ),
-        yaxis_title="Output per person, y",
-    )
-    return fig
-```
-
-![Static view: Output falls by 21% in 2030 and is back within 1% of y* in 2073](https://quarcs-lab.github.io/macro102-hub/ai/img/ch05/ch05-fig13-output-recovery-after-earthquake.webp)
-
-Static view: Output falls by 21% in 2030 and is back within 1% of y* in 2073. Horizontal axis: Year; Vertical axis: Output per person, y (log scale). Visible series: Output per person, Steady state y*. The image preserves the saved/default curves, scales, labels and annotations; controls are available only in the online notebook or website.
-
-[Online chapter and interactive activities](https://quarcs-lab.github.io/macro102-site/notebooks/ch05-the-solow-growth-model.html)
+Static view: Output per person in Islandia. In the first year, output per person grows by 1.9 percent. With k0 = 4 instead of 8, output per person in year 0 falls from 2 to 1.59, and after 60 years it is 1.99 instead of 2. Horizontal axis: Year. Vertical axis: Output per person, y. Solid lines show the economy after the change, and dashed lines show it without the change. The [page on the web](https://quarcs-lab.github.io/macro102-site/notebooks/ch05-the-solow-growth-model.html#fig.-13-output-per-person-after-an-earthquake) has live sliders for s (investment rate), d (depreciation rate), A (productivity), and k0 (capital per person in year 0) and a switch to a ratio scale.
 
 **Source.** Adapted from Fig. 5.13 in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)
 
 **What to notice.**
 
-- Output drops at once in 2030 and then grows back. Growth is fastest right after the shock, when the economy is furthest below its steady state.
+- Output drops at once in year 0, by about 21 percent, and then grows back. Growth is fastest right after the shock, when the economy is furthest below its steady state.
 - Studies of cities rebuilt after wars, such as Hiroshima, Nagasaki and the bombed provinces of Vietnam, find this kind of recovery within one generation.
 
-**Your turn.** Does a larger disaster take *proportionally* longer to recover from? Compare the recovery year in the title for
-shares of 0.3, 0.5 and 0.9.
+**Your turn.** Does a larger disaster take *proportionally* longer to recover from? In which year is output
+back within 1 percent of $y^* = 2$? Compare shares of 0.3, 0.5 and 0.9, which are $k_0 = 5.6$, 4 and 0.8.
+The numbers are in `pm.solow().change(k0=4).simulate(years=90).data`.
 
 **Hint**
 
@@ -2707,7 +1173,7 @@ The farther below the steady state, the faster the growth. A bigger shock starts
 
 ## Practice problems
 
-These problems put the Solow model to work in three ways, at three levels (Basic, Intermediate and Challenge): **conceptual problems** apply its equations to real growth stories, **data-based problems** send you back to this chapter's Penn World Table files, and **modeling problems** answer policy questions with the chapter's interactive diagrams. Try each problem on your own first, and only then open its Hint and its Solution. The sliders of the modeling problems run in Colab (open the notebook with the badge at the top); on the website, use the website version of the matching figure above.
+These problems put the Solow model to work in three ways, at three levels (Basic, Intermediate and Challenge): **conceptual problems** apply its equations to real growth stories, **data-based problems** send you back to this chapter's Penn World Table files, and **modeling problems** answer policy questions with the chapter's interactive diagrams. Try each problem on your own first, and only then open its Hint and its Solution. The sliders of the modeling problems work on this page and in Colab (open the notebook with the badge at the top).
 
 ### Conceptual problems
 
@@ -2831,11 +1297,11 @@ Productivity has dropped out. With the same $\bar{d}$, $MPK_{India}/MPK_{US} = \
 
 ### Data-based problems
 
-**Problem 4 (Basic): Do rich countries invest more?** Equation (4) says that countries that invest more should be richer. Check this with the [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/) (`pwt_panel.csv`) and the [World Bank income groups](https://datahelpdesk.worldbank.org/knowledgebase/articles/906519-world-bank-country-and-lending-groups) in `regions.csv`. Compute each country's average investment rate since 1990, after dropping the implausible rows above 100 percent (see the warning under Fig. 3), and then the median of these averages in each income group. Do the medians rise with income?
+**Problem 4 (Basic): Do rich countries invest more?** Equation (4) says that countries that invest more should be richer. Check this with the [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/) (the table `pm.data("growth")`) and the [World Bank income groups](https://datahelpdesk.worldbank.org/knowledgebase/articles/906519-world-bank-country-and-lending-groups) in the table `pm.data("groups")`. Compute each country's average investment rate since 1990, after dropping the implausible rows above 100 percent (see the warning under Fig. 3), and then the median of these averages in each income group. Do the medians rise with income?
 
 **Hint**
 
-Keep the rows with `(pwt.year >= 1990) & (pwt.inv_rate <= 100)`, average `inv_rate` by `iso3` with `groupby`, and attach the averages to the `regions.csv` table with `.map` on its `iso3` column. Then use `groupby("income_group")` and `.median()`.
+Keep the rows with `(pwt.year >= 1990) & (pwt.investment_rate <= 100)`, average `investment_rate` by `country` with `groupby`, and attach the averages to the `groups` table with `.map` on its `country` column. Then use `groupby("income level")` and `.median()`.
 
 **Your answer:**
 
@@ -2844,34 +1310,33 @@ Keep the rows with `(pwt.year >= 1990) & (pwt.inv_rate <= 100)`, average `inv_ra
 We average the investment rate of each country, attach it to the income groups, and take the median in each group. The last three lines compare the result with the income gap.
 
 ```python
-pwt = pd.read_csv(DATA_URL + "pwt_panel.csv")
-groups = pd.read_csv(DATA_URL + "regions.csv")
-rows = pwt[(pwt.year >= 1990) & (pwt.inv_rate <= 100)]        # drop implausible rates (Fig. 3)
-groups["s"] = groups.iso3.map(rows.groupby("iso3").inv_rate.mean())
-by_group = groups.groupby("income_group").s.median().sort_values()
-print(by_group.round(1))
+pwt, groups = pm.data("growth"), pm.data("groups")
+rows = pwt[(pwt.year >= 1990) & (pwt.investment_rate <= 100)]        # drop implausible rates (Fig. 3)
+groups["s"] = groups.country.map(rows.groupby("country").investment_rate.mean())
+groups["y"] = groups.country.map(pwt[pwt.year == 2023].set_index("country").gdp_per_person)
+medians = groups.groupby("income level")[["s", "y"]].median()
+print(medians.round(1))
 
-groups["y"] = groups.iso3.map(pwt[pwt.year == 2023].set_index("iso3").gdp_pc)
-y_by_group = groups.groupby("income_group").y.median()
-print(f"Ratio of median GDP per person, high / low income, 2023: {y_by_group['High income'] / y_by_group['Low income']:.0f}")
-print(f"Ratio that investment alone explains (equation 7): {(by_group['High income'] / by_group['Low income']) ** 0.5:.2f}")
+ratio = medians.loc["high"] / medians.loc["low"]
+print(f"Ratio of median GDP per person, high / low income, 2023: {ratio.y:.0f}")
+print(f"Ratio that investment alone explains (equation 7): {ratio.s ** 0.5:.2f}")
 ```
 
 The medians are 14.0 percent for low-income countries, 20.1 percent for upper-middle-income, 21.0 percent for lower-middle-income and 26.3 percent for high-income countries. So broadly yes: high-income countries invest almost twice as large a share of output as low-income ones. But the two middle groups are out of order, so investment is not the only thing that differs between them.
 
 The gap is also far too small to explain incomes. By equation (7), investment alone would make the high-income group $(26.3/14.0)^{1/2} \approx 1.37$ times richer, but its median GDP per person in 2023 is 22 times that of the low-income group. That is the lesson of the Key numbers under Fig. 3 again: productivity explains most of the gap. Keep in mind, too, that the link can run both ways: richer countries also find it easier to save. We use medians because a few tiny economies, such as Bermuda, have extreme investment rates that would pull a mean.
 
-**Problem 5 (Intermediate): What depreciation rate do the capital data imply?** Equation (5) says that in the steady state $K/Y = \bar{s}/\bar{d}$. Turned around, a country's investment rate and its capital-output ratio imply a depreciation rate, $\bar{d} = \bar{s}/(K/Y)$. Use the data of Fig. 3 (`fig5-3.csv`, from the [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/)).
+**Problem 5 (Intermediate): What depreciation rate do the capital data imply?** Equation (5) says that in the steady state $K/Y = \bar{s}/\bar{d}$. Turned around, a country's investment rate and its capital-output ratio imply a depreciation rate, $\bar{d} = \bar{s}/(K/Y)$. Use the data of Fig. 3 (the table `pm.data("capital output")`, from the [Penn World Table 11.0](https://www.rug.nl/ggdc/productivity/pwt/)).
 
 (a) Compute the implied depreciation rate of every country. What is the median? Which five countries have the lowest values, and which five the highest?
 
-(b) The capital stocks in this file were built with a depreciation rate of 5 percent (see the Sources note under Fig. 3), yet most implied rates are higher. Add each country's average annual growth of GDP per person from 1990 to 2023, computed from `pwt_panel.csv`, and find the correlation between this growth rate and the implied rate.
+(b) The capital stocks in this file were built with a depreciation rate of 5 percent (see the Sources note under Fig. 3), yet most implied rates are higher. Add each country's average annual growth of GDP per person from 1990 to 2023, and find the correlation between this growth rate and the implied rate.
 
 (c) Explain (b). Start from the capital accumulation equation, $\Delta K_{t+1} = \bar{s}Y_t - \bar{d}K_t$, and suppose that $K$ and $Y$ both grow at the rate $g$, so that $K/Y$ stays constant. What is $\bar{s}/(K/Y)$ then?
 
 **Hint**
 
-(a) The investment rate in the file is in percent, so divide it by 100 before you divide by `ky_2023`. (b) Build the growth rates as in Fig. 8, and join the two tables with `merge` on `iso3`. If `a` and `b` are two columns, `a.corr(b)` is their correlation. (c) Divide the accumulation equation by $K_t$. When $K/Y$ is constant, $K$ grows at the same rate as $Y$.
+(a) The investment rate in the file is in percent, so divide it by 100 before you divide by `capital_output`. (b) The data of a figure such as Fig. 8 are in its `.data`, here `pm.facts.growth_and_income(start=1990, measure="output").data`, with one row for each country. If `a` and `b` are two columns, `a.corr(b)` is their correlation. (c) Divide the accumulation equation by $K_t$. When $K/Y$ is constant, $K$ grows at the same rate as $Y$.
 
 **Your answer:**
 
@@ -2880,17 +1345,13 @@ The gap is also far too small to explain incomes. By equation (7), investment al
 **(a) and (b)** The code computes the implied rate, sorts the countries by it, and then adds the growth rate of each country.
 
 ```python
-ky = pd.read_csv(DATA_URL + "fig5-3.csv")
-ky["d_implied"] = (ky.inv_rate_avg_1990_2023 / 100) / ky.ky_2023       # equation (5) solved for d
-pwt = pd.read_csv(DATA_URL + "pwt_panel.csv")
-rows_1990 = pwt[pwt.year == 1990][["iso3", "gdp_pc"]]
-rows_2023 = pwt[pwt.year == 2023][["iso3", "gdp_pc"]]
-both = rows_1990.merge(rows_2023, on="iso3", suffixes=("_1990", "_2023"))
-both["growth"] = 100 * ((both.gdp_pc_2023 / both.gdp_pc_1990) ** (1 / 33) - 1)
-ky = ky.merge(both[["iso3", "growth"]], on="iso3").sort_values("d_implied")
+ky = pm.data("capital output").set_index("country")
+ky["d_implied"] = ky.investment_rate / 100 / ky.capital_output       # equation (5) solved for d
+ky["growth"] = pm.facts.growth_and_income(start=1990, measure="output").data.growth
+ky = ky.sort_values("d_implied")
 print(f"Median implied depreciation rate: {ky.d_implied.median():.3f}")
-print(ky.head(5)[["country", "d_implied", "growth"]].round(3).to_string(index=False))
-print(ky.tail(5)[["country", "d_implied", "growth"]].round(3).to_string(index=False))
+print(ky[["d_implied", "growth"]].head(5).round(3))
+print(ky[["d_implied", "growth"]].tail(5).round(3))
 print(f"Correlation of growth and the implied rate: {ky.growth.corr(ky.d_implied):.2f}")
 ```
 
@@ -2906,7 +1367,7 @@ $$\frac{\bar{s}}{K/Y} = \bar{d} + g.$$
 
 Equation (9) is the special case in which output grows at the rate of population growth, $g = \bar{n}$. So the "implied depreciation rate" is really depreciation plus the growth rate of total GDP. In a growing economy, investment must also equip the new workers and keep up with rising output, just as population growth acted like extra depreciation in Fig. 11. With $\bar{d} = 0.05$, a median of 0.081 would mean that total GDP grows by about $0.081 - 0.05 = 0.031$, or 3 percent a year. Fast-growing countries need more investment just to keep $K/Y$ constant, so their implied rates are higher. The correlation is not perfect, because many countries are not at a steady state and because our growth rate leaves out population growth.
 
-**Problem 6 (Challenge): Catch-up among countries that invest alike.** Fig. 9 showed that, across the whole world, poor countries did not grow much faster than rich ones. The Solow model predicts catch-up only among countries that share a steady state, which economists call **conditional convergence**. Test it with `pwt_panel.csv` for 1990–2023, dropping Venezuela as in the Key numbers under Fig. 3.
+**Problem 6 (Challenge): Catch-up among countries that invest alike.** Fig. 9 showed that, across the whole world, poor countries did not grow much faster than rich ones. The Solow model predicts catch-up only among countries that share a steady state, which economists call **conditional convergence**. Test it with the table `pm.data("growth")` for 1990–2023, dropping Venezuela as in the Key numbers under Fig. 3.
 
 (a) For all countries with data, fit a straight line of the average annual growth of GDP per person from 1990 to 2023 on the natural log of GDP per person in 1990. What is the slope?
 
@@ -2925,15 +1386,11 @@ Equation (9) is the special case in which output grows at the rate of population
 **(a) and (b)** The code builds one row per country with its growth rate, its log GDP per person in 1990 and its investment rate, then fits the three lines.
 
 ```python
-pwt = pd.read_csv(DATA_URL + "pwt_panel.csv")
-pwt = pwt[pwt.country != "Venezuela (Bolivarian Republic of)"]       # implausible 2023 value (Fig. 3)
-rates = pwt[(pwt.year >= 1990) & (pwt.inv_rate <= 100)].groupby("iso3").inv_rate.mean()
-rows_1990 = pwt[pwt.year == 1990][["iso3", "gdp_pc"]]
-rows_2023 = pwt[pwt.year == 2023][["iso3", "gdp_pc"]]
-cc = rows_1990.merge(rows_2023, on="iso3", suffixes=("_1990", "_2023")).dropna()
-cc["growth"] = 100 * ((cc.gdp_pc_2023 / cc.gdp_pc_1990) ** (1 / 33) - 1)
-cc["log_y1990"] = np.log(cc.gdp_pc_1990)
-cc["s"] = cc.iso3.map(rates)
+pwt = pm.data("growth")
+pwt = pwt[pwt.country != "Venezuela"]                                # implausible 2023 value (Fig. 3)
+y = pwt.pivot(index="country", columns="year", values="gdp_per_person")
+cc = pd.DataFrame({"growth": 100 * ((y[2023] / y[1990]) ** (1 / 33) - 1), "log_y1990": np.log(y[1990])})
+cc["s"] = pwt[(pwt.year >= 1990) & (pwt.investment_rate <= 100)].groupby("country").investment_rate.mean()
 cc = cc.dropna()
 high = cc[cc.s >= cc.s.median()]
 low = cc[cc.s < cc.s.median()]
@@ -2950,7 +1407,7 @@ The split is only rough. It makes $\bar{s}$ similar, but productivity $\bar{A}$,
 
 ### Modeling problems
 
-**Problem 7 (Basic): Storms that wear out capital faster.** A hypothetical coastal economy sits in the chapter's baseline steady state ($\bar{s} = 0.4$, $\bar{d} = 0.10$, $\bar{A} = 1$, so $k^* = 8$ and $y^* = 2$). More frequent storms and floods raise the depreciation rate for good to $\bar{d} = 0.12$, the experiment of Fig. 6. The sliders below redraw the Solow diagram of Fig. 1 with the economy starting at its old steady state, $k_0 = 8$. (`fixed(...)` holds an argument at one value, so it gets no slider.)
+**Problem 7 (Basic): Storms that wear out capital faster.** A hypothetical coastal economy sits in the chapter's baseline steady state ($\bar{s} = 0.4$, $\bar{d} = 0.10$, $\bar{A} = 1$, so $k^* = 8$ and $y^* = 2$). More frequent storms and floods raise the depreciation rate for good to $\bar{d} = 0.12$, the experiment of Fig. 6. The sliders below redraw the Solow diagram of Fig. 1 with the economy starting at its old steady state, $k_0 = 8$.
 
 (a) Set $\bar{d} = 0.12$. What is the new steady state $k^*$, and does capital start to rise or to fall?
 
@@ -2958,15 +1415,15 @@ The split is only rough. It makes $\bar{s}$ similar, but productivity $\bar{A}$,
 
 **Hint**
 
-Read $k^*$ and the net investment at $k_0$ in the chart title. For (b), compute $y^*$ for each option with `steady_state_y` (equation 4), and then multiply it by $1-\bar{s}$.
+Read the net investment at $k_0$ above the graph, and $k^*$ in the graph. For (b), `pm.solow(s=..., d=...)["c*"]` gives steady-state consumption.
 
-Controls mentioned in this section are available in the linked online notebook or website; this Markdown contains static views.
+```python
+pm.solow(k0=8).plot()
+```
 
-![Static view: k* = 8.00   |   net investment at k0 = 8.0: +0.000](https://quarcs-lab.github.io/macro102-hub/ai/img/ch05/ch05-problem07-storms-and-depreciation.webp)
+![The Solow diagram of an economy that starts in its steady state: investment equals depreciation, and output stays at 2.](https://quarcs-lab.github.io/macro102-hub/ai/img/ch05/ch05-problem07-solow-diagram-in-the-steady-state.webp)
 
-Static view: k* = 8.00   |   net investment at k0 = 8.0: +0.000. Horizontal axis: Capital per person, k; Vertical axis: Investment and depreciation. Visible series: Investment, s·y, Depreciation, d·k, Net investment at k0, Steady state. The image preserves the saved/default curves, scales, labels and annotations; controls are available only in the online notebook or website. This activity view was rendered from its original plotting function at the recorded source control defaults because no static chart was saved.
-
-[Online chapter and interactive activities](https://quarcs-lab.github.io/macro102-site/notebooks/ch05-the-solow-growth-model.html)
+Static view: The Solow diagram of Islandia. Year 0: investment adds 0.8 to capital per person, and depreciation takes away 0.8. Net investment is zero: this is the steady state. This economy does not move. Raise s, and then press Play: does output per person grow forever? Left panel: Investment and depreciation (vertical axis) against Capital per person, k (horizontal axis). Right panel: Output per person, y (vertical axis) against Year (horizontal axis). The blue curve is investment. The black line is depreciation. The blue curve and the black line cross at the steady state, k\*. The [page on the web](https://quarcs-lab.github.io/macro102-site/notebooks/ch05-the-solow-growth-model.html#modeling-problems) has live sliders for s (investment rate), d (depreciation rate), A (productivity), and k0 (capital per person in year 0) and a Play button that moves the years.
 
 **Source.** The model of Fig. 1 above, adapted from Fig. 5.1 in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)
 
@@ -2974,24 +1431,23 @@ Static view: k* = 8.00   |   net investment at k0 = 8.0: +0.000. Horizontal axis
 
 **Solution**
 
-**(a)** With $\bar{d} = 0.12$ the title reads $k^* = 6.09$ and a net investment of −0.160 at $k_0 = 8$. Depreciation, $0.12 \times 8 = 0.96$, is now larger than investment, $0.4 \times 2 = 0.8$, so capital starts to fall. It falls toward $k^* = (0.4/0.12)^{3/2} \approx 6.09$, about 24 percent less capital, and output per person falls toward $y^* = (0.4/0.12)^{1/2} \approx 1.83$, 8.7 percent below 2.
+**(a)** With $\bar{d} = 0.12$ the graph shows $k^* = 6.09$ and a net investment of −0.16 at $k_0 = 8$. Depreciation, $0.12 \times 8 = 0.96$, is now larger than investment, $0.4 \times 2 = 0.8$, so capital starts to fall. It falls toward $k^* = (0.4/0.12)^{3/2} \approx 6.09$, about 24 percent less capital, and output per person falls toward $y^* = (0.4/0.12)^{1/2} \approx 1.83$, 8.7 percent below 2.
 
 **(b)** Without the subsidy, $c^* = 0.6 \times 1.826 \approx 1.095$. With it, $y^* = (0.48/0.12)^{1/2} = 2$ as before, but $c^* = 0.52 \times 2 = 1.04$.
 
 ```python
-c_without = (1 - 0.4) * steady_state_y(s=0.4, d=0.12)
-c_with = (1 - 0.48) * steady_state_y(s=0.48, d=0.12)
-print(f"k* without the subsidy: {steady_state_k(s=0.4, d=0.12):.2f}")
-print(f"c* without the subsidy: {c_without:.3f}   with the subsidy: {c_with:.3f}")
+without, subsidy = pm.solow(s=0.4, d=0.12), pm.solow(s=0.48, d=0.12)
+print(f"k* without the subsidy: {without['k*']:.2f}")
+print(f"c* without the subsidy: {without['c*']:.3f}   with the subsidy: {subsidy['c*']:.3f}")
 ```
 
 It prints 6.09, then 1.095 and 1.040. Doing nothing leaves people *more* to consume in the long run, even though output per person is lower. The subsidy keeps output at 2, but people must hand 48 instead of 40 percent of it to investment, and all the extra investment does is replace the capital that the storms destroy. This economy already invests more than the rate that maximizes consumption (see Problem 10), so investing even more makes things worse. Both options leave consumption below its old level of 1.2: the storms make people poorer either way.
 
-**Problem 8 (Intermediate): A tax break for investment.** In 2017 the U.S. Tax Cuts and Jobs Act raised "bonus depreciation" from 50 to 100 percent, so that firms could deduct the full cost of qualifying equipment from their taxable income in the year they put it to use ([IRS](https://www.irs.gov/newsroom/new-rules-and-limitations-for-depreciation-and-expensing-under-the-tax-cuts-and-jobs-act)). Tax breaks like this aim to raise the investment rate. A hypothetical economy sits in the chapter's baseline steady state ($\bar{s} = 0.4$, $\bar{d} = 0.1$, $\bar{A} = 1$, $y^* = 2$), and its government wants a tax break that raises long-run output per person by 10 percent, to 2.2. The sliders below re-run Fig. 5, where the investment rate changes in 2030.
+**Problem 8 (Intermediate): A tax break for investment.** In 2017 the U.S. Tax Cuts and Jobs Act raised "bonus depreciation" from 50 to 100 percent, so that firms could deduct the full cost of qualifying equipment from their taxable income in the year they put it to use ([IRS](https://www.irs.gov/newsroom/new-rules-and-limitations-for-depreciation-and-expensing-under-the-tax-cuts-and-jobs-act)). Tax breaks like this aim to raise the investment rate. A hypothetical economy sits in the chapter's baseline steady state ($\bar{s} = 0.4$, $\bar{d} = 0.1$, $\bar{A} = 1$, $y^* = 2$), and its government wants a tax break that raises long-run output per person by 10 percent, to 2.2. The sliders below re-run Fig. 5, where the investment rate changes in year 0.
 
 (a) Between which two slider values of $\bar{s}'$ does the target lie? Then find the exact value with equation (4).
 
-(b) Set $\bar{s}' = 0.48$. How fast does output per person grow in 2031?
+(b) Set $\bar{s}' = 0.48$. How fast does output per person grow in the first year?
 
 (c) With `simulate`, find the first year in which output per person, after the exact change of (a), has covered at least half of the distance from $y^* = 2$ to $y^{**} = 2.2$.
 
@@ -2999,15 +1455,15 @@ It prints 6.09, then 1.095 and 1.040. Doing nothing leaves people *more* to cons
 
 **Hint**
 
-In equation (4), $y^*$ is proportional to $\bar{s}^{1/2}$, so raising $y^*$ by the factor 1.1 needs $\bar{s}$ to rise by the factor $1.1^2$. For (c), `simulate(s_old=0.4, s_new=...)` returns the years and the path of $y$. Keep the years in which $y$ is at least 2.1, and take the first one.
+In equation (4), $y^*$ is proportional to $\bar{s}^{1/2}$, so raising $y^*$ by the factor 1.1 needs $\bar{s}$ to rise by the factor $1.1^2$. For (c), `pm.solow().change(s=...).simulate(years=60).data` is a table with one row for each year. Keep the rows in which `y` is at least 2.1, and take the first one.
 
-Controls mentioned in this section are available in the linked online notebook or website; this Markdown contains static views.
+```python
+pm.solow().change(s=0.44).plot("transition")
+```
 
-![Static view: y* = 2.00 → y** = 2.10   |   growth in 2031: +0.3%](https://quarcs-lab.github.io/macro102-hub/ai/img/ch05/ch05-problem08-investment-tax-break.webp)
+![Output per person after a tax break raises the investment rate from 0.4 to 0.44: a small rise from 2 to 2.1.](https://quarcs-lab.github.io/macro102-hub/ai/img/ch05/ch05-problem08-output-after-a-tax-break-for-investment.webp)
 
-Static view: y* = 2.00 → y** = 2.10   |   growth in 2031: +0.3%. Horizontal axis: Capital per person, k; Horizontal axis: Year. Visible series: y, s′·y, d·k, s·y, y* and y**, Output per person over time. The image preserves the saved/default curves, scales, labels and annotations; controls are available only in the online notebook or website. This activity view was rendered from its original plotting function at the recorded source control defaults because no static chart was saved.
-
-[Online chapter and interactive activities](https://quarcs-lab.github.io/macro102-site/notebooks/ch05-the-solow-growth-model.html)
+Static view: Output per person in Islandia. In the first year, output per person grows by 0.3 percent. With s = 0.44 instead of 0.4, output per person in year 0 stays at 2, and after 60 years it is 2.1 instead of 2. Horizontal axis: Year. Vertical axis: Output per person, y. Solid lines show the economy after the change, and dashed lines show it without the change. The [page on the web](https://quarcs-lab.github.io/macro102-site/notebooks/ch05-the-solow-growth-model.html#modeling-problems) has live sliders for s (investment rate), d (depreciation rate), A (productivity), and k0 (capital per person in year 0) and a switch to a ratio scale.
 
 **Source.** The model of Fig. 5 above, adapted from Fig. 5.5 in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)
 
@@ -3015,26 +1471,26 @@ Static view: y* = 2.00 → y** = 2.10   |   growth in 2031: +0.3%. Horizontal ax
 
 **Solution**
 
-**(a)** The title shows $y^{**} = 2.19$ at $\bar{s}' = 0.48$ and $2.21$ at $0.49$, so the target lies between the two. Exactly, equation (4) gives $y^{**}/y^* = (\bar{s}'/0.4)^{1/2} = 1.1$, so $\bar{s}' = 0.4 \times 1.1^2 = 0.484$. The tax break must raise investment by 8.4 points of GDP.
+**(a)** The steady state is $y^{**} = 2.19$ at $\bar{s}' = 0.48$ and $2.21$ at $0.49$, so the target lies between the two. Exactly, equation (4) gives $y^{**}/y^* = (\bar{s}'/0.4)^{1/2} = 1.1$, so $\bar{s}' = 0.4 \times 1.1^2 = 0.484$. The tax break must raise investment by 8.4 points of GDP.
 
-**(b)** The title reads "growth in 2031: +0.7%". In 2030 capital rises from 8 to $8 + 0.48 \times 2 - 0.1 \times 8 = 8.16$, so output in 2031 is $8.16^{1/3} \approx 2.013$, a rise of 0.66 percent. After that, growth slows down year by year as the economy approaches $y^{**}$.
+**(b)** The sentence above the graph says 0.7 percent. In year 0 capital rises from 8 to $8 + 0.48 \times 2 - 0.1 \times 8 = 8.16$, so output in year 1 is $8.16^{1/3} \approx 2.013$, a rise of 0.66 percent. After that, growth slows down year by year as the economy approaches $y^{**}$.
 
 **(c) and (d)**
 
 ```python
 s_target = 0.4 * 1.1 ** 2                              # (a) from equation (4)
-years, y_path = simulate(s_old=0.4, s_new=s_target)
-halfway = years[y_path >= 2.1][0]                      # (c) the first year with half of the gain
-print(f"(a) s' = {s_target:.3f} gives y** = {steady_state_y(s=s_target, d=0.1):.3f}")
-print(f"(c) half of the gain is reached in {halfway}, {halfway - 2030} years after the change")
+path = pm.solow().change(s=s_target).simulate(years=60).data
+halfway = path[path.y >= 2.1].index[0]                 # (c) the first year with half of the gain
+print(f"(a) s' = {s_target:.3f} gives y** = {pm.solow(s=s_target)['y*']:.3f}")
+print(f"(c) half of the gain is reached {halfway} years after the change")
 print(f"(d) s' for a 20% gain: {0.4 * 1.2 ** 2:.3f}")
 ```
 
-Half of the gain arrives only in 2040, ten years after the change: the transition is slow. A 20 percent target needs $\bar{s}' = 0.4 \times 1.2^2 = 0.576$, a rise of 17.6 points, more than twice the 8.4 points of the 10 percent target. Because $y^*$ rises only with the square root of $\bar{s}$, each extra percent of income costs more investment than the one before. Note also what the policy does to consumption: at $\bar{s}' = 0.484$, $c^{**} = 0.516 \times 2.2 \approx 1.135$, below today's 1.2 (see Problems 7 and 10). Higher output is not the same as higher living standards.
+Half of the gain arrives only ten years after the change: the transition is slow. A 20 percent target needs $\bar{s}' = 0.4 \times 1.2^2 = 0.576$, a rise of 17.6 points, more than twice the 8.4 points of the 10 percent target. Because $y^*$ rises only with the square root of $\bar{s}$, each extra percent of income costs more investment than the one before. Note also what the policy does to consumption: at $\bar{s}' = 0.484$, $c^{**} = 0.516 \times 2.2 \approx 1.135$, below today's 1.2 (see Problems 7 and 10). Higher output is not the same as higher living standards.
 
 **Problem 9 (Intermediate): A demographic dividend for sub-Saharan Africa?** In 2024 the population of sub-Saharan Africa grew by 2.4 percent, against 1.0 percent for the world as a whole ([World Bank](https://data.worldbank.org/indicator/SP.POP.GROW?locations=ZG-1W)). The sliders below re-run the model of Fig. 11 for a hypothetical economy with $\bar{d} = 0.05$ and $\bar{A} = 1$ (illustrative values, not estimates for any real country), starting from $\bar{s} = 0.3$ and $\bar{n} = 0.024$.
 
-(a) In a steady state, investment per person, $\bar{s}y^*$, only keeps capital per person constant: part of it equips the newcomers, $\bar{n}k^*$, and the rest replaces worn-out capital, $\bar{d}k^*$. In the chart, the newcomers' part is the gap between the blue line and the dashed gray line at $k^*$. What share of investment goes to the newcomers at $\bar{n} = 0.024$? Read $k^*$ and $y^*$ in the title, then show that the share equals $\bar{n}/(\bar{n}+\bar{d})$. What is the share in the steady state with the world's $\bar{n} = 0.010$?
+(a) In a steady state, investment per person, $\bar{s}y^*$, only keeps capital per person constant: part of it equips the newcomers, $\bar{n}k^*$, and the rest replaces worn-out capital, $\bar{d}k^*$. In the graph, the newcomers' part is the gap between the solid line and the dotted gray line at $k^*$. What share of investment goes to the newcomers at $\bar{n} = 0.024$? Read $k^*$ in the graph, then show that the share equals $\bar{n}/(\bar{n}+\bar{d})$. What is the share in the steady state with the world's $\bar{n} = 0.010$?
 
 (b) Put $\bar{n}$ back at 0.024. Which investment rate gives the same $y^*$ as the steady state with $\bar{n} = 0.010$?
 
@@ -3044,13 +1500,15 @@ Half of the gain arrives only in 2040, ten years after the change: the transitio
 
 **Hint**
 
-For (a), the steady state is where the investment curve meets the line $(\bar{n}+\bar{d})k$, so you can replace $\bar{s}y^*$ by $(\bar{n}+\bar{d})k^*$. Read $y^*$ in the title, or use `steady_state_y(s, d, n=...)`. In equation (9), $y^*$ depends on $\bar{s}$ and $\bar{n}+\bar{d}$ only through the ratio $\bar{s}/(\bar{n}+\bar{d})$. For (d), ask whom the model counts as a worker.
+For (a), the steady state is where the investment curve meets the line $(\bar{n}+\bar{d})k$, so you can replace $\bar{s}y^*$ by $(\bar{n}+\bar{d})k^*$. For $y^*$, use `pm.solow(s=..., d=..., n=...)["y*"]`. In equation (9), $y^*$ depends on $\bar{s}$ and $\bar{n}+\bar{d}$ only through the ratio $\bar{s}/(\bar{n}+\bar{d})$. For (d), ask whom the model counts as a worker.
 
-![Static view: k* = 8.16   y* = 2.01   |   total GDP grows at n = 2.4% a year](https://quarcs-lab.github.io/macro102-hub/ai/img/ch05/ch05-problem09-demographic-dividend.webp)
+```python
+pm.solow(s=0.3, n=0.024, d=0.05).plot()
+```
 
-Static view: k* = 8.16   y* = 2.01   |   total GDP grows at n = 2.4% a year. Horizontal axis: Capital per person, k; Vertical axis: Investment and (n + d)·k. Visible series: Investment, s·y, (n + d)·k, d·k, Steady state. The image preserves the saved/default curves, scales, labels and annotations; controls are available only in the online notebook or website. This activity view was rendered from its original plotting function at the recorded source control defaults because no static chart was saved.
+![The Solow diagram with the numbers of Sub-Saharan Africa in the problem (the title of the graph still says Islandia): the steady state of capital is 8.16.](https://quarcs-lab.github.io/macro102-hub/ai/img/ch05/ch05-problem09-solow-diagram-sub-saharan-africa.webp)
 
-[Online chapter and interactive activities](https://quarcs-lab.github.io/macro102-site/notebooks/ch05-the-solow-growth-model.html)
+Static view: The Solow diagram of Islandia. Year 0: investment adds 0.604 to capital per person, and depreciation and population growth take away 0.604. Capital per person does not change: this is the steady state. This economy does not move. Raise s, and then press Play: does output per person grow forever? Left panel: Investment and (n̄ + d̄)k (vertical axis) against Capital per person, k (horizontal axis). Right panel: Output per person, y (vertical axis) against Year (horizontal axis). The blue curve is investment. The black line is depreciation and population growth together, and the dotted gray line is depreciation alone. The blue curve and the black line cross at the steady state, k\*. The [page on the web](https://quarcs-lab.github.io/macro102-site/notebooks/ch05-the-solow-growth-model.html#modeling-problems) has live sliders for s (investment rate), d (depreciation rate), A (productivity), n (population growth rate), and k0 (capital per person in year 0) and a Play button that moves the years.
 
 **Source.** The model of Fig. 11 above, adapted from Fig. 5.11 in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)
 
@@ -3058,22 +1516,22 @@ Static view: k* = 8.16   y* = 2.01   |   total GDP grows at n = 2.4% a year. Hor
 
 **Solution**
 
-**(a)** At $\bar{n} = 0.024$ the title shows $k^* = 8.16$ and $y^* = 2.01$. Investment per person is $0.3 \times 2.013 \approx 0.604$, and equipping the newcomers takes $0.024 \times 8.163 \approx 0.196$ of it, a share of 32.4 percent. The other $0.05 \times 8.163 \approx 0.408$ replaces worn-out capital. In general, the steady state is where the investment curve meets the line, $\bar{s}y^* = (\bar{n}+\bar{d})k^*$, so
+**(a)** At $\bar{n} = 0.024$ the steady state is $k^* = 8.16$ and $y^* = 2.01$. Investment per person is $0.3 \times 2.013 \approx 0.604$, and equipping the newcomers takes $0.024 \times 8.163 \approx 0.196$ of it, a share of 32.4 percent. The other $0.05 \times 8.163 \approx 0.408$ replaces worn-out capital. In general, the steady state is where the investment curve meets the line, $\bar{s}y^* = (\bar{n}+\bar{d})k^*$, so
 
 $$\frac{\bar{n}k^*}{\bar{s}y^*} = \frac{\bar{n}k^*}{(\bar{n}+\bar{d})k^*} = \frac{\bar{n}}{\bar{n}+\bar{d}} = \frac{0.024}{0.074} \approx 0.324.$$
 
-The share depends neither on $\bar{s}$ nor on $\bar{A}$. With $\bar{n} = 0.010$ it falls to $0.010/0.060 \approx 0.167$: about a sixth of investment instead of a third. With fewer newcomers to equip, more of each year's investment raises capital per person, and the title shows $k^*$ rising from 8.16 to 11.18.
+The share depends neither on $\bar{s}$ nor on $\bar{A}$. With $\bar{n} = 0.010$ it falls to $0.010/0.060 \approx 0.167$: about a sixth of investment instead of a third. With fewer newcomers to equip, more of each year's investment raises capital per person, and $k^*$ rises from 8.16 to 11.18.
 
-**(b)** Equation (9) depends only on $\bar{s}/(\bar{n}+\bar{d})$. With $\bar{n} = 0.010$ the title shows $y^* = 2.24$, against 2.01 at $\bar{n} = 0.024$. At $\bar{n} = 0.024$, the same $y^*$ needs $\bar{s} = 0.3 \times 0.074/0.060 = 0.37$. Slower population growth is worth as much as 7 more points of investment. Unlike more investment, it does not take anything away from consumption: $c^* = 0.7 \times 2.236 \approx 1.565$ with slower population growth, against $0.63 \times 2.236 \approx 1.409$ with $\bar{s} = 0.37$, about the same as the 1.409 we started from.
+**(b)** Equation (9) depends only on $\bar{s}/(\bar{n}+\bar{d})$. With $\bar{n} = 0.010$ the steady state has $y^* = 2.24$, against 2.01 at $\bar{n} = 0.024$. At $\bar{n} = 0.024$, the same $y^*$ needs $\bar{s} = 0.3 \times 0.074/0.060 = 0.37$. Slower population growth is worth as much as 7 more points of investment. Unlike more investment, it does not take anything away from consumption: $c^* = 0.7 \times 2.236 \approx 1.565$ with slower population growth, against $0.63 \times 2.236 \approx 1.409$ with $\bar{s} = 0.37$, about the same as the 1.409 we started from.
 
 ```python
 for n_growth in (0.024, 0.010):
-    k_ss = steady_state_k(s=0.3, d=0.05, n=n_growth)
-    y_ss = steady_state_y(s=0.3, d=0.05, n=n_growth)
+    economy = pm.solow(s=0.3, d=0.05, n=n_growth)
+    k_ss, y_ss = economy["k*"], economy["y*"]
     newcomers = n_growth * k_ss / (0.3 * y_ss)           # (a) the share of investment that equips newcomers
     print(f"(a) n = {n_growth:.3f}: k* = {k_ss:.2f}, y* = {y_ss:.3f}, newcomers' share {100 * newcomers:.1f}%")
 s_same = 0.3 * (0.024 + 0.05) / (0.010 + 0.05)
-print(f"(b) s = {s_same:.2f} with n = 0.024 gives y* = {steady_state_y(s=s_same, d=0.05, n=0.024):.3f}")
+print(f"(b) s = {s_same:.2f} with n = 0.024 gives y* = {pm.solow(s=s_same, d=0.05, n=0.024)['y*']:.3f}")
 ```
 
 **(c)** In the steady state, total GDP grows at the rate $\bar{n}$: 1.0 percent a year instead of 2.4 percent. The economy adds fewer people each year, so its total output grows more slowly. But living standards depend on output *per person*, and that is higher: $y^* = 2.24$ instead of 2.01, or $(0.074/0.060)^{1/2} \approx 1.111$ times as much, 11.1 percent more.
@@ -3084,23 +1542,23 @@ print(f"(b) s = {s_same:.2f} with n = 0.024 gives y* = {steady_state_y(s=s_same,
 
 (a) In the Your turn of Fig. 2 you looked on the slider for the investment rate that maximizes steady-state consumption per person, $c^* = (1-\bar{s})y^*$; economists call it the **golden-rule** investment rate. Now derive it with equation (4). Then show that, for $y = \bar{A}k^{\alpha}$, it equals the capital exponent $\alpha$.
 
-(b) Set $\bar{s} = 0.42$ on the slider, then $\bar{s} = 0.33$, and compare $c^*$ in the title. By how much would a cut from 0.42 to the golden-rule rate raise $c^*$?
+(b) Set $\bar{s} = 0.42$ on the slider, then $\bar{s} = 0.33$, and compare $c^*$ in the graph. By how much would a cut from 0.42 to the golden-rule rate raise $c^*$?
 
-(c) Use `simulate` to follow consumption per person year by year when the investment rate falls from 0.42 to $1/3$ in 2030. Is there any year in which people consume less than before the cut?
+(c) Use `simulate` to follow consumption per person year by year when the investment rate falls from 0.42 to $1/3$ in year 0. Is there any year in which people consume less than before the cut?
 
 (d) What does the model say about the IMF's advice? Name one reason why the model's answer may not carry over to China.
 
 **Hint**
 
-Maximize $\ln c^* = \ln(1-\bar{s}) + \frac{1}{2}\ln\bar{s}$ plus terms without $\bar{s}$: set its derivative with respect to $\bar{s}$ to zero. For a general $\alpha$, the steady state is $y^* = \bar{A}^{1/(1-\alpha)}(\bar{s}/\bar{d})^{\alpha/(1-\alpha)}$. For (c), consumption in year $t$ is $(1-\bar{s}_t)\,y_t$, where $\bar{s}_t$ is 0.42 before 2030 and $1/3$ from 2030 on.
+Maximize $\ln c^* = \ln(1-\bar{s}) + \frac{1}{2}\ln\bar{s}$ plus terms without $\bar{s}$: set its derivative with respect to $\bar{s}$ to zero. For a general $\alpha$, the steady state is $y^* = \bar{A}^{1/(1-\alpha)}(\bar{s}/\bar{d})^{\alpha/(1-\alpha)}$. For (c), the table of `simulate` has consumption per person in its column `c`.
 
-Controls mentioned in this section are available in the linked online notebook or website; this Markdown contains static views.
+```python
+pm.solow(s=0.42).plot("output")
+```
 
-![Static view: y* = 2.05   investment = 0.86   consumption c* = 1.19](https://quarcs-lab.github.io/macro102-hub/ai/img/ch05/ch05-problem10-china-investment-consumption.webp)
+![Output, investment, and consumption with the investment rate of China, 0.42 (the title of the graph still says Islandia): consumption is 1.19.](https://quarcs-lab.github.io/macro102-hub/ai/img/ch05/ch05-problem10-output-and-consumption-in-china.webp)
 
-Static view: y* = 2.05   investment = 0.86   consumption c* = 1.19. Horizontal axis: Capital per person, k; Vertical axis: Output, investment, depreciation. Visible series: Output, y, Investment, s·y, Depreciation, d·k, Consumption, c*. The image preserves the saved/default curves, scales, labels and annotations; controls are available only in the online notebook or website. This activity view was rendered from its original plotting function at the recorded source control defaults because no static chart was saved.
-
-[Online chapter and interactive activities](https://quarcs-lab.github.io/macro102-site/notebooks/ch05-the-solow-growth-model.html)
+Static view: The Solow diagram with output, Islandia. In the steady state, output per person is 2.05. Investment uses 0.861 of it, and people consume 1.19. Raise s step by step. Output rises, but does consumption also rise? Horizontal axis: Capital per person, k. Vertical axis: Output and its uses, per person. The three curves are output, investment, and depreciation. The thick bar is consumption in the steady state, c\*. The [page on the web](https://quarcs-lab.github.io/macro102-site/notebooks/ch05-the-solow-growth-model.html#modeling-problems) has live sliders for s (investment rate), d (depreciation rate), and A (productivity).
 
 **Source.** The model of Fig. 2 above, adapted from Fig. 5.2 in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)
 
@@ -3122,24 +1580,17 @@ $$-\frac{1}{1-\bar{s}} + \frac{\alpha}{(1-\alpha)\bar{s}} = 0 \quad\Longrightarr
 
 Neither $\bar{d}$ nor $\bar{A}$ matters. A higher $\bar{s}$ raises output but lowers the share of it that people consume, and at $\bar{s} = \alpha$ the two effects just balance. At that point the return on capital equals depreciation: with the formula of step 7, $\frac{1}{3}\,\bar{d}/\bar{s} = \bar{d}$ when $\bar{s} = 1/3$.
 
-**(b)** The title shows $c^* = 1.19$ at $\bar{s} = 0.42$ and $1.22$ at $0.33$. With the functions, $c^* = 0.58 \times 2.049 \approx 1.189$ at 0.42 and $\frac{2}{3}\times 1.826 \approx 1.217$ at $1/3$: a gain of 2.4 percent. The gain is small because $c^*$ is flat near its peak.
+**(b)** The graph shows $c^* = 1.19$ at $\bar{s} = 0.42$ and $1.22$ at $0.33$. More exactly, $c^* = 0.58 \times 2.049 \approx 1.189$ at 0.42 and $\frac{2}{3}\times 1.826 \approx 1.217$ at $1/3$: a gain of 2.4 percent. The gain is small because $c^*$ is flat near its peak.
 
 **(c)**
 
 ```python
-years, y_path = simulate(s_old=0.42, s_new=1 / 3)
-c_path = []
-for i in range(len(years)):
-    if years[i] < 2030:
-        c_path.append((1 - 0.42) * y_path[i])
-    else:
-        c_path.append((1 - 1 / 3) * y_path[i])
-c_path = np.array(c_path)
-print(f"Before the cut: c = {c_path[0]:.3f}")
-print(f"2030: c = {c_path[15]:.3f}   2050: c = {c_path[35]:.3f}   2115: c = {c_path[-1]:.3f}")
-print(f"Lowest c from 2030 on: {c_path[15:].min():.3f}")
+c = pm.solow(s=0.42).change(s=1 / 3).simulate(years=85).data.c
+print(f"Before the cut: c = {pm.solow(s=0.42)['c*']:.3f}")
+print(f"Year 0: c = {c[0]:.3f}   year 20: c = {c[20]:.3f}   year 85: c = {c[85]:.3f}")
+print(f"Lowest c from year 0 on: {c.min():.3f}")
 ```
 
-Consumption jumps from 1.189 to 1.366 in 2030, 14.9 percent more, because people now consume two thirds of an output that has not changed yet, instead of 58 percent. Then it slowly declines, to 1.256 in 2050 and 1.218 in 2115, as capital falls toward the new steady state, where $c^* = 1.217$. It never drops below its old level: no year is worse. An economy that invests more than the golden-rule rate can consume more in every year by investing less. Economists call such an economy *dynamically inefficient*.
+Consumption jumps from 1.189 to 1.366 in year 0, 14.9 percent more, because people now consume two thirds of an output that has not changed yet, instead of 58 percent. Then it slowly declines, to 1.256 after 20 years and 1.218 after 85 years, as capital falls toward the new steady state, where $c^* = 1.217$. It never drops below its old level: no year is worse. An economy that invests more than the golden-rule rate can consume more in every year by investing less. Economists call such an economy *dynamically inefficient*.
 
 **(d)** Inside the model, the IMF's advice is right: for an economy that invests 42 percent of output with a capital exponent of $1/3$, investing less raises consumption now and later. Two reasons for caution. First, by (a), the golden-rule rate equals the capital exponent; if capital's share of income in China were well above one third, the golden-rule rate would be higher too and the case for a cut would be weaker. Second, the Solow model is a long-run model in which whatever is not invested is consumed. It says nothing about the short-run risk that a sudden fall in investment lowers demand and output, the question that Chapters 9 to 13 take up.
