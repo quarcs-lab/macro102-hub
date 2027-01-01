@@ -813,10 +813,10 @@
       narrow = small;
       if (step !== 0) P.react(chart, data, layout, { responsive: true, displayModeBar: false, scrollZoom: false });
       const axes = [...new Set(data.filter((t) => t.visible !== false && t.visible !== "legendonly").map((t) => {
-        const name = (a, fallback) => plain(String((layout[a[0] + "axis" + a.slice(1)] || {}).title?.text || fallback).replace(/<br\s*\/?\s*>/gi, " "));
-        return name(t.xaxis || "x", "horizontal value") + " on the horizontal axis and " + name(t.yaxis || "y", "vertical value") + " on the vertical axis";
-      }))];
-      byId("chart-description").textContent = axes.join("; ") + ". Open View values to read the points with a keyboard.";
+        const name = (a, place) => { const text = plain(String((layout[a[0] + "axis" + a.slice(1)] || {}).title?.text || "").replace(/<br\s*\/?\s*>/gi, " ")); return text && text + " on the " + place + " axis"; };
+        return [name(t.xaxis || "x", "horizontal"), name(t.yaxis || "y", "vertical")].filter(Boolean).join(" and ");   // small graphs have a name above them, and none on their axes
+      }))].filter(Boolean);
+      byId("chart-description").textContent = (axes.length ? axes.join("; ") + ". " : "") + "Open View values to read the points with a keyboard.";
       byId("chart-description").hidden = step === 0;
       chart.setAttribute("aria-label", byId("title").textContent);
       values.update(data, layout, byId("title").textContent + (page.clock ? ", " + page.clock.unit + " " + (state.year + (page.clock.zero || 0)) : ""), step === 0, legend);

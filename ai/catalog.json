@@ -1839,8 +1839,8 @@
   },
   {
    "path": "ai/macro102-knowledge-pack.zip",
-   "bytes": 5476643,
-   "sha256": "3b9f0fb4b256fef2f1e5ac6510a3c3c5a40d3db129da40a06a800ca2c942441d"
+   "bytes": 5476641,
+   "sha256": "2561297c96cf42eee8e4dd25d6c0bdb19ede8ed481653426e10e5f69431168a9"
   },
   {
    "path": "ai/md/appA-code.md",
@@ -2764,8 +2764,8 @@
   },
   {
    "path": "ai/md/ch14-slides.md",
-   "bytes": 90126,
-   "sha256": "a38682a04a3be1f86cf5a8c7e3511539a98ae2b4d0fa6efaa8c3de86974d91e9"
+   "bytes": 90140,
+   "sha256": "1795749b90c09ff2f924a4317966731e77c5424542ed957579f6e245a6f374c4"
   },
   {
    "path": "ai/md/ch14.md",

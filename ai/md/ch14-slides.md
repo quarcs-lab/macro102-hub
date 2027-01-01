@@ -108,7 +108,7 @@ The next slides give the answer. Collect predictions first.
 
 Compare with the predictions of the room. Many students say 6 points, because output fell more in 2020. The premium shows the difference between a deep recession and a financial crisis.
 
-The numbers are monthly, from the graph of the class notebook (the data of Fig. 1). The premium was 1.01 points in February 2020, 2.00 in March, 2.03 in April, 1.84 in May, 1.54 in June, and 1.36 in July. In the crisis of 2008 it was above 1.5 points from November 2007 to December 2009, 26 months in a row. It went above 1.5 again in February 2010 and in May 2010, so the true difference is even larger. The rate of the Fed was 1.58 percent in February 2020 and 0.05 percent in April. The numbers for output come from Chapter 9 (the second quarter of 2009, and the second quarter of 2020).
+The numbers are monthly, from the graph of the class notebook (the data of Fig. 1). The premium was 1.01 points in February 2020, 2.00 in March, 2.03 in April, 1.84 in May, 1.54 in June, and 1.36 in July. In the crisis of 2008 it was above 1.5 points from November 2007 to December 2009, 26 months in a row. It was above 1.5 again in February 2010, and from May to November 2010, so the true difference is even larger. The rate of the Fed was 1.58 percent in February 2020 and 0.05 percent in April. The numbers for output come from Chapter 9 (the second quarter of 2009, and the second quarter of 2020).
 
 Be careful with the reason. The graph shows that lenders were less afraid; it does not prove why. The purchases of the Fed (Act III) and the relief programs of the government came fast, and all this happened together.
 
