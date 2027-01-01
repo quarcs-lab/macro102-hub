@@ -20,7 +20,7 @@
   {
    "path": "ai/data.json",
    "bytes": 105386,
-   "sha256": "3acd3a9f0c2bcb4d69bfb0919f53e0082da645f6334499c9e93988bf9d7ad25a"
+   "sha256": "3280c5752225366b8755953bbb84cc0d241b94a172b475f90723dabe7b3848ed"
   },
   {
    "path": "ai/img/ch01/ch01-fig01-income.webp",
@@ -1840,7 +1840,7 @@
   {
    "path": "ai/macro102-knowledge-pack.zip",
    "bytes": 5476643,
-   "sha256": "a6074e28a31a1736b849af4abb2d0efa3f7a9a6e3627a367c330fffbc9289b2e"
+   "sha256": "3b9f0fb4b256fef2f1e5ac6510a3c3c5a40d3db129da40a06a800ca2c942441d"
   },
   {
    "path": "ai/md/appA-code.md",
