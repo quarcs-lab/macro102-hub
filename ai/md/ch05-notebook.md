@@ -1503,12 +1503,12 @@ Half of the gain arrives only ten years after the change: the transition is slow
 For (a), the steady state is where the investment curve meets the line $(\bar{n}+\bar{d})k$, so you can replace $\bar{s}y^*$ by $(\bar{n}+\bar{d})k^*$. For $y^*$, use `pm.solow(s=..., d=..., n=...)["y*"]`. In equation (9), $y^*$ depends on $\bar{s}$ and $\bar{n}+\bar{d}$ only through the ratio $\bar{s}/(\bar{n}+\bar{d})$. For (d), ask whom the model counts as a worker.
 
 ```python
-pm.solow(s=0.3, n=0.024, d=0.05).plot()
+pm.solow(s=0.3, n=0.024, d=0.05, name="a hypothetical economy").plot()
 ```
 
-![The Solow diagram with the numbers of Sub-Saharan Africa in the problem (the title of the graph still says Islandia): the steady state of capital is 8.16.](https://quarcs-lab.github.io/macro102-hub/ai/img/ch05/ch05-problem09-solow-diagram-sub-saharan-africa.webp)
+![The Solow diagram with the numbers of Sub-Saharan Africa in the problem: the steady state of capital is 8.16.](https://quarcs-lab.github.io/macro102-hub/ai/img/ch05/ch05-problem09-solow-diagram-sub-saharan-africa.webp)
 
-Static view: The Solow diagram of Islandia. Year 0: investment adds 0.604 to capital per person, and depreciation and population growth take away 0.604. Capital per person does not change: this is the steady state. This economy does not move. Raise s, and then press Play: does output per person grow forever? Left panel: Investment and (n̄ + d̄)k (vertical axis) against Capital per person, k (horizontal axis). Right panel: Output per person, y (vertical axis) against Year (horizontal axis). The blue curve is investment. The black line is depreciation and population growth together, and the dotted gray line is depreciation alone. The blue curve and the black line cross at the steady state, k\*. The [page on the web](https://quarcs-lab.github.io/macro102-site/notebooks/ch05-the-solow-growth-model.html#modeling-problems) has live sliders for s (investment rate), d (depreciation rate), A (productivity), n (population growth rate), and k0 (capital per person in year 0) and a Play button that moves the years.
+Static view: The Solow diagram of a hypothetical economy. Year 0: investment adds 0.604 to capital per person, and depreciation and population growth take away 0.604. Capital per person does not change: this is the steady state. This economy does not move. Raise s, and then press Play: does output per person grow forever? Left panel: Investment and (n̄ + d̄)k (vertical axis) against Capital per person, k (horizontal axis). Right panel: Output per person, y (vertical axis) against Year (horizontal axis). The blue curve is investment. The black line is depreciation and population growth together, and the dotted gray line is depreciation alone. The blue curve and the black line cross at the steady state, k\*. The [page on the web](https://quarcs-lab.github.io/macro102-site/notebooks/ch05-the-solow-growth-model.html#modeling-problems) has live sliders for s (investment rate), d (depreciation rate), A (productivity), n (population growth rate), and k0 (capital per person in year 0) and a Play button that moves the years.
 
 **Source.** The model of Fig. 11 above, adapted from Fig. 5.11 in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)
 
@@ -1553,12 +1553,12 @@ print(f"(b) s = {s_same:.2f} with n = 0.024 gives y* = {pm.solow(s=s_same, d=0.0
 Maximize $\ln c^* = \ln(1-\bar{s}) + \frac{1}{2}\ln\bar{s}$ plus terms without $\bar{s}$: set its derivative with respect to $\bar{s}$ to zero. For a general $\alpha$, the steady state is $y^* = \bar{A}^{1/(1-\alpha)}(\bar{s}/\bar{d})^{\alpha/(1-\alpha)}$. For (c), the table of `simulate` has consumption per person in its column `c`.
 
 ```python
-pm.solow(s=0.42).plot("output")
+pm.solow(s=0.42, name="an economy like China").plot("output")
 ```
 
-![Output, investment, and consumption with the investment rate of China, 0.42 (the title of the graph still says Islandia): consumption is 1.19.](https://quarcs-lab.github.io/macro102-hub/ai/img/ch05/ch05-problem10-output-and-consumption-in-china.webp)
+![Output, investment, and consumption with the investment rate of China, 0.42: consumption is 1.19.](https://quarcs-lab.github.io/macro102-hub/ai/img/ch05/ch05-problem10-output-and-consumption-in-china.webp)
 
-Static view: The Solow diagram with output, Islandia. In the steady state, output per person is 2.05. Investment uses 0.861 of it, and people consume 1.19. Raise s step by step. Output rises, but does consumption also rise? Horizontal axis: Capital per person, k. Vertical axis: Output and its uses, per person. The three curves are output, investment, and depreciation. The thick bar is consumption in the steady state, c\*. The [page on the web](https://quarcs-lab.github.io/macro102-site/notebooks/ch05-the-solow-growth-model.html#modeling-problems) has live sliders for s (investment rate), d (depreciation rate), and A (productivity).
+Static view: The Solow diagram with output, an economy like China. In the steady state, output per person is 2.05. Investment uses 0.861 of it, and people consume 1.19. Raise s step by step. Output rises, but does consumption also rise? Horizontal axis: Capital per person, k. Vertical axis: Output and its uses, per person. The three curves are output, investment, and depreciation. The thick bar is consumption in the steady state, c\*. The [page on the web](https://quarcs-lab.github.io/macro102-site/notebooks/ch05-the-solow-growth-model.html#modeling-problems) has live sliders for s (investment rate), d (depreciation rate), and A (productivity).
 
 **Source.** The model of Fig. 2 above, adapted from Fig. 5.2 in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)
 

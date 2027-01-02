@@ -115,7 +115,7 @@ us.tail(3)
 
 ```python
 # kind: model
-growth = 100 * us.pct_change()
+growth = 100 * pd.DataFrame(us).pct_change()
 growth.tail(3).round(2)
 ```
 

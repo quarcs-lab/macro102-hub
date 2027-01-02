@@ -347,7 +347,7 @@ us.tail(3)
 **Step 2: growth rates.** `pct_change()` computes $X_t / X_{t-1} - 1$ for every row of a column.
 
 ```python
-growth = 100 * us.pct_change()
+growth = 100 * pd.DataFrame(us).pct_change()
 growth.tail(3).round(2)
 ```
 

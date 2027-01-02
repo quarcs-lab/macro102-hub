@@ -4721,7 +4721,7 @@ Chart: inspired by Fig. 3.2 in Jones (2024), [*Macroeconomics*, 6th ed.](https:/
   Japan's in 2019. Gaps in the early data are real: many countries have estimates only every ten years or so before 1950.
 - **Two sources, two levels.** Add any country, and the U.S. line switches to the Maddison estimate. In
   1870 it is about 6,200 dollars, a third more than the 4,634 dollars of the official series; by 2022 the two
-  are within 3 percent. Both convert to 2022 dollars, but with different price indices: compare growth
+  are about 3 percent apart. Both convert to 2022 dollars, but with different price indices: compare growth
   *within* a source, and levels across countries only within one source.
 
 The official series gives the numbers behind the steep U.S. curve.
@@ -8482,7 +8482,7 @@ Half of the gain arrives only ten years after the change: the transition is slow
 For (a), the steady state is where the investment curve meets the line $(\bar{n}+\bar{d})k$, so you can replace $\bar{s}y^*$ by $(\bar{n}+\bar{d})k^*$. For $y^*$, use `pm.solow(s=..., d=..., n=...)["y*"]`. In equation (9), $y^*$ depends on $\bar{s}$ and $\bar{n}+\bar{d}$ only through the ratio $\bar{s}/(\bar{n}+\bar{d})$. For (d), ask whom the model counts as a worker.
 
 ```python
-pm.solow(s=0.3, n=0.024, d=0.05).plot()
+pm.solow(s=0.3, n=0.024, d=0.05, name="a hypothetical economy").plot()
 ```
 
 **Source.** The model of Fig. 11 above, adapted from Fig. 5.11 in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)
@@ -8530,7 +8530,7 @@ print(f"(b) s = {s_same:.2f} with n = 0.024 gives y* = {pm.solow(s=s_same, d=0.0
 Maximize $\ln c^* = \ln(1-\bar{s}) + \frac{1}{2}\ln\bar{s}$ plus terms without $\bar{s}$: set its derivative with respect to $\bar{s}$ to zero. For a general $\alpha$, the steady state is $y^* = \bar{A}^{1/(1-\alpha)}(\bar{s}/\bar{d})^{\alpha/(1-\alpha)}$. For (c), the table of `simulate` has consumption per person in its column `c`.
 
 ```python
-pm.solow(s=0.42).plot("output")
+pm.solow(s=0.42, name="an economy like China").plot("output")
 ```
 
 **Source.** The model of Fig. 2 above, adapted from Fig. 5.2 in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)
@@ -10176,7 +10176,7 @@ Plan A is back above the old path in year 2, plan B only in year 5, after a much
 In equation (9), ask which terms change when only $\bar{s}$ changes: everything else is a constant. For (c), it is easier to maximize the log of the expression in (b). For (d), `simulate` gives output per person on both paths, with the cut and without it; multiply each by its own $1-\bar{s}$.
 
 ```python
-pm.solow_romer(s=0.40).change(s=0.35).plot()
+pm.solow_romer(s=0.40, name="an economy like China").change(s=0.35).plot()
 ```
 
 **Source.** The model of Fig. 8 above, adapted from Fig. 6.8 in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)
@@ -53339,7 +53339,7 @@ us.tail(3)
 **Step 2: growth rates.** `pct_change()` computes $X_t / X_{t-1} - 1$ for every row of a column.
 
 ```python
-growth = 100 * us.pct_change()
+growth = 100 * pd.DataFrame(us).pct_change()
 growth.tail(3).round(2)
 ```
 

@@ -483,7 +483,7 @@ for l_new in (0.15, 0.65):
 
 ```python
 # kind: model
-pm.solow_romer(s=0.40).change(s=0.35).plot()
+pm.solow_romer(s=0.40, name="an economy like China").change(s=0.35).plot()
 ```
 
 ```python

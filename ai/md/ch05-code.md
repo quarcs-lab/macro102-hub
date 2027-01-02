@@ -422,7 +422,7 @@ print(f"(d) s' for a 20% gain: {0.4 * 1.2 ** 2:.3f}")
 
 ```python
 # kind: model
-pm.solow(s=0.3, n=0.024, d=0.05).plot()
+pm.solow(s=0.3, n=0.024, d=0.05, name="a hypothetical economy").plot()
 ```
 
 ```python
@@ -443,7 +443,7 @@ print(f"(b) s = {s_same:.2f} with n = 0.024 gives y* = {pm.solow(s=s_same, d=0.0
 
 ```python
 # kind: model
-pm.solow(s=0.42).plot("output")
+pm.solow(s=0.42, name="an economy like China").plot("output")
 ```
 
 ```python

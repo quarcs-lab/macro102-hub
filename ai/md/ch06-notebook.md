@@ -1910,12 +1910,12 @@ Plan A is back above the old path in year 2, plan B only in year 5, after a much
 In equation (9), ask which terms change when only $\bar{s}$ changes: everything else is a constant. For (c), it is easier to maximize the log of the expression in (b). For (d), `simulate` gives output per person on both paths, with the cut and without it; multiply each by its own $1-\bar{s}$.
 
 ```python
-pm.solow_romer(s=0.40).change(s=0.35).plot()
+pm.solow_romer(s=0.40, name="an economy like China").change(s=0.35).plot()
 ```
 
-![The investment rate falls from 0.4 to 0.35 (the title of the graph still says Islandia): output follows a path that is a little lower, 57.36 and not 61.23 after 75 years.](https://quarcs-lab.github.io/macro102-hub/ai/img/ch06/ch06-problem09-lower-investment-rate-in-china.webp)
+![The investment rate falls from 0.4 to 0.35: output follows a path that is a little lower, 57.36 and not 61.23 after 75 years.](https://quarcs-lab.github.io/macro102-hub/ai/img/ch06/ch06-problem09-lower-investment-rate-in-china.webp)
 
-Static view: Output per person in Islandia. From year 0 to year 1, output per person grows by 2.67 percent. On the balanced growth path, it grows by 3 percent a year. With s = 0.35 instead of 0.4, output per person after 75 years is 57.36, and not 61.23. Horizontal axis: Year. Vertical axis: Output per person, y (ratio scale). A dotted line shows the balanced growth path. Solid lines show the economy after the change, and dashed lines show it without the change. The [page on the web](https://quarcs-lab.github.io/macro102-site/notebooks/ch06-growth-and-ideas.html#modeling-problems) has live sliders for s (investment rate), d (depreciation rate), z (research productivity), l (research share), gamma (importance of ideas), n (population growth rate), A0 (stock of ideas in year 0), and K0 (capital in year 0) and a switch to a ratio scale.
+Static view: Output per person in an economy like China. From year 0 to year 1, output per person grows by 2.67 percent. On the balanced growth path, it grows by 3 percent a year. With s = 0.35 instead of 0.4, output per person after 75 years is 57.36, and not 61.23. Horizontal axis: Year. Vertical axis: Output per person, y (ratio scale). A dotted line shows the balanced growth path. Solid lines show the economy after the change, and dashed lines show it without the change. The [page on the web](https://quarcs-lab.github.io/macro102-site/notebooks/ch06-growth-and-ideas.html#modeling-problems) has live sliders for s (investment rate), d (depreciation rate), z (research productivity), l (research share), gamma (importance of ideas), n (population growth rate), A0 (stock of ideas in year 0), and K0 (capital in year 0) and a switch to a ratio scale.
 
 **Source.** The model of Fig. 8 above, adapted from Fig. 6.8 in Jones (2024), [*Macroeconomics*, 6th ed.](https://wwnorton.com/books/9781324063612)
 
